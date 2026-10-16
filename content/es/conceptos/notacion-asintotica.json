@@ -1,0 +1,161 @@
+{
+  "id": "notacion-asintotica",
+  "familia_id": "fundamentos-cs",
+  "orden": 1,
+  "simbolo": "O(n)",
+  "titulo": "Notación asintótica: O, Ω y Θ",
+  "sinonimos": [
+    "big O",
+    "O grande",
+    "notación O",
+    "Omega",
+    "Theta",
+    "complejidad",
+    "complejidad temporal",
+    "coste de un algoritmo",
+    "peor caso",
+    "caso medio"
+  ],
+  "resumen": "La notación asintótica describe cómo crece el coste de un algoritmo al aumentar la entrada, contando operaciones y no segundos y descartando constantes. O es un techo, Ω un suelo y Θ el ritmo exacto; el coste puede cambiar según el mejor, el medio o el peor caso.",
+  "idea": "Mide cómo crece el coste al aumentar la entrada, contando operaciones y no segundos: O es un techo, Ω un suelo y Θ el ritmo exacto.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un techo, un suelo y un canal",
+        "texto": "O acota la curva **por arriba**, Ω **por abajo**, y Θ la deja dentro de un canal entre dos versiones escaladas de la misma función: crece exactamente a su ritmo.",
+        "icono": "capas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Operaciones, no segundos",
+      "texto": "Cronometrar depende del procesador y de lo que haga la máquina. Por eso el coste se expresa como función del tamaño de la entrada, contando operaciones."
+    },
+    {
+      "titulo": "Cada bucle deja su forma",
+      "texto": "Un recorrido simple da una recta (lineal); dos bucles anidados, una parábola; tres, un polinomio cúbico."
+    },
+    {
+      "titulo": "Las constantes se ignoran",
+      "texto": "Que cada paso valga 1 o 3 unidades solo inclina la curva. Se agrupan por familia: constante, logarítmico, lineal, cuadrático."
+    },
+    {
+      "titulo": "O, Ω y Θ acotan la familia",
+      "texto": "f está en O(g) si, a partir de cierto tamaño, nunca supera un múltiplo constante de g. Ω es el espejo, una cota inferior; Θ combina ambas."
+    },
+    {
+      "titulo": "Mejor, medio y peor caso",
+      "texto": "El coste depende de los datos: ordenar un vector ya ordenado no cuesta igual que uno al revés. Se elige el caso según la garantía que se necesite."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Tres cotas, tres promesas",
+    "columnas": [
+      "O",
+      "Ω",
+      "Θ"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué es",
+        "valores": [
+          "Una cota superior",
+          "Una cota inferior",
+          "Una cota ajustada: ambas a la vez"
+        ]
+      },
+      {
+        "criterio": "Qué promete",
+        "valores": [
+          "Un techo: no crece más deprisa que g",
+          "Un suelo: no crece más despacio que g",
+          "El ritmo exacto: crece igual que g"
+        ]
+      },
+      {
+        "criterio": "Cómo se lee",
+        "valores": [
+          "f nunca supera un múltiplo constante de g, a partir de cierto tamaño",
+          "f nunca baja de un múltiplo constante de g, a partir de cierto tamaño",
+          "f queda en un canal entre dos versiones escaladas de g"
+        ]
+      },
+      {
+        "criterio": "Ojo",
+        "valores": [
+          "Decir que algo es O(n²) solo promete un techo",
+          "Es el espejo de O",
+          "Por costumbre se dice O cuando se quiere decir Θ"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Un bucle anidado que se cuela",
+    "texto": "Contar palabras comparando cada una con todas las demás hace unas cinco mil comparaciones con cien palabras; con un millón serían **cientos de miles de millones**. Multiplicar por 10 los datos multiplica por 100 el tiempo."
+  },
+  "cuando": {
+    "si": [
+      "Comparar algoritmos con **entradas grandes**: solo cuentan los tamaños grandes.",
+      "Detectar **bucles anidados** que dan coste cuadrático.",
+      "Elegir el caso según la garantía: **peor caso** o **caso medio**."
+    ],
+    "no": [
+      "Medir cuánto tarda un código **en tu máquina** con diez elementos: eso es cronometrar, no analizar."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "o y ω: las versiones estrictas",
+      "texto": "Las versiones pequeñas, o y ω, son desigualdades estrictas: se exigen para toda constante positiva, y se reconocen por el límite de f/g, que tiende a cero o a infinito."
+    },
+    {
+      "titulo": "Quicksort, el caso clásico",
+      "texto": "Es cuadrático en el peor caso y n·log n de media, que es la cifra que se enseña y la que se vive con un buen pivote (al azar o la mediana de tres): así las entradas que lo degradan son raras. Con el último elemento como pivote, en cambio, basta una lista ya ordenada. Las mismas herramientas valen para medir memoria."
+    }
+  ],
+  "puntos_clave": [
+    "Se mide el crecimiento del coste según el tamaño de la entrada, no segundos",
+    "Se ignoran las constantes: importa la familia (constante, logarítmico, lineal, cuadrático)",
+    "O es cota superior, Ω inferior y Θ ajustada; solo cuentan tamaños grandes",
+    "Dos bucles anidados suelen significar coste cuadrático: multiplicar por 10 los datos multiplica por 100 el tiempo",
+    "Mejor, medio y peor caso pueden diferir, como en quicksort"
+  ],
+  "matices": [
+    "Uno de los vídeos explica O sin distinguir peor caso, caso medio y coste amortizado: son análisis distintos.",
+    "«Solo cuentan los tamaños grandes» va en serio: con n pequeño, un algoritmo cuadrático de constantes bajas puede ganar a uno n·log n, y por eso las bibliotecas ordenan los trozos pequeños por inserción."
+  ],
+  "video": {
+    "id": "IZgOEC0NIbw",
+    "titulo": "Cómo ANALIZAR tus ALGORITMOS (en Ingeniería Informática) 👨‍💻📈",
+    "inicio": "05:10",
+    "segundos": 310,
+    "url": "https://www.youtube.com/watch?v=IZgOEC0NIbw&t=310s",
+    "que_cuenta": "Define la O grande formalmente y la traduce a palabras con ejemplos de funciones que sí y que no pertenecen."
+  },
+  "tambien_en": [
+    {
+      "id": "5k2DWMRTXMM",
+      "titulo": "6 ESTRUCTURAS de DATOS que todo INGENIERO debería CONOCER"
+    },
+    {
+      "id": "HoT3y-L2t20",
+      "titulo": "Resuelvo un EJERCICIO REAL de ENTREVISTA TÉCNICA para posición de Ingeniero de Software"
+    }
+  ],
+  "relacionados": [
+    "busqueda-binaria",
+    "algoritmos-de-ordenacion",
+    "tabla-hash",
+    "p-vs-np",
+    "arrays-y-listas-enlazadas"
+  ],
+  "maquina": {
+    "tecnica": "canvas",
+    "idea": "Una gráfica con las curvas constante, logarítmica, lineal y cuadrática frente al tamaño, y una función f encerrada entre c·g con una línea vertical en x₀. Dos máquinas con tiempos reales distintos comparten la misma curva de coste.",
+    "interaccion": "El usuario arrastra n, cambia la constante c y el punto x₀ y ve cuándo f queda bajo c·g; ejecuta quicksort con entradas ordenadas, aleatorias o inversas y cuenta comparaciones."
+  }
+}

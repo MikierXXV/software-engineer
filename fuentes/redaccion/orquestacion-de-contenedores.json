@@ -1,0 +1,133 @@
+{
+  "simbolo": "K8",
+  "sinonimos": [
+    "orquestación",
+    "orquestador de contenedores",
+    "Kubernetes",
+    "Docker Swarm",
+    "swarm",
+    "clúster",
+    "nodo manager",
+    "nodo worker",
+    "réplicas",
+    "ECS",
+    "Fargate",
+    "stack",
+    "ingress"
+  ],
+  "resumen": "Un orquestador convierte varias máquinas en un clúster y se ocupa de repartir contenedores entre ellas, mantener el número de réplicas deseado, exponerlas con una red privada y balancear el tráfico. Se declara el estado que se quiere en un fichero y el orquestador lo mantiene. Kubernetes es el estándar; Swarm y los servicios gestionados de cada nube ofrecen versiones más sencillas.",
+  "desarrollo": "Con un solo contenedor basta con `docker run`. Cuando son decenas, repartidos en varios servidores, hace falta alguien que decida dónde corre cada uno, que lance otro si uno se cae y que reparta las peticiones entre copias. Ese papel es el de un orquestador. Su idea central es declarativa: se escribe qué se quiere, por ejemplo tres réplicas de esta imagen escuchando en este puerto, y el sistema trabaja continuamente para que la realidad coincida con esa descripción.\n\nDocker Swarm permite ver la estructura con claridad. Un conjunto de servidores se trata como una sola plataforma, con dos roles. Los nodos manager gobiernan el clúster y guardan su estado, y uno de ellos actúa como líder. Los nodos worker ejecutan las tareas que se les asignan. Se inicializa con `docker swarm init --advertise-addr <ip>` en la máquina que será manager, indicando la dirección que los demás usarán para encontrarla; el comando imprime la orden con un token para que otras máquinas se unan como workers, y `docker swarm join-token worker` la vuelve a mostrar si se pierde. `docker node ls` enseña quién forma parte y quién es líder. El ejemplo con un único manager sirve para aprender, pero es un punto de fallo: en producción se usan varios.\n\nEl despliegue se hace con un fichero YAML cercano a Compose en el que cada servicio indica su imagen, sus puertos y las réplicas. La imagen debe estar antes en un registro para que cada nodo pueda descargarla. Un único comando, `docker stack deploy -c fichero.yml nombre`, crea una red privada para que los contenedores se hablen y reparte las réplicas entre los nodos; `docker service ls` permite ver cómo van arrancando. Además, la red de entrada, llamada ingress, acepta una petición en cualquier nodo y la reenvía a una de las réplicas, de modo que hay escalado horizontal con muy poca configuración. Es un reparto sencillo: no sustituye a un balanceador con comprobaciones de salud avanzadas, y con poco tráfico puede parecer irregular.\n\nLos servicios gestionados siguen la misma lógica con otras piezas. En Amazon ECS se entrega una imagen y se definen un mínimo y un máximo de copias, junto con reglas por consumo de CPU o memoria; cuando una réplica se satura, se lanza otra. Es útil para procesos largos que mantienen datos en memoria, donde cada réplica atiende una tarea completa, y puede combinarse con una función serverless que decide a qué réplica va cada tarea. Kubernetes ofrece lo mismo con conceptos propios, como Deployment y Service, y una curva de aprendizaje mayor, y se ha convertido en el estándar. Todos tienen la misma meta: crecer y reducirse según la carga sin intervención manual.",
+  "puntos_clave": [
+    "Un orquestador reparte contenedores entre máquinas y mantiene el número de réplicas deseado",
+    "Se declara el estado que se quiere y el sistema trabaja para alcanzarlo",
+    "Manager: gobierna el clúster y guarda su estado; worker: ejecuta los contenedores",
+    "La imagen debe estar en un registro para que todos los nodos puedan descargarla",
+    "La red de entrada reparte las peticiones entre réplicas, pero no sustituye a un balanceador completo",
+    "Los servicios gestionados escalan con un mínimo, un máximo y reglas de consumo"
+  ],
+  "matices": [
+    "Presentar el reparto de la red ingress como «gratis» simplifica: viene incluido, pero es básico.",
+    "Los comandos y los nombres manager y worker son de Docker Swarm. Kubernetes usa otra terminología —plano de control, nodos, pods— y se maneja con kubectl y ficheros de manifiesto."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Tres servidores dibujados como cajas, uno marcado como manager con corona de líder y dos workers, unidos por flechas con un token. Debajo, un cliente que envía peticiones al clúster y tres réplicas en nodos distintos; cada petición se ilumina hacia la réplica que la atiende.",
+    "interaccion": "El usuario apaga un worker y ve cómo el orquestador relanza sus réplicas en otro nodo; sube el número de réplicas de 3 a 6 o activa una regla de escalado por carga y observa cómo se reparte el tráfico."
+  },
+  "idea": "Un orquestador convierte varias máquinas en un clúster: tú declaras cuántas réplicas quieres y él las reparte, las repone si caen y balancea el tráfico entre ellas.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El termostato",
+        "texto": "No le dices cuándo encender la calefacción: fijas **21 °C** y él trabaja continuamente para que la habitación coincida con ese número. Un orquestador hace lo mismo con tus contenedores: compara lo que hay con lo que pediste y corrige.",
+        "icono": "bucle"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "De uno a decenas",
+      "texto": "Con un contenedor basta `docker run`. Con decenas en varios servidores hace falta decidir dónde corre cada uno, lanzar otro si se cae y repartir las peticiones: ese papel es el del **orquestador**."
+    },
+    {
+      "titulo": "Declaras el estado que quieres",
+      "texto": "Escribes qué quieres, por ejemplo tres réplicas de esta imagen escuchando en este puerto, y el sistema trabaja continuamente para que la realidad coincida."
+    },
+    {
+      "titulo": "Managers y workers",
+      "texto": "En Docker Swarm los nodos **manager** gobiernan el clúster y guardan su estado (uno es el líder); los **worker** ejecutan las tareas. `docker swarm init --advertise-addr <ip>` crea el manager."
+    },
+    {
+      "titulo": "Se unen los workers",
+      "texto": "Ese comando imprime la orden con un token para que otras máquinas se unan; `docker swarm join-token worker` la vuelve a mostrar. `docker node ls` enseña quién forma parte y quién es líder."
+    },
+    {
+      "titulo": "Se despliega desde un YAML",
+      "texto": "Cada servicio indica imagen, puertos y réplicas. `docker stack deploy -c fichero.yml nombre` crea una red privada y reparte las réplicas; `docker service ls` muestra cómo van arrancando."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Tres orquestadores, la misma meta",
+    "intro": "Todos buscan crecer y reducirse según la carga sin intervención manual. Cambia cómo se declara y qué te cuesta aprenderlo.",
+    "columnas": [
+      "Docker Swarm",
+      "Amazon ECS",
+      "Kubernetes"
+    ],
+    "filas": [
+      {
+        "criterio": "Cómo se declara",
+        "valores": [
+          "Un YAML cercano a Compose: imagen, puertos y réplicas de cada servicio",
+          "Entregas una imagen y defines un mínimo y un máximo de copias",
+          "Con conceptos propios, como Deployment y Service"
+        ]
+      },
+      {
+        "criterio": "Cómo crece",
+        "valores": [
+          "La red ingress acepta la petición en cualquier nodo y la reenvía a una réplica",
+          "Reglas por consumo de CPU o memoria: si una réplica se satura, se lanza otra",
+          "Un Service reparte el tráfico entre réplicas y un autoescalador horizontal las añade o quita según el consumo"
+        ]
+      },
+      {
+        "criterio": "Lo que hay que saber",
+        "valores": [
+          "Se usa como ejemplo didáctico por su cercanía a Compose",
+          "Útil para procesos largos que guardan datos en memoria: cada réplica atiende una tarea completa",
+          "Curva de aprendizaje mayor; se ha convertido en el estándar"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Confundir el reparto de entrada con un balanceador completo",
+    "texto": "La red ingress reparte las peticiones entre réplicas con muy poca configuración, pero es un **reparto básico**: no sustituye a un balanceador con comprobaciones de salud avanzadas y, con poco tráfico, puede parecer irregular."
+  },
+  "cuando": {
+    "si": [
+      "Tienes **decenas** de contenedores repartidos en varios servidores.",
+      "Quieres que el sistema **lance otra réplica** cuando una se caiga.",
+      "Quieres crecer y reducirte con la carga sin intervención manual."
+    ],
+    "no": [
+      "Un **único manager** es un punto de fallo: en producción se usan varios.",
+      "La imagen debe estar **antes en un registro**: cada nodo tiene que poder descargarla."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Un servicio gestionado con una función serverless",
+      "texto": "En Amazon ECS se puede combinar con una función serverless que decide a qué réplica va cada tarea. Encaja con procesos largos que mantienen datos en memoria."
+    },
+    {
+      "titulo": "Por qué Swarm en un curso",
+      "texto": "Swarm deja ver la estructura con claridad: un conjunto de servidores tratado como una sola plataforma con dos roles. Kubernetes es hoy la opción dominante."
+    }
+  ],
+  "omitido": []
+}

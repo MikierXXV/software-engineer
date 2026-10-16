@@ -1,0 +1,91 @@
+{
+  "video": {
+    "id": "6bIHhzqMdgg",
+    "titulo": "BRIDGE | Patrones de Diseño",
+    "url": "https://www.youtube.com/watch?v=6bIHhzqMdgg",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "explosion-de-clases-por-herencia",
+      "titulo": "Explosión de clases y acoplamiento por herencia",
+      "resumen": "Cuando un diseño tiene dos dimensiones que varían a la vez y se resuelve todo con herencia, el número de clases es el producto de ambas y cualquier cambio obliga a tocar muchas.",
+      "desarrollo": "Imagina una aplicación que muestra una lista de contenidos. Hay dos ejes de variación: qué tipo de elemento es (vídeo, directo) y cómo se dibuja (con miniatura o solo con título). Si se modela con herencia pura, haces una clase por cada combinación: vídeo con miniatura, vídeo sin miniatura, directo con miniatura, directo sin miniatura.\n\nEl problema aparece al crecer. Añadir un tercer tipo, como una publicación de comunidad, exige dos clases nuevas más; añadir un modo de dibujo nuevo exige una por cada tipo existente. El número de clases es el producto cartesiano de los dos ejes. Además hay duplicación: la lógica de «con miniatura» se repite en cada tipo.\n\nEsto es una forma de acoplamiento. Dos cosas están acopladas cuando para cambiar una hay que cambiar la otra. Aquí el tipo de contenido y el modo de dibujo no pueden evolucionar por separado. Es la situación que el patrón Bridge pretende resolver.",
+      "puntos_clave": [
+        "Dos ejes de variación resueltos con herencia dan un producto de clases",
+        "Añadir un tipo nuevo obliga a crear una clase por cada modo existente",
+        "La lógica de cada modo se duplica en varios sitios",
+        "Acoplamiento: dos cosas que solo pueden cambiar juntas",
+        "Un cambio en un modo de dibujo obliga a revisar muchas clases"
+      ],
+      "cita_video": {
+        "inicio": "01:33",
+        "url": "https://www.youtube.com/watch?v=6bIHhzqMdgg&t=93s",
+        "que_cuenta": "Plantea el problema con un ejemplo de lista de contenidos con distintos layouts y muestra cómo la herencia multiplica las clases y acopla ambos ejes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una rejilla cuyas filas son los tipos de contenido y cuyas columnas son los modos de dibujo; cada celda es una clase.",
+        "interaccion": "El usuario añade una fila o una columna y ve crecer el número de clases como producto, con un contador visible.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["patron-bridge", "bridge-en-el-ejemplo"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "patron-bridge",
+      "titulo": "Patrón Bridge",
+      "resumen": "Separa una abstracción de su implementación en dos jerarquías independientes unidas por composición, para que ambas evolucionen sin multiplicar clases.",
+      "desarrollo": "La definición de manual afirma que el patrón independiza la abstracción respecto de la implementación, de modo que cada una pueda cambiar por su lado. Dicho así cuesta entenderlo, pero sale solo con el ejemplo anterior: en lugar de una única jerarquía con todas las combinaciones, se crean dos.\n\nUna jerarquía es la abstracción: los modos de presentación (con miniatura, solo texto, con descripción). La otra es la implementación: los distintos tipos de contenido y la forma de obtener su título o su imagen. La clave está en que la abstracción no hereda de la implementación, sino que contiene una referencia a ella, y llama a sus métodos. Esa referencia es el puente.\n\nCon eso el número de clases es la suma de los dos ejes, no el producto. Un contenido nuevo se añade implementando la interfaz de la otra jerarquía, sin tocar los modos de dibujo; un modo nuevo se añade sin tocar los contenidos. El patrón se apoya en la composición y el polimorfismo en lugar de la herencia.",
+      "puntos_clave": [
+        "Dos jerarquías separadas: abstracción e implementación",
+        "Se conectan por composición: la abstracción guarda una referencia",
+        "El número de clases pasa de producto a suma",
+        "Cada eje puede crecer sin tocar el otro",
+        "Usa polimorfismo: la abstracción solo conoce la interfaz"
+      ],
+      "cita_video": {
+        "inicio": "03:06",
+        "url": "https://www.youtube.com/watch?v=6bIHhzqMdgg&t=186s",
+        "que_cuenta": "Presenta la solución: separar abstracción e implementación mediante composición, y explica por qué el patrón se llama puente."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos columnas de clases (pilares) unidas por una flecha de composición que forma el puente, con una clase abstracta a la izquierda y una interfaz a la derecha.",
+        "interaccion": "El usuario añade una clase en cualquiera de las dos columnas y ve que las combinaciones disponibles aumentan sin crear clases nuevas en la otra.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["explosion-de-clases-por-herencia", "bridge-en-el-ejemplo"],
+      "avisos_rigor": [
+        "La interpretación del nombre «puente» es del propio autor; no es una definición oficial"
+      ]
+    },
+    {
+      "id": "bridge-en-el-ejemplo",
+      "titulo": "Bridge aplicado: vistas de lista y modelos de contenido",
+      "resumen": "Ejemplo concreto: una clase abstracta de vista de elemento recibe un modelo de vista por constructor; los modos de dibujo y los contenidos se combinan en tiempo de ejecución.",
+      "desarrollo": "En el ejemplo, la abstracción es una clase abstracta de vista de elemento de lista con un método para dibujar. Contiene un atributo del tipo de una interfaz de modelo de vista: ese atributo es el puente. Las subclases concretas implementan el dibujo, una con miniatura y otra solo con texto, y para obtener título o imagen preguntan al modelo.\n\nLa otra jerarquía parte de esa interfaz de modelo, que define cómo exponer el título y la imagen. Sus clases concretas, una para vídeo y otra para directo, devuelven cada una los datos propios (el directo puede añadir su número de espectadores). La vista solo conoce la interfaz, nunca una clase concreta: eso es polimorfismo.\n\nAl usarlo, se tiene una lista de contenido y, para cada elemento, se decide en ejecución qué vista construir y se le pasa por constructor el modelo correspondiente. Añadir un nuevo tipo de contenido consiste únicamente en implementar la interfaz del modelo. Añadir un modo oscuro sería otra subclase de la vista. Ninguno de los dos cambios provoca una explosión de clases.",
+      "puntos_clave": [
+        "La vista abstracta guarda una referencia a la interfaz del modelo",
+        "Las vistas concretas deciden cómo dibujar, los modelos qué mostrar",
+        "La vista depende de la interfaz, no de modelos concretos",
+        "La combinación se decide al construir los objetos",
+        "Un nuevo contenido o un nuevo modo no obligan a crear combinaciones"
+      ],
+      "cita_video": {
+        "inicio": "05:34",
+        "url": "https://www.youtube.com/watch?v=6bIHhzqMdgg&t=334s",
+        "que_cuenta": "Recorre una implementación de ejemplo con la clase abstracta de vista, la interfaz del modelo, las clases concretas y el uso combinado."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una lista de elementos donde cada fila se compone de una vista elegida y un modelo elegido, con un esquema de clases al lado que resalta las dos piezas en uso.",
+        "interaccion": "El usuario cambia con selectores la vista y el tipo de contenido de cada fila y ve que se combinan libremente sin clases nuevas.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["patron-bridge", "explosion-de-clases-por-herencia"],
+      "avisos_rigor": []
+    }
+  ]
+}

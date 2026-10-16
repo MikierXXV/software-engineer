@@ -1,0 +1,218 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "A terminal receiving commands and a folder tree whose current node lights up. With pwd, cd and mkdir the focus moves and a folder appears. In the other option, a script with a shebang fails with “permission denied” until chmod +x gives it execute permission.",
+    "resolucion": "The terminal is a conversation with the system: you are always in some directory, and every command acts from there. A script does not run until it has execute permission.",
+    "controles": [
+      {
+        "id": "caso",
+        "etiqueta": "What is tested",
+        "opciones": [
+          {
+            "id": "nav",
+            "etiqueta": "Move and create"
+          },
+          {
+            "id": "script",
+            "etiqueta": "Run a script",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "In the “projects” folder there is a script. Its first line is the shebang: #!/bin/bash, which says which interpreter runs it.",
+                  "activos": [
+                    "script"
+                  ],
+                  "sub": {
+                    "term": "$ cd projects"
+                  },
+                  "estados": {}
+                },
+                {
+                  "texto": "It is run with ./script.sh.",
+                  "mensajes": [
+                    {
+                      "de": "term",
+                      "a": "script",
+                      "etiqueta": "./script.sh"
+                    }
+                  ],
+                  "sub": {
+                    "term": "$ ./script.sh"
+                  }
+                },
+                {
+                  "texto": "“Permission denied”: the file exists, but has no execute permission.",
+                  "estados": {
+                    "script": "error",
+                    "term": "error"
+                  },
+                  "sub": {
+                    "term": "permission denied",
+                    "script": "no x permission"
+                  }
+                },
+                {
+                  "texto": "chmod +x script.sh gives it execute permission.",
+                  "mensajes": [
+                    {
+                      "de": "term",
+                      "a": "script",
+                      "etiqueta": "chmod +x"
+                    }
+                  ],
+                  "sub": {
+                    "term": "$ chmod +x script.sh",
+                    "script": "x permission"
+                  },
+                  "estados": {
+                    "script": "ok"
+                  }
+                },
+                {
+                  "texto": "Now ./script.sh runs with the shebang’s interpreter.",
+                  "mensajes": [
+                    {
+                      "de": "term",
+                      "a": "script",
+                      "etiqueta": "./script.sh"
+                    }
+                  ],
+                  "sub": {
+                    "term": "hello, world!"
+                  },
+                  "estados": {
+                    "script": "ok",
+                    "term": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "term",
+        "x": 14,
+        "y": 50,
+        "etiqueta": "Terminal",
+        "sub": "$ _",
+        "rol": "acento",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "casa",
+        "x": 58,
+        "y": 14,
+        "etiqueta": "~",
+        "sub": "home",
+        "movil": [
+          50,
+          26
+        ]
+      },
+      {
+        "id": "proyectos",
+        "x": 58,
+        "y": 50,
+        "etiqueta": "projects",
+        "movil": [
+          30,
+          48
+        ]
+      },
+      {
+        "id": "docs",
+        "x": 90,
+        "y": 50,
+        "etiqueta": "docs",
+        "oculto": true,
+        "movil": [
+          80,
+          48
+        ]
+      },
+      {
+        "id": "script",
+        "x": 58,
+        "y": 86,
+        "etiqueta": "script.sh",
+        "movil": [
+          30,
+          72
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "term",
+        "a": "casa",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "casa",
+        "a": "proyectos",
+        "tipo": "linea"
+      },
+      {
+        "de": "proyectos",
+        "a": "docs",
+        "tipo": "linea",
+        "oculto": true
+      },
+      {
+        "de": "proyectos",
+        "a": "script",
+        "tipo": "linea"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The terminal starts in the home folder (~). pwd says where you are.",
+        "activos": [
+          "casa"
+        ],
+        "sub": {
+          "term": "$ pwd → ~"
+        }
+      },
+      {
+        "texto": "cd projects enters that folder: the current directory changes and the focus moves down a level.",
+        "activos": [
+          "proyectos"
+        ],
+        "sub": {
+          "term": "$ cd projects"
+        }
+      },
+      {
+        "texto": "mkdir docs creates a new folder inside the current directory.",
+        "muestra": [
+          "docs",
+          "proyectos>docs"
+        ],
+        "activos": [
+          "docs"
+        ],
+        "sub": {
+          "term": "$ mkdir docs"
+        }
+      },
+      {
+        "texto": "cd .. goes up a level: back in the home folder. Every command acts from where you are.",
+        "activos": [
+          "casa"
+        ],
+        "sub": {
+          "term": "$ cd .."
+        }
+      }
+    ]
+  }
+}

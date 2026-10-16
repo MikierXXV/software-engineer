@@ -1,0 +1,201 @@
+{
+  "video": {
+    "id": "PQYeWODU8Lo",
+    "titulo": "¿Estamos haciendo MAL los tests de software?",
+    "url": "https://www.youtube.com/watch?v=PQYeWODU8Lo",
+    "canal": "BettaTech"
+  },
+  "familia": "proceso",
+  "conceptos": [
+    {
+      "id": "testear-lo-que-puede-romperse",
+      "titulo": "Testear para que no se rompa, no solo para comprobar que funciona",
+      "resumen": "Las pruebas sirven de red de seguridad ante cambios futuros. Conviene cubrir primero los fallos posibles y dejar el flujo ideal, el camino feliz, para el final.",
+      "desarrollo": "Una idea muy extendida es escribir primero el código y luego las pruebas para confirmar que funciona. El autor propone invertir el enfoque: usar las pruebas para asegurarse de que no se rompe. Piensa en una tienda en línea. El camino feliz es que el usuario elige un producto, lo añade al carrito y paga. Pero a lo largo de ese camino hay muchos puntos de fallo: que se añada otro producto distinto, que el carrito muestre una cantidad errónea, que se cobre un precio diferente del que mostraba la pantalla.\n\nEsos errores son los que merecen una prueba. Comprobar que la compra funciona es lo mínimo; lo valioso es verificar que cada cosa que podría salir mal no sale mal. Así las pruebas reducen la incertidumbre: cuando cambias algo dentro de seis meses, sabrás si has roto alguna de esas garantías. Es como un airbag.\n\nEn la práctica, se recomienda dedicar tiempo a decidir qué merece prueba, abordar primero los escenarios que fallan y reservar el flujo ideal para la última etapa, porque es el más sencillo de cubrir. El código de pruebas no es de segunda: requiere diseño y mantenimiento como el de producción. Y esto cobra más peso con asistentes de programación, porque las pruebas son el contrato con el que se verifica lo que genera la inteligencia artificial, aunque las escriba ella misma, las debe diseñar y revisar una persona.",
+      "puntos_clave": [
+        "El testing detecta errores antes de que los vean los usuarios",
+        "Probar solo el camino feliz deja sin cubrir los fallos posibles",
+        "Las pruebas reducen la incertidumbre ante futuros cambios",
+        "Empezar por los casos erróneos y terminar con el feliz",
+        "El código de pruebas necesita diseño y cuidado",
+        "Con IA, las pruebas son el contrato que verifica lo generado"
+      ],
+      "cita_video": {
+        "inicio": "01:01",
+        "url": "https://www.youtube.com/watch?v=PQYeWODU8Lo&t=61s",
+        "que_cuenta": "Define el camino feliz con el ejemplo del carrito de compra y explica por qué hay que probar los fallos posibles."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un flujo de compra con puntos de fallo marcados en cada paso (producto equivocado, cantidad errónea, precio distinto).",
+        "interaccion": "El usuario activa una prueba por cada punto de fallo y, al introducir un cambio defectuoso en el código, ve cuál prueba lo detecta y cuál no existe.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "tipos-de-test-unitario-integracion-y-e2e",
+        "trampa-del-coverage"
+      ],
+      "avisos_rigor": [
+        "«Escribir primero el código y luego los tests» es una crítica a una práctica habitual, no un estudio; el autor no menciona el desarrollo guiado por pruebas como alternativa."
+      ]
+    },
+    {
+      "id": "tipos-de-test-unitario-integracion-y-e2e",
+      "titulo": "Tipos de prueba: unitarias, de integración y de extremo a extremo",
+      "resumen": "Las pruebas automáticas sustituyen a la comprobación manual y se clasifican según qué parte del sistema ejercitan: una función, varias piezas juntas o la aplicación completa.",
+      "desarrollo": "La prueba manual es lo primero que todos hacemos: abrir el navegador y comprobar a mano. No escala, porque cada cambio obliga a repetir comprobaciones antiguas, y consume tiempo que una máquina podría ahorrar. Las pruebas automáticas convierten esos pasos en un programa que se ejecuta solo.\n\nSegún el alcance se distinguen tres niveles. Las unitarias verifican una unidad de trabajo, normalmente una función: si a una suma le entregas uno y dos, debe devolver tres. Están muy pegadas al código y son rápidas. Las de integración comprueban que varias piezas colaboran bien, por ejemplo una función que consulta una base de datos, llama a una web o lee un fichero. Las de extremo a extremo levantan la aplicación y un navegador y actúan como un usuario real, haciendo clic en botones.\n\nCada lenguaje tiene sus herramientas: en JavaScript o TypeScript existen bibliotecas de pruebas conocidas, en Python otras, y para extremo a extremo se usan programas que controlan el navegador. Lo importante es entender que cada tipo apunta a una capa diferente y que no se sustituyen entre sí.",
+      "puntos_clave": [
+        "La prueba manual no escala y gasta tiempo humano",
+        "Unitaria: una función o unidad de trabajo, rápida",
+        "Integración: varias piezas o sistemas externos trabajando juntos",
+        "Extremo a extremo: simula a un usuario con un navegador real",
+        "Las herramientas dependen del lenguaje"
+      ],
+      "cita_video": {
+        "inicio": "02:34",
+        "url": "https://www.youtube.com/watch?v=PQYeWODU8Lo&t=154s",
+        "que_cuenta": "Hace el mapa de los tipos de prueba, desde la manual hasta las automáticas de tres niveles."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres círculos concéntricos: función, módulo con sus dependencias y aplicación completa con navegador, cada uno señalando qué abarca la prueba.",
+        "interaccion": "El usuario selecciona un tipo de prueba y ve resaltado el alcance, junto con un indicador de velocidad y de qué errores detecta.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "mocks-frente-a-contenedores-reales",
+        "piramide-de-testing",
+        "testear-lo-que-puede-romperse"
+      ],
+      "avisos_rigor": [
+        "La definición de «unitaria» como una función es una simplificación; hay escuelas que la entienden como un comportamiento o un módulo."
+      ]
+    },
+    {
+      "id": "mocks-frente-a-contenedores-reales",
+      "titulo": "Mocks frente a dependencias reales en contenedores",
+      "resumen": "Un mock simula un sistema externo, como una base de datos, para probar sin él. Una alternativa es levantar la dependencia real y vacía durante la prueba.",
+      "desarrollo": "Para probar una función que lee usuarios de una base de datos sin tener la base a mano, se sustituye esa base por una falsa que devuelve datos controlados. Esa pieza simulada se llama mock y suele construirse aprovechando polimorfismo: tanto la real como la falsa cumplen la misma interfaz y el código no distingue cuál está usando. Es una práctica muy extendida porque evita montar infraestructura.\n\nEl autor prefiere otra vía. Con contenedores, la propia prueba arranca la base de datos o el servicio necesario, vacío, lo rellena con lo que requiere y lo desecha. Hay herramientas pensadas para esto, como una biblioteca de contenedores para pruebas. La razón de fondo es que mantener una simulación obliga a actualizarla cada vez que cambia lo simulado, y además da una seguridad falsa: la prueba pasa contra algo que quizá se comporta distinto de la base real.\n\nEl precio es la velocidad y algo más de preparación. Si el sistema real tarda en arrancar, las pruebas son más lentas. Elegir entre una u otra vía depende de cuánto pesa la fiabilidad frente a la rapidez en cada proyecto.",
+      "puntos_clave": [
+        "Un mock sustituye un sistema externo por uno falso",
+        "Se suele implementar con una interfaz común (polimorfismo)",
+        "Mantener simulaciones exige actualizarlas cuando cambia lo real",
+        "Alternativa: levantar la dependencia real en un contenedor y vacía",
+        "Probar contra lo real da más confianza pero es más lento"
+      ],
+      "cita_video": {
+        "inicio": "05:43",
+        "url": "https://www.youtube.com/watch?v=PQYeWODU8Lo&t=343s",
+        "que_cuenta": "Explica qué es un mock, cómo se implementa y por qué prefiere pruebas que levantan servicios reales."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una función que habla con un cuadro que puede ser «base falsa» o «base real en contenedor», con los datos de la prueba fluyendo hacia ella.",
+        "interaccion": "El usuario cambia el comportamiento real de la base (por ejemplo, un campo nuevo) y ve que la prueba con mock sigue en verde mientras la que usa la base real falla.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "tipos-de-test-unitario-integracion-y-e2e",
+        "integracion-contra-la-api"
+      ],
+      "avisos_rigor": [
+        "Es una preferencia personal del autor declarada como tal; muchos equipos defienden los mocks por su velocidad y aislamiento.",
+        "El vídeo no cubre el coste en tiempo y recursos de CI al levantar contenedores en cada ejecución."
+      ]
+    },
+    {
+      "id": "piramide-de-testing",
+      "titulo": "La pirámide de testing",
+      "resumen": "Modelo que recomienda muchas pruebas unitarias en la base, menos de integración en medio y muy pocas de extremo a extremo arriba, según su coste y velocidad.",
+      "desarrollo": "La lógica es de coste. Las pruebas unitarias son baratas y rápidas, así que deben ser la mayoría. Las de integración ya necesitan simulaciones o incluso bases de datos, son más caras y lentas, y por eso se escriben menos. En la cima están las de extremo a extremo, que arrancan un navegador y simulan a una persona: son las más lentas y por tanto las menos numerosas.\n\nVisualmente es una pirámide con una base ancha de unitarias. Sirve como guía para no acabar con una suite lenta que nadie quiere ejecutar. No es una ley, sino una heurística: la proporción exacta depende del sistema. Un exceso de pruebas de extremo a extremo hace que tardar minutos u horas en ejecutarlas sea habitual, y eso desincentiva ejecutarlas a menudo.\n\nEl autor, sin embargo, cuestiona que haya que seguirla a rajatabla. A partir de su experiencia, defiende que el valor de una prueba depende también de su estabilidad frente a cambios internos, y eso no siempre coincide con ser unitaria.",
+      "puntos_clave": [
+        "Base: muchas unitarias, baratas y rápidas",
+        "Medio: menos de integración, más lentas",
+        "Cima: pocas de extremo a extremo, las más lentas",
+        "Es una heurística de coste, no una regla fija",
+        "El autor la matiza según la estabilidad de las pruebas"
+      ],
+      "cita_video": {
+        "inicio": "07:14",
+        "url": "https://www.youtube.com/watch?v=PQYeWODU8Lo&t=434s",
+        "que_cuenta": "Describe los tres niveles de la pirámide con su coste y adelanta que la aplicaría con matices."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una pirámide de tres niveles con barras de tiempo de ejecución por nivel.",
+        "interaccion": "El usuario reparte cien pruebas entre los niveles con deslizadores y ve el tiempo total de la suite y la cobertura de riesgos que obtiene.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "tipos-de-test-unitario-integracion-y-e2e",
+        "integracion-contra-la-api"
+      ],
+      "avisos_rigor": [
+        "La pirámide es una guía popular con críticas conocidas; hay alternativas como el «trofeo» de pruebas que dan más peso a la integración, y el vídeo no las nombra."
+      ]
+    },
+    {
+      "id": "integracion-contra-la-api",
+      "titulo": "Pruebas de integración contra la API para poder refactorizar",
+      "resumen": "Probar el sistema desde fuera, llamando a los endpoints como un cliente, da pruebas estables que sobreviven a cambios internos.",
+      "desarrollo": "Las pruebas unitarias están muy acopladas a la estructura interna. Si tienes una clase con funciones de suma, resta y multiplicación, y una refactorización elimina la suma, hay que reescribir las pruebas. Muchas de ellas no aportan seguridad real, porque lo que le importa al cliente de la API no es cómo está organizada por dentro.\n\nLa alternativa del autor es probar a nivel de endpoint. Una prueba crea un usuario llamando a la API y comprueba el resultado llamando a otra ruta de consulta, siempre actuando como cliente. Así se puede cambiar el número de controladores, los eventos internos o toda la arquitectura sin tocar la prueba. Si algo se rompe por dentro, la prueba lo detecta. El conjunto de pruebas queda más pequeño, más estable y centrado en lo que no puede fallar.\n\nCombinadas con dependencias reales en contenedores, estas pruebas dan resultados más fieles a producción. Es una opinión basada en años de experiencia en empresas grandes, y el propio autor reconoce que va en contra de la ortodoxia. Aun así, ilustra una idea útil: valorar las pruebas por su capacidad de proteger el comportamiento visible, no por su cantidad.",
+      "puntos_clave": [
+        "Las pruebas unitarias dependen de la estructura interna",
+        "Probar contra el endpoint trata al sistema como una caja negra",
+        "Se puede refactorizar sin reescribir las pruebas",
+        "Pocas pruebas estables, centradas en lo que no debe romperse",
+        "Funciona mejor con servicios reales que con simulaciones"
+      ],
+      "cita_video": {
+        "inicio": "08:45",
+        "url": "https://www.youtube.com/watch?v=PQYeWODU8Lo&t=525s",
+        "que_cuenta": "Defiende su preferencia por pruebas de integración sobre la API frente a las unitarias, con un ejemplo de crear y consultar un usuario."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una API como caja con endpoints visibles y una estructura interna oculta que cambia, con pruebas que solo tocan los endpoints.",
+        "interaccion": "El usuario refactoriza el interior de la caja (cambia clases) y ve cuántas pruebas unitarias se rompen frente a cuántas pruebas de endpoint siguen funcionando.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "piramide-de-testing",
+        "mocks-frente-a-contenedores-reales"
+      ],
+      "avisos_rigor": [
+        "Se declara una opinión personal basada en años de experiencia; no se aportan datos que comparen mantenimiento de ambos enfoques.",
+        "Funciona bien en APIs; en bibliotecas o código sin interfaz externa clara puede no ser aplicable."
+      ]
+    },
+    {
+      "id": "trampa-del-coverage",
+      "titulo": "La trampa de la cobertura de código",
+      "resumen": "La cobertura mide qué líneas ejecutan las pruebas, no si comprueban lo correcto. Un cien por cien puede coexistir con errores.",
+      "desarrollo": "La cobertura se calcula ejecutando las pruebas y registrando por qué líneas pasa la ejecución. Parece una excelente métrica: si todo el código se ejecuta en alguna prueba, estará testeado. Pero ejecutar no es verificar.\n\nImagina una función de suma que debería devolver la suma de dos números, pero está mal implementada y siempre devuelve tres. Escribes una prueba que le pasa uno y dos y espera tres. La prueba pasa y la función entera está cubierta al cien por cien, aunque el código sea incorrecto. Es un caso mínimo, pero muestra que el porcentaje no dice si las pruebas son buenas.\n\nPor eso conviene tratar la cobertura como una pista, nunca como un objetivo. Es preferible un setenta u ochenta por ciento con pruebas bien pensadas que un cien con pruebas vacías. El riesgo es mayor ahora que generar muchas pruebas con IA es barato: se pueden producir cientos que suben el porcentaje sin comprobar nada relevante. El tiempo se invierte mejor diseñando qué probar.",
+      "puntos_clave": [
+        "Cobertura = líneas que se ejecutan durante las pruebas",
+        "Ejecutar una línea no significa comprobar su resultado",
+        "Una función errónea puede tener cobertura total y prueba en verde",
+        "Mejor menos cobertura con buenas pruebas que cobertura total vacía",
+        "La IA abarata generar pruebas, no asegura que sean pertinentes"
+      ],
+      "cita_video": {
+        "inicio": "11:52",
+        "url": "https://www.youtube.com/watch?v=PQYeWODU8Lo&t=712s",
+        "que_cuenta": "Explica qué mide la cobertura y la desmonta con el ejemplo de una suma que siempre devuelve tres."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un fragmento de código con sus líneas coloreadas según se ejecuten, junto a la prueba y un medidor de cobertura.",
+        "interaccion": "El usuario cambia la implementación de la función por una errónea y cambia el valor esperado de la prueba; ve cómo la cobertura permanece al cien por cien mientras el resultado correcto desaparece.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "testear-lo-que-puede-romperse"
+      ],
+      "avisos_rigor": [
+        "La cobertura de líneas es solo una de las métricas; existen otras (ramas, mutaciones) que atenúan este problema y que el vídeo no menciona.",
+        "Las cifras de setenta y ochenta por ciento se dan como ejemplo, no como umbral recomendado."
+      ]
+    }
+  ]
+}

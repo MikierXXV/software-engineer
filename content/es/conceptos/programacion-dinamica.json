@@ -1,0 +1,161 @@
+{
+  "id": "programacion-dinamica",
+  "familia_id": "fundamentos-cs",
+  "orden": 11,
+  "simbolo": "DP",
+  "titulo": "Programación dinámica y memoización",
+  "sinonimos": [
+    "dynamic programming",
+    "memoización",
+    "memoization",
+    "bottom-up",
+    "top-down",
+    "fibonacci",
+    "subproblemas repetidos",
+    "tabulación"
+  ],
+  "resumen": "La programación dinámica evita recalcular subproblemas repetidos guardando sus resultados: memoizar es una caché que recorre el problema de arriba abajo, y la versión ascendente rellena una tabla desde los casos base con un bucle. Pasa de coste exponencial a lineal, y esta última no desborda la pila.",
+  "idea": "Si una solución se compone de subproblemas que se repiten, guarda sus resultados: la recursión exponencial pasa a coste lineal.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "La libreta de resultados",
+        "texto": "Antes de calcular algo, miras en tu libreta: si ya está apuntado, lo lees; si no, lo calculas **y lo apuntas**. Así nunca haces dos veces el mismo cálculo.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Fibonacci, casi palabra por palabra",
+      "texto": "`fib(n) = fib(n−1) + fib(n−2)`, con dos casos base porque cada llamada necesita dos valores previos. Es clara y es un desastre."
+    },
+    {
+      "titulo": "El trabajo se repite",
+      "texto": "Para fib(4) hacen falta fib(3) y fib(2), pero fib(3) vuelve a pedir fib(2): el árbol de llamadas se ramifica en dos en cada nivel y pedir el término cincuenta parece bloquear el programa."
+    },
+    {
+      "titulo": "Memoización: de arriba abajo",
+      "texto": "Se consulta un array compartido antes de calcular; si ya está, se devuelve, y si no, se calcula y se guarda. Cada valor se calcula una vez: coste **lineal**."
+    },
+    {
+      "titulo": "Ascendente: de abajo arriba",
+      "texto": "Se parte de los casos base ya colocados y un bucle suma los dos anteriores. Sin recursión, sin llamadas y **sin riesgo de pila**."
+    },
+    {
+      "titulo": "Más parámetros, más dimensiones",
+      "texto": "Con un solo parámetro basta un array; si la función depende de dos, una matriz; con más, estructuras de más dimensiones. La lógica es la misma."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Fibonacci de tres formas",
+    "lenguaje": "ts",
+    "intro": "La misma lógica en tres versiones: exponencial con la recursión simple, lineal con riesgo de pila con la memoizada, y lineal sin riesgo con la ascendente.",
+    "variantes": [
+      {
+        "etiqueta": "Recursión simple",
+        "codigo": "function fib(n: number): number {\n  if (n < 2) return n                // casos base: fib(0) = 0, fib(1) = 1\n  return fib(n - 1) + fib(n - 2)     // cada llamada actúa como si fuera la primera\n}\n\nconsole.log(fib(10))   // 55",
+        "nota": "Calcula una y otra vez los mismos subproblemas: el coste es **exponencial**."
+      },
+      {
+        "etiqueta": "Memoización",
+        "codigo": "function fibMemo(n: number, memoria: number[] = []): number {\n  if (n < 2) return n\n  if (memoria[n] !== undefined) return memoria[n]          // ya calculado: se lee\n  memoria[n] = fibMemo(n - 1, memoria) + fibMemo(n - 2, memoria)\n  return memoria[n]                                        // se guarda antes de devolver\n}\n\nconsole.log(fibMemo(50))",
+        "nota": "Coste **lineal**, pero sigue siendo recursiva: con un término enorme se agota la pila."
+      },
+      {
+        "etiqueta": "Ascendente",
+        "codigo": "function fibTabla(n: number): number {\n  const tabla: number[] = [0, 1]          // los casos base, ya colocados\n  for (let i = 2; i <= n; i++) {\n    tabla[i] = tabla[i - 1] + tabla[i - 2]\n  }\n  return tabla[n]\n}\n\nconsole.log(fibTabla(50))",
+        "nota": "Coste **lineal**, sin llamadas y sin riesgo de pila. El condicional del caso base desaparece."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: las líneas son de este sitio, no del vídeo. Siguen las tres versiones que describe la fuente."
+  },
+  "error_tipico": {
+    "titulo": "Culpar a la recursión",
+    "texto": "El problema no es la recursión, sino que cada llamada **no recuerda nada**. Y la memoizada sigue siendo recursiva: al pedir un término enorme se agota la pila de llamadas aunque el algoritmo sea rápido."
+  },
+  "cuando": {
+    "si": [
+      "La solución se compone de **subproblemas que se repiten**.",
+      "Quieres pasar de coste exponencial a **lineal** guardando resultados.",
+      "El tamaño puede agotar la pila: usa la versión **ascendente**."
+    ],
+    "no": [
+      "**Memoización** con un parámetro enorme: sigue siendo recursiva y puede agotar la pila."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Cuánto crece el coste de verdad",
+      "texto": "El número de llamadas del Fibonacci ingenuo crece cerca de un 60 % por cada incremento (un factor de unos 1,6, la razón áurea). Suele acotarse como O(2^n), pero eso es solo una cota."
+    },
+    {
+      "titulo": "Ver la repetición",
+      "texto": "Poniendo un mensaje dentro de la función se ve cuántas veces se vuelve a calcular el mismo valor."
+    }
+  ],
+  "puntos_clave": [
+    "La recursión ingenua recalcula los mismos subproblemas: el coste es exponencial",
+    "Memoización: caché compartida que se consulta antes de calcular; coste lineal, de arriba abajo",
+    "Ascendente: se rellena una tabla desde los casos base con un bucle, sin recursión ni riesgo de pila",
+    "Un parámetro implica un array; dos, una matriz",
+    "Señal de uso: soluciones compuestas de subproblemas que se repiten"
+  ],
+  "matices": [
+    "La tabla ascendente solo necesita los dos últimos valores: guardándolos en dos variables, la memoria pasa de lineal a constante.",
+    "El límite de la pila depende del motor y de su configuración: el valor de diez mil que falla en el vídeo no es general."
+  ],
+  "video": {
+    "id": "C240g6_Dsl4",
+    "titulo": "¿En qué consiste REALMENTE la PROGRAMACIÓN DINÁMICA?",
+    "inicio": "01:02",
+    "segundos": 62,
+    "url": "https://www.youtube.com/watch?v=C240g6_Dsl4&t=62s",
+    "que_cuenta": "Muestra con el árbol de llamadas de Fibonacci cómo se repiten cálculos, y después lo comprueba en código con un contador de llamadas.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Introducción"
+      },
+      {
+        "inicio": 170,
+        "titulo": "Hostinger"
+      },
+      {
+        "inicio": 235,
+        "titulo": "Solución Recursiva"
+      },
+      {
+        "inicio": 370,
+        "titulo": "Memoización"
+      },
+      {
+        "inicio": 596,
+        "titulo": "Bottom Up"
+      },
+      {
+        "inicio": 767,
+        "titulo": "Final"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "yX5kR63Dpdw",
+      "titulo": "La MAGIA de la RECURSIVIDAD"
+    }
+  ],
+  "relacionados": [
+    "recursividad",
+    "notacion-asintotica",
+    "cache",
+    "p-vs-np"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "El árbol de llamadas de Fibonacci con los nodos repetidos coloreados y un contador de llamadas totales; la versión memoizada con ramas que se podan al encontrar el valor, y la ascendente como una fila de casillas que se rellena de izquierda a derecha con flechas desde las dos anteriores.",
+    "interaccion": "El usuario elige n y alterna entre ingenua, memoizada y ascendente; compara el número de llamadas y el uso de pila hasta ver el desbordamiento."
+  }
+}

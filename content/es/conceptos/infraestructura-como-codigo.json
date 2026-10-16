@@ -1,0 +1,152 @@
+{
+  "id": "infraestructura-como-codigo",
+  "familia_id": "cloud-devops",
+  "orden": 7,
+  "simbolo": "IaC",
+  "titulo": "Infraestructura como código (Terraform)",
+  "sinonimos": [
+    "infraestructura como código",
+    "infrastructure as code",
+    "IaC",
+    "Terraform",
+    "OpenTofu",
+    "provider",
+    "plan apply destroy",
+    "declarativo",
+    "estado deseado",
+    "entorno efímero"
+  ],
+  "resumen": "La infraestructura como código describe servidores, redes y servicios en ficheros de texto que se versionan, se revisan y se aplican con herramientas, en lugar de crearlos con clics. Con ello los entornos se repiten idénticos y los cambios dejan autoría e historial. Terraform es el ejemplo clásico: declara el estado deseado, muestra un plan de cambios y los aplica tras confirmar.",
+  "idea": "La infraestructura como código describe servidores, redes y servicios en ficheros que se versionan y se aplican con una herramienta, en lugar de crearlos con clics en un panel.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El plano, no la obra a ojo",
+        "texto": "Si el plano de un edificio está escrito y guardado, cualquiera puede levantar **el mismo edificio** otra vez, ver qué cambió entre una versión y otra y quién lo cambió. Montarlo a clics es construir de memoria.",
+        "icono": "fabrica"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Montarlo a mano falla",
+      "texto": "Hay que entrar al panel, crear máquinas, configurarlas y desplegar. Es lento y propenso a descuidos: un puerto sin abrir basta para que dos entornos difieran, y nadie sabe quién cambió qué."
+    },
+    {
+      "titulo": "Se escribe en ficheros",
+      "texto": "Al ser texto, viven en git junto a la aplicación: historial, ramas, revisión en una pull request y vuelta atrás. Replicar un entorno es repetir la misma definición."
+    },
+    {
+      "titulo": "Declaras el resultado",
+      "texto": "Terraform es declarativo: no dices los pasos, sino cómo acaba el sistema, por ejemplo un servidor con cierta CPU y memoria, un disco y una imagen en una región. La herramienta compara con lo que existe y calcula qué hacer."
+    },
+    {
+      "titulo": "Los providers hablan con la nube",
+      "texto": "Terraform no sabe crear nada por sí mismo: esa lógica vive en plugins llamados **providers**, uno por servicio o nube, que usan su API pública. Esa API exige credenciales."
+    },
+    {
+      "titulo": "Init, plan, apply, destroy",
+      "texto": "`terraform init` descarga los providers; `terraform plan` lista lo previsto sin tocar nada; `terraform apply` lo ejecuta tras confirmar; `terraform destroy` elimina todo lo definido."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "El mismo entorno, a mano o como código",
+    "intro": "La infraestructura deja de ser un servidor: back-end, base de datos, quizá réplicas y un entorno de pruebas que debe comportarse como producción.",
+    "columnas": [
+      "A mano",
+      "Como código"
+    ],
+    "filas": [
+      {
+        "criterio": "Repetir un entorno",
+        "valores": [
+          "Una tarde de clics en el panel del proveedor",
+          "Repetir la misma definición"
+        ]
+      },
+      {
+        "criterio": "Quién cambió qué",
+        "valores": [
+          "Nadie lo sabe con certeza",
+          "Historial en git, con autor y fecha"
+        ]
+      },
+      {
+        "criterio": "Ver el cambio antes",
+        "valores": [
+          "Un puerto sin abrir o una opción olvidada pasan inadvertidos",
+          "`terraform plan` lista lo que se va a crear, modificar o eliminar"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Aplicar sin leer el plan, o dejar credenciales en git",
+    "texto": "Un `terraform apply` sin leer el plan puede **borrar un recurso que no era**: revísalo siempre. Y las credenciales van en variables de entorno, no en ficheros que acaban en el repositorio: guardar contraseñas en git es un error de seguridad serio."
+  },
+  "cuando": {
+    "si": [
+      "Necesitas un **entorno de pruebas** que se comporte como producción sin tocar a usuarios reales.",
+      "Quieres entornos efímeros, como un banco de pruebas de carga, que se **levantan con un comando** y se retiran al terminar.",
+      "Quieres cambios en la infraestructura con **autoría, historial y revisión**."
+    ],
+    "no": [
+      "Declarativo e imperativo tienen **compromisos distintos** y el vídeo no los separa.",
+      "Las credenciales **no se escriben** en ficheros que acaban en el repositorio."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Declarativo o imperativo",
+      "texto": "Lo imperativo es escribir los pasos uno a uno, como un script que llama a la API del proveedor. Lo declarativo describe el resultado. Hay herramientas que usan un lenguaje general, como TypeScript o Go, y aun así acaban declarando un estado deseado."
+    },
+    {
+      "titulo": "Encaja con el despliegue continuo",
+      "texto": "El mismo flujo que despliega el programa puede crear el servidor y la base de datos que necesita. Y hasta es posible escribir pruebas sobre la propia infraestructura."
+    },
+    {
+      "titulo": "OpenTofu y la versión del vídeo",
+      "texto": "OpenTofu es una bifurcación de código abierto que mantiene este mismo flujo. El vídeo muestra Terraform 0.12: la sintaxis ha cambiado, pero el concepto sigue igual."
+    }
+  ],
+  "puntos_clave": [
+    "Se describe la infraestructura en ficheros, no con clics manuales",
+    "Al versionarla en git hay autoría, historial, revisión y vuelta atrás",
+    "Reduce errores humanos y diferencias entre entornos, y hace repetibles los de prueba",
+    "Declarativo: se describe el resultado y la herramienta calcula los pasos",
+    "Los providers traducen la configuración a llamadas a la API de cada proveedor",
+    "El ciclo es init, plan, apply y destroy, y las credenciales no van en el repositorio"
+  ],
+  "matices": [
+    "Terraform guarda un fichero de estado con lo que ha creado. Suele contener datos sensibles, y en equipo se guarda en un almacén remoto con bloqueo, no en git.",
+    "OpenTofu nació en 2023, cuando Terraform cambió a una licencia que ya no es de código abierto."
+  ],
+  "video": {
+    "id": "PnjZcRvEo0o",
+    "titulo": "EVITA volverte LOCO gestionando SERVIDORES 🤯 | Infraestructura como código",
+    "inicio": "00:30",
+    "segundos": 30,
+    "url": "https://www.youtube.com/watch?v=PnjZcRvEo0o&t=30s",
+    "que_cuenta": "Explica por qué crece la complejidad de la infraestructura y qué problemas trae gestionarla a mano."
+  },
+  "tambien_en": [
+    {
+      "id": "UTNbLoZCOgM",
+      "titulo": "Todo lo que necesitas saber de DevOps en 20 minutos"
+    }
+  ],
+  "relacionados": [
+    "devops-y-ci-cd",
+    "contenedores-docker",
+    "git-ramas-y-merge",
+    "nube-regiones-y-responsabilidad-compartida"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un fichero de descripción a la izquierda que, al aplicarse, hace aparecer cajas de servidor y de base de datos en un diagrama de entorno a la derecha. Debajo, una línea de tiempo con tres estados: plan como vista previa, apply cuando los recursos aparecen y destroy cuando desaparecen.",
+    "interaccion": "El usuario edita el fichero (sube la memoria, añade un tercer servidor) y ve el plan con lo que cambiaría antes de aplicar; lanza destroy y comprueba que el entorno efímero desaparece; compara con el camino manual, donde dos entornos acaban distintos."
+  }
+}

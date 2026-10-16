@@ -1,0 +1,161 @@
+{
+  "id": "orquestacion-de-contenedores",
+  "familia_id": "cloud-devops",
+  "orden": 6,
+  "simbolo": "K8",
+  "titulo": "Container orchestration",
+  "sinonimos": [
+    "orchestration",
+    "orquestación",
+    "container orchestrator",
+    "orquestador de contenedores",
+    "Kubernetes",
+    "Docker Swarm",
+    "swarm",
+    "cluster",
+    "clúster",
+    "manager node",
+    "nodo manager",
+    "worker node",
+    "nodo worker",
+    "replicas",
+    "réplicas",
+    "ECS",
+    "Fargate",
+    "stack",
+    "ingress"
+  ],
+  "resumen": "An orchestrator turns several machines into a cluster and takes care of distributing containers among them, keeping the desired number of replicas, exposing them over a private network and balancing the traffic. You declare the state you want in a file and the orchestrator maintains it. Kubernetes is the standard; Swarm and each cloud's managed services offer simpler versions.",
+  "puntos_clave": [
+    "An orchestrator spreads containers among machines and keeps the desired number of replicas",
+    "You declare the state you want and the system works to reach it",
+    "Manager: governs the cluster and keeps its state; worker: runs the containers",
+    "The image must be in a registry so all nodes can download it",
+    "The entry network spreads requests among replicas, but doesn't replace a full balancer",
+    "Managed services scale with a minimum, a maximum and consumption rules"
+  ],
+  "matices": [
+    "Presenting the ingress network's spreading as “free” simplifies: it comes included, but it is basic.",
+    "The commands and the names manager and worker belong to Docker Swarm. Kubernetes uses other terminology —control plane, nodes, pods— and is driven with kubectl and manifest files."
+  ],
+  "video": {
+    "id": "dS8o50otIfo",
+    "titulo": "CONSTRUYE tu PROPIO MICROSERVICIO",
+    "inicio": "08:13",
+    "segundos": 493,
+    "url": "https://www.youtube.com/watch?v=dS8o50otIfo&t=493s",
+    "que_cuenta": "Sets up three servers in the cloud, initializes the swarm on the manager and joins two workers with the token."
+  },
+  "tambien_en": [
+    {
+      "id": "RPEM2Kx5-JE",
+      "titulo": "¿Amazon deja los MICROSERVICIOS?"
+    }
+  ],
+  "relacionados": [
+    "contenedores-docker",
+    "escalado-horizontal-y-balanceo",
+    "monolito-y-microservicios",
+    "infraestructura-como-codigo"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Three servers drawn as boxes, one marked as manager with a leader crown and two workers, joined by arrows with a token. Below, a client sending requests to the cluster and three replicas on different nodes; each request lights up toward the replica that serves it.",
+    "interaccion": "The user shuts down a worker and sees how the orchestrator relaunches its replicas on another node; raises the number of replicas from 3 to 6 or turns on a load-based scaling rule and watches how the traffic is distributed."
+  },
+  "idea": "An orchestrator turns several machines into a cluster: you declare how many replicas you want and it spreads them, replaces them if they fall and balances traffic across them.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The thermostat",
+        "texto": "You don't tell it when to switch the heating on: you set **21 °C** and it works continuously so the room matches that number. An orchestrator does the same with your containers: it compares what exists with what you asked for and corrects.",
+        "icono": "bucle"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "From one to dozens",
+      "texto": "With one container `docker run` is enough. With dozens across several servers someone must decide where each runs, launch another if one dies and spread the requests: that is the **orchestrator**'s job."
+    },
+    {
+      "titulo": "You declare the state you want",
+      "texto": "You write what you want, say three replicas of this image listening on this port, and the system works continuously so reality matches the description."
+    },
+    {
+      "titulo": "Managers and workers",
+      "texto": "In Docker Swarm the **manager** nodes govern the cluster and keep its state (one is the leader); the **worker** nodes run the tasks. `docker swarm init --advertise-addr <ip>` creates the manager."
+    },
+    {
+      "titulo": "Workers join",
+      "texto": "That command prints the order with a token so other machines can join; `docker swarm join-token worker` shows it again. `docker node ls` shows who is part of it and who is the leader."
+    },
+    {
+      "titulo": "Deployed from a YAML file",
+      "texto": "Each service states its image, ports and replicas. `docker stack deploy -c file.yml name` creates a private network and spreads the replicas; `docker service ls` shows how they start."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Three orchestrators, the same goal",
+    "intro": "They all aim to grow and shrink with the load without manual intervention. What changes is how you declare things and how hard it is to learn.",
+    "columnas": [
+      "Docker Swarm",
+      "Amazon ECS",
+      "Kubernetes"
+    ],
+    "filas": [
+      {
+        "criterio": "How it's declared",
+        "valores": [
+          "A YAML close to Compose: image, ports and replicas of each service",
+          "You hand over an image and set a minimum and a maximum number of copies",
+          "With its own concepts, such as Deployment and Service"
+        ]
+      },
+      {
+        "criterio": "How it grows",
+        "valores": [
+          "The ingress network accepts the request on any node and forwards it to a replica",
+          "Rules on CPU or memory use: when a replica saturates, another is launched",
+          "A Service spreads traffic across replicas and a horizontal autoscaler adds or removes them based on usage"
+        ]
+      },
+      {
+        "criterio": "What to know",
+        "valores": [
+          "Used as a teaching example because it is close to Compose",
+          "Useful for long processes that keep data in memory: each replica serves a whole task",
+          "Steeper learning curve; it has become the standard"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Mistaking the entry spread for a full load balancer",
+    "texto": "The ingress network spreads requests across replicas with very little configuration, but it is a **basic spread**: it doesn't replace a load balancer with advanced health checks and, with little traffic, it can look uneven."
+  },
+  "cuando": {
+    "si": [
+      "You have **dozens** of containers spread over several servers.",
+      "You want the system to **launch another replica** when one dies.",
+      "You want to grow and shrink with the load without manual intervention."
+    ],
+    "no": [
+      "A **single manager** is a point of failure: production uses several.",
+      "The image must be **in a registry first**: every node has to be able to download it."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "A managed service with a serverless function",
+      "texto": "In Amazon ECS it can be combined with a serverless function that decides which replica each task goes to. It suits long processes that keep data in memory."
+    },
+    {
+      "titulo": "Why Swarm in a course",
+      "texto": "Swarm lets you see the structure clearly: a set of servers treated as one platform with two roles. Kubernetes is today the dominant option."
+    }
+  ]
+}

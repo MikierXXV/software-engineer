@@ -1,0 +1,109 @@
+{
+  "simbolo": "Fa",
+  "sinonimos": [
+    "factory",
+    "factory method",
+    "abstract factory",
+    "fábrica",
+    "factoría",
+    "método de fabricación",
+    "patrón creacional",
+    "creación de objetos",
+    "familias de objetos"
+  ],
+  "resumen": "Factory concentra en un solo lugar la decisión de qué clase concreta instanciar, de modo que el cliente solo conoce una abstracción; Abstract Factory va más allá y crea familias de objetos relacionados que deben ir juntos. Cambiar de variante o de familia es cambiar de factoría, sin tocar el resto.",
+  "desarrollo": "Si programas contra interfaces, tarde o temprano alguien tiene que escribir el new de una clase real; si vive en el código principal, la dependencia con la clase concreta vuelve por la puerta de atrás. Un videojuego lo ilustra: los enemigos heredan de una clase abstracta Entidad y aparecen al azar, así que una función elige con números aleatorios qué constructor invocar. Funciona hasta que algunos jugadores piden más dificultad; modificar la función cambiaría la experiencia de todos. Hace falta poder tener varias estrategias de creación y elegir cuál usar, encapsulando esa lógica. Eso es Factory: una abstracción de factoría con un único método de creación —crear enemigo— y varias implementaciones, una aleatoria, otra que solo da los difíciles, otra que siempre da bombas. El cliente nunca invoca constructores concretos, pide un enemigo a la factoría que se le haya entregado y la trata por su interfaz. Estructura formal: producto abstracto, productos concretos, creador abstracto y creadores concretos.\n\nAñadir un cuarto tipo —bicicletas en una app de logística con coches, motos y camiones— es escribir un producto y una fábrica, sin tocar lo que ya funciona. Como todo pasa por interfaces, las factorías además pueden recibir parámetros, porcentajes definidos por el diseñador o un nivel mínimo, y se obtienen muchas variantes sin lógica nueva en el resto del código. Es la D de SOLID puesta en práctica: depender de abstracciones. El coste es más clases e indirección, y no compensa cuando la creación es simple.\n\nAbstract Factory resuelve un problema distinto: no crear un objeto, sino familias de objetos que deben ir juntos. En un editor de niveles de plataformas, bloques y monedas pueden dibujarse con el estilo de una consola clásica o de una moderna. Con factorías sueltas cada elemento exige otra clase y nada impide pedir una moneda moderna en un nivel clásico. La factoría abstracta declara un método de creación por cada tipo de producto de la familia, y cada factoría concreta los implementa devolviendo siempre su estilo; el cliente trabaja con abstracciones —moneda, bloque— y no sabe cuál recibe. Cambiar de familia es entregar otra factoría; sirve para interfaces por plataforma, o un tema claro y otro oscuro. Añadir una familia es fácil; añadir un tipo de producto obliga a tocar todas las factorías. Regla práctica: con una sola pieza variable basta Factory, y con un conjunto de piezas relacionadas, Abstract Factory.",
+  "idea": "Factory concentra en un solo sitio la decisión de qué clase instanciar; Abstract Factory crea familias de objetos que deben ir juntos.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El mostrador de una cafetería",
+        "texto": "Pides «un café» y te lo sirven sin que veas qué cafetera usan; en otra cafetería pides igual y te dan el suyo. Si pides «el desayuno», todo llega **de la misma casa**: eso ya es Abstract Factory.",
+        "icono": "tienda"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "El new se cuela",
+      "texto": "Si programas contra interfaces, tarde o temprano alguien tiene que escribir el `new` de una clase real. Si vive en el código principal, la dependencia con la clase concreta vuelve por la puerta de atrás."
+    },
+    {
+      "titulo": "Un ejemplo: enemigos al azar",
+      "texto": "Los enemigos heredan de una clase abstracta Entidad y una función elige con números aleatorios qué constructor invocar. Funciona hasta que algunos jugadores piden más dificultad: modificarla cambiaría la experiencia de todos."
+    },
+    {
+      "titulo": "Factory: varias formas de crear",
+      "texto": "Una abstracción de factoría con un único método de creación y varias implementaciones: una aleatoria, otra que solo da los difíciles, otra que siempre da bombas."
+    },
+    {
+      "titulo": "El cliente pide, no construye",
+      "texto": "Nunca invoca constructores concretos: pide un enemigo a la factoría que se le haya entregado y la trata por su interfaz. Estructura: producto abstracto, productos concretos, creador abstracto y creadores concretos."
+    },
+    {
+      "titulo": "Abstract Factory: familias",
+      "texto": "No crea un objeto sino **familias de objetos que deben ir juntos**: un método de creación por cada tipo de producto, y cada factoría concreta devuelve siempre su estilo. Cambiar de familia es entregar otra factoría."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "De elegir un enemigo a elegir un estilo entero",
+    "intro": "La primera variante crea **un** objeto con varias estrategias de creación; la segunda, **una familia** coherente (bloques y monedas del mismo estilo).",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Factory",
+        "codigo": "abstract class Entidad { abstract atacar(): string }\nclass Esbirro extends Entidad { atacar() { return \"el esbirro araña\" } }\nclass Ogro extends Entidad { atacar() { return \"el ogro golpea\" } }\nclass Bomba extends Entidad { atacar() { return \"la bomba explota\" } }\n\ninterface FactoriaDeEnemigos {                     // un único método de creación\n  crearEnemigo(): Entidad\n}\n\nclass FactoriaAleatoria implements FactoriaDeEnemigos {\n  crearEnemigo(): Entidad {\n    const azar = Math.random()\n    return azar < 0.5 ? new Esbirro() : azar < 0.8 ? new Ogro() : new Bomba()\n  }\n}\nclass FactoriaDificil implements FactoriaDeEnemigos {      // solo los difíciles\n  crearEnemigo(): Entidad { return new Ogro() }\n}\nclass FactoriaDeBombas implements FactoriaDeEnemigos {     // siempre bombas\n  crearEnemigo(): Entidad { return new Bomba() }\n}\nclass FactoriaConProbabilidad implements FactoriaDeEnemigos {   // parametrizable\n  constructor(private probabilidadOgro: number) {}\n  crearEnemigo(): Entidad {\n    return Math.random() < this.probabilidadOgro ? new Ogro() : new Esbirro()\n  }\n}\n\nfunction jugar(factoria: FactoriaDeEnemigos) {     // el cliente no ve ningún constructor\n  console.log(factoria.crearEnemigo().atacar())\n}\njugar(new FactoriaDificil())",
+        "nota": "Las factorías pueden recibir **parámetros** (un porcentaje, un nivel mínimo) y dar muchas variantes sin lógica nueva en el resto del código."
+      },
+      {
+        "etiqueta": "Abstract Factory",
+        "codigo": "interface Bloque { dibujar(): string }\ninterface Moneda { dibujar(): string }\n\ninterface FactoriaDeEstilo {                       // un método por cada producto de la familia\n  crearBloque(): Bloque\n  crearMoneda(): Moneda\n}\n\nclass BloqueClasico implements Bloque { dibujar() { return \"bloque de 8 bits\" } }\nclass MonedaClasica implements Moneda { dibujar() { return \"moneda de 8 bits\" } }\nclass BloqueModerno implements Bloque { dibujar() { return \"bloque con sombras\" } }\nclass MonedaModerna implements Moneda { dibujar() { return \"moneda con brillo\" } }\n\nclass FactoriaClasica implements FactoriaDeEstilo {\n  crearBloque() { return new BloqueClasico() }\n  crearMoneda() { return new MonedaClasica() }\n}\nclass FactoriaModerna implements FactoriaDeEstilo {\n  crearBloque() { return new BloqueModerno() }\n  crearMoneda() { return new MonedaModerna() }\n}\n\nfunction construirNivel(estilo: FactoriaDeEstilo) {   // cambiar de familia = otra factoría\n  console.log(estilo.crearBloque().dibujar(), \"+\", estilo.crearMoneda().dibujar())\n}\nconstruirNivel(new FactoriaClasica())",
+        "nota": "Nada permite pedir una moneda moderna en un nivel clásico: cada factoría devuelve **siempre su estilo**."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue los ejemplos de la fuente (enemigos al azar, bloques y monedas de dos estilos), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Factorías sueltas donde hay una familia",
+    "texto": "Con factorías sueltas, cada elemento exige otra clase y **nada impide mezclar estilos**: una moneda moderna en un nivel clásico. Pruébalo en la máquina: alterna entre «Factory» y «Abstract Factory» y compara qué piezas cambian juntas."
+  },
+  "cuando": {
+    "si": [
+      "Quieres que el cliente dependa de la **abstracción**, no de las subclases: la D de SOLID.",
+      "Necesitas **varias formas de crear** y elegir cuál usar sin tocar el resto.",
+      "Una pieza variable pide Factory; un **conjunto de piezas** que cambian a la vez, Abstract Factory.",
+      "Interfaces por plataforma, o un tema claro y otro oscuro."
+    ],
+    "no": [
+      "La creación es **simple**: más clases e indirección no compensan.",
+      "En Abstract Factory, **añadir un tipo de producto** obliga a tocar todas las factorías."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Añadir una variante es fácil",
+      "texto": "Un cuarto tipo —bicicletas en una app de logística con coches, motos y camiones— es escribir un producto y una fábrica, sin tocar lo que ya funciona."
+    }
+  ],
+  "puntos_clave": [
+    "Factory concentra la elección de la clase concreta para que añadir o quitar variantes toque pocos ficheros",
+    "Varias factorías comparten una interfaz y son intercambiables; pueden parametrizarse",
+    "El cliente depende de la abstracción, no de las subclases: la D de SOLID",
+    "Abstract Factory crea familias coherentes con un método de creación por producto",
+    "Una pieza variable pide Factory; un conjunto de piezas que cambian a la vez, Abstract Factory"
+  ],
+  "matices": [
+    "Un vídeo llama Factory a lo que en el catálogo clásico se parece más a un Factory Method; la distinción es sutil y no se discute.",
+    "En lenguajes sin tipado estricto, que Abstract Factory evite mezclar familias es una convención más que una garantía.",
+    "Los ejemplos de frameworks multiplataforma son una hipótesis del autor de cómo podrían implementarse, no una descripción de su código."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Tres factorías con el mismo enchufe y una pila de enemigos que produce cada una, con deslizadores para sus parámetros; después dos fábricas de estilo que producen cada una su moneda y su bloque, con el cliente viendo solo las cajas abstractas y una pantalla que se redibuja con otro estilo al cambiar de factoría.",
+    "interaccion": "El usuario enchufa una factoría en el generador, ajusta porcentajes y nivel mínimo, y cambia entre familia clásica y moderna comprobando que no se mezclan piezas."
+  },
+  "omitido": []
+}

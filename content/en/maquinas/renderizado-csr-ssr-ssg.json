@@ -1,0 +1,275 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A browser and a server. With client-side rendering (CSR) the server sends an empty page and the browser builds everything with JavaScript: blank screen until it finishes. With server-side rendering (SSR) the HTML arrives ready-made and then becomes interactive. With static generation (SSG) the HTML was made in advance, at build time, and is served instantly.",
+    "resolucion": "The three strategies decide who builds the HTML and when: in the browser on opening (CSR), on the server at each visit (SSR) or before publishing (SSG). It changes when the page shows and when it responds.",
+    "controles": [
+      {
+        "id": "estrategia",
+        "etiqueta": "Strategy",
+        "opciones": [
+          {
+            "id": "csr",
+            "etiqueta": "CSR"
+          },
+          {
+            "id": "ssr",
+            "etiqueta": "SSR",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "servidor",
+                  "etiqueta": "Server",
+                  "sub": "builds the HTML"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The browser requests the page.",
+                  "mensajes": [
+                    {
+                      "de": "nav",
+                      "a": "servidor",
+                      "etiqueta": "request"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The server works: it fetches the data and builds the complete HTML, on every visit.",
+                  "activos": [
+                    "servidor"
+                  ],
+                  "sub": {
+                    "servidor": "queries and assembles"
+                  }
+                },
+                {
+                  "texto": "The finished HTML arrives and the content shows right away, though it does not respond to clicks yet.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "nav",
+                      "etiqueta": "HTML"
+                    }
+                  ],
+                  "sub": {
+                    "nav": "visible, not yet interactive"
+                  }
+                },
+                {
+                  "texto": "The browser downloads the JavaScript and attaches it to the HTML (hydration).",
+                  "activos": [
+                    "nav"
+                  ],
+                  "sub": {
+                    "nav": "hydrating…"
+                  }
+                },
+                {
+                  "texto": "Now it is interactive. It shows early, but the server works on every request.",
+                  "estados": {
+                    "nav": "ok"
+                  },
+                  "sub": {
+                    "nav": "interactive"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "ssg",
+            "etiqueta": "SSG",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "servidor",
+                  "etiqueta": "CDN",
+                  "sub": "ready-made files"
+                },
+                {
+                  "id": "build",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "build",
+                  "a": "servidor",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Before publishing, at build time, the HTML for each page is generated once.",
+                  "mensajes": [
+                    {
+                      "de": "build",
+                      "a": "servidor",
+                      "etiqueta": "upload"
+                    }
+                  ],
+                  "sub": {
+                    "servidor": "HTML stored"
+                  }
+                },
+                {
+                  "texto": "The browser requests the page.",
+                  "mensajes": [
+                    {
+                      "de": "nav",
+                      "a": "servidor",
+                      "etiqueta": "request"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The CDN returns the file as is, computing nothing: the fastest response.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "nav",
+                      "etiqueta": "HTML"
+                    }
+                  ],
+                  "sub": {
+                    "nav": "visible, not yet interactive"
+                  }
+                },
+                {
+                  "texto": "The JavaScript downloads and the page becomes interactive.",
+                  "estados": {
+                    "nav": "ok"
+                  },
+                  "sub": {
+                    "nav": "interactive"
+                  }
+                },
+                {
+                  "texto": "Ideal for content that does not change per visitor. If the data changes, it has to be rebuilt.",
+                  "activos": [
+                    "build"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "nav",
+        "x": 12,
+        "y": 58,
+        "etiqueta": "Browser",
+        "sub": "blank screen",
+        "rol": "acento",
+        "movil": [
+          50,
+          14
+        ]
+      },
+      {
+        "id": "servidor",
+        "x": 56,
+        "y": 58,
+        "etiqueta": "Server",
+        "sub": "sends an empty page",
+        "movil": [
+          50,
+          52
+        ]
+      },
+      {
+        "id": "build",
+        "x": 56,
+        "y": 12,
+        "etiqueta": "Build",
+        "sub": "generates the pages",
+        "oculto": true,
+        "movil": [
+          50,
+          88
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "nav",
+        "a": "servidor",
+        "tipo": "doble"
+      },
+      {
+        "de": "build",
+        "a": "servidor",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The browser requests the page.",
+        "mensajes": [
+          {
+            "de": "nav",
+            "a": "servidor",
+            "etiqueta": "request"
+          }
+        ]
+      },
+      {
+        "texto": "The server answers almost at once with an empty HTML shell and a large bundle of JavaScript.",
+        "mensajes": [
+          {
+            "de": "servidor",
+            "a": "nav",
+            "etiqueta": "HTML + JS"
+          }
+        ],
+        "sub": {
+          "nav": "still blank"
+        }
+      },
+      {
+        "texto": "The browser works: it downloads and runs the JavaScript. Meanwhile the person sees a blank screen.",
+        "activos": [
+          "nav"
+        ],
+        "sub": {
+          "nav": "running JS…"
+        },
+        "estados": {
+          "nav": "error"
+        }
+      },
+      {
+        "texto": "The JavaScript asks the server for the data and finally paints the page.",
+        "mensajes": [
+          {
+            "de": "nav",
+            "a": "servidor",
+            "etiqueta": "get data"
+          },
+          {
+            "de": "servidor",
+            "a": "nav",
+            "etiqueta": "data"
+          }
+        ],
+        "sub": {
+          "nav": "visible now"
+        }
+      },
+      {
+        "texto": "The page shows and is interactive at once, but late. With a slow network or modest phone, the wait grows.",
+        "estados": {
+          "nav": "ok"
+        },
+        "sub": {
+          "nav": "interactive"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,600 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Five examples, one per principle, each with its before and after. Single responsibility: a class that calculates and formats is split in two. Open/closed: a chain of conditionals over shapes is replaced by a hierarchy. Liskov: a rubber duck that doesn't fly breaks the function that expects flying ducks. Interface segregation: a large interface is split into two small ones. Dependency inversion: the business module stops depending on MySQL and depends on an interface.",
+    "resolucion": "The five principles say the same thing in five ways: separate what changes for different reasons and make dependencies point toward abstractions, so that a change stays in a single place.",
+    "controles": [
+      {
+        "id": "principio",
+        "etiqueta": "Principle",
+        "opciones": [
+          {
+            "id": "s",
+            "etiqueta": "S · Single responsibility",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "informe",
+                  "x": 50,
+                  "y": 50,
+                  "etiqueta": "Report",
+                  "sub": "calculates and formats",
+                  "rol": "acento"
+                },
+                {
+                  "id": "calculo",
+                  "x": 78,
+                  "y": 22,
+                  "etiqueta": "Calculation",
+                  "sub": "totals only",
+                  "oculto": true
+                },
+                {
+                  "id": "formato",
+                  "x": 78,
+                  "y": 78,
+                  "etiqueta": "Formatting",
+                  "sub": "presentation only",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "informe",
+                  "a": "calculo",
+                  "oculto": true,
+                  "etiqueta": "delegates"
+                },
+                {
+                  "de": "informe",
+                  "a": "formato",
+                  "oculto": true,
+                  "etiqueta": "delegates"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A single class does two things: it calculates the totals and formats them.",
+                  "activos": [
+                    "informe"
+                  ]
+                },
+                {
+                  "texto": "If the format changes, you have to open a class that also contains the calculation: risk of breaking it.",
+                  "estados": {
+                    "informe": "error"
+                  }
+                },
+                {
+                  "texto": "It is split: one class calculates and another formats. Each has a single reason to change.",
+                  "muestra": [
+                    "calculo",
+                    "formato",
+                    "informe>calculo",
+                    "informe>formato"
+                  ],
+                  "sub": {
+                    "informe": "only coordinates"
+                  },
+                  "mueve": {
+                    "informe": [
+                      18,
+                      50
+                    ]
+                  }
+                },
+                {
+                  "texto": "Report delegates to both. Changing the format no longer touches the calculation.",
+                  "mensajes": [
+                    {
+                      "de": "informe",
+                      "a": "formato"
+                    }
+                  ],
+                  "activos": [
+                    "formato"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "o",
+            "etiqueta": "O · Open/closed",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "calc",
+                  "x": 14,
+                  "y": 50,
+                  "etiqueta": "Calculator",
+                  "sub": "if circle, if rectangle",
+                  "rol": "acento"
+                },
+                {
+                  "id": "fig",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Shape",
+                  "sub": "interface: area()",
+                  "oculto": true
+                },
+                {
+                  "id": "circ",
+                  "x": 86,
+                  "y": 16,
+                  "etiqueta": "Circle"
+                },
+                {
+                  "id": "rect",
+                  "x": 86,
+                  "y": 50,
+                  "etiqueta": "Rectangle"
+                },
+                {
+                  "id": "tri",
+                  "x": 86,
+                  "y": 84,
+                  "etiqueta": "Triangle",
+                  "sub": "new",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "calc",
+                  "a": "circ",
+                  "tipo": "linea"
+                },
+                {
+                  "de": "calc",
+                  "a": "rect",
+                  "tipo": "linea"
+                },
+                {
+                  "de": "calc",
+                  "a": "fig",
+                  "oculto": true
+                },
+                {
+                  "de": "fig",
+                  "a": "circ",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                },
+                {
+                  "de": "fig",
+                  "a": "rect",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                },
+                {
+                  "de": "fig",
+                  "a": "tri",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The calculator decides with a chain of ifs depending on the type of shape.",
+                  "activos": [
+                    "calc"
+                  ]
+                },
+                {
+                  "texto": "The triangle appears: the calculator, which already worked, has to be modified.",
+                  "muestra": [
+                    "tri"
+                  ],
+                  "sub": {
+                    "calc": "if circle, rectangle… and the triangle?"
+                  },
+                  "estados": {
+                    "calc": "error"
+                  }
+                },
+                {
+                  "texto": "It is inverted: each shape knows how to compute its area and the calculator just asks area().",
+                  "muestra": [
+                    "fig",
+                    "calc>fig",
+                    "fig>circ",
+                    "fig>rect",
+                    "fig>tri"
+                  ],
+                  "oculta": [
+                    "calc>circ",
+                    "calc>rect"
+                  ],
+                  "sub": {
+                    "calc": "asks area()"
+                  }
+                },
+                {
+                  "texto": "The triangle is just one more class: the calculator doesn't even notice. Open to extension, closed to modification.",
+                  "mensajes": [
+                    {
+                      "de": "calc",
+                      "a": "fig",
+                      "etiqueta": "area()"
+                    },
+                    {
+                      "de": "fig",
+                      "a": "tri"
+                    }
+                  ],
+                  "activos": [
+                    "tri"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "l",
+            "etiqueta": "L · Liskov substitution",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "func",
+                  "x": 14,
+                  "y": 50,
+                  "etiqueta": "makeFly",
+                  "sub": "receives a Duck",
+                  "rol": "acento"
+                },
+                {
+                  "id": "volador",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Flyer",
+                  "sub": "interface: fly()",
+                  "oculto": true
+                },
+                {
+                  "id": "pato",
+                  "x": 86,
+                  "y": 18,
+                  "etiqueta": "Duck",
+                  "sub": "flies"
+                },
+                {
+                  "id": "goma",
+                  "x": 86,
+                  "y": 82,
+                  "etiqueta": "Rubber duck",
+                  "sub": "extends Duck"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "func",
+                  "a": "pato"
+                },
+                {
+                  "de": "func",
+                  "a": "goma"
+                },
+                {
+                  "de": "func",
+                  "a": "volador",
+                  "oculto": true
+                },
+                {
+                  "de": "pato",
+                  "a": "volador",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "makeFly(duck) works: a Duck can fly.",
+                  "mensajes": [
+                    {
+                      "de": "func",
+                      "a": "pato",
+                      "etiqueta": "fly()"
+                    }
+                  ],
+                  "estados": {
+                    "goma": "atenuado"
+                  }
+                },
+                {
+                  "texto": "A rubber duck inherits from Duck, so the function accepts it. But it can't fly.",
+                  "mensajes": [
+                    {
+                      "de": "func",
+                      "a": "goma",
+                      "etiqueta": "fly()"
+                    }
+                  ],
+                  "sub": {
+                    "goma": "✗ throws an error"
+                  },
+                  "estados": {
+                    "goma": "error"
+                  }
+                },
+                {
+                  "texto": "The child doesn't replace the parent without surprises: the Duck contract is broken.",
+                  "activos": [
+                    "func",
+                    "goma"
+                  ],
+                  "estados": {
+                    "goma": "error"
+                  }
+                },
+                {
+                  "texto": "Solution: separate what flies. makeFly only receives Flyers, and the rubber duck isn't one.",
+                  "muestra": [
+                    "volador",
+                    "func>volador",
+                    "pato>volador"
+                  ],
+                  "oculta": [
+                    "func>pato",
+                    "func>goma"
+                  ],
+                  "sub": {
+                    "func": "receives a Flyer",
+                    "goma": "no longer sneaks in"
+                  },
+                  "estados": {
+                    "goma": "atenuado"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "i",
+            "etiqueta": "I · Interface segregation",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "gorda",
+                  "x": 16,
+                  "y": 50,
+                  "etiqueta": "Worker",
+                  "sub": "eat, work, sleep",
+                  "rol": "acento"
+                },
+                {
+                  "id": "trabaja",
+                  "x": 50,
+                  "y": 18,
+                  "etiqueta": "Works",
+                  "sub": "work()",
+                  "oculto": true
+                },
+                {
+                  "id": "come",
+                  "x": 50,
+                  "y": 82,
+                  "etiqueta": "Eats",
+                  "sub": "eat()",
+                  "oculto": true
+                },
+                {
+                  "id": "humano",
+                  "x": 86,
+                  "y": 20,
+                  "etiqueta": "Human"
+                },
+                {
+                  "id": "robot",
+                  "x": 86,
+                  "y": 80,
+                  "etiqueta": "Robot"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "humano",
+                  "a": "gorda",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                },
+                {
+                  "de": "robot",
+                  "a": "gorda",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                },
+                {
+                  "de": "humano",
+                  "a": "trabaja",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                },
+                {
+                  "de": "humano",
+                  "a": "come",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                },
+                {
+                  "de": "robot",
+                  "a": "trabaja",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A large interface forces whoever implements it to fulfill all of it.",
+                  "activos": [
+                    "gorda"
+                  ]
+                },
+                {
+                  "texto": "The robot doesn't eat, but it must implement eat(): an empty method or one that fails.",
+                  "sub": {
+                    "robot": "eat(): ✗ n/a"
+                  },
+                  "estados": {
+                    "robot": "error"
+                  }
+                },
+                {
+                  "texto": "It is split into small interfaces: Works and Eats.",
+                  "muestra": [
+                    "trabaja",
+                    "come"
+                  ],
+                  "oculta": [
+                    "gorda",
+                    "humano>gorda",
+                    "robot>gorda"
+                  ],
+                  "sub": {
+                    "robot": ""
+                  }
+                },
+                {
+                  "texto": "Each class implements only what it uses: the human both and the robot only Works.",
+                  "muestra": [
+                    "humano>trabaja",
+                    "humano>come",
+                    "robot>trabaja"
+                  ],
+                  "activos": [
+                    "humano",
+                    "robot"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "d",
+            "etiqueta": "D · Dependency inversion",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "negocio",
+                  "x": 14,
+                  "y": 50,
+                  "etiqueta": "Orders",
+                  "sub": "business logic",
+                  "rol": "acento"
+                },
+                {
+                  "id": "repo",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Repository",
+                  "sub": "interface",
+                  "oculto": true
+                },
+                {
+                  "id": "mysql",
+                  "x": 86,
+                  "y": 20,
+                  "etiqueta": "MySQL"
+                },
+                {
+                  "id": "mongo",
+                  "x": 86,
+                  "y": 80,
+                  "etiqueta": "Mongo",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "negocio",
+                  "a": "mysql"
+                },
+                {
+                  "de": "negocio",
+                  "a": "repo",
+                  "oculto": true
+                },
+                {
+                  "de": "mysql",
+                  "a": "repo",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                },
+                {
+                  "de": "mongo",
+                  "a": "repo",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The orders module depends directly on MySQL.",
+                  "activos": [
+                    "negocio",
+                    "mysql"
+                  ]
+                },
+                {
+                  "texto": "Changing database forces you to reopen the business: what matters depends on a detail.",
+                  "estados": {
+                    "negocio": "error"
+                  }
+                },
+                {
+                  "texto": "The dependency is inverted: the business defines the Repository interface and depends only on it.",
+                  "muestra": [
+                    "repo",
+                    "negocio>repo",
+                    "mysql>repo"
+                  ],
+                  "oculta": [
+                    "negocio>mysql"
+                  ]
+                },
+                {
+                  "texto": "MySQL and Mongo fulfill the interface: they can be swapped without touching the business.",
+                  "muestra": [
+                    "mongo",
+                    "mongo>repo"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "negocio",
+                      "a": "repo",
+                      "etiqueta": "save()"
+                    },
+                    {
+                      "de": "repo",
+                      "a": "mongo"
+                    }
+                  ],
+                  "estados": {
+                    "mysql": "atenuado"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [],
+    "pasos": [
+      {
+        "texto": "Choose a principle to see its example."
+      }
+    ]
+  }
+}

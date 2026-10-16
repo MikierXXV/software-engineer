@@ -1,0 +1,247 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Tres capas —controlador, negocio y repositorio— dibujadas en fila con la base de datos al final: la petición baja y la respuesta sube, y cambiar la base obliga a tocar varias. En la opción hexagonal el dominio queda en el centro y los adaptadores de la API, de la línea de comandos y de la base de datos se enchufan alrededor; cambiar la base o añadir una entrada solo toca un adaptador.",
+    "resolucion": "Las capas separan responsabilidades; la hexagonal va más lejos y hace que todo dependa del dominio, de modo que cambiar un extremo no obliga a tocar el centro.",
+    "controles": [
+      {
+        "id": "arq",
+        "etiqueta": "Arquitectura",
+        "opciones": [
+          {
+            "id": "capas",
+            "etiqueta": "Por capas"
+          },
+          {
+            "id": "hex",
+            "etiqueta": "Hexagonal",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "a",
+                  "x": 14,
+                  "y": 22,
+                  "etiqueta": "Adaptador API"
+                },
+                {
+                  "id": "n",
+                  "x": 50,
+                  "y": 50,
+                  "etiqueta": "Dominio",
+                  "sub": "reglas de negocio",
+                  "rol": "acento"
+                },
+                {
+                  "id": "r",
+                  "x": 86,
+                  "y": 22,
+                  "etiqueta": "Adaptador de base"
+                },
+                {
+                  "id": "bd",
+                  "x": 86,
+                  "y": 80,
+                  "etiqueta": "Base de datos"
+                },
+                {
+                  "id": "cli",
+                  "x": 14,
+                  "y": 80,
+                  "etiqueta": "Línea de comandos",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "n",
+                  "a": "r",
+                  "quitar": true
+                },
+                {
+                  "de": "r",
+                  "a": "n"
+                },
+                {
+                  "de": "cli",
+                  "a": "n",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "El dominio, con las reglas del negocio, está en el centro y no depende de nada: todo lo demás depende de él.",
+                  "activos": [
+                    "n"
+                  ]
+                },
+                {
+                  "texto": "Una petición llega por un adaptador de entrada, la API, y se traduce al lenguaje del dominio.",
+                  "mensajes": [
+                    {
+                      "de": "a",
+                      "a": "n",
+                      "etiqueta": "petición"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Para guardar, el dominio usa un puerto; el adaptador de la base de datos lo cumple. Se puede cambiar sin tocar el dominio.",
+                  "mensajes": [
+                    {
+                      "de": "n",
+                      "a": "r",
+                      "etiqueta": "guardar"
+                    },
+                    {
+                      "de": "r",
+                      "a": "bd",
+                      "etiqueta": "SQL"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Cambiar la base de datos: solo se reescribe su adaptador. El dominio y la API siguen igual.",
+                  "estados": {
+                    "r": "error",
+                    "n": "ok",
+                    "a": "ok"
+                  },
+                  "sub": {
+                    "bd": "otra base"
+                  }
+                },
+                {
+                  "texto": "Añadir una línea de comandos es un adaptador más enchufado al mismo dominio, sin cambiar nada existente.",
+                  "muestra": [
+                    "cli",
+                    "cli>n"
+                  ],
+                  "activos": [
+                    "cli"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "cli",
+                      "a": "n",
+                      "etiqueta": "comando"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "a",
+        "x": 14,
+        "y": 50,
+        "etiqueta": "Controlador",
+        "sub": "habla con el exterior"
+      },
+      {
+        "id": "n",
+        "x": 50,
+        "y": 50,
+        "etiqueta": "Negocio",
+        "sub": "reglas",
+        "rol": "acento"
+      },
+      {
+        "id": "r",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Repositorio",
+        "sub": "accede a datos"
+      },
+      {
+        "id": "bd",
+        "x": 86,
+        "y": 86,
+        "etiqueta": "Base de datos",
+        "tipo": "cilindro"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "a",
+        "a": "n",
+        "tipo": "doble"
+      },
+      {
+        "de": "n",
+        "a": "r",
+        "tipo": "doble"
+      },
+      {
+        "de": "r",
+        "a": "bd",
+        "tipo": "doble"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Una petición entra por el controlador, que solo habla con el exterior.",
+        "activos": [
+          "a"
+        ],
+        "mensajes": [
+          {
+            "de": "a",
+            "a": "n",
+            "etiqueta": "petición"
+          }
+        ]
+      },
+      {
+        "texto": "La capa de negocio aplica las reglas y pide los datos al repositorio, que es el único que conoce la base.",
+        "mensajes": [
+          {
+            "de": "n",
+            "a": "r",
+            "etiqueta": "dame datos"
+          },
+          {
+            "de": "r",
+            "a": "bd",
+            "etiqueta": "SQL"
+          }
+        ]
+      },
+      {
+        "texto": "La respuesta sube capa a capa hasta el cliente. Cada capa solo conoce a la de debajo.",
+        "mensajes": [
+          {
+            "de": "r",
+            "a": "n",
+            "etiqueta": "datos"
+          },
+          {
+            "de": "n",
+            "a": "a",
+            "etiqueta": "resultado"
+          }
+        ]
+      },
+      {
+        "texto": "Cambiar la base de datos: se reescribe el repositorio, y como el negocio depende de él, a menudo se retoca también.",
+        "estados": {
+          "r": "error",
+          "n": "error"
+        },
+        "sub": {
+          "bd": "otra base"
+        }
+      },
+      {
+        "texto": "Añadir un punto de entrada nuevo, como una línea de comandos, obliga a duplicar o a torcer el controlador.",
+        "estados": {
+          "a": "error"
+        }
+      }
+    ]
+  }
+}

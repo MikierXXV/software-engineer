@@ -1,0 +1,141 @@
+{
+  "id": "normalizacion",
+  "familia_id": "bases-de-datos",
+  "orden": 2,
+  "simbolo": "NF",
+  "titulo": "Normalization and denormalization",
+  "sinonimos": [
+    "normal forms",
+    "formas normales",
+    "1NF",
+    "2NF",
+    "3NF",
+    "1FN",
+    "2FN",
+    "3FN",
+    "denormalization",
+    "desnormalización",
+    "data duplication",
+    "duplicación de datos",
+    "transitive dependency",
+    "dependencia transitiva",
+    "schema design",
+    "diseño de esquemas"
+  ],
+  "resumen": "Normalizing means splitting the data into several tables following rules, the normal forms, so that each piece of data lives in one place and modifying it doesn't require touching many rows. In databases without relations or joins the opposite is often done: data is duplicated on purpose so queries are fast.",
+  "video": {
+    "id": "xz1fJ7M2g-o",
+    "titulo": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos",
+    "inicio": "16:31",
+    "segundos": 991,
+    "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=991s",
+    "que_cuenta": "Walks through the three normal forms with an orders example, until reaching a structure with no repetition."
+  },
+  "relacionados": [
+    "tipos-de-bases-de-datos",
+    "indices-de-base-de-datos",
+    "modelado-por-patrones-de-acceso",
+    "transacciones-acid"
+  ],
+  "idea": "Normalizing means arranging tables in successive steps so each piece of data exists once and a change happens in a single place; the price is having to join tables.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Your address, written once",
+        "texto": "If every note you take carries your address, when you move you'll have to fix them all and one of them will end up with the old one. Better **one card** with your address and notes that just point to it.",
+        "icono": "datos"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The starting point",
+      "texto": "An orders table with the customer, their email and a list of products in a single cell. The list can't be queried or updated by element, and the customer's data **repeats in every order**."
+    },
+    {
+      "titulo": "First normal form",
+      "texto": "**Atomic** values: no lists inside a cell. Each product in an order moves to its own row."
+    },
+    {
+      "titulo": "Second normal form",
+      "texto": "Each column depends on the **whole key**, not on a part. The customer depends on the order, not on the product, so orders, products and order lines are separated."
+    },
+    {
+      "titulo": "Third normal form",
+      "texto": "**Transitive** dependencies are removed: columns that depend on another that isn't the key. The email belongs to the customer, not the order: a customers table is created and the order keeps the reference."
+    },
+    {
+      "titulo": "The result and its price",
+      "texto": "Each piece of data exists once. To rebuild a complete order, though, you have to **join several tables**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "The first three normal forms",
+    "columnas": [
+      "First",
+      "Second",
+      "Third"
+    ],
+    "filas": [
+      {
+        "criterio": "Asks for",
+        "valores": [
+          "Atomic values: no lists in a cell",
+          "That each column depends on the whole key, not a part",
+          "No transitive dependencies: nothing depending on a column that isn't the key"
+        ]
+      },
+      {
+        "criterio": "In the orders example",
+        "valores": [
+          "Each product in an order moves to its own row",
+          "Orders, products and order lines are separated",
+          "The email goes to a customers table; the order just keeps the reference"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Repeating the customer's data in every order",
+    "texto": "If the email changes you must edit many rows, and it's easy to leave one with the old value: the database **contradicts itself**. Try it in the machine: “Table design” → “One table”."
+  },
+  "cuando": {
+    "si": [
+      "You want a change to happen in **a single place**.",
+      "A cell holds a list you need to query or update by element."
+    ],
+    "no": [
+      "Rebuilding a complete order requires joining several tables.",
+      "In databases without relations or joins, like DynamoDB, you **denormalize** on purpose."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Denormalizing on purpose",
+      "texto": "In databases like DynamoDB the criterion is reversed: information is duplicated so one query reads everything at once."
+    },
+    {
+      "titulo": "The underlying idea is the same",
+      "texto": "In both worlds the schema is designed around the queries to be made and the cost of keeping consistency that you are willing to take on. Normalizing isn't always better."
+    }
+  ],
+  "puntos_clave": [
+    "Goal: each piece of data exists in one place so it doesn't have to be updated in several",
+    "First normal form: atomic values, no lists inside a cell",
+    "Second normal form: each column depends on the whole key, not a part",
+    "Third normal form: transitive dependencies are removed with their own tables and references",
+    "In databases without joins you denormalize on purpose to query faster"
+  ],
+  "matices": [
+    "The video covers only the first three normal forms; there are higher forms it doesn't mention.",
+    "The machine links orders to the customer's name so it reads better; a real database would use an identifier, because names repeat and change."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "An orders table that splits into several with an animation when going from the first to the third normal form, with the repeated cells highlighted before the split.",
+    "interaccion": "The user moves from one normal form to another and changes a customer's email: sees how many rows have to be edited in each state and how many joins it takes to rebuild an order."
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "id": "nube-regiones-y-responsabilidad-compartida",
+  "familia_id": "cloud-devops",
+  "orden": 1,
+  "simbolo": "Cl",
+  "titulo": "The cloud: regions, zones and shared responsibility",
+  "sinonimos": [
+    "cloud",
+    "nube",
+    "cloud computing",
+    "region",
+    "región",
+    "availability zone",
+    "zona de disponibilidad",
+    "AZ",
+    "shared responsibility",
+    "responsabilidad compartida",
+    "IaaS",
+    "PaaS"
+  ],
+  "resumen": "The cloud is computing, data and network capacity that is requested and returned on demand, automatically and paying for use. The provider splits it into regions, and each region into availability zones isolated from each other. The provider answers for the security of the infrastructure and whoever deploys, for what they build on top and for spreading it across several zones.",
+  "puntos_clave": [
+    "The cloud is defined by requesting and returning resources automatically and paying by use, not by renting someone else's server",
+    "Region: the provider's geographic area; availability zone: an isolated group of buildings within it",
+    "Replicating across several zones is the designer's decision, not automatic",
+    "The provider protects the infrastructure; the customer protects what they build on top",
+    "The more control over the server, the more responsibility for its security",
+    "Ordering services into compute, data and communication avoids memorizing the catalog"
+  ],
+  "matices": [
+    "The number of regions and the market share the course cites are figures from the time of broadcast and change over time.",
+    "The shared responsibility model is simplified in the video: in managed containers and functions too, the code, permissions and data remain the customer's."
+  ],
+  "video": {
+    "id": "aU_g_cOia1E",
+    "titulo": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+    "inicio": "0:22:35",
+    "segundos": 1355,
+    "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=1355s",
+    "que_cuenta": "Draws on the whiteboard region, zones, the loss of a building and the split of responsibilities, and then arranges it on a spectrum of control.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Día 1"
+      },
+      {
+        "inicio": 5961,
+        "titulo": "Día 2"
+      },
+      {
+        "inicio": 11083,
+        "titulo": "Día 3"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "FhQfG-Q4wL4",
+      "titulo": "Yo no entendía AWS hasta ver esto"
+    }
+  ],
+  "relacionados": [
+    "iam-y-minimo-privilegio",
+    "serverless",
+    "almacenamiento-de-objetos",
+    "circuit-breaker-y-fallos-en-cascada",
+    "observabilidad-y-slo"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A schematic map with a region that contains three buildings (the zones). Below, a horizontal bar that runs from “virtual machine” to “function” and colors which part of the stack the provider manages and which the user does.",
+    "interaccion": "The user shuts down a zone and checks whether their application stays up depending on whether they replicated; slides the service along the responsibility bar and sees how the boundary of what they must secure shifts."
+  },
+  "idea": "The cloud means requesting and returning resources automatically and paying for use. The provider protects the infrastructure; you protect what you build and spread it over zones.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The rented apartment",
+        "texto": "The landlord looks after the building: structure, entrance, pipes. You look after what's inside and **locking up**. If you leave the door open, it isn't the building's fault.",
+        "icono": "candado"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Request and return",
+      "texto": "What defines the cloud is automated elasticity: you ask for servers, databases or queues with a call, release them when done and pay by consumption. Renting a server from a hosting company isn't that."
+    },
+    {
+      "titulo": "Sort the catalog",
+      "texto": "Don't memorize the services: sort them by need. Where code runs (**compute**), where data and files live (**storage**) and how the pieces talk (**communication**)."
+    },
+    {
+      "titulo": "Regions and zones",
+      "texto": "A **region** is an area on the map with its own name, like Ireland or Virginia. It holds several **availability zones** (usually three): buildings with their own power, cooling and network."
+    },
+    {
+      "titulo": "Replicate across zones",
+      "texto": "If a zone suffers a fire or a power cut, the others keep working. A robust design replicates its pieces in more than one. Choosing the region near your users cuts latency."
+    },
+    {
+      "titulo": "Who protects what",
+      "texto": "The provider handles security **of** the cloud: buildings, surveillance, hardware, backbone network. You handle security **in** the cloud: ports, installed system, who reads your data and whether you survive a zone going down."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "The split changes with the service",
+    "intro": "It's a spectrum: choosing a service is largely deciding how much work you delegate and how much you keep.",
+    "columnas": [
+      "Virtual machine",
+      "Managed containers",
+      "Function"
+    ],
+    "filas": [
+      {
+        "criterio": "What you do",
+        "valores": [
+          "You pick the operating system, apply patches, open ports and get in through SSH",
+          "You don't manage the machines, but you do manage the image, its dependencies and the network",
+          "You only hand over code; the provider decides where it runs"
+        ]
+      },
+      {
+        "criterio": "Control and responsibility",
+        "valores": [
+          "Maximum control and maximum responsibility",
+          "You delegate some and keep some",
+          "You delegate almost everything, but the code, permissions and data are still yours"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Putting the database and the server in a single zone",
+    "texto": "If that zone fails, it's a **design flaw on the customer's side**: replicating across zones is your decision, not automatic. Providers' availability commitments usually require you to be spread across several zones, and even then they only pay out credits: they don't prevent the outage. Try it in the machine: toggle “Application”."
+  },
+  "cuando": {
+    "si": [
+      "You need servers, databases or queues **on demand**, paying by consumption.",
+      "Your users are in one geographic area: **choose the region nearby** to cut latency.",
+      "You need to survive failures: **replicate across more than one zone**."
+    ],
+    "no": [
+      "A single zone doesn't survive its own **fire or power cut**.",
+      "With managed containers and functions, the **code, permissions and data** are still yours."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "One region is often enough",
+      "texto": "Someone operating in a single country usually gets by with one region. Three zones per region is typical, not a fixed rule for every provider."
+    }
+  ]
+}

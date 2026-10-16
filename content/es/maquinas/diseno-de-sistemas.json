@@ -1,0 +1,233 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Tres bloques en fila: cliente, servidor y base de datos. Con pocos usuarios, una estimación del tamaño de los datos muestra que cabe en una máquina y las tres piezas bastan. Con millones de usuarios, el servidor se satura y se añaden un balanceador y una réplica; después una caché protege a la base de datos, resolviendo un cuello de botella cada vez.",
+    "resolucion": "Diseñar es partir de lo simple, estimar el tamaño y la carga, y añadir una pieza solo cuando un cuello de botella lo pide.",
+    "controles": [
+      {
+        "id": "escala",
+        "etiqueta": "Escala",
+        "opciones": [
+          {
+            "id": "pocos",
+            "etiqueta": "Pocos usuarios"
+          },
+          {
+            "id": "muchos",
+            "etiqueta": "Millones",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Se empieza por lo sencillo: cliente, servidor y base de datos. Antes de añadir nada, se acota el alcance.",
+                  "activos": [
+                    "cliente",
+                    "srv",
+                    "bd"
+                  ]
+                },
+                {
+                  "texto": "Ahora son millones de usuarios, con muchas más lecturas que escrituras. Se estima: 100 millones × 1 KB son unos 100 GB.",
+                  "activos": [
+                    "bd"
+                  ],
+                  "sub": {
+                    "bd": "≈ 100 GB"
+                  }
+                },
+                {
+                  "texto": "Primer cuello de botella: un solo servidor no aguanta el tráfico. Se satura.",
+                  "estados": {
+                    "srv": "error"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "srv",
+                      "etiqueta": "lecturas"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Se añade un balanceador y una réplica del servidor que reparten las peticiones entre ambos.",
+                  "muestra": [
+                    "lb",
+                    "srv2",
+                    "cliente>lb",
+                    "lb>srv",
+                    "lb>srv2",
+                    "srv2>bd"
+                  ],
+                  "oculta": [
+                    "cliente>srv"
+                  ],
+                  "estados": {
+                    "srv": "ok"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "lb",
+                      "etiqueta": "lecturas"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Siguiente cuello: la base recibe las mismas lecturas una y otra vez. Una caché las responde sin molestarla.",
+                  "muestra": [
+                    "cache",
+                    "srv>cache"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "srv",
+                      "a": "cache",
+                      "etiqueta": "¿la tienes?"
+                    }
+                  ],
+                  "estados": {
+                    "bd": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Se refina un cuello tras otro, razonando en voz alta. El diseño no se hace entero al principio: crece con cada medición.",
+                  "estados": {
+                    "srv": "ok",
+                    "bd": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Cliente"
+      },
+      {
+        "id": "lb",
+        "x": 32,
+        "y": 50,
+        "etiqueta": "Balanceador",
+        "oculto": true
+      },
+      {
+        "id": "srv",
+        "x": 58,
+        "y": 50,
+        "etiqueta": "Servidor",
+        "rol": "acento"
+      },
+      {
+        "id": "srv2",
+        "x": 58,
+        "y": 86,
+        "etiqueta": "Réplica",
+        "oculto": true
+      },
+      {
+        "id": "cache",
+        "x": 58,
+        "y": 14,
+        "etiqueta": "Caché",
+        "oculto": true
+      },
+      {
+        "id": "bd",
+        "x": 88,
+        "y": 50,
+        "etiqueta": "Base de datos",
+        "tipo": "cilindro"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "srv",
+        "tipo": "doble"
+      },
+      {
+        "de": "srv",
+        "a": "bd",
+        "tipo": "doble"
+      },
+      {
+        "de": "cliente",
+        "a": "lb",
+        "oculto": true
+      },
+      {
+        "de": "lb",
+        "a": "srv",
+        "oculto": true
+      },
+      {
+        "de": "lb",
+        "a": "srv2",
+        "oculto": true
+      },
+      {
+        "de": "srv2",
+        "a": "bd",
+        "oculto": true
+      },
+      {
+        "de": "srv",
+        "a": "cache",
+        "tipo": "doble",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Se empieza por lo sencillo: cliente, servidor y base de datos. Antes de añadir nada, se acota el alcance.",
+        "activos": [
+          "cliente",
+          "srv",
+          "bd"
+        ]
+      },
+      {
+        "texto": "Se pregunta qué domina: lecturas o escrituras. Aquí, sobre todo lecturas de pocos usuarios.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "srv",
+            "etiqueta": "lectura"
+          },
+          {
+            "de": "srv",
+            "a": "bd",
+            "etiqueta": "consulta"
+          }
+        ]
+      },
+      {
+        "texto": "Se estima el tamaño: 10 000 usuarios × 1 KB cada uno son unos 10 MB.",
+        "activos": [
+          "bd"
+        ],
+        "sub": {
+          "bd": "≈ 10 MB"
+        }
+      },
+      {
+        "texto": "Cabe en cualquier máquina y sobra capacidad: tres capas bastan. Complicarlo más sería diseñar para un problema que no existe.",
+        "estados": {
+          "cliente": "ok",
+          "srv": "ok",
+          "bd": "ok"
+        }
+      }
+    ],
+    "proporcion": [
+      2.8,
+      1
+    ]
+  }
+}

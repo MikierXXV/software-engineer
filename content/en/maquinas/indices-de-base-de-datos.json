@@ -1,0 +1,294 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "A table of six rows and a query looking for one specific row. Without an index the rows must be read one by one until found. With an index, a small ordered tree leads straight to the row after a few comparisons. When a new row is inserted, the index must be updated too.",
+    "resolucion": "An index swaps reading the whole table for following a short path in an ordered tree. Every write pays for it: it must be kept up to date.",
+    "controles": [
+      {
+        "id": "indice",
+        "etiqueta": "Search",
+        "opciones": [
+          {
+            "id": "sin",
+            "etiqueta": "No index"
+          },
+          {
+            "id": "con",
+            "etiqueta": "With index",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "raiz",
+                  "oculto": false
+                },
+                {
+                  "id": "hoja",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "consulta",
+                  "a": "raiz",
+                  "oculto": false
+                },
+                {
+                  "de": "raiz",
+                  "a": "hoja",
+                  "oculto": false
+                },
+                {
+                  "de": "hoja",
+                  "a": "tabla",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The query looks for id = 5. This time an ordered index on id exists.",
+                  "activos": [
+                    "consulta"
+                  ]
+                },
+                {
+                  "texto": "It enters at the root of the tree: 5 is greater than 3, so the left half is discarded.",
+                  "mensajes": [
+                    {
+                      "de": "consulta",
+                      "a": "raiz"
+                    }
+                  ],
+                  "sub": {
+                    "lecturas": "1 node"
+                  }
+                },
+                {
+                  "texto": "At the next node, 5 lies between 4 and 6: the leaf points to the exact row.",
+                  "mensajes": [
+                    {
+                      "de": "raiz",
+                      "a": "hoja",
+                      "etiqueta": "≥ 4"
+                    }
+                  ],
+                  "sub": {
+                    "lecturas": "2 nodes"
+                  }
+                },
+                {
+                  "texto": "Only row 5 is read. Two nodes and one row, instead of five rows.",
+                  "mensajes": [
+                    {
+                      "de": "hoja",
+                      "a": "tabla",
+                      "etiqueta": "row 5"
+                    }
+                  ],
+                  "resalta": {
+                    "tabla": [
+                      4
+                    ]
+                  },
+                  "sub": {
+                    "lecturas": "2 nodes + 1 row"
+                  },
+                  "estados": {
+                    "lecturas": "ok"
+                  }
+                },
+                {
+                  "texto": "With a million rows a binary tree like this one would have about 20 levels; a real index (a B-tree) holds many keys per node and stays at 3 or 4. But every insert must update the index as well.",
+                  "activos": [
+                    "raiz",
+                    "hoja"
+                  ],
+                  "sub": {
+                    "lecturas": "slower writes"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "consulta",
+        "movil": [
+          25,
+          7
+        ],
+        "x": 12,
+        "y": 18,
+        "etiqueta": "Query",
+        "sub": "id = 5",
+        "rol": "acento"
+      },
+      {
+        "id": "raiz",
+        "movil": [
+          25,
+          26
+        ],
+        "x": 12,
+        "y": 60,
+        "etiqueta": "Tree",
+        "sub": "root: 3",
+        "oculto": true
+      },
+      {
+        "id": "hoja",
+        "movil": [
+          75,
+          26
+        ],
+        "x": 12,
+        "y": 90,
+        "etiqueta": "Leaf",
+        "sub": "4 · 5 · 6",
+        "oculto": true
+      },
+      {
+        "id": "tabla",
+        "tipo": "tabla",
+        "x": 68,
+        "y": 50,
+        "etiqueta": "Customers table",
+        "columnas": [
+          "id",
+          "name"
+        ],
+        "filas": [
+          [
+            "1",
+            "Ana"
+          ],
+          [
+            "2",
+            "Bea"
+          ],
+          [
+            "3",
+            "Carlos"
+          ],
+          [
+            "4",
+            "Diana"
+          ],
+          [
+            "5",
+            "Elena"
+          ],
+          [
+            "6",
+            "Fran"
+          ]
+        ],
+        "movil": [
+          50,
+          70
+        ]
+      },
+      {
+        "id": "lecturas",
+        "tipo": "texto",
+        "x": 38,
+        "y": 50,
+        "etiqueta": "Reads",
+        "sub": "0 rows",
+        "movil": [
+          75,
+          7
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "consulta",
+        "a": "tabla"
+      },
+      {
+        "de": "consulta",
+        "a": "raiz",
+        "oculto": true
+      },
+      {
+        "de": "raiz",
+        "a": "hoja",
+        "oculto": true
+      },
+      {
+        "de": "hoja",
+        "a": "tabla",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The query looks for id = 5. With no index the database does not know where it is: it starts at the beginning.",
+        "activos": [
+          "consulta"
+        ]
+      },
+      {
+        "texto": "It reads rows 1, 2 and 3 and discards them one by one.",
+        "mensajes": [
+          {
+            "de": "consulta",
+            "a": "tabla"
+          }
+        ],
+        "resalta": {
+          "tabla": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "sub": {
+          "lecturas": "3 rows"
+        }
+      },
+      {
+        "texto": "It goes on with row 4. Each row read is a disk read.",
+        "resalta": {
+          "tabla": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        "sub": {
+          "lecturas": "4 rows"
+        }
+      },
+      {
+        "texto": "Finally, row 5. It read five rows to find one.",
+        "resalta": {
+          "tabla": [
+            4
+          ]
+        },
+        "sub": {
+          "lecturas": "5 rows"
+        },
+        "estados": {
+          "lecturas": "error"
+        }
+      },
+      {
+        "texto": "With a million rows that would be, on average, half a million reads. Try the index option.",
+        "activos": [
+          "lecturas"
+        ],
+        "estados": {
+          "lecturas": "error"
+        }
+      }
+    ]
+  }
+}

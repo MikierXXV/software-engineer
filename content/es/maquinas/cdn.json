@@ -1,0 +1,293 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Un usuario lejano, un nodo de la CDN cerca de él y el servidor de origen en el otro extremo. La primera petición viaja hasta el origen y el nodo guarda una copia; las siguientes salen del nodo y son rápidas. Al publicar una versión nueva, sin purga el usuario sigue recibiendo la vieja y con purga la actualiza. Si la CDN cae, todo el tráfico recae sobre el origen.",
+    "resolucion": "La CDN acerca copias a quien pide y descarga al origen, a cambio de gestionar su actualización y de depender de un intermediario más.",
+    "controles": [
+      {
+        "id": "purga",
+        "etiqueta": "Al publicar una versión nueva",
+        "opciones": [
+          {
+            "id": "sin",
+            "etiqueta": "Sin purga"
+          },
+          {
+            "id": "con",
+            "etiqueta": "Con purga",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Un usuario lejano pide un logo. Su petición va primero a la CDN, el nodo más cercano.",
+                  "mensajes": [
+                    {
+                      "de": "usuario",
+                      "a": "nodo",
+                      "etiqueta": "GET /logo.png"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El nodo no tiene copia, así que viaja hasta el origen, lejos: la primera petición es lenta.",
+                  "mensajes": [
+                    {
+                      "de": "nodo",
+                      "a": "origen",
+                      "etiqueta": "viaje largo"
+                    }
+                  ],
+                  "activos": [
+                    "origen"
+                  ]
+                },
+                {
+                  "texto": "El origen responde y el nodo se queda con una copia antes de contestar.",
+                  "mensajes": [
+                    {
+                      "de": "origen",
+                      "a": "nodo",
+                      "etiqueta": "logo.png"
+                    },
+                    {
+                      "de": "nodo",
+                      "a": "usuario",
+                      "etiqueta": "logo.png"
+                    }
+                  ],
+                  "sub": {
+                    "nodo": "copia: logo v1",
+                    "usuario": "tardó: mucho"
+                  }
+                },
+                {
+                  "texto": "Segunda petición: el nodo contesta con su copia y no molesta al origen. Rápido y barato.",
+                  "mensajes": [
+                    {
+                      "de": "usuario",
+                      "a": "nodo",
+                      "etiqueta": "GET /logo.png"
+                    }
+                  ],
+                  "sub": {
+                    "usuario": "tardó: poco"
+                  },
+                  "estados": {
+                    "origen": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Se publica un logo nuevo en el origen. El nodo no se entera: sigue teniendo el viejo.",
+                  "activos": [
+                    "origen"
+                  ],
+                  "sub": {
+                    "origen": "logo v2"
+                  }
+                },
+                {
+                  "texto": "Con purga, se avisa a la CDN de que borre su copia: la próxima petición irá al origen a por la versión nueva.",
+                  "activos": [
+                    "nodo"
+                  ],
+                  "sub": {
+                    "nodo": "copia: ninguna"
+                  },
+                  "estados": {
+                    "nodo": "ok"
+                  }
+                },
+                {
+                  "texto": "El usuario recibe el logo v2 a partir de entonces, y el nodo vuelve a guardar la copia nueva.",
+                  "mensajes": [
+                    {
+                      "de": "usuario",
+                      "a": "nodo",
+                      "etiqueta": "GET /logo.png"
+                    },
+                    {
+                      "de": "nodo",
+                      "a": "origen",
+                      "etiqueta": "logo v2"
+                    },
+                    {
+                      "de": "origen",
+                      "a": "usuario",
+                      "etiqueta": "logo v2"
+                    }
+                  ],
+                  "sub": {
+                    "nodo": "copia: logo v2"
+                  }
+                },
+                {
+                  "texto": "Si la CDN se apaga o falla, todas las peticiones vuelven a caer sobre el origen, que quizá no aguante.",
+                  "muestra": [
+                    "usuario>origen"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "usuario",
+                      "a": "origen",
+                      "etiqueta": "todo al origen"
+                    }
+                  ],
+                  "estados": {
+                    "nodo": "atenuado"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "usuario",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Usuario",
+        "sub": "lejos del origen"
+      },
+      {
+        "id": "nodo",
+        "x": 48,
+        "y": 50,
+        "etiqueta": "Nodo CDN",
+        "sub": "copia: ninguna",
+        "rol": "acento"
+      },
+      {
+        "id": "origen",
+        "x": 88,
+        "y": 50,
+        "etiqueta": "Origen",
+        "tipo": "cilindro",
+        "sub": "logo v1"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "usuario",
+        "a": "nodo",
+        "tipo": "doble"
+      },
+      {
+        "de": "nodo",
+        "a": "origen",
+        "tipo": "doble"
+      },
+      {
+        "de": "usuario",
+        "a": "origen",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Un usuario lejano pide un logo. Su petición va primero a la CDN, el nodo más cercano.",
+        "mensajes": [
+          {
+            "de": "usuario",
+            "a": "nodo",
+            "etiqueta": "GET /logo.png"
+          }
+        ]
+      },
+      {
+        "texto": "El nodo no tiene copia, así que viaja hasta el origen, lejos: la primera petición es lenta.",
+        "mensajes": [
+          {
+            "de": "nodo",
+            "a": "origen",
+            "etiqueta": "viaje largo"
+          }
+        ],
+        "activos": [
+          "origen"
+        ]
+      },
+      {
+        "texto": "El origen responde y el nodo se queda con una copia antes de contestar.",
+        "mensajes": [
+          {
+            "de": "origen",
+            "a": "nodo",
+            "etiqueta": "logo.png"
+          },
+          {
+            "de": "nodo",
+            "a": "usuario",
+            "etiqueta": "logo.png"
+          }
+        ],
+        "sub": {
+          "nodo": "copia: logo v1",
+          "usuario": "tardó: mucho"
+        }
+      },
+      {
+        "texto": "Segunda petición: el nodo contesta con su copia y no molesta al origen. Rápido y barato.",
+        "mensajes": [
+          {
+            "de": "usuario",
+            "a": "nodo",
+            "etiqueta": "GET /logo.png"
+          }
+        ],
+        "sub": {
+          "usuario": "tardó: poco"
+        },
+        "estados": {
+          "origen": "atenuado"
+        }
+      },
+      {
+        "texto": "Se publica un logo nuevo en el origen. El nodo no se entera: sigue teniendo el viejo.",
+        "activos": [
+          "origen"
+        ],
+        "sub": {
+          "origen": "logo v2"
+        }
+      },
+      {
+        "texto": "Sin purga, el usuario sigue recibiendo la versión vieja hasta que caduque la copia: la CDN sirve algo desfasado.",
+        "mensajes": [
+          {
+            "de": "usuario",
+            "a": "nodo",
+            "etiqueta": "GET /logo.png"
+          },
+          {
+            "de": "nodo",
+            "a": "usuario",
+            "etiqueta": "logo v1 (viejo)"
+          }
+        ],
+        "estados": {
+          "nodo": "error"
+        }
+      },
+      {
+        "texto": "Si la CDN se apaga o falla, todas las peticiones vuelven a caer sobre el origen, que quizá no aguante.",
+        "muestra": [
+          "usuario>origen"
+        ],
+        "mensajes": [
+          {
+            "de": "usuario",
+            "a": "origen",
+            "etiqueta": "todo al origen"
+          }
+        ],
+        "estados": {
+          "nodo": "atenuado"
+        }
+      }
+    ]
+  }
+}

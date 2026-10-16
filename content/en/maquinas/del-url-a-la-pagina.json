@@ -1,0 +1,254 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "The browser on the left, a DNS server above, the web server on the right and the screen below. Typing the address leads to DNS, which returns the IP; the browser asks the server for the HTML and then the CSS and JavaScript that HTML mentions, and the screen goes from bare structure to the full page. If DNS fails nothing arrives; if the CSS is missing, the page appears unstyled.",
+    "resolucion": "Between the URL and the picture there is a chain of phases —name, download, resources, drawing—, and HTML, CSS and JavaScript split structure, look and behavior among them.",
+    "controles": [
+      {
+        "id": "fallo",
+        "etiqueta": "What fails",
+        "opciones": [
+          {
+            "id": "nada",
+            "etiqueta": "Nothing"
+          },
+          {
+            "id": "dns",
+            "etiqueta": "DNS",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "You type example.com. The browser only understands IP addresses, so it first asks DNS about the server.",
+                  "mensajes": [
+                    {
+                      "de": "navegador",
+                      "a": "dns",
+                      "etiqueta": "IP of example?"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The name does not resolve: DNS finds no address for it.",
+                  "estados": {
+                    "dns": "error"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "dns",
+                      "a": "navegador",
+                      "etiqueta": "not found"
+                    }
+                  ]
+                },
+                {
+                  "texto": "With no address there is nobody to ask: not a byte is downloaded and the screen stays blank with an error.",
+                  "estados": {
+                    "dns": "error",
+                    "pantalla": "error"
+                  },
+                  "sub": {
+                    "pantalla": "network error"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "css",
+            "etiqueta": "CSS",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "You type example.com. The browser only understands IP addresses, so it first asks DNS about the server.",
+                  "mensajes": [
+                    {
+                      "de": "navegador",
+                      "a": "dns",
+                      "etiqueta": "IP of example?"
+                    }
+                  ]
+                },
+                {
+                  "texto": "DNS answers with the address and the browser asks the server for the document.",
+                  "mensajes": [
+                    {
+                      "de": "dns",
+                      "a": "navegador",
+                      "etiqueta": "it is this IP"
+                    },
+                    {
+                      "de": "navegador",
+                      "a": "servidor",
+                      "etiqueta": "GET /"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The HTML arrives: the page’s structure. Something can already start to be drawn.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "navegador",
+                      "etiqueta": "HTML"
+                    }
+                  ],
+                  "sub": {
+                    "pantalla": "structure"
+                  }
+                },
+                {
+                  "texto": "Reading the HTML, the browser discovers it needs a CSS file and a JavaScript file, and requests them too.",
+                  "mensajes": [
+                    {
+                      "de": "navegador",
+                      "a": "servidor",
+                      "etiqueta": "CSS + JS"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The server cannot find the CSS: the request fails, but the JavaScript does arrive.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "navegador",
+                      "etiqueta": "JS · CSS missing"
+                    }
+                  ],
+                  "estados": {
+                    "servidor": "error"
+                  }
+                },
+                {
+                  "texto": "The page appears unstyled: the content is there and works, but without a look. Each language has its own part.",
+                  "sub": {
+                    "pantalla": "structure + behavior, no look"
+                  },
+                  "estados": {
+                    "pantalla": "error",
+                    "servidor": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "navegador",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Browser",
+        "rol": "acento"
+      },
+      {
+        "id": "dns",
+        "x": 46,
+        "y": 14,
+        "etiqueta": "DNS"
+      },
+      {
+        "id": "servidor",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Server",
+        "tipo": "cilindro",
+        "sub": "HTML · CSS · JS"
+      },
+      {
+        "id": "pantalla",
+        "x": 46,
+        "y": 86,
+        "etiqueta": "Screen",
+        "sub": "blank"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "navegador",
+        "a": "dns",
+        "tipo": "doble"
+      },
+      {
+        "de": "navegador",
+        "a": "servidor",
+        "tipo": "doble"
+      },
+      {
+        "de": "navegador",
+        "a": "pantalla",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "You type example.com. The browser only understands IP addresses, so it first asks DNS about the server.",
+        "mensajes": [
+          {
+            "de": "navegador",
+            "a": "dns",
+            "etiqueta": "IP of example?"
+          }
+        ]
+      },
+      {
+        "texto": "DNS answers with the address and the browser asks the server for the document.",
+        "mensajes": [
+          {
+            "de": "dns",
+            "a": "navegador",
+            "etiqueta": "it is this IP"
+          },
+          {
+            "de": "navegador",
+            "a": "servidor",
+            "etiqueta": "GET /"
+          }
+        ]
+      },
+      {
+        "texto": "The HTML arrives: the page’s structure. Something can already start to be drawn.",
+        "mensajes": [
+          {
+            "de": "servidor",
+            "a": "navegador",
+            "etiqueta": "HTML"
+          }
+        ],
+        "sub": {
+          "pantalla": "structure"
+        }
+      },
+      {
+        "texto": "Reading the HTML, the browser discovers it needs a CSS file and a JavaScript file, and requests them too.",
+        "mensajes": [
+          {
+            "de": "navegador",
+            "a": "servidor",
+            "etiqueta": "CSS + JS"
+          }
+        ]
+      },
+      {
+        "texto": "With the CSS it applies the look, and with the JavaScript it adds behavior: the page now shows and responds.",
+        "mensajes": [
+          {
+            "de": "servidor",
+            "a": "navegador",
+            "etiqueta": "CSS + JS"
+          }
+        ],
+        "sub": {
+          "pantalla": "structure + look + behavior"
+        },
+        "estados": {
+          "pantalla": "ok"
+        }
+      }
+    ]
+  }
+}

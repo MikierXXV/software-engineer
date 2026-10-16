@@ -1,0 +1,127 @@
+{
+  "simbolo": "Git",
+  "sinonimos": [
+    "Git",
+    "rama",
+    "branch",
+    "merge",
+    "fusión",
+    "conflicto de merge",
+    "main",
+    "checkout",
+    "commit",
+    "upstream",
+    "control de versiones"
+  ],
+  "resumen": "En Git una rama es una línea de historial independiente que parte de un commit, y sirve para trabajar en algo sin tocar la rama principal. Al terminar se fusiona con merge; si dos ramas cambiaron las mismas líneas, Git no decide por ti y hay que resolver el conflicto a mano.",
+  "desarrollo": "El historial de Git es una cadena de commits, cada uno apuntando al anterior. Una rama es, en el fondo, una etiqueta móvil sobre un commit. Al crear otra, el trabajo puede continuar por dos caminos que no se estorban: lo que se haga en uno no aparece en el otro hasta que se decida unirlos. La rama por defecto suele llamarse main y hace de tronco, el estado que se considera bueno. Las demás son desvíos de vida corta: una funcionalidad, una corrección, un experimento. Si sale mal se descarta la rama sin consecuencias; si sale bien, se integra en main.\n\nEn equipo es imprescindible. Si todo el mundo subiera directamente a main, se pisarían a cada momento. Con una rama por tarea cada cual avanza a su ritmo y la integración es deliberada. Con git checkout -b nombre se crea una rama y se pasa a ella, y al subirla por primera vez al remoto hay que indicar el upstream para que este la cree. Nada impide encadenar ramas que salen de otras, pero lo más fácil de mantener es que todas nazcan de main y vuelvan a main.\n\nCuando termina el trabajo se fusiona (merge) con la rama destino. Mientras tanto, main puede haber avanzado con commits ajenos, así que Git compara ambas líneas con su último ancestro común y combina lo que cada una cambió. Si tocaron zonas distintas, la fusión es automática. El conflicto surge cuando las dos modificaron las mismas líneas de manera distinta, por ejemplo una cambia una suma y la otra la vuelve resta. Git no puede adivinar la intención, se detiene y marca en el fichero las dos versiones entre delimitadores.\n\nResolverlo es una decisión humana: se elige una versión, se mezclan o se escribe otra, se borran los delimitadores, se añade el fichero y se hace commit que cierra la fusión. Conviene comprobar después que el resultado compila y pasa las pruebas, porque un conflicto resuelto a ciegas puede romper el comportamiento. Para tener menos, ayudan las ramas cortas, traer a menudo los cambios de main y repartir el trabajo para no editar el mismo código a la vez.",
+  "puntos_clave": [
+    "Una rama es una línea de commits independiente a partir de un punto común; main hace de tronco",
+    "Una rama por tarea evita que el equipo se pise y permite descartar experimentos sin riesgo",
+    "git checkout -b crea y activa una rama; la primera subida con -u la crea en el remoto y las enlaza",
+    "Merge combina dos líneas usando su ancestro común; los cambios en zonas distintas se unen solos",
+    "Hay conflicto cuando dos ramas editan las mismas líneas de forma distinta, y lo resuelve una persona",
+    "Ramas cortas y sincronización frecuente con main reducen los conflictos"
+  ],
+  "matices": [
+    "Si main no ha avanzado desde que salió la rama, Git no crea commit de fusión: solo mueve la etiqueta hacia delante (fast-forward).",
+    "`git switch` separa de `checkout` el cambio de rama desde 2019; el vídeo usa la forma clásica, que sigue funcionando."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un grafo de commits como nodos conectados, con etiquetas de rama que se desplazan al crear commits, y dos columnas de código sobre un ancestro común con las líneas modificadas resaltadas.",
+    "interaccion": "El usuario crea ramas, añade commits y los fusiona; al editar la misma línea en dos ramas se abre el conflicto y puede elegir una versión, mezclarlas o escribir otra."
+  },
+  "idea": "Así cada tarea avanza aislada y main sigue siendo fiable; el precio es que integrar es deliberado, y cuanto más tarde se une una rama, más probable es que choque.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un tronco y sus desvíos",
+        "texto": "`main` es el **tronco**, el estado que se considera bueno. Las demás ramas son **desvíos** de vida corta: una funcionalidad, una corrección, un experimento. Si sale mal se descarta; si sale bien, se integra en main.",
+        "icono": "ramas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Una rama es una etiqueta móvil",
+      "texto": "El historial de Git es una cadena de commits, cada uno apuntando al anterior. Una rama es, en el fondo, una etiqueta móvil sobre un commit."
+    },
+    {
+      "titulo": "Dos caminos que no se estorban",
+      "texto": "Al crear otra rama, lo que hagas en una no aparece en la otra hasta que decidas unirlas. Con una rama por tarea, cada cual avanza a su ritmo y la integración es deliberada."
+    },
+    {
+      "titulo": "Crear y subir la rama",
+      "texto": "`git checkout -b nombre` (o `git switch -c nombre`) crea una rama y pasa a ella. La primera vez, `git push -u origin nombre` la crea en el remoto y deja enlazadas las dos."
+    },
+    {
+      "titulo": "Merge con el ancestro común",
+      "texto": "Mientras tanto, main puede haber avanzado. Git compara ambas líneas con su último ancestro común y combina lo que cada una cambió: si tocaron zonas distintas, la fusión es automática."
+    },
+    {
+      "titulo": "Un conflicto lo resuelve una persona",
+      "texto": "Si las dos cambiaron las mismas líneas, Git se detiene y marca las dos versiones. Eliges una, las mezclas o escribes otra, borras los delimitadores, añades el fichero y haces commit."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Fusionar: sin conflicto y con conflicto",
+    "intro": "Misma fusión, dos desenlaces. Cámbialo en la máquina con «Las dos ramas cambian».",
+    "columnas": [
+      "Líneas distintas",
+      "La misma línea"
+    ],
+    "filas": [
+      {
+        "criterio": "Cuándo ocurre",
+        "valores": [
+          "Cada rama tocó una zona distinta del fichero",
+          "Las dos modificaron las mismas líneas de manera distinta"
+        ]
+      },
+      {
+        "criterio": "Qué hace Git",
+        "valores": [
+          "Las une solo y aparece un commit de fusión con dos padres",
+          "Se detiene y marca en el fichero las dos versiones entre delimitadores"
+        ]
+      },
+      {
+        "criterio": "Quién decide",
+        "valores": [
+          "Nadie: la fusión es automática",
+          "Una persona: Git no puede adivinar la intención"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Resolver un conflicto a ciegas",
+    "texto": "Un conflicto resuelto sin mirar puede romper el comportamiento aunque la fusión termine. Después de resolverlo, **comprueba que compila y pasa las pruebas**."
+  },
+  "cuando": {
+    "si": [
+      "Trabajas en equipo: una **rama por tarea** evita que se pisen.",
+      "Quieres probar un **experimento** y poder descartarlo sin consecuencias.",
+      "Quieres que la integración sea **deliberada**, no accidental."
+    ],
+    "no": [
+      "Las ramas que salen de otras ramas **son posibles**; que todas nazcan de main es una recomendación de sencillez, no una norma de Git.",
+      "El merge es una forma de integrar; existen otras, como **rebase**, que no se tratan aquí."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Cómo se ve un conflicto",
+      "texto": "Por ejemplo, una rama cambia una suma y la otra la vuelve resta. Git no puede adivinar la intención y deja en el fichero las dos versiones entre delimitadores."
+    },
+    {
+      "titulo": "Cómo tener menos conflictos",
+      "texto": "Ayudan las ramas cortas, traer a menudo los cambios de main y repartir el trabajo para no editar el mismo código a la vez."
+    }
+  ],
+  "omitido": []
+}

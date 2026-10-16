@@ -1,0 +1,103 @@
+{
+  "video": {
+    "id": "o-RE0qBGRRA",
+    "titulo": "¿Fue la PROGRAMACIÓN FUNCIONAL la primera en aparecer?",
+    "url": "https://www.youtube.com/watch?v=o-RE0qBGRRA",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "calculo-lambda",
+      "titulo": "Cálculo lambda",
+      "resumen": "Es un lenguaje formal creado por Alonso Church con solo tres elementos (variables, funciones y aplicación de funciones) capaz de expresar cualquier algoritmo; sirvió para demostrar que el problema de decisión no tiene solución.",
+      "desarrollo": "El punto de partida histórico es el problema de decisión, planteado por Hilbert y Ackermann en 1928: ¿se puede construir una máquina que, dada una proposición lógica, determine si es un teorema? Leibniz ya había soñado siglos antes con un lenguaje formal para razonar mecánicamente, pero solo logró calculadoras aritméticas. Church demostró que tal máquina no puede existir, y para hacerlo inventó un sistema nuevo.\n\nEse sistema, el cálculo lambda, es sorprendentemente pequeño. Solo tiene variables, abstracciones (definir una función sobre una variable) y aplicaciones (usar una función con un argumento). Con eso basta para expresar cualquier cómputo. Los booleanos, por ejemplo, no son un tipo básico: verdadero se define como una función que, dados dos valores, devuelve el primero, y falso como la que devuelve el segundo. A partir de ahí se construyen la conjunción, la disyunción y la negación como combinaciones de funciones, y así prácticamente toda la lógica y la computación.\n\nLo valioso es la idea: un lenguaje mínimo puede ser tan potente como cualquier lenguaje de programación, y la función es la pieza fundamental. Esa mentalidad es la raíz de la programación funcional.",
+      "puntos_clave": [
+        "Fue la herramienta con la que Church demostró que el problema de decisión no tiene solución",
+        "Solo tiene variables, funciones y aplicación de funciones",
+        "Puede expresar cualquier algoritmo computable",
+        "Los booleanos se codifican como funciones que eligen entre dos opciones",
+        "Es el fundamento teórico de la programación funcional"
+      ],
+      "cita_video": {
+        "inicio": "01:31",
+        "url": "https://www.youtube.com/watch?v=o-RE0qBGRRA&t=91s",
+        "que_cuenta": "Cuenta el origen del problema de decisión y cómo Church lo resolvió con el cálculo lambda y sus tres elementos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un evaluador visual de expresiones lambda en el que cada reducción se muestra como una sustitución animada de variables por argumentos.",
+        "interaccion": "El usuario elige una expresión, como true o and, y avanza paso a paso la reducción viendo cómo se sustituye cada parámetro hasta llegar al resultado."
+      },
+      "relacionados": [
+        "church-turing-equivalencia",
+        "funciones-puras-y-recursividad"
+      ],
+      "avisos_rigor": [
+        "Verificado: Church publicó el cálculo lambda en 1932-1933 y la indecidibilidad del problema de decisión en 1936 (Turing, también en 1936). La fecha de 1933 del vídeo es aceptable.",
+        "La historia se cuenta de forma muy resumida"
+      ]
+    },
+    {
+      "id": "church-turing-equivalencia",
+      "titulo": "Church y Turing: dos modelos equivalentes de computación",
+      "resumen": "El cálculo lambda y la máquina de Turing son dos modelos distintos de computación que pueden expresar los mismos algoritmos: lo que se calcula con uno se puede simular con el otro.",
+      "desarrollo": "En 1936, casi a la vez que Church, Alan Turing atacó el mismo problema de decisión. Su argumento se apoya en lo que hoy llamamos problema de la parada: ¿existe un algoritmo capaz de decidir si otro termina? Demostró que no con un modelo propio, la máquina de Turing, con una cinta donde se leen y escriben símbolos y un conjunto de estados.\n\nAunque los métodos son muy distintos, se comprobó que ambos modelos tienen el mismo poder: se puede simular una máquina de Turing con cálculo lambda y al revés. Church y Turing (que después coincidieron en Princeton, donde Church dirigió la tesis de Turing) habían descubierto por caminos separados el mismo límite de lo calculable.\n\nLa diferencia de estilo es lo importante para entender los paradigmas. La máquina de Turing tiene un estado mutable, la cinta, que se modifica paso a paso, y eso se parece a la programación imperativa. El cálculo lambda carece de estado, solo transforma valores con funciones, y eso se parece a la funcional. Ambos son modelos teóricos: demuestran qué se puede calcular, no que sean eficientes ni cómodos de usar.",
+      "puntos_clave": [
+        "El problema de la parada es parecido al problema de decisión",
+        "Turing lo resolvió con su máquina, Church con el cálculo lambda",
+        "Los dos modelos pueden simularse mutuamente",
+        "La máquina de Turing tiene estado y cinta, el cálculo lambda no",
+        "Son modelos teóricos, no lenguajes eficientes"
+      ],
+      "cita_video": {
+        "inicio": "05:10",
+        "url": "https://www.youtube.com/watch?v=o-RE0qBGRRA&t=310s",
+        "que_cuenta": "Compara el trabajo de Church con el de Turing y su problema de la parada, y su equivalencia."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos paneles paralelos que resuelven la misma suma: una máquina con cinta y cabezal a la izquierda y una reducción de expresiones lambda a la derecha.",
+        "interaccion": "El usuario ejecuta ambos paneles a la vez con el mismo ejemplo y ve que llegan al mismo resultado por caminos diferentes, destacando dónde hay estado y dónde no."
+      },
+      "relacionados": [
+        "calculo-lambda",
+        "funciones-puras-y-recursividad"
+      ],
+      "avisos_rigor": [
+        "La equivalencia entre ambos modelos se presenta muy escuetamente; formalmente es la tesis de Church-Turing y su demostración de equivalencia es un resultado aparte"
+      ]
+    },
+    {
+      "id": "funciones-puras-y-recursividad",
+      "titulo": "Funciones puras y recursividad sin bucles",
+      "resumen": "En el cálculo lambda no hay estado ni bucles: solo funciones puras. La repetición se obtiene con recursividad, definida mediante un combinador de punto fijo.",
+      "desarrollo": "Sin cinta ni variables mutables, el cálculo lambda solo contiene funciones puras: dadas las mismas entradas devuelven siempre el mismo resultado y no modifican nada externo. Eso plantea un enigma: si no se puede guardar un contador, ¿cómo se hace un bucle for o while?\n\nLa respuesta es la recursividad. Si una función puede recibirse a sí misma como argumento y volver a invocarse, repite un trabajo tantas veces como haga falta, y al sustituir parámetros la expresión crece o se reduce hasta terminar. El cálculo lambda dispone de un combinador para generalizar este patrón, atribuido a Haskell Curry, cuyo nombre se usó después para uno de los lenguajes funcionales más conocidos.\n\nEste legado explica muchos rasgos de la programación actual. Lisp, creado a finales de los años cincuenta por McCarthy, adoptó la notación de Church para usar funciones como argumentos, y después llegaron ML, Miranda y Haskell. Hoy, map, filter y reduce en lenguajes como JavaScript, Python o Java son aplicaciones de la misma idea: funciones puras que transforman datos sin estado compartido, más fáciles de leer y de razonar.",
+      "puntos_clave": [
+        "Una función pura devuelve lo mismo para las mismas entradas y no tiene efectos externos",
+        "Sin estado no hay bucles tradicionales; se usa recursividad",
+        "El combinador de punto fijo generaliza la recursión",
+        "Lisp llevó la notación de Church a un lenguaje de programación real",
+        "map, filter y reduce descienden de esta forma de pensar"
+      ],
+      "cita_video": {
+        "inicio": "06:13",
+        "url": "https://www.youtube.com/watch?v=o-RE0qBGRRA&t=373s",
+        "que_cuenta": "Explica por qué el cálculo lambda solo tiene funciones puras y cómo obtiene repetición con recursividad."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una función que se llama a sí misma dibujada como una pila de cajas anidadas; cada llamada resta uno al parámetro hasta llegar al caso base.",
+        "interaccion": "El usuario cambia el valor de entrada de un factorial recursivo y ve cómo se apilan y se resuelven las llamadas, comparándolo con un bucle que modifica un contador."
+      },
+      "relacionados": [
+        "calculo-lambda",
+        "church-turing-equivalencia"
+      ],
+      "avisos_rigor": [
+        "En la transcripción el combinador y su autor aparecen con nombres mal reconocidos; la atribución corresponde a Haskell Curry y su combinador de punto fijo",
+        "Los lenguajes actuales incluyen tipos, clases y efectos que no existen en el cálculo lambda clásico"
+      ]
+    }
+  ]
+}

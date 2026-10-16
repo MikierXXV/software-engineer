@@ -1,0 +1,164 @@
+{
+  "id": "arboles-heaps-y-tries",
+  "familia_id": "fundamentos-cs",
+  "orden": 6,
+  "simbolo": "Tree",
+  "titulo": "Árboles, heaps y tries",
+  "sinonimos": [
+    "árbol",
+    "árbol binario",
+    "heap",
+    "montículo",
+    "cola de prioridad",
+    "priority queue",
+    "trie",
+    "árbol de prefijos",
+    "autocompletado",
+    "árbol de Merkle",
+    "jerarquía"
+  ],
+  "resumen": "Un árbol es un grafo sin ciclos con raíz y un único padre por nodo, ideal para jerarquías. Sobre él se construyen el heap, que da el mínimo o el máximo al instante y sirve de cola de prioridad, y el trie, que comparte camino entre palabras con el mismo prefijo y hace posible el autocompletado.",
+  "idea": "Un árbol es un grafo sin ciclos con un solo padre por nodo; el heap añade una regla de orden y el trie comparte caminos entre prefijos.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "El HTML de una página",
+        "texto": "Un `body` contiene `div`s que contienen párrafos: cada nodo, salvo la raíz, tiene **exactamente un padre**. Lo mismo ocurre con un sistema de ficheros o un organigrama.",
+        "icono": "arbol"
+      },
+      {
+        "titulo": "Una cola donde sale lo más urgente",
+        "texto": "Un heap es la base de una cola de prioridad: no sale lo más antiguo, sino el **mínimo o el máximo**, que siempre espera en la raíz.",
+        "icono": "fila"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Árbol: sin ciclos y un padre",
+      "texto": "Todo nodo salvo la raíz tiene exactamente un padre, así que entre dos nodos cualesquiera hay **un único camino**."
+    },
+    {
+      "titulo": "Heap: un árbol con una regla",
+      "texto": "Árbol binario completo donde cada padre es menor o igual que sus hijos (heap de mínimos) o mayor o igual (de máximos): el extremo está en la raíz y se consulta en tiempo constante."
+    },
+    {
+      "titulo": "Insertar: el valor sube",
+      "texto": "Entra por el último hueco y sube intercambiándose con su padre mientras rompa la regla."
+    },
+    {
+      "titulo": "Extraer: el último desciende",
+      "texto": "Al sacar la raíz, el último nodo ocupa su sitio y desciende. Ambas operaciones recorren **una sola rama**, de altura logarítmica."
+    },
+    {
+      "titulo": "Trie: una letra por nivel",
+      "texto": "La raíz está vacía y las palabras con el mismo principio comparten el trozo inicial del camino. Para autocompletar se sigue el prefijo: el subárbol que cuelga de ahí contiene las palabras que empiezan así."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Tres árboles, tres usos",
+    "columnas": [
+      "Árbol",
+      "Heap",
+      "Trie"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué es",
+        "valores": [
+          "Un grafo sin ciclos, con raíz y un padre por nodo",
+          "Un árbol binario completo con regla de orden",
+          "Un árbol que guarda palabras letra a letra"
+        ]
+      },
+      {
+        "criterio": "Qué da",
+        "valores": [
+          "Un único camino entre dos nodos cualesquiera",
+          "El mínimo (o el máximo) en la raíz, en tiempo constante",
+          "Las palabras de un prefijo, colgando de un nodo"
+        ]
+      },
+      {
+        "criterio": "Coste",
+        "valores": [
+          "Depende del recorrido y de la forma del árbol",
+          "Insertar y extraer: tiempo logarítmico",
+          "Llegar al prefijo depende de su longitud, no del tamaño del diccionario; listar las sugerencias, de cuántas haya"
+        ]
+      },
+      {
+        "criterio": "Sirve para",
+        "valores": [
+          "HTML, ficheros, organigramas, la sintaxis de un lenguaje",
+          "Colas de prioridad: planificadores y caminos mínimos",
+          "Autocompletado, teléfonos, una agenda"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Esperar del heap más que el extremo",
+    "texto": "El tiempo constante vale **solo para consultar el mínimo (o el máximo)**. Insertar y extraer cuestan tiempo logarítmico, y buscar cualquier otro elemento obliga a recorrerlo entero: el heap solo ordena lo justo para que el extremo esté arriba."
+  },
+  "cuando": {
+    "si": [
+      "Datos **jerárquicos**: el HTML, un sistema de ficheros, un organigrama.",
+      "Necesitas siempre **lo más urgente**: planificadores y caminos mínimos.",
+      "Autocompletar o buscar por **prefijos comunes**, como teléfonos o una agenda."
+    ],
+    "no": [
+      "Un **trie** cuando casi no hay coincidencias: puede gastar mucha memoria."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Otros árboles",
+      "texto": "Una variante muy usada es el árbol binario, con como máximo dos hijos por nodo; si además los menores van a la izquierda y los mayores a la derecha, es un **árbol de búsqueda binaria**, el de la primera pestaña de la máquina: buscar es bajar. Existen otras de uso concreto, como los árboles de Merkle, que verifican datos con rapidez en cadenas de bloques."
+    },
+    {
+      "titulo": "Árboles en el frontend",
+      "texto": "Muchos algoritmos de frontend recorren árboles, por ejemplo para detectar qué cambió o para propagar un evento hacia los ancestros."
+    }
+  ],
+  "puntos_clave": [
+    "Árbol: sin ciclos, con un único padre por nodo y un único camino entre dos nodos",
+    "El HTML y los sistemas de ficheros son árboles; el árbol binario tiene máximo dos hijos",
+    "Heap: padre menor (o mayor) que sus hijos, el extremo en la raíz en tiempo constante",
+    "Insertar o extraer en un heap cuesta tiempo logarítmico; es la base de la cola de prioridad",
+    "Trie: un carácter por nivel, prefijos compartidos, autocompletado por el subárbol del prefijo"
+  ],
+  "matices": [
+    "El vídeo condensa los grafos en una frase aunque son un campo enorme; aquí se tratan en su propia página.",
+    "Un árbol de búsqueda binaria solo es rápido si está equilibrado: insertado en orden degenera en una lista. Las versiones que se equilibran solas (AVL, rojinegros) quedan fuera del vídeo.",
+    "Un trie ingenuo gasta un nodo por letra; las variantes comprimidas (radix tree) juntan los tramos sin bifurcaciones para ahorrar memoria."
+  ],
+  "video": {
+    "id": "iDHzQO2r3xo",
+    "titulo": "8 Estructuras de Datos que todo Programador Debería Conocer",
+    "inicio": "08:52",
+    "segundos": 532,
+    "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=532s",
+    "que_cuenta": "Define el árbol como un grafo particular y lo ilustra con la jerarquía del HTML."
+  },
+  "tambien_en": [
+    {
+      "id": "5k2DWMRTXMM",
+      "titulo": "6 ESTRUCTURAS de DATOS que todo INGENIERO debería CONOCER"
+    }
+  ],
+  "relacionados": [
+    "grafos-bfs-y-dfs",
+    "pilas-y-colas",
+    "busqueda-binaria",
+    "indices-de-base-de-datos",
+    "dom-y-dom-virtual"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Tres pestañas sobre un mismo lienzo: un árbol de búsqueda binaria con el camino de cada inserción y búsqueda; un heap binario con la raíz resaltada y flechas de intercambio al insertar; y un trie de letras que crece al añadir palabras con el camino del prefijo iluminado.",
+    "interaccion": "El usuario inserta y extrae valores en el heap y ve los intercambios, y escribe un prefijo en el trie para ver las sugerencias que cuelgan del nodo alcanzado."
+  }
+}

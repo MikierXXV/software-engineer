@@ -1,0 +1,167 @@
+{
+  "id": "tipos-de-bases-de-datos",
+  "familia_id": "bases-de-datos",
+  "orden": 1,
+  "simbolo": "DB",
+  "titulo": "Relational and non-relational databases",
+  "sinonimos": [
+    "relational",
+    "relacional",
+    "non-relational",
+    "no relacional",
+    "SQL",
+    "NoSQL",
+    "document",
+    "documental",
+    "key-value",
+    "clave-valor",
+    "graph",
+    "grafos",
+    "time series",
+    "series temporales",
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "Redis",
+    "Neo4j",
+    "InfluxDB",
+    "foreign key",
+    "clave foránea"
+  ],
+  "resumen": "Databases are grouped into families according to how they store information: tables with relationships, documents, key-value pairs, graphs or time series. None is best for everything; each fits a type of data and query, and it is common to combine several in one product.",
+  "video": {
+    "id": "xz1fJ7M2g-o",
+    "titulo": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos",
+    "inicio": "02:04",
+    "segundos": 124,
+    "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=124s",
+    "que_cuenta": "Presents the relational model, its tables and its ability to relate entities, and clears up the confusion with SQL."
+  },
+  "tambien_en": [
+    {
+      "id": "vvsqP1f1JJs",
+      "titulo": "5 Bases de Datos que DEBERÍAS CONOCER (como Ingeniero de Software)"
+    }
+  ],
+  "relacionados": [
+    "normalizacion",
+    "indices-de-base-de-datos",
+    "teorema-cap",
+    "modelado-por-patrones-de-acceso",
+    "replicacion-y-sharding"
+  ],
+  "idea": "There is no best database for everything: each family —relational, document, key-value, graph, time series— handles one kind of data and query well.",
+  "pasos": [
+    {
+      "titulo": "Relational: linked tables",
+      "texto": "Each table describes a type of entity, columns are attributes and each row is one case. Tables are **linked** to each other through identifiers. The model was proposed by Edgar Codd in 1970."
+    },
+    {
+      "titulo": "The engine prevents orphans",
+      "texto": "A foreign key only accepts identifiers that exist in another table, so the engine itself prevents orphan records or deleting something another record points to."
+    },
+    {
+      "titulo": "Relational is not SQL",
+      "texto": "SQL is a query language that databases of other types can also offer. That's why it's better to say relational and non-relational than SQL and NoSQL."
+    },
+    {
+      "titulo": "Many designs under “non-relational”",
+      "texto": "Document, key-value, graph and time-series: very different designs, each built for one kind of data and query."
+    },
+    {
+      "titulo": "Choosing isn't a race",
+      "texto": "Start from what is known and reliable, which in many cases is a relational one, and switch only when the shape of the data, the volume or the kind of query demands it."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "The five families at a glance",
+    "columnas": [
+      "How it stores",
+      "Shines at"
+    ],
+    "filas": [
+      {
+        "criterio": "Relational (PostgreSQL, MySQL)",
+        "valores": [
+          "Tables with fixed columns, linked by foreign keys",
+          "Consistency and structure; changing the schema or spreading data is more work"
+        ]
+      },
+      {
+        "criterio": "Document (MongoDB)",
+        "valores": [
+          "JSON-like objects without a closed schema",
+          "Products that are still changing; the application manages relations and integrity"
+        ]
+      },
+      {
+        "criterio": "Key-value (Redis)",
+        "valores": [
+          "A huge dictionary: you ask for a key and get the value",
+          "Caches and sessions, with keys designed around the planned queries"
+        ]
+      },
+      {
+        "criterio": "Graph (Neo4j)",
+        "valores": [
+          "Nodes and edges, with operations like the shortest path",
+          "Social networks and maps"
+        ]
+      },
+      {
+        "criterio": "Time series (InfluxDB)",
+        "valores": [
+          "Measurements with a timestamp",
+          "Absorbing many measurements and querying them by interval, like monitoring metrics"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Looking for the best database for everything",
+    "texto": "It doesn't exist: a question like “friends of friends” is natural in a graph; key-value can't ask it as such, and the application would have to fetch lists and cross them by hand. One product can keep payments in a relational database and user activity or a cache in another. Try it in the machine: “Query” → “Friends of friends”."
+  },
+  "cuando": {
+    "si": [
+      "You're starting out with no reason for anything else: **start with a relational one**, known and reliable.",
+      "The shape of the data, the volume or the kind of query **no longer fit**: consider another family.",
+      "Different parts of the product ask for different things: combine several databases."
+    ],
+    "no": [
+      "Document: the application takes care of relations and integrity.",
+      "Key-value: searching by anything other than the key is costly.",
+      "Relational: changing the schema or spreading data across machines is more work."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Redis and memory",
+      "texto": "Redis works in memory, but it can write the data to disk; and there are key-value stores designed for disk from the start, like RocksDB or DynamoDB."
+    },
+    {
+      "titulo": "SQL and NoSQL, a common label",
+      "texto": "It's the most widespread pair of names, but it mixes a language with a model: that's why it's better to say relational and non-relational."
+    }
+  ],
+  "puntos_clave": [
+    "Relational: tables with fixed columns, relationships between them and consistency enforced by the engine through foreign keys",
+    "Relational isn't the same as SQL: SQL is a language; relational is the model of tables and relationships",
+    "Document: JSON-like objects with a flexible schema, at the cost of managing relationships and consistency in the application",
+    "Key-value: very fast access by key, but queries limited to what the key design allows",
+    "Graph and time series solve one specific problem well: complex relationships or measurements over time",
+    "There is no optimal database for everything; combining several in a product is normal"
+  ],
+  "matices": [
+    "The preference for relational as the default option and the criticism of the SQL versus NoSQL split are the author's assessments, although very widespread.",
+    "The examples of which company uses which database and each product's offering are data from the time of the videos and may have changed.",
+    "The sources treat document, key-value, graph and time series separately; in practice there are multi-model products that mix several.",
+    "“Relational” doesn't come from the links between tables, as it is sometimes explained, but from the mathematical “relation” in Codd's model: each table is a relation."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Four panels with the same data, a user and their friends, represented as a table, a document, a key-value pair and a graph, plus a time series of a metric.",
+    "interaccion": "The user chooses a query (by identifier, by attribute, friends of friends, hourly average) and sees which families solve it easily and which force a full scan."
+  }
+}

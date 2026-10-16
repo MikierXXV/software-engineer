@@ -1,0 +1,271 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "proporcion": [
+      2.3333333333333335,
+      0.62
+    ],
+    "alternativa": "Una fila con la rama de trabajo, las pruebas automáticas, la rama principal y producción. Un cambio sube, las pruebas corren solas y, si pasan, se integra: eso es integración continua. Después, o se despliega a producción sin intervención —despliegue continuo— o espera una aprobación manual —entrega continua—. Un cambio que rompe una prueba se detiene pronto, donde arreglarlo cuesta poco.",
+    "resolucion": "La integración continua comprueba y une cada cambio; el despliegue continuo lo lleva además a producción solo. Detectar el fallo pronto, a la izquierda, es lo que lo abarata.",
+    "controles": [
+      {
+        "id": "salida",
+        "etiqueta": "A producción",
+        "opciones": [
+          {
+            "id": "continuo",
+            "etiqueta": "Sin paso manual"
+          },
+          {
+            "id": "manual",
+            "etiqueta": "Con aprobación",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "aprob",
+                  "x": 75,
+                  "y": 86,
+                  "etiqueta": "Aprobación",
+                  "tipo": "ficha",
+                  "oculto": false,
+                  "movil": [
+                    78,
+                    74
+                  ]
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "main",
+                  "a": "prod",
+                  "quitar": true
+                },
+                {
+                  "de": "main",
+                  "a": "aprob"
+                },
+                {
+                  "de": "aprob",
+                  "a": "prod"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Una persona termina un cambio y lo sube desde su rama de trabajo.",
+                  "activos": [
+                    "rama"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "rama",
+                      "a": "pruebas",
+                      "etiqueta": "push"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Integración continua: las pruebas automáticas corren solas sobre ese cambio, sin que nadie las lance.",
+                  "activos": [
+                    "pruebas"
+                  ],
+                  "estados": {
+                    "pruebas": "ok"
+                  },
+                  "sub": {
+                    "pruebas": "todo pasa ✓"
+                  }
+                },
+                {
+                  "texto": "Como pasan, el cambio se incorpora a la rama principal. Aquí acaba la integración continua.",
+                  "mensajes": [
+                    {
+                      "de": "pruebas",
+                      "a": "main",
+                      "etiqueta": "integra"
+                    }
+                  ],
+                  "estados": {
+                    "pruebas": "ok"
+                  }
+                },
+                {
+                  "texto": "Entrega continua: el cambio queda listo para salir, pero espera a que una persona dé su aprobación.",
+                  "mensajes": [
+                    {
+                      "de": "main",
+                      "a": "aprob",
+                      "etiqueta": "listo"
+                    }
+                  ],
+                  "activos": [
+                    "aprob"
+                  ]
+                },
+                {
+                  "texto": "Alguien aprueba y entonces se despliega. Ese botón es la diferencia entre entrega y despliegue continuos.",
+                  "mensajes": [
+                    {
+                      "de": "aprob",
+                      "a": "prod"
+                    }
+                  ],
+                  "sub": {
+                    "prod": "versión nueva"
+                  }
+                },
+                {
+                  "texto": "Otro cambio rompe una prueba. Se detiene antes de llegar a la principal: arreglarlo ahora es barato (shift left).",
+                  "mensajes": [
+                    {
+                      "de": "rama",
+                      "a": "pruebas",
+                      "etiqueta": "push"
+                    }
+                  ],
+                  "estados": {
+                    "pruebas": "error",
+                    "main": "atenuado",
+                    "prod": "atenuado"
+                  },
+                  "sub": {
+                    "pruebas": "1 prueba falla ✗"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "rama",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Rama de trabajo"
+      },
+      {
+        "id": "pruebas",
+        "x": 36,
+        "y": 50,
+        "etiqueta": "Pruebas automáticas",
+        "rol": "acento"
+      },
+      {
+        "id": "main",
+        "x": 62,
+        "y": 50,
+        "etiqueta": "Rama principal"
+      },
+      {
+        "id": "prod",
+        "x": 88,
+        "y": 50,
+        "etiqueta": "Producción",
+        "tipo": "cilindro",
+        "sub": "versión actual"
+      },
+      {
+        "id": "aprob",
+        "x": 75,
+        "y": 86,
+        "etiqueta": "Aprobación",
+        "tipo": "ficha",
+        "oculto": true,
+        "movil": [
+          78,
+          74
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "rama",
+        "a": "pruebas"
+      },
+      {
+        "de": "pruebas",
+        "a": "main"
+      },
+      {
+        "de": "main",
+        "a": "prod"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Una persona termina un cambio y lo sube desde su rama de trabajo.",
+        "activos": [
+          "rama"
+        ],
+        "mensajes": [
+          {
+            "de": "rama",
+            "a": "pruebas",
+            "etiqueta": "push"
+          }
+        ]
+      },
+      {
+        "texto": "Integración continua: las pruebas automáticas corren solas sobre ese cambio, sin que nadie las lance.",
+        "activos": [
+          "pruebas"
+        ],
+        "estados": {
+          "pruebas": "ok"
+        },
+        "sub": {
+          "pruebas": "todo pasa ✓"
+        }
+      },
+      {
+        "texto": "Como pasan, el cambio se incorpora a la rama principal. Aquí acaba la integración continua.",
+        "mensajes": [
+          {
+            "de": "pruebas",
+            "a": "main",
+            "etiqueta": "integra"
+          }
+        ],
+        "estados": {
+          "pruebas": "ok"
+        }
+      },
+      {
+        "texto": "Despliegue continuo: sin ningún paso manual, la versión nueva sale a producción sola.",
+        "mensajes": [
+          {
+            "de": "main",
+            "a": "prod",
+            "etiqueta": "despliega"
+          }
+        ],
+        "activos": [
+          "prod"
+        ],
+        "sub": {
+          "prod": "versión nueva"
+        }
+      },
+      {
+        "texto": "Otro cambio rompe una prueba. Se detiene antes de llegar a la principal: arreglarlo ahora es barato (shift left).",
+        "mensajes": [
+          {
+            "de": "rama",
+            "a": "pruebas",
+            "etiqueta": "push"
+          }
+        ],
+        "estados": {
+          "pruebas": "error",
+          "main": "atenuado",
+          "prod": "atenuado"
+        },
+        "sub": {
+          "pruebas": "1 prueba falla ✗"
+        }
+      }
+    ]
+  }
+}

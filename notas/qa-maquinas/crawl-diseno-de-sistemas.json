@@ -1,0 +1,206 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 4Se empieza por lo sencillo: cliente, servidor y base de datos. Antes de añadir nada, se acota el alcance.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 4Se pregunta qué domina: lecturas o escrituras. Aquí, sobre todo lecturas de pocos usuarios.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 4Se estima el tamaño: 10 000 usuarios × 1 KB cada uno son unos 10 MB.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 4Cabe en cualquier máquina y sobra capacidad: tres capas bastan. Complicarlo más sería diseñar para un problema que no existe.",
+    "med": "",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Pocos usuarios",
+    "Millones",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar"
+   ],
+   "medidores": [],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Tres bloques en fila: cliente, servidor y base de datos. Con pocos usuarios, una estimación del tamaño de los datos muestra que cabe en una máquina y las tres piezas bastan. Con millones de usuarios, el servidor se satura y se añaden un balanceador y una réplica; después una caché protege a la base ",
+   "total": 4
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 4Start with the simple version: client, server and database. Before adding anything, the scope is narrowed.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 4Ask what dominates: reads or writes. Here, mostly reads from few users.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 4Estimate the size: 10,000 users × 1 KB each is about 10 MB.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 4It fits in any machine with room to spare: three tiers are enough. Complicating it more would be designing for a problem that does not exist.",
+    "med": "",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "Few users",
+    "Millions",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart"
+   ],
+   "medidores": [],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Three blocks in a row: client, server and database. With few users, a size estimate shows the data fits on one machine and the three pieces suffice. With millions of users the server saturates and a load balancer and a replica are added; then a cache protects the database, resolving one bottleneck a",
+   "total": 4
+  },
+  "medInicial": []
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 4Se empieza por lo sencillo: cliente, servidor y base de datos. Antes de añadir nada, se acota el alcance.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 4Se pregunta qué domina: lecturas o escrituras. Aquí, sobre todo lecturas de pocos usuarios.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 4Se estima el tamaño: 10 000 usuarios × 1 KB cada uno son unos 10 MB.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 4Cabe en cualquier máquina y sobra capacidad: tres capas bastan. Complicarlo más sería diseñar para un problema que no existe.",
+    "med": "",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Pocos usuarios",
+    "Millones",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar"
+   ],
+   "medidores": [],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Tres bloques en fila: cliente, servidor y base de datos. Con pocos usuarios, una estimación del tamaño de los datos muestra que cabe en una máquina y las tres piezas bastan. Con millones de usuarios, el servidor se satura y se añaden un balanceador y una réplica; después una caché protege a la base ",
+   "total": 4
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 4Start with the simple version: client, server and database. Before adding anything, the scope is narrowed.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 4Ask what dominates: reads or writes. Here, mostly reads from few users.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 4Estimate the size: 10,000 users × 1 KB each is about 10 MB.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 4It fits in any machine with room to spare: three tiers are enough. Complicating it more would be designing for a problem that does not exist.",
+    "med": "",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "Few users",
+    "Millions",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart"
+   ],
+   "medidores": [],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Three blocks in a row: client, server and database. With few users, a size estimate shows the data fits on one machine and the three pieces suffice. With millions of users the server saturates and a load balancer and a replica are added; then a cache protects the database, resolving one bottleneck a",
+   "total": 4
+  },
+  "medInicial": []
+ }
+}

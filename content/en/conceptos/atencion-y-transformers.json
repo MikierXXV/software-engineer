@@ -1,0 +1,130 @@
+{
+  "id": "atencion-y-transformers",
+  "familia_id": "ia-agentes",
+  "orden": 2,
+  "simbolo": "Att",
+  "titulo": "Attention and transformers",
+  "sinonimos": [
+    "transformer",
+    "atención",
+    "attention",
+    "self-attention",
+    "neural network",
+    "red neuronal"
+  ],
+  "resumen": "A neural network learns a function from examples. The transformer made attention its central piece: each token calculates how much to focus on all the others in the sentence, which makes it possible to relate distant words and generate coherent text.",
+  "idea": "A neural network learns a function from examples; the transformer made attention its core: each token weighs all the others in the sentence, so it can relate distant words.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Underlining with varying intensity",
+        "texto": "To understand one word, imagine underlining the others **more or less firmly** depending on how much they help you. That intensity is the attention weight.",
+        "icono": "lupa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "A network learns a function",
+      "texto": "It is a mathematical model in layers, very loosely inspired by the brain. From examples it learns a boundary between points of two colors and decides the color of a new one."
+    },
+    {
+      "titulo": "Its weak spot: long sentences",
+      "texto": "In “the cat stayed home because it was cold and it was tired”, the reason sits far from the subject. Recurrent networks, which read word by word, tended to lose that link along the way."
+    },
+    {
+      "titulo": "2017: the transformer arrives",
+      "texto": "Attention already existed, but the transformer drops reading in order and relies on it alone: for each token a **weight is computed against all the others**."
+    },
+    {
+      "titulo": "The model sees the sentence at once",
+      "texto": "With those weights it decides which parts matter to interpret each one. That is attention."
+    },
+    {
+      "titulo": "Text keeps its meaning better",
+      "texto": "It is not a chain of plausible but disconnected words. Attention underlies GPT and today's language models."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Before and after the transformer",
+    "intro": "The difference lies in how the words of a long sentence get related.",
+    "columnas": [
+      "Before the transformer",
+      "With attention"
+    ],
+    "filas": [
+      {
+        "criterio": "How it reads the sentence",
+        "valores": [
+          "Recurrent networks went through it in order and the link tended to get lost",
+          "Sees the complete sentence at once"
+        ]
+      },
+      {
+        "criterio": "Distant words",
+        "valores": [
+          "The reason (“it was cold”) sits far from the subject (“the cat”) and gets disconnected",
+          "Each token has a weight against all the others, so the link is kept"
+        ]
+      },
+      {
+        "criterio": "Generated text",
+        "valores": [
+          "Risk of plausible but disconnected words",
+          "Keeps its meaning better"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Reading attention as an explanation",
+    "texto": "Attention weights **are not an explanation** of the model's reasoning: they are part of the computation, and they vary by layer and by head."
+  },
+  "cuando": {
+    "si": [
+      "You want to understand why a model **keeps the meaning** in long sentences.",
+      "You want to know what changed in 2017 compared with earlier architectures."
+    ],
+    "no": [
+      "The weights in an example like this are **illustrative**: the real ones change in every layer and every attention head."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Before: classifying",
+      "texto": "For years, neural networks were used mostly to classify, for example recognizing characters in an image."
+    }
+  ],
+  "puntos_clave": [
+    "A neural network fits a function from example data",
+    "Before the transformer, relating widely separated words was hard",
+    "Attention assigns each token a weight with respect to all the others",
+    "The model sees the whole sentence at once, not word by word",
+    "It is the foundation of today's language models"
+  ],
+  "matices": [
+    "Attention wasn't born in 2017: it had been used in machine translation since 2014. What was new in the paper “Attention Is All You Need” (Vaswani et al., 2017) was removing in-order reading and keeping only attention, which also allows parallel computation.",
+    "“Sees the whole sentence” needs a caveat when generating: each token only attends to the earlier ones, because the later ones don't exist yet."
+  ],
+  "video": {
+    "id": "MgtM_Ktuc5A",
+    "titulo": "Todo lo que necesitas saber sobre el desarrollo con IA",
+    "inicio": "05:45",
+    "segundos": 345,
+    "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=345s",
+    "que_cuenta": "Shows the problem of long sentences with the example of the tired cat and presents the transformer with weights between words."
+  },
+  "relacionados": [
+    "llm-y-tokens",
+    "embeddings",
+    "ventana-de-contexto"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A sentence with arcs between words whose thickness represents attention weight; when you pick a word you see which of the others it attends to, and “tired” highlights its link to “cat”.",
+    "interaccion": "The user selects a token and sees its attention distribution; lengthens the sentence and checks that the link to the distant word is maintained."
+  }
+}

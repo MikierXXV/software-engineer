@@ -1,0 +1,124 @@
+{
+  "simbolo": "Rf",
+  "sinonimos": [
+    "refactorizar",
+    "refactoring",
+    "code smell",
+    "olor de código",
+    "olores del código",
+    "código muerto",
+    "dead code",
+    "clase Dios",
+    "god class",
+    "obsesión por los primitivos",
+    "primitive obsession",
+    "lista de parámetros larga",
+    "SonarQube",
+    "deuda técnica"
+  ],
+  "resumen": "Refactorizar es cambiar la estructura interna del código sin alterar su comportamiento visible, apoyado en pruebas y sin mezclarlo con arreglos o nuevas funciones. Los code smells son indicios, no errores, de que conviene hacerlo: duplicación, listas de parámetros largas, primitivos en lugar de objetos de dominio, código muerto y clases gigantes.",
+  "desarrollo": "Refactorizar tiene una definición estricta: modificar cómo está construido el código —su estructura o su diseño— de forma que quien lo usa no note ninguna diferencia. Reescribir una función para que se lea mejor, partirla o probar otro algoritmo es refactorizar si las mismas entradas dan las mismas salidas; corregir un fallo o añadir una función cambia el comportamiento y no lo es. Mezclar ambas cosas en un mismo cambio dificulta saber qué se rompió, así que primero se ordena y luego se arregla o se amplía. Lo difícil es saber con certeza que nada cambió: comprobarlo a ojo es arriesgado, por eso se apoya en pruebas automáticas. Además, toda refactorización conlleva riesgo de errores nuevos. Una postura prudente solo la justifica por una mejora notable de rendimiento o por preparar el código para mantenerlo y ampliarlo, no por moda o gusto; otros enfoques aceptan también limpiezas pequeñas y continuas. Lo importante es una razón explícita.\n\nUn code smell o olor es un síntoma superficial de un problema de estructura más profundo: el programa puede funcionar y aun así ser difícil de leer, cambiar o ampliar. Son pistas y no mandamientos: se aprenden al escribir y revisar, admiten excepciones —en una prueba de concepto desechable— y hay analizadores estáticos como SonarQube que los detectan, se configuran y los comentan en una pull request. Cada olor suele tener una receta conocida, y los editores automatizan refactors mecánicos, como extraer una función de un trozo seleccionado.\n\nLos más comunes. El código duplicado se extrae a una función común para que un cambio futuro se haga una vez. Una lista de parámetros larga indica que la función hace demasiado, y se parte en otras encadenadas, o que varios parámetros hablan del mismo concepto, y se agrupan en un objeto: la llamada se lee mejor y añadir un ajuste es añadir un campo, sin cambiar la firma. La obsesión por los tipos primitivos guarda el dinero como un decimal suelto, pero no todas las monedas tienen los mismos decimales, la coma flotante trae problemas de redondeo y comparación, y un número no dice si son euros o dólares; un objeto Dinero con cantidad y moneda concentra las reglas, o mejor, una biblioteca madura. El código muerto —funciones sin uso, ramas que ya no pueden cumplirse, trozos comentados— confunde, y se borra porque el control de versiones permite recuperarlo. La clase gigante o clase Dios, como una clase de utilidades que mezcla aritmética, estadística y geometría, se reconoce porque cuesta explicar su propósito en una frase, y se divide en clases cohesionadas por tema, en línea con la responsabilidad única.",
+  "idea": "Refactorizar es cambiar la estructura interna del código sin que cambie su comportamiento visible; los code smells son indicios de que conviene hacerlo.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Ordenar el taller",
+        "texto": "Por la puerta salen las mismas piezas de siempre, pero ahora sabes dónde está cada herramienta. Si además cambias lo que fabricas, ya no estás ordenando: estás **arreglando o ampliando**.",
+        "icono": "caja"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Qué es refactorizar",
+      "texto": "Modificar cómo está construido el código —su estructura o su diseño— de forma que quien lo usa no note ninguna diferencia: las mismas entradas dan las mismas salidas."
+    },
+    {
+      "titulo": "Qué no lo es",
+      "texto": "Corregir un fallo o añadir una función cambia el comportamiento. Mezclarlo en un mismo cambio dificulta saber qué se rompió: primero se ordena y luego se arregla o se amplía."
+    },
+    {
+      "titulo": "Las pruebas como red",
+      "texto": "Lo difícil es saber con certeza que nada cambió. Comprobarlo a ojo es arriesgado, por eso se apoya en pruebas automáticas; aun así, toda refactorización conlleva riesgo de errores nuevos."
+    },
+    {
+      "titulo": "Detectar el olor",
+      "texto": "Un code smell es un síntoma superficial de un problema de estructura más profundo: el programa puede funcionar y aun así ser difícil de leer, cambiar o ampliar."
+    },
+    {
+      "titulo": "Aplicar la receta",
+      "texto": "Cada olor suele tener una receta conocida, y los editores automatizan refactors mecánicos, como extraer una función de un trozo seleccionado."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "De cinco números mudos a objetos con nombre",
+    "intro": "Dos olores a la vez: una **lista de parámetros larga** y la **obsesión por los primitivos**. El comportamiento visible es el mismo antes y después.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Antes",
+        "codigo": "function precioFinal(\n  cantidad: number, moneda: string, descuento: number, iva: number, redondear: boolean,\n): string {\n  const total = cantidad * (1 - descuento) * (1 + iva)\n  const resultado = redondear ? Math.round(total * 100) / 100 : total\n  return resultado + \" \" + moneda\n}\n\n// ¿Euros o dólares? ¿Qué es cada número? Nadie lo sabe sin abrir la función.\nconsole.log(precioFinal(19.99, \"EUR\", 0.1, 0.21, true))",
+        "nota": "Funciona, pero la llamada **no se explica sola** y el dinero es un número suelto."
+      },
+      {
+        "etiqueta": "Después",
+        "codigo": "class Dinero {                                   // objeto de dominio\n  constructor(readonly cantidad: number, readonly moneda: string) {}\n  por(factor: number) { return new Dinero(this.cantidad * factor, this.moneda) }\n  redondeado() { return new Dinero(Math.round(this.cantidad * 100) / 100, this.moneda) }\n  texto() { return this.cantidad + \" \" + this.moneda }\n}\n\ninterface Ajustes { descuento: number; iva: number; redondear: boolean }   // un concepto, un objeto\n\nfunction precioFinal(base: Dinero, ajustes: Ajustes): string {\n  const total = base.por((1 - ajustes.descuento) * (1 + ajustes.iva))\n  return (ajustes.redondear ? total.redondeado() : total).texto()\n}\n\n// La misma salida que antes; añadir un ajuste es añadir un campo, sin cambiar la firma.\nconsole.log(precioFinal(new Dinero(19.99, \"EUR\"), { descuento: 0.1, iva: 0.21, redondear: true }))",
+        "nota": "Un objeto `Dinero` concentra las reglas y los ajustes viajan juntos. Mejor aún, una **biblioteca madura**."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue los olores que describe la fuente (parámetros en exceso, primitivos en lugar de dominio), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Mezclar refactor con arreglos",
+    "texto": "Si en el mismo cambio ordenas y corriges, ya no sabes qué se rompió. **Primero se ordena, luego se arregla o se amplía.** Pruébalo en la máquina: «Esto no es refactor» muestra un cambio que sí altera el comportamiento."
+  },
+  "cuando": {
+    "si": [
+      "Hay una **mejora notable de rendimiento** a la vista.",
+      "Preparas el código para **mantenerlo y ampliarlo**.",
+      "Tienes **pruebas automáticas** que avisen de que nada cambió.",
+      "Una herramienta como **SonarQube** detecta olores, se configura y los comenta en una pull request."
+    ],
+    "no": [
+      "Solo por **moda o gusto**: conlleva riesgo de errores nuevos.",
+      "Mezclado con **arreglos o funciones nuevas**.",
+      "En una **prueba de concepto desechable**, los olores admiten excepciones."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Duplicación y parámetros en exceso",
+      "texto": "El código duplicado se extrae a una función común para que un cambio futuro se haga una vez. Una lista de parámetros larga indica que la función hace demasiado, y se parte, o que varios parámetros hablan del mismo concepto, y se agrupan en un objeto."
+    },
+    {
+      "titulo": "Obsesión por los primitivos",
+      "texto": "Guardar el dinero como un decimal suelto falla: no todas las monedas tienen los mismos decimales, la coma flotante trae problemas de redondeo y comparación, y un número no dice si son euros o dólares. Un objeto Dinero con cantidad y moneda concentra las reglas."
+    },
+    {
+      "titulo": "Código muerto y clase Dios",
+      "texto": "El código muerto —funciones sin uso, ramas que ya no pueden cumplirse, trozos comentados— confunde, y se borra porque el control de versiones permite recuperarlo. La clase Dios se reconoce porque cuesta explicar su propósito en una frase, y se divide por temas."
+    }
+  ],
+  "puntos_clave": [
+    "Refactorizar cambia la estructura interna, no el comportamiento visible; corregir o ampliar no es refactorizar",
+    "No mezclar refactor y cambios funcionales, y apoyarse en pruebas automáticas para comprobar",
+    "Un olor es un indicio de mal diseño, no un error, y admite excepciones",
+    "Duplicación, parámetros en exceso, primitivos en lugar de dominio, código muerto y clases gigantes",
+    "Los editores y herramientas como SonarQube detectan y automatizan parte del trabajo"
+  ],
+  "matices": [
+    "Que solo existan dos razones válidas para refactorizar es una opinión del autor («creo que»); otros enfoques aceptan limpiezas pequeñas y continuas.",
+    "Algunas guías proponen umbrales fijos, como cinco parámetros, que el vídeo no defiende como obligatorios.",
+    "El vídeo concede a los primitivos que ocupan menos memoria; es cierto en general, pero la diferencia depende del lenguaje y rara vez compensa los errores que evita un tipo propio.",
+    "La conexión de la clase Dios con la responsabilidad única es un añadido: el vídeo no la nombra."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una caja negra con entradas y salidas fijas cuyo interior se reorganiza, junto a otra cuyo comportamiento cambia y se marca «no es refactor»; un fragmento de código con marcadores de olor y la receta de cada uno, una llamada de diez argumentos que se agrupa en un objeto, una suma de euros y yenes con error de redondeo frente a un tipo Dinero, y una clase Dios que se parte en tres bloques de un solo color.",
+    "interaccion": "El usuario aplica una receta a cada olor y un conjunto de pruebas verifica que la salida no cambia; si cambia el comportamiento, el cambio se marca como no refactor."
+  },
+  "omitido": []
+}

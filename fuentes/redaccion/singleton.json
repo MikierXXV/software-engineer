@@ -1,0 +1,105 @@
+{
+  "simbolo": "Sg",
+  "sinonimos": [
+    "singleton",
+    "instancia única",
+    "getInstance",
+    "estado global",
+    "inyección de dependencias",
+    "dependency injection",
+    "variable global"
+  ],
+  "resumen": "Singleton garantiza una única instancia de una clase con un punto de acceso global, con constructor privado y un método estático. La unicidad es razonable para un recurso como una conexión; el acceso global esconde dependencias y dificulta las pruebas, por eso se suele preferir crear el objeto una vez y pasarlo como dependencia.",
+  "desarrollo": "Singleton persigue dos cosas distintas. La primera es que sea imposible, no solo poco probable, que existan dos instancias de una clase, como una conexión a una base de datos o un archivo de registro al que no deben escribir varios gestores a la vez. La segunda es que cualquiera la alcance con una llamada del estilo getInstance(), sin que nadie la pase de mano en mano. Decidir por comodidad que en tu programa vas a crear un solo objeto no es Singleton: ahí basta con instanciarlo una vez, y el patrón impone esa restricción en el diseño.\n\nLa implementación es sencilla. El constructor se hace privado, de modo que solo el código de la propia clase puede crear objetos y cualquier intento desde fuera falla al compilar. Un atributo estático guarda la instancia única y un método público y estático la entrega: si el atributo está vacío llama al constructor, guarda el resultado y lo devuelve; si no, devuelve lo guardado. Al ser estático, es accesible desde cualquier parte y de ahí viene el acceso global. El esquema básico omite la concurrencia: con varios hilos hay que proteger la creación para que dos no construyan la instancia a la vez.\n\nLas críticas se dirigen al acceso global. En el fondo es una variable global dentro de una clase: cualquier parte puede modificarla y es difícil saber quién lo hizo, y las dependencias quedan ocultas, porque mirando la firma de una clase no se ve que necesita la base de datos, que pide por dentro. En las pruebas es peor: se quiere sustituir el colaborador real por uno falso y, como la clase siempre devuelve la misma instancia y el código la obtiene por sí mismo, no hay un punto limpio donde cambiarla, y se recurre a trucos. En realidad a menudo hacen falta dos instancias, la real y la de las pruebas. La alternativa habitual es crear el objeto una vez al arrancar y pasarlo por constructor o por setter; si propagarlo a mano pesa, un contenedor de inyección de dependencias, como el de Angular, mantiene una sola instancia sin acceso global. Usarlo es aceptable cuando ahorra mucho trabajo, asumiendo el riesgo.",
+  "idea": "Singleton garantiza una única instancia con un punto de acceso global; la unicidad se defiende, el acceso global esconde dependencias y complica las pruebas.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El libro de registro del edificio",
+        "texto": "Solo hay uno y está en conserjería: cualquiera que pase puede apuntar en él. Eso es la **unicidad** y el **acceso global**. Y como todos escriben en el mismo, es difícil saber quién cambió qué.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Dos objetivos distintos",
+      "texto": "Que sea **imposible**, no solo poco probable, que existan dos instancias (una conexión a una base de datos, un archivo de registro). Y que cualquiera la alcance con una llamada como `getInstance()`."
+    },
+    {
+      "titulo": "No es crear uno solo",
+      "texto": "Decidir por comodidad que en tu programa vas a crear un solo objeto no es Singleton: ahí basta con instanciarlo una vez. El patrón impone esa restricción en el diseño."
+    },
+    {
+      "titulo": "Constructor privado",
+      "texto": "Solo el código de la propia clase puede crear objetos; cualquier intento desde fuera falla al compilar. (En TypeScript, `private` es una comprobación del compilador: el JavaScript resultante no lo impide.)"
+    },
+    {
+      "titulo": "Atributo y método estáticos",
+      "texto": "Un atributo estático guarda la instancia y un método público y estático la entrega: si está vacío llama al constructor, guarda y devuelve; si no, devuelve lo guardado. Al ser estático, se alcanza desde cualquier parte."
+    },
+    {
+      "titulo": "Cuidado con los hilos",
+      "texto": "El esquema básico omite la concurrencia: con varios hilos hay que **proteger la creación** para que dos no construyan la instancia a la vez."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "La instancia única y su alternativa",
+    "intro": "Primero, el patrón clásico. Después, lo que se suele preferir: crear el objeto una vez y **pasarlo** como dependencia.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Singleton clásico",
+        "codigo": "class Registro {\n  private static instancia: Registro | null = null\n  private lineas: string[] = []\n\n  private constructor() {}                        // desde fuera, new Registro() no compila\n\n  static getInstance(): Registro {\n    if (Registro.instancia === null) Registro.instancia = new Registro()\n    return Registro.instancia                     // la misma siempre\n  }\n\n  escribir(linea: string) { this.lineas.push(linea) }\n}\n\nRegistro.getInstance().escribir(\"arranca\")\nconsole.log(Registro.getInstance() === Registro.getInstance())   // true",
+        "nota": "Unicidad garantizada, pero cualquier parte del programa puede llamar a `getInstance()`: una **variable global** dentro de una clase."
+      },
+      {
+        "etiqueta": "Dependencia pasada",
+        "codigo": "interface Registro { escribir(linea: string): void }\n\nclass RegistroReal implements Registro {\n  escribir(linea: string) { console.log(linea) }\n}\nclass RegistroFalso implements Registro {          // para las pruebas\n  lineas: string[] = []\n  escribir(linea: string) { this.lineas.push(linea) }\n}\n\nclass Servicio {\n  constructor(private registro: Registro) {}       // la dependencia se ve en la firma\n  hacer() { this.registro.escribir(\"hecho\") }\n}\n\nconst registro = new RegistroReal()                // se crea una sola vez, al arrancar\nnew Servicio(registro).hacer()\n\nconst falso = new RegistroFalso()                  // y aquí hay un punto limpio donde cambiarlo\nnew Servicio(falso).hacer()",
+        "nota": "Mirando la firma de `Servicio` **se ve** que necesita un registro, y en las pruebas hay un sitio limpio donde sustituirlo."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue la implementación que describe la fuente (constructor privado, atributo y método estáticos), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Usarlo como una variable global cómoda",
+    "texto": "En el fondo es una variable global dentro de una clase: cualquier parte puede modificarla y las **dependencias quedan ocultas**. En las pruebas es peor: como el código obtiene la instancia por sí mismo, no hay un punto limpio donde cambiarla, y se recurre a trucos. Pruébalo en la máquina: «Singleton global» frente a «Dependencia pasada»."
+  },
+  "cuando": {
+    "si": [
+      "Un recurso donde **dos instancias serían un fallo**, como una conexión o un archivo de registro.",
+      "Un programa pequeño donde pasar la dependencia a mano **cuesta más** de lo que arriesga el acceso global."
+    ],
+    "no": [
+      "Solo quieres **crear un objeto una vez**: basta con instanciarlo una vez.",
+      "Necesitas **sustituirlo en las pruebas**: a menudo hacen falta dos instancias, la real y la falsa.",
+      "No quieres **dependencias ocultas** en las firmas de tus clases."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "La alternativa habitual",
+      "texto": "Crear el objeto una vez al arrancar y pasarlo por constructor o por setter. Si propagarlo a mano pesa, un contenedor de inyección de dependencias, como el de **Angular**, mantiene una sola instancia sin acceso global."
+    }
+  ],
+  "puntos_clave": [
+    "Garantiza una sola instancia y da un punto de acceso global",
+    "Se implementa con constructor privado, atributo estático y método estático que crea o devuelve",
+    "El acceso global es una variable global disfrazada: oculta dependencias y complica las pruebas",
+    "Con varios hilos hay que proteger la creación de la instancia",
+    "La inyección de dependencias da unicidad sin acceso global"
+  ],
+  "matices": [
+    "La valoración negativa del singleton es una opinión del autor, compartida por muchos pero no unánime; hay quien lo defiende en usos acotados.",
+    "El vídeo deja fuera a propósito si es un patrón o un antipatrón."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Varios módulos conectados a una única caja central, frente al caso de módulos que crean cada uno la suya; una clase con un candado en el constructor y un método que decide entre crear o devolver, y dos esquemas de dependencias, uno global y otro donde la dependencia se pasa y puede cambiarse por un doble de pruebas.",
+    "interaccion": "El usuario pide la instancia desde varios clientes y ve que todos reciben la misma; sustituye la dependencia por un doble en el esquema de pruebas y comprueba qué versión lo permite."
+  },
+  "omitido": []
+}

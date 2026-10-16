@@ -1,0 +1,212 @@
+{
+  "video": {
+    "id": "aU_g_cOia1E",
+    "titulo": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+    "url": "https://www.youtube.com/watch?v=aU_g_cOia1E",
+    "canal": "BettaTech"
+  },
+  "familia": "cloud-devops",
+  "conceptos": [
+    {
+      "id": "regiones-zonas-y-responsabilidad-compartida",
+      "titulo": "Regiones, zonas de disponibilidad y responsabilidad compartida",
+      "resumen": "Un proveedor cloud reparte su infraestructura en regiones geográficas, cada una con varios centros de datos aislados (zonas de disponibilidad). La responsabilidad de que todo siga funcionando se reparte entre el proveedor y quien despliega.",
+      "desarrollo": "Una región es un lugar del mapa donde el proveedor tiene servidores, por ejemplo Irlanda, y lleva un nombre propio. Dentro de cada región hay normalmente tres zonas de disponibilidad, y cada una equivale a un edificio físico distinto con su propia energía y refrigeración. Si se inunda o se incendia uno, los otros dos siguen en pie. Por eso se dice que un buen diseño replica sus piezas en varias zonas: así la caída de un edificio no tumba la aplicación.\n\nAhora bien, el proveedor no obliga a replicar nada. Si pones tu base de datos y tu servidor en una sola zona y esa zona falla, el fallo es de diseño tuyo, no de la plataforma. Es el modelo de responsabilidad compartida: el proveedor responde de la seguridad DEL cloud (edificios, vigilancia, resistencia a terremotos, hardware), y tú respondes de la seguridad EN el cloud (qué puertos abres, qué sistema operativo instalas, quién accede a tus datos). Si dejas un servidor con el puerto de administración abierto y te lo asaltan, la culpa no es del proveedor; si cae una región entera, sí lo es, y de ahí salen los contratos de nivel de servicio.\n\nEse reparto no es igual para todos los servicios. Conviene imaginar una línea: en un extremo está alquilar una máquina virtual, donde eliges el sistema, abres puertos y entras por SSH, con máximo control y máxima responsabilidad. En el otro extremo está ejecutar una función suelta, donde solo entregas código y el proveedor decide dónde y cómo corre, con poco control y poca responsabilidad. En medio quedan los contenedores gestionados. Elegir servicio es, en parte, elegir cuánto quieres delegar.",
+      "puntos_clave": [
+        "Región = zona geográfica; zona de disponibilidad = centro de datos físico dentro de ella",
+        "Replicar en varias zonas es decisión del diseñador, no un automatismo del proveedor",
+        "El proveedor protege la infraestructura; tú proteges lo que pones encima",
+        "Más control sobre el servidor implica más responsabilidad sobre su seguridad",
+        "Si operas en un solo país, una sola región suele bastar"
+      ],
+      "cita_video": {
+        "inicio": "0:22:35",
+        "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=1355s",
+        "que_cuenta": "Dibuja en la pizarra región, zonas, la caída de un edificio y el reparto de responsabilidades, y lo ordena después en un espectro de control."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mapa esquemático con una región que contiene tres edificios (zonas). Debajo, una barra horizontal que va de «máquina virtual» a «función» con el reparto de responsabilidad entre proveedor y usuario.",
+        "interaccion": "El usuario hace caer una zona con un clic y ve cómo el tráfico se redirige a las otras dos, o no, según haya activado la réplica. Con un deslizador sobre la barra cambia de servicio y ve qué tareas de seguridad pasan al proveedor.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "funciones-lambda-y-api-gateway",
+        "gestion-de-identidad-y-permisos-iam"
+      ],
+      "avisos_rigor": [
+        "El número de regiones (39) y la cuota de mercado «60 y pico por ciento» son cifras del momento de la emisión y cambian con el tiempo.",
+        "«Tres zonas por región» es lo habitual, no una regla fija."
+      ]
+    },
+    {
+      "id": "sitio-estatico-s3-cloudfront-oac",
+      "titulo": "Web estática segura con S3, CloudFront y control de acceso al origen",
+      "resumen": "Los ficheros de una web estática se guardan en un bucket privado de S3 y se sirven al mundo a través de una CDN. Solo la CDN tiene permiso para leer el bucket.",
+      "desarrollo": "Una web hecha con HTML, CSS y JavaScript ya compilados no necesita ejecutar nada en tu servidor: el script lo ejecuta el navegador de quien visita. Lo único que hace falta es un sitio donde dejar los ficheros, y para eso sirve S3, un almacén de objetos donde los ficheros viven en contenedores llamados buckets. Se cobra por gigabyte guardado y por datos que salen, no por horas de CPU, de modo que una web sin visitas casi no cuesta.\n\nEl error típico de los tutoriales es hacer el bucket público para que la web se vea. Eso expone todo el contenido a cualquiera que adivine el nombre, y como las descargas se pagan, un atacante puede inflar la factura. La opción correcta es bloquear el acceso público y poner delante una red de entrega de contenido. Una CDN tiene copias de los ficheros en nodos repartidos por el planeta; la primera petición de una zona viaja hasta el origen y el resto se sirve desde la copia cercana, con menos latencia y menos tráfico saliente de S3.\n\nQueda un detalle: si el bucket es privado, ¿cómo lo lee la CDN? Con un control de acceso al origen, una especie de llave que identifica a tu distribución, y una política en el bucket que dice «solo esta llave entra». Además, la distribución define orígenes (de dónde se obtiene el contenido) y comportamientos (reglas que deciden qué ruta va a qué origen, por ejemplo la API a un backend y lo demás al bucket). Una consecuencia práctica: al subir una versión nueva, las copias antiguas siguen cacheadas hasta que las invalidas o caducan.",
+      "puntos_clave": [
+        "El JavaScript de una web estática lo ejecuta el navegador, no tu servidor",
+        "Un bucket debe tener el bloqueo de acceso público activado casi siempre",
+        "La CDN acerca las copias al usuario y reduce la lectura directa del bucket",
+        "El control de acceso al origen deja entrar solo a tu distribución",
+        "Origen = de dónde sale el contenido; comportamiento = regla que decide a cuál ir",
+        "Al cambiar ficheros hay que invalidar la caché de la CDN"
+      ],
+      "cita_video": {
+        "inicio": "0:54:57",
+        "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=3297s",
+        "que_cuenta": "Explica por qué S3 y no una máquina para alojar la web, el riesgo de dejarlo público y cómo la CDN lo resuelve con una llave de acceso."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mapamundi simplificado con el bucket en un punto, nodos de la CDN repartidos y usuarios en varios continentes. Una flecha muestra el recorrido de cada petición.",
+        "interaccion": "El usuario elige desde dónde pide la web y alterna entre «bucket público», «bucket privado sin CDN» y «privado con CDN». Ve la latencia, el aviso de acceso denegado y si la copia ya está en caché la segunda vez.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "regiones-zonas-y-responsabilidad-compartida",
+        "gestion-de-identidad-y-permisos-iam",
+        "funciones-lambda-y-api-gateway"
+      ],
+      "avisos_rigor": [
+        "La opción de nombre de bucket «regional» se presenta como novedad reciente; conviene comprobarla en la documentación actual.",
+        "Los importes y plazos del plan gratuito (cien dólares, seis meses) pueden haber cambiado."
+      ]
+    },
+    {
+      "id": "funciones-lambda-y-api-gateway",
+      "titulo": "Backend sin servidores: funciones Lambda y API Gateway",
+      "resumen": "En vez de mantener un servidor, se despliegan funciones independientes que se ejecutan cuando algo las dispara, y una puerta de entrada HTTP reparte las peticiones entre ellas.",
+      "desarrollo": "Serverless no significa que no haya servidores, sino que no los gestionas tú: ni sistema operativo, ni parches, ni dimensionado. Entregas el código y pagas por lo que se usa. En AWS la pieza de cómputo es Lambda, donde cada función tiene un manejador que recibe un evento y devuelve una respuesta. Puedes escribirla en varios lenguajes, probarla desde la consola y tenerla en internet en minutos.\n\nLa gracia de separar funciones está en la independencia. Imagina un endpoint que recibe miles de avisos pequeños por minuto y otro que genera un informe una vez al día. En un único servidor compiten por los mismos recursos y el uno puede ahogar al otro. Como funciones separadas, cada una escala y se factura por su cuenta, y el informe cuesta casi nada el resto del día. Se obtiene así algo parecido a microservicios sin montar la infraestructura. Es una recomendación habitual más que una obligación: nada impide meter varias rutas en una sola función, pero se pierde esa escala independiente.\n\nLa función no sabe quién la llama. Lo que la activa es un disparador: una petición HTTP, un fichero subido a S3, un cron, un mensaje de una cola, un cambio en una base de datos. Para el caso web se usa API Gateway, que funciona como un proxy inverso: declaras rutas y verbos, y cada una apunta a una función, a un servidor tradicional o a otro servicio. Con esto el navegador solo conoce una URL, y por detrás puedes mezclar funciones nuevas con sistemas heredados. En proyectos reales las rutas se declaran como infraestructura en código en lugar de clic a clic en la consola.",
+      "puntos_clave": [
+        "Serverless: tú no gestionas la máquina, pero el código sigue corriendo en servidores",
+        "Una función = una pieza de lógica con su propia escala y su propio coste",
+        "El disparador está separado de la función y puede ser muy variado",
+        "API Gateway enruta verbo y ruta HTTP hacia funciones u otros destinos",
+        "Se puede poner una CDN delante de la API para cachear respuestas de lectura"
+      ],
+      "cita_video": {
+        "inicio": "1:56:05",
+        "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=6965s",
+        "que_cuenta": "Define serverless, enseña funciones reales de la app de ejemplo, compara una función por endpoint con un servidor único y conecta rutas con disparadores."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un gráfico de carga a lo largo del día con dos endpoints: uno constante y otro con un único pico. Se compara un servidor compartido con dos funciones separadas.",
+        "interaccion": "El usuario sube el tráfico del endpoint frecuente y observa cómo, en el servidor único, el informe diario se degrada, mientras que con funciones separadas cada curva y su coste se mantienen independientes.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "regiones-zonas-y-responsabilidad-compartida",
+        "dynamodb-patrones-de-acceso",
+        "cloudwatch-logs-y-metricas",
+        "gestion-de-identidad-y-permisos-iam"
+      ],
+      "avisos_rigor": [
+        "«Una función por endpoint» se presenta como recomendación oficial; hay equipos que prefieren una sola función con enrutado interno por simplicidad y arranque en frío.",
+        "Se afirma que Lambda escala más rápido que cualquier otro servicio a partir de un gráfico; depende de límites de concurrencia y de la configuración."
+      ]
+    },
+    {
+      "id": "dynamodb-patrones-de-acceso",
+      "titulo": "DynamoDB: diseñar la base de datos desde las consultas",
+      "resumen": "DynamoDB es una base de datos gestionada de clave y valor que responde muy rápido porque solo permite buscar por clave. Obliga a decidir las consultas antes de modelar los datos.",
+      "desarrollo": "En una base SQL se empieza modelando entidades y tablas, y las consultas se improvisan después con filtros, ordenaciones y uniones. Eso es flexible, pero cada consulta compleja cuesta más tiempo. DynamoDB invierte el orden: primero se listan los patrones de acceso (qué preguntas harás a los datos) y con ellos se construyen las claves. Es una base no relacional, de clave y valor con documentos, y no tiene nada que ver con MongoDB aunque ambas sean «no SQL».\n\nLa velocidad viene de cómo se almacena. Los datos se reparten en particiones internas y la partición de cada registro se calcula aplicando una función hash a su clave, igual que un diccionario en memoria. Al pedir una clave, el sistema sabe al instante a qué partición ir, sin recorrer nada. El precio es que no puedes consultar por cualquier columna. Para soportar más consultas se componen claves que incluyen varias piezas (por ejemplo el identificador de un conjunto de preguntas más un prefijo), se repite la misma clave de partición con distintos sufijos para traer listas, o se añaden índices secundarios.\n\nEl riesgo está en olvidar un patrón: añadirlo tarde puede forzar a rediseñar toda la tabla. Por eso encaja mejor donde el acceso es predecible, como guardar sesiones de usuario consultadas siempre por el identificador, y peor donde el negocio cambia sus preguntas cada mes. Además se paga por unidades de lectura y escritura, de modo que unas claves bien pensadas abaratan la factura y unas malas la disparan. Frente a ello, RDS ofrece bases relacionales clásicas, pero el usuario gestiona el tamaño y las réplicas.",
+      "puntos_clave": [
+        "Se diseñan primero los patrones de acceso y luego las claves",
+        "La clave decide la partición mediante un hash, por eso la lectura es inmediata",
+        "No se puede filtrar por cualquier atributo como en SQL",
+        "Una misma clave de partición puede agrupar varios elementos para devolver listas",
+        "Rediseñar tras olvidar un patrón es caro; los índices secundarios solo lo alivian",
+        "Se cobra por lectura y escritura, así que mal modelado equivale a gasto extra"
+      ],
+      "cita_video": {
+        "inicio": "2:37:09",
+        "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=9429s",
+        "que_cuenta": "Contrasta SQL con DynamoDB, explica el reparto en particiones por hash y enseña cómo modela las claves de su app de cuestionarios."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una tabla de registros a la izquierda, una función hash en el centro y tres particiones a la derecha donde cae cada registro según su clave.",
+        "interaccion": "El usuario teclea una clave y ve a qué partición va; después prueba a buscar por un atributo que no es clave y la consulta se marca como imposible o como lectura completa. Puede añadir un índice y ver cómo cambia.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "funciones-lambda-y-api-gateway",
+        "regiones-zonas-y-responsabilidad-compartida"
+      ],
+      "avisos_rigor": [
+        "La cifra de respuestas «por debajo de diez nanosegundos» es exagerada: la latencia típica anunciada para DynamoDB está en milisegundos de un dígito, y solo su caché opcional baja a microsegundos.",
+        "Decir que es «más barato que SQL» depende de la carga y de que las claves estén bien diseñadas.",
+        "La comparación con Redis es una analogía de uso, no una equivalencia técnica."
+      ]
+    },
+    {
+      "id": "gestion-de-identidad-y-permisos-iam",
+      "titulo": "IAM: quién puede hacer qué sobre qué recurso",
+      "resumen": "IAM es el sistema de permisos de AWS: cada operación se evalúa según quién la pide, qué acción es, sobre qué recurso y en qué condiciones. Por defecto todo está denegado.",
+      "desarrollo": "Cada vez que algo ocurre en AWS, IAM responde a cuatro preguntas: quién actúa (el principal), qué hace (la acción), sobre qué (el recurso) y bajo qué circunstancias (las condiciones, como la IP de origen o la hora). El principal no tiene por qué ser una persona: puede ser un usuario, un rol o una cuenta completa, y de ahí viene buena parte de la confusión. Las acciones son muy granulares, por ejemplo leer un objeto de un bucket frente a escribirlo, y hay miles; no se memorizan, se consultan.\n\nTodo se expresa en JSON. Una política es una lista de sentencias y cada una combina un efecto (permitir o denegar), un conjunto de acciones y los recursos afectados. Sin sentencia que permita, el acceso se niega, y una denegación explícita gana a cualquier permiso. Las políticas no suelen asignarse a personas sino a roles, que son identidades que un servicio o usuario puede asumir, incluso de forma temporal. Así, una función Lambda asume un rol que solo le deja leer un bucket concreto, y al terminar la sesión el permiso desaparece.\n\nLa regla práctica es el mínimo privilegio: dar a cada pieza solo lo imprescindible, aunque dar permiso a todo sea tentador. Además, IAM aparece disperso por la consola: la política de un bucket, la llave que usa la CDN o el rol de una función son, por debajo, el mismo tipo de documento. Reconocer su estructura hace que dejen de parecer cosas distintas.",
+      "puntos_clave": [
+        "Las cuatro preguntas: principal, acción, recurso y condición",
+        "El principal puede ser usuario, rol o cuenta",
+        "Todo es JSON: sentencias con efecto, acciones y recursos",
+        "Denegado por defecto; una denegación explícita siempre prevalece",
+        "Mejor asignar permisos a roles temporales que a usuarios",
+        "Aplicar el mínimo privilegio a cada servicio"
+      ],
+      "cita_video": {
+        "inicio": "3:36:03",
+        "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=12963s",
+        "que_cuenta": "Presenta las cuatro preguntas que resuelve IAM, enseña acciones reales de S3 y DynamoDB y recorre una política y un rol en JSON."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una petición representada como una tarjeta con cuatro casillas (quién, acción, recurso, condición) que pasa por un filtro de políticas y sale como permitida o denegada.",
+        "interaccion": "El usuario edita las casillas, activa o desactiva sentencias de una política y ve cómo cambia el veredicto, incluyendo el caso en que una denegación explícita anula un permiso.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "sitio-estatico-s3-cloudfront-oac",
+        "funciones-lambda-y-api-gateway",
+        "regiones-zonas-y-responsabilidad-compartida"
+      ],
+      "avisos_rigor": [
+        "El nombre «I am» como juego de palabras es una anécdota; las siglas oficiales son Identity and Access Management.",
+        "La explicación omite capas como las políticas de organización y los límites de permisos, que pueden denegar aunque la política del usuario permita."
+      ]
+    },
+    {
+      "id": "cloudwatch-logs-y-metricas",
+      "titulo": "Observabilidad en AWS: registros, métricas y alarmas con CloudWatch",
+      "resumen": "CloudWatch recoge los registros de eventos de tus servicios y calcula métricas numéricas sobre ellos, con las que se pueden dibujar gráficas y lanzar alarmas.",
+      "desarrollo": "Dos ideas bastan para empezar. Un log es un registro de un suceso concreto en un momento dado, lo que escribes cuando depuras con una impresión de texto. Una métrica es un valor numérico que se mide a lo largo del tiempo, como el consumo de memoria o el número de respuestas por minuto, y que se puede dibujar como una curva. Los logs cuentan qué pasó; las métricas cuentan cuánto y con qué tendencia. Juntos forman la base de la observabilidad.\n\nEn los servicios gestionados, CloudWatch ya está activo sin configurar nada. Las funciones Lambda mandan lo que imprimen a un grupo de registros por función, y ese grupo reúne las salidas de todas sus réplicas, aunque haya miles ejecutándose a la vez, así no hay que ir de una en una. Desde ahí se puede buscar un texto, como «error», en todos los grupos y en un rango de fechas. Además, el servicio publica métricas por defecto: invocaciones, duración, errores y concurrencia.\n\nHay un truco potente: si el registro que imprimes tiene un formato JSON concreto, CloudWatch lo convierte también en una métrica propia, sin librerías extra. Así puedes contar, por ejemplo, respuestas de usuarios o errores de un tipo. Sobre cualquier métrica se crea una alarma que avise por correo o al móvil cuando supere un umbral. En un servidor propio hay que instalar un agente que envíe los datos. Para seguir una petición a través de varios servicios existe otra herramienta de trazas, que conviene dejar para después de dominar logs y métricas.",
+      "puntos_clave": [
+        "Log = evento puntual; métrica = número en el tiempo",
+        "Cada función tiene un grupo de registros que reúne todas sus réplicas",
+        "Se puede buscar texto en todos los grupos a la vez",
+        "Las métricas básicas de Lambda vienen sin configurar",
+        "Un registro con formato especial se convierte en métrica personalizada",
+        "Las alarmas se construyen sobre métricas y avisan al superar un umbral"
+      ],
+      "cita_video": {
+        "inicio": "3:14:35",
+        "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=11675s",
+        "que_cuenta": "Define log y métrica con ejemplos propios y recorre en la consola los grupos de registros, las métricas por defecto y las métricas personalizadas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una columna de líneas de log que van llegando y, a su lado, una gráfica que se alimenta contando algunas de ellas. Una línea horizontal marca el umbral de una alarma.",
+        "interaccion": "El usuario elige qué patrón de línea cuenta como métrica y mueve el umbral; cuando la curva lo cruza, se enciende la alarma y se resalta el log que la causó.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "funciones-lambda-y-api-gateway",
+        "gestion-de-identidad-y-permisos-iam"
+      ],
+      "avisos_rigor": [
+        "El formato de métricas incrustadas tiene un esquema concreto en la documentación; el vídeo solo da la idea general.",
+        "Se atribuye a la herramienta de trazas un papel avanzado sin mostrarla, y no se cubre el coste del almacenamiento de logs."
+      ]
+    }
+  ]
+}

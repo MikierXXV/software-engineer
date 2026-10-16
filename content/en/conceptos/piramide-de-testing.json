@@ -1,0 +1,156 @@
+{
+  "id": "piramide-de-testing",
+  "familia_id": "proceso",
+  "orden": 4,
+  "simbolo": "Pir",
+  "titulo": "Types of tests and the testing pyramid",
+  "sinonimos": [
+    "testing pyramid",
+    "pirámide de testing",
+    "pirámide de pruebas",
+    "test pyramid",
+    "unit tests",
+    "pruebas unitarias",
+    "integration tests",
+    "pruebas de integración",
+    "end-to-end tests",
+    "pruebas de extremo a extremo",
+    "e2e",
+    "mock",
+    "mocks",
+    "testcontainers",
+    "testing trophy",
+    "trofeo de pruebas",
+    "happy path",
+    "camino feliz",
+    "black box",
+    "caja negra"
+  ],
+  "resumen": "Automated tests replace manual checking and are classified by scope: unit (one function), integration (several pieces together) and end-to-end (the complete application with a browser). The pyramid proposes many unit tests at the base and few end-to-end ones at the top, for cost and speed. It is a heuristic, and some prefer to test through the API and with real dependencies.",
+  "idea": "Automated tests replace manual checking and are classified by scope. The pyramid proposes many unit tests at the base and few end-to-end tests on top.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A pyramid: wide base, thin tip",
+        "texto": "Below, **many unit tests**, cheap and fast. Above, **few end-to-end tests**, the slowest.",
+        "icono": "capas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Manual testing doesn't scale",
+      "texto": "Opening the browser and checking by hand means repeating old checks with every change, and spends time a machine could save."
+    },
+    {
+      "titulo": "Automate it as a program",
+      "texto": "Automated tests turn those steps into a program that runs by itself."
+    },
+    {
+      "titulo": "Three levels by what they exercise",
+      "texto": "Unit (one function), integration (several pieces) and end-to-end (the app with a browser). Each targets a different layer and they don't replace each other."
+    },
+    {
+      "titulo": "Ordered by cost",
+      "texto": "The cheap, fast ones, the majority; the slow ones, the fewest: a wide base of unit tests."
+    },
+    {
+      "titulo": "To avoid drowning in waiting",
+      "texto": "With too many end-to-end tests you wait minutes or hours, and that discourages running them often."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "The three levels",
+    "columnas": [
+      "Unit",
+      "Integration",
+      "End-to-end"
+    ],
+    "filas": [
+      {
+        "criterio": "What it tests",
+        "valores": [
+          "One unit of work, normally a function: give an addition one and two and it must return three",
+          "That several pieces collaborate: a function that queries a database, calls a web service or reads a file",
+          "Starts the application and a browser and acts like a person, pressing buttons"
+        ]
+      },
+      {
+        "criterio": "Speed and cost",
+        "valores": [
+          "Tightly tied to the code, fast and cheap",
+          "Needs simulations or even databases: slower",
+          "The slowest"
+        ]
+      },
+      {
+        "criterio": "How many",
+        "valores": [
+          "The majority",
+          "Fewer",
+          "The fewest"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Taking the pyramid as a law",
+    "texto": "It's a **heuristic**, not a law, and the exact proportion depends on the system. There are alternatives, like the testing trophy, which gives integration more weight."
+  },
+  "cuando": {
+    "si": [
+      "You want the suite to stay **fast** and be run often.",
+      "You want to cover each layer: each kind of test targets a different one.",
+      "You want to value tests by how well they **protect visible behavior**, not by their number."
+    ],
+    "no": [
+      "Defining “unit” as a function is a simplification: some schools take it as a behavior or a module.",
+      "Preferring containers to mocks and testing through the API are the author's opinions; many teams defend mocks for their speed and isolation."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Mock or a real database in a container",
+      "texto": "A mock is a fake dependency that meets the same interface (polymorphism) and avoids building infrastructure. The alternative: the test starts the real database in a container, fills it and discards it. Its defenders say a simulation has to be maintained and gives false security; the price is speed and preparation."
+    },
+    {
+      "titulo": "Testing the system from outside",
+      "texto": "Calling the endpoints like a client. Unit tests couple to the internal structure: if a refactor removes a function, its tests must be rewritten. One that creates a user through one route and checks it through another lets you change controllers or the whole architecture without touching it."
+    }
+  ],
+  "puntos_clave": [
+    "Manual testing doesn't scale; automated testing turns those steps into a program",
+    "Unit: one function, fast; integration: several pieces or external systems; end-to-end: simulated user with a browser",
+    "The pyramid asks for many unit tests and few end-to-end ones, for cost and speed",
+    "It is a cost heuristic, not a fixed rule",
+    "A mock simulates a dependency; the alternative is to bring up the real one in a container, with more reliability and less speed",
+    "Testing through the endpoints lets you refactor without rewriting the tests"
+  ],
+  "matices": [
+    "The pyramid was popularized by Mike Cohn in “Succeeding with Agile” (2009). The testing trophy, which gives integration more weight, was proposed by Kent C. Dodds; the video doesn't name it.",
+    "The video doesn't cover the cost in time and resources in continuous integration of bringing up containers on every run, nor that testing through the API works worse in libraries without a clear external interface."
+  ],
+  "video": {
+    "id": "PQYeWODU8Lo",
+    "titulo": "¿Estamos haciendo MAL los tests de software?",
+    "inicio": "07:14",
+    "segundos": 434,
+    "url": "https://www.youtube.com/watch?v=PQYeWODU8Lo&t=434s",
+    "que_cuenta": "Describes the three levels of the pyramid with their cost and says up front that it would apply it with nuances."
+  },
+  "relacionados": [
+    "tdd",
+    "cobertura-y-mutation-testing",
+    "devops-y-ci-cd",
+    "tipado-estatico-y-dinamico",
+    "singleton"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A three-level pyramid with execution time bars per level, next to three concentric circles (function, module with dependencies, application with browser) that show what each test covers. Below, an API as a box with visible endpoints and a hidden internal structure that changes, with tests that only touch the endpoints.",
+    "interaccion": "The user adjusts how many tests there are at each level and sees how the total execution time grows; refactors the internal structure and checks which tests break in a coupled suite and which resist through the API."
+  }
+}

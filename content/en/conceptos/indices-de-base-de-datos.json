@@ -1,0 +1,166 @@
+{
+  "id": "indices-de-base-de-datos",
+  "familia_id": "bases-de-datos",
+  "orden": 3,
+  "simbolo": "Idx",
+  "titulo": "Database indexes",
+  "sinonimos": [
+    "index",
+    "índice",
+    "B-tree",
+    "árbol B",
+    "full scan",
+    "full table scan",
+    "recorrido completo",
+    "inverted index",
+    "índice invertido",
+    "Elasticsearch",
+    "Lucene",
+    "text search",
+    "búsqueda de texto"
+  ],
+  "resumen": "An index is an auxiliary structure, almost always a sorted tree, that lets you reach a row without reading the whole table. It speeds up reads, but each write must update it too, so you index what is queried a lot and not everything just in case.",
+  "video": {
+    "id": "xz1fJ7M2g-o",
+    "titulo": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos",
+    "inicio": "14:27",
+    "segundos": 867,
+    "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=867s",
+    "que_cuenta": "Explains why queries become slow, how a tree index avoids it and what cost it has on writes."
+  },
+  "tambien_en": [
+    {
+      "id": "waHk1grLR5U",
+      "titulo": "¿Cómo funciona la infraestructura de Twitter? Detrás de la red social de Elon Musk"
+    }
+  ],
+  "relacionados": [
+    "arboles-heaps-y-tries",
+    "busqueda-binaria",
+    "tipos-de-bases-de-datos",
+    "normalizacion",
+    "indexacion-geoespacial",
+    "embeddings"
+  ],
+  "idea": "An index works like a book's: the database jumps straight to the row you want instead of checking them all, at the price of making every write more expensive.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A book's index",
+        "texto": "Instead of flipping through every page, you **look up the index** and jump straight to the one you need. With a table of a million records, the difference is reading everything on each query or arriving in a few steps.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Unaided, row by row",
+      "texto": "Finding a user by their identifier means checking rows one by one. With a million records every query is a **full read**, and it gets worse as the data grows."
+    },
+    {
+      "titulo": "A sorted tree, kept apart",
+      "texto": "Inside it is usually a tree, like the **B-tree**, stored apart from the table and sorted by the indexed column."
+    },
+    {
+      "titulo": "Discard at every step",
+      "texto": "The database walks it discarding large parts at each step, just like in a binary search, and reaches the data in a few accesses even if the table is huge."
+    },
+    {
+      "titulo": "The shortcut has a cost",
+      "texto": "Every insert or change writes to the table and also **keeps the tree up to date**: writes get more expensive and the index takes space."
+    },
+    {
+      "titulo": "Where it pays off",
+      "texto": "On columns searched often, in tables where reads dominate. With a huge number of writes, be careful."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Searching without an index and with one",
+    "columnas": [
+      "Without an index",
+      "With an index"
+    ],
+    "filas": [
+      {
+        "criterio": "How it searches",
+        "valores": [
+          "Checks rows one by one until it finds the one",
+          "Walks the tree and jumps straight to the row"
+        ]
+      },
+      {
+        "criterio": "With a million records",
+        "valores": [
+          "Every query is a full read",
+          "A few accesses, even if the table is huge"
+        ]
+      },
+      {
+        "criterio": "As data grows",
+        "valores": [
+          "The search gets worse",
+          "Still arrives in a few accesses"
+        ]
+      },
+      {
+        "criterio": "When inserting or changing data",
+        "valores": [
+          "Written only to the table",
+          "Written to the table and the tree is maintained: more expensive"
+        ]
+      },
+      {
+        "criterio": "Space",
+        "valores": [
+          "Just the table",
+          "The table and the tree, stored apart"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Indexing everything just in case",
+    "texto": "Every index makes writes more expensive and takes space. Index the columns you **search often**, not all of them. Try it in the machine: under “Search”, compare “No index” with “With index”."
+  },
+  "cuando": {
+    "si": [
+      "You often search by one column in a table with **many reads**.",
+      "The table grows and each query already means checking too many rows."
+    ],
+    "no": [
+      "Tables that receive a **huge number of writes**: each one must also update the index.",
+      "Indexing everything just in case is a mistake."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "The same trick in text engines",
+      "texto": "Lucene, from Apache, processes documents as they arrive and builds a table linking each word to the documents where it appears: an **inverted index**. That makes finding the documents that contain some words fast. Elasticsearch is a distributed search engine built on top of it."
+    },
+    {
+      "titulo": "The delicate part is writing",
+      "texto": "Reading is cheap; the delicate part is ingesting a very high volume of writes, again the price of maintaining the index."
+    }
+  ],
+  "puntos_clave": [
+    "Without an index, searching forces a walk through the whole table and the cost grows with the data",
+    "It works like a book's index: it lets you jump straight to the row",
+    "It is usually a sorted tree, like the B-tree, stored apart from the table",
+    "Every insertion or modification must also update the index, which makes writes more expensive",
+    "It suits read-heavy tables; you don't index everything just in case",
+    "Text engines use an inverted index: from each word to the documents that contain it"
+  ],
+  "matices": [
+    "The exact behavior depends on the engine and the type of index; the explanation is general.",
+    "Searching by id without an index is a teaching case: in almost every relational database the primary key is already indexed. Where it really shows is on other columns, such as email or date.",
+    "What is said about Elasticsearch and Twitter comes from a 2022 engineering article cited in a video; the current infrastructure may be different."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A long table of rows and, beside it, a search tree that is walked down to a specific row, with a counter of rows read with and without the index.",
+    "interaccion": "The user searches for a row with and without the index, grows the table and checks how the reads change; then inserts rows and sees how many tree nodes must be updated."
+  }
+}

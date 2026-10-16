@@ -1,0 +1,129 @@
+{
+  "id": "builder",
+  "familia_id": "diseno-software",
+  "orden": 3,
+  "simbolo": "Bu",
+  "titulo": "Builder",
+  "sinonimos": [
+    "builder",
+    "step-by-step constructor",
+    "constructor paso a paso",
+    "fluent interface",
+    "interfaz fluida",
+    "creational pattern",
+    "patrón creacional",
+    "constructors with many parameters",
+    "constructores con muchos parámetros",
+    "telescoping constructor"
+  ],
+  "resumen": "Builder constructs complex objects step by step with a helper object that sets each value by name and delivers the result with a final call. It avoids constructors with dozens of unreadable parameters, lets you omit what is optional and allows validating the whole thing once before creating anything.",
+  "idea": "Builder constructs a complex object step by step with a helper that sets each value by name and hands over the result with one final call.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Hiring a contractor to build a house",
+        "texto": "You don’t buy the paint or lay the bricks: you tell them which **floor**, which **walls** and which **roof** you want, and they hand you the house. You only specify what you care about.",
+        "icono": "fabrica"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Constructors nobody can read",
+      "texto": "Classes grow and so do their constructors. With twenty parameters, a call like `new Config(true, true, \"\", false, [], …)` is unreadable: nobody knows what each position means."
+    },
+    {
+      "titulo": "A helper object",
+      "texto": "The builder, a separate object, has one method to set **each aspect separately**, in whatever order suits you. Whoever uses it states only what they care about."
+    },
+    {
+      "titulo": "A final operation",
+      "texto": "A final operation —`build`, `create`— returns the finished object. Optional parts are left out without noise."
+    },
+    {
+      "titulo": "It reads by names",
+      "texto": "Method names document the intent, and **validation** of the whole can run just once inside `build()`."
+    },
+    {
+      "titulo": "Variants and fluent chains",
+      "texto": "Different build processes produce variants of the same object. Many libraries offer it with a **fluent** interface, chaining calls."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "From five mute positions to a readable chain",
+    "intro": "The same thing, building a house, in two ways. In the first call the reader learns nothing; in the second, every value carries its name.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Long constructor",
+        "codigo": "class House {\n  constructor(\n    public floor: string, public walls: string, public roof: string,\n    public garage: boolean, public garden: boolean,\n  ) {}\n}\n\n// What does each position mean? Nobody knows without opening the class.\nconst house = new House(\"wood\", \"white\", \"tile\", false, true)\nconsole.log(house)",
+        "nota": "It works, but it is easy to **mix up** a position and the call doesn’t explain itself."
+      },
+      {
+        "etiqueta": "With Builder",
+        "codigo": "class House {\n  constructor(\n    readonly floor: string, readonly walls: string,\n    readonly roof: string, readonly garage: boolean,\n  ) {}\n}\n\nclass HouseBuilder {\n  private _floor = \"concrete\"\n  private _walls = \"white\"\n  private _roof = \"\"\n  private _garage = false\n\n  floor(value: string)    { this._floor = value;    return this }\n  walls(value: string)    { this._walls = value;    return this }\n  roof(value: string)     { this._roof = value;     return this }\n  garage(value: boolean)  { this._garage = value;   return this }\n\n  build(): House {\n    if (this._roof === \"\") throw new Error(\"the roof is missing\")   // validated once\n    return new House(this._floor, this._walls, this._roof, this._garage)\n  }\n}\n\nconst house = new HouseBuilder().floor(\"wood\").walls(\"white\").roof(\"tile\").build()\nconsole.log(house)",
+        "nota": "Each method **documents the intent**, optional parts are skipped and validation lives in one place: `build()`."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the source’s idea (a chained HouseBuilder and a final build call), but the lines are this site’s, not the video’s."
+  },
+  "error_tipico": {
+    "titulo": "Using Builder for a small object",
+    "texto": "For an object with three fields the pattern would be **needless ceremony**. It pays off when there are many optional parts; before that, a plain constructor reads better. Try it in the machine: switch between “With Builder” and “Long constructor”."
+  },
+  "cuando": {
+    "si": [
+      "The constructor would take **dozens of parameters** and the call would make no sense.",
+      "There are **many optional parts** the caller may skip.",
+      "You want to **validate the whole once** before creating anything.",
+      "You build HTTP requests or queries, where a fluent interface is common."
+    ],
+    "no": [
+      "The object has **three fields**: it would be needless ceremony."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "A typical case: a level map",
+      "texto": "The map of a video-game level, with size, terrain, enemies and objects, has so many pieces that a single constructor would become unreadable. With Builder you configure each piece separately and hand over the level with a final call."
+    }
+  ],
+  "puntos_clave": [
+    "Solves constructors with many unreadable parameters",
+    "Values are set with methods that read by name, and optional parts are omitted",
+    "A final method (build or create) delivers the finished object",
+    "Lets you validate the whole once and create variants of the same object",
+    "Common with a fluent interface in HTTP requests and queries"
+  ],
+  "matices": [
+    "The Builder in the Gang of Four book includes a “director” that sets the order of the steps; the fluent version used today, and the one in the video, does without it.",
+    "Where there are named parameters or an options object —`new House({ floor: \"wood\", roof: \"tile\" })` in TypeScript—, much of the problem goes away without the pattern; Builder still adds the final validation and step-by-step construction."
+  ],
+  "video": {
+    "id": "rqOaZf4xMlI",
+    "titulo": "7 Patrones de Diseño que todo Programador Debería Conocer",
+    "inicio": "08:47",
+    "segundos": 527,
+    "url": "https://www.youtube.com/watch?v=rqOaZf4xMlI&t=527s",
+    "que_cuenta": "Describes the problem of endless constructors and presents the builder with the contractor analogy."
+  },
+  "tambien_en": [
+    {
+      "id": "3qTmBcxGlWk",
+      "titulo": "Las PIEZAS FUNDAMENTALES de la PROGRAMACIÓN ORIENTADA A OBJETOS"
+    }
+  ],
+  "relacionados": [
+    "factory-y-abstract-factory",
+    "patrones-de-diseno",
+    "singleton"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A house or a game map drawn piece by piece as the builder's steps are called, compared with a constructor full of booleans where each position is a mystery; when build is called, validation points out what is missing.",
+    "interaccion": "The user chains builder steps in any order, omits optional ones and sees the resulting object and validation errors; switches to the long-constructor version."
+  }
+}

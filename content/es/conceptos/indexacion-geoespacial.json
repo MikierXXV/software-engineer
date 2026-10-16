@@ -1,0 +1,140 @@
+{
+  "id": "indexacion-geoespacial",
+  "familia_id": "arquitectura",
+  "orden": 10,
+  "simbolo": "H3",
+  "titulo": "Indexación geoespacial (H3)",
+  "sinonimos": [
+    "indexación geoespacial",
+    "geospatial indexing",
+    "H3",
+    "hexágonos",
+    "celda",
+    "geohash",
+    "búsqueda por proximidad",
+    "vecinos más cercanos",
+    "uber",
+    "despacho"
+  ],
+  "resumen": "Para encontrar lo más cercano a unas coordenadas sin comparar con todo, se divide el mapa en celdas con identificador. Convertir una posición en su celda permite buscar vecinos con una consulta simple en la base de datos; H3, de Uber, usa hexágonos en dieciséis resoluciones.",
+  "idea": "Para hallar lo más cercano sin comparar con todo, se divide el mapa en celdas con identificador y se consulta por celda.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Una tabla hash para el mapa",
+        "texto": "La celda hace de casilla: calculas la celda del cliente y la consulta **salta directa a ella**, sin recorrer a todos los conductores.",
+        "icono": "mapa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "El problema: comparar con todos",
+      "texto": "Medir una distancia es barato, pero hacerlo contra todos los conductores en cada viaje, con millones de unos y otros, no escala: el trabajo crece con el producto de ambos conjuntos."
+    },
+    {
+      "titulo": "Precomputar para descartar",
+      "texto": "Hace falta algo que descarte de entrada a los lejanos y deje mirar solo a los cercanos. Ese campo es la indexación geoespacial."
+    },
+    {
+      "titulo": "H3: hexágonos de dieciséis tamaños",
+      "texto": "H3, la biblioteca abierta de Uber, cubre el planeta con hexágonos: el nivel más grueso tiene 122 celdas (110 hexágonos y 12 pentágonos) y el más fino unos 570 billones, cada una del tamaño aproximado de una mesa."
+    },
+    {
+      "titulo": "Cada posición, una clave",
+      "texto": "Cada celda de cada nivel tiene un identificador único, y convertir latitud y longitud en él es muy rápido: la posición se indexa como una clave cualquiera."
+    },
+    {
+      "titulo": "Buscar es pedir una celda",
+      "texto": "Se calcula la celda del cliente en la resolución adecuada y se pide a la base todo lo que haya en ella, sin calcular distancias una por una. Mientras cada celda tenga pocos conductores, el sistema apenas se degrada al sumar más."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Tres maneras de buscar al conductor",
+    "columnas": [
+      "Comparar con todos",
+      "Solo la celda",
+      "Celda y contiguas"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué hace",
+        "valores": [
+          "Calcula la distancia a cada conductor",
+          "Pide a la base lo que hay en la celda del cliente",
+          "Pide también las celdas vecinas y ordena el resultado por distancia"
+        ]
+      },
+      {
+        "criterio": "Trabajo",
+        "valores": [
+          "Crece con el producto de viajes y conductores",
+          "Casi no crece al sumar conductores, si cada celda tiene pocos",
+          "Unas pocas celdas, un conjunto pequeño"
+        ]
+      },
+      {
+        "criterio": "Riesgo",
+        "valores": [
+          "No escala",
+          "El más cercano puede estar al otro lado de la frontera",
+          "Cubre el borde"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Creer que la misma celda es la más cercana",
+    "texto": "Estar en la misma celda no equivale a ser el más cercano: alguien al otro lado de la frontera puede estar más próximo. **El borde engaña**. Pruébalo en la máquina: con «Solo la del cliente», el índice pierde al conductor del anillo."
+  },
+  "cuando": {
+    "si": [
+      "Buscar lo **más cercano** a unas coordenadas sin comparar con todo.",
+      "Los **vecinos** se obtienen con una consulta simple en la base de datos.",
+      "Analizar datos **por zonas**: la misma rejilla sirve."
+    ],
+    "no": [
+      "Fiarte de **una sola celda**: consulta también las contiguas."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Línea recta, no carretera",
+      "texto": "La distancia en línea recta es una simplificación; por carretera es distinta."
+    }
+  ],
+  "puntos_clave": [
+    "Buscar por proximidad sin comparar con todos los elementos",
+    "H3 cubre la Tierra con hexágonos en dieciséis resoluciones",
+    "Cada celda tiene un identificador único y convertir coordenadas en celda es muy rápido",
+    "Los vecinos se obtienen consultando por celda en una base de datos",
+    "Hay que mirar también las celdas contiguas, porque el borde engaña"
+  ],
+  "matices": [
+    "Las cifras de H3 coinciden con su documentación: 122 celdas en la resolución 0 y unos 5,7 × 10¹⁴ en la 15, de menos de un metro cuadrado de media. En cada resolución hay exactamente 12 pentágonos; el resto son hexágonos, y su área varía algo según la zona del planeta.",
+    "El vídeo dice que el coste de comparar con todos puede ser exponencial; en realidad es lineal por viaje y cuadrático al combinar todos los viajes con todos los conductores.",
+    "Se eligen hexágonos porque sus seis vecinos están a la misma distancia del centro; en una rejilla de cuadrados hay vecinos de lado y de esquina, a distancias distintas.",
+    "Este concepto se apoya en un solo vídeo; lo que cuenta de la arquitectura interna de Uber es la versión del autor."
+  ],
+  "video": {
+    "id": "s0zSaM-oeZM",
+    "titulo": "El SECRETO mejor guardado de UBER",
+    "inicio": "10:19",
+    "segundos": 619,
+    "url": "https://www.youtube.com/watch?v=s0zSaM-oeZM&t=619s",
+    "que_cuenta": "Presenta la indexación geoespacial y explica cómo H3 convierte las coordenadas en celdas hexagonales buscables."
+  },
+  "relacionados": [
+    "indices-de-base-de-datos",
+    "diseno-de-sistemas",
+    "websockets-y-tiempo-real",
+    "tabla-hash"
+  ],
+  "maquina": {
+    "tecnica": "canvas",
+    "idea": "Un mapa cubierto de hexágonos con conductores como puntos y la celda del cliente resaltada; a un lado, el coste de comparar con todos frente a consultar solo las celdas cercanas.",
+    "interaccion": "El usuario coloca un cliente, cambia la resolución de la rejilla y activa o no las celdas contiguas para ver cuándo se pierde al conductor más próximo situado al otro lado del borde; sube el número de conductores y compara el trabajo de ambos métodos."
+  }
+}

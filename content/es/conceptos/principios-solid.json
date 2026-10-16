@@ -1,0 +1,193 @@
+{
+  "id": "principios-solid",
+  "familia_id": "diseno-software",
+  "orden": 11,
+  "simbolo": "SOLID",
+  "titulo": "Principios SOLID",
+  "sinonimos": [
+    "SOLID",
+    "responsabilidad única",
+    "single responsibility",
+    "SRP",
+    "abierto cerrado",
+    "open closed",
+    "OCP",
+    "Liskov",
+    "LSP",
+    "segregación de interfaces",
+    "interface segregation",
+    "ISP",
+    "inversión de dependencias",
+    "dependency inversion",
+    "DIP",
+    "Robert C. Martin",
+    "Uncle Bob"
+  ],
+  "resumen": "Cinco principios de diseño orientado a objetos para un código fácil de mantener y extender: una clase, una responsabilidad; abierto a extender y cerrado a modificar; los hijos sustituyen al padre sin sorpresas; interfaces pequeñas y específicas; y depender de abstracciones y no de implementaciones. Son una herramienta, no un dogma.",
+  "idea": "SOLID son cinco recomendaciones para escribir código fácil de mantener, extender y leer; son herramientas, no dogmas.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Un enchufe y sus aparatos",
+        "texto": "El enchufe es una **interfaz** pequeña y estándar: cualquier aparato que la cumpla sirve. Añadir una lámpara no obliga a reformar la casa (abierto/cerrado) y cambiar de compañía eléctrica no toca los aparatos (inversión de dependencias).",
+        "icono": "rayo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "S · Una responsabilidad",
+      "texto": "Cada clase hace una cosa y hay un solo motivo para cambiarla. Si la clase de usuario también decide cómo se cifra su contraseña, se saca el cifrado a una clase propia y el usuario le delega."
+    },
+    {
+      "titulo": "O · Abierto a extender",
+      "texto": "Lo nuevo se añade con código aparte, no editando el existente: con una clase base Forma, añadir un círculo es una subclase nueva. La herencia no es la única vía; composición y funciones como valores suelen ser más simples."
+    },
+    {
+      "titulo": "L · Los hijos sustituyen",
+      "texto": "Cualquier subclase se usa donde se espera la clase padre sin cambiar el comportamiento ni fallar. Si hay que comprobar el tipo concreto, el polimorfismo se pierde."
+    },
+    {
+      "titulo": "I · Interfaces pequeñas",
+      "texto": "Varias interfaces pequeñas mejor que una grande, para que cada cliente dependa solo de lo que usa."
+    },
+    {
+      "titulo": "D · Depender de abstracciones",
+      "texto": "Alto y bajo nivel dependen de abstracciones: la lógica de negocio define la interfaz que necesita y la tecnología la implementa. Cambiar de base de datos es escribir un nuevo adaptador."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Qué pide cada principio y cómo se nota que se rompe",
+    "intro": "Cada principio tiene un síntoma reconocible. Si lo ves en tu código, ahí hay una pista.",
+    "columnas": [
+      "Qué pide",
+      "Cómo se nota que se rompe"
+    ],
+    "filas": [
+      {
+        "criterio": "S · Responsabilidad única",
+        "valores": [
+          "Cada clase hace una cosa y tiene un solo motivo para cambiar",
+          "Al describirla necesitas decir «y». Tocar el cifrado obliga a tocar la clase de usuario, y cada cambio arriesga la otra mitad"
+        ]
+      },
+      {
+        "criterio": "O · Abierto/cerrado",
+        "valores": [
+          "Proteger lo que ya funciona: lo nuevo se añade con código aparte",
+          "Una clase que suma áreas de rectángulos tiene que cambiar para admitir triángulos"
+        ]
+      },
+      {
+        "criterio": "L · Sustitución de Liskov",
+        "valores": [
+          "Una subclase se usa donde se espera la clase padre, sin cambiar el comportamiento ni fallar",
+          "Un pato de goma no vuela: si su método volar lanza un error o queda vacío, algo falla. Se rediseña con interfaces por capacidades en lugar de heredar de Pato"
+        ]
+      },
+      {
+        "criterio": "I · Segregación de interfaces",
+        "valores": [
+          "Varias interfaces pequeñas antes que una grande",
+          "Una clase Job con lógica de impresión, grapado y fax, donde cualquier cambio afectaba a todos"
+        ]
+      },
+      {
+        "criterio": "D · Inversión de dependencias",
+        "valores": [
+          "Alto y bajo nivel dependen de abstracciones; la abstracción pertenece a quien la necesita",
+          "Pasar de una base documental a una relacional obliga a rehacer la lógica de negocio, en vez de escribir un adaptador"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Aplicarlos como un dogma",
+    "texto": "Un exceso de interfaces, clases y capas para un problema pequeño **cuesta más de lo que ahorra**. Se pueden adoptar solo algunos o aplicarlos con flexibilidad, juzgando cada uno por el problema real. Pruébalo en la máquina: recorre los cinco en «Principio»."
+  },
+  "cuando": {
+    "si": [
+      "Tu programa **evoluciona mucho**, con varios equipos: se beneficia más de las abstracciones.",
+      "Buscas código fácil de **mantener, extender y leer**.",
+      "Puedes adoptar **solo algunos**, juzgando cada uno por el problema real."
+    ],
+    "no": [
+      "Tu programa **no va a cambiar**: quizá no necesite abstracciones elaboradas.",
+      "El problema es pequeño: más interfaces, clases y capas **cuestan más de lo que ahorran**."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "De dónde viene SOLID",
+      "texto": "Son cinco recomendaciones difundidas sobre todo por Robert C. Martin, con un acrónimo atribuido a Michael Feathers."
+    },
+    {
+      "titulo": "Inversión de dependencias no es inyección",
+      "texto": "La inversión de dependencias es la base de la inyección de dependencias, aunque no es lo mismo: el principio habla de la **dirección** de las dependencias."
+    }
+  ],
+  "puntos_clave": [
+    "S: una clase, una responsabilidad y una sola razón para cambiar",
+    "O: abierto a la extensión, cerrado a la modificación; se añade código nuevo sin alterar el existente",
+    "L: la subclase sustituye a la clase padre sin que el programa cambie ni falle",
+    "I: varias interfaces pequeñas mejor que una grande de la que cada uno usa un trozo",
+    "D: alto y bajo nivel dependen de abstracciones, y la abstracción pertenece a quien la necesita",
+    "Son herramientas: el exceso de abstracción complica sin aportar"
+  ],
+  "matices": [
+    "Los principios son anteriores al acrónimo: abierto/cerrado lo formuló Bertrand Meyer en 1988 y la sustitución, Barbara Liskov en 1987; Martin los reunió hacia el año 2000.",
+    "La formulación original de Liskov habla de propiedades demostrables de los subtipos; el vídeo la simplifica.",
+    "La historia de las impresoras es una anécdota de Robert C. Martin contada de memoria y simplificada: en su versión, la clase Job obligaba a recompilar y redesplegar todo con cada cambio.",
+    "La recomendación de no aplicarlos como dogma es general y no ofrece criterios medibles de cuándo parar."
+  ],
+  "video": {
+    "id": "2X50sKeBAcQ",
+    "titulo": "Los principios SOLID, ¡explicados!",
+    "inicio": "01:35",
+    "segundos": 95,
+    "url": "https://www.youtube.com/watch?v=2X50sKeBAcQ&t=95s",
+    "que_cuenta": "Introduce SOLID y explica el primer principio con el ejemplo del registro de usuarios y el cifrado.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Inicio"
+      },
+      {
+        "inicio": 99,
+        "titulo": "Responsabilidad única"
+      },
+      {
+        "inicio": 176,
+        "titulo": "Apertura cerrada"
+      },
+      {
+        "inicio": 304,
+        "titulo": "Principio de sustitución"
+      },
+      {
+        "inicio": 393,
+        "titulo": "Ejemplo"
+      },
+      {
+        "inicio": 531,
+        "titulo": "Conclusiones"
+      }
+    ]
+  },
+  "relacionados": [
+    "programacion-orientada-a-objetos",
+    "refactorizacion-y-code-smells",
+    "strategy",
+    "decorator",
+    "factory-y-abstract-factory",
+    "arquitectura-por-capas-y-hexagonal"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Cinco paneles, uno por principio: una clase con dos bloques de código que se separa en dos con una flecha de delegación; un calculador de áreas con condicionales frente a una jerarquía de figuras; un pato y un pato de goma enchufados a una función que llama a volar; una clase grande que se parte en interfaces con menos conexiones; y un módulo de negocio conectado a una interfaz con dos bases de datos intercambiables. Una balanza pondera complejidad añadida y beneficio.",
+    "interaccion": "El usuario aplica cada principio al ejemplo roto y ve qué cambio se vuelve más local; ajusta el tamaño del proyecto y su ritmo de cambio en la balanza para ver cuándo compensa."
+  }
+}

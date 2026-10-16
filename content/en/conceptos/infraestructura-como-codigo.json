@@ -1,0 +1,155 @@
+{
+  "id": "infraestructura-como-codigo",
+  "familia_id": "cloud-devops",
+  "orden": 7,
+  "simbolo": "IaC",
+  "titulo": "Infrastructure as code (Terraform)",
+  "sinonimos": [
+    "infrastructure as code",
+    "infraestructura como código",
+    "IaC",
+    "Terraform",
+    "OpenTofu",
+    "provider",
+    "plan apply destroy",
+    "declarative",
+    "declarativo",
+    "desired state",
+    "estado deseado",
+    "ephemeral environment",
+    "entorno efímero"
+  ],
+  "resumen": "Infrastructure as code describes servers, networks and services in text files that are versioned, reviewed and applied with tools, instead of creating them with clicks. That way environments repeat identically and changes leave authorship and history. Terraform is the classic example: it declares the desired state, shows a plan of changes and applies them after confirmation.",
+  "puntos_clave": [
+    "Infrastructure is described in files, not with manual clicks",
+    "Versioning it in git gives authorship, history, review and rollback",
+    "It reduces human errors and differences between environments, and makes test ones repeatable",
+    "Declarative: you describe the result and the tool calculates the steps",
+    "Providers translate the configuration into calls to each provider's API",
+    "The cycle is init, plan, apply and destroy, and credentials don't go in the repository"
+  ],
+  "matices": [
+    "Terraform keeps a state file with what it has created. It usually contains sensitive data, and teams store it in a remote store with locking, not in git.",
+    "OpenTofu was born in 2023, when Terraform switched to a license that is no longer open source."
+  ],
+  "video": {
+    "id": "PnjZcRvEo0o",
+    "titulo": "EVITA volverte LOCO gestionando SERVIDORES 🤯 | Infraestructura como código",
+    "inicio": "00:30",
+    "segundos": 30,
+    "url": "https://www.youtube.com/watch?v=PnjZcRvEo0o&t=30s",
+    "que_cuenta": "Explains why infrastructure complexity grows and what problems managing it by hand brings."
+  },
+  "tambien_en": [
+    {
+      "id": "UTNbLoZCOgM",
+      "titulo": "Todo lo que necesitas saber de DevOps en 20 minutos"
+    }
+  ],
+  "relacionados": [
+    "devops-y-ci-cd",
+    "contenedores-docker",
+    "git-ramas-y-merge",
+    "nube-regiones-y-responsabilidad-compartida"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A description file on the left that, when applied, makes server and database boxes appear in an environment diagram on the right. Below, a timeline with three states: plan as a preview, apply when the resources appear and destroy when they disappear.",
+    "interaccion": "The user edits the file (raises the memory, adds a third server) and sees the plan with what would change before applying; fires destroy and checks that the ephemeral environment disappears; compares with the manual path, where two environments end up different."
+  },
+  "idea": "Infrastructure as code describes servers, networks and services in files that are versioned and applied by a tool, instead of creating them with clicks in a console.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The blueprint, not building by eye",
+        "texto": "If a building's blueprint is written down and stored, anyone can raise **the same building** again, see what changed between versions and who changed it. Setting it up by clicking is building from memory.",
+        "icono": "fabrica"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Doing it by hand fails",
+      "texto": "You enter the console, create machines, configure them and deploy. It's slow and prone to slips: one port left closed is enough for two environments to differ, and nobody knows who changed what."
+    },
+    {
+      "titulo": "It's written in files",
+      "texto": "Being text, they live in git next to the application: history, branches, review in a pull request and rollback. Replicating an environment means repeating the same definition."
+    },
+    {
+      "titulo": "You declare the result",
+      "texto": "Terraform is declarative: you don't give the steps, you say how the system ends up, say a server with some CPU and memory, a disk and an image in a region. The tool compares it with what exists and works out what to do."
+    },
+    {
+      "titulo": "Providers talk to the cloud",
+      "texto": "Terraform can't create anything by itself: that logic lives in plugins called **providers**, one per service or cloud, which use its public API. That API requires credentials."
+    },
+    {
+      "titulo": "Init, plan, apply, destroy",
+      "texto": "`terraform init` downloads the providers; `terraform plan` lists what is planned without touching anything; `terraform apply` runs it after confirmation; `terraform destroy` removes everything defined."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "The same environment, by hand or as code",
+    "intro": "Infrastructure stops being one server: a back-end, a database, maybe replicas, and a test environment that must behave like production.",
+    "columnas": [
+      "By hand",
+      "As code"
+    ],
+    "filas": [
+      {
+        "criterio": "Repeating an environment",
+        "valores": [
+          "An afternoon of clicks in the provider's console",
+          "Repeating the same definition"
+        ]
+      },
+      {
+        "criterio": "Who changed what",
+        "valores": [
+          "Nobody knows for sure",
+          "History in git, with author and date"
+        ]
+      },
+      {
+        "criterio": "Seeing the change first",
+        "valores": [
+          "A closed port or a forgotten option goes unnoticed",
+          "`terraform plan` lists what will be created, modified or removed"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Applying without reading the plan, or leaving credentials in git",
+    "texto": "A `terraform apply` without reading the plan can **delete a resource you didn't mean to**: always review it. And credentials go in environment variables, not in files that end up in the repository: storing passwords in git is a serious security mistake."
+  },
+  "cuando": {
+    "si": [
+      "You need a **test environment** that behaves like production without touching real users.",
+      "You want ephemeral environments, like a load-testing bench, that **come up with one command** and go away when done.",
+      "You want infrastructure changes with **authorship, history and review**."
+    ],
+    "no": [
+      "Declarative and imperative have **different trade-offs** and the video doesn't separate them.",
+      "Credentials **are not written** in files that end up in the repository."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Declarative or imperative",
+      "texto": "Imperative means writing the steps one by one, like a script that calls the provider's API. Declarative describes the result. Some tools use a general-purpose language, like TypeScript or Go, and still end up declaring a desired state."
+    },
+    {
+      "titulo": "It fits continuous deployment",
+      "texto": "The same workflow that deploys the program can create the server and the database it needs. It is even possible to write tests for the infrastructure itself."
+    },
+    {
+      "titulo": "OpenTofu and the video's version",
+      "texto": "OpenTofu is an open-source fork that keeps this same workflow. The video shows Terraform 0.12: the syntax has changed, but the concept stays the same."
+    }
+  ]
+}

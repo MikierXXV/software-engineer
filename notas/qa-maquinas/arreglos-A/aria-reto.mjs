@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.addInitScript(() => { try { localStorage.setItem('idioma', 'es'); } catch {} });
+await p.goto('http://localhost:4173/#/c/grafos-bfs-y-dfs'); await p.waitForTimeout(1500);
+const lab = () => p.evaluate(() => ({ nodo: document.querySelector('[data-id="A"]')?.getAttribute('aria-label'), ficha: [...document.querySelectorAll('.vis-lienzo [role=button]')].filter((g) => !g.dataset.id).map((g) => g.getAttribute('aria-label')).slice(0, 2) }));
+console.log('antes', JSON.stringify(await lab()));
+await p.getByRole('button', { name: /Reto/ }).click(); await p.waitForTimeout(300);
+await p.getByRole('button', { name: /Visitar el siguiente/ }).click(); await p.waitForTimeout(800);
+console.log('reto', JSON.stringify(await lab()), await p.locator('.vis-estado').textContent());
+await p.screenshot({ path: 'notas/qa-maquinas/arreglos-A/grafos-reto-1440-despues.png' });
+await b.close();

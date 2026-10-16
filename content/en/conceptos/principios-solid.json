@@ -1,0 +1,193 @@
+{
+  "id": "principios-solid",
+  "familia_id": "diseno-software",
+  "orden": 11,
+  "simbolo": "SOLID",
+  "titulo": "SOLID principles",
+  "sinonimos": [
+    "SOLID",
+    "single responsibility",
+    "responsabilidad única",
+    "SRP",
+    "open closed",
+    "abierto cerrado",
+    "OCP",
+    "Liskov",
+    "LSP",
+    "interface segregation",
+    "segregación de interfaces",
+    "ISP",
+    "dependency inversion",
+    "inversión de dependencias",
+    "DIP",
+    "Robert C. Martin",
+    "Uncle Bob"
+  ],
+  "resumen": "Five object-oriented design principles for code that is easy to maintain and extend: one class, one responsibility; open to extension and closed to modification; children substitute for the parent without surprises; small, specific interfaces; and depending on abstractions and not on implementations. They are a tool, not a dogma.",
+  "idea": "SOLID is five recommendations for writing code that is easy to maintain, extend and read; they are tools, not dogmas.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "A plug and its appliances",
+        "texto": "The plug is a small, standard **interface**: any appliance that meets it works. Adding a lamp doesn’t mean renovating the house (open/closed) and changing electricity company doesn’t touch the appliances (dependency inversion).",
+        "icono": "rayo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "S · One responsibility",
+      "texto": "Each class does one thing and has a single reason to change. If the user class also decides how its password is encrypted, move the encryption into its own class and let the user delegate to it."
+    },
+    {
+      "titulo": "O · Open to extension",
+      "texto": "New things are added with separate code, not by editing the existing: with a base class Shape, adding a circle is a new subclass. Inheritance is not the only way; composition and functions as values are often simpler."
+    },
+    {
+      "titulo": "L · Children substitute",
+      "texto": "Any subclass can be used where the parent class is expected without changing behavior or failing. If you must check the concrete type, polymorphism is lost."
+    },
+    {
+      "titulo": "I · Small interfaces",
+      "texto": "Several small interfaces beat one big one, so each client depends only on what it uses."
+    },
+    {
+      "titulo": "D · Depend on abstractions",
+      "texto": "High and low level depend on abstractions: business logic defines the interface it needs and the technology implements it. Switching database means writing a new adapter."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "What each principle asks and how you notice it breaking",
+    "intro": "Each principle has a recognizable symptom. If you see it in your code, that is a clue.",
+    "columnas": [
+      "What it asks",
+      "How you notice it breaking"
+    ],
+    "filas": [
+      {
+        "criterio": "S · Single responsibility",
+        "valores": [
+          "Each class does one thing and has a single reason to change",
+          "To describe it you need to say “and”. Changing the encryption forces you to touch the user class, and each change risks the other half"
+        ]
+      },
+      {
+        "criterio": "O · Open/closed",
+        "valores": [
+          "Protect what already works: new things are added with separate code",
+          "A class that sums rectangle areas has to change to support triangles"
+        ]
+      },
+      {
+        "criterio": "L · Liskov substitution",
+        "valores": [
+          "A subclass is used where the parent class is expected, without changing behavior or failing",
+          "A rubber duck doesn’t fly: if its fly method throws an error or is empty, something is wrong. Redesign with interfaces by capability instead of inheriting from Duck"
+        ]
+      },
+      {
+        "criterio": "I · Interface segregation",
+        "valores": [
+          "Several small interfaces rather than one big one",
+          "A Job class with printing, stapling and fax logic, where any change affected everyone"
+        ]
+      },
+      {
+        "criterio": "D · Dependency inversion",
+        "valores": [
+          "High and low level depend on abstractions; the abstraction belongs to whoever needs it",
+          "Moving from a document database to a relational one forces you to redo business logic, instead of writing an adapter"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Applying them as dogma",
+    "texto": "An excess of interfaces, classes and layers for a small problem **costs more than it saves**. You can adopt only some or apply them flexibly, judging each by the real problem. Try it in the machine: go through all five under “Principle”."
+  },
+  "cuando": {
+    "si": [
+      "Your program **evolves a lot**, with several teams: it benefits more from abstractions.",
+      "You want code that is easy to **maintain, extend and read**.",
+      "You can adopt **only some**, judging each by the real problem."
+    ],
+    "no": [
+      "Your program **won’t change**: it may not need elaborate abstractions.",
+      "The problem is small: more interfaces, classes and layers **cost more than they save**."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Where SOLID comes from",
+      "texto": "Five recommendations popularized mostly by Robert C. Martin, with the acronym attributed to Michael Feathers."
+    },
+    {
+      "titulo": "Dependency inversion is not injection",
+      "texto": "Dependency inversion is the basis of dependency injection, though they are not the same thing: the principle is about the **direction** of dependencies."
+    }
+  ],
+  "puntos_clave": [
+    "S: one class, one responsibility and a single reason to change",
+    "O: open to extension, closed to modification; new code is added without altering the existing",
+    "L: the subclass substitutes for the parent class without the program changing or failing",
+    "I: several small interfaces better than a big one of which each uses a piece",
+    "D: high and low level depend on abstractions, and the abstraction belongs to whoever needs it",
+    "They are tools: excess abstraction complicates without contributing"
+  ],
+  "matices": [
+    "The principles predate the acronym: Bertrand Meyer stated open/closed in 1988 and Barbara Liskov substitution in 1987; Martin gathered them around 2000.",
+    "Liskov's original formulation speaks of provable properties of subtypes; the video simplifies it.",
+    "The printer story is an anecdote by Robert C. Martin, told from memory and simplified: in his version, the Job class forced everything to be recompiled and redeployed with every change.",
+    "The recommendation not to apply them as dogma is general and offers no measurable criteria for when to stop."
+  ],
+  "video": {
+    "id": "2X50sKeBAcQ",
+    "titulo": "Los principios SOLID, ¡explicados!",
+    "inicio": "01:35",
+    "segundos": 95,
+    "url": "https://www.youtube.com/watch?v=2X50sKeBAcQ&t=95s",
+    "que_cuenta": "Introduces SOLID and explains the first principle with the example of user registration and encryption.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Inicio"
+      },
+      {
+        "inicio": 99,
+        "titulo": "Responsabilidad única"
+      },
+      {
+        "inicio": 176,
+        "titulo": "Apertura cerrada"
+      },
+      {
+        "inicio": 304,
+        "titulo": "Principio de sustitución"
+      },
+      {
+        "inicio": 393,
+        "titulo": "Ejemplo"
+      },
+      {
+        "inicio": 531,
+        "titulo": "Conclusiones"
+      }
+    ]
+  },
+  "relacionados": [
+    "programacion-orientada-a-objetos",
+    "refactorizacion-y-code-smells",
+    "strategy",
+    "decorator",
+    "factory-y-abstract-factory",
+    "arquitectura-por-capas-y-hexagonal"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Five panels, one per principle: a class with two blocks of code that splits in two with a delegation arrow; an area calculator with conditionals versus a hierarchy of shapes; a duck and a rubber duck plugged into a function that calls fly; a big class that breaks into interfaces with fewer connections; and a business module connected to an interface with two interchangeable databases. A scale weighs added complexity against benefit.",
+    "interaccion": "The user applies each principle to the broken example and sees which change becomes more local; adjusts the project's size and pace of change on the scale to see when it pays off."
+  }
+}

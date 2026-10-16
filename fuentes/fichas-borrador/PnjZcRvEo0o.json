@@ -1,0 +1,114 @@
+{
+  "video": {
+    "id": "PnjZcRvEo0o",
+    "titulo": "EVITA volverte LOCO gestionando SERVIDORES 🤯 | Infraestructura como código",
+    "url": "https://www.youtube.com/watch?v=PnjZcRvEo0o",
+    "canal": "BettaTech"
+  },
+  "familia": "cloud-devops",
+  "conceptos": [
+    {
+      "id": "infraestructura-como-codigo",
+      "titulo": "Infraestructura como código",
+      "resumen": "Práctica de describir servidores, redes y servicios en ficheros de texto versionables, de modo que crear o replicar un entorno sea repetible y auditable.",
+      "desarrollo": "Cuando un producto crece, la infraestructura deja de ser un servidor único. Hay un back-end, una base de datos, quizá varias réplicas, y además hace falta un entorno de pruebas que se comporte como producción para poder reproducir fallos y hacer pruebas de carga sin poner en riesgo a los usuarios reales.\n\nMontar eso a mano exige entrar al proveedor, crear máquinas, configurarlas y desplegar. Es lento y propenso a errores humanos: un puerto sin abrir o una opción olvidada bastan para que dos entornos difieran. Y nadie sabe con certeza quién cambió qué.\n\nLa infraestructura como código resuelve esto escribiendo la arquitectura en ficheros declarativos. Al ser texto, se guardan en git: hay historial, ramas, revisión de cambios y la posibilidad de volver atrás. Replicar un entorno pasa de ser una tarde de clics a ejecutar la misma definición otra vez.",
+      "puntos_clave": [
+        "Describe la infraestructura en ficheros, no con clics manuales.",
+        "Reduce errores humanos y diferencias entre entornos.",
+        "Se versiona con git: autoría, historial y revisión.",
+        "Hace repetible la creación de entornos de prueba idénticos a producción.",
+        "Existen varias herramientas; Terraform es de las más conocidas."
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=PnjZcRvEo0o&t=30s",
+        "que_cuenta": "Explica por qué crece la complejidad de la infraestructura y qué problemas trae gestionarla a mano."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos columnas: pasos manuales con riesgo de error frente a un fichero de definición que genera dos entornos idénticos.",
+        "interaccion": "El usuario introduce un fallo manual en un entorno y ve cómo divergen, mientras la versión en código sigue idéntica."
+      },
+      "relacionados": ["terraform", "terraform-plan-apply", "control-de-versiones"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "terraform",
+      "titulo": "Terraform",
+      "resumen": "Herramienta de línea de comandos que lee ficheros de configuración declarativos y crea o modifica la infraestructura en la nube hasta alcanzar el estado descrito.",
+      "desarrollo": "Terraform parte de una idea declarativa: no le dices los pasos, sino cómo quieres que acabe el sistema. En un fichero indicas, por ejemplo, un servidor con una CPU y 1 GB de RAM en cierta región, con un disco de 25 GB y una imagen de Ubuntu. Terraform compara eso con lo que existe y calcula lo que hay que hacer.\n\nSe puede definir una parte del sistema o todo el conjunto. Como son ficheros de texto, caben en un repositorio, se revisan en una pull request y se aplican con el mismo flujo que el código. Si necesitas más memoria, cambias un número, haces commit y vuelves a aplicar; el cambio queda registrado con autor y fecha.\n\nSe puede declarar más de un recurso, así que tres servidores son tres bloques. También permite ejecutar scripts durante el despliegue, con lo que se pueden levantar entornos completos con un único comando y, tras probar, destruirlos. Aviso: la versión que se ve en el vídeo (0.12) es antigua, así que algunos detalles de sintaxis y de uso han cambiado.",
+      "puntos_clave": [
+        "Es declarativo: describes el resultado, no los pasos.",
+        "Genera un plan para llegar al estado definido.",
+        "Los cambios (como subir la RAM) se hacen editando el fichero.",
+        "Admite varios recursos y scripts de aprovisionamiento.",
+        "Sirve para montar y desmontar entornos de prueba completos."
+      ],
+      "cita_video": {
+        "inicio": "02:36",
+        "url": "https://www.youtube.com/watch?v=PnjZcRvEo0o&t=156s",
+        "que_cuenta": "Presenta Terraform como herramienta que define infraestructura en ficheros y prepara un plan de ejecución."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un fichero de configuración a la izquierda y la infraestructura resultante a la derecha, con un conector entre ambos.",
+        "interaccion": "El usuario edita valores (RAM, número de servidores) y ve cómo cambia el diagrama de recursos."
+      },
+      "relacionados": ["infraestructura-como-codigo", "terraform-plan-apply", "providers-de-terraform"],
+      "avisos_rigor": [
+        "La versión de Terraform mostrada (0.12) es antigua; sintaxis y flujo han evolucionado desde entonces.",
+        "El proveedor que se usa en la demostración es el patrocinador del vídeo."
+      ]
+    },
+    {
+      "id": "providers-de-terraform",
+      "titulo": "Providers y credenciales en Terraform",
+      "resumen": "Los providers son los plugins que traducen la configuración a llamadas a la API de cada proveedor cloud; necesitan credenciales para actuar en tu cuenta.",
+      "desarrollo": "Terraform no sabe por sí mismo crear un servidor en ningún sitio. Esa lógica vive en plugins llamados providers, uno por cada servicio o nube. Existen oficiales para casi todos los grandes proveedores y, si falta alguno, la comunidad publica los suyos, o el propio proveedor mantiene el suyo.\n\nCada provider utiliza la API pública del servicio, y esa API exige autenticación. Por eso, antes de aplicar nada, hay que obtener credenciales y dárselas a Terraform. Una forma habitual es exportarlas como variables de entorno en la terminal, de modo que no queden escritas dentro de los ficheros que se suben a git.\n\nEn la práctica, el flujo es: instalar el binario, inicializar el proyecto para que descargue el provider, configurar acceso a la cuenta (incluidos permisos por origen de conexión si el proveedor los ofrece) y escribir la plantilla. Guardar contraseñas en el repositorio sería un error serio de seguridad.",
+      "puntos_clave": [
+        "Un provider es un plugin que habla con la API de un proveedor.",
+        "Hay providers oficiales, de la comunidad y del propio proveedor.",
+        "Terraform necesita credenciales para operar en tu cuenta.",
+        "Las credenciales se pasan por variables de entorno, no en el código.",
+        "La inicialización descarga los plugins necesarios."
+      ],
+      "cita_video": {
+        "inicio": "04:42",
+        "url": "https://www.youtube.com/watch?v=PnjZcRvEo0o&t=282s",
+        "que_cuenta": "Explica qué son los plugins de proveedor y cómo se configuran las credenciales mediante variables de entorno."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Terraform en el centro conectado por enchufes a varios proveedores cloud distintos mediante sus providers.",
+        "interaccion": "El usuario cambia de provider y ve qué credenciales y recursos cambian, sin alterar el resto del flujo."
+      },
+      "relacionados": ["terraform", "infraestructura-como-codigo"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "terraform-plan-apply",
+      "titulo": "Ciclo plan, apply y destroy",
+      "resumen": "Terraform enseña primero qué va a cambiar (plan), lo ejecuta tras confirmación (apply) y puede retirar todo lo creado (destroy).",
+      "desarrollo": "El flujo de trabajo tiene tres comandos. `plan` compara el fichero con la realidad y muestra una lista de acciones: crear, modificar o eliminar. No toca nada; sirve para revisar antes de comprometerse.\n\n`apply` ejecuta ese plan. Pide confirmación y a continuación crea los recursos, informando de cuánto tarda cada uno. En el panel del proveedor aparece el servidor sin haber entrado a él. Si luego editas el fichero para pasar de 1 a 2 GB de RAM, un nuevo plan mostrará solo esa diferencia y un apply la aplicará.\n\nPor último, `destroy` elimina toda la infraestructura definida. Es muy útil para entornos efímeros, por ejemplo un banco de pruebas de carga o de resistencia que se levanta con un comando y se retira al terminar. Cuidado con la ejecución sin leer el plan: se puede borrar un recurso que no era el que se pretendía.",
+      "puntos_clave": [
+        "`plan` muestra los cambios sin aplicarlos.",
+        "`apply` los realiza tras confirmar.",
+        "Un cambio posterior solo aplica la diferencia.",
+        "`destroy` elimina todo lo definido.",
+        "Conviene leer siempre el plan antes de confirmar."
+      ],
+      "cita_video": {
+        "inicio": "08:47",
+        "url": "https://www.youtube.com/watch?v=PnjZcRvEo0o&t=527s",
+        "que_cuenta": "Muestra el plan, el apply, un cambio de RAM posterior y el destroy sobre una demostración real."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de tiempo con tres estados: plan (vista previa), apply (recursos aparecen) y destroy (desaparecen).",
+        "interaccion": "El usuario edita el número de servidores y pulsa plan para ver las diferencias antes de aplicarlas."
+      },
+      "relacionados": ["terraform", "infraestructura-como-codigo"],
+      "avisos_rigor": []
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "simbolo": "Cl",
+  "sinonimos": [
+    "nube",
+    "cloud",
+    "cloud computing",
+    "región",
+    "zona de disponibilidad",
+    "availability zone",
+    "AZ",
+    "responsabilidad compartida",
+    "shared responsibility",
+    "IaaS",
+    "PaaS"
+  ],
+  "resumen": "La nube es capacidad de cómputo, datos y red que se pide y se devuelve bajo demanda, de forma automática y pagando por el uso. El proveedor la reparte en regiones, y cada región en zonas de disponibilidad aisladas entre sí. El proveedor responde de la seguridad de la infraestructura y quien despliega, de lo que monta encima y de repartirlo en varias zonas.",
+  "desarrollo": "Alquilar un servidor a un hosting y subir allí una aplicación no es, en rigor, usar la nube. Lo que la define es la elasticidad automatizada: pides servidores, bases de datos o colas con una llamada, los liberas cuando dejan de hacer falta y pagas según el consumo. El catálogo de un gran proveedor abruma por su cantidad de servicios y siglas, y el error típico es intentar memorizarlos. Es más útil ordenarlos por la necesidad que cubren: dónde corre el código (cómputo), dónde viven datos y ficheros (almacenamiento) y cómo se hablan las piezas (comunicación). Con ese mapa, un servicio nuevo se coloca en su grupo y se compara con sus vecinos.\n\nLa geografía importa. El proveedor organiza su infraestructura en regiones, que son áreas del mapa con nombre propio, como Irlanda o Virginia. Cada región contiene varias zonas de disponibilidad, lo habitual son tres, y cada zona es un conjunto de edificios con energía, refrigeración y red propias. Si una zona sufre un incendio o un corte eléctrico, las otras siguen funcionando. Por eso un diseño robusto replica sus piezas en más de una zona. Quien opera solo en un país suele tener bastante con una región, y elegirla cerca de los usuarios reduce la latencia.\n\nDe ahí sale el modelo de responsabilidad compartida. El proveedor se encarga de la seguridad de la nube: edificios, vigilancia, hardware, la red troncal. Quien despliega se encarga de la seguridad en la nube: qué puertos abre, qué sistema instala, quién puede leer sus datos y si su aplicación sobrevive a la caída de una zona. Colocar la base de datos y el servidor en una única zona y que esa zona falle es un fallo de diseño del cliente; que caiga una región entera entra en el contrato de nivel de servicio del proveedor.\n\nEl reparto cambia según el servicio y se puede ver como un eje. En un extremo está la máquina virtual: eliges el sistema operativo, aplicas parches, abres puertos y entras por SSH, con máximo control y máxima responsabilidad. En el otro está ejecutar una función suelta, donde solo entregas código y el proveedor decide dónde corre. Entre ambos quedan los contenedores gestionados. Escoger un servicio es, en buena medida, decidir cuánto trabajo se delega y cuánto se conserva.",
+  "puntos_clave": [
+    "La nube se define por pedir y devolver recursos de forma automática y pagar por uso, no por alquilar un servidor ajeno",
+    "Región: área geográfica del proveedor; zona de disponibilidad: grupo de edificios aislado dentro de ella",
+    "Replicar en varias zonas es decisión de quien diseña, no un automatismo",
+    "El proveedor protege la infraestructura; el cliente protege lo que monta encima",
+    "A más control sobre el servidor, más responsabilidad sobre su seguridad",
+    "Ordenar los servicios en cómputo, datos y comunicación evita memorizar el catálogo"
+  ],
+  "matices": [
+    "El número de regiones y la cuota de mercado que cita el curso son cifras del momento de la emisión y cambian con el tiempo.",
+    "El modelo de responsabilidad compartida se simplifica en el vídeo: también en contenedores gestionados y en funciones el código, los permisos y los datos siguen siendo del cliente."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un mapa esquemático con una región que contiene tres edificios (las zonas). Debajo, una barra horizontal que va de «máquina virtual» a «función» y colorea qué parte de la pila gestiona el proveedor y cuál el usuario.",
+    "interaccion": "El usuario apaga una zona y comprueba si su aplicación sigue en pie según haya replicado o no; desliza el servicio por la barra de responsabilidad y ve cómo se desplaza la frontera de lo que le toca asegurar."
+  },
+  "idea": "La nube es pedir y devolver recursos de forma automática y pagar por uso. El proveedor protege la infraestructura; tú, lo que montas encima y repartirlo en varias zonas.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El piso de alquiler",
+        "texto": "El casero se ocupa del edificio: estructura, portal, tuberías. Tú, de lo que hay dentro y de **cerrar con llave**. Si dejas la puerta abierta, no es culpa del edificio.",
+        "icono": "candado"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Pedir y devolver",
+      "texto": "Lo que define la nube es la elasticidad automatizada: pides servidores, bases de datos o colas con una llamada, los liberas al terminar y pagas según el consumo. Alquilar un servidor a un hosting no lo es."
+    },
+    {
+      "titulo": "Ordena el catálogo",
+      "texto": "No memorices los servicios: ordénalos por necesidad. Dónde corre el código (**cómputo**), dónde viven datos y ficheros (**almacenamiento**) y cómo se hablan las piezas (**comunicación**)."
+    },
+    {
+      "titulo": "Regiones y zonas",
+      "texto": "Una **región** es un área del mapa con nombre propio, como Irlanda o Virginia. Contiene varias **zonas de disponibilidad** (lo habitual son tres): edificios con energía, refrigeración y red propias."
+    },
+    {
+      "titulo": "Replica entre zonas",
+      "texto": "Si una zona sufre un incendio o un corte eléctrico, las otras siguen funcionando. Un diseño robusto replica sus piezas en más de una. Elegir la región cerca de los usuarios reduce la latencia."
+    },
+    {
+      "titulo": "Quién protege qué",
+      "texto": "El proveedor, la seguridad **de** la nube: edificios, vigilancia, hardware, red troncal. Tú, la seguridad **en** la nube: puertos, sistema instalado, quién lee tus datos y si sobrevives a la caída de una zona."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "El reparto cambia según el servicio",
+    "intro": "Es un eje: elegir un servicio es, en buena medida, decidir cuánto trabajo delegas y cuánto conservas.",
+    "columnas": [
+      "Máquina virtual",
+      "Contenedores gestionados",
+      "Función"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué haces tú",
+        "valores": [
+          "Eliges el sistema operativo, aplicas parches, abres puertos y entras por SSH",
+          "No gestionas las máquinas, pero sí la imagen, sus dependencias y la red",
+          "Solo entregas código; el proveedor decide dónde corre"
+        ]
+      },
+      {
+        "criterio": "Control y responsabilidad",
+        "valores": [
+          "Máximo control y máxima responsabilidad",
+          "Delegas parte y conservas parte",
+          "Delegas casi todo, pero el código, los permisos y los datos siguen siendo tuyos"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Poner la base de datos y el servidor en una sola zona",
+    "texto": "Si esa zona falla, es un **fallo de diseño del cliente**: replicar entre zonas es decisión tuya, no un automatismo. Los compromisos de disponibilidad del proveedor suelen exigir que estés repartido en varias zonas, y aun así solo compensan con créditos: no evitan la caída. Pruébalo en la máquina: alterna «Aplicación»."
+  },
+  "cuando": {
+    "si": [
+      "Necesitas servidores, bases de datos o colas **a demanda**, pagando según el consumo.",
+      "Tus usuarios están en una zona geográfica: **elige la región cerca** para reducir la latencia.",
+      "Necesitas resistir fallos: **replica en más de una zona**."
+    ],
+    "no": [
+      "Una sola zona no sobrevive a su propio **incendio o corte eléctrico**.",
+      "En contenedores gestionados y funciones, el **código, los permisos y los datos** siguen siendo tuyos."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Una región suele bastar",
+      "texto": "Quien opera solo en un país suele tener bastante con una región. Tres zonas por región es lo habitual, no una regla fija de todos los proveedores."
+    }
+  ],
+  "omitido": []
+}

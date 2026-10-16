@@ -1,0 +1,163 @@
+{
+  "id": "contenedores-docker",
+  "familia_id": "cloud-devops",
+  "orden": 5,
+  "simbolo": "Dk",
+  "titulo": "Containers vs. virtual machines (Docker)",
+  "sinonimos": [
+    "container",
+    "contenedor",
+    "Docker",
+    "image",
+    "imagen",
+    "Docker Hub",
+    "registry",
+    "registro",
+    "Dockerfile",
+    "Docker Compose",
+    "virtual machine",
+    "máquina virtual",
+    "VM",
+    "virtualization",
+    "virtualización",
+    "containerization",
+    "contenerización",
+    "volume",
+    "volumen",
+    "port mapping",
+    "mapeo de puertos"
+  ],
+  "resumen": "A container packages an application with its dependencies so it runs the same on any machine that has a container engine. Unlike a virtual machine, it shares the host system's kernel, so it starts in seconds and weighs far less, in exchange for weaker isolation. An image is the immutable template that containers come from, and it is published in a registry.",
+  "puntos_clave": [
+    "Self-contained means carrying the dependencies to run the same anywhere",
+    "The VM carries a full operating system; the container shares the host's kernel",
+    "Containers start faster and consume less, but isolate less than a VM",
+    "The image is the immutable template; the container is a running instance",
+    "Publishing a port connects the container to the host; persistent data needs volumes",
+    "A Dockerfile builds the image and a Compose file describes several services that start together"
+  ],
+  "matices": [
+    "The comparison between container and virtual machine is simplified in the video: in security and isolation the VM usually comes out ahead.",
+    "The video is from an old version of Docker and uses the mongo shell, which is now mongosh; the current commands are given here and the idea hasn't changed."
+  ],
+  "video": {
+    "id": "Uu49ID0NBRQ",
+    "titulo": "¿Qué es DOCKER y como funciona? 🐋| Tutorial Docker #1",
+    "inicio": "00:30",
+    "segundos": 30,
+    "url": "https://www.youtube.com/watch?v=Uu49ID0NBRQ&t=30s",
+    "que_cuenta": "Introduces containerization and what it means for an application to be self-contained."
+  },
+  "tambien_en": [
+    {
+      "id": "8d4YarXk-ws",
+      "titulo": "Replicando el ALGORITMO de TINDER 🔥| Fullstack Development"
+    }
+  ],
+  "relacionados": [
+    "orquestacion-de-contenedores",
+    "serverless",
+    "infraestructura-como-codigo",
+    "devops-y-ci-cd"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two stacks side by side: applications on full operating systems on a hypervisor, versus applications on a container engine that shares the host system. Below, a container with its internal port joined by a bridge to a host port, and a terminal next to a list of containers that change state with each command.",
+    "interaccion": "The user adds applications to both stacks and sees how much memory each model consumes until it runs out; publishes different ports for several instances and types run, ps, stop to see the list change."
+  },
+  "idea": "A container packages an application with its dependencies and shares the host’s kernel: it starts in seconds and is light, in exchange for isolating less than a virtual machine.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "The image is the class; the container, the object",
+        "texto": "The image is the **immutable template** holding the application and what it needs to run. Containers are created from it, just as objects are created from a class.",
+        "icono": "caja"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The problem: “it works on my machine”",
+      "texto": "A Python program needs its interpreter; a Java one, its virtual machine and libraries. If the target machine doesn't have what's expected, it fails."
+    },
+    {
+      "titulo": "Everything is packaged together",
+      "texto": "A **self-contained** application carries its interpreter, libraries and configuration, and moves to another machine without installing anything by hand. That is containerizing; Docker is the best-known engine."
+    },
+    {
+      "titulo": "The image comes from a registry",
+      "texto": "Images live in registries; Docker Hub is the best-known public one. `docker pull mongo` downloads one and `docker images` lists the local ones."
+    },
+    {
+      "titulo": "Run it and publish a port",
+      "texto": "`docker run` with the image and its settings. Its network is isolated: with `-p 27017:27017` you join the host's port to the container's. With `-d` it stays in the background."
+    },
+    {
+      "titulo": "Watch and stop",
+      "texto": "`docker ps` shows the running ones; `docker stop` stops them letting them shut down in an orderly way and `docker kill` ends them at once."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Virtual machine versus container",
+    "intro": "They differ in what they package. **Neither is better at everything**: each buys one thing and gives up another.",
+    "columnas": [
+      "Virtual machine",
+      "Container"
+    ],
+    "filas": [
+      {
+        "criterio": "What it packages",
+        "valores": [
+          "A whole operating system, with its drivers and utilities, on top of a hypervisor",
+          "Only what belongs to the application: it virtualizes at the operating-system level and shares the host's kernel"
+        ]
+      },
+      {
+        "criterio": "Start-up and count",
+        "valores": [
+          "Each application means another operating system switched on",
+          "Starts in seconds and many more fit per machine"
+        ]
+      },
+      {
+        "criterio": "Isolation",
+        "valores": [
+          "Stronger; it can run an operating system different from the host's",
+          "Weaker: still isolated from the others, but it depends on the kernel it shares"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Keeping data only inside the container",
+    "texto": "When you delete a container, what it wrote is lost. If the data matters, mount a **volume**. And in the foreground the terminal stays busy and Ctrl+C stops the container: that's what `-d` is for."
+  },
+  "cuando": {
+    "si": [
+      "You want **repeatable** deployments across development, testing and production.",
+      "You need many applications per machine, with **start-up in seconds**.",
+      "You want to define the environment in files and recreate it identically elsewhere."
+    ],
+    "no": [
+      "You need **strong isolation** between applications.",
+      "You need to run an **operating system different** from the host's."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Several instances at once",
+      "texto": "The host's port and the container's port needn't match: with `-p 27018:27017` you start another instance while the first keeps running."
+    },
+    {
+      "titulo": "Choosing the image well",
+      "texto": "Anyone can upload images to a registry: prefer official or verified ones and pin a version tag instead of relying on the latest."
+    },
+    {
+      "titulo": "From a single container to several services",
+      "texto": "A Dockerfile describes how to build your own image; a Compose file declares several services that start together, like the API and its database, and `docker compose up -d` brings the set up. What carries over is packaging, copying and starting; the provider matters little."
+    }
+  ]
+}

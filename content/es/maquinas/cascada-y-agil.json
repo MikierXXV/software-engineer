@@ -1,0 +1,101 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Se descubre un error en un requisito al probar el producto, y se ve cuánto cuesta corregirlo en cada enfoque. En cascada, cinco fases escalonadas obligan a retroceder por todas hasta el requisito. En ágil, iteraciones cortas con el cliente probando cada versión descubren el fallo antes y la corrección cabe en una sola iteración.",
+    "resolucion": "La cascada es predecible si los requisitos no cambian, pero un error descubierto tarde obliga a retroceder por todo. Las iteraciones acortan el bucle de feedback y por eso el error cuesta poco.",
+    "controles": [
+      {
+        "id": "enfoque",
+        "etiqueta": "Enfoque",
+        "opciones": [
+          {"id":"cascada","etiqueta":"Cascada"},
+          {
+            "id": "agil",
+            "etiqueta": "Iterativo (ágil)",
+            "parche": {
+              "elementos": [
+                {"id":"req","oculto":true},
+                {"id":"dis","oculto":true},
+                {"id":"cod","oculto":true},
+                {"id":"pru","oculto":true},
+                {"id":"ent","oculto":true},
+                {"id":"i1","x":14,"y":50,"etiqueta":"Iteración 1","sub":"versión básica"},
+                {"id":"i2","x":40,"y":50,"etiqueta":"Iteración 2","sub":"+ más funciones"},
+                {"id":"i3","x":66,"y":50,"etiqueta":"Iteración 3","sub":"+ más funciones"},
+                {"id":"cli","tipo":"ficha","x":40,"y":14,"etiqueta":"Cliente prueba","rol":"acento"}
+              ],
+              "enlaces": [
+                {"de":"i1","a":"i2"},
+                {"de":"i2","a":"i3"},
+                {"de":"cli","a":"i1","tipo":"linea","estilo":"punteado"},
+                {"de":"cli","a":"i2","tipo":"linea","estilo":"punteado"},
+                {"de":"cli","a":"i3","tipo":"linea","estilo":"punteado"}
+              ],
+              "pasos": [
+                {
+                  "texto": "El producto se construye en iteraciones cortas, y cada una entrega algo que se puede probar.",
+                  "activos": ["i1"]
+                },
+                {"texto":"El cliente prueba la primera versión y da su opinión enseguida.","mensajes":[{"de":"cli","a":"i1"}]},
+                {
+                  "texto": "En la segunda iteración el cliente detecta que un requisito estaba mal entendido.",
+                  "mensajes": [{"de":"cli","a":"i2"}],
+                  "estados": {"i2":"error"}
+                },
+                {
+                  "texto": "Se corrige en la iteración siguiente: el error costó una iteración, no un proyecto.",
+                  "mensajes": [{"de":"i2","a":"i3"}],
+                  "estados": {"i3":"ok"},
+                  "sub": {"i3":"requisito corregido"}
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {"id":"req","x":12,"y":12,"etiqueta":"Requisitos"},
+      {"id":"dis","x":31,"y":32,"etiqueta":"Diseño"},
+      {"id":"cod","x":50,"y":52,"etiqueta":"Código"},
+      {"id":"pru","x":69,"y":72,"etiqueta":"Pruebas"},
+      {"id":"ent","x":88,"y":90,"etiqueta":"Entrega"}
+    ],
+    "enlaces": [
+      {"de":"req","a":"dis"},
+      {"de":"dis","a":"cod"},
+      {"de":"cod","a":"pru"},
+      {"de":"pru","a":"ent"},
+      {"de":"pru","a":"cod","oculto":true,"estilo":"punteado"},
+      {"de":"cod","a":"dis","oculto":true,"estilo":"punteado"},
+      {"de":"dis","a":"req","oculto":true,"estilo":"punteado"}
+    ],
+    "pasos": [
+      {
+        "texto": "En cascada, cada fase empieza cuando acaba la anterior y no se vuelve atrás.",
+        "activos": ["req","dis","cod","pru","ent"]
+      },
+      {
+        "texto": "Se recorren requisitos, diseño y código sin ver nada funcionando.",
+        "mensajes": [{"de":"req","a":"dis"},{"de":"dis","a":"cod"}]
+      },
+      {
+        "texto": "Al llegar a las pruebas se descubre que un requisito estaba mal entendido.",
+        "activos": ["pru"],
+        "estados": {"pru":"error","req":"error"}
+      },
+      {
+        "texto": "Hay que retroceder: código, diseño y requisitos, y volver a bajar por todas las fases.",
+        "muestra": ["pru>cod","cod>dis","dis>req"],
+        "mensajes": [{"de":"pru","a":"cod"},{"de":"cod","a":"dis"},{"de":"dis","a":"req"}],
+        "estados": {"req":"error"}
+      },
+      {
+        "texto": "El coste: se rehace casi todo el proyecto, y el cliente no veía nada hasta el final.",
+        "activos": ["req","dis","cod","pru"],
+        "estados": {"req":"error","dis":"error","cod":"error","pru":"error"}
+      }
+    ]
+  }
+}

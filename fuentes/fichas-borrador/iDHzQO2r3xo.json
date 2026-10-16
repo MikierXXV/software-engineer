@@ -1,0 +1,167 @@
+{
+  "video": {
+    "id": "iDHzQO2r3xo",
+    "titulo": "8 Estructuras de Datos que todo Programador Debería Conocer",
+    "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "arrays-y-listas-enlazadas",
+      "titulo": "Arrays y listas enlazadas",
+      "resumen": "Dos formas de guardar una secuencia: contigua en memoria, con acceso directo, o dispersa con punteros, con inserciones baratas.",
+      "desarrollo": "Un array guarda sus elementos uno junto a otro en memoria. Gracias a eso, llegar a la posición n es un cálculo directo: dirección de inicio más n por el tamaño de cada elemento. Cuesta lo mismo acceder al elemento 2 que al 10.000. El precio aparece al insertar o borrar en medio: hay que desplazar todo lo que viene detrás para mantener la contigüidad.\n\nUna lista enlazada renuncia a esa contigüidad. Cada nodo puede estar en cualquier sitio de la memoria y lleva consigo punteros al siguiente nodo y, en las dobles, también al anterior. La estructura solo recuerda dónde está el primero. Insertar o eliminar consiste en reasignar un par de punteros, sin mover nada más.\n\nLa contrapartida es el acceso: para llegar al elemento 10.000 hay que recorrer los anteriores uno por uno. Por eso se elige según el trabajo dominante. Muchas lecturas por posición favorecen al array; muchas inserciones y eliminaciones favorecen a la lista. En programas reales también influye que los arrays aprovechan mejor la caché del procesador.",
+      "puntos_clave": [
+        "Array: elementos contiguos y acceso directo por índice.",
+        "Insertar en medio de un array obliga a desplazar elementos.",
+        "Lista enlazada: nodos dispersos conectados con punteros.",
+        "Insertar o borrar en una lista solo cambia punteros.",
+        "Acceder a una posición en una lista exige recorrerla."
+      ],
+      "cita_video": {
+        "inicio": "00:31",
+        "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=31s",
+        "que_cuenta": "Contrasta arrays y listas enlazadas con dibujos de la memoria y de los punteros."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una tira de celdas de memoria con los elementos de un array y, debajo, nodos dispersos unidos con flechas.",
+        "interaccion": "El usuario inserta o elimina un elemento en cada estructura y ve cuántas celdas se mueven o cuántos punteros cambian.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["pilas-y-colas"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "pilas-y-colas",
+      "titulo": "Pilas y colas",
+      "resumen": "Dos estructuras que limitan cómo se entra y se sale: la pila saca lo último que entró; la cola, lo primero.",
+      "desarrollo": "Una pila se comporta como un montón de platos: solo se puede añadir o retirar por arriba, así que el último en llegar es el primero en salir (LIFO). Si se apilan 0, 1 y 2, se sacan 2, 1 y 0. Es útil siempre que haya que deshacer en orden inverso, como el historial de llamadas de funciones o el botón de deshacer.\n\nUna cola funciona como la de un cine: se añade al final y se atiende por delante, el primero en entrar es el primero en salir (FIFO). Con 0, 1 y 2 el orden de salida es 0, 1 y 2. Sirve para procesar trabajo por orden de llegada, por ejemplo tareas pendientes.\n\nAmbas pueden construirse sobre un array o una lista enlazada. Su valor está en la restricción: al limitar las operaciones permitidas, se garantiza un orden que hace correctos ciertos algoritmos. Por ejemplo, al recorrer un grafo, usar una pila o una cola decide en qué orden se visitan los nodos, y eso cambia el tipo de recorrido.",
+      "puntos_clave": [
+        "Pila: LIFO, se opera solo por la cima.",
+        "Cola: FIFO, se entra por detrás y se sale por delante.",
+        "Se implementan con arrays o listas enlazadas.",
+        "La restricción garantiza un orden determinado.",
+        "Pila o cola determinan el orden de recorrido de un grafo."
+      ],
+      "cita_video": {
+        "inicio": "04:11",
+        "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=251s",
+        "que_cuenta": "Explica pilas y colas con las analogías de los platos y de la cola del cine."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos contenedores, uno vertical (pila) y otro horizontal (cola), con fichas numeradas.",
+        "interaccion": "El usuario añade y retira elementos y ve en qué orden salen en cada estructura.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["arrays-y-listas-enlazadas", "grafos", "heap-y-cola-de-prioridad"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "grafos",
+      "titulo": "Grafos: nodos, aristas y formas de representarlos",
+      "resumen": "Un grafo modela entidades y sus relaciones; puede guardarse como matriz o como lista de adyacencia según cuántas aristas tenga.",
+      "desarrollo": "Un grafo se compone de nodos y de aristas que los unen. Sirve para describir cualquier cosa con conexiones: amistades en una red social, calles de un mapa por el que navega un GPS o dependencias entre módulos de código, donde un módulo importa a otros.\n\nHay dos formas habituales de guardarlo. La matriz de adyacencia es una tabla con los nodos en filas y columnas; una celda con un 1 indica que hay arista entre ese par. Consultar si dos nodos están conectados es instantáneo, pero si hay pocas aristas la mayor parte de la tabla son ceros y se desperdicia espacio.\n\nLa lista de adyacencia guarda, para cada nodo, solo la lista de sus vecinos. Ocupa poco en grafos con pocas conexiones, aunque comprobar una arista concreta obliga a mirar la lista.\n\nLa elección depende de la densidad del grafo y del tipo de operación más frecuente. En grafos dispersos, que son los más comunes, suele ganar la lista.",
+      "puntos_clave": [
+        "Nodos conectados por aristas.",
+        "Modela redes sociales, mapas y dependencias.",
+        "Matriz de adyacencia: consulta directa, mucho espacio.",
+        "Lista de adyacencia: poco espacio en grafos dispersos.",
+        "Se elige según densidad y operaciones frecuentes."
+      ],
+      "cita_video": {
+        "inicio": "06:16",
+        "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=376s",
+        "que_cuenta": "Introduce los grafos con ejemplos y compara la matriz y la lista de adyacencia."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un grafo dibujado con bolitas y líneas, junto a su matriz y su lista de adyacencia sincronizadas.",
+        "interaccion": "El usuario añade o quita aristas y ve cambiar a la vez la matriz y la lista, con el espacio que ocupa cada una.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["arboles", "pilas-y-colas"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "arboles",
+      "titulo": "Árboles",
+      "resumen": "Grafos sin ciclos con un nodo raíz y un único padre por nodo, ideales para representar jerarquías.",
+      "desarrollo": "Un árbol es un grafo con dos restricciones: no tiene ciclos y todo nodo salvo la raíz tiene exactamente un padre. De ahí que entre dos nodos cualesquiera haya un único camino. Un grafo donde un nodo tuviera dos padres no sería un árbol.\n\nLas jerarquías cotidianas encajan bien. El HTML de una página es un árbol: el body contiene divs, que contienen otros divs o párrafos. Por eso muchos algoritmos de frontend recorren árboles, por ejemplo para detectar qué cambió o para propagar eventos hacia los ancestros cuando algo ocurre en un elemento interior.\n\nLos sistemas de ficheros, los organigramas o las expresiones sintácticas de un lenguaje también son árboles. Una variante muy usada es el árbol binario, donde cada nodo tiene como máximo dos hijos.\n\nSaber manejar árboles abre la puerta a estructuras más especializadas que se construyen sobre ellos, como los heaps o los tries.",
+      "puntos_clave": [
+        "Sin ciclos y con un solo padre por nodo, salvo la raíz.",
+        "Un único camino entre dos nodos cualesquiera.",
+        "El HTML y los sistemas de ficheros son árboles.",
+        "Árbol binario: máximo dos hijos por nodo.",
+        "Base de otras estructuras como heaps y tries."
+      ],
+      "cita_video": {
+        "inicio": "08:52",
+        "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=532s",
+        "que_cuenta": "Define el árbol como un grafo particular y lo ilustra con la jerarquía del HTML."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol con nodos interactivos junto al código HTML anidado equivalente.",
+        "interaccion": "El usuario añade un nodo con dos padres o crea un ciclo y la vista marca que el resultado ya no es un árbol.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["grafos", "heap-y-cola-de-prioridad", "trie"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "heap-y-cola-de-prioridad",
+      "titulo": "Heap y cola de prioridad",
+      "resumen": "Un heap es un árbol binario que se reordena al insertar o quitar para dar siempre rápido el mínimo o el máximo; implementa colas de prioridad.",
+      "desarrollo": "Una cola de prioridad es una cola donde no sale lo primero que llegó sino lo más prioritario según algún criterio, como la altura de una persona o la urgencia de una tarea. Mantener todo ordenado tras cada entrada o salida sería caro si se hiciera de forma ingenua.\n\nUn heap lo resuelve con un árbol binario que cumple una propiedad de orden: cada padre es menor (o mayor) que sus hijos. El nodo raíz es entonces siempre el mínimo (o el máximo), y se obtiene al instante.\n\nAl insertar un valor se coloca en el último hueco y se intercambia con su padre mientras rompa la propiedad. Al sacar la raíz, el último nodo ocupa su lugar y desciende intercambiándose con el hijo adecuado. Ambas operaciones recorren a lo sumo la altura del árbol, que crece de forma logarítmica con el número de elementos.\n\nPor eso los heaps aparecen en planificadores de tareas y algoritmos de caminos mínimos.",
+      "puntos_clave": [
+        "Cola de prioridad: sale lo más prioritario, no lo más antiguo.",
+        "Heap: árbol binario con orden entre padre e hijos.",
+        "La raíz da el mínimo o el máximo al instante.",
+        "Insertar y extraer reordenan en tiempo logarítmico.",
+        "Útil en planificadores y algoritmos de caminos."
+      ],
+      "cita_video": {
+        "inicio": "10:25",
+        "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=625s",
+        "que_cuenta": "Presenta los heaps como árboles binarios que implementan colas de prioridad."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol binario de números con el mínimo en la raíz y flechas que muestran los intercambios al insertar.",
+        "interaccion": "El usuario inserta números o extrae la raíz y ve el árbol reordenarse paso a paso.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["arboles", "pilas-y-colas"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "trie",
+      "titulo": "Trie para autocompletado",
+      "resumen": "Árbol donde cada nivel añade una letra, de modo que todas las palabras con un mismo prefijo comparten camino.",
+      "desarrollo": "Un trie guarda palabras letra a letra. La raíz está vacía; de ella salen nodos con la primera letra de cada palabra, de cada uno cuelga la segunda, y así sucesivamente. Palabras que comparten comienzo comparten el trozo inicial del camino y solo se separan donde difieren.\n\nPara autocompletar, se sigue el camino que marca lo que la persona ha escrito. Con «be» se desciende por la b y luego por la e. Desde ese nodo, todo el subárbol que cuelga contiene exactamente las palabras que empiezan por «be», que se ofrecen como sugerencias. El coste depende de la longitud del prefijo y no del número de palabras guardadas.\n\nResulta especialmente eficiente cuando hay muchos prefijos comunes, como los números de teléfono o los nombres de una agenda. Comparado con guardar las palabras en una lista y comprobar una por una si empiezan igual, evita revisar todas.\n\nA cambio, un trie puede consumir mucha memoria si hay pocas coincidencias de prefijo.",
+      "puntos_clave": [
+        "Cada nivel del árbol añade un carácter.",
+        "Palabras con el mismo prefijo comparten camino.",
+        "Autocompletar es descender por el prefijo y listar el subárbol.",
+        "El coste depende del largo del prefijo, no del tamaño del diccionario.",
+        "Puede ocupar mucha memoria con pocos prefijos comunes."
+      ],
+      "cita_video": {
+        "inicio": "13:03",
+        "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=783s",
+        "que_cuenta": "Construye un trie con las palabras beta y commit y muestra cómo se autocompleta a partir de un prefijo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de letras que crece al añadir palabras, con el camino del prefijo resaltado.",
+        "interaccion": "El usuario escribe letras en un cuadro y ve el recorrido por el árbol y la lista de sugerencias de su subárbol.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["arboles"],
+      "avisos_rigor": []
+    }
+  ]
+}

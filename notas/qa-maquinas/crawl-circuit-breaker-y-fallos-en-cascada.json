@@ -1,0 +1,924 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 14Un cliente llama a A y A llama a B. Toca al cliente para enviar una petición, y prueba a tumbar B.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas0 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 14Un cliente llama a A y A llama a B. Toca al cliente para enviar una petición, y prueba a tumbar B.",
+    "med": "Hilos de A ocupados1 de 6 | Correctas0 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 14B se cae: ya no responde, pero A no lo sabe y sigue llamándolo.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 14A llamó a B y espera como mucho 2 s; el cortacircuitos cuenta los fallos seguidos. Hilos ocupados: 1 de 6.",
+    "med": "Hilos de A ocupados1 de 6 | Correctas1 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 14A llamó a B y espera como mucho 2 s; el cortacircuitos cuenta los fallos seguidos. Hilos ocupados: 2 de 6.",
+    "med": "Hilos de A ocupados2 de 6 | Correctas1 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 14A llamó a B y espera como mucho 2 s; el cortacircuitos cuenta los fallos seguidos. Hilos ocupados: 3 de 6.",
+    "med": "Hilos de A ocupados3 de 6 | Correctas1 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 143 fallos seguidos: el cortacircuitos se abre. Durante 10 s A ya no llama a B.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar3 | Rechazadas al instante0 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 14Cortacircuitos abierto: A responde con error al instante, sin ocupar un hilo ni molestar a B.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar3 | Rechazadas al instante1 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 14Pasados 10 s el cortacircuitos queda semiabierto: dejará pasar una petición de prueba.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar3 | Rechazadas al instante1 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Paso 10 de 14Semiabierto: esta petición va de prueba y A espera a B como mucho 2 s. Mientras tanto, las demás siguen rechazadas.",
+    "med": "Hilos de A ocupados1 de 6 | Correctas1 | Errores tras esperar3 | Rechazadas al instante1 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 11,
+    "estado": "Paso 11 de 14La prueba falló, B sigue caído: el cortacircuitos vuelve a abrirse otros 10 s.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar4 | Rechazadas al instante1 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 12,
+    "estado": "Paso 12 de 14B vuelve a responder. No había llamadas pendientes.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar4 | Rechazadas al instante1 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 13,
+    "estado": "Paso 13 de 14Pasados 10 s el cortacircuitos queda semiabierto: dejará pasar una petición de prueba.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar4 | Rechazadas al instante1 | A saturado0",
+    "problemas": []
+   },
+   {
+    "i": 14,
+    "estado": "Paso 14 de 14Pasados 10 s el cortacircuitos queda semiabierto: dejará pasar una petición de prueba.",
+    "med": "Hilos de A ocupados1 de 6 | Correctas1 | Errores tras esperar4 | Rechazadas al instante1 | A saturado0",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Ninguna",
+    "Solo timeout",
+    "Timeout y cortacircuitos",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Tumbar B",
+    "Soltar tráfico"
+   ],
+   "medidores": [
+    "Hilos de A ocupados0 de 6",
+    "Correctas0",
+    "Errores tras esperar0",
+    "Rechazadas al instante0",
+    "A saturado0"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Un cliente llama al servicio A y A llama al servicio B. A tiene seis hilos, dibujados como casillas: cada llamada a B ocupa uno hasta que B responde. Se puede tocar al cliente para enviar una petición, tumbar y recuperar B, o soltar tráfico automático. Sin protección, las llamadas a un B caído no vu",
+   "total": 14
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 14A client calls A and A calls B. Tap the client to send a request, and try taking B down.",
+    "med": "A's busy threads0 of 6 | Successful0 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 14Request served: A called B, B answered and the thread was freed.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 14B goes down: it no longer answers, but A does not know and keeps calling it.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 14A called B and waits for 2 s at most; the circuit breaker counts failures in a row. Busy threads: 1 of 6.",
+    "med": "A's busy threads1 of 6 | Successful1 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 14A called B and waits for 2 s at most; the circuit breaker counts failures in a row. Busy threads: 2 of 6.",
+    "med": "A's busy threads2 of 6 | Successful1 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 14A called B and waits for 2 s at most; the circuit breaker counts failures in a row. Busy threads: 3 of 6.",
+    "med": "A's busy threads3 of 6 | Successful1 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 143 failures in a row: the circuit breaker opens. For 10 s A no longer calls B.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting3 | Rejected instantly0 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 14Circuit breaker open: A returns an error instantly, without taking a thread or bothering B.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting3 | Rejected instantly1 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 14After 10 s the circuit breaker goes half-open: it will let one trial request through.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting3 | Rejected instantly1 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 10,
+    "estado": "Step 10 of 14Half-open: this request is the trial and A waits for B for 2 s at most. Meanwhile all the others are still rejected.",
+    "med": "A's busy threads1 of 6 | Successful1 | Errors after waiting3 | Rejected instantly1 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 11,
+    "estado": "Step 11 of 14The trial failed, B is still down: the circuit breaker opens again for another 10 s.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting4 | Rejected instantly1 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 12,
+    "estado": "Step 12 of 14B is back and answering. There were no pending calls.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting4 | Rejected instantly1 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 13,
+    "estado": "Step 13 of 14After 10 s the circuit breaker goes half-open: it will let one trial request through.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting4 | Rejected instantly1 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   },
+   {
+    "i": 14,
+    "estado": "Step 14 of 14The trial succeeded: the circuit breaker closes and traffic flows again.",
+    "med": "A's busy threads0 of 6 | Successful2 | Errors after waiting4 | Rejected instantly1 | A saturated0",
+    "problemas": [
+     "táctil<24 Go to step 1 of 14 19x24",
+     "táctil<24 Go to step 2 of 14 19x24",
+     "táctil<24 Go to step 3 of 14 19x24",
+     "táctil<24 Go to step 4 of 14 19x24",
+     "táctil<24 Go to step 5 of 14 19x24",
+     "táctil<24 Go to step 6 of 14 19x24",
+     "táctil<24 Go to step 7 of 14 19x24",
+     "táctil<24 Go to step 8 of 14 19x24",
+     "táctil<24 Go to step 9 of 14 19x24",
+     "táctil<24 Go to step 10 of 14 19x24",
+     "táctil<24 Go to step 11 of 14 19x24",
+     "táctil<24 Go to step 12 of 14 19x24",
+     "táctil<24 Go to step 13 of 14 19x24",
+     "táctil<24 Go to step 14 of 14 19x24"
+    ]
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "None",
+    "Timeout only",
+    "Timeout and circuit breaker",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Take B down",
+    "Start traffic"
+   ],
+   "medidores": [
+    "A's busy threads0 of 6",
+    "Successful0",
+    "Errors after waiting0",
+    "Rejected instantly0",
+    "A saturated0"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "A client calls service A and A calls service B. A has six threads, drawn as slots: each call to B takes one until B answers. You can tap the client to send a request, take B down and bring it back, or start automatic traffic. With no protection, calls to a dead B never return, all six threads fill u",
+   "total": 14
+  },
+  "medInicial": [
+   "táctil<24 Go to step 1 of 14 19x24",
+   "táctil<24 Go to step 2 of 14 19x24",
+   "táctil<24 Go to step 3 of 14 19x24",
+   "táctil<24 Go to step 4 of 14 19x24",
+   "táctil<24 Go to step 5 of 14 19x24",
+   "táctil<24 Go to step 6 of 14 19x24",
+   "táctil<24 Go to step 7 of 14 19x24",
+   "táctil<24 Go to step 8 of 14 19x24",
+   "táctil<24 Go to step 9 of 14 19x24",
+   "táctil<24 Go to step 10 of 14 19x24",
+   "táctil<24 Go to step 11 of 14 19x24",
+   "táctil<24 Go to step 12 of 14 19x24",
+   "táctil<24 Go to step 13 of 14 19x24",
+   "táctil<24 Go to step 14 of 14 19x24"
+  ]
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 14Un cliente llama a A y A llama a B. Toca al cliente para enviar una petición, y prueba a tumbar B.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas0 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 14Petición atendida: A llamó a B, B respondió y el hilo quedó libre.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 14B se cae: ya no responde, pero A no lo sabe y sigue llamándolo.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 14A llamó a B y espera como mucho 2 s; el cortacircuitos cuenta los fallos seguidos. Hilos ocupados: 1 de 6.",
+    "med": "Hilos de A ocupados1 de 6 | Correctas1 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 14A llamó a B y espera como mucho 2 s; el cortacircuitos cuenta los fallos seguidos. Hilos ocupados: 2 de 6.",
+    "med": "Hilos de A ocupados2 de 6 | Correctas1 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 14A llamó a B y espera como mucho 2 s; el cortacircuitos cuenta los fallos seguidos. Hilos ocupados: 3 de 6.",
+    "med": "Hilos de A ocupados3 de 6 | Correctas1 | Errores tras esperar0 | Rechazadas al instante0 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 143 fallos seguidos: el cortacircuitos se abre. Durante 10 s A ya no llama a B.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar3 | Rechazadas al instante0 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 14Cortacircuitos abierto: A responde con error al instante, sin ocupar un hilo ni molestar a B.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar3 | Rechazadas al instante1 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 14Pasados 10 s el cortacircuitos queda semiabierto: dejará pasar una petición de prueba.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar3 | Rechazadas al instante1 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 10,
+    "estado": "Paso 10 de 14Semiabierto: esta petición va de prueba y A espera a B como mucho 2 s. Mientras tanto, las demás siguen rechazadas.",
+    "med": "Hilos de A ocupados1 de 6 | Correctas1 | Errores tras esperar3 | Rechazadas al instante1 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 11,
+    "estado": "Paso 11 de 14La prueba falló, B sigue caído: el cortacircuitos vuelve a abrirse otros 10 s.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar4 | Rechazadas al instante1 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 12,
+    "estado": "Paso 12 de 14B vuelve a responder. No había llamadas pendientes.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar4 | Rechazadas al instante1 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 13,
+    "estado": "Paso 13 de 14Pasados 10 s el cortacircuitos queda semiabierto: dejará pasar una petición de prueba.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas1 | Errores tras esperar4 | Rechazadas al instante1 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   },
+   {
+    "i": 14,
+    "estado": "Paso 14 de 14La prueba tuvo éxito: el cortacircuitos se cierra y el tráfico vuelve a pasar.",
+    "med": "Hilos de A ocupados0 de 6 | Correctas2 | Errores tras esperar4 | Rechazadas al instante1 | A saturado0",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 14 19x24",
+     "táctil<24 Ir al paso 2 de 14 19x24",
+     "táctil<24 Ir al paso 3 de 14 19x24",
+     "táctil<24 Ir al paso 4 de 14 19x24",
+     "táctil<24 Ir al paso 5 de 14 19x24",
+     "táctil<24 Ir al paso 6 de 14 19x24",
+     "táctil<24 Ir al paso 7 de 14 19x24",
+     "táctil<24 Ir al paso 8 de 14 19x24",
+     "táctil<24 Ir al paso 9 de 14 19x24",
+     "táctil<24 Ir al paso 10 de 14 19x24",
+     "táctil<24 Ir al paso 11 de 14 19x24",
+     "táctil<24 Ir al paso 12 de 14 19x24",
+     "táctil<24 Ir al paso 13 de 14 19x24",
+     "táctil<24 Ir al paso 14 de 14 19x24"
+    ]
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Ninguna",
+    "Solo timeout",
+    "Timeout y cortacircuitos",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Tumbar B",
+    "Soltar tráfico"
+   ],
+   "medidores": [
+    "Hilos de A ocupados0 de 6",
+    "Correctas0",
+    "Errores tras esperar0",
+    "Rechazadas al instante0",
+    "A saturado0"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Un cliente llama al servicio A y A llama al servicio B. A tiene seis hilos, dibujados como casillas: cada llamada a B ocupa uno hasta que B responde. Se puede tocar al cliente para enviar una petición, tumbar y recuperar B, o soltar tráfico automático. Sin protección, las llamadas a un B caído no vu",
+   "total": 14
+  },
+  "medInicial": [
+   "táctil<24 Ir al paso 1 de 14 19x24",
+   "táctil<24 Ir al paso 2 de 14 19x24",
+   "táctil<24 Ir al paso 3 de 14 19x24",
+   "táctil<24 Ir al paso 4 de 14 19x24",
+   "táctil<24 Ir al paso 5 de 14 19x24",
+   "táctil<24 Ir al paso 6 de 14 19x24",
+   "táctil<24 Ir al paso 7 de 14 19x24",
+   "táctil<24 Ir al paso 8 de 14 19x24",
+   "táctil<24 Ir al paso 9 de 14 19x24",
+   "táctil<24 Ir al paso 10 de 14 19x24",
+   "táctil<24 Ir al paso 11 de 14 19x24",
+   "táctil<24 Ir al paso 12 de 14 19x24",
+   "táctil<24 Ir al paso 13 de 14 19x24",
+   "táctil<24 Ir al paso 14 de 14 19x24"
+  ]
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 14A client calls A and A calls B. Tap the client to send a request, and try taking B down.",
+    "med": "A's busy threads0 of 6 | Successful0 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 14A client calls A and A calls B. Tap the client to send a request, and try taking B down.",
+    "med": "A's busy threads1 of 6 | Successful0 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 14B goes down: it no longer answers, but A does not know and keeps calling it.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 14A called B and waits for 2 s at most; the circuit breaker counts failures in a row. Busy threads: 1 of 6.",
+    "med": "A's busy threads1 of 6 | Successful1 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 14A called B and waits for 2 s at most; the circuit breaker counts failures in a row. Busy threads: 2 of 6.",
+    "med": "A's busy threads2 of 6 | Successful1 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 14A called B and waits for 2 s at most; the circuit breaker counts failures in a row. Busy threads: 3 of 6.",
+    "med": "A's busy threads3 of 6 | Successful1 | Errors after waiting0 | Rejected instantly0 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 143 failures in a row: the circuit breaker opens. For 10 s A no longer calls B.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting3 | Rejected instantly0 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 14Circuit breaker open: A returns an error instantly, without taking a thread or bothering B.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting3 | Rejected instantly1 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 14After 10 s the circuit breaker goes half-open: it will let one trial request through.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting3 | Rejected instantly1 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Step 10 of 14Half-open: this request is the trial and A waits for B for 2 s at most. Meanwhile all the others are still rejected.",
+    "med": "A's busy threads1 of 6 | Successful1 | Errors after waiting3 | Rejected instantly1 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 11,
+    "estado": "Step 11 of 14The trial failed, B is still down: the circuit breaker opens again for another 10 s.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting4 | Rejected instantly1 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 12,
+    "estado": "Step 12 of 14B is back and answering. There were no pending calls.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting4 | Rejected instantly1 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 13,
+    "estado": "Step 13 of 14After 10 s the circuit breaker goes half-open: it will let one trial request through.",
+    "med": "A's busy threads0 of 6 | Successful1 | Errors after waiting4 | Rejected instantly1 | A saturated0",
+    "problemas": []
+   },
+   {
+    "i": 14,
+    "estado": "Step 14 of 14After 10 s the circuit breaker goes half-open: it will let one trial request through.",
+    "med": "A's busy threads1 of 6 | Successful1 | Errors after waiting4 | Rejected instantly1 | A saturated0",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "None",
+    "Timeout only",
+    "Timeout and circuit breaker",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Take B down",
+    "Start traffic"
+   ],
+   "medidores": [
+    "A's busy threads0 of 6",
+    "Successful0",
+    "Errors after waiting0",
+    "Rejected instantly0",
+    "A saturated0"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "A client calls service A and A calls service B. A has six threads, drawn as slots: each call to B takes one until B answers. You can tap the client to send a request, take B down and bring it back, or start automatic traffic. With no protection, calls to a dead B never return, all six threads fill u",
+   "total": 14
+  },
+  "medInicial": []
+ }
+}

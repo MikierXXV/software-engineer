@@ -1,0 +1,170 @@
+{
+  "id": "arboles-heaps-y-tries",
+  "familia_id": "fundamentos-cs",
+  "orden": 6,
+  "simbolo": "Tree",
+  "titulo": "Trees, heaps and tries",
+  "sinonimos": [
+    "tree",
+    "árbol",
+    "binary tree",
+    "árbol binario",
+    "heap",
+    "montículo",
+    "priority queue",
+    "cola de prioridad",
+    "trie",
+    "prefix tree",
+    "árbol de prefijos",
+    "autocomplete",
+    "autocompletado",
+    "Merkle tree",
+    "árbol de Merkle",
+    "hierarchy",
+    "jerarquía"
+  ],
+  "resumen": "A tree is a rooted graph with no cycles and a single parent per node, ideal for hierarchies. On top of it are built the heap, which gives the minimum or maximum instantly and serves as a priority queue, and the trie, which shares a path between words with the same prefix and makes autocomplete possible.",
+  "idea": "A tree is a graph with no cycles and a single parent per node; a heap adds an ordering rule and a trie shares paths between prefixes.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A page's HTML",
+        "texto": "A `body` contains `div`s that contain paragraphs: every node, except the root, has **exactly one parent**. A file system or an org chart works the same way.",
+        "icono": "arbol"
+      },
+      {
+        "titulo": "A queue that serves the most urgent",
+        "texto": "A heap is the basis of a priority queue: what comes out is not the oldest but the **minimum or the maximum**, which always waits at the root.",
+        "icono": "fila"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Tree: no cycles, one parent",
+      "texto": "Every node except the root has exactly one parent, so between any two nodes there is **a single path**."
+    },
+    {
+      "titulo": "Heap: a tree with a rule",
+      "texto": "A complete binary tree where each parent is less than or equal to its children (min-heap) or greater than or equal (max-heap): the extreme sits at the root and is read in constant time."
+    },
+    {
+      "titulo": "Insert: the value rises",
+      "texto": "It enters through the last free slot and rises, swapping with its parent while it breaks the rule."
+    },
+    {
+      "titulo": "Extract: the last one sinks",
+      "texto": "When the root is removed, the last node takes its place and sinks. Both operations walk **a single branch**, whose height is logarithmic."
+    },
+    {
+      "titulo": "Trie: one letter per level",
+      "texto": "The root is empty and words with the same beginning share the initial stretch of the path. To autocomplete you follow the prefix: the subtree hanging from there holds the words that start that way."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Three trees, three uses",
+    "columnas": [
+      "Tree",
+      "Heap",
+      "Trie"
+    ],
+    "filas": [
+      {
+        "criterio": "What it is",
+        "valores": [
+          "A graph with no cycles, a root and one parent per node",
+          "A complete binary tree with an ordering rule",
+          "A tree that stores words letter by letter"
+        ]
+      },
+      {
+        "criterio": "What it gives",
+        "valores": [
+          "A single path between any two nodes",
+          "The minimum (or maximum) at the root, in constant time",
+          "The words of a prefix, hanging from one node"
+        ]
+      },
+      {
+        "criterio": "Cost",
+        "valores": [
+          "Depends on the traversal and the shape of the tree",
+          "Insert and extract: logarithmic time",
+          "Reaching the prefix depends on its length, not on the size of the dictionary; listing the suggestions, on how many there are"
+        ]
+      },
+      {
+        "criterio": "Used for",
+        "valores": [
+          "HTML, files, org charts, a language's syntax",
+          "Priority queues: schedulers and shortest paths",
+          "Autocomplete, phone numbers, an address book"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Expecting more than the extreme from a heap",
+    "texto": "Constant time holds **only for reading the minimum (or maximum)**. Insert and extract take logarithmic time, and finding any other element means scanning the whole thing: a heap keeps just enough order for the extreme to be on top."
+  },
+  "cuando": {
+    "si": [
+      "**Hierarchical** data: HTML, a file system, an org chart.",
+      "You always need **the most urgent**: schedulers and shortest paths.",
+      "Autocomplete or search by **common prefixes**, such as phone numbers or an address book."
+    ],
+    "no": [
+      "A **trie** when there are hardly any matches: it can use a lot of memory."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Other trees",
+      "texto": "A widely used variant is the binary tree, with at most two children per node; if, in addition, smaller values go to the left and larger ones to the right, it is a **binary search tree**, the one in the machine's first tab: searching means walking down. There are others for specific uses, such as Merkle trees, which verify data quickly in blockchains."
+    },
+    {
+      "titulo": "Trees in the frontend",
+      "texto": "Many frontend algorithms walk trees, for example to detect what changed or to propagate an event up to the ancestors."
+    }
+  ],
+  "puntos_clave": [
+    "Tree: no cycles, a single parent per node and a single path between two nodes",
+    "HTML and file systems are trees; a binary tree has at most two children",
+    "Heap: parent smaller (or larger) than its children, the extreme at the root in constant time",
+    "Inserting or extracting in a heap takes logarithmic time; it is the basis of the priority queue",
+    "Trie: one character per level, shared prefixes, autocomplete via the prefix's subtree"
+  ],
+  "matices": [
+    "The video condenses graphs into one sentence even though they are a huge field; here they are covered on their own page.",
+    "A binary search tree is only fast if it is balanced: inserted in order, it degenerates into a list. Self-balancing versions (AVL, red-black) are outside the video.",
+    "A naive trie spends one node per letter; compressed variants (radix trees) merge stretches with no branching to save memory."
+  ],
+  "video": {
+    "id": "iDHzQO2r3xo",
+    "titulo": "8 Estructuras de Datos que todo Programador Debería Conocer",
+    "inicio": "08:52",
+    "segundos": 532,
+    "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=532s",
+    "que_cuenta": "Defines the tree as a particular kind of graph and illustrates it with the HTML hierarchy."
+  },
+  "tambien_en": [
+    {
+      "id": "5k2DWMRTXMM",
+      "titulo": "6 ESTRUCTURAS de DATOS que todo INGENIERO debería CONOCER"
+    }
+  ],
+  "relacionados": [
+    "grafos-bfs-y-dfs",
+    "pilas-y-colas",
+    "busqueda-binaria",
+    "indices-de-base-de-datos",
+    "dom-y-dom-virtual"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Three tabs on one canvas: a binary search tree showing the path of each insertion and search; a binary heap with the root highlighted and swap arrows on insertion; and a trie of letters that grows as words are added with the prefix path lit up.",
+    "interaccion": "The user inserts and extracts values in the heap and sees the swaps, and types a prefix in the trie to see the suggestions hanging from the node reached."
+  }
+}

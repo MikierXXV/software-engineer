@@ -1,0 +1,233 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Three blocks in a row: client, server and database. With few users, a size estimate shows the data fits on one machine and the three pieces suffice. With millions of users the server saturates and a load balancer and a replica are added; then a cache protects the database, resolving one bottleneck at a time.",
+    "resolucion": "Designing means starting simple, estimating size and load, and adding a piece only when a bottleneck calls for it.",
+    "controles": [
+      {
+        "id": "escala",
+        "etiqueta": "Scale",
+        "opciones": [
+          {
+            "id": "pocos",
+            "etiqueta": "Few users"
+          },
+          {
+            "id": "muchos",
+            "etiqueta": "Millions",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Start with the simple version: client, server and database. Before adding anything, the scope is narrowed.",
+                  "activos": [
+                    "cliente",
+                    "srv",
+                    "bd"
+                  ]
+                },
+                {
+                  "texto": "Now there are millions of users, with far more reads than writes. Estimate: 100 million × 1 KB is about 100 GB.",
+                  "activos": [
+                    "bd"
+                  ],
+                  "sub": {
+                    "bd": "≈ 100 GB"
+                  }
+                },
+                {
+                  "texto": "First bottleneck: a single server cannot take the traffic. It saturates.",
+                  "estados": {
+                    "srv": "error"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "srv",
+                      "etiqueta": "reads"
+                    }
+                  ]
+                },
+                {
+                  "texto": "A load balancer and a server replica are added to spread the requests between the two.",
+                  "muestra": [
+                    "lb",
+                    "srv2",
+                    "cliente>lb",
+                    "lb>srv",
+                    "lb>srv2",
+                    "srv2>bd"
+                  ],
+                  "oculta": [
+                    "cliente>srv"
+                  ],
+                  "estados": {
+                    "srv": "ok"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "lb",
+                      "etiqueta": "reads"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Next bottleneck: the database gets the same reads over and over. A cache answers them without bothering it.",
+                  "muestra": [
+                    "cache",
+                    "srv>cache"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "srv",
+                      "a": "cache",
+                      "etiqueta": "got it?"
+                    }
+                  ],
+                  "estados": {
+                    "bd": "atenuado"
+                  }
+                },
+                {
+                  "texto": "One bottleneck after another is refined, reasoning aloud. The design is not finished up front: it grows with each measurement.",
+                  "estados": {
+                    "srv": "ok",
+                    "bd": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Client"
+      },
+      {
+        "id": "lb",
+        "x": 32,
+        "y": 50,
+        "etiqueta": "Load balancer",
+        "oculto": true
+      },
+      {
+        "id": "srv",
+        "x": 58,
+        "y": 50,
+        "etiqueta": "Server",
+        "rol": "acento"
+      },
+      {
+        "id": "srv2",
+        "x": 58,
+        "y": 86,
+        "etiqueta": "Replica",
+        "oculto": true
+      },
+      {
+        "id": "cache",
+        "x": 58,
+        "y": 14,
+        "etiqueta": "Cache",
+        "oculto": true
+      },
+      {
+        "id": "bd",
+        "x": 88,
+        "y": 50,
+        "etiqueta": "Database",
+        "tipo": "cilindro"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "srv",
+        "tipo": "doble"
+      },
+      {
+        "de": "srv",
+        "a": "bd",
+        "tipo": "doble"
+      },
+      {
+        "de": "cliente",
+        "a": "lb",
+        "oculto": true
+      },
+      {
+        "de": "lb",
+        "a": "srv",
+        "oculto": true
+      },
+      {
+        "de": "lb",
+        "a": "srv2",
+        "oculto": true
+      },
+      {
+        "de": "srv2",
+        "a": "bd",
+        "oculto": true
+      },
+      {
+        "de": "srv",
+        "a": "cache",
+        "tipo": "doble",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Start with the simple version: client, server and database. Before adding anything, the scope is narrowed.",
+        "activos": [
+          "cliente",
+          "srv",
+          "bd"
+        ]
+      },
+      {
+        "texto": "Ask what dominates: reads or writes. Here, mostly reads from few users.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "srv",
+            "etiqueta": "read"
+          },
+          {
+            "de": "srv",
+            "a": "bd",
+            "etiqueta": "query"
+          }
+        ]
+      },
+      {
+        "texto": "Estimate the size: 10,000 users × 1 KB each is about 10 MB.",
+        "activos": [
+          "bd"
+        ],
+        "sub": {
+          "bd": "≈ 10 MB"
+        }
+      },
+      {
+        "texto": "It fits in any machine with room to spare: three tiers are enough. Complicating it more would be designing for a problem that does not exist.",
+        "estados": {
+          "cliente": "ok",
+          "srv": "ok",
+          "bd": "ok"
+        }
+      }
+    ],
+    "proporcion": [
+      2.8,
+      1
+    ]
+  }
+}

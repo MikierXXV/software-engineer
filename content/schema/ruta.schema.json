@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ruta",
+  "description": "Una secuencia corta de conceptos que reutiliza sus páginas; no duplica contenido.",
+  "type": "object",
+  "required": ["id", "nombre", "descripcion", "conceptos"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "nombre": { "type": "string" },
+    "descripcion": { "type": "string", "minLength": 30 },
+    "conceptos": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } }
+  }
+}

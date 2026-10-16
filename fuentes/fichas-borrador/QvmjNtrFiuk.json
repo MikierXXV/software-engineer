@@ -1,0 +1,183 @@
+{
+  "video": {
+    "id": "QvmjNtrFiuk",
+    "titulo": "Cómo Aprender a Programar Desde Cero | Curso Completo de Introducción a la Programación",
+    "url": "https://www.youtube.com/watch?v=QvmjNtrFiuk",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "algebra-booleana",
+      "titulo": "Álgebra booleana y tablas de verdad",
+      "resumen": "Las condiciones de un programa se reducen a valores verdadero/falso que se combinan con Y, O y NO. Dominarlas permite escribir y simplificar cualquier condición.",
+      "desarrollo": "Un valor booleano solo puede ser verdadero o falso, y todo lo que decide un programa (qué rama de un if seguir, cuándo parar un bucle) sale de evaluar expresiones construidas con ellos. Hay tres operadores básicos. El Y (AND) devuelve verdadero únicamente si todos sus operandos lo son: «es de día Y hace calor» falla en cuanto una de las dos mitades falla. El O (OR) devuelve verdadero si basta con que uno lo sea. El NO (NOT) simplemente invierte el valor.\n\nLa herramienta para razonar con ellos es la tabla de verdad: se listan todas las combinaciones posibles de entradas y se anota el resultado. Con dos variables hay cuatro filas; con tres, ocho. Comparar tablas sirve para demostrar que dos condiciones aparentemente distintas son equivalentes y así reducir una expresión larga a otra más clara.\n\nCuando se encadenan varios operadores, se evalúa de dentro hacia fuera, sustituyendo cada parte por su valor. Hay casos que se simplifican a la vista: una expresión como «x O NO x» es siempre verdadera sea cual sea x (una tautología), y «x Y NO x» siempre es falsa. Reconocer estos patrones evita condiciones redundantes y errores lógicos difíciles de ver leyendo código.\n\nUn detalle práctico: en muchos lenguajes los operadores se evalúan en cortocircuito, así que si el primer operando de un Y ya es falso, el resto ni se calcula. Eso se aprovecha, por ejemplo, para comprobar que un objeto existe antes de leer sus propiedades.",
+      "puntos_clave": [
+        "Un booleano solo tiene dos valores y gobierna if y bucles.",
+        "AND exige que todos sean verdaderos; OR, que al menos uno lo sea; NOT invierte.",
+        "La tabla de verdad enumera todas las combinaciones de entrada y su resultado.",
+        "Una expresión compleja se evalúa sustituyendo sus partes de dentro hacia fuera.",
+        "Tautología: expresión siempre verdadera; contradicción: siempre falsa."
+      ],
+      "cita_video": {
+        "inicio": "10:26",
+        "url": "https://www.youtube.com/watch?v=QvmjNtrFiuk&t=626s",
+        "que_cuenta": "Construye AND, OR y NOT con el ejemplo de si hace sol y calor, dibuja sus tablas de verdad y evalúa una expresión compuesta."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un circuito de interruptores y puertas lógicas donde la corriente fluye o no según el estado de cada entrada, junto a la tabla de verdad de la puerta elegida.",
+        "interaccion": "El usuario activa o apaga las entradas A, B y C y elige el operador; se ilumina el camino recorrido, el resultado y la fila de la tabla que corresponde.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "bucles-y-condicionales"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "ramas-git",
+      "titulo": "Ramas en Git (branches)",
+      "resumen": "Una rama es una línea de historial independiente que parte de un commit, para experimentar o trabajar en una función sin tocar la rama principal.",
+      "desarrollo": "El historial de Git es una cadena de commits, cada uno apuntando a su predecesor. Una rama es, en el fondo, una etiqueta móvil sobre un commit: al crear otra, desde ese punto el trabajo puede seguir por dos caminos que no se estorban. Lo que se haga en uno no aparece en el otro hasta que se decida unirlos.\n\nLa rama por defecto suele llamarse main y funciona como tronco del proyecto: el estado que se considera bueno. Las demás son desvíos con vida corta: una funcionalidad, una corrección, una prueba. Si el experimento sale mal, se descarta la rama sin consecuencias; si sale bien, se integra en main.\n\nEn equipo esto es esencial. Si cada persona subiera directamente a main, se pisarían continuamente. Con una rama por tarea, cada uno avanza a su ritmo y la integración se hace de forma deliberada. Con git checkout -b nombre se crea la rama y se cambia a ella; la primera vez que se sube al repositorio remoto hay que indicar el upstream para que el remoto la cree.\n\nTécnicamente nada impide ramas que salen de otras ramas, pero lo más sencillo de mantener es que todas nazcan de main y vuelvan a main.",
+      "puntos_clave": [
+        "Una rama es una línea de commits independiente a partir de un punto común.",
+        "main es el tronco; las ramas de trabajo son desvíos temporales.",
+        "Permiten experimentar y descartar sin riesgo.",
+        "Una rama por tarea evita que el equipo se pise en main.",
+        "git checkout -b crea y activa una rama; al subirla hay que fijar el upstream."
+      ],
+      "cita_video": {
+        "inicio": "57:01",
+        "url": "https://www.youtube.com/watch?v=QvmjNtrFiuk&t=3421s",
+        "que_cuenta": "Dibuja la bifurcación del historial, explica para qué sirven las ramas en equipo y crea una nueva en la terminal."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un grafo de commits como nodos conectados, con etiquetas de rama que se desplazan a medida que se crean commits.",
+        "interaccion": "El usuario pulsa «commit» o «nueva rama» y cambia de rama activa; ve crecer cada línea por separado y cómo la otra no se altera.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "merge-y-conflictos"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "merge-y-conflictos",
+      "titulo": "Merge y resolución de conflictos",
+      "resumen": "Fusionar integra los cambios de una rama en otra; si ambas modificaron el mismo trozo, Git no puede decidir y pide que lo resuelvas a mano.",
+      "desarrollo": "Terminado el trabajo en una rama, se fusiona (merge) con la rama destino, normalmente main. Mientras tanto, main pudo avanzar con commits de otras personas, así que Git compara ambas líneas con su último ancestro común y combina lo que cada una cambió.\n\nSi los cambios tocan zonas distintas, la fusión es automática. El conflicto aparece cuando ambas ramas modificaron las mismas líneas de un fichero de maneras distintas, por ejemplo una cambia una suma y la otra la convierte en resta. Git no sabe cuál es la intención correcta, así que se detiene y marca en el fichero las dos versiones entre delimitadores.\n\nResolverlo es una decisión humana: se elige una de las versiones, se mezclan o se escribe otra distinta, se eliminan los marcadores, se añade el fichero y se hace commit para cerrar la fusión. Conviene revisar que el resultado compila y pasa las pruebas, porque un conflicto resuelto a ciegas puede romper el comportamiento.\n\nPara reducir conflictos ayudan las ramas cortas, traer a menudo los cambios de main y repartir el trabajo para que no se edite el mismo código a la vez.",
+      "puntos_clave": [
+        "Merge une el historial de una rama con otro, usando el ancestro común.",
+        "Cambios en zonas distintas se combinan solos.",
+        "Hay conflicto cuando dos ramas editan las mismas líneas de forma distinta.",
+        "Resolver es elegir o mezclar versiones, quitar marcadores y hacer commit.",
+        "Ramas cortas y sincronización frecuente reducen conflictos."
+      ],
+      "cita_video": {
+        "inicio": "1:02:51",
+        "url": "https://www.youtube.com/watch?v=QvmjNtrFiuk&t=3771s",
+        "que_cuenta": "Plantea por qué surge un conflicto con un cambio en la misma línea de dos ramas y recorre la fusión paso a paso en un proyecto."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos columnas de código (rama A y rama B) sobre un ancestro común, con las líneas modificadas resaltadas y el resultado de la fusión debajo.",
+        "interaccion": "El usuario edita la misma línea en ambas ramas o en líneas distintas; ve si el merge es automático o salta el conflicto y elige qué versión conservar.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "ramas-git"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "arquitectura-por-capas",
+      "titulo": "Arquitectura de una aplicación moderna: frontend, backend y base de datos",
+      "resumen": "Una aplicación web típica se divide en tres capas según dónde se ejecuta cada parte: cliente, servidor y almacenamiento.",
+      "desarrollo": "La división más habitual separa la presentación (frontend), la lógica (backend) y la persistencia (base de datos). El criterio es dónde corre el código: el frontend lo ejecuta el navegador o el móvil del usuario, el backend corre en servidores o funciones en la nube, y la base de datos vive en sus propios servidores dedicados.\n\nUn inicio de sesión lo ilustra bien. El formulario es frontend. Al enviarlo, el navegador llama a la API del backend, que consulta a la base de datos si el usuario existe y si las credenciales son válidas. La base devuelve datos, el backend decide y responde, y el frontend muestra el resultado o redirige.\n\nLas capas no tienen por qué usar el mismo lenguaje, aunque JavaScript permite compartirlo entre frontend y backend. Hay frameworks que mezclan ambos en un solo proyecto, y servicios gestionados como Supabase o Firebase ponen una API delante de la base de datos para que parezca que no se habla con ella directamente.\n\nEl modelo de datos condiciona todo lo demás: relaciones bien pensadas entre tablas permiten al backend pedir menos y más rápido, y eso se nota en la velocidad que percibe la persona usuaria.",
+      "puntos_clave": [
+        "Tres capas: presentación, lógica y datos.",
+        "La frontera es dónde se ejecuta el código: cliente o servidor.",
+        "El frontend nunca habla directamente con la base de datos en el esquema clásico.",
+        "Existen frameworks y servicios que difuminan la separación.",
+        "Un buen modelo de datos mejora el rendimiento de toda la cadena."
+      ],
+      "cita_video": {
+        "inicio": "1:12:53",
+        "url": "https://www.youtube.com/watch?v=QvmjNtrFiuk&t=4373s",
+        "que_cuenta": "Dibuja el diagrama de capas de una app moderna y lo aplica al flujo de un login."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres bloques apilados (navegador, API, base de datos) con flechas de petición y respuesta.",
+        "interaccion": "El usuario lanza acciones como «iniciar sesión» o «comprar» y ve un paquete viajar entre capas, con qué hace cada una en cada paso.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "validacion-de-datos"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "validacion-de-datos",
+      "titulo": "Validación de datos y por qué hacerla en el backend",
+      "resumen": "Comprobar que la entrada tiene el formato esperado evita errores y ataques; la validación del frontend solo mejora la experiencia, la del backend es la que protege.",
+      "desarrollo": "Validar es verificar que un dato cumple lo que se espera antes de usarlo: que un campo sea un correo, que un número esté en rango, que una cadena no lleve código malicioso. Sirve para evitar fallos inesperados, como mandar correos a direcciones inexistentes, y sobre todo por seguridad, frente a inyección SQL u otras técnicas basadas en entradas manipuladas.\n\nEl error frecuente es validar solo en el cliente. Todo lo que corre en el navegador puede ser modificado por quien lo usa, y además cualquiera puede copiar la petición HTTP que se ve en la pestaña de red y enviarla por su cuenta saltándose el formulario. Por eso la validación en el frontend es una cortesía que da respuesta inmediata, pero no una garantía.\n\nEl backend debe asumir que todo lo que llega es potencialmente hostil y validarlo siempre. Existen bibliotecas para declarar el esquema esperado, como Zod en el ecosistema TypeScript, que además generan tipos a partir de ese esquema, de modo que la definición sirve a la vez de contrato y de comprobación.",
+      "puntos_clave": [
+        "Validar evita estados inesperados y reduce riesgos de seguridad.",
+        "La validación del cliente es modificable o evitable.",
+        "El backend debe revalidar siempre todo lo que recibe.",
+        "Un esquema declarativo sirve de contrato y de comprobación.",
+        "Frontend para la experiencia, backend para la seguridad."
+      ],
+      "cita_video": {
+        "inicio": "1:41:35",
+        "url": "https://www.youtube.com/watch?v=QvmjNtrFiuk&t=6095s",
+        "que_cuenta": "Explica para qué se validan los datos y demuestra que saltarse la validación del frontend es trivial."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un formulario con validación en cliente y una petición manual que lo esquiva, apuntando a un backend con o sin validación.",
+        "interaccion": "El usuario activa o desactiva la validación en el servidor y envía datos válidos e inválidos por la vía del formulario o directamente; ve qué llega a la base de datos.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "arquitectura-por-capas",
+        "trpc"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "trpc",
+      "titulo": "tRPC: llamadas tipadas entre cliente y servidor",
+      "resumen": "tRPC deja definir funciones en el servidor (procedures) y llamarlas desde el cliente con tipos compartidos, sin escribir una API REST a mano.",
+      "desarrollo": "En TypeScript, el servidor declara un router con procedures: queries para leer y mutations para modificar. Cada procedure puede validar su entrada con un esquema. El cliente importa únicamente el tipo del router, no su código, y así el editor autocompleta nombres, parámetros y resultados, y marca el error si algo no encaja antes de ejecutar nada.\n\ntRPC no crea el servidor por sí mismo: se necesita un adaptador que lo exponga sobre HTTP, por ejemplo el servidor estándar de Node o un framework web. Al usar HTTP por debajo, un procedure se puede llamar con una petición normal desde el navegador, aunque entonces hay que interpretar a mano el formato del resultado y de los errores. Por ello clientes que no son TypeScript, como una app móvil, pueden consumirlo sin ser un todo o nada.\n\nLa ventaja principal es eliminar la duplicación entre lo que el backend ofrece y lo que el frontend cree que ofrece. La limitación es que el mayor valor aparece cuando cliente y servidor comparten ecosistema de TypeScript, por ejemplo en un monorepo.",
+      "puntos_clave": [
+        "Un router agrupa procedures: queries (leer) y mutations (escribir).",
+        "El cliente solo importa el tipo del router y obtiene autocompletado.",
+        "Necesita un adaptador que lo sirva sobre HTTP.",
+        "También se puede llamar con HTTP simple, gestionando el formato a mano.",
+        "Más valor cuando ambos extremos usan TypeScript."
+      ],
+      "cita_video": {
+        "inicio": "1:46:51",
+        "url": "https://www.youtube.com/watch?v=QvmjNtrFiuk&t=6411s",
+        "que_cuenta": "Monta un proyecto tRPC, define un procedure de ejemplo, arranca el servidor y lo consulta desde el navegador."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos paneles, servidor y cliente, unidos por una flecha donde viaja el tipo; el cliente muestra el autocompletado derivado del router.",
+        "interaccion": "El usuario cambia el tipo de retorno de un procedure en el servidor y ve cómo el cliente marca error o se actualiza.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "validacion-de-datos",
+        "arquitectura-por-capas"
+      ],
+      "avisos_rigor": [
+        "Presenta tRPC con entusiasmo; no compara en profundidad con REST o GraphQL, que pueden ser mejor opción si los clientes no son TypeScript."
+      ]
+    }
+  ]
+}

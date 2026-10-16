@@ -1,0 +1,205 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A list of data passing through a function that doubles each value. With mutable data the function overwrites the original list and it is lost. With immutable data it produces a new list and keeps the previous one. At the end, a function depending on an external variable stops being predictable.",
+    "resolucion": "Functional programming prefers pure functions and immutable data: the same input always gives the same output and nothing changes underneath, so the code is easier to reason about.",
+    "controles": [
+      {
+        "id": "datos",
+        "etiqueta": "Data",
+        "opciones": [
+          {
+            "id": "mutable",
+            "etiqueta": "Mutables"
+          },
+          {
+            "id": "inmutable",
+            "etiqueta": "Inmutables",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "orig",
+                  "sub": "[1, 2, 3]"
+                },
+                {
+                  "id": "nueva",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "f",
+                  "a": "nueva",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The data is a list that cannot be modified.",
+                  "activos": [
+                    "orig"
+                  ]
+                },
+                {
+                  "texto": "The function doubles each value, but does not touch the list: it builds a new one.",
+                  "mensajes": [
+                    {
+                      "de": "orig",
+                      "a": "f"
+                    },
+                    {
+                      "de": "f",
+                      "a": "nueva"
+                    }
+                  ],
+                  "sub": {
+                    "nueva": "[2, 4, 6]"
+                  }
+                },
+                {
+                  "texto": "The original list is intact: any other part of the program using it notices nothing.",
+                  "estados": {
+                    "orig": "ok",
+                    "nueva": "ok"
+                  }
+                },
+                {
+                  "texto": "If the function depends on an external variable (a discount that changes), the same input can give different outputs.",
+                  "muestra": [
+                    "ext",
+                    "ext>f"
+                  ],
+                  "estados": {
+                    "f": "error"
+                  },
+                  "sub": {
+                    "f": "no longer pure"
+                  }
+                },
+                {
+                  "texto": "A pure function uses only its arguments: it can be tested, repeated and parallelized without surprises.",
+                  "activos": [
+                    "f"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "orig",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "List",
+        "sub": "[1, 2, 3]",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "f",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "double",
+        "sub": "function",
+        "rol": "acento",
+        "movil": [
+          50,
+          34
+        ]
+      },
+      {
+        "id": "nueva",
+        "x": 84,
+        "y": 50,
+        "etiqueta": "New list",
+        "sub": "not created",
+        "oculto": true,
+        "movil": [
+          50,
+          62
+        ]
+      },
+      {
+        "id": "ext",
+        "x": 46,
+        "y": 14,
+        "etiqueta": "External variable",
+        "sub": "discount: 10 %",
+        "oculto": true,
+        "movil": [
+          80,
+          34
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "orig",
+        "a": "f"
+      },
+      {
+        "de": "f",
+        "a": "nueva",
+        "oculto": true
+      },
+      {
+        "de": "ext",
+        "a": "f",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The data is a list that can be modified in place.",
+        "activos": [
+          "orig"
+        ]
+      },
+      {
+        "texto": "The function doubles each value and writes the result over the same list.",
+        "mensajes": [
+          {
+            "de": "orig",
+            "a": "f"
+          },
+          {
+            "de": "f",
+            "a": "orig"
+          }
+        ],
+        "sub": {
+          "orig": "[2, 4, 6]"
+        }
+      },
+      {
+        "texto": "The original no longer exists. Another part of the program expecting [1, 2, 3] suddenly gets [2, 4, 6].",
+        "estados": {
+          "orig": "error"
+        }
+      },
+      {
+        "texto": "If two parts share the list, each can change it without the other knowing. It is hard to reason about who changed what.",
+        "activos": [
+          "orig"
+        ],
+        "estados": {
+          "orig": "error"
+        }
+      },
+      {
+        "texto": "Try immutable data: the function returns a new list and keeps the previous one.",
+        "activos": [
+          "f"
+        ]
+      }
+    ]
+  }
+}

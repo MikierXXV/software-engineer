@@ -1,0 +1,134 @@
+{
+  "id": "funciones-hash-y-colisiones",
+  "familia_id": "fundamentos-cs",
+  "orden": 5,
+  "simbolo": "SHA",
+  "titulo": "Funciones hash, colisiones y la paradoja del cumpleaños",
+  "sinonimos": [
+    "función hash",
+    "hash",
+    "colisión",
+    "paradoja del cumpleaños",
+    "birthday paradox",
+    "SHA-1",
+    "SHA-256",
+    "proof of work",
+    "prueba de trabajo",
+    "minería",
+    "SHAttered",
+    "checksum"
+  ],
+  "resumen": "Una función hash comprime entradas de cualquier tamaño en una salida finita, así que las colisiones son inevitables y llegan antes de lo esperado, como muestra la paradoja del cumpleaños. De ahí que SHA-1 se abandonara y que la prueba de trabajo aproveche un hash difícil de buscar y trivial de comprobar.",
+  "idea": "Un hash comprime entradas ilimitadas en salidas finitas, así que las colisiones son inevitables y llegan antes de lo que parece.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "El cumpleaños como función hash",
+        "texto": "Convierte algo muy variado (una persona) en uno de **365 valores**. Con 23 personas ya hay un 50 % de probabilidad de que dos coincidan.",
+        "icono": "fila"
+      },
+      {
+        "titulo": "El sello contra el correo basura",
+        "texto": "El remitente resolvía un pequeño reto y adjuntaba el sello; el receptor lo verificaba al instante. Es Hashcash, la **prueba de trabajo** de la que bebió Bitcoin.",
+        "icono": "sobre"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Entradas ilimitadas, salida finita",
+      "texto": "SHA-1 produce 160 bits; SHA-256 y SHA-512, 256 y 512. Como hay más entradas posibles que salidas, por fuerza existen entradas distintas con el mismo resultado: es el **principio del palomar**."
+    },
+    {
+      "titulo": "Lo que cambia es la dificultad",
+      "texto": "Provocar una colisión es más o menos difícil según el diseño y el tamaño de la salida."
+    },
+    {
+      "titulo": "Llegan antes de lo esperado",
+      "texto": "Con 23 personas hay un 50 % de coincidencia y con 50 se supera el 90 %: no se compara cada una con una fecha fija, sino **todas con todas**."
+    },
+    {
+      "titulo": "En seguridad, la colisión pesa",
+      "texto": "En una tabla hash es solo una disputa por una casilla. Si alguien fabrica dos datos con el mismo hash, puede hacer pasar uno por el otro."
+    },
+    {
+      "titulo": "La asimetría se aprovecha",
+      "texto": "Calcular un hash es trivial y invertirlo es difícil. La **prueba de trabajo** pide un valor con cierto hash: sin atajo se prueba una y otra vez, pero comprobarlo cuesta un solo hash."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "La paradoja y la prueba de trabajo, en código",
+    "lenguaje": "ts",
+    "intro": "Dos fragmentos: la probabilidad de que al menos dos de `n` elementos caigan en la misma casilla, y una prueba de trabajo mínima. Fíjate en la asimetría: minar prueba muchas veces; verificar, una.",
+    "variantes": [
+      {
+        "etiqueta": "Cumpleaños",
+        "codigo": "// Probabilidad de que al menos dos de n elementos coincidan en una de N casillas\nfunction probColision(n: number, N: number): number {\n  let sinColision = 1\n  for (let i = 0; i < n; i++) {\n    sinColision *= (N - i) / N     // el i-ésimo evita a los i anteriores\n  }\n  return 1 - sinColision\n}\n\nconsole.log(probColision(23, 365))   // ≈ 0.51: un 50 % con solo 23\nconsole.log(probColision(50, 365))   // ≈ 0.97: más del 90 % con 50",
+        "nota": "Cada elemento nuevo forma pareja con **todos** los anteriores: las comparaciones crecen mucho más rápido que el grupo."
+      },
+      {
+        "etiqueta": "Prueba de trabajo",
+        "codigo": "async function sha256(texto: string): Promise<string> {\n  const bytes = new TextEncoder().encode(texto)\n  const hash = await crypto.subtle.digest(\"SHA-256\", bytes)\n  return Array.from(new Uint8Array(hash))\n    .map(b => b.toString(16).padStart(2, \"0\"))\n    .join(\"\")\n}\n\n// Buscar un valor cuyo hash, junto a los datos, empiece por ceros: sin atajo, se prueba y se prueba\nasync function minar(datos: string, ceros: number): Promise<number> {\n  let valor = 0\n  while (!(await sha256(datos + valor)).startsWith(\"0\".repeat(ceros))) valor++\n  return valor\n}\n\n// Comprobar una solución ya hallada exige un único hash\nasync function verificar(datos: string, valor: number, ceros: number): Promise<boolean> {\n  return (await sha256(datos + valor)).startsWith(\"0\".repeat(ceros))\n}",
+        "nota": "Más ceros exigidos, más intentos de media al minar; verificar sigue costando **un solo hash**."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: las líneas son de este sitio, no del vídeo. Siguen las ideas que explica la fuente (la probabilidad de cumpleaños y la prueba de trabajo)."
+  },
+  "error_tipico": {
+    "titulo": "Confundir colisión con preimagen",
+    "texto": "En 2017 un equipo de Google y un instituto de Ámsterdam produjo dos ficheros distintos con el mismo SHA-1, más de veinte años después de 1995. Es una **colisión**: se fabrican los dos a la vez. Hallar un fichero que coincida con un hash ya existente sigue sin ser práctico."
+  },
+  "cuando": {
+    "si": [
+      "**Tabla hash**: la colisión se resuelve y es solo una disputa por una casilla.",
+      "**Seguridad**: migra a SHA-256 si usabas SHA-1.",
+      "**Prueba de trabajo**: algo difícil de encontrar y trivial de comprobar."
+    ],
+    "no": [
+      "**SHA-1** en seguridad: tiene colisiones prácticas desde 2017, y se usó en firmas, control de versiones e integridad."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "De peaje a minería",
+      "texto": "La prueba de trabajo nació como peaje contra el correo basura y Bitcoin la convirtió en una carrera entre mineros, cuyo coste en electricidad protege la cadena."
+    }
+  ],
+  "puntos_clave": [
+    "Entradas ilimitadas y salidas finitas: las colisiones son inevitables",
+    "Paradoja del cumpleaños: con 23 personas hay un 50 % de coincidencia porque se comparan todas las parejas",
+    "Una colisión en una tabla hash se resuelve; en seguridad permite suplantar un dato por otro",
+    "SHA-1 (160 bits) tiene colisiones prácticas desde 2017; se recomienda SHA-256",
+    "Prueba de trabajo: difícil de encontrar por fuerza bruta, instantánea de verificar"
+  ],
+  "matices": [
+    "El ejemplo del vídeo de entrar con otra contraseña que da el mismo hash es una simplificación: eso sería una preimagen, más difícil que la colisión demostrada.",
+    "El vídeo, de 2021, da cifras de consumo eléctrico de la minería y cuenta Ethereum entre las cadenas con prueba de trabajo; Ethereum pasó a prueba de participación en septiembre de 2022.",
+    "Desde 2020 hay incluso colisiones de prefijo elegido en SHA-1 (dos documentos con principios distintos, a elección del atacante), más peligrosas que la de 2017; aun así, invertir un hash existente sigue fuera de alcance."
+  ],
+  "video": {
+    "id": "J1_UIf17p7I",
+    "titulo": "Algoritmos y Estructuras de Datos en el Mundo Real: La Paradoja del Cumpleaños",
+    "inicio": "03:35",
+    "segundos": 215,
+    "url": "https://www.youtube.com/watch?v=J1_UIf17p7I&t=215s",
+    "que_cuenta": "Plantea la paradoja con las cifras de 23 y 50 personas y la explica con la comparación de todos los pares."
+  },
+  "tambien_en": [
+    {
+      "id": "Rdcv7tJGAtU",
+      "titulo": "¿Por qué BITCOIN consume tanta ENERGÍA? ¡Veamos la alternativa!"
+    }
+  ],
+  "relacionados": [
+    "tabla-hash",
+    "notacion-asintotica"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una cuadrícula de 365 casillas que se marca con fechas y una curva de probabilidad que sube con el número de personas; un embudo con muchas entradas que se reparten en pocas salidas donde algunas reciben dos; y una carrera de mineros que prueban valores hasta dar con un hash que empieza por ceros.",
+    "interaccion": "El usuario añade personas y ve la probabilidad de coincidencia; reduce los bits de salida para provocar colisiones y lanza la minería ajustando la dificultad."
+  }
+}

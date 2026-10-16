@@ -1,0 +1,93 @@
+{
+  "mecanica": "pila-cola-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Dos estructuras con los mismos números. A la izquierda, una pila de platos de la que solo se entra y se sale por la cima; a la derecha, una fila de cine donde se entra por detrás y se sale por delante. Tocar el número de entrada lo mete en las dos a la vez; tocar el plato de la cima o el botón saca uno de cada una, y debajo se lee en qué orden van saliendo: invertido en la pila, el mismo de entrada en la cola. En modo reto hay que adivinar qué plato sale. Otras dos vistas recorren un grafo con una pila o con una cola como frontera y muestran el orden de visita.",
+    "resolucion": "La pila devuelve lo último que entró (LIFO) y la cola lo primero (FIFO). Esa restricción es la que garantiza un orden: la pila sirve para el recorrido en profundidad y la cola para el de anchura.",
+    "maximo": { "ancho": 6, "estrecho": 5 },
+    "grafo": {
+      "inicio": "A",
+      "aristas": [["A", "B"], ["A", "C"], ["B", "D"], ["B", "E"], ["C", "E"], ["C", "F"], ["E", "G"]],
+      "posiciones": {
+        "ancha": { "A": [190, 40], "B": [100, 120], "C": [280, 120], "D": [50, 200], "E": [190, 200], "F": [330, 200], "G": [190, 266] },
+        "estrecha": { "A": [180, 30], "B": [96, 88], "C": [264, 88], "D": [46, 146], "E": [180, 146], "F": [314, 146], "G": [180, 204] }
+      }
+    },
+    "guiones": {
+      "platos": [
+        { "accion": "intro" },
+        { "accion": "meter" },
+        { "accion": "meter" },
+        { "accion": "meter" },
+        { "accion": "sacar" },
+        { "accion": "sacar" },
+        { "accion": "meter" },
+        { "accion": "sacar" }
+      ],
+      "grafo": [
+        { "accion": "empezar", "arg": "A" },
+        { "accion": "visitar" },
+        { "accion": "visitar" },
+        { "accion": "visitar" },
+        { "accion": "visitar" },
+        { "accion": "visitar" },
+        { "accion": "visitar" },
+        { "accion": "visitar" }
+      ]
+    },
+    "rotulos": {
+      "pv_ctl_vista": "Qué probar",
+      "pv_op_platos": "Platos y fila",
+      "pv_op_pila": "Grafo con pila",
+      "pv_op_cola": "Grafo con cola",
+      "pv_btn_meter": "Meter el siguiente",
+      "pv_btn_sacar": "Sacar uno de cada",
+      "pv_btn_reto": "Reto: adivina qué sale",
+      "pv_btn_visitar": "Visitar el siguiente",
+      "pv_titulo_pila": "Pila (LIFO)",
+      "pv_titulo_cola": "Cola (FIFO)",
+      "pv_taquilla": "taquilla",
+      "pv_siguiente": "siguiente",
+      "pv_cima": "← cima",
+      "pv_frente": "frente",
+      "pv_final": "final",
+      "pv_salen": "Salen:",
+      "pv_ninguna": "—",
+      "pv_aria_entrada": "Meter el siguiente número en la pila y en la cola",
+      "pv_aria_plato": "Plato {v}",
+      "pv_aria_plato_cima": "Plato {v}, en la cima. Pulsa para sacarlo",
+      "pv_aria_plato_reto": "Plato {v}. Pulsa si crees que es el que sale",
+      "pv_aria_nodo": "Nodo {id}. Pulsa para empezar el recorrido desde aquí",
+      "pv_intro": "La pila y la cola están vacías. Toca el número de arriba para **meterlo en las dos** a la vez. Luego saca: ¿en qué orden salen?",
+      "pv_mete": "Mete el **{v}** en las dos: en la pila queda en la **cima**; en la cola, al **final**.",
+      "pv_llena": "Las dos están llenas ({max} elementos): no cabe el **{v}**. Saca alguno.",
+      "pv_vacias": "No hay nada que sacar: las dos están vacías. Mete algo.",
+      "pv_saca": "Saca de cada una: la pila devuelve el **{p}** (el último en entrar) y la cola el **{c}** (el primero en entrar).",
+      "pv_resumen": " Pila: {a}. Cola: {b}.",
+      "pv_reto_on": "Modo **reto**: al sacar, tendrás que tocar el plato que crees que saldrá de la pila.",
+      "pv_reto_off": "Modo reto desactivado.",
+      "pv_reto_pregunta": "**Reto:** ¿qué número va a salir de la **pila**? Tócalo.",
+      "pv_reto_ok": "**¡Eso es!** La pila solo se abre por la cima.",
+      "pv_reto_fallo": "**No: sale el {v}.** Solo se retira por arriba; lo último que entró sale primero.",
+      "pv_front_pila": "Frontera: pila",
+      "pv_front_cola": "Frontera: cola",
+      "pv_regla_pila": "sale el último que entró",
+      "pv_regla_cola": "sale el primero que entró",
+      "pv_vacia": "frontera vacía",
+      "pv_sin_empezar": "sin empezar",
+      "pv_bandeja_pila": "entra y sale por la cima →",
+      "pv_bandeja_cola": "entra →",
+      "pv_sale": "← sale",
+      "pv_orden_visita": "Orden de visita:",
+      "pv_g_intro": "Empezamos en **{id}**: es lo único que hay en la frontera. Pulsa «Visitar el siguiente» y mira qué estructura decide el orden.",
+      "pv_g_sale": "Sale **{id}** de la {de}.",
+      "pv_g_de_pila": "cima de la pila (el último en entrar)",
+      "pv_g_de_cola": "cabeza de la cola (el primero en entrar)",
+      "pv_g_entran": "Entran sus vecinos sin visitar: {lista}.",
+      "pv_g_sin_vecinos": "No tiene vecinos sin visitar.",
+      "pv_g_y": " y ",
+      "pv_g_fin_pila": "Recorrido **en profundidad** terminado: {orden}. Siguió cada camino hasta el fondo antes de volver.",
+      "pv_g_fin_cola": "Recorrido **en anchura** terminado: {orden}. Visitó nivel por nivel."
+    }
+  }
+}

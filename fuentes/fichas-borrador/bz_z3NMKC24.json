@@ -1,0 +1,138 @@
+{
+  "video": {
+    "id": "bz_z3NMKC24",
+    "titulo": "La MAGIA de los COMPILADORES",
+    "url": "https://www.youtube.com/watch?v=bz_z3NMKC24",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "compilador-vs-interprete",
+      "titulo": "Compilador frente a intérprete",
+      "resumen": "Un compilador traduce el código fuente completo a instrucciones de la máquina antes de ejecutarlo; un intérprete lo va ejecutando a medida que hace falta.",
+      "desarrollo": "Con un lenguaje como C++ o Go hay un paso previo: compilas el código y obtienes un binario que se ejecuta aparte. El compilador lee el texto del programa y lo convierte en código ensamblador o instrucciones específicas de la arquitectura del procesador.\n\nEn lenguajes como JavaScript con Node, en cambio, escribes el nombre del script y se ejecuta directamente. Ahí actúa un intérprete, que ejecuta el código bajo demanda, sin producir antes un ejecutable independiente. Es una explicación simplificada, porque los motores modernos incorporan técnicas como la compilación justo a tiempo que mezclan ambas estrategias.\n\nEn los dos casos hace falta un análisis previo del programa: entender su estructura, saber si es correcto y qué significa cada parte. Ese análisis es el que comparten compilador e intérprete, y es lo que explica cómo una máquina sabe que una línea es un `for`, un `while` o un `if`.",
+      "puntos_clave": [
+        "El compilador traduce todo a código máquina antes de ejecutar.",
+        "El intérprete ejecuta el código a medida que lo necesita.",
+        "Ambos necesitan analizar antes la estructura del programa.",
+        "Los motores actuales mezclan ambas ideas.",
+        "El análisis previo detecta errores y da significado a cada parte."
+      ],
+      "cita_video": {
+        "inicio": "01:00",
+        "url": "https://www.youtube.com/watch?v=bz_z3NMKC24&t=60s",
+        "que_cuenta": "Distingue qué es un compilador y qué es un intérprete y plantea cómo entienden el código."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos canalizaciones: código → compilador → binario → ejecución, y código → intérprete → ejecución directa.",
+        "interaccion": "El usuario modifica una línea y ve en qué momento se detecta un error en cada modelo."
+      },
+      "relacionados": ["analisis-lexico-y-tokens", "arbol-de-sintaxis-abstracta"],
+      "avisos_rigor": [
+        "La distinción es una simplificación: muchos lenguajes usan compilación a bytecode o JIT, y la frontera entre compilar e interpretar es difusa."
+      ]
+    },
+    {
+      "id": "gramaticas-independientes-del-contexto",
+      "titulo": "Gramáticas independientes del contexto",
+      "resumen": "Notación formal que define la sintaxis de un lenguaje de programación, capaz de expresar estructuras recursivas que las expresiones regulares no pueden.",
+      "desarrollo": "Para definir con precisión cómo se escribe un lenguaje se usan gramáticas independientes del contexto (a veces llamadas incontextuales). Se parecen a las expresiones regulares, pero tienen una capacidad extra decisiva: permiten definir elementos en función de sí mismos, es decir, recursividad.\n\nUn ejemplo: una suma se puede describir como un número, el signo más y otro número. Pero en un lenguaje real también es válido sumar el resultado de otra suma. La regla correcta es: una suma es una suma seguida de un más y de otra suma, o simplemente un número. Con esa definición recursiva se generan expresiones tan largas como se quiera, con paréntesis anidados.\n\nLa gramática fija la sintaxis, el conjunto de programas que se consideran bien escritos. Sobre ella se construyen los analizadores del compilador que comprueban si el código cumple las reglas. Las expresiones regulares no sirven para esto, porque no pueden contar paréntesis anidados.",
+      "puntos_clave": [
+        "Definen la sintaxis de un lenguaje de programación.",
+        "Se parecen a las expresiones regulares pero admiten recursividad.",
+        "Una suma puede contener otras sumas.",
+        "Fijan qué programas están bien escritos.",
+        "Sirven de base para analizar el código."
+      ],
+      "cita_video": {
+        "inicio": "02:04",
+        "url": "https://www.youtube.com/watch?v=bz_z3NMKC24&t=124s",
+        "que_cuenta": "Explica cómo se define un lenguaje con gramáticas y qué las diferencia de las expresiones regulares."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Reglas de una gramática de sumas a un lado y la derivación de una expresión larga paso a paso al otro.",
+        "interaccion": "El usuario escribe una expresión y ve qué reglas se aplican para generarla o por qué no encaja."
+      },
+      "relacionados": ["analisis-lexico-y-tokens", "arbol-de-sintaxis-abstracta"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "analisis-lexico-y-tokens",
+      "titulo": "Análisis léxico y tokens",
+      "resumen": "Primera fase del compilador: convierte el texto en una lista de tokens, bloques con significado como números, paréntesis o palabras clave.",
+      "desarrollo": "Procesar el código carácter a carácter sería ineficiente, y además a la hora de interpretar el programa interesan poco los caracteres sueltos. El análisis léxico agrupa el texto en unidades con sentido definidas por la gramática: esto es un número, esto es un paréntesis de apertura, esto es la palabra `if`, esto es un identificador.\n\nCada una de esas unidades es un token. Aquí intervienen las palabras reservadas del lenguaje y su estructura básica. También es el momento en que se descartan elementos que no afectan al significado, como los comentarios y los espacios.\n\nTras este paso, el resto del compilador ya no trabaja con texto, sino con la secuencia de tokens. Es una forma de reducir la complejidad: la fase siguiente, el análisis sintáctico, se ocupa de decidir cómo se combinan esos bloques entre sí.",
+      "puntos_clave": [
+        "Agrupa caracteres en unidades con significado llamadas tokens.",
+        "Reconoce números, símbolos, palabras clave e identificadores.",
+        "Descarta comentarios y espacios.",
+        "Reduce el trabajo de las fases siguientes.",
+        "Es previo al análisis sintáctico."
+      ],
+      "cita_video": {
+        "inicio": "03:06",
+        "url": "https://www.youtube.com/watch?v=bz_z3NMKC24&t=186s",
+        "que_cuenta": "Describe el análisis léxico como la división del código en tokens según la gramática."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de código que se divide en bloques coloreados, cada uno etiquetado con su tipo de token.",
+        "interaccion": "El usuario edita el texto y ve cómo cambia la lista de tokens en tiempo real."
+      },
+      "relacionados": ["gramaticas-independientes-del-contexto", "arbol-de-sintaxis-abstracta"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "arbol-de-sintaxis-abstracta",
+      "titulo": "Árbol de sintaxis abstracta (AST)",
+      "resumen": "Estructura en árbol construida a partir de los tokens que representa la estructura del programa y sobre la que operan compiladores y herramientas.",
+      "desarrollo": "En la fase de análisis sintáctico (parseo) se comprueba que los tokens forman construcciones válidas: paréntesis bien emparejados, funciones cerradas, parámetros con el formato correcto. El resultado es un árbol de sintaxis abstracta, o AST, que refleja cómo se anidan las partes del programa.\n\nPor ejemplo, la expresión `1 + 2 * 3` se convierte en un árbol donde la suma tiene como hijos el número 1 y la multiplicación, y esta a su vez tiene el 2 y el 3. Al ser un árbol, se puede recorrer, buscar o transformar con las técnicas habituales.\n\nEse mismo árbol alimenta muchas herramientas. Los editores lo usan para colorear la sintaxis, plegar funciones o refactorizar código, y por eso los IDE muestran un aviso de indexación mientras lo construyen. Herramientas como Tree-sitter generan árboles para un coloreado más fiable que el basado en expresiones regulares.",
+      "puntos_clave": [
+        "Se genera a partir de los tokens durante el parseo.",
+        "Refleja el anidamiento de las construcciones del programa.",
+        "Se puede recorrer y transformar como cualquier árbol.",
+        "Permite coloreado, plegado y refactorizaciones automáticas.",
+        "Tree-sitter lo usa para resaltar mejor que las expresiones regulares."
+      ],
+      "cita_video": {
+        "inicio": "04:08",
+        "url": "https://www.youtube.com/watch?v=bz_z3NMKC24&t=248s",
+        "que_cuenta": "Muestra cómo se construye el AST y qué herramientas del editor se apoyan en él."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una expresión de código y, al lado, el árbol que se dibuja con operadores y operandos como nodos.",
+        "interaccion": "El usuario edita la expresión y ve cómo cambia el árbol; al pasar el cursor por un nodo se resalta su fragmento de código."
+      },
+      "relacionados": ["analisis-lexico-y-tokens", "tabla-de-simbolos-y-codigo-maquina"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "tabla-de-simbolos-y-codigo-maquina",
+      "titulo": "Tabla de símbolos y generación de código",
+      "resumen": "Recorriendo el AST se comprueban tipos y se registran las variables en una tabla de símbolos; después cada nodo se traduce a instrucciones de máquina.",
+      "desarrollo": "Con el árbol construido, el compilador lo recorre para recopilar información sobre las variables y funciones: nombres, tipos, valores. Todo se guarda en una tabla de símbolos. Con ella puede verificar la coherencia, por ejemplo detectar que una función declarada para devolver texto devuelve un entero, y emitir el típico error de tipo.\n\nLa tabla también permite calcular cuánta memoria necesitará el programa, ya que se conocen las variables que usa.\n\nCon el AST y la tabla completos, comienza la generación de código. De nuevo se recorre el árbol y cada operación se vincula a la instrucción correspondiente del ensamblador de la arquitectura de destino. Eso es, en esencia, lo que hacen los compiladores de C++ o Go; un intérprete hace el mismo trabajo, pero al momento, sobre la marcha. Prácticamente todo el proceso se reduce a recorrer árboles.",
+      "puntos_clave": [
+        "La tabla de símbolos guarda variables, tipos y funciones.",
+        "Sirve para comprobar que los tipos son coherentes.",
+        "Permite estimar la memoria necesaria.",
+        "La generación de código recorre el árbol y emite instrucciones.",
+        "Un intérprete hace algo parecido sobre la marcha."
+      ],
+      "cita_video": {
+        "inicio": "05:39",
+        "url": "https://www.youtube.com/watch?v=bz_z3NMKC24&t=339s",
+        "que_cuenta": "Explica la tabla de símbolos, la comprobación de tipos y la traducción del árbol a lenguaje máquina."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol con variables en las hojas, una tabla de símbolos que se va llenando y una salida con instrucciones.",
+        "interaccion": "El usuario cambia el tipo de retorno de una función y ve aparecer el error de tipos al recorrer el árbol."
+      },
+      "relacionados": ["arbol-de-sintaxis-abstracta", "compilador-vs-interprete"],
+      "avisos_rigor": []
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "condiciones-de-carrera",
+  "familia_id": "backend",
+  "orden": 5,
+  "simbolo": "Rc",
+  "titulo": "Race conditions and atomic operations",
+  "sinonimos": [
+    "race condition",
+    "condición de carrera",
+    "atomic operation",
+    "operación atómica",
+    "atomicity",
+    "atomicidad",
+    "lost update",
+    "actualización perdida",
+    "atomic increment",
+    "incremento atómico",
+    "concurrency",
+    "concurrencia",
+    "stale requests",
+    "peticiones obsoletas",
+    "AbortController"
+  ],
+  "resumen": "A race condition appears when the result depends on the order in which simultaneous operations interleave. Incrementing by reading and writing in two steps loses data under concurrent traffic; it is fixed by making the read-write pair atomic. In the interface something similar happens with responses that arrive in a different order.",
+  "idea": "The bug is in no single operation but in how they cross: one user never sees it, real load does, and only ordering the operations prevents it.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Two people, one whiteboard",
+        "texto": "Both read that the score is 9, and each writes 10. Two points were added and the board only moves up by one. With a **turn** (only one at a time), they don't overwrite each other.",
+        "icono": "semaforo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Incrementing takes two steps",
+      "texto": "To add one to a counter you have to read the value and write that value plus one."
+    },
+    {
+      "titulo": "Two processes cross",
+      "texto": "If both do the first step at the same time, both read, say, 9, and both write 10. Two increments have happened and the counter only moves up by one."
+    },
+    {
+      "titulo": "A lost update",
+      "texto": "It happens precisely when traffic is highest. Nothing fails on its own: the error lies in the crossing between the two processes."
+    },
+    {
+      "titulo": "Making it atomic",
+      "texto": "Read and write as one indivisible unit: no other process can slip in between the read and the write, and the increments line up one after another."
+    },
+    {
+      "titulo": "How, depending on the store",
+      "texto": "In SQL, an increment done by the engine itself (`UPDATE … SET n = n + 1`) or a transaction that locks the row when reading it (`SELECT … FOR UPDATE`). In MongoDB, a single-document update with `$inc` is already atomic."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "A counter, and a search that arrives late",
+    "lenguaje": "ts",
+    "intro": "The same pattern in two places: a shared counter and an interface with requests in flight.",
+    "variantes": [
+      {
+        "etiqueta": "Separate read and write",
+        "codigo": "const store = { counter: 9 }\n\nasync function increment(): Promise<void> {\n  const read = store.counter      // step 1: read\n  await Promise.resolve()             // here the other process sneaks in and reads too\n  store.counter = read + 1        // step 2: write the old value + 1\n}\n\nasync function main(): Promise<void> {\n  await Promise.all([increment(), increment()])\n  console.log(store.counter)       // 10, not 11: one increment was lost\n}\nmain()",
+        "nota": "Two increments and the counter only moves up by one, **with no error at all**."
+      },
+      {
+        "etiqueta": "Atomic",
+        "codigo": "const store = { counter: 9 }\n\n// Read, add and write in a single step: there is no gap to slip into\nfunction increment(): void {\n  store.counter += 1\n}\n\nincrement()\nincrement()\nconsole.log(store.counter)   // 11",
+        "nota": "In a database this is what the atomic increment achieves: the engine chains the operations."
+      },
+      {
+        "etiqueta": "Stale search",
+        "codigo": "declare function render(data: unknown): void\n\nlet inFlight: AbortController | null = null\n\nasync function search(text: string): Promise<void> {\n  inFlight?.abort()                         // cancel the previous request\n  inFlight = new AbortController()\n  try {\n    const res = await fetch(\"/search?q=\" + encodeURIComponent(text), { signal: inFlight.signal })\n    render(await res.json())\n  } catch (e) {\n    if ((e as Error).name !== \"AbortError\") throw e   // what was canceled is not painted\n  }\n}",
+        "nota": "It controls the requests in flight: cancel the previous one or ignore what no longer matches the current search."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: the lines are this site's, not the video's. They reproduce the two cases the source describes (the counter and the interface search); the atomic counter is single-threaded JavaScript, not a database."
+  },
+  "error_tipico": {
+    "titulo": "Responses that arrive in another order",
+    "texto": "You search for “shoes”, fire a request, switch to “shirts” and fire another. If the first response arrives after the second, the screen shows shoes for a shirts search. Operations don't finish in the order they start."
+  },
+  "cuando": {
+    "si": [
+      "Several processes **read and write** the same data.",
+      "In SQL: **atomic increments** or transactions that **lock the row** when reading.",
+      "In the interface: **cancel** the previous request or **ignore** what no longer applies."
+    ],
+    "no": [
+      "An increment done in **two separate steps** under concurrent traffic: it loses data."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Not just in databases",
+      "texto": "With threads that share memory the same thing happens: in Java or C, `counter++` is also a read and a write, and two threads can lose an increment. It's fixed with atomic types or a lock. JavaScript runs on a single thread, which is why the example's `+=` has no gap; its races show up between waits, like the one at the `await`."
+    }
+  ],
+  "puntos_clave": [
+    "Incrementing means reading and then writing: two steps that can interleave",
+    "Two processes reading at once produce a lost update",
+    "The solution is to make the read-write pair atomic",
+    "In SQL, with atomic increments or by locking the row; in MongoDB, single-document updates with $inc already are",
+    "In the interface, responses may arrive in a different order from the requests",
+    "Stale requests must be canceled or ignored"
+  ],
+  "matices": [
+    "The frontend video proposes an “idempotency key” to ignore old searches; strictly speaking that term refers to something else, and here the appropriate thing would be a request identifier or canceling with AbortController.",
+    "The videos don't cover isolation levels: with the usual default (read committed), reading in the application and writing afterwards inside a transaction can still lose an update."
+  ],
+  "video": {
+    "id": "Sc-rjCODBDY",
+    "titulo": "Problema REAL de DISEÑO de SISTEMAS (Visto en entrevista para posición de ingeniero de SOFTWARE)",
+    "inicio": "05:47",
+    "segundos": 347,
+    "url": "https://www.youtube.com/watch?v=Sc-rjCODBDY&t=347s",
+    "que_cuenta": "Explains with a timeline how increments are lost and how atomicity avoids it.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Introducción"
+      },
+      {
+        "inicio": 112,
+        "titulo": "El Problema"
+      },
+      {
+        "inicio": 178,
+        "titulo": "Diseño inicial"
+      },
+      {
+        "inicio": 347,
+        "titulo": "Problema de concurrencia"
+      },
+      {
+        "inicio": 581,
+        "titulo": "Estimación de tamaño"
+      },
+      {
+        "inicio": 719,
+        "titulo": "Conclusión"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "Rla0IMxIlNc",
+      "titulo": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos"
+    }
+  ],
+  "relacionados": [
+    "transacciones-acid",
+    "idempotencia",
+    "event-loop",
+    "api-rest-y-metodos-http"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two process timelines that read the same value and write the same result, versus a sequential version; below, a timeline with two overlapping search requests and what the screen shows.",
+    "interaccion": "The user fires several simultaneous increments with and without atomicity and compares the final counter; in the second mode changes the delay of each search response and turns cancellation of the previous request on or off."
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "maquinas-de-estado",
+  "familia_id": "diseno-software",
+  "orden": 10,
+  "simbolo": "FSM",
+  "titulo": "State machines and the State pattern",
+  "sinonimos": [
+    "state machine",
+    "máquina de estados",
+    "State pattern",
+    "patrón State",
+    "transitions",
+    "transiciones",
+    "impossible states",
+    "estados imposibles",
+    "typestate",
+    "finite automaton",
+    "autómata finito",
+    "XState",
+    "Step Functions"
+  ],
+  "resumen": "A state machine describes a system with possible states and allowed transitions between them, so the impossible can't be expressed. It is implemented with the State pattern (one class per state), with states as types checked at compile time, or as an agent flow where each state runs a model.",
+  "idea": "It models a system with its possible states and allowed transitions, so that the impossible can't even be expressed.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "An online store order",
+        "texto": "It goes through pending, paid, shipped and delivered, and **it can't be shipped without being paid** because that transition doesn't exist.",
+        "icono": "camion"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "No machine: conditionals",
+      "texto": "Functions fill up with conditionals that check the state before acting; they multiply with actions and states until an impossible transition slips through."
+    },
+    {
+      "titulo": "A graph of states",
+      "texto": "The nodes are states and the edges are the actions, or events, that allow moving from one to another. A post can be a draft, private or public."
+    },
+    {
+      "titulo": "The impossible doesn't exist",
+      "texto": "What has no arrow isn't allowed: the order can't be shipped without being paid."
+    },
+    {
+      "titulo": "State: a class per state",
+      "texto": "The main object delegates to the current state's class whatever depends on the state, and each state knows which ones it can move to."
+    },
+    {
+      "titulo": "States as types",
+      "texto": "One type per state: the disconnected socket only offers connect, which returns a connected one, and emitting without connecting can no longer be written."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Three ways to model the same socket",
+    "lenguaje": "ts",
+    "intro": "A websocket connection with connect and emit. First the problem, then the two ways of solving it.",
+    "variantes": [
+      {
+        "etiqueta": "Check at runtime",
+        "codigo": "class Socket {\n  private connected = false\n\n  connect(): void { this.connected = true }\n\n  emit(message: string): void {\n    if (!this.connected) throw new Error(\"not connected\")   // the failure only shows up at runtime\n    console.log(message)\n  }\n}",
+        "nota": "A failure that is **only discovered at runtime** and needs tests."
+      },
+      {
+        "etiqueta": "State pattern",
+        "codigo": "interface State {\n  publish(p: Post): void\n}\n\nclass Draft implements State {\n  publish(p: Post): void { p.state = new Published() }   // it knows which state it can move to\n}\n\nclass Published implements State {\n  publish(_p: Post): void { throw new Error(\"already public\") }\n}\n\nclass Post {\n  state: State = new Draft()\n  publish(): void { this.state.publish(this) }   // delegates to the current state\n}",
+        "nota": "One class per state: more **clarity** and control over transitions, at the cost of more classes. The state is still a field that is checked at runtime."
+      },
+      {
+        "etiqueta": "States as types",
+        "codigo": "class ConnectedSocket {\n  private constructor() {}\n  static from(_origin: DisconnectedSocket): ConnectedSocket { return new ConnectedSocket() }\n  emit(message: string): void { console.log(message) }\n  disconnect(): DisconnectedSocket { return new DisconnectedSocket() }\n}\n\nclass DisconnectedSocket {\n  connect(): ConnectedSocket { return ConnectedSocket.from(this) }\n}\n\nconst socket = new DisconnectedSocket()\n// socket.emit(\"hello\")            // doesn't compile: the disconnected one has no emit\nsocket.connect().emit(\"hello\")   // the only way to emit is to connect first",
+        "nota": "Emitting without connecting **can no longer be written**: the handling of that error and its tests disappear."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: the lines are this site's, not the video's. They follow the examples the source describes (the State pattern and the socket by states); the socket is deliberately simplified, with no error states or reconnection."
+  },
+  "error_tipico": {
+    "titulo": "Leaving the error for runtime",
+    "texto": "With a single object and a state field, an invalid use is only discovered at runtime and needs tests. Try it in the machine: in “When the error is detected”, switch from “At runtime” to “At compile time (types)”."
+  },
+  "cuando": {
+    "si": [
+      "The states are **many and complex**: the State pattern pays off.",
+      "You want an invalid operation to **be unwritable**: states as types.",
+      "A flow has an **order** that matters: orders, posts, connections."
+    ],
+    "no": [
+      "A **small** machine: an enum with a couple of conditions may be more readable.",
+      "States as types with many states: they create **more objects** and grow with every state."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "It also orchestrates AI",
+      "texto": "A graph orchestration is a state machine in which each node runs a model instead of traditional code: the structure imposes the order, rules out impossible states, handles errors and retries and leaves the creative part of each step to the model."
+    },
+    {
+      "titulo": "A veteran technique",
+      "texto": "Many robust interfaces are modeled this way and cloud services offer products to define flows like these. It pays to study the underlying model rather than the label of the moment."
+    }
+  ],
+  "puntos_clave": [
+    "States, transitions and the events that trigger them; what is not allowed doesn't exist",
+    "State pattern: one class per state and the object delegates to the current one, instead of cascades of if",
+    "States as types: invalid operations can't even be written and are caught at compile time",
+    "It costs more classes or objects and pays off more the more complex the transitions are",
+    "With AI, a graph of agents is a state machine in which each state runs a model"
+  ],
+  "matices": [
+    "For small machines an enum with a few conditions may be more readable; the video barely discusses that threshold.",
+    "TypeScript's types don't prevent reusing a stale reference: after `disconnect()`, the earlier connected object still has `emit`. Languages with value ownership, like Rust, can forbid it at compile time.",
+    "The criticism of State is specific to using it to detect errors with the type system; the pattern remains valid for other purposes."
+  ],
+  "video": {
+    "id": "xtaqMX0OvH0",
+    "titulo": "Ya usas estos 5 Patrones de Diseño (aunque no sepas cómo se llaman)",
+    "inicio": "06:15",
+    "segundos": 375,
+    "url": "https://www.youtube.com/watch?v=xtaqMX0OvH0&t=375s",
+    "que_cuenta": "Solves with the pattern the case of a post with draft, private and public states and links it to state machines."
+  },
+  "tambien_en": [
+    {
+      "id": "2myd3cgqe2k",
+      "titulo": "¿Qué es esto del Graph Engineering?"
+    },
+    {
+      "id": "K--Lmy8qUCQ",
+      "titulo": "Si usas TYPESCRIPT, DEBERÍAS tener MENOS TESTS"
+    }
+  ],
+  "relacionados": [
+    "tipado-estatico-y-dinamico",
+    "strategy",
+    "patrones-agenticos",
+    "patrones-de-diseno"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A state diagram of an order (pending, paid, shipped, delivered) with allowed arrows and a marker of the current state; a two-node graph, disconnected and connected, where only the connected one shows the emit button, and a variant with agents that run each node.",
+    "interaccion": "The user fires actions on the order and checks that the disallowed ones are rejected; switches between internal state checked at runtime and states as types to see when the error is detected."
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "almacenamiento-de-objetos",
+  "familia_id": "cloud-devops",
+  "orden": 3,
+  "simbolo": "Obj",
+  "titulo": "Object storage (S3) and static websites",
+  "sinonimos": [
+    "object storage",
+    "almacenamiento de objetos",
+    "S3",
+    "bucket",
+    "static website",
+    "web estática",
+    "static site",
+    "sitio estático",
+    "blob storage",
+    "origin access control",
+    "control de acceso al origen",
+    "OAC",
+    "metadata",
+    "metadatos"
+  ],
+  "resumen": "An object store keeps files of any size in containers called buckets, with practically unlimited capacity and no disks to manage. It suits videos, images, backups and static websites; it can't query by content, so it is paired with a database that points to each object. To publish a website, the bucket stays private and a CDN is the only one with read permission.",
+  "puntos_clave": [
+    "An object store gives scalable, managed space for heavy files",
+    "Metadata goes in a separate queryable database that points to the object",
+    "A static website needs no server: the browser runs it",
+    "The bucket stays private and only the CDN has read permission",
+    "Origin is where the content comes from; behavior is the rule that picks the origin by path",
+    "After deploying a new version you must invalidate the CDN cache"
+  ],
+  "matices": [
+    "The video storage architecture presented with TikTok is a design proposed by the author, not the platform's real architecture.",
+    "The terms and amounts of the free plan, and the regional bucket names option the course presents as new, should be checked in the current documentation.",
+    "This site's addition: often the server doesn't even forward the file; it hands the client a short-lived signed URL and the client uploads straight to the store.",
+    "The response time of a few milliseconds attributed to the key-value database is the author's figure and depends on design and load."
+  ],
+  "video": {
+    "id": "8OcPdAbSKMU",
+    "titulo": "La INFRAESTRUCTURA detrás de TikTok",
+    "inicio": "02:34",
+    "segundos": 154,
+    "url": "https://www.youtube.com/watch?v=8OcPdAbSKMU&t=154s",
+    "que_cuenta": "Proposes storing videos in an S3-style store and recording links and tags in a metadata database."
+  },
+  "tambien_en": [
+    {
+      "id": "aU_g_cOia1E",
+      "titulo": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)"
+    },
+    {
+      "id": "FhQfG-Q4wL4",
+      "titulo": "Yo no entendía AWS hasta ver esto"
+    }
+  ],
+  "relacionados": [
+    "cdn",
+    "iam-y-minimo-privilegio",
+    "serverless",
+    "tipos-de-bases-de-datos",
+    "nube-regiones-y-responsabilidad-compartida"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A simplified world map with a bucket at one point, CDN nodes spread around and users on several continents; an arrow traces each request's route. On one side, a service sends a video to the store while a card with links and tags is saved in a different database.",
+    "interaccion": "The user requests the same file from different continents and sees that the first request reaches the origin and later ones are served from the nearby node; opens the bucket to the public and sees how it bypasses the CDN, and closes access to see that only the distribution gets in."
+  },
+  "idea": "An object store keeps files of any size in buckets the provider manages; it can't search by content, and for a website the bucket stays private behind a CDN.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "An immense disk someone else manages",
+        "texto": "A heavy file shouldn't live on your server's disk or in memory. The store is like an **immense disk** whose capacity and availability the provider manages: you just drop files in and ask for them over the network.",
+        "icono": "datos"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "You upload the file",
+      "texto": "Videos, images, documents, backups or exported data. The service that receives the upload just **forwards** the file to the store."
+    },
+    {
+      "titulo": "Key, bucket and network",
+      "texto": "Each object is a file with its **key**, grouped in a **bucket** and requested over the network. Folders are only a convention in the key's name."
+    },
+    {
+      "titulo": "The record lives elsewhere",
+      "texto": "The store can't answer questions about the content. Each upload leaves, in a **metadata database** (key-value or document), a record with links to the versions and the tags."
+    },
+    {
+      "titulo": "The record is a pointer",
+      "texto": "The file is in the store and the database only knows where. Each tool does what it does best and each part scales on its own."
+    },
+    {
+      "titulo": "A static site, no server",
+      "texto": "If the HTML, CSS and JavaScript are already built, the visitor's browser runs them. You only need somewhere to leave the files: you pay for space and data transferred, not for CPU hours."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Publishing a website: two ways to open the bucket",
+    "intro": "Both buckets serve the same site. What changes is who can read them and what it costs you.",
+    "columnas": [
+      "Public bucket",
+      "Private bucket + CDN"
+    ],
+    "filas": [
+      {
+        "criterio": "Who reads",
+        "valores": [
+          "Anyone can read its objects, bypassing the CDN",
+          "Only the CDN, which has an identity and a bucket policy saying only that identity gets in"
+        ]
+      },
+      {
+        "criterio": "Latency and traffic",
+        "valores": [
+          "Every visit travels all the way to the origin",
+          "The first visit from a region travels to the origin; the following ones come from the nearby copy, with less latency and less outgoing traffic from the bucket"
+        ]
+      },
+      {
+        "criterio": "The bill",
+        "valores": [
+          "Data going out is charged: an attacker can drive it up",
+          "The CDN answers with its copies and the bucket serves far less"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Opening the bucket to the public so the site shows up",
+    "texto": "It's the classic tutorial mistake. Anyone can read the objects directly and, since outgoing data is charged, an attacker can **inflate your bill**. Block public access and put a CDN in front. Try it in the machine: switch “Bucket access” to Public."
+  },
+  "cuando": {
+    "si": [
+      "Videos, images, documents, backups or exported data.",
+      "A built **static website**: no server of your own, pay for what you use.",
+      "Heavy files that shouldn't take up the server's disk or memory."
+    ],
+    "no": [
+      "Querying or recommending **by content**: that takes a metadata database.",
+      "Leaving the bucket **open to the public** to publish a website."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "The CDN: origins and behaviors",
+      "texto": "The distribution defines **origins**, where the content comes from, and **behaviors**, rules that split each path among them: the API to a backend and the rest to the bucket."
+    },
+    {
+      "titulo": "When you upload a new version, invalidate the cache",
+      "texto": "The CDN keeps copies on nodes spread around the world, and old copies keep being served until they expire. When you deploy, you have to **invalidate the cache**, or publish files with a hash in their name so each version is a new file."
+    },
+    {
+      "titulo": "Mixing stores is normal",
+      "texto": "A relational database for payments, a faster one for sessions and an object store for files is not a flaw: it's normal practice."
+    }
+  ]
+}

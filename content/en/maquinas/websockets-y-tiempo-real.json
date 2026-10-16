@@ -1,0 +1,170 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A client and a server. With polling the client asks every few seconds and mostly gets “nothing new”, and a notice can take up to one interval to arrive. With WebSocket a permanent connection is opened and the server pushes the notice the moment it exists.",
+    "resolucion": "Polling spends requests to find out late; an open connection notifies instantly. In return you must keep connections alive and know which server each user is on.",
+    "controles": [
+      {
+        "id": "modo",
+        "etiqueta": "How the client finds out",
+        "opciones": [
+          {
+            "id": "sondeo",
+            "etiqueta": "Polling"
+          },
+          {
+            "id": "ws",
+            "etiqueta": "WebSocket",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "cliente",
+                  "sub": "open connection"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cliente",
+                  "a": "servidor",
+                  "tipo": "doble"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The client asks to upgrade the HTTP connection to WebSocket. It is a single handshake.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "servidor",
+                      "etiqueta": "upgrade"
+                    }
+                  ],
+                  "sub": {
+                    "servidor": "101: connection open"
+                  }
+                },
+                {
+                  "texto": "The connection stays open both ways. Nothing more has to be asked.",
+                  "activos": [
+                    "cliente",
+                    "servidor"
+                  ]
+                },
+                {
+                  "texto": "A new message reaches the server.",
+                  "activos": [
+                    "servidor"
+                  ],
+                  "sub": {
+                    "servidor": "new message"
+                  }
+                },
+                {
+                  "texto": "The server pushes it at once over the same connection, unasked.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "cliente",
+                      "etiqueta": "message"
+                    }
+                  ],
+                  "sub": {
+                    "cliente": "receives it at once"
+                  }
+                },
+                {
+                  "texto": "Two requests in total for the same result, with no delay. The cost is keeping the connection alive.",
+                  "activos": [
+                    "cliente"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 14,
+        "y": 50,
+        "etiqueta": "Client",
+        "sub": "asks every 5 s",
+        "rol": "acento"
+      },
+      {
+        "id": "servidor",
+        "x": 80,
+        "y": 50,
+        "etiqueta": "Server",
+        "sub": "nothing new"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "servidor"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The client asks: “anything new?”.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "servidor",
+            "etiqueta": "anything new?"
+          }
+        ]
+      },
+      {
+        "texto": "The server has nothing. An almost empty answer, but the request has already been spent.",
+        "mensajes": [
+          {
+            "de": "servidor",
+            "a": "cliente",
+            "etiqueta": "nothing"
+          }
+        ]
+      },
+      {
+        "texto": "A new message reaches the server just after the question.",
+        "activos": [
+          "servidor"
+        ],
+        "sub": {
+          "servidor": "new message"
+        }
+      },
+      {
+        "texto": "The server cannot notify: it has to wait for the next question, up to 5 seconds later.",
+        "activos": [
+          "cliente"
+        ],
+        "estados": {
+          "servidor": "atenuado"
+        }
+      },
+      {
+        "texto": "It finally asks and finds out. Many empty requests and a delay of up to one interval.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "servidor",
+            "etiqueta": "anything new?"
+          },
+          {
+            "de": "servidor",
+            "a": "cliente",
+            "etiqueta": "message"
+          }
+        ],
+        "sub": {
+          "cliente": "finds out late"
+        }
+      }
+    ]
+  }
+}

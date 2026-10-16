@@ -1,0 +1,42 @@
+{
+  "name": "se",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "86 conceptos de ingeniería de software, explicados paso a paso y con máquinas que se tocan.",
+  "scripts": {
+    "alineacion": "node scripts/check-alineacion.mjs",
+    "auditar": "node scripts/auditar.mjs",
+    "build": "npm run validar && tsc --noEmit && vite build",
+    "capturar": "node scripts/capturar-sitio.mjs",
+    "dev": "vite",
+    "metricas": "node scripts/metricas-respaldo.mjs",
+    "modelo": "node scripts/optimizar-modelo.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "validar": "node scripts/componer-conceptos.mjs --todos && node scripts/componer-indices.mjs && node scripts/validar-maquinas.mjs --todos && node scripts/validar-contenido.mjs --completo && node scripts/validar-cobertura.mjs && node scripts/validar-codigo.mjs && node scripts/validar-enlaces.mjs && node scripts/check-contraste.mjs && node scripts/check-idiomas.mjs",
+    "validar:contenido": "node scripts/validar-contenido.mjs",
+    "validar:cobertura": "node scripts/validar-cobertura.mjs",
+    "validar:codigo": "node scripts/validar-codigo.mjs",
+    "validar:contraste": "node scripts/check-contraste.mjs",
+    "validar:maquinas": "node scripts/validar-maquinas.mjs",
+    "validar:maquinas:todas": "node scripts/validar-maquinas.mjs --todos",
+    "validar:idiomas": "node scripts/check-idiomas.mjs",
+    "componer": "node scripts/componer-conceptos.mjs",
+    "verificar": "npm run build"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^3.10.1",
+    "@gltf-transform/extensions": "^3.10.1",
+    "@gltf-transform/functions": "^3.10.1",
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.171.0",
+    "meshoptimizer": "^0.20.0",
+    "playwright": "1.62.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.3"
+  },
+  "dependencies": {
+    "three": "^0.171.0"
+  }
+}

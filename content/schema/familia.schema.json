@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Familia",
+  "description": "Un bloque de la Tabla: un conjunto de conceptos que se estudian juntos. Da el color y el orden.",
+  "type": "object",
+  "required": ["id", "nombre", "orden", "descripcion", "color_acento"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "nombre": { "type": "string" },
+    "descripcion": { "type": "string", "minLength": 40 },
+    "orden": { "type": "integer", "minimum": 1 },
+    "color_acento": {
+      "type": "object",
+      "description": "Un acento por tema, decididos aparte: scripts/check-contraste.mjs exige AA a los dos.",
+      "required": ["claro", "oscuro"],
+      "additionalProperties": false,
+      "properties": {
+        "claro": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "oscuro": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    }
+  }
+}

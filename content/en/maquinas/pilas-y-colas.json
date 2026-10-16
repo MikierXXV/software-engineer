@@ -1,0 +1,93 @@
+{
+  "mecanica": "pila-cola-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Two structures holding the same numbers. On the left, a stack of plates you can only enter and leave by the top; on the right, a cinema queue where you join at the back and are served at the front. Tapping the entry number puts it into both at once; tapping the top plate or the button takes one out of each, and below you can read the order they come out in: reversed in the stack, the same as the entry order in the queue. In challenge mode you have to guess which plate comes out. Two more views walk a graph using a stack or a queue as the frontier and show the visiting order.",
+    "resolucion": "The stack returns the last thing that went in (LIFO) and the queue the first (FIFO). That restriction is what guarantees an order: the stack serves depth-first traversal and the queue breadth-first.",
+    "maximo": { "ancho": 6, "estrecho": 5 },
+    "grafo": {
+      "inicio": "A",
+      "aristas": [["A", "B"], ["A", "C"], ["B", "D"], ["B", "E"], ["C", "E"], ["C", "F"], ["E", "G"]],
+      "posiciones": {
+        "ancha": { "A": [190, 40], "B": [100, 120], "C": [280, 120], "D": [50, 200], "E": [190, 200], "F": [330, 200], "G": [190, 266] },
+        "estrecha": { "A": [180, 30], "B": [96, 88], "C": [264, 88], "D": [46, 146], "E": [180, 146], "F": [314, 146], "G": [180, 204] }
+      }
+    },
+    "guiones": {
+      "platos": [
+        { "accion": "intro" },
+        { "accion": "meter" },
+        { "accion": "meter" },
+        { "accion": "meter" },
+        { "accion": "sacar" },
+        { "accion": "sacar" },
+        { "accion": "meter" },
+        { "accion": "sacar" }
+      ],
+      "grafo": [
+        { "accion": "empezar", "arg": "A" },
+        { "accion": "visitar" },
+        { "accion": "visitar" },
+        { "accion": "visitar" },
+        { "accion": "visitar" },
+        { "accion": "visitar" },
+        { "accion": "visitar" },
+        { "accion": "visitar" }
+      ]
+    },
+    "rotulos": {
+      "pv_ctl_vista": "What to try",
+      "pv_op_platos": "Plates and queue",
+      "pv_op_pila": "Graph with a stack",
+      "pv_op_cola": "Graph with a queue",
+      "pv_btn_meter": "Add the next one",
+      "pv_btn_sacar": "Take one out of each",
+      "pv_btn_reto": "Challenge: guess what comes out",
+      "pv_btn_visitar": "Visit the next one",
+      "pv_titulo_pila": "Stack (LIFO)",
+      "pv_titulo_cola": "Queue (FIFO)",
+      "pv_taquilla": "ticket booth",
+      "pv_siguiente": "next",
+      "pv_cima": "← top",
+      "pv_frente": "front",
+      "pv_final": "back",
+      "pv_salen": "Out:",
+      "pv_ninguna": "—",
+      "pv_aria_entrada": "Put the next number into the stack and the queue",
+      "pv_aria_plato": "Plate {v}",
+      "pv_aria_plato_cima": "Plate {v}, on top. Press to take it out",
+      "pv_aria_plato_reto": "Plate {v}. Press if you think it's the one that comes out",
+      "pv_aria_nodo": "Node {id}. Press to start the traversal from here",
+      "pv_intro": "The stack and the queue are empty. Tap the number above to **put it into both** at once. Then take one out: in what order do they come out?",
+      "pv_mete": "Puts **{v}** into both: in the stack it sits on **top**; in the queue, at the **back**.",
+      "pv_llena": "Both are full ({max} items): there's no room for **{v}**. Take one out.",
+      "pv_vacias": "Nothing to take out: both are empty. Add something.",
+      "pv_saca": "Takes one out of each: the stack returns **{p}** (the last in) and the queue **{c}** (the first in).",
+      "pv_resumen": " Stack: {a}. Queue: {b}.",
+      "pv_reto_on": "**Challenge** mode: when you take one out, you'll have to tap the plate you think will leave the stack.",
+      "pv_reto_off": "Challenge mode off.",
+      "pv_reto_pregunta": "**Challenge:** which number will leave the **stack**? Tap it.",
+      "pv_reto_ok": "**That's it!** A stack only opens at the top.",
+      "pv_reto_fallo": "**No: {v} comes out.** Things leave only from the top; the last one in comes out first.",
+      "pv_front_pila": "Frontier: stack",
+      "pv_front_cola": "Frontier: queue",
+      "pv_regla_pila": "the last one in comes out",
+      "pv_regla_cola": "the first one in comes out",
+      "pv_vacia": "empty frontier",
+      "pv_sin_empezar": "not started",
+      "pv_bandeja_pila": "in and out at the top →",
+      "pv_bandeja_cola": "in →",
+      "pv_sale": "← out",
+      "pv_orden_visita": "Visiting order:",
+      "pv_g_intro": "We start at **{id}**: it's the only thing on the frontier. Press “Visit the next one” and see which structure decides the order.",
+      "pv_g_sale": "**{id}** comes out of the {de}.",
+      "pv_g_de_pila": "top of the stack (the last one in)",
+      "pv_g_de_cola": "front of the queue (the first one in)",
+      "pv_g_entran": "Its unvisited neighbors go in: {lista}.",
+      "pv_g_sin_vecinos": "It has no unvisited neighbors.",
+      "pv_g_y": " and ",
+      "pv_g_fin_pila": "**Depth-first** traversal finished: {orden}. It followed each path to the bottom before turning back.",
+      "pv_g_fin_cola": "**Breadth-first** traversal finished: {orden}. It visited level by level."
+    }
+  }
+}

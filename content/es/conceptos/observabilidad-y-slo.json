@@ -1,0 +1,171 @@
+{
+  "id": "observabilidad-y-slo",
+  "familia_id": "cloud-devops",
+  "orden": 10,
+  "simbolo": "SLO",
+  "titulo": "Observabilidad y disponibilidad (SLI, SLO, SLA)",
+  "sinonimos": [
+    "observabilidad",
+    "observability",
+    "monitoreo",
+    "monitorización",
+    "logs",
+    "métricas",
+    "trazas",
+    "tracing",
+    "tres pilares",
+    "SLI",
+    "SLO",
+    "SLA",
+    "disponibilidad",
+    "nueves",
+    "alarmas",
+    "OpenTelemetry",
+    "CloudWatch",
+    "Prometheus",
+    "Grafana"
+  ],
+  "resumen": "La observabilidad es poder hacer preguntas nuevas a un sistema cuando ocurre algo imprevisto; el monitoreo cubre las preguntas previstas con paneles. Se apoya en registros estructurados, métricas y trazas con identificador de petición. La disponibilidad se mide en nueves, y SLI, SLO y SLA separan lo que se mide, el objetivo interno y la promesa contractual.",
+  "idea": "El monitoreo responde a lo previsto; la observabilidad te deja preguntar lo nuevo cuando algo imprevisto falla. SLI, SLO y SLA separan lo que mides, tu objetivo y tu promesa.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El cuadro de mandos y el diagnóstico",
+        "texto": "El cuadro de mandos del coche responde a lo previsto: temperatura, combustible. Cuando falla algo raro, necesitas conectar un diagnóstico y **preguntar lo que nadie previó**. Eso es observabilidad.",
+        "icono": "lupa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Monitoreo: lo que ya sabes preguntar",
+      "texto": "Si importa el consumo de procesador, preparas un panel y lo consultas. Pero un incidente real trae preguntas imprevistas, como por qué un grupo de usuarios de cierto país ve muchos errores. Para eso no hay panel."
+    },
+    {
+      "titulo": "Observabilidad: preguntar lo nuevo",
+      "texto": "Es poder interrogar al sistema sin haberlo previsto. Con muchas piezas que fallan por separado se da por hecho que habrá errores, y se agradece sobre todo en una guardia de madrugada."
+    },
+    {
+      "titulo": "Tres señales que se complementan",
+      "texto": "Los **registros** sirven para investigar después, las **métricas** para vigilar y las **trazas** para seguir un caso de principio a fin."
+    },
+    {
+      "titulo": "La disponibilidad se cuenta en nueves",
+      "texto": "Es un porcentaje de tiempo en marcha. Junto con la latencia permite decidir medidas como reintentar peticiones o usar cortacircuitos que impidan que un fallo se propague."
+    },
+    {
+      "titulo": "SLI, SLO y SLA",
+      "texto": "El **SLI** es el indicador que se mide; el **SLO**, el objetivo interno sobre él; el **SLA**, la promesa contractual al cliente, con compensaciones si se incumple."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Registros, métricas y trazas",
+    "intro": "Tres señales complementarias. En la máquina, las métricas avisan de que algo va mal, la traza localiza el servicio lento y los registros explican la causa.",
+    "columnas": [
+      "Registros",
+      "Métricas",
+      "Trazas"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué son",
+        "valores": [
+          "Sucesos concretos, tratados como eventos que se consultarán después",
+          "Números sobre lo que importa, como peticiones por segundo o la latencia a lo largo de tres días",
+          "Un identificador único asignado a la petición y propagado por cada servicio y mensaje"
+        ]
+      },
+      {
+        "criterio": "Sirven para",
+        "valores": [
+          "Investigar después",
+          "Vigilar: dan una vista rápida de la tendencia y se cruzan con los registros",
+          "Reconstruir todo el recorrido de una petición y localizar el cuello de botella"
+        ]
+      },
+      {
+        "criterio": "Buena práctica",
+        "valores": [
+          "Registro canónico: una línea estructurada por petición, por ejemplo en JSON, con la consulta, el usuario, la fecha y la duración",
+          "Sobre cualquier métrica se define una alarma que avisa al superar un umbral",
+          "Útiles cuando una acción atraviesa un servidor, una cola y otro proceso"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Perseguir un nueve más como si fuera solo técnica",
+    "texto": "Pasar al siguiente nueve suele exigir rediseñar, replicar en varios sitios y gastar mucho más: deja de ser técnica y se vuelve una **decisión de negocio**. Pruébalo en la máquina: cambia «Objetivo de disponibilidad (SLO)» entre 99,9 % y 99,99 %."
+  },
+  "cuando": {
+    "si": [
+      "Un sistema con **muchas piezas** que pueden fallar por separado.",
+      "Una acción que atraviesa un servidor, una cola y otro proceso: **sigue su traza**.",
+      "Prometer menos de lo que te exiges: aspirar a **cuatro nueves** y prometer tres da margen antes de fallar al cliente."
+    ],
+    "no": [
+      "Separar monitoreo y observabilidad es una forma **pedagógica**: los límites son difusos.",
+      "Tener las tres señales **no basta** para tener observabilidad.",
+      "Los SLA reales definen cómo se mide y qué se excluye."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Cuánta caída permite cada nueve",
+      "texto": "Un 99 % permite unos 3,65 días de caída al año, un 99,9 % unas 8,7 horas y un 99,99 % unos 52 minutos. Son cifras anuales y aproximadas: medido por mes, un 99,9 % deja unos 43 minutos."
+    },
+    {
+      "titulo": "Herramientas",
+      "texto": "OpenTelemetry para instrumentar, Prometheus para recoger métricas, Grafana para paneles, o los servicios de cada nube. El coste de CloudWatch o del almacenamiento de registros depende del volumen."
+    },
+    {
+      "titulo": "En un proveedor cloud",
+      "texto": "En los servicios gestionados la herramienta de registros ya viene activa: cada función escribe en un grupo de registros que reúne a todas sus réplicas, se busca un texto en todos a la vez y se publican métricas por defecto, como invocaciones, duración o errores. Un registro con un formato concreto puede convertirse en métrica propia."
+    }
+  ],
+  "puntos_clave": [
+    "Monitoreo: preguntas conocidas con paneles preparados; observabilidad: poder hacer preguntas no previstas",
+    "Registros estructurados, idealmente una línea por petición con usuario y contexto",
+    "Las métricas muestran tendencias; las trazas siguen una petición entre servicios con un identificador único",
+    "Cada nueve de disponibilidad reduce mucho la caída permitida y cuesta mucho más",
+    "SLI es lo que se mide, SLO el objetivo interno y SLA la promesa al cliente",
+    "Una alarma se define sobre una métrica y avisa al superar un umbral"
+  ],
+  "matices": [
+    "El término viene de la teoría de control (Kálmán, 1960): un sistema es observable si su estado interno se puede deducir de sus salidas. La separación con el monitoreo es pedagógica y no todos los autores la comparten.",
+    "Los SLA reales definen cómo se mide y qué se excluye, como los mantenimientos programados; el vídeo no lo trata, ni el coste de guardar registros, que depende del volumen."
+  ],
+  "video": {
+    "id": "UTNbLoZCOgM",
+    "titulo": "Todo lo que necesitas saber de DevOps en 20 minutos",
+    "inicio": "08:48",
+    "segundos": 528,
+    "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM&t=528s",
+    "que_cuenta": "Distingue monitoreo y observabilidad con ejemplos, desarrolla los tres pilares y enumera herramientas."
+  },
+  "tambien_en": [
+    {
+      "id": "2nEiIG-xca4",
+      "titulo": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos"
+    },
+    {
+      "id": "aU_g_cOia1E",
+      "titulo": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)"
+    }
+  ],
+  "relacionados": [
+    "circuit-breaker-y-fallos-en-cascada",
+    "devops-y-ci-cd",
+    "feature-flags",
+    "teorema-cap",
+    "nube-regiones-y-responsabilidad-compartida"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una petición que atraviesa cuatro servicios como línea de tiempo, con debajo un panel de registros y una gráfica de latencia; al lado, un panel de gráficas fijas frente a un buscador de eventos con filtros libres. Un calendario anual muestra la caída permitida según el número de nueves, junto a tres capas: indicador medido, objetivo interno y promesa contractual.",
+    "interaccion": "El usuario filtra los registros por país o usuario para responder una pregunta que ningún panel anticipaba; sigue una traza hasta el servicio lento; sube de dos a cuatro nueves y ve cuánto se acorta la caída permitida y cómo crece el coste."
+  }
+}

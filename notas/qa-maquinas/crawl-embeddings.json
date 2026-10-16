@@ -1,0 +1,127 @@
+{
+ "es-claro-1440": {
+  "errs": [
+   "[.WebGL-0xee4011b7000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "[.WebGL-0xee4011b7000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "[.WebGL-0xee4011b7000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "[.WebGL-0xee4011b7000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "pasos": [],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Euclídea",
+    "Manhattan",
+    "Coseno",
+    "Opciones siguientes",
+    "Opciones anteriores",
+    "¿cómo preparo una pasta rápida?",
+    "quiero empezar a correr",
+    "mi programa se cierra con un error",
+    "aprender guitarra con una app",
+    "Opciones siguientes",
+    "Ver en 2D"
+   ],
+   "medidores": [],
+   "lienzoAria": null,
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "",
+   "total": 0
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "Euclidean",
+    "Manhattan",
+    "Cosine",
+    "Next options",
+    "Previous options",
+    "how do I make a quick pasta?",
+    "I want to start running",
+    "my program crashes with an error",
+    "learn guitar with an app",
+    "Next options",
+    "View in 2D"
+   ],
+   "medidores": [],
+   "lienzoAria": null,
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "",
+   "total": 0
+  },
+  "medInicial": []
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Euclídea",
+    "Manhattan",
+    "Coseno",
+    "Opciones siguientes",
+    "Opciones anteriores",
+    "¿cómo preparo una pasta rápida?",
+    "quiero empezar a correr",
+    "mi programa se cierra con un error",
+    "aprender guitarra con una app",
+    "Opciones siguientes",
+    "Ver en 2D"
+   ],
+   "medidores": [],
+   "lienzoAria": null,
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "",
+   "total": 0
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "Euclidean",
+    "Manhattan",
+    "Cosine",
+    "Next options",
+    "Previous options",
+    "how do I make a quick pasta?",
+    "I want to start running",
+    "my program crashes with an error",
+    "learn guitar with an app",
+    "Next options",
+    "View in 2D"
+   ],
+   "medidores": [],
+   "lienzoAria": null,
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "",
+   "total": 0
+  },
+  "medInicial": []
+ }
+}

@@ -1,0 +1,281 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Users reach a flag that splits traffic between the old and the new version, with an error panel beside the new one. The flag is raised in stages —1 %, 10 %, 50 %, 100 %— while watching errors. If the new version works, the launch is completed; if it fails, the flag is switched off without deploying again and everyone returns to the old one.",
+    "resolucion": "A feature flag separates deploying from releasing: new code can sit in production unseen, be exposed gradually and be switched off instantly; the cost is not forgetting to remove flags.",
+    "controles": [
+      {
+        "id": "nueva",
+        "etiqueta": "The new version",
+        "opciones": [
+          {
+            "id": "bien",
+            "etiqueta": "Works"
+          },
+          {
+            "id": "mal",
+            "etiqueta": "Has a fault",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "The new code is already deployed to production, but the flag is off: everyone still sees the old version.",
+                  "activos": [
+                    "bandera"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "usuarios",
+                      "a": "bandera",
+                      "etiqueta": "everyone"
+                    },
+                    {
+                      "de": "bandera",
+                      "a": "vieja",
+                      "etiqueta": "100 %"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Deploying and releasing are different things. The flag is switched on for 1 % of users: the canary.",
+                  "sub": {
+                    "bandera": "new: 1 %"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "bandera",
+                      "a": "nueva",
+                      "etiqueta": "1 %"
+                    },
+                    {
+                      "de": "bandera",
+                      "a": "vieja",
+                      "etiqueta": "99 %"
+                    }
+                  ]
+                },
+                {
+                  "texto": "It goes up to 10 % and the error panel is watched at every stage.",
+                  "sub": {
+                    "bandera": "new: 10 %"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "bandera",
+                      "a": "nueva",
+                      "etiqueta": "10 %"
+                    },
+                    {
+                      "de": "bandera",
+                      "a": "vieja",
+                      "etiqueta": "90 %"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The error panel shows a spike right on the new version. It is caught while it affects only some users.",
+                  "estados": {
+                    "errores": "error",
+                    "nueva": "error"
+                  },
+                  "sub": {
+                    "errores": "spike ✗"
+                  }
+                },
+                {
+                  "texto": "The flag is switched off. Nothing needs deploying: the configuration changes and everyone goes back to the old version.",
+                  "sub": {
+                    "bandera": "new: 0 %"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "bandera",
+                      "a": "vieja",
+                      "etiqueta": "100 %"
+                    }
+                  ],
+                  "estados": {
+                    "nueva": "atenuado",
+                    "errores": "atenuado"
+                  }
+                },
+                {
+                  "texto": "The fault is fixed calmly, without production pressure, and the rollout starts again at 1 %.",
+                  "activos": [
+                    "bandera"
+                  ],
+                  "estados": {
+                    "nueva": "atenuado",
+                    "errores": "atenuado"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "usuarios",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Users"
+      },
+      {
+        "id": "bandera",
+        "x": 42,
+        "y": 50,
+        "etiqueta": "Flag",
+        "sub": "new: 0 %",
+        "rol": "acento"
+      },
+      {
+        "id": "vieja",
+        "x": 86,
+        "y": 20,
+        "etiqueta": "Old version"
+      },
+      {
+        "id": "nueva",
+        "x": 86,
+        "y": 80,
+        "etiqueta": "New version"
+      },
+      {
+        "id": "errores",
+        "x": 42,
+        "y": 88,
+        "etiqueta": "Errors",
+        "tipo": "cilindro",
+        "sub": "no data"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "usuarios",
+        "a": "bandera"
+      },
+      {
+        "de": "bandera",
+        "a": "vieja"
+      },
+      {
+        "de": "bandera",
+        "a": "nueva"
+      },
+      {
+        "de": "nueva",
+        "a": "errores",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The new code is already deployed to production, but the flag is off: everyone still sees the old version.",
+        "activos": [
+          "bandera"
+        ],
+        "mensajes": [
+          {
+            "de": "usuarios",
+            "a": "bandera",
+            "etiqueta": "everyone"
+          },
+          {
+            "de": "bandera",
+            "a": "vieja",
+            "etiqueta": "100 %"
+          }
+        ]
+      },
+      {
+        "texto": "Deploying and releasing are different things. The flag is switched on for 1 % of users: the canary.",
+        "sub": {
+          "bandera": "new: 1 %"
+        },
+        "mensajes": [
+          {
+            "de": "bandera",
+            "a": "nueva",
+            "etiqueta": "1 %"
+          },
+          {
+            "de": "bandera",
+            "a": "vieja",
+            "etiqueta": "99 %"
+          }
+        ]
+      },
+      {
+        "texto": "It goes up to 10 % and the error panel is watched at every stage.",
+        "sub": {
+          "bandera": "new: 10 %"
+        },
+        "mensajes": [
+          {
+            "de": "bandera",
+            "a": "nueva",
+            "etiqueta": "10 %"
+          },
+          {
+            "de": "bandera",
+            "a": "vieja",
+            "etiqueta": "90 %"
+          }
+        ]
+      },
+      {
+        "texto": "Errors stay flat: the new version behaves. It goes up to 50 %.",
+        "sub": {
+          "bandera": "new: 50 %",
+          "errores": "steady"
+        },
+        "estados": {
+          "errores": "ok"
+        },
+        "mensajes": [
+          {
+            "de": "bandera",
+            "a": "nueva",
+            "etiqueta": "50 %"
+          },
+          {
+            "de": "bandera",
+            "a": "vieja",
+            "etiqueta": "50 %"
+          }
+        ]
+      },
+      {
+        "texto": "At 100 %, the feature is launched for everyone without one more deploy.",
+        "sub": {
+          "bandera": "new: 100 %"
+        },
+        "mensajes": [
+          {
+            "de": "bandera",
+            "a": "nueva",
+            "etiqueta": "100 %"
+          }
+        ],
+        "estados": {
+          "vieja": "atenuado"
+        }
+      },
+      {
+        "texto": "A finished flag has to be removed: if they pile up, the code fills with paths nobody takes any more.",
+        "activos": [
+          "bandera"
+        ],
+        "estados": {
+          "vieja": "atenuado"
+        },
+        "sub": {
+          "bandera": "remove from code"
+        }
+      }
+    ]
+  }
+}

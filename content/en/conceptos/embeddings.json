@@ -1,0 +1,174 @@
+{
+  "id": "embeddings",
+  "familia_id": "ia-agentes",
+  "orden": 4,
+  "simbolo": "Emb",
+  "titulo": "Embeddings and vector search",
+  "sinonimos": [
+    "embedding",
+    "vector",
+    "vector search",
+    "búsqueda vectorial",
+    "semantic search",
+    "búsqueda semántica",
+    "pgvector",
+    "cosine distance",
+    "distancia coseno",
+    "cosine similarity",
+    "similarity",
+    "similitud"
+  ],
+  "resumen": "An embedding turns a text into a vector of numbers that places it in a space where similar things end up close together. Searching by meaning is measuring distances, and the chosen metric (Euclidean, Manhattan or cosine) decides what counts as similar.",
+  "idea": "An embedding turns a text into a vector that places it in a space where similar things sit close together; searching by meaning is measuring distances.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A map of meanings",
+        "texto": "Imagine a map: texts about **databases** gather in one area and those about **serverless functions** in another. Searching is looking at what is nearby.",
+        "icono": "mapa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "From text to numbers",
+      "texto": "To compare meanings you have to go from words to numbers. An embedding model, trained for that, returns a vector with hundreds or thousands of components."
+    },
+    {
+      "titulo": "Similar things end up close",
+      "texto": "A good model puts texts with similar meaning close together even if they share no words: “car” and “automobile” end up near each other. Each model builds **its own space**."
+    },
+    {
+      "titulo": "The question, with the same model",
+      "texto": "To search, the question is turned into a vector with the same model as the documents."
+    },
+    {
+      "titulo": "Ask for the nearest",
+      "texto": "The documents closest to the question are returned: the top k, often with a distance threshold to drop those that are far away."
+    },
+    {
+      "titulo": "The metric decides what “close” is",
+      "texto": "Euclidean, Manhattan or cosine: changing the metric can alter the order of the results."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Three ways to measure “close”",
+    "intro": "None is universally better: test with real questions.",
+    "columnas": [
+      "Euclidean",
+      "Manhattan",
+      "Cosine"
+    ],
+    "filas": [
+      {
+        "criterio": "What it measures",
+        "valores": [
+          "The straight line between two points",
+          "The sum of the differences axis by axis",
+          "The direction of the vectors, not their separation"
+        ]
+      },
+      {
+        "criterio": "Picture",
+        "valores": [
+          "Going in a straight line",
+          "Walking a street grid",
+          "The angle between two arrows"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Mixing embedding models",
+    "texto": "Each model builds its own space: even with the same number of dimensions, vectors from different models are **not comparable**. The question and the documents must go through the same model."
+  },
+  "cuando": {
+    "si": [
+      "You want to search by **meaning**, not by exact words.",
+      "You already use PostgreSQL: **pgvector** adds vectors without a new database.",
+      "You need to know which documents to **reindex** when they change: a hash of the content detects it."
+    ],
+    "no": [
+      "Changing the metric can **reorder** the results.",
+      "The two-dimensional plane is only an illustration: real embeddings have hundreds or thousands of dimensions."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "pgvector in PostgreSQL",
+      "texto": "The extension adds a vector-type column, with the model's dimension, and distance operators used in a normal SQL query: ordering by closeness and limiting by threshold and number of results. Each vector sits next to its document's identifier."
+    },
+    {
+      "titulo": "How cosine is computed",
+      "texto": "The similarity is the dot product divided by the lengths of the vectors; the distance is one minus that value. It is the most used metric with text."
+    },
+    {
+      "titulo": "Keeping it up to date",
+      "texto": "A hash of the content is stored and a periodic process regenerates, in batches, the embeddings of the documents that changed."
+    }
+  ],
+  "puntos_clave": [
+    "An embedding is a vector that represents the meaning of a text",
+    "Texts with similar meaning end up close; question and documents must use the same model",
+    "Euclidean, Manhattan and cosine measure closeness in different ways and can reorder the results",
+    "pgvector provides vector columns and distance operators inside PostgreSQL",
+    "A content hash detects which documents need reindexing"
+  ],
+  "matices": [
+    "Many models return normalized vectors, of length 1; with them, Euclidean and cosine distance rank results the same way, and the choice of metric matters less than it seems.",
+    "The video describes a specific implementation on AWS; the intervals and batch sizes are the author's decisions, not standards."
+  ],
+  "video": {
+    "id": "lBimeKh88OU",
+    "titulo": "Dame 30 Minutos y te enseño a implementar un RAG con Embeddings",
+    "inicio": "03:35",
+    "segundos": 215,
+    "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=215s",
+    "que_cuenta": "Presents the idea of placing documents in a multi-dimensional space and which pieces are needed to build it.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Fundamentos de RAG y limitaciones de IA"
+      },
+      {
+        "inicio": 215,
+        "titulo": "Conceptos de Embeddings y Vectores"
+      },
+      {
+        "inicio": 387,
+        "titulo": "Matemáticas de la Distancia (L1, L2 y Coseno)"
+      },
+      {
+        "inicio": 623,
+        "titulo": "Implementación Técnica con PG Vector"
+      },
+      {
+        "inicio": 923,
+        "titulo": "Automatización del Indexado con AWS Lambda"
+      },
+      {
+        "inicio": 1311,
+        "titulo": "Estrategias de Chunking y Contexto"
+      },
+      {
+        "inicio": 1551,
+        "titulo": "Evaluación y Mejora Continua del Sistema"
+      }
+    ]
+  },
+  "relacionados": [
+    "rag",
+    "llm-y-tokens",
+    "atencion-y-transformers",
+    "indices-de-base-de-datos"
+  ],
+  "maquina": {
+    "tecnica": "3d",
+    "idea": "A space of document points grouped by topic and a query point with a sphere of adjustable radius. You can rotate the space, switch to 2D and change the metric to see which documents come in and in what order.",
+    "interaccion": "The user types a query or drags it, adjusts the radius, switches between Euclidean, Manhattan and cosine and sees how the ranking changes; rotates the view to discover that two points close in 2D can be far apart.",
+    "justificacion_3d": "In a flat projection two points can look like neighbors and be far apart, and cosine measures angle and not distance: rotating the space shows that deception, which 2D hides."
+  }
+}

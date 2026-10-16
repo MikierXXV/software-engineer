@@ -1,0 +1,243 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Una pila de abajo arriba: el anfitrión, un hipervisor o motor de contenedores, y las aplicaciones. Con máquinas virtuales, cada aplicación lleva debajo un sistema operativo completo y la memoria se agota enseguida. Con contenedores, las aplicaciones comparten el núcleo del anfitrión, pesan poco y arrancan en segundos, pero el aislamiento es más débil.",
+    "resolucion": "Un contenedor empaqueta la aplicación con sus dependencias y comparte el núcleo del anfitrión; una máquina virtual lleva un sistema entero, y por eso pesa más pero aísla mejor.",
+    "controles": [
+      {
+        "id": "modelo",
+        "etiqueta": "Modelo",
+        "opciones": [
+          {
+            "id": "vm",
+            "etiqueta": "Máquinas virtuales"
+          },
+          {
+            "id": "contenedor",
+            "etiqueta": "Contenedores",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "so1",
+                  "x": 30,
+                  "y": 40,
+                  "etiqueta": "",
+                  "quitar": true
+                },
+                {
+                  "id": "so2",
+                  "x": 70,
+                  "y": 40,
+                  "etiqueta": "",
+                  "quitar": true
+                },
+                {
+                  "id": "motor",
+                  "x": 50,
+                  "y": 64,
+                  "etiqueta": "Motor de contenedores"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "app1",
+                  "a": "so1",
+                  "quitar": true
+                },
+                {
+                  "de": "app2",
+                  "a": "so2",
+                  "quitar": true
+                },
+                {
+                  "de": "so1",
+                  "a": "motor",
+                  "quitar": true
+                },
+                {
+                  "de": "so2",
+                  "a": "motor",
+                  "quitar": true
+                },
+                {
+                  "de": "app1",
+                  "a": "motor"
+                },
+                {
+                  "de": "app2",
+                  "a": "motor",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Un contenedor sale de una imagen, una plantilla inmutable descargada de un registro, y se ejecuta sobre el motor de contenedores.",
+                  "activos": [
+                    "app1",
+                    "motor"
+                  ],
+                  "sub": {
+                    "host": "memoria: 10 %"
+                  }
+                },
+                {
+                  "texto": "Una segunda aplicación comparte el núcleo del anfitrión: no trae sistema propio, solo sus dependencias.",
+                  "muestra": [
+                    "app2",
+                    "app2>motor"
+                  ],
+                  "activos": [
+                    "app2",
+                    "motor"
+                  ],
+                  "sub": {
+                    "host": "memoria: 20 %"
+                  }
+                },
+                {
+                  "texto": "Caben muchas más y arrancan en segundos. A cambio, el aislamiento es más débil, porque todas comparten el mismo núcleo.",
+                  "estados": {
+                    "host": "ok"
+                  },
+                  "sub": {
+                    "host": "memoria: 30 %"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "app1",
+        "x": 30,
+        "y": 14,
+        "etiqueta": "Aplicación 1",
+        "movil": [
+          25,
+          8
+        ]
+      },
+      {
+        "id": "app2",
+        "x": 70,
+        "y": 14,
+        "etiqueta": "Aplicación 2",
+        "oculto": true,
+        "movil": [
+          75,
+          8
+        ]
+      },
+      {
+        "id": "so1",
+        "x": 30,
+        "y": 40,
+        "etiqueta": "SO invitado 1",
+        "sub": "sistema completo",
+        "movil": [
+          25,
+          30
+        ]
+      },
+      {
+        "id": "so2",
+        "x": 70,
+        "y": 40,
+        "etiqueta": "SO invitado 2",
+        "sub": "sistema completo",
+        "oculto": true,
+        "movil": [
+          75,
+          30
+        ]
+      },
+      {
+        "id": "motor",
+        "x": 50,
+        "y": 64,
+        "etiqueta": "Hipervisor",
+        "rol": "acento",
+        "movil": [
+          50,
+          56
+        ]
+      },
+      {
+        "id": "host",
+        "x": 50,
+        "y": 88,
+        "etiqueta": "Anfitrión",
+        "tipo": "cilindro",
+        "sub": "memoria: 0 %",
+        "movil": [
+          50,
+          82
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "app1",
+        "a": "so1"
+      },
+      {
+        "de": "app2",
+        "a": "so2",
+        "oculto": true
+      },
+      {
+        "de": "so1",
+        "a": "motor"
+      },
+      {
+        "de": "so2",
+        "a": "motor",
+        "oculto": true
+      },
+      {
+        "de": "motor",
+        "a": "host"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Con máquinas virtuales, cada aplicación trae encima un sistema operativo completo, y todos se apoyan en un hipervisor.",
+        "activos": [
+          "app1",
+          "so1"
+        ],
+        "sub": {
+          "host": "memoria: 35 %"
+        }
+      },
+      {
+        "texto": "Una segunda aplicación trae su propio sistema entero: otra copia del núcleo, de las librerías, de todo.",
+        "muestra": [
+          "app2",
+          "so2",
+          "app2>so2"
+        ],
+        "activos": [
+          "app2",
+          "so2"
+        ],
+        "sub": {
+          "host": "memoria: 70 %"
+        }
+      },
+      {
+        "texto": "Con otra más, la memoria se agota: casi todo el gasto es sistemas operativos repetidos, no aplicaciones.",
+        "estados": {
+          "host": "error"
+        },
+        "sub": {
+          "host": "memoria: 100 %"
+        }
+      }
+    ]
+  }
+}

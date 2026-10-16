@@ -1,0 +1,153 @@
+{
+  "id": "iam-y-minimo-privilegio",
+  "familia_id": "cloud-devops",
+  "orden": 2,
+  "simbolo": "IAM",
+  "titulo": "IAM y mínimo privilegio",
+  "sinonimos": [
+    "IAM",
+    "identity and access management",
+    "permisos",
+    "políticas de acceso",
+    "rol",
+    "principal",
+    "mínimo privilegio",
+    "least privilege",
+    "denegado por defecto"
+  ],
+  "resumen": "IAM es el sistema de permisos de un proveedor cloud: cada operación se evalúa según quién la pide, qué acción es, sobre qué recurso y bajo qué condiciones. Todo está denegado salvo que una política lo permita, y una denegación explícita gana a cualquier permiso. El mínimo privilegio consiste en dar a cada pieza solo lo que necesita, preferiblemente mediante roles temporales.",
+  "idea": "IAM decide cada operación según quién la pide, qué hace y sobre qué recurso: todo se deniega salvo lo que una política permita, y cada pieza recibe solo lo que necesita.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "La tarjeta del hotel",
+        "texto": "Tu tarjeta abre **tu habitación** y deja de funcionar al hacer el check-out. Nadie te da la llave maestra «por si acaso»: si se pierde, eso es lo que podría abrir un desconocido.",
+        "icono": "llave"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Cuatro preguntas por operación",
+      "texto": "Quién actúa (el **principal**: persona, servicio, rol o cuenta), qué quiere hacer (la **acción**), sobre qué **recurso** y en qué circunstancias, como la red de origen o la hora."
+    },
+    {
+      "titulo": "Las acciones se consultan",
+      "texto": "Hay miles y son muy finas, como leer un objeto de un bucket frente a escribirlo. No se memorizan: se consultan."
+    },
+    {
+      "titulo": "Las reglas son políticas",
+      "texto": "Documentos JSON con una lista de sentencias. Cada una combina un efecto (permitir o denegar), un conjunto de acciones y los recursos a los que afecta."
+    },
+    {
+      "titulo": "Denegado por defecto",
+      "texto": "Sin una sentencia que lo autorice, el acceso se niega. Si dos sentencias chocan, la **denegación explícita prevalece**."
+    },
+    {
+      "titulo": "Mejor un rol que una persona",
+      "texto": "Las políticas se asocian a roles que un usuario o un servicio asume un rato. Una función serverless asume un rol que solo le deja leer un bucket concreto, y al acabar la sesión las credenciales caducan."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Evaluar una política: denegado salvo permiso",
+    "lenguaje": "ts",
+    "intro": "Un mini-evaluador con la regla de fondo: sin una sentencia que permita, se niega; y una denegación explícita gana a cualquier permiso. Cada variante es un programa completo.",
+    "variantes": [
+      {
+        "etiqueta": "Denegado por defecto",
+        "codigo": "type Sentencia = {\n  efecto: \"permitir\" | \"denegar\"\n  acciones: string[]\n  recursos: string[]\n}\n\nfunction coincide(patron: string, valor: string): boolean {\n  return patron === \"*\" || patron === valor\n}\n\nfunction aplica(s: Sentencia, accion: string, recurso: string): boolean {\n  const cubreAccion = s.acciones.some((a) => coincide(a, accion))\n  const cubreRecurso = s.recursos.some((r) => coincide(r, recurso))\n  return cubreAccion && cubreRecurso\n}\n\nfunction evaluar(politica: Sentencia[], accion: string, recurso: string): boolean {\n  const aplicables = politica.filter((s) => aplica(s, accion, recurso))\n  if (aplicables.some((s) => s.efecto === \"denegar\")) return false   // la denegación explícita gana\n  return aplicables.some((s) => s.efecto === \"permitir\")              // sin permiso, se niega\n}\n\nconst politica: Sentencia[] = [\n  { efecto: \"permitir\", acciones: [\"guardar\"], recursos: [\"fotos\"] },\n]\n\nconsole.log(evaluar(politica, \"guardar\", \"fotos\"))    // true: alguien lo permitió\nconsole.log(evaluar(politica, \"leer\", \"facturas\"))    // false: nadie lo permitió",
+        "nota": "Nadie escribió «denegar leer facturas», y aun así se niega: ese es el rechazo general."
+      },
+      {
+        "etiqueta": "Comodín y mínimo",
+        "codigo": "type Sentencia = {\n  efecto: \"permitir\" | \"denegar\"\n  acciones: string[]\n  recursos: string[]\n}\n\nfunction coincide(patron: string, valor: string): boolean {\n  return patron === \"*\" || patron === valor\n}\n\nfunction aplica(s: Sentencia, accion: string, recurso: string): boolean {\n  const cubreAccion = s.acciones.some((a) => coincide(a, accion))\n  const cubreRecurso = s.recursos.some((r) => coincide(r, recurso))\n  return cubreAccion && cubreRecurso\n}\n\nfunction evaluar(politica: Sentencia[], accion: string, recurso: string): boolean {\n  const aplicables = politica.filter((s) => aplica(s, accion, recurso))\n  if (aplicables.some((s) => s.efecto === \"denegar\")) return false\n  return aplicables.some((s) => s.efecto === \"permitir\")\n}\n\nconst comodin: Sentencia[] = [{ efecto: \"permitir\", acciones: [\"*\"], recursos: [\"*\"] }]\nconst minimo: Sentencia[] = [{ efecto: \"permitir\", acciones: [\"guardar\"], recursos: [\"fotos\"] }]\n\n// El servicio de subida ha sido comprometido y quiere leer las facturas\nconsole.log(\"comodín:\", evaluar(comodin, \"leer\", \"facturas\"))   // true: se filtra todo\nconsole.log(\"mínimo:\", evaluar(minimo, \"leer\", \"facturas\"))      // false: el daño queda acotado",
+        "nota": "Lo que se pueda hacer con las credenciales es el radio del daño: con el comodín es todo."
+      },
+      {
+        "etiqueta": "La denegación gana",
+        "codigo": "type Sentencia = {\n  efecto: \"permitir\" | \"denegar\"\n  acciones: string[]\n  recursos: string[]\n}\n\nfunction coincide(patron: string, valor: string): boolean {\n  return patron === \"*\" || patron === valor\n}\n\nfunction aplica(s: Sentencia, accion: string, recurso: string): boolean {\n  const cubreAccion = s.acciones.some((a) => coincide(a, accion))\n  const cubreRecurso = s.recursos.some((r) => coincide(r, recurso))\n  return cubreAccion && cubreRecurso\n}\n\nfunction evaluar(politica: Sentencia[], accion: string, recurso: string): boolean {\n  const aplicables = politica.filter((s) => aplica(s, accion, recurso))\n  if (aplicables.some((s) => s.efecto === \"denegar\")) return false\n  return aplicables.some((s) => s.efecto === \"permitir\")\n}\n\nconst choque: Sentencia[] = [\n  { efecto: \"permitir\", acciones: [\"*\"], recursos: [\"*\"] },\n  { efecto: \"denegar\", acciones: [\"leer\"], recursos: [\"facturas\"] },\n]\n\nconsole.log(evaluar(choque, \"guardar\", \"fotos\"))     // true: lo permite la primera\nconsole.log(evaluar(choque, \"leer\", \"facturas\"))     // false: las dos chocan y gana la denegación",
+        "nota": "Dos sentencias que chocan: la denegación explícita prevalece sobre cualquier permiso."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: es un mini-ejemplo de este sitio, no del vídeo; los motores reales evalúan muchas más capas y condiciones."
+  },
+  "error_tipico": {
+    "titulo": "Dar permiso a todo para evitar errores de acceso",
+    "texto": "Evita fallos durante el desarrollo, pero convierte cualquier fallo o intrusión futura en un problema mucho mayor: lo que se pueda hacer con esas credenciales es el **radio del daño**. Empieza cerrado y abre lo justo. Pruébalo en la máquina: cambia «La política» entre Comodín y Mínimo privilegio."
+  },
+  "cuando": {
+    "si": [
+      "Cualquier pieza que acceda a recursos: **cada una con lo que necesita** y nada más.",
+      "Funciones o servicios: un **rol temporal** en lugar de credenciales fijas pegadas a una persona.",
+      "Un agente de IA con herramientas: es el mismo principio."
+    ],
+    "no": [
+      "Las **credenciales fijas** de larga duración, como claves guardadas en un fichero, son las que más se filtran.",
+      "Los límites de la capa gratuita cambian: consulta las **condiciones vigentes** del proveedor."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "El mismo documento por toda la consola",
+      "texto": "La política de un bucket, la autorización que usa una red de distribución para leer un origen privado o el rol de una función son, por debajo, el mismo tipo de documento. Reconocer su forma hace que dejen de parecer cosas distintas."
+    },
+    {
+      "titulo": "El control de gasto",
+      "texto": "La capa gratuita permite proyectos casi sin coste, pero una mala configuración puede disparar la factura. Fija alertas de presupuesto antes de dejar nada en marcha."
+    }
+  ],
+  "puntos_clave": [
+    "Cuatro preguntas por operación: principal, acción, recurso y condición",
+    "El principal puede ser un usuario, un servicio, un rol o una cuenta",
+    "Las políticas son sentencias con efecto, acciones y recursos",
+    "Denegado por defecto; una denegación explícita siempre prevalece",
+    "Mejor roles temporales que credenciales fijas pegadas a una persona",
+    "Mínimo privilegio: cada pieza solo con lo que necesita, para limitar el daño de un fallo"
+  ],
+  "matices": [
+    "La explicación del curso omite capas como las políticas de organización y los límites de permisos, que pueden denegar aunque la política del usuario permita.",
+    "Los nombres y la evaluación que se describen son los de AWS. Otros proveedores usan otra terminología, como roles asignados a un ámbito, con la misma idea de fondo."
+  ],
+  "video": {
+    "id": "aU_g_cOia1E",
+    "titulo": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+    "inicio": "3:36:03",
+    "segundos": 12963,
+    "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=12963s",
+    "que_cuenta": "Presenta las cuatro preguntas que resuelve IAM, enseña acciones reales de S3 y DynamoDB y recorre una política y un rol en JSON.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Día 1"
+      },
+      {
+        "inicio": 5961,
+        "titulo": "Día 2"
+      },
+      {
+        "inicio": 11083,
+        "titulo": "Día 3"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "FhQfG-Q4wL4",
+      "titulo": "Yo no entendía AWS hasta ver esto"
+    }
+  ],
+  "relacionados": [
+    "autenticacion-y-autorizacion",
+    "nube-regiones-y-responsabilidad-compartida",
+    "prompt-injection",
+    "almacenamiento-de-objetos"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una petición representada como una tarjeta con cuatro casillas (quién, acción, recurso, condición) que pasa por un filtro de políticas y sale permitida o denegada. Al lado, un diagrama de servicios con flechas que se abren o se bloquean según la política elegida.",
+    "interaccion": "El usuario edita una política (añade un permiso, pone una denegación explícita, sustituye el comodín por un recurso concreto) y lanza peticiones para ver cuáles pasan; compara el alcance del daño si una pieza se compromete con permisos amplios y con permisos mínimos."
+  }
+}

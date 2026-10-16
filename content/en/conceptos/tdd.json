@@ -1,0 +1,145 @@
+{
+  "id": "tdd",
+  "familia_id": "proceso",
+  "orden": 3,
+  "simbolo": "TDD",
+  "titulo": "TDD: test-driven development",
+  "sinonimos": [
+    "TDD",
+    "desarrollo guiado por pruebas",
+    "test-driven development",
+    "red green refactor",
+    "rojo verde refactor",
+    "test first",
+    "safety net",
+    "red de seguridad",
+    "three rules of TDD",
+    "tres reglas del TDD"
+  ],
+  "resumen": "TDD reverses the usual order: first you write a failing test (red), then the minimum code to make it pass (green) and then you reorganize with the tests green (refactor). The steps are very small, the tests help design the interface and form the safety net that lets you change the structure without breaking behavior. It is a discipline that is learned, and its strict version is debated.",
+  "idea": "TDD reverses the order: first a failing test (red), then the minimum code to pass it (green), and only then reorganize (refactor), in very small steps.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Three hats",
+        "texto": "With the **tester’s** hat you write what the program must do, and it fails. With the **builder’s** hat you write the minimum code to make it pass, without worrying about elegance. Only then do you put on the **refactor** hat.",
+        "icono": "sombrero"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Red: a failing test",
+      "texto": "Before writing production code, you write a test describing what you want. It fails because the feature does not exist yet."
+    },
+    {
+      "titulo": "Green: just enough to pass",
+      "texto": "You write the bare minimum for all tests to pass, without worrying about elegance."
+    },
+    {
+      "titulo": "Refactor with green tests",
+      "texto": "You reorganize the code. If a test turns red, the change broke something and you detect it **instantly**."
+    },
+    {
+      "titulo": "Very small steps",
+      "texto": "You repeat the cycle in tiny steps. Each test covers a small portion, so the code is **born covered**."
+    },
+    {
+      "titulo": "First, how it is used",
+      "texto": "Describing first how a piece will be used makes you think about its **interface** before its implementation."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "One cycle, in three snapshots",
+    "lenguaje": "ts",
+    "intro": "An add function, as small as possible, to see what changes in each phase. Each snapshot is a complete program.",
+    "variantes": [
+      {
+        "etiqueta": "Red",
+        "codigo": "function test(name: string, body: () => void): void {\n  try { body(); console.log(\"✓\", name) }\n  catch { console.log(\"✗\", name) }\n}\n\nfunction add(a: number, b: number): number {\n  throw new Error(\"pending\")               // does not exist yet\n}\n\ntest(\"adds two numbers\", () => {\n  if (add(2, 3) !== 5) throw new Error(\"expected 5\")\n})                                         // ✗ red",
+        "nota": "The test was written **before** the code and fails, as it should."
+      },
+      {
+        "etiqueta": "Green",
+        "codigo": "function test(name: string, body: () => void): void {\n  try { body(); console.log(\"✓\", name) }\n  catch { console.log(\"✗\", name) }\n}\n\nfunction add(a: number, b: number): number {\n  return a + b                             // the minimum to pass\n}\n\ntest(\"adds two numbers\", () => {\n  if (add(2, 3) !== 5) throw new Error(\"expected 5\")\n})                                         // ✓ green",
+        "nota": "Just enough code to pass. Nothing more."
+      },
+      {
+        "etiqueta": "Refactor",
+        "codigo": "function test(name: string, body: () => void): void {\n  try { body(); console.log(\"✓\", name) }\n  catch { console.log(\"✗\", name) }\n}\n\nfunction expectEqual(actual: number, expected: number): void {\n  if (actual !== expected) throw new Error(`expected ${expected} but got ${actual}`)\n}\n\nfunction add(a: number, b: number): number {\n  return a + b\n}\n\ntest(\"adds two numbers\", () => expectEqual(add(2, 3), 5))   // still ✓",
+        "nota": "It is tidied with the test watching. If it turned red, the change would have broken something."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: a mini-example from this site, not from the video; the source describes the cycle, not this code."
+  },
+  "error_tipico": {
+    "titulo": "Skipping the tiny steps",
+    "texto": "Someone arriving with the mindset of going straight to the implementation is tempted to **skip the small steps**, and holding back is hard: the difficulty is one of habit. You do not need to be a purist: not changing the structure without tests to back it already gives a lot of peace of mind."
+  },
+  "cuando": {
+    "si": [
+      "You want to **refactor without fear**: green tests reveal a change in behavior (Fowler, refactoring book).",
+      "You want to think about a piece’s **interface** before its implementation.",
+      "You want the software to **withstand structural changes** throughout its life."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "The classic three rules",
+      "texto": "The strict version: do not write production code except to make a failing test pass, do not write more of a test than is needed for it to fail, and do not write more code than is needed for it to pass."
+    },
+    {
+      "titulo": "The same cycle with an AI agent",
+      "texto": "It starts from formal scenarios and creates the tests from them, which begin red; it implements just enough to turn them green and, with everything passing, improves the structure. It works one test at a time, which makes it easier to review what it does, and logs each cycle with its status in a file so other agents can reconstruct the process."
+    },
+    {
+      "titulo": "The judge and the cost",
+      "texto": "Another agent acts as judge: it checks that every scenario has at least one test and that the refactor cycles were followed, to avoid declaring it finished after a few. That whole flow can cost many tokens, because it shrinks each agent’s context but multiplies the calls."
+    }
+  ],
+  "puntos_clave": [
+    "Red: write a failing test; green: just enough code to make it pass; refactor: reorganize with the tests green",
+    "You advance in very small steps, one test per advance",
+    "Writing the test first helps design the interface before the implementation",
+    "Green tests are the refactoring safety net: one that breaks reveals a change in behavior",
+    "It is hard as a habit: you have to resist the temptation to go straight to the implementation",
+    "With agents, the cycle is recorded and a judge checks that each scenario has a test"
+  ],
+  "matices": [
+    "The author of the refactoring video acknowledges that strict TDD is debatable: not everyone shares the rule of not writing code without a red test.",
+    "That TDD improves design is the interviewee's experience; studies on TDD give mixed results, and the video doesn't mention them.",
+    "Preferring one test at a time over generating them all at once is the author's preference, not a demonstrated result."
+  ],
+  "video": {
+    "id": "6uBOlGrcj4A",
+    "titulo": "¿Sabes lo que significa Refactorizar?",
+    "inicio": "05:09",
+    "segundos": 309,
+    "url": "https://www.youtube.com/watch?v=6uBOlGrcj4A&t=309s",
+    "que_cuenta": "Explains with the image of the three hats how the cycle of tests, code and refactor protects behavior during changes."
+  },
+  "tambien_en": [
+    {
+      "id": "7bjrpHF2D9M",
+      "titulo": "Así se Aplica Extreme Programming En Un Equipo Real"
+    },
+    {
+      "id": "PoXC6XcVa1M",
+      "titulo": "Implemento el sistema de Agentes de Uncle Bob, te lo muestro"
+    }
+  ],
+  "relacionados": [
+    "piramide-de-testing",
+    "cobertura-y-mutation-testing",
+    "refactorizacion-y-code-smells",
+    "spec-driven-development",
+    "cascada-y-agil"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A cycle of three states (red, green, refactor) with a test traffic light that changes color, a cycle counter and a list of scenarios that get checked off as their cycles complete.",
+    "interaccion": "The user writes a test and sees the light go red, adds the minimum code and sees it turn green, and then reorganizes; deliberately breaks something during the refactor and checks how a test reveals it."
+  }
+}

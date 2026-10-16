@@ -1,0 +1,213 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Un cliente a la izquierda y, a la derecha, un modelo de escritura arriba y un modelo de lectura abajo, unidos por un canal de eventos. Un comando actualiza la escritura, el evento tarda en llegar y una consulta intermedia lee el dato antiguo hasta que la lectura se actualiza. La otra opción es un único modelo compartido, siempre al día pero sin poder escalar cada lado por separado.",
+    "resolucion": "CQRS usa un modelo para escribir y otro para leer, y acepta que la lectura vaya algo por detrás a cambio de poder escalar y optimizar cada lado: es para mucho tráfico, no un patrón general.",
+    "controles": [
+      {
+        "id": "modelo",
+        "etiqueta": "Modelos de datos",
+        "opciones": [
+          {
+            "id": "cqrs",
+            "etiqueta": "CQRS"
+          },
+          {
+            "id": "unico",
+            "etiqueta": "Uno compartido",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "escritura",
+                  "x": 46,
+                  "y": 16,
+                  "etiqueta": "",
+                  "quitar": true
+                },
+                {
+                  "id": "lectura",
+                  "x": 46,
+                  "y": 84,
+                  "etiqueta": "",
+                  "quitar": true
+                },
+                {
+                  "id": "unico",
+                  "x": 70,
+                  "y": 50,
+                  "etiqueta": "Modelo único",
+                  "tipo": "cilindro",
+                  "sub": "stock: 10",
+                  "rol": "acento"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cliente",
+                  "a": "escritura",
+                  "quitar": true
+                },
+                {
+                  "de": "cliente",
+                  "a": "lectura",
+                  "quitar": true
+                },
+                {
+                  "de": "escritura",
+                  "a": "lectura",
+                  "quitar": true
+                },
+                {
+                  "de": "cliente",
+                  "a": "unico",
+                  "tipo": "doble"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Un solo modelo recibe a la vez los comandos y las consultas.",
+                  "activos": [
+                    "unico"
+                  ]
+                },
+                {
+                  "texto": "El comando «vender 1» actualiza el dato en el sitio único.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "unico",
+                      "etiqueta": "vender 1"
+                    }
+                  ],
+                  "sub": {
+                    "unico": "stock: 9"
+                  }
+                },
+                {
+                  "texto": "La consulta siguiente ya ve 9: sin copias ni eventos, la lectura siempre está al día.",
+                  "mensajes": [
+                    {
+                      "de": "unico",
+                      "a": "cliente",
+                      "etiqueta": "stock: 9"
+                    }
+                  ],
+                  "estados": {
+                    "unico": "ok"
+                  }
+                },
+                {
+                  "texto": "Pero lecturas y escrituras compiten por el mismo modelo, y a mucha escala no se pueden optimizar ni escalar por separado.",
+                  "estados": {
+                    "unico": "error"
+                  },
+                  "sub": {
+                    "unico": "saturado"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Cliente"
+      },
+      {
+        "id": "escritura",
+        "x": 62,
+        "y": 16,
+        "etiqueta": "Escritura",
+        "tipo": "cilindro",
+        "sub": "stock: 10",
+        "rol": "acento"
+      },
+      {
+        "id": "lectura",
+        "x": 62,
+        "y": 84,
+        "etiqueta": "Lectura",
+        "tipo": "cilindro",
+        "sub": "stock: 10"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "escritura"
+      },
+      {
+        "de": "cliente",
+        "a": "lectura",
+        "estilo": "punteado"
+      },
+      {
+        "de": "escritura",
+        "a": "lectura",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Un cliente envía un comando, «vender 1». Va al modelo de escritura, pensado para validar y guardar.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "escritura",
+            "etiqueta": "vender 1"
+          }
+        ],
+        "sub": {
+          "escritura": "stock: 9"
+        }
+      },
+      {
+        "texto": "El cambio viaja por eventos hacia el modelo de lectura, una copia preparada para consultar. Tarda un poco.",
+        "mensajes": [
+          {
+            "de": "escritura",
+            "a": "lectura",
+            "etiqueta": "evento: vendido"
+          }
+        ]
+      },
+      {
+        "texto": "Mientras llega, otro cliente consulta: la lectura aún devuelve el dato antiguo. Es el precio de separar.",
+        "mensajes": [
+          {
+            "de": "lectura",
+            "a": "cliente",
+            "etiqueta": "stock: 10"
+          }
+        ],
+        "estados": {
+          "lectura": "error"
+        },
+        "sub": {
+          "lectura": "stock: 10 (viejo)"
+        }
+      },
+      {
+        "texto": "El evento llega y la lectura se pone al día: a partir de ahora devuelve 9.",
+        "estados": {
+          "lectura": "ok"
+        },
+        "sub": {
+          "lectura": "stock: 9"
+        }
+      },
+      {
+        "texto": "Con mucho tráfico de consulta se añaden copias de lectura sin tocar la escritura, y cada lado se optimiza por separado.",
+        "activos": [
+          "lectura"
+        ]
+      }
+    ]
+  }
+}

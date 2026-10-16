@@ -1,0 +1,228 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Una petición que cruza cuatro servicios (web, API, pagos y base de datos) y tres paneles: métricas, trazas y registros. Las métricas avisan de que algo va mal, la traza localiza el servicio lento y los registros explican la causa. Un selector compara un objetivo de disponibilidad de tres nueves con otro de cuatro y muestra cuánta caída se permite en cada caso.",
+    "resolucion": "Observar es poder preguntar cosas nuevas al sistema sin desplegar código: métricas para avisar, trazas para localizar, registros para explicar. El SLO convierte la fiabilidad en un presupuesto de fallo.",
+    "controles": [
+      {
+        "id": "nueves",
+        "etiqueta": "Objetivo de disponibilidad (SLO)",
+        "opciones": [
+          {
+            "id": "tres",
+            "etiqueta": "99,9 %"
+          },
+          {
+            "id": "cuatro",
+            "etiqueta": "99,99 %",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "slo",
+                  "sub": "99,99 % → 4 min al mes"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Una petición atraviesa cuatro servicios. Cada uno emite métricas, registros y trazas.",
+                  "mensajes": [
+                    {
+                      "de": "web",
+                      "a": "api"
+                    },
+                    {
+                      "de": "api",
+                      "a": "pagos"
+                    },
+                    {
+                      "de": "pagos",
+                      "a": "bd"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Las métricas avisan de que algo va mal: la latencia del 1 % más lento se dispara. No dicen dónde.",
+                  "activos": [
+                    "metricas"
+                  ],
+                  "sub": {
+                    "metricas": "p99: 2,4 s ↑"
+                  },
+                  "estados": {
+                    "metricas": "error"
+                  }
+                },
+                {
+                  "texto": "La traza sigue UNA petición por los cuatro servicios y enseña dónde se va el tiempo: en Pagos.",
+                  "activos": [
+                    "trazas"
+                  ],
+                  "estados": {
+                    "pagos": "error"
+                  },
+                  "sub": {
+                    "pagos": "2,1 s",
+                    "trazas": "el tramo lento"
+                  }
+                },
+                {
+                  "texto": "Los registros, filtrados por usuario o país, responden lo que ningún panel anticipaba: solo falla con tarjetas de un banco.",
+                  "activos": [
+                    "logs"
+                  ],
+                  "sub": {
+                    "logs": "banco X: timeout"
+                  }
+                },
+                {
+                  "texto": "Con 99,99 % solo se toleran unos 4 minutos de caída al mes. Cada nueve más cuesta redundancia, guardias y despliegues más cuidadosos.",
+                  "activos": [
+                    "slo"
+                  ],
+                  "estados": {
+                    "slo": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "web",
+        "x": 8,
+        "y": 20,
+        "etiqueta": "Web"
+      },
+      {
+        "id": "api",
+        "x": 34,
+        "y": 20,
+        "etiqueta": "API"
+      },
+      {
+        "id": "pagos",
+        "x": 62,
+        "y": 20,
+        "etiqueta": "Pagos",
+        "sub": "120 ms"
+      },
+      {
+        "id": "bd",
+        "tipo": "cilindro",
+        "x": 90,
+        "y": 20,
+        "etiqueta": "BD"
+      },
+      {
+        "id": "metricas",
+        "x": 14,
+        "y": 62,
+        "etiqueta": "Métricas",
+        "sub": "p99: 180 ms"
+      },
+      {
+        "id": "trazas",
+        "x": 50,
+        "y": 62,
+        "etiqueta": "Trazas",
+        "sub": "una petición"
+      },
+      {
+        "id": "logs",
+        "x": 86,
+        "y": 62,
+        "etiqueta": "Registros",
+        "sub": "eventos"
+      },
+      {
+        "id": "slo",
+        "x": 50,
+        "y": 92,
+        "etiqueta": "SLO",
+        "sub": "99,9 % → 43 min al mes",
+        "rol": "acento",
+        "movil": [
+          50,
+          94
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "web",
+        "a": "api"
+      },
+      {
+        "de": "api",
+        "a": "pagos"
+      },
+      {
+        "de": "pagos",
+        "a": "bd"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Una petición atraviesa cuatro servicios. Cada uno emite métricas, registros y trazas.",
+        "mensajes": [
+          {
+            "de": "web",
+            "a": "api"
+          },
+          {
+            "de": "api",
+            "a": "pagos"
+          },
+          {
+            "de": "pagos",
+            "a": "bd"
+          }
+        ]
+      },
+      {
+        "texto": "Las métricas avisan de que algo va mal: la latencia del 1 % más lento se dispara. No dicen dónde.",
+        "activos": [
+          "metricas"
+        ],
+        "sub": {
+          "metricas": "p99: 2,4 s ↑"
+        },
+        "estados": {
+          "metricas": "error"
+        }
+      },
+      {
+        "texto": "La traza sigue UNA petición por los cuatro servicios y enseña dónde se va el tiempo: en Pagos.",
+        "activos": [
+          "trazas"
+        ],
+        "estados": {
+          "pagos": "error"
+        },
+        "sub": {
+          "pagos": "2,1 s",
+          "trazas": "el tramo lento"
+        }
+      },
+      {
+        "texto": "Los registros, filtrados por usuario o país, responden lo que ningún panel anticipaba: solo falla con tarjetas de un banco.",
+        "activos": [
+          "logs"
+        ],
+        "sub": {
+          "logs": "banco X: timeout"
+        }
+      },
+      {
+        "texto": "Con 99,9 % se toleran unos 43 minutos de caída al mes. Lo que se gaste de ese margen decide si se publica o se estabiliza.",
+        "activos": [
+          "slo"
+        ]
+      }
+    ]
+  }
+}

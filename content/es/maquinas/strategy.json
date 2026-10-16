@@ -1,0 +1,61 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A la izquierda, un combate que ataca a través de una interfaz Ataque; a la derecha, las estrategias intercambiables Espada, Arco y Magia, y una cuarta, Hacha, que se añade después. En el modo alternativo se ve el mismo combate escrito con una cadena de condicionales, que obliga a modificar el código existente cada vez que aparece un arma nueva.",
+    "resolucion": "Con Strategy, una variante nueva es una clase nueva y nada más cambia. Con una cadena de if, cada variante obliga a reabrir código que ya funcionaba.",
+    "controles": [
+      {
+        "id": "enfoque",
+        "etiqueta": "Cómo está escrito",
+        "opciones": [
+          { "id": "strategy", "etiqueta": "Con Strategy" },
+          {
+            "id": "if",
+            "etiqueta": "Con if",
+            "parche": {
+              "elementos": [
+                { "id": "combate", "oculto": true },
+                { "id": "ataque", "oculto": true },
+                { "id": "espada", "oculto": true },
+                { "id": "arco", "oculto": true },
+                { "id": "magia", "oculto": true },
+                { "id": "hacha", "oculto": true },
+                { "id": "cadena", "tipo": "codigo", "x": 50, "y": 50, "etiqueta": "combate()", "lineas": ["si arma es espada: golpe()", "si no, si es arco: disparo()", "si no, si es magia: hechizo()"] },
+                { "id": "cadena2", "tipo": "codigo", "x": 50, "y": 50, "oculto": true, "etiqueta": "combate() con hacha", "lineas": ["si arma es espada: golpe()", "si no, si es arco: disparo()", "si no, si es magia: hechizo()", "si no, si es hacha: tajo()"] }
+              ],
+              "pasos": [
+                { "texto": "Todo el combate vive en una cadena de condicionales: cada arma es una rama.", "resalta": { "cadena": [0, 1, 2] } },
+                { "texto": "Con tres armas funciona. Pero la cadena ya sabe de todas ellas y cualquier cambio pasa por aquí.", "activos": ["cadena"] },
+                { "texto": "Llega el hacha: hay que abrir este bloque y añadir otra rama. Cada arma nueva toca código que ya funcionaba.", "muestra": ["cadena2"], "oculta": ["cadena"], "resalta": { "cadena2": [3] } },
+                { "texto": "Cuanto más crece la cadena, más fácil es romper una rama al tocar otra.", "activos": ["cadena2"] }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      { "id": "combate", "x": 14, "y": 50, "etiqueta": "Combate", "sub": "usa un Ataque", "rol": "acento" },
+      { "id": "ataque", "x": 46, "y": 50, "etiqueta": "Ataque", "sub": "interfaz" },
+      { "id": "espada", "x": 84, "y": 12, "etiqueta": "Espada" },
+      { "id": "arco", "x": 84, "y": 37, "etiqueta": "Arco" },
+      { "id": "magia", "x": 84, "y": 63, "etiqueta": "Magia" },
+      { "id": "hacha", "x": 84, "y": 88, "etiqueta": "Hacha", "sub": "nueva", "oculto": true }
+    ],
+    "enlaces": [
+      { "de": "combate", "a": "ataque" },
+      { "de": "ataque", "a": "espada", "tipo": "linea", "estilo": "punteado" },
+      { "de": "ataque", "a": "arco", "tipo": "linea", "estilo": "punteado" },
+      { "de": "ataque", "a": "magia", "tipo": "linea", "estilo": "punteado" },
+      { "de": "ataque", "a": "hacha", "tipo": "linea", "estilo": "punteado", "oculto": true }
+    ],
+    "pasos": [
+      { "texto": "El combate solo conoce la interfaz Ataque; ninguna arma concreta.", "activos": ["combate", "ataque"] },
+      { "texto": "Se enchufa una estrategia: el combate delega en la espada.", "mensajes": [{ "de": "combate", "a": "ataque", "etiqueta": "atacar()" }, { "de": "ataque", "a": "espada", "etiqueta": "golpe" }], "estados": { "arco": "atenuado", "magia": "atenuado" } },
+      { "texto": "Se cambia en caliente: ahora ataca con arco y el combate no se entera.", "mensajes": [{ "de": "combate", "a": "ataque", "etiqueta": "atacar()" }, { "de": "ataque", "a": "arco", "etiqueta": "disparo" }], "estados": { "espada": "atenuado", "magia": "atenuado" } },
+      { "texto": "Llega el hacha: es una clase nueva que cumple la interfaz. No se toca ninguna existente.", "muestra": ["hacha", "ataque>hacha"], "activos": ["hacha"] },
+      { "texto": "El combate usa el hacha sin cambiar ni una línea de su código.", "mensajes": [{ "de": "combate", "a": "ataque", "etiqueta": "atacar()" }, { "de": "ataque", "a": "hacha", "etiqueta": "tajo" }], "estados": { "espada": "atenuado", "arco": "atenuado", "magia": "atenuado" } }
+    ]
+  }
+}

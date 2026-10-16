@@ -1,0 +1,172 @@
+{
+  "id": "embeddings",
+  "familia_id": "ia-agentes",
+  "orden": 4,
+  "simbolo": "Emb",
+  "titulo": "Embeddings y búsqueda vectorial",
+  "sinonimos": [
+    "embedding",
+    "vector",
+    "búsqueda vectorial",
+    "vector search",
+    "búsqueda semántica",
+    "semantic search",
+    "pgvector",
+    "distancia coseno",
+    "cosine similarity",
+    "similitud"
+  ],
+  "resumen": "Un embedding convierte un texto en un vector de números que lo coloca en un espacio donde lo parecido queda cerca. Buscar por significado es medir distancias, y la métrica elegida (euclídea, Manhattan o coseno) decide qué se considera parecido.",
+  "idea": "Un embedding convierte un texto en un vector que lo coloca en un espacio donde lo parecido queda cerca; buscar por significado es medir distancias.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un mapa de significados",
+        "texto": "Imagina un mapa: los textos sobre **bases de datos** se agrupan en una zona y los de **funciones sin servidor** en otra. Buscar es mirar qué hay cerca.",
+        "icono": "mapa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Del texto a números",
+      "texto": "Para comparar significados hay que pasar de palabras a números. Un modelo de embedding, entrenado para ello, devuelve un vector con cientos o miles de componentes."
+    },
+    {
+      "titulo": "Lo parecido queda cerca",
+      "texto": "Un buen modelo coloca juntos los textos de significado parecido aunque no compartan palabras: «coche» y «automóvil» quedan cerca. Cada modelo construye **su propio espacio**."
+    },
+    {
+      "titulo": "La pregunta, con el mismo modelo",
+      "texto": "Para buscar, la pregunta se convierte en vector con el mismo modelo que los documentos."
+    },
+    {
+      "titulo": "Se piden los más cercanos",
+      "texto": "Se devuelven los documentos más próximos a la pregunta: los k primeros, a menudo con un umbral de distancia para descartar los que quedan lejos."
+    },
+    {
+      "titulo": "La métrica decide qué es «cerca»",
+      "texto": "Euclídea, Manhattan o coseno: cambiar de métrica puede alterar el orden de los resultados."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Tres formas de medir «cerca»",
+    "intro": "Ninguna es universalmente mejor: se prueba con preguntas reales.",
+    "columnas": [
+      "Euclídea",
+      "Manhattan",
+      "Coseno"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué mide",
+        "valores": [
+          "La línea recta entre dos puntos",
+          "La suma de las diferencias eje a eje",
+          "La dirección de los vectores, no su separación"
+        ]
+      },
+      {
+        "criterio": "Imagen",
+        "valores": [
+          "Ir en línea recta",
+          "Recorrer calles en cuadrícula",
+          "El ángulo entre dos flechas"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Mezclar modelos de embedding",
+    "texto": "Cada modelo construye su propio espacio: aunque tengan el mismo número de dimensiones, los vectores de modelos distintos **no son comparables**. La pregunta y los documentos deben pasar por el mismo modelo."
+  },
+  "cuando": {
+    "si": [
+      "Quieres buscar por **significado** y no por palabras exactas.",
+      "Ya usas PostgreSQL: **pgvector** añade vectores sin una base de datos nueva.",
+      "Necesitas saber qué documentos **reindexar** cuando cambian: un hash del contenido lo detecta."
+    ],
+    "no": [
+      "Cambiar de métrica puede **reordenar** los resultados.",
+      "El plano de dos dimensiones es solo una ilustración: los embeddings reales tienen cientos o miles de dimensiones."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "pgvector en PostgreSQL",
+      "texto": "La extensión añade una columna de tipo vector, con la dimensión del modelo, y operadores de distancia que se usan en una consulta SQL normal: ordenando por cercanía y limitando por umbral y número de resultados. Cada vector va junto al identificador de su documento."
+    },
+    {
+      "titulo": "Cómo se calcula el coseno",
+      "texto": "La similitud es el producto escalar dividido entre las longitudes de los vectores; la distancia es uno menos ese valor. Es la métrica más usada con texto."
+    },
+    {
+      "titulo": "Mantenerlo al día",
+      "texto": "Se guarda un hash del contenido y un proceso periódico regenera, por lotes, los embeddings de los documentos que cambiaron."
+    }
+  ],
+  "puntos_clave": [
+    "Un embedding es un vector que representa el significado de un texto",
+    "Textos de significado parecido quedan cerca; pregunta y documentos deben usar el mismo modelo",
+    "Euclídea, Manhattan y coseno miden la cercanía de formas distintas y pueden reordenar los resultados",
+    "pgvector da columnas vectoriales y operadores de distancia dentro de PostgreSQL",
+    "Un hash del contenido detecta qué documentos hay que reindexar"
+  ],
+  "matices": [
+    "Muchos modelos devuelven vectores normalizados, de longitud 1; con ellos, la distancia euclídea y la de coseno ordenan los resultados igual, y la elección de métrica pesa menos de lo que parece.",
+    "El vídeo describe una implementación concreta sobre AWS; los intervalos y tamaños de lote son decisiones del autor, no estándares."
+  ],
+  "video": {
+    "id": "lBimeKh88OU",
+    "titulo": "Dame 30 Minutos y te enseño a implementar un RAG con Embeddings",
+    "inicio": "03:35",
+    "segundos": 215,
+    "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=215s",
+    "que_cuenta": "Presenta la idea de colocar documentos en un espacio de varias dimensiones y qué piezas hacen falta para montarlo.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Fundamentos de RAG y limitaciones de IA"
+      },
+      {
+        "inicio": 215,
+        "titulo": "Conceptos de Embeddings y Vectores"
+      },
+      {
+        "inicio": 387,
+        "titulo": "Matemáticas de la Distancia (L1, L2 y Coseno)"
+      },
+      {
+        "inicio": 623,
+        "titulo": "Implementación Técnica con PG Vector"
+      },
+      {
+        "inicio": 923,
+        "titulo": "Automatización del Indexado con AWS Lambda"
+      },
+      {
+        "inicio": 1311,
+        "titulo": "Estrategias de Chunking y Contexto"
+      },
+      {
+        "inicio": 1551,
+        "titulo": "Evaluación y Mejora Continua del Sistema"
+      }
+    ]
+  },
+  "relacionados": [
+    "rag",
+    "llm-y-tokens",
+    "atencion-y-transformers",
+    "indices-de-base-de-datos"
+  ],
+  "maquina": {
+    "tecnica": "3d",
+    "idea": "Un espacio de puntos de documentos agrupados por tema y un punto de consulta con una esfera de radio ajustable. Se puede girar el espacio, pasar a 2D y cambiar la métrica para ver qué documentos entran y en qué orden.",
+    "interaccion": "El usuario escribe una consulta o la arrastra, ajusta el radio, alterna euclídea, Manhattan y coseno y ve cómo cambia el ranking; gira la vista para descubrir que dos puntos próximos en 2D pueden estar lejos.",
+    "justificacion_3d": "En una proyección plana dos puntos pueden parecer vecinos y estar lejos, y el coseno mide ángulo y no distancia: girar el espacio enseña ese engaño, que el 2D esconde."
+  }
+}

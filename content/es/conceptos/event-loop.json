@@ -1,0 +1,117 @@
+{
+  "id": "event-loop",
+  "familia_id": "frontend",
+  "orden": 3,
+  "simbolo": "Ev",
+  "titulo": "El bucle de eventos de JavaScript",
+  "sinonimos": [
+    "event loop",
+    "bucle de eventos",
+    "microtareas",
+    "macrotareas",
+    "cola de tareas",
+    "setTimeout",
+    "promesas",
+    "single thread",
+    "hilo único"
+  ],
+  "resumen": "JavaScript en el navegador ejecuta una sola cosa a la vez; el bucle de eventos ordena el trabajo pendiente en colas y lo va sirviendo por turnos, lo que da apariencia de simultaneidad. Las microtareas, como las promesas, pasan por delante de las macrotareas, y una tarea larga deja la página congelada.",
+  "idea": "El navegador ejecuta una sola cosa a la vez: el bucle de eventos guarda el trabajo pendiente en colas y lo sirve por turnos, y eso crea la ilusión de paralelismo.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Dar órdenes a un personaje de un juego",
+        "texto": "Le pides hacer la cama, ir a la nevera, volver. No las hace a la vez, pero si las intercala con rapidez **parece que sí**.",
+        "icono": "persona"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Un solo hilo",
+      "texto": "El motor de JavaScript del navegador solo ejecuta una cosa en cada momento, aunque la página parezca animar, escuchar el teclado y pedir datos a la vez."
+    },
+    {
+      "titulo": "El trabajo espera en colas",
+      "texto": "El bucle de eventos guarda el trabajo pendiente y, cuando el hilo queda libre, saca la siguiente tarea."
+    },
+    {
+      "titulo": "Las microtareas pasan primero",
+      "texto": "Entre ellas, la continuación de una promesa resuelta. Al terminar lo que se ejecuta, se vacían **todas** antes de seguir."
+    },
+    {
+      "titulo": "Las macrotareas esperan turno",
+      "texto": "Son lo demás: los temporizadores de `setTimeout` o los eventos de entrada y salida."
+    },
+    {
+      "titulo": "El repintado va entre tareas",
+      "texto": "No es una tarea más: el navegador lo coloca entre tareas cuando le corresponde."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "El orden de salida, y qué pasa con una tarea larga",
+    "lenguaje": "ts",
+    "intro": "Cuatro líneas bastan para ver las dos colas. Es el programa de la máquina de arriba.",
+    "variantes": [
+      {
+        "etiqueta": "Orden de salida",
+        "codigo": "console.log(\"A\")                                    // síncrona: sale ya\nsetTimeout(() => console.log(\"B\"), 0)               // macrotarea\nPromise.resolve().then(() => console.log(\"C\"))     // microtarea\nconsole.log(\"D\")                                    // síncrona: sale ya\n\n// Salida: A D C B",
+        "nota": "Las microtareas se vacían **antes** de seguir con una macrotarea: por eso la promesa (C) sale antes que el temporizador (B)."
+      },
+      {
+        "etiqueta": "Tarea larga",
+        "codigo": "function calculoLargo(): void {\n  const fin = Date.now() + 3000\n  while (Date.now() < fin) {\n    // ocupa el hilo durante tres segundos\n  }\n}\n\nsetTimeout(() => console.log(\"tic\"), 0)\ncalculoLargo()                       // nadie puede interrumpirlo\nconsole.log(\"fin del cálculo\")       // sale antes que \"tic\"",
+        "nota": "Mientras ocupa el hilo, los clics y el repintado esperan. La salida práctica: **trocear** el trabajo pesado o sacarlo del hilo principal."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: el orden A D C B es el de la máquina de este sitio; las líneas no son del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Creer que setTimeout con 0 ms es inmediato",
+    "texto": "Con cero milisegundos, `setTimeout` **aplaza** la función hasta que acaba lo que ya estaba en curso y en cola; ni se ejecuta al instante ni garantiza un plazo exacto. Pruébalo en la máquina: la «B» del temporizador sale detrás de la «C» de la promesa."
+  },
+  "cuando": {
+    "si": [
+      "Quieres entender por qué un `setTimeout` de 0 ms no sale al instante.",
+      "Una promesa parece resolverse **antes** que un temporizador.",
+      "La interfaz se **congela** durante un cálculo largo."
+    ],
+    "no": [
+      "Una tarea larga ocupa el hilo y deja **clics y repintado** esperando.",
+      "Nadie puede interrumpirla: hay que **trocear** el trabajo pesado o sacarlo del hilo principal."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "puntos_clave": [
+    "El motor de JavaScript del navegador tiene un solo hilo; la concurrencia es aparente",
+    "El bucle de eventos encola el trabajo y lo atiende por turnos",
+    "Las microtareas, como las promesas, se vacían antes de pasar a las macrotareas",
+    "Los temporizadores y los eventos de entrada y salida son macrotareas",
+    "Una tarea larga bloquea el repintado y la respuesta a la interacción"
+  ],
+  "matices": [
+    "El repintado no es una macrotarea: el navegador lo intercala entre tareas, a su ritmo.",
+    "Con cero milisegundos, setTimeout aplaza la función; no la ejecuta de inmediato ni garantiza un plazo exacto."
+  ],
+  "video": {
+    "id": "Rla0IMxIlNc",
+    "titulo": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+    "inicio": "04:40",
+    "segundos": 280,
+    "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=280s",
+    "que_cuenta": "Usa la analogía de los Sims para explicar el bucle de eventos y distingue microtareas de macrotareas."
+  },
+  "relacionados": [
+    "dom-y-dom-virtual",
+    "pilas-y-colas",
+    "condiciones-de-carrera",
+    "websockets-y-tiempo-real"
+  ],
+  "maquina": {
+    "tecnica": "canvas",
+    "idea": "Una pila de llamadas, una cola de microtareas y otra de macrotareas, con piezas que se mueven de una a otra y un indicador de cuándo se pinta.",
+    "interaccion": "El usuario lanza un setTimeout, una promesa y una tarea larga, y predice el orden de salida antes de verlo avanzar paso a paso; con la tarea larga comprueba cómo se detiene el repintado."
+  }
+}

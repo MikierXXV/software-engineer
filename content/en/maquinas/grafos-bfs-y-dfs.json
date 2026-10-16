@@ -1,0 +1,235 @@
+{
+  "mecanica": "grafo-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "A graph of nine nodes, A to I, traversed from a starting node you change by tapping it. On the right (below, on narrow screens) you see the frontier: the structure holding what is pending, which is a queue in breadth-first traversal, a stack in depth-first and a priority queue in Dijkstra; the token that leaves is the one at the head of the queue, the one on top of the stack or the cheapest one. Thick edges mark how each node was discovered: they fan out with the queue and sink along a single path with the stack. Three rows keep each traversal’s visit order on the same graph so you can compare them. You advance with the button and, in challenge mode, you point at the node that leaves now.",
+    "resolucion": "The graph does not change: the structure holding what is pending does. A queue explores level by level, a stack sinks down one path to the bottom, and a priority queue with costs finds the cheapest path.",
+    "grafo": {
+      "origen": "A",
+      "nodos": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "aristas": [
+        [
+          "A",
+          "B",
+          4
+        ],
+        [
+          "A",
+          "C",
+          2
+        ],
+        [
+          "A",
+          "D",
+          7
+        ],
+        [
+          "B",
+          "E",
+          3
+        ],
+        [
+          "C",
+          "F",
+          5
+        ],
+        [
+          "C",
+          "D",
+          3
+        ],
+        [
+          "D",
+          "G",
+          4
+        ],
+        [
+          "E",
+          "F",
+          6
+        ],
+        [
+          "F",
+          "G",
+          2
+        ],
+        [
+          "E",
+          "H",
+          5
+        ],
+        [
+          "F",
+          "H",
+          4
+        ],
+        [
+          "F",
+          "I",
+          3
+        ],
+        [
+          "G",
+          "I",
+          5
+        ],
+        [
+          "H",
+          "I",
+          2
+        ]
+      ],
+      "posiciones": {
+        "ancha": {
+          "A": [
+            40,
+            150
+          ],
+          "B": [
+            120,
+            60
+          ],
+          "C": [
+            120,
+            150
+          ],
+          "D": [
+            120,
+            240
+          ],
+          "E": [
+            230,
+            60
+          ],
+          "F": [
+            230,
+            150
+          ],
+          "G": [
+            230,
+            240
+          ],
+          "H": [
+            340,
+            95
+          ],
+          "I": [
+            340,
+            205
+          ]
+        },
+        "estrecha": {
+          "A": [
+            40,
+            112
+          ],
+          "B": [
+            108,
+            36
+          ],
+          "C": [
+            108,
+            112
+          ],
+          "D": [
+            108,
+            188
+          ],
+          "E": [
+            196,
+            36
+          ],
+          "F": [
+            196,
+            112
+          ],
+          "G": [
+            196,
+            188
+          ],
+          "H": [
+            292,
+            74
+          ],
+          "I": [
+            292,
+            150
+          ]
+        }
+      }
+    },
+    "rotulos": {
+      "gv_ctl_algo": "Traversal",
+      "gv_op_bfs": "Breadth-first (queue)",
+      "gv_op_dfs": "Depth-first (stack)",
+      "gv_op_dij": "Dijkstra (priority)",
+      "gv_btn_visitar": "Visit the next one",
+      "gv_btn_reto": "Challenge: which node leaves?",
+      "gv_m_visitados": "Visited",
+      "gv_m_frontera": "In the frontier",
+      "gv_de": "{k} of {max}",
+      "gv_aria_nodo": "Node {id}: press to start the traversal from here",
+      "gv_aria_reto_nodo": "Node {id}: press to answer",
+      "gv_aria_reto_ficha": "Token {id}: press to answer",
+      "gv_aria_ficha": "Frontier token {id}",
+      "gv_aria_rancia": "Duplicate token {id}: already visited",
+      "gv_front_cola": "Frontier: queue",
+      "gv_front_pila": "Frontier: stack",
+      "gv_front_prio": "Frontier: priority queue",
+      "gv_regla_cola": "first in, first out",
+      "gv_regla_pila": "last in, first out",
+      "gv_regla_prio": "the cheapest leaves first",
+      "gv_vacia": "empty",
+      "gv_sin_empezar": "empty",
+      "gv_sale_der": "leaves ▸",
+      "gv_sale_izq": "◂ leaves",
+      "gv_entra": "enters",
+      "gv_orden": "Visit order",
+      "gv_fila_cola": "Queue",
+      "gv_fila_pila": "Stack",
+      "gv_fila_prio": "Priority",
+      "gv_ninguna": "—",
+      "gv_y": " and ",
+      "gv_y_ultimo": ", and ",
+      "gv_intro_cola": "We start at **{id}**: it is the only thing in the queue. A queue always takes out whoever has waited longest. Press “Visit the next one”, or tap another node to change the start.",
+      "gv_intro_pila": "We start at **{id}**: it is the only thing in the stack. A stack always takes out the last one that went in. Press “Visit the next one”, or tap another node to change the start.",
+      "gv_intro_prio": "We start at **{id}** with distance 0. The priority queue always takes out the cheapest pending node; the numbers next to the nodes are their distances.",
+      "gv_ya": "The traversal is over. Reset, switch traversal or tap another node to start again.",
+      "gv_sale_cola": "**{id}** leaves from the head of the queue (the first one in).",
+      "gv_entran_cola": "Its not-yet-discovered neighbors join at the end: {lista}.",
+      "gv_sin_vecinos": "It has no new neighbors: nothing enters.",
+      "gv_fin_cola": "**Breadth-first** traversal done: {orden}. It went level by level, like a wave.",
+      "gv_descarta": "Before that, {n} already-visited {n|duplicate|duplicates} came out and got discarded.",
+      "gv_sale_pila": "**{id}** leaves from the top of the stack (the last one in).",
+      "gv_entran_pila": "Its unvisited neighbors go in: {lista}. The last one in leaves first, **{ultimo}**.",
+      "gv_fin_pila": "**Depth-first** traversal done: {orden}. It followed one path to the bottom before turning back.",
+      "gv_sobran": "The stack still held {n} already-visited {n|duplicate|duplicates}: they are discarded and the stack empties.",
+      "gv_sale_prio": "**{id}** leaves (distance {d}), the cheapest pending node: it is now final.",
+      "gv_dij_nuevo": "{x} = {d}",
+      "gv_dij_mejora": "{x} drops from {a} to {b}",
+      "gv_dij_cambios": "It improves its neighbors: {lista}.",
+      "gv_dij_sin": "No neighbor improves.",
+      "gv_fin_prio": "All computed: {orden}. The thick edges are the cheapest paths from the start, even if they are not the ones with fewest hops.",
+      "gv_ficha_cola": "Token {id} waits its turn: in a queue, whoever has waited longest leaves first.",
+      "gv_ficha_pila": "Token {id} waits its turn: in a stack, the last one in leaves first.",
+      "gv_ficha_prio": "Token {id} waits its turn: in a priority queue, the cheapest leaves first.",
+      "gv_reto_on": "Challenge on: before each visit, you point at the node that leaves.",
+      "gv_reto_off": "Challenge off.",
+      "gv_reto_cola": "In the queue, which node leaves now? Tap the node in the graph or its token.",
+      "gv_reto_pila": "In the stack, which node leaves now? Tap the node in the graph or its token.",
+      "gv_reto_prio": "In the priority queue, which node leaves now? Tap the node in the graph or its token.",
+      "gv_reto_ok": "That’s it!",
+      "gv_reto_fallo": "No: **{id}** leaves, because {regla}."
+    }
+  }
+}

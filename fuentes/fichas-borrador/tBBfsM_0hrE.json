@@ -1,0 +1,104 @@
+{
+  "video": {
+    "id": "tBBfsM_0hrE",
+    "titulo": "El PROBLEMA más DIFÍCIL de la INFORMÁTICA",
+    "url": "https://www.youtube.com/watch?v=tBBfsM_0hrE",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "clase-p-tiempo-polinomial",
+      "titulo": "La clase P: problemas resolubles en tiempo polinomial",
+      "resumen": "P agrupa los problemas que un algoritmo resuelve en un tiempo que crece como una potencia del tamaño de la entrada. Se consideran los problemas «fáciles» desde el punto de vista computacional.",
+      "desarrollo": "En complejidad computacional se habla de clases de problemas. La clase P contiene los que se pueden resolver en tiempo polinomial, es decir, cuando el esfuerzo crece como el tamaño de la entrada elevado a una potencia fija, como n al cuadrado o n al cubo. Aunque el coste aumente con el tamaño, lo hace de manera razonable.\n\nUn ejemplo que se ofrece es el cálculo del determinante de una matriz cuadrada. A medida que la matriz crece, el cálculo es más costoso, pero los algoritmos conocidos tienen un coste polinomial, del orden del cubo del tamaño, de modo que no se dispara ni se vuelve inviable.\n\nLo contrario sería un crecimiento exponencial, donde cada elemento adicional multiplica el tiempo y el problema se vuelve intratable pronto. Por eso, en la práctica, pertenecer a P se interpreta como tener una solución eficiente. La distinción entre polinomial y exponencial es una de las ideas centrales para razonar sobre qué problemas son abordables.",
+      "puntos_clave": [
+        "P: problemas resolubles en tiempo polinomial",
+        "El tiempo crece como n elevado a una constante, no de forma exponencial",
+        "Ejemplo: calcular el determinante de matrices cuadradas",
+        "Se asocia con problemas que sabemos resolver con eficiencia",
+        "La frontera polinomial/exponencial es clave en complejidad"
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=tBBfsM_0hrE&t=30s",
+        "que_cuenta": "Define la clase P de forma simplificada y la ilustra con un cálculo matricial."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una gráfica de tiempo frente al tamaño de entrada con curvas n, n al cuadrado, n al cubo y 2 elevado a n.",
+        "interaccion": "El usuario desliza el tamaño de la entrada y ve cómo las curvas polinomiales siguen siendo manejables mientras la exponencial se dispara."
+      },
+      "relacionados": [
+        "clase-np-verificacion-eficiente",
+        "p-versus-np"
+      ],
+      "avisos_rigor": [
+        "La explicación es deliberadamente simplificada, como el propio entrevistado advierte",
+        "Que el determinante cuesta «n al cuadrado o n al cubo» se dice de memoria; en la práctica depende del algoritmo"
+      ]
+    },
+    {
+      "id": "clase-np-verificacion-eficiente",
+      "titulo": "La clase NP: soluciones fáciles de verificar",
+      "resumen": "NP agrupa los problemas cuyas soluciones pueden comprobarse rápidamente, aunque encontrarlas pueda ser mucho más difícil. El sudoku es el ejemplo típico.",
+      "desarrollo": "Los problemas de la clase NP se caracterizan por la verificación. Si alguien te da una solución, puedes comprobar en tiempo polinomial si es correcta. Con un sudoku es muy claro: si el tablero está relleno, basta con revisar filas, columnas y cajas para confirmar que es válido, un trabajo corto. Pero encontrar la solución desde cero, sobre todo en versiones generalizadas de tamaño grande, es considerablemente más complicado.\n\nEsa asimetría entre comprobar y descubrir es lo que hace interesante a la clase. Todo problema de P está también en NP: si sabes resolverlo rápido, puedes comprobar una respuesta simplemente resolviéndolo de nuevo. Lo contrario es lo que no se sabe.\n\nDentro de NP hay problemas especialmente duros, los NP-completos, a los que se reducen todos los demás de la clase. El problema del viajante, en su versión de decisión (¿hay una ruta que visite todas las ciudades con longitud menor que k?), es un caso de esa familia. Es una pieza muy utilizada en logística y grafos, y el hecho de que no se conozca un algoritmo eficiente para él explica la importancia práctica del tema.",
+      "puntos_clave": [
+        "NP: la verificación de una solución es eficiente",
+        "El sudoku es fácil de comprobar y difícil de resolver en general",
+        "P está contenida en NP",
+        "Los NP-completos son los más duros de la clase",
+        "El problema del viajante es NP-completo"
+      ],
+      "cita_video": {
+        "inicio": "01:32",
+        "url": "https://www.youtube.com/watch?v=tBBfsM_0hrE&t=92s",
+        "que_cuenta": "Explica NP como problemas fáciles de verificar y menciona el problema del viajante como NP-completo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un sudoku con una columna de «comprobar» que se ilumina rápidamente y otra de «resolver» que muestra un contador de intentos.",
+        "interaccion": "El usuario introduce una solución completa y ve el verificador aceptarla o rechazarla en pocos pasos, mientras que el resolutor necesita muchos intentos."
+      },
+      "relacionados": [
+        "clase-p-tiempo-polinomial",
+        "p-versus-np"
+      ],
+      "avisos_rigor": [
+        "Se menciona el viajante como NP-completo de pasada; lo es en su versión de decisión, no en la de optimización",
+        "El vídeo remite a otro del entrevistado para los detalles de NP-completitud"
+      ]
+    },
+    {
+      "id": "p-versus-np",
+      "titulo": "P contra NP: el problema del milenio",
+      "resumen": "P versus NP pregunta si todo problema cuya solución se verifica rápido también se puede resolver rápido. Es un problema del milenio con un premio de un millón de dólares.",
+      "desarrollo": "Sabemos que P está dentro de NP. La pregunta abierta es la inversa: ¿todo problema verificable con eficiencia tiene también un algoritmo eficiente que lo resuelva? Es decir, ¿son iguales las dos clases? Se plantea como una cuestión de inclusión entre conjuntos, y nadie ha demostrado ni que lo sean ni que no.\n\nEs uno de los siete problemas del milenio, con un millón de dólares para quien lo resuelva, y además se entraría en la historia de las matemáticas y la computación. Las implicaciones serían enormes: si P fuera igual a NP, problemas como el del viajante tendrían, en teoría, un algoritmo de tiempo polinomial.\n\nHay un matiz importante sobre cómo funcionan las demostraciones matemáticas. Podría probarse que un algoritmo existe sin construirlo. Esa prueba no constructiva diría que hay solución eficiente sin decir cuál es, y de ella no se desprendería una manera práctica de encontrarla. Por eso, incluso una respuesta afirmativa no garantiza una utilidad inmediata.",
+      "puntos_clave": [
+        "Pregunta si P es igual a NP",
+        "Se sabe que P está contenido en NP; la inversa sigue abierta",
+        "Es un problema del milenio con premio de un millón de dólares",
+        "P igual a NP implicaría soluciones eficientes para los NP-completos",
+        "Una demostración podría ser no constructiva y no dar el algoritmo"
+      ],
+      "cita_video": {
+        "inicio": "02:02",
+        "url": "https://www.youtube.com/watch?v=tBBfsM_0hrE&t=122s",
+        "que_cuenta": "Plantea la pregunta de P versus NP, su premio y sus implicaciones, incluida la posibilidad de una prueba no constructiva."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos diagramas de Venn: uno con P dentro de NP y otro con ambos círculos coincidiendo, con el viajante colocado en la zona de los problemas más duros.",
+        "interaccion": "El usuario alterna entre «P distinto de NP» y «P igual a NP» y ve qué problemas cambiarían de zona."
+      },
+      "relacionados": [
+        "clase-p-tiempo-polinomial",
+        "clase-np-verificacion-eficiente"
+      ],
+      "avisos_rigor": [
+        "Es una entrevista informal y se simplifica; el enunciado formal usa máquinas de Turing no deterministas",
+        "La afirmación de que P igual a NP sería «lo que cambia el mundo» no se desarrolla: conviene no darla por cerrada"
+      ]
+    }
+  ]
+}

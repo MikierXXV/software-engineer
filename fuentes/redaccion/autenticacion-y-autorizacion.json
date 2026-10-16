@@ -1,0 +1,145 @@
+{
+  "simbolo": "Au",
+  "sinonimos": [
+    "autenticación",
+    "autorización",
+    "authn",
+    "authz",
+    "login",
+    "inicio de sesión",
+    "token",
+    "JWT",
+    "OAuth",
+    "401",
+    "403",
+    "permisos",
+    "roles",
+    "control de acceso"
+  ],
+  "resumen": "La autenticación averigua quién eres; la autorización decide qué puedes hacer una vez identificado. Son preguntas distintas y confundirlas es una fuente clásica de agujeros: que el sistema sepa quién eres no significa que te deje tocar los datos de otro.",
+  "desarrollo": "Cuando alguien llama a un backend aparecen dos preguntas que se suelen mezclar. La primera es de identidad: a partir de lo que presenta —credenciales, un token—, ¿a qué usuario corresponde? Si no se puede establecer, no entra. La segunda depende de la primera: conocido el usuario y el contexto, ¿puede ejecutar esta acción sobre este recurso? En una plataforma de blogs, todo usuario identificado puede crear entradas, pero solo la autora puede borrar la suya. Saber que eres Ana no implica dejarte borrar el texto de Luis.\n\nEn la práctica casi todos los endpoints exigen autenticación, con excepciones evidentes: el inicio de sesión y el registro son públicos por definición. La autorización, en cambio, se decide endpoint por endpoint, según el rol, la propiedad de los datos o permisos concretos, así que debe revisarse en cada operación y no solo en la puerta de entrada. Por eso se asocian a dos respuestas distintas: no identificado frente a identificado pero no permitido (401 y 403).\n\nUn prototipo sin estas piezas deja que cualquiera actúe en nombre de cualquiera. Falta un sistema de identidad, por ejemplo con tokens firmados o con OAuth, y faltan reglas de integridad que el servidor debe imponer aunque la interfaz no las ofrezca, como impedir que alguien se valore a sí mismo o repita la misma acción sobre la misma persona. La lección es general: la interfaz no es una barrera, porque un cliente puede saltarse la pantalla, y la comprobación se hace siempre en el servidor. Con agentes de IA se aplica igual, con permisos mínimos para lo que necesiten.",
+  "idea": "La autenticación averigua quién eres; la autorización decide qué puedes hacer una vez identificado. Son dos preguntas distintas y la segunda necesita la primera.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "La recepción de un edificio",
+        "texto": "Primero te piden que te identifiques; después, tu tarjeta solo abre las puertas que te corresponden, y cada puerta la vuelve a comprobar. Que **sepan quién eres** no significa que te dejen **entrar en cualquier despacho**.",
+        "icono": "llave"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Dos preguntas que se mezclan",
+      "texto": "Cuando alguien llama a un backend aparecen dos preguntas: una de identidad y otra de permiso. Se responden en ese orden, y cada una con su propia comprobación."
+    },
+    {
+      "titulo": "Identidad",
+      "texto": "A partir de lo que presenta —credenciales, un token—, ¿a qué usuario corresponde? Si no se puede establecer, **no entra**."
+    },
+    {
+      "titulo": "Permiso",
+      "texto": "Conocido el usuario y el contexto, ¿puede ejecutar esta acción sobre este recurso? En un blog, todo usuario identificado puede crear entradas, pero **solo la autora puede borrar la suya**."
+    },
+    {
+      "titulo": "Dónde se exige cada una",
+      "texto": "En una aplicación con cuentas, la mayoría de los endpoints exigen autenticación; el inicio de sesión y el registro, no. La autorización se decide endpoint por endpoint, según el rol, la propiedad de los datos o permisos concretos."
+    },
+    {
+      "titulo": "Dos respuestas distintas",
+      "texto": "No identificado frente a identificado pero no permitido: se asocian a dos respuestas, **401** y **403**. La autorización se revisa en cada operación, no solo en la puerta de entrada."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Autenticación frente a autorización",
+    "columnas": [
+      "Autenticación",
+      "Autorización"
+    ],
+    "filas": [
+      {
+        "criterio": "La pregunta",
+        "valores": [
+          "¿Quién eres?",
+          "¿Puedes hacer esto, sobre este recurso?"
+        ]
+      },
+      {
+        "criterio": "Se basa en",
+        "valores": [
+          "Lo que presentas: credenciales, un token",
+          "El rol, la propiedad de los datos o permisos concretos"
+        ]
+      },
+      {
+        "criterio": "Dónde se exige",
+        "valores": [
+          "En la mayoría de los endpoints; nunca en inicio de sesión ni registro",
+          "Endpoint por endpoint, en cada operación"
+        ]
+      },
+      {
+        "criterio": "Si falla",
+        "valores": [
+          "401: no identificado",
+          "403: identificado, pero no permitido"
+        ]
+      },
+      {
+        "criterio": "Ejemplo del blog",
+        "valores": [
+          "Eres Ana",
+          "Ana puede borrar su entrada, no la de Luis"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Creer que la interfaz protege",
+    "texto": "Un cliente puede saltarse la pantalla: la comprobación se hace **siempre en el servidor**. Un prototipo sin esas piezas deja que cualquiera actúe en nombre de cualquiera. Pruébalo en la máquina: «Quién llama y qué pide» → «Ana, el de Luis»."
+  },
+  "cuando": {
+    "si": [
+      "Un endpoint toca datos de una persona concreta: exige identidad y comprueba la propiedad.",
+      "Hay roles que hacen cosas distintas: decide el permiso **en cada endpoint**.",
+      "Un agente de IA actúa en tu sistema: dale **permisos mínimos** para lo que necesite."
+    ],
+    "no": [
+      "Inicio de sesión y registro son públicos por definición: no exigen autenticación.",
+      "Una comprobación débil permite actuar sobre datos de otros.",
+      "La interfaz no es una barrera: las reglas se imponen en el servidor."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Cómo se establece la identidad",
+      "texto": "Hace falta un sistema de identidad, por ejemplo con tokens firmados o con OAuth. Aquí solo se nombran: cómo funcionan y cuál elegir queda fuera."
+    },
+    {
+      "titulo": "Reglas de integridad en el servidor",
+      "texto": "El servidor debe imponer reglas aunque la interfaz no las ofrezca, como impedir que alguien se valore a sí mismo o repita la misma acción sobre la misma persona."
+    }
+  ],
+  "puntos_clave": [
+    "Autenticar es identificar al usuario; autorizar es comprobar sus permisos",
+    "La autorización necesita antes la identidad",
+    "Login y registro son los endpoints que no exigen autenticación",
+    "Los permisos dependen del rol, del recurso y del contexto, y se revisan en cada operación",
+    "Una comprobación débil permite actuar sobre datos de otros",
+    "La interfaz no protege: las reglas se imponen en el servidor"
+  ],
+  "matices": [
+    "JWT y OAuth se citan solo de pasada como ejemplos; los vídeos no explican su funcionamiento ni cuál elegir.",
+    "La asociación con los códigos 401 y 403 es la convención de HTTP, no algo que fijen los vídeos. Ojo con el nombre: el 401 se llama «Unauthorized», aunque significa «no autenticado».",
+    "Algunas APIs responden 404 en lugar de 403 a propósito, para no revelar que el recurso de otro existe."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos barreras en serie: primero un control de identidad y luego una tabla de permisos; la petición se detiene en una u otra con un motivo distinto, 401 o 403.",
+    "interaccion": "El usuario elige quién llama (anónimo, Ana, Luis, administrador) y sobre qué recurso, y ve en qué barrera se detiene; edita la tabla de permisos y comprueba qué pasa cuando falta la comprobación de propiedad."
+  },
+  "omitido": []
+}

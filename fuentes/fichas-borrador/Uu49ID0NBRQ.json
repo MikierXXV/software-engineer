@@ -1,0 +1,140 @@
+{
+  "video": {
+    "id": "Uu49ID0NBRQ",
+    "titulo": "¿Qué es DOCKER y como funciona? 🐋| Tutorial Docker #1",
+    "url": "https://www.youtube.com/watch?v=Uu49ID0NBRQ",
+    "canal": "BettaTech"
+  },
+  "familia": "cloud-devops",
+  "conceptos": [
+    {
+      "id": "contenerizacion",
+      "titulo": "Contenerización y aplicaciones autocontenidas",
+      "resumen": "Empaquetar una aplicación con todo lo que necesita para ejecutarse, de modo que funcione igual en cualquier máquina.",
+      "desarrollo": "Todo programa corre en un ordenador, ya sea el tuyo o el de un proveedor de nube, y depende de software de apoyo. Para ejecutar una aplicación Python necesitas Python instalado; para una de Java, la versión adecuada de Java. Si la máquina destino no tiene exactamente lo que se espera, el programa falla, y es el clásico «en mi máquina funciona».\n\nUna aplicación autocontenida lleva consigo esas dependencias: el intérprete, las librerías y la configuración que necesita. Así se puede mover a cualquier equipo y ejecutarse de la misma manera, sin instalar nada a mano ni pelear con versiones.\n\nLa contenerización es la técnica que lo consigue. Se ha vuelto estándar porque permite desplegar de forma repetible y consistente en desarrollo, pruebas y producción. Docker es la herramienta más popular para hacerlo.",
+      "puntos_clave": [
+        "Un programa necesita software de soporte para ejecutarse.",
+        "Autocontenida significa que lleva sus dependencias consigo.",
+        "Se ejecuta igual en cualquier máquina que soporte el motor.",
+        "Evita problemas de versiones entre entornos.",
+        "Docker es el motor de contenedores más conocido."
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=Uu49ID0NBRQ&t=30s",
+        "que_cuenta": "Introduce la contenerización y qué significa que una aplicación sea autocontenida."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una aplicación dentro de una caja junto a sus dependencias, que se coloca sin cambios en máquinas distintas.",
+        "interaccion": "El usuario cambia el entorno de la máquina destino y comprueba que la caja sigue funcionando igual."
+      },
+      "relacionados": ["contenedor-vs-maquina-virtual", "imagenes-y-docker-hub"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "contenedor-vs-maquina-virtual",
+      "titulo": "Contenedor frente a máquina virtual",
+      "resumen": "Una máquina virtual incluye un sistema operativo completo; un contenedor comparte el núcleo y los recursos del sistema anfitrión y es mucho más ligero.",
+      "desarrollo": "Una máquina virtual empaqueta un sistema operativo entero junto con la aplicación. Eso incluye drivers, utilidades y multitud de ficheros que el equipo anfitrión ya tiene. Es un derroche de recursos, y si quieres alojar varias aplicaciones acabas con muchos sistemas operativos funcionando a la vez hasta que la máquina se queda sin memoria.\n\nLos contenedores ofrecen virtualización a nivel de sistema operativo. En lugar de llevar un sistema entero, comparten con el anfitrión el núcleo y buena parte de los ficheros base, y solo añaden lo propio de la aplicación. Cada contenedor está aislado de los demás, pero arranca en segundos y consume mucho menos.\n\nMatiz: no son mejores en todo. Una máquina virtual ofrece un aislamiento más fuerte y permite ejecutar sistemas operativos distintos del anfitrión; un contenedor, en cambio, comparte núcleo y, por tanto, depende del tipo de núcleo del anfitrión.",
+      "puntos_clave": [
+        "La VM lleva un sistema operativo completo.",
+        "El contenedor comparte el núcleo del anfitrión.",
+        "Los contenedores consumen menos y arrancan más rápido.",
+        "Se pueden ejecutar muchos más contenedores que VM por máquina.",
+        "La VM da un aislamiento más fuerte."
+      ],
+      "cita_video": {
+        "inicio": "01:31",
+        "url": "https://www.youtube.com/watch?v=Uu49ID0NBRQ&t=91s",
+        "que_cuenta": "Compara la virtualización completa con los contenedores y explica por qué estos gastan menos recursos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos pilas: apps sobre sistemas operativos completos sobre un hipervisor, frente a apps sobre un motor de contenedores que comparte el sistema anfitrión.",
+        "interaccion": "El usuario añade aplicaciones a cada modelo y ve cómo crece el consumo de memoria."
+      },
+      "relacionados": ["contenerizacion", "imagenes-y-docker-hub"],
+      "avisos_rigor": [
+        "El vídeo presenta la comparación de forma simplificada: el aislamiento y la seguridad de las máquinas virtuales son superiores en muchos casos."
+      ]
+    },
+    {
+      "id": "imagenes-y-docker-hub",
+      "titulo": "Imágenes y Docker Hub",
+      "resumen": "Una imagen es la plantilla inmutable de una aplicación empaquetada; Docker Hub es el repositorio público donde se publican y descargan.",
+      "desarrollo": "Una imagen contiene la aplicación y todo lo necesario para ejecutarla. A partir de ella se arrancan contenedores, igual que de una clase se crean objetos. Las imágenes se almacenan en registros, y el más conocido es Docker Hub.\n\nEn el ejemplo del vídeo se busca la imagen de MongoDB y se usa la oficial, que mantiene el propio proyecto. Conviene fijarse en eso porque cualquiera puede subir imágenes a Docker Hub, y puede haber versiones modificadas, con complementos o con paquetes de aplicaciones enteras en una sola imagen. No todas son de fiar.\n\nPara traerla al equipo se usa `docker pull mongo`, que descarga las capas necesarias. Con `docker images` se listan las que ya están disponibles localmente. Se puede indicar una etiqueta para fijar una versión concreta; si no, se descarga la más reciente.",
+      "puntos_clave": [
+        "La imagen es la plantilla de la que salen los contenedores.",
+        "Docker Hub es un registro público de imágenes.",
+        "Hay imágenes oficiales y otras subidas por cualquiera.",
+        "`docker pull` descarga y `docker images` lista las locales.",
+        "Las etiquetas permiten fijar versiones."
+      ],
+      "cita_video": {
+        "inicio": "03:35",
+        "url": "https://www.youtube.com/watch?v=Uu49ID0NBRQ&t=215s",
+        "que_cuenta": "Muestra cómo buscar la imagen oficial de MongoDB en Docker Hub, descargarla y listar las imágenes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un registro en la nube con varias imágenes y una flecha de descarga hacia el almacén local de imágenes.",
+        "interaccion": "El usuario elige una imagen y una etiqueta y ve qué se descarga y cuánto ocupa."
+      },
+      "relacionados": ["contenerizacion", "docker-run-y-puertos"],
+      "avisos_rigor": [
+        "Los números de versión y los comandos de cliente que aparecen (Docker 18 y la consola mongo) son antiguos; hoy la consola de MongoDB es mongosh."
+      ]
+    },
+    {
+      "id": "docker-run-y-puertos",
+      "titulo": "Ejecutar un contenedor y mapear puertos",
+      "resumen": "`docker run` crea y arranca un contenedor desde una imagen; con el mapeo de puertos se hace accesible desde el equipo anfitrión.",
+      "desarrollo": "Con la imagen descargada, falta crear un contenedor que la ejecute. El comando `docker run` hace esa tarea, indicando la imagen y algunos ajustes. El más importante al empezar es el puerto.\n\nUn contenedor tiene su propia red aislada, así que el servicio que escucha dentro no es visible desde fuera por defecto. MongoDB escucha en el 27017, y con la opción de publicar puertos se asocia el 27017 del anfitrión con el 27017 del contenedor. Entonces cualquier cliente del equipo, como la consola de MongoDB, puede conectarse a `localhost:27017` y crear bases de datos y documentos.\n\nLos puertos no tienen por qué coincidir: se puede publicar el 27018 del anfitrión hacia el 27017 interno, lo que permite levantar varias instancias a la vez sin choques. Si los datos importan, hay que montar un volumen, porque al borrar el contenedor se pierden.",
+      "puntos_clave": [
+        "`docker run` crea y arranca un contenedor desde una imagen.",
+        "La red del contenedor está aislada del anfitrión.",
+        "Publicar un puerto lo conecta con el anfitrión.",
+        "Los puertos de fuera y dentro pueden ser distintos.",
+        "Para conservar datos hacen falta volúmenes."
+      ],
+      "cita_video": {
+        "inicio": "04:06",
+        "url": "https://www.youtube.com/watch?v=Uu49ID0NBRQ&t=246s",
+        "que_cuenta": "Ejecuta un contenedor de MongoDB, asocia el puerto y se conecta desde otra terminal."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un contenedor con su puerto interno conectado mediante un puente a un puerto del anfitrión y a un cliente exterior.",
+        "interaccion": "El usuario cambia el puerto del anfitrión y comprueba qué dirección usa el cliente para conectarse."
+      },
+      "relacionados": ["imagenes-y-docker-hub", "contenedores-en-segundo-plano"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "contenedores-en-segundo-plano",
+      "titulo": "Contenedores en segundo plano y su gestión",
+      "resumen": "Con la opción `-d` el contenedor se ejecuta en background; `docker ps` lista los activos y `docker kill` detiene uno.",
+      "desarrollo": "Si lanzas un contenedor en primer plano desde la terminal, vive atado a ella: cerrar la ventana termina el proceso y, con él, la base de datos. Para evitarlo se añade la opción `-d` (detached), que lo arranca en segundo plano y devuelve la terminal.\n\nUna vez en background hay que saber qué está corriendo. `docker ps` muestra los contenedores en ejecución con su identificador y su nombre. Para detener uno, se pasa ese nombre o identificador a `docker kill`, que lo termina de inmediato. Existe también `docker stop`, más suave, que da tiempo al proceso para cerrar ordenadamente.\n\nEste ciclo (descargar imagen, ejecutar, listar, detener) es la base del uso diario. El siguiente nivel es construir tus propias imágenes con un Dockerfile, algo que queda para un tema posterior.",
+      "puntos_clave": [
+        "En primer plano, cerrar la terminal mata el contenedor.",
+        "`-d` lo ejecuta en segundo plano.",
+        "`docker ps` muestra los contenedores activos.",
+        "`docker kill` termina uno por su nombre o identificador.",
+        "`docker stop` lo detiene de forma ordenada."
+      ],
+      "cita_video": {
+        "inicio": "05:08",
+        "url": "https://www.youtube.com/watch?v=Uu49ID0NBRQ&t=308s",
+        "que_cuenta": "Explica cómo ejecutar en background, listar contenedores activos y matarlos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una terminal a la izquierda y una lista de contenedores a la derecha que cambian de estado con cada comando.",
+        "interaccion": "El usuario teclea comandos simulados (run, ps, kill) y ve el estado de la lista."
+      },
+      "relacionados": ["docker-run-y-puertos", "imagenes-y-docker-hub"],
+      "avisos_rigor": []
+    }
+  ]
+}

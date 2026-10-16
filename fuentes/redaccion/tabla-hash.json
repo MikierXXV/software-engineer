@@ -1,0 +1,115 @@
+{
+  "simbolo": "#",
+  "sinonimos": [
+    "hash table",
+    "hash map",
+    "diccionario",
+    "dictionary",
+    "mapa",
+    "map",
+    "conjunto",
+    "set",
+    "encadenamiento",
+    "buckets",
+    "two sum"
+  ],
+  "resumen": "Una tabla hash asocia claves con valores y una función convierte cada clave en la casilla donde se guarda, de modo que buscar, insertar y leer cuesta tiempo constante de media. Depende de repartir bien las claves y de resolver las colisiones, normalmente con listas en cada casilla.",
+  "desarrollo": "Imagina un archivador con cajones numerados. Para guardar la ficha de una persona aplicas una regla que, a partir de su nombre, da el número del cajón; para recuperarla, la misma regla te lleva directo, sin abrir los demás. Eso es una tabla hash: un conjunto de casillas (buckets o slots) y una función de hash que transforma la clave —un texto, un número, un objeto— en un índice. Frente a un vector sin ordenar, donde hay que revisar elemento a elemento, calcular el índice y mirar esa casilla cuesta lo mismo con diez elementos que con diez millones. Los diccionarios y mapas de casi cualquier lenguaje son tablas hash.\n\nTodo depende de la función. Tiene que ser determinista, porque misma clave debe dar siempre el mismo índice, y repartir de forma uniforme: una función que devolviera siempre cero amontonaría todo en una casilla y la estructura degeneraría en una lista larga. En la práctica se reutilizan funciones ya estudiadas en lugar de inventarlas. Aun así, como hay más claves posibles que casillas, dos claves distintas acabarán en la misma: es una colisión, inevitable, y la tabla debe convivir con ella. La estrategia más sencilla es el encadenamiento, una lista enlazada en cada casilla; se calcula el índice y se recorre esa lista corta comparando claves. Con buen reparto las listas son cortas y el coste sigue siendo casi constante; con mal reparto se acerca a lineal. Existen otras estrategias, como probar otras casillas libres.\n\nPor eso la promesa es de coste medio constante, no de peor caso. Y de ahí un patrón de entrevistas: cuando un problema dice «buscar rápido», piensa en un hash. Para hallar dos números que suman un objetivo se recorre la lista una vez guardando lo visto y preguntando si existe el complemento, objetivo menos el actual; para contar palabras, un diccionario con un contador por palabra. Ambos pasan de cuadrático a lineal, cambiando memoria por tiempo. La misma función sirve fuera de las tablas, para comprobar la integridad de ficheros o verificar contraseñas sin guardarlas en claro.",
+  "idea": "Una función de hash convierte cada clave en la casilla donde se guarda, y por eso buscar cuesta, de media, lo mismo con diez elementos que con diez millones.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un archivador con cajones numerados",
+        "texto": "Para guardar la ficha de una persona aplicas una regla que, a partir de su nombre, da el número del cajón; para recuperarla, la misma regla te lleva **directo**, sin abrir los demás.",
+        "icono": "datos"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Casillas y una función",
+      "texto": "Un conjunto de casillas (*buckets* o *slots*) y una función de hash que transforma la clave —un texto, un número, un objeto— en un índice."
+    },
+    {
+      "titulo": "Determinista y uniforme",
+      "texto": "La misma clave debe dar siempre el mismo índice, y el reparto debe ser uniforme. En la práctica se reutilizan funciones ya estudiadas en lugar de inventarlas."
+    },
+    {
+      "titulo": "Las colisiones no se evitan",
+      "texto": "Hay más claves posibles que casillas, así que dos claves distintas acabarán en la misma. Es inevitable: la tabla debe convivir con ello."
+    },
+    {
+      "titulo": "Encadenamiento",
+      "texto": "La estrategia más sencilla: una lista enlazada en cada casilla. Se calcula el índice y se recorre esa lista corta comparando claves."
+    },
+    {
+      "titulo": "Coste medio, no peor caso",
+      "texto": "Con buen reparto las listas son cortas y el coste sigue siendo casi constante; con mal reparto se acerca a **lineal**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Una tabla con encadenamiento, y para qué sirve",
+    "lenguaje": "ts",
+    "intro": "Una tabla mínima con una lista por casilla, y los dos patrones de entrevista que salen de ahí: guardar lo visto para buscar el complemento, y contar apariciones.",
+    "variantes": [
+      {
+        "etiqueta": "Encadenamiento",
+        "codigo": "class TablaHash<V> {\n  private casillas: Array<Array<[string, V]>>\n\n  constructor(private tamano = 8) {\n    this.casillas = Array.from({ length: tamano }, () => [])\n  }\n\n  // Función de juguete: en la práctica se reutilizan funciones ya estudiadas\n  private hash(clave: string): number {\n    let h = 0\n    for (const c of clave) h = (h * 31 + c.charCodeAt(0)) % this.tamano\n    return h\n  }\n\n  poner(clave: string, valor: V): void {\n    const cadena = this.casillas[this.hash(clave)]   // va directo a la casilla\n    const par = cadena.find(([k]) => k === clave)\n    if (par) par[1] = valor\n    else cadena.push([clave, valor])                // colisión: se añade a la cadena\n  }\n\n  obtener(clave: string): V | undefined {\n    const cadena = this.casillas[this.hash(clave)]\n    return cadena.find(([k]) => k === clave)?.[1]   // recorre solo esa lista corta\n  }\n}",
+        "nota": "Dos claves en la misma casilla **no se pisan**: comparten cadena."
+      },
+      {
+        "etiqueta": "Patrones de entrevista",
+        "codigo": "// Dos números que suman un objetivo: una sola pasada, guardando lo visto\nfunction dosSuman(numeros: number[], objetivo: number): [number, number] | null {\n  const vistos = new Map<number, number>()          // valor → posición\n  for (let i = 0; i < numeros.length; i++) {\n    const complemento = objetivo - numeros[i]\n    const j = vistos.get(complemento)\n    if (j !== undefined) return [j, i]\n    vistos.set(numeros[i], i)\n  }\n  return null\n}\n\n// Contar palabras: un contador por palabra\nfunction contarPalabras(palabras: string[]): Map<string, number> {\n  const cuenta = new Map<string, number>()\n  for (const p of palabras) cuenta.set(p, (cuenta.get(p) ?? 0) + 1)\n  return cuenta\n}",
+        "nota": "Ambos pasan de **cuadrático a lineal**, cambiando memoria por tiempo."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: las líneas son de este sitio, no del vídeo. Siguen lo que describe la fuente (casillas con listas, y los dos patrones de entrevista)."
+  },
+  "error_tipico": {
+    "titulo": "Esperar coste constante siempre",
+    "texto": "La promesa es de coste **medio** constante, no de peor caso. Una función que devolviera siempre cero amontonaría todo en una casilla y la tabla degeneraría en una lista larga. Pruébalo en la máquina: elige «Mala (longitud de la clave)»."
+  },
+  "cuando": {
+    "si": [
+      "Un problema dice **«buscar rápido»**: piensa en un hash.",
+      "Encontrar dos números que suman un objetivo, o **contar apariciones**, en una sola pasada.",
+      "Quitar duplicados o saber si algo **ya se ha visto**: un conjunto es una tabla hash sin valores."
+    ],
+    "no": [
+      "Si la función reparte mal o el tamaño de la tabla no es el adecuado: con muchas colisiones el coste se degrada hasta lineal."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Otras formas de resolver colisiones",
+      "texto": "El encadenamiento no es la única estrategia: existen otras, como probar otras casillas libres."
+    },
+    {
+      "titulo": "Los diccionarios son tablas hash",
+      "texto": "La mayoría de los diccionarios y mapas de los lenguajes —el `dict` de Python, el `Map` de JavaScript, el `HashMap` de Java— son tablas hash; otros, como `std::map` de C++, son árboles ordenados. Frente a un vector sin ordenar, donde hay que revisar elemento a elemento, calcular el índice y mirar esa casilla cuesta lo mismo con diez elementos que con diez millones."
+    },
+    {
+      "titulo": "La función, sin tabla",
+      "texto": "La misma función de hash sirve fuera de las tablas: para comprobar la integridad de ficheros o verificar contraseñas **sin guardarlas en claro**. Para contraseñas se usan funciones lentas a propósito, como bcrypt o Argon2, no las rápidas de una tabla."
+    }
+  ],
+  "puntos_clave": [
+    "Asocia claves con valores mediante una función de hash que da el índice de una casilla",
+    "Buscar, insertar y leer cuesta tiempo constante de media, no en el peor caso",
+    "La función debe ser determinista y repartir uniformemente",
+    "Las colisiones son inevitables; el encadenamiento guarda una lista por casilla",
+    "Patrón de entrevista: guardar lo visto para buscar el complemento o contar apariciones en una sola pasada"
+  ],
+  "matices": [
+    "Cuando la tabla se llena demasiado, crece y recoloca todas las claves: esa operación es lineal, pero como ocurre de tarde en tarde el coste por inserción sigue siendo constante en promedio (amortizado).",
+    "El encadenamiento no es la única estrategia de resolución; el vídeo deja para otro momento el direccionamiento abierto."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una fila de casillas numeradas y, a la izquierda, una lista de nombres que pasan por una caja «función de hash» hasta su casilla; las colisiones forman cadenas de nodos. Un histograma compara una función uniforme con una que lo concentra todo.",
+    "interaccion": "El usuario inserta claves, elige la función y el número de casillas y ve crecer las cadenas y el coste de la búsqueda; ejecuta Two Sum paso a paso con el conjunto de complementos."
+  },
+  "omitido": []
+}

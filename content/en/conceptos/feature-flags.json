@@ -1,0 +1,142 @@
+{
+  "id": "feature-flags",
+  "familia_id": "cloud-devops",
+  "orden": 9,
+  "simbolo": "Ff",
+  "titulo": "Feature flags and gradual rollout (canary)",
+  "sinonimos": [
+    "feature flags",
+    "feature toggles",
+    "banderas de funcionalidad",
+    "toggles",
+    "interruptores",
+    "canary release",
+    "despliegue canary",
+    "gradual rollout",
+    "despliegue gradual",
+    "A/B testing",
+    "pruebas A/B",
+    "progressive rollout",
+    "rollout progresivo",
+    "trunk-based development",
+    "desarrollo sobre rama principal"
+  ],
+  "resumen": "A feature flag is a configurable switch that decides which version of a feature each user sees, so new code can be in production without being in view. It separates deploying from releasing, lets you expose the change gradually (canary) or compare variants (A/B) and is turned off without redeploying. Its cost is clutter in the code if flags aren't removed.",
+  "puntos_clave": [
+    "A flag is on or off for each user and is controlled from a panel, not from the code",
+    "It separates deploying from releasing: the code arrives off and is switched on later",
+    "Turning off means setting exposure to zero, without redeploying",
+    "Canary: staged exposure to a growing group, with stable user assignment",
+    "A/B: two variants assigned by the flag and a metric chosen beforehand",
+    "Each flag adds a conditional; they must be removed when done or they become technical debt"
+  ],
+  "matices": [
+    "The video is sponsored by a feature flag provider: the advantages are general, but the assessment of its product is not neutral.",
+    "The improvement percentages in the A/B example are made up; a real experiment needs a sample size and a statistical criterion that the video doesn't detail."
+  ],
+  "video": {
+    "id": "WP2yXIEDJ9c",
+    "titulo": "¿Deploy directo a Producción? Así lo hacen Sin Miedo",
+    "inicio": "01:01",
+    "segundos": 61,
+    "url": "https://www.youtube.com/watch?v=WP2yXIEDJ9c&t=61s",
+    "que_cuenta": "Explains with the example of a redesign what a feature flag is and how it is applied to a percentage of users."
+  },
+  "relacionados": [
+    "devops-y-ci-cd",
+    "observabilidad-y-slo",
+    "git-ramas-y-merge"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A population of users represented as dots, with a control panel that colors those who see the new version. Below, an exposure bar that grows in stages next to an error panel that reacts at each step, and two groups A and B with a click counter per group.",
+    "interaccion": "The user raises the exposure percentage in stages and sees errors appear in the panel; turns the flag off and sees everything go back without deploying; adds flags to the code and sees the paths grow until they remove the finished ones."
+  },
+  "idea": "A feature flag decides which version each user sees: new code reaches production switched off, is turned on in stages and is turned off again without redeploying.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "The canary in the mine",
+        "texto": "A small group detects the problem before everyone else and limits the damage, like the canary that warned of danger in mines. You launch to a few, watch, and step up in stages.",
+        "icono": "escudo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "One flag per user",
+      "texto": "For each person it's on or off, and the team controls it from a panel, not from the code. In the code it's a condition: if it's on, the new way; if not, the classic one."
+    },
+    {
+      "titulo": "The state lives elsewhere",
+      "texto": "A person must see the same thing on all their devices and across sessions, so the state is usually stored in a remote service, tied to a user identifier."
+    },
+    {
+      "titulo": "Deploying is not launching",
+      "texto": "The code reaches production switched off and is turned on later, when you decide. The question stops being when to deploy and becomes **who sees it and since when**."
+    },
+    {
+      "titulo": "Switch off without redeploying",
+      "texto": "If something fails, like a crash with the new design or a drop in activity, there's no need to revert or redeploy: you set the exposure to zero."
+    },
+    {
+      "titulo": "Segment: canary and A/B",
+      "texto": "You segment by identifier, email or percentage. **Canary**: start with 5 or 10%, watch, and raise it to 100%. **A/B**: two variants at once, and you compare the metric by group."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "A flag, a canary and an A/B",
+    "lenguaje": "ts",
+    "intro": "Three snapshots of the same idea. Each one is a complete program.",
+    "variantes": [
+      {
+        "etiqueta": "Condition",
+        "codigo": "type User = { id: string }\n\nconst flags = new Map<string, boolean>([[\"new-design\", false]])   // the panel changes it, not the code\n\nfunction isOn(flag: string): boolean {\n  return flags.get(flag) ?? false\n}\n\nfunction home(user: User): string {\n  return isOn(\"new-design\") ? `${user.id}: new design` : `${user.id}: classic design`\n}\n\nconsole.log(home({ id: \"ana\" }))    // classic: the new code is already in production, but switched off\nflags.set(\"new-design\", true)       // someone turns it on in the panel; nothing is deployed\nconsole.log(home({ id: \"ana\" }))    // new design\nflags.set(\"new-design\", false)      // something fails: it is turned off just as fast\nconsole.log(home({ id: \"ana\" }))    // the classic one is back",
+        "nota": "The new code is deployed from the start; what changes is the state of the flag."
+      },
+      {
+        "etiqueta": "Canary",
+        "codigo": "function bucket(id: string): number {\n  let h = 0\n  for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 100\n  return h                                  // 0..99, always the same for the same id\n}\n\nfunction inCanary(id: string, percentage: number): boolean {\n  return bucket(id) < percentage\n}\n\nconst users = [\"ana\", \"luis\", \"marta\", \"pablo\", \"sofia\", \"diego\"]\n\nfor (const percentage of [20, 50, 100]) {\n  console.log(`${percentage}%`, users.filter((u) => inCanary(u, percentage)))\n}\nconsole.log(inCanary(\"ana\", 50) === inCanary(\"ana\", 50))   // true: same answer on every visit",
+        "nota": "Assignment is stable: whoever gets in at 20% stays in when it goes up to 50%, and nobody sees the new version one day and the old one the next."
+      },
+      {
+        "etiqueta": "A/B",
+        "codigo": "type Variant = \"A\" | \"B\"\n\nfunction bucket(id: string): number {\n  let h = 0\n  for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 100\n  return h\n}\n\nfunction variant(id: string): Variant {\n  return bucket(id) < 50 ? \"A\" : \"B\"        // the flag assigns each user to a variant\n}\n\nconst events = [\n  { user: \"ana\", clicked: true },\n  { user: \"luis\", clicked: false },\n  { user: \"marta\", clicked: true },\n  { user: \"pablo\", clicked: false },\n  { user: \"sofia\", clicked: true },\n  { user: \"diego\", clicked: false },\n]\n\nconst views: Record<Variant, number> = { A: 0, B: 0 }\nconst clicks: Record<Variant, number> = { A: 0, B: 0 }\nfor (const e of events) {\n  const v = variant(e.user)\n  views[v] += 1\n  if (e.clicked) clicks[v] += 1\n}\nconsole.log(\"A:\", clicks.A, \"of\", views.A)      // the metric, compared by group\nconsole.log(\"B:\", clicks.B, \"of\", views.B)",
+        "nota": "First you choose what to measure, say how many people click a recommendation; then the flag assigns and you compare by group."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: a mini-example from this site, not from the video; the hash and the data are made up, not any provider's."
+  },
+  "error_tipico": {
+    "titulo": "Forgetting to remove the flags",
+    "texto": "Each flag is one more conditional, and with several experiments at once the possible paths multiply. When a feature is already on for everyone or the experiment ends, remove the condition and keep only the winning version, or they become **technical debt**. Give each one a planned removal date."
+  },
+  "cuando": {
+    "si": [
+      "You want to **merge unfinished code** into the main branch without long per-feature branches.",
+      "You want to expose a change **in stages** and be able to switch it off instantly.",
+      "You want to **compare variants** with a metric chosen beforehand."
+    ],
+    "no": [
+      "Removing pre-production **is not a general advantage**: many teams keep it for integration tests or compliance.",
+      "A real experiment needs a **sample size** and a statistical criterion."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "You've already taken part without knowing",
+      "texto": "We've often taken part in an experiment without knowing it: a big platform tries a redesign and only some users see it. Behind it there's a flag."
+    },
+    {
+      "titulo": "Fewer intermediate environments",
+      "texto": "A feature is turned on only for the team's accounts and tested in the real environment: fewer environments, lower maintenance cost and a narrower area of impact. It doesn't remove every reason to have pre-production."
+    },
+    {
+      "titulo": "Adopting the winner",
+      "texto": "In an A/B, adopting the winning variant is a configuration change, not a code change, and you can compare more than two variants."
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A file describing the infrastructure and an environment with servers and a database. With code, a plan shows what would change, apply creates it, a third server is added by editing the file and destroy removes everything. By hand, two environments built with clicks end up different without anyone noticing.",
+    "resolucion": "Describing infrastructure in files makes it repeatable, reviewable and reversible: the same code gives the same environment, and the plan shows the change before applying it.",
+    "controles": [
+      {
+        "id": "via",
+        "etiqueta": "How the environment is built",
+        "opciones": [
+          {
+            "id": "codigo",
+            "etiqueta": "With code"
+          },
+          {
+            "id": "mano",
+            "etiqueta": "By hand",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "fichero",
+                  "oculto": true
+                },
+                {
+                  "id": "fichero2",
+                  "oculto": true
+                },
+                {
+                  "id": "srv",
+                  "etiqueta": "Test environment",
+                  "sub": "memory: 2 GB",
+                  "oculto": true
+                },
+                {
+                  "id": "srv2",
+                  "etiqueta": "Production environment",
+                  "sub": "memory: 4 GB",
+                  "oculto": true
+                },
+                {
+                  "id": "bd",
+                  "oculto": true
+                },
+                {
+                  "id": "estado",
+                  "oculto": true
+                },
+                {
+                  "id": "persona",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "fichero",
+                  "a": "srv",
+                  "oculto": true
+                },
+                {
+                  "de": "srv",
+                  "a": "bd",
+                  "oculto": true
+                },
+                {
+                  "de": "persona",
+                  "a": "srv",
+                  "oculto": false
+                },
+                {
+                  "de": "persona",
+                  "a": "srv2",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Someone builds the test environment with clicks in a console, from memory.",
+                  "mensajes": [
+                    {
+                      "de": "persona",
+                      "a": "srv",
+                      "etiqueta": "clicks"
+                    }
+                  ],
+                  "muestra": [
+                    "srv"
+                  ]
+                },
+                {
+                  "texto": "Weeks later they build production the same way… or so they think. They raise memory to 4 GB for a problem and do not write it down.",
+                  "mensajes": [
+                    {
+                      "de": "persona",
+                      "a": "srv2",
+                      "etiqueta": "clicks"
+                    }
+                  ],
+                  "muestra": [
+                    "srv2"
+                  ]
+                },
+                {
+                  "texto": "The two environments are no longer the same. What works in testing can fail in production.",
+                  "estados": {
+                    "srv": "error",
+                    "srv2": "error"
+                  }
+                },
+                {
+                  "texto": "And nobody knows exactly what is set up: no preview, no history, no way to repeat it.",
+                  "activos": [
+                    "persona"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "fichero",
+        "tipo": "codigo",
+        "x": 18,
+        "y": 42,
+        "etiqueta": "infra.tf",
+        "lineas": [
+          "web server: 2 GB",
+          "database: small"
+        ],
+        "movil": [
+          50,
+          16
+        ]
+      },
+      {
+        "id": "fichero2",
+        "tipo": "codigo",
+        "x": 18,
+        "y": 42,
+        "etiqueta": "infra.tf",
+        "lineas": [
+          "web server: 2 GB",
+          "web server: 2 GB",
+          "database: small"
+        ],
+        "oculto": true,
+        "movil": [
+          50,
+          16
+        ]
+      },
+      {
+        "id": "persona",
+        "tipo": "ficha",
+        "x": 18,
+        "y": 50,
+        "etiqueta": "Person",
+        "oculto": true,
+        "movil": [
+          50,
+          16
+        ]
+      },
+      {
+        "id": "srv",
+        "x": 74,
+        "y": 16,
+        "etiqueta": "Web server",
+        "sub": "does not exist",
+        "oculto": true,
+        "rol": "acento",
+        "movil": [
+          26,
+          56
+        ]
+      },
+      {
+        "id": "srv2",
+        "x": 74,
+        "y": 50,
+        "etiqueta": "Web server 2",
+        "oculto": true,
+        "movil": [
+          74,
+          56
+        ]
+      },
+      {
+        "id": "bd",
+        "tipo": "cilindro",
+        "x": 74,
+        "y": 84,
+        "etiqueta": "Database",
+        "oculto": true,
+        "movil": [
+          50,
+          84
+        ]
+      },
+      {
+        "id": "estado",
+        "tipo": "texto",
+        "x": 18,
+        "y": 88,
+        "etiqueta": "Plan",
+        "sub": "no changes",
+        "movil": [
+          50,
+          40
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "fichero",
+        "a": "srv",
+        "oculto": true
+      },
+      {
+        "de": "srv",
+        "a": "bd",
+        "oculto": true
+      },
+      {
+        "de": "persona",
+        "a": "srv",
+        "oculto": true
+      },
+      {
+        "de": "persona",
+        "a": "srv2",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The file describes the wanted environment: a web server and a small database. It is just text, kept in git.",
+        "activos": [
+          "fichero"
+        ]
+      },
+      {
+        "texto": "plan: the tool compares the file with what exists and shows what it would do, touching nothing.",
+        "activos": [
+          "estado"
+        ],
+        "sub": {
+          "estado": "+2 to create"
+        }
+      },
+      {
+        "texto": "apply: the server and database are created exactly as the file says.",
+        "mensajes": [
+          {
+            "de": "fichero",
+            "a": "srv",
+            "etiqueta": "apply"
+          }
+        ],
+        "muestra": [
+          "srv",
+          "bd",
+          "srv>bd"
+        ],
+        "sub": {
+          "srv": "created",
+          "estado": "applied"
+        },
+        "estados": {
+          "srv": "ok",
+          "bd": "ok"
+        }
+      },
+      {
+        "texto": "The file is edited to add a second server. The plan shows only the difference: +1.",
+        "muestra": [
+          "fichero2"
+        ],
+        "oculta": [
+          "fichero"
+        ],
+        "activos": [
+          "fichero2"
+        ],
+        "sub": {
+          "estado": "+1 to create"
+        }
+      },
+      {
+        "texto": "apply creates only what is missing. The result always matches what the file says.",
+        "muestra": [
+          "srv2"
+        ],
+        "sub": {
+          "srv2": "created",
+          "estado": "applied"
+        },
+        "estados": {
+          "srv2": "ok"
+        }
+      },
+      {
+        "texto": "destroy: the ephemeral environment is deleted entirely and can be recreated identically whenever needed.",
+        "oculta": [
+          "srv",
+          "srv2",
+          "bd"
+        ],
+        "sub": {
+          "estado": "destroyed"
+        }
+      }
+    ]
+  }
+}

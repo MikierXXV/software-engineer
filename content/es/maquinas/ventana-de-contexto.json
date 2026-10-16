@@ -1,0 +1,224 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Una pila de mensajes, ficheros y salidas que va llenando una ventana de 16 000 tokens. Al desbordarse, o se corta lo más antiguo —y con ello se pierde un dato clave— o se resume lo viejo en pocas líneas y las notas importantes se guardan en un archivo externo del que se pueden recuperar.",
+    "resolucion": "Todo lo que el modelo sabe en una conversación tiene que caber en la ventana. Compactar libera sitio, pero decide qué se pierde: lo importante conviene guardarlo fuera.",
+    "controles": [
+      {
+        "id": "estrategia",
+        "etiqueta": "Al llenarse",
+        "opciones": [
+          {
+            "id": "cortar",
+            "etiqueta": "Cortar lo antiguo"
+          },
+          {
+            "id": "resumir",
+            "etiqueta": "Resumir y guardar notas",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "archivo",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "pila",
+                  "a": "archivo",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "La ventana de contexto es lo que el modelo ve de una vez. Aquí caben 16 000 tokens y ya hay 13 400.",
+                  "activos": [
+                    "pila",
+                    "uso"
+                  ],
+                  "sub": {
+                    "uso": "13 400 / 16 000"
+                  }
+                },
+                {
+                  "texto": "Llega un mensaje nuevo de 4 000 tokens. No cabe: el total pasaría de 16 000.",
+                  "estados": {
+                    "uso": "error"
+                  },
+                  "sub": {
+                    "uso": "17 400 / 16 000"
+                  }
+                },
+                {
+                  "texto": "Antes de compactar, el dato clave («la variable se llama total_neto») se anota en un archivo externo.",
+                  "mensajes": [
+                    {
+                      "de": "pila",
+                      "a": "archivo"
+                    }
+                  ],
+                  "sub": {
+                    "archivo": "total_neto"
+                  }
+                },
+                {
+                  "texto": "Los mensajes viejos se resumen en una sola línea de 500 tokens.",
+                  "celdas": {
+                    "pila": {
+                      "1,0": "Resumen",
+                      "1,1": "500",
+                      "2,1": "—",
+                      "3,1": "—"
+                    }
+                  },
+                  "sub": {
+                    "uso": "2 300 / 16 000"
+                  },
+                  "estados": {
+                    "uso": "ok"
+                  }
+                },
+                {
+                  "texto": "Ahora cabe el mensaje nuevo, y si hace falta el dato clave se recupera del archivo.",
+                  "mensajes": [
+                    {
+                      "de": "archivo",
+                      "a": "pila"
+                    }
+                  ],
+                  "sub": {
+                    "uso": "6 300 / 16 000"
+                  },
+                  "estados": {
+                    "uso": "ok",
+                    "archivo": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "proporcion": [
+      2,
+      0.8333333333333334
+    ],
+    "elementos": [
+      {
+        "id": "pila",
+        "tipo": "tabla",
+        "x": 28,
+        "y": 46,
+        "etiqueta": "Contexto",
+        "columnas": [
+          "Pieza",
+          "Tokens"
+        ],
+        "filas": [
+          [
+            "Instrucciones",
+            "800"
+          ],
+          [
+            "Mensaje 1",
+            "1 200"
+          ],
+          [
+            "Fichero",
+            "6 000"
+          ],
+          [
+            "Salida de test",
+            "4 500"
+          ],
+          [
+            "Mensaje 2",
+            "900"
+          ]
+        ],
+        "movil": [
+          50,
+          30
+        ]
+      },
+      {
+        "id": "uso",
+        "x": 78,
+        "y": 28,
+        "etiqueta": "Uso",
+        "sub": "0 / 16 000",
+        "rol": "acento",
+        "movil": [
+          22,
+          68
+        ]
+      },
+      {
+        "id": "archivo",
+        "x": 78,
+        "y": 74,
+        "etiqueta": "Archivo externo",
+        "sub": "vacío",
+        "oculto": true,
+        "movil": [
+          78,
+          68
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "pila",
+        "a": "archivo",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "La ventana de contexto es lo que el modelo ve de una vez. Aquí caben 16 000 tokens y ya hay 13 400.",
+        "activos": [
+          "pila",
+          "uso"
+        ],
+        "sub": {
+          "uso": "13 400 / 16 000"
+        }
+      },
+      {
+        "texto": "Llega un mensaje nuevo de 4 000 tokens. No cabe: el total pasaría de 16 000.",
+        "estados": {
+          "uso": "error"
+        },
+        "sub": {
+          "uso": "17 400 / 16 000"
+        }
+      },
+      {
+        "texto": "Se corta lo más antiguo: desaparecen las instrucciones, el mensaje 1 y el fichero.",
+        "celdas": {
+          "pila": {
+            "0,1": "—",
+            "1,1": "—",
+            "2,1": "—"
+          }
+        },
+        "sub": {
+          "uso": "8 400 / 16 000"
+        },
+        "estados": {
+          "uso": "ok"
+        }
+      },
+      {
+        "texto": "Cabe el mensaje nuevo, pero con el fichero se fue el nombre de la variable que el modelo necesitaba. Ya no lo sabe y puede inventárselo.",
+        "estados": {
+          "pila": "error"
+        }
+      }
+    ]
+  }
+}

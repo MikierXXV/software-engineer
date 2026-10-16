@@ -1,0 +1,192 @@
+{
+  "id": "patrones-agenticos",
+  "familia_id": "ia-agentes",
+  "orden": 9,
+  "simbolo": "Ptn",
+  "titulo": "Agentic patterns: pipeline, router, orchestrator, evaluator",
+  "sinonimos": [
+    "agentic patterns",
+    "patrones agénticos",
+    "pipeline",
+    "prompt chaining",
+    "router",
+    "enrutador",
+    "orchestrator",
+    "orquestador",
+    "planner and executors",
+    "planificador y ejecutores",
+    "evaluator optimizer",
+    "evaluador optimizador",
+    "multi-agent",
+    "multiagente",
+    "subagents",
+    "subagentes",
+    "handoff",
+    "traspaso",
+    "loop engineering",
+    "graph engineering"
+  ],
+  "resumen": "Four basic ways of combining agents: pipeline (fixed stages), router (choosing a destination), planner with executors (parallel split) and evaluator with optimizer (criticize and correct). They are completed with a leader that coordinates subagents and file-based handoffs; loop and graph engineering are recent labels for earlier ideas.",
+  "idea": "Agentic patterns are not new technology: they are flows that define who calls whom. Four basics: pipeline, router, planner with executors and evaluator with optimizer.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Broken telephone",
+        "texto": "If the message goes mouth to mouth, it gets distorted. So each agent leaves its result in **files** and the next one reads them: the handoff.",
+        "icono": "sobre"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Pipeline: stages in a row",
+      "texto": "It splits the task into linear stages: an outline, then the text, then the title. Each one's output feeds the next; it is a fixed sequence, with no decisions."
+    },
+    {
+      "titulo": "Router: choosing a destination",
+      "texto": "A router analyzes the request and sends it to a specialist agent, or to a person. It adds a fork."
+    },
+    {
+      "titulo": "Planner with executors",
+      "texto": "A brain agent, also called the orchestrator, defines the steps without executing them; others, simpler or cheaper, carry them out, often in parallel. Another merges the results."
+    },
+    {
+      "titulo": "Evaluator with optimizer",
+      "texto": "One produces; another, isolated from how it was made, critiques against a rubric; the first corrects only what was flagged until approval or a maximum number of rounds."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "The four patterns at a glance",
+    "columnas": [
+      "How it works",
+      "Key piece"
+    ],
+    "filas": [
+      {
+        "criterio": "Pipeline",
+        "valores": [
+          "Fixed linear stages; one's output is the next one's input",
+          "Each stage with its own role and sometimes its own model"
+        ]
+      },
+      {
+        "criterio": "Router",
+        "valores": [
+          "A fork: each request goes to the specialist agent that fits, or to a person",
+          "Another model that classifies with a confidence level, or embeddings; plus a fallback route if no option clears a threshold"
+        ]
+      },
+      {
+        "criterio": "Planner and executors",
+        "valores": [
+          "A brain defines the steps, others do them in parallel and another merges",
+          "Opening branches and collecting them is drawn as a diamond"
+        ]
+      },
+      {
+        "criterio": "Evaluator and optimizer",
+        "valores": [
+          "One produces, another critiques against a rubric and the first fixes what was flagged",
+          "A maximum number of rounds; changing the rubric changes the result with no code change"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "A loop with no cap",
+    "texto": "Without a maximum number of rounds, the evaluator loop **might never end**. And the critic can also approve bad text or ask for unnecessary changes: that adversarial agents improve results hasn't been measured."
+  },
+  "cuando": {
+    "si": [
+      "The task splits into fixed linear stages: **pipeline**.",
+      "You must choose between specialists, or a person: **router**, with a fallback route.",
+      "You want to split work in parallel and merge at the end: **planner and executors**.",
+      "You need to critique and correct against a rubric: **evaluator and optimizer**."
+    ],
+    "no": [
+      "The confidence value a model returns is **not calibrated**: a “99%” is not a real probability.",
+      "All this costs tokens: cap iterations and budget, and start with small flows."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "A leader and its subagents",
+      "texto": "With many agents a leader appears: it distributes work among subagents —explorer, implementer, reviewer— and coordinates them by reading each task's state. A subagent is another instance of the loop, with its own provider, tools and instructions, launched by the root agent through a delegation tool. What context it receives is a design decision, and a clean one is usually best."
+    },
+    {
+      "titulo": "Handoffs and opposing roles",
+      "texto": "File handoffs are where validations and human approval go. With opposing roles —one who codes test-first and one who restructures without breaking them— quality can improve at the cost of tokens."
+    },
+    {
+      "titulo": "Loop and graph engineering",
+      "texto": "Recent names, with no stable definition. Loop engineering: a cycle the AI runs on its own, with a trigger (a detected error), steps, verification with tests and a closing step such as a pull request. Graph engineering: agents as nodes of a graph and edges as the context they pass. Both repackage ideas that already existed."
+    }
+  ],
+  "puntos_clave": [
+    "Pipeline: fixed linear stages, one's output is the next one's input",
+    "Router: a decision point sends each request to a specialized agent, with a fallback route",
+    "Planner and executors: a brain defines the steps and others carry them out in parallel",
+    "Evaluator and optimizer: a rubric-driven critic and a corrector in a loop, with a cap on rounds",
+    "A leader coordinates subagents with clean context and file-based handoffs",
+    "Loop and graph engineering are new labels for existing ideas; limit iterations and spending"
+  ],
+  "matices": [
+    "The patterns are a synthesis that doesn't cite which source defines each name, and the names vary among authors. The classification resembles the one Anthropic published in “Building effective agents” (2024): prompt chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer.",
+    "Loop engineering and graph engineering are very recent terms, without a stable definition; the boundary with the harness is the author's interpretation.",
+    "The video discusses token and subscription prices and describes Anthropic's multi-agent research system. Neither is covered here: prices change fast, and the latter is best read in the original publication."
+  ],
+  "video": {
+    "id": "RBzGXBYa0Lg",
+    "titulo": "4 Patrones Agénticos que deberías conocer",
+    "inicio": "01:02",
+    "segundos": 62,
+    "url": "https://www.youtube.com/watch?v=RBzGXBYa0Lg&t=62s",
+    "que_cuenta": "Presents the pattern with spec-driven development and with the example of writing a post in three steps, with a script that runs it."
+  },
+  "tambien_en": [
+    {
+      "id": "q9Vaoz0hd0U",
+      "titulo": "¿Qué es esto del Harness Engineering?"
+    },
+    {
+      "id": "18FeGXyB-sI",
+      "titulo": "¿Qué es esto del Loop Engineering?"
+    },
+    {
+      "id": "2myd3cgqe2k",
+      "titulo": "¿Qué es esto del Graph Engineering?"
+    },
+    {
+      "id": "2B9QTg_-nyc",
+      "titulo": "Construyo mi propio arnés de IA… y te enseño como hacer el tuyo"
+    },
+    {
+      "id": "ElGlTv2A_bM",
+      "titulo": "Esto es lo que Aprendí Adaptando Claude Code para SDD"
+    },
+    {
+      "id": "PoXC6XcVa1M",
+      "titulo": "Implemento el sistema de Agentes de Uncle Bob, te lo muestro"
+    },
+    {
+      "id": "pBANOHIhmFI",
+      "titulo": "\"No revises más el código\""
+    }
+  ],
+  "relacionados": [
+    "agentes-y-herramientas",
+    "harness-engineering",
+    "humano-en-el-bucle",
+    "maquinas-de-estado",
+    "ventana-de-contexto",
+    "spec-driven-development"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A canvas with the four patterns as small switchable diagrams: three boxes in a row (pipeline), a message that enters a central node and exits to three specialists (router), a planner that opens into workers and closes in a synthesis (diamond) and a writer–critic cycle with the rubric being crossed off. A general graph lights up the nodes being executed.",
+    "interaccion": "The user chooses a pattern, fires a sample request, sees the route node by node and moves the round limit or the router's minimum confidence to see when it stops or goes to a person; a counter shows the cost in calls."
+  }
+}

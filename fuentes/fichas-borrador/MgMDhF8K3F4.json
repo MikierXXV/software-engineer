@@ -1,0 +1,113 @@
+{
+  "video": {
+    "id": "MgMDhF8K3F4",
+    "titulo": "Prueba Técnica de ENTREVISTA para JUNIOR... ¡sin IF's ni BUCLES!",
+    "url": "https://www.youtube.com/watch?v=MgMDhF8K3F4",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "two-sum-con-hashmap",
+      "titulo": "Two Sum con tabla hash",
+      "resumen": "Para encontrar dos números que sumen un objetivo en una sola pasada, se guarda en un mapa el valor que le falta a cada elemento ya visto.",
+      "desarrollo": "El problema Two Sum recibe un array de números y un objetivo, y devuelve los índices de dos elementos cuya suma es ese objetivo. La solución ingenua compara cada pareja con dos bucles, con coste cuadrático.\n\nLa versión eficiente recorre el array una vez y mantiene un mapa de valor a índice. Para el elemento actual calcula su complemento: el objetivo menos ese número. Si el complemento ya está en el mapa, se ha encontrado la pareja y se devuelven ambos índices. Si no, se anota el elemento actual en el mapa y se continúa.\n\nPor ejemplo, con `[1, 2, 3, 4]` y objetivo 5: al ver el 1 se guarda; al ver el 2 el complemento es 3, que aún no está; al ver el 3 el complemento es 2, que sí está y devuelve las posiciones del 2 y del 3. Gracias al acceso constante del mapa, el coste total es lineal, a cambio de usar memoria adicional.",
+      "puntos_clave": [
+        "Entrada: un array y un valor objetivo.",
+        "Salida: los índices de dos elementos que suman el objetivo.",
+        "El complemento es el objetivo menos el número actual.",
+        "Un mapa permite consultar los complementarios al instante.",
+        "Coste lineal en tiempo y espacio adicional lineal."
+      ],
+      "cita_video": {
+        "inicio": "01:04",
+        "url": "https://www.youtube.com/watch?v=MgMDhF8K3F4&t=64s",
+        "que_cuenta": "Recuerda el planteamiento del Two Sum y la idea del mapa de diferencias antes de aplicar las restricciones."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un array recorrido por un cursor y un mapa que va llenándose con los valores vistos y sus índices.",
+        "interaccion": "El usuario cambia el objetivo y avanza paso a paso viendo cuándo aparece el complemento."
+      },
+      "relacionados": ["recursion-en-lugar-de-bucles", "tabla-hash"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "recursion-en-lugar-de-bucles",
+      "titulo": "Sustituir un bucle por recursión",
+      "resumen": "Cualquier recorrido iterativo se puede expresar con una función que se llama a sí misma avanzando el índice hasta una condición de parada.",
+      "desarrollo": "Sin `for` ni `while`, la forma natural de repetir es la recursión. La función recibe, además del array y el objetivo, el índice actual. Procesa el elemento de esa posición y, si no ha terminado, se invoca a sí misma con el índice aumentado en uno. Cada llamada hace el trabajo de una vuelta de bucle.\n\nHace falta un caso base, que es la condición de parada: cuando el índice alcanza la longitud del array, se acaba el recorrido y se devuelve el resultado de no encontrado, por ejemplo un array vacío.\n\nEn el vídeo, la dificultad añadida es que tampoco se puede usar `if` para comprobar ese caso base, así que hay que encontrar otro mecanismo. Es un buen ejercicio para ver que bucles y recursión son equivalentes en poder expresivo, aunque en lenguajes sin optimización de llamadas finales, recorrer arrays largos puede agotar la pila.",
+      "puntos_clave": [
+        "Cada llamada recursiva equivale a una vuelta del bucle.",
+        "El índice avanza como parámetro de la función.",
+        "Hace falta un caso base para detener la recursión.",
+        "Bucle y recursión son equivalentes en capacidad.",
+        "Con arrays muy largos puede desbordarse la pila."
+      ],
+      "cita_video": {
+        "inicio": "01:36",
+        "url": "https://www.youtube.com/watch?v=MgMDhF8K3F4&t=96s",
+        "que_cuenta": "Plantea iterar con una función interna recursiva que incrementa el índice hasta llegar a la longitud."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una pila de llamadas que crece con cada índice y se deshace al llegar al caso base.",
+        "interaccion": "El usuario avanza una llamada cada vez y observa el valor del índice y la pila."
+      },
+      "relacionados": ["two-sum-con-hashmap", "excepciones-como-control-de-flujo"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "excepciones-como-control-de-flujo",
+      "titulo": "Excepciones como sustituto de un condicional",
+      "resumen": "Un try/catch puede bifurcar la ejecución como lo haría un if: si se lanza una excepción se salta a un camino, si no, se sigue por el otro.",
+      "desarrollo": "En el ejercicio hay que decidir cuándo parar la recursión sin poder usar `if`. La idea es aprovechar el mecanismo de excepciones. Se construye un array con tantas funciones como elementos tiene el original, y cada una no hace nada excepto la que corresponde a la posición final, que lanza un error. Ejecutando la función de la posición actual, la recursión continúa si no pasa nada y se detiene al saltar al `catch`.\n\nEl `catch` es el camino de terminación y el resto del `try` es el de continuar. Es una bifurcación sin condicional explícito.\n\nEs un truco ingenioso, pero no una buena práctica en código real. Usar excepciones para el flujo normal es costoso porque capturarlas es más lento y oscurece la intención. Se emplea aquí solo como ejercicio para entender cómo se puede modelar una decisión de formas distintas.",
+      "puntos_clave": [
+        "try/catch crea dos caminos de ejecución.",
+        "Lanzar un error en la última posición marca el final.",
+        "Se logra una bifurcación sin escribir un if.",
+        "Es un truco de ejercicio, no una práctica recomendable.",
+        "Las excepciones son más lentas y menos claras que un condicional."
+      ],
+      "cita_video": {
+        "inicio": "02:07",
+        "url": "https://www.youtube.com/watch?v=MgMDhF8K3F4&t=127s",
+        "que_cuenta": "Usa try/catch y un array de funciones para detener la recursión sin condicionales."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila de funciones numeradas, todas inofensivas salvo la última, que dispara un error y desvía el flujo al catch.",
+        "interaccion": "El usuario avanza por las posiciones y ve cuándo se salta al camino de terminación."
+      },
+      "relacionados": ["recursion-en-lugar-de-bucles", "objeto-de-funciones-en-lugar-de-if"],
+      "avisos_rigor": [
+        "Usar excepciones como control de flujo normal se considera un antipatrón; el vídeo lo hace solo por la restricción artificial del reto."
+      ]
+    },
+    {
+      "id": "objeto-de-funciones-en-lugar-de-if",
+      "titulo": "Objeto de funciones indexado por booleano",
+      "resumen": "Un objeto con claves true y false cuyas funciones implementan cada rama permite elegir el comportamiento sin escribir un if.",
+      "desarrollo": "Otra decisión a resolver sin `if` es saber si el complemento ya está en el mapa. La solución del vídeo es definir un objeto con dos claves, `true` y `false`, cuyos valores son funciones. La función de `true` devuelve la pareja de índices; la de `false` guarda el número actual en el mapa y sigue.\n\nDespués se calcula el booleano, por ejemplo si el mapa contiene el complemento, y se usa como índice del objeto para obtener la función adecuada, que se ejecuta de inmediato. Es una tabla de despacho: se sustituye la comparación por una búsqueda.\n\nEste patrón es legítimo y se usa en código real, normalmente con claves más variadas que dos valores booleanos, como acciones asociadas a un tipo de evento. Reemplaza largas cadenas de condicionales por una estructura de datos, y facilita añadir nuevas ramas sin tocar la lógica de selección.",
+      "puntos_clave": [
+        "Se asocian funciones a claves true y false.",
+        "El booleano calculado selecciona la rama a ejecutar.",
+        "Es una tabla de despacho que reemplaza un condicional.",
+        "Funciona con cualquier conjunto de claves, no solo booleanos.",
+        "Facilita añadir ramas sin editar la lógica de decisión."
+      ],
+      "cita_video": {
+        "inicio": "03:40",
+        "url": "https://www.youtube.com/watch?v=MgMDhF8K3F4&t=220s",
+        "que_cuenta": "Resuelve la lógica de Two Sum con un objeto de funciones true/false en lugar de un if."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una tabla con dos filas, true y false, cada una apuntando a una función, y una flecha que escoge según el resultado de la comprobación.",
+        "interaccion": "El usuario cambia la condición y ve qué función se ejecuta."
+      },
+      "relacionados": ["two-sum-con-hashmap", "excepciones-como-control-de-flujo"],
+      "avisos_rigor": []
+    }
+  ]
+}

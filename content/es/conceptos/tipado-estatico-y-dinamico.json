@@ -1,0 +1,151 @@
+{
+  "id": "tipado-estatico-y-dinamico",
+  "familia_id": "fundamentos-cs",
+  "orden": 16,
+  "simbolo": "T:",
+  "titulo": "Tipado estático y dinámico",
+  "sinonimos": [
+    "tipado estático",
+    "tipado dinámico",
+    "static typing",
+    "dynamic typing",
+    "sistema de tipos",
+    "TypeScript",
+    "diseño dirigido por tipos",
+    "type-driven design",
+    "tipos"
+  ],
+  "resumen": "El tipado estático comprueba los tipos antes de ejecutar, en la compilación; el dinámico los resuelve mientras corre y un error solo aparece al llegar a esa línea. El diseño dirigido por tipos lleva la idea más lejos: las reglas del dominio se escriben en los tipos para que el uso incorrecto ni compile.",
+  "idea": "El tipado estático comprueba los tipos antes de ejecutar y el dinámico al ejecutar; el diseño dirigido por tipos hace que lo incorrecto ni compile.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Piezas que solo encajan de una manera",
+        "texto": "En vez de resolverlo todo con condicionales dentro de las funciones, se definen tipos como **piezas que solo encajan de ciertas maneras**: el uso incorrecto no se puede montar.",
+        "icono": "engranaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Un sistema de tipos",
+      "texto": "Fija qué operaciones admite cada clase de valor: los números se suman, los textos se concatenan. Los lenguajes se distinguen por cuándo lo verifican."
+    },
+    {
+      "titulo": "Dinámico: se asignan al ejecutar",
+      "texto": "JavaScript y Python tienen tipos, pero van con los valores y se comprueban en ejecución. No hay revisión previa: un error solo aparece si se ejecuta la parte del código que lo contiene."
+    },
+    {
+      "titulo": "Estático: antes de correr",
+      "texto": "En TypeScript, Rust o Go hay una etapa previa de compilación o transpilación donde se avisa, antes de que el programa corra, de que se pasa un texto donde se espera un número."
+    },
+    {
+      "titulo": "Diseño dirigido por tipos",
+      "texto": "En vez de usar los tipos solo para describir la forma de los objetos, se emplean para impedir usos incorrectos: las reglas de negocio quedan dentro de los tipos."
+    },
+    {
+      "titulo": "Lo incorrecto no se escribe",
+      "texto": "Si un uso incorrecto no se puede escribir, no hace falta código que lo gestione ni pruebas que verifiquen que no ocurre."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Dinámico frente a estático",
+    "columnas": [
+      "Dinámico",
+      "Estático"
+    ],
+    "filas": [
+      {
+        "criterio": "Cuándo se comprueban los tipos",
+        "valores": [
+          "Mientras corre el programa",
+          "Antes de ejecutar, en la compilación o transpilación"
+        ]
+      },
+      {
+        "criterio": "Dónde aparece un error de tipo",
+        "valores": [
+          "Solo si se ejecuta esa parte del código, quizá ante un cliente",
+          "Al escribir el código, antes de que corra"
+        ]
+      },
+      {
+        "criterio": "Ejemplos",
+        "valores": [
+          "JavaScript, Python",
+          "TypeScript, Rust, Go"
+        ]
+      },
+      {
+        "criterio": "Lo que da",
+        "valores": [
+          "Flexibilidad",
+          "Parte del trabajo de verificar lo hace el compilador"
+        ]
+      },
+      {
+        "criterio": "Lo que cuesta",
+        "valores": [
+          "Nada garantiza lo que llega por un parámetro hasta ejecutarlo",
+          "Hay que escribir los tipos"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Creer que los tipos lo evitan todo",
+    "texto": "Los tipos solo evitan los errores que se hayan expresado en ellos: **no hacen imposible equivocarse**. Y, según el autor del vídeo, si en TypeScript acabas escribiendo los mismos tests que en un lenguaje dinámico, quizá no aprovechas su sistema de tipos."
+  },
+  "cuando": {
+    "si": [
+      "Quieres que el error salga **al escribir**, no ante un cliente.",
+      "Las reglas del dominio pueden vivir en los **tipos**.",
+      "Quieres **menos manejo de errores** en ejecución y menos pruebas de usos prohibidos."
+    ],
+    "no": [
+      "Un guion corto o un prototipo de usar y tirar, donde escribir los tipos **cuesta más de lo que ahorra**."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "TypeScript necesita transpilarse",
+      "texto": "Se transpila a JavaScript y aprovecha ese paso previo para comprobar los tipos."
+    },
+    {
+      "titulo": "Por qué muchos regresan a los tipos",
+      "texto": "Nada garantiza que lo que llega por un parámetro sea lo esperado hasta ejecutarlo, y por eso muchos regresan a los tipos estáticos con herramientas distintas, como TypeScript o las anotaciones de tipo de Python."
+    }
+  ],
+  "puntos_clave": [
+    "Estático: los tipos se comprueban al compilar; dinámico: se resuelven en ejecución",
+    "JavaScript y Python sí tienen tipos, pero dinámicos",
+    "La etapa de compilación permite detectar errores antes de ejecutar",
+    "Diseño dirigido por tipos: las reglas del dominio en los tipos, lo incorrecto no compila",
+    "Menos manejo de errores en ejecución y menos pruebas que verifiquen usos prohibidos"
+  ],
+  "matices": [
+    "La clasificación simplifica: hay sistemas graduales, y estático o dinámico no es lo mismo que estricto o laxo. Python es dinámico, pero `\"5\" + 1` lanza un error; JavaScript lo convierte en `\"51\"` sin avisar, y TypeScript lo acepta porque es una concatenación válida.",
+    "Que con TypeScript «debas tener menos tests» es una tesis del autor: el título exagera, solo se evitan los errores expresados en los tipos."
+  ],
+  "video": {
+    "id": "K--Lmy8qUCQ",
+    "titulo": "Si usas TYPESCRIPT, DEBERÍAS tener MENOS TESTS",
+    "inicio": "01:02",
+    "segundos": 62,
+    "url": "https://www.youtube.com/watch?v=K--Lmy8qUCQ&t=62s",
+    "que_cuenta": "Aclara que JavaScript y Python no carecen de tipos y contrasta cuándo se comprueban en cada tipo de lenguaje con ejemplos de compilación."
+  },
+  "relacionados": [
+    "compiladores-e-interpretes",
+    "maquinas-de-estado",
+    "piramide-de-testing",
+    "paradigmas-de-programacion"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos líneas de tiempo con los momentos de compilación y ejecución y un error que se detecta antes de ejecutar en una y al ejecutar en la otra; un rompecabezas de piezas tipadas donde las combinaciones inválidas no encajan y el compilador muestra un aviso.",
+    "interaccion": "El usuario escribe una llamada con un tipo equivocado y ve cuándo falla en cada modelo; define un tipo más estricto y comprueba que el uso incorrecto deja de poderse escribir."
+  }
+}

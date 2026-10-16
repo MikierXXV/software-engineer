@@ -1,0 +1,92 @@
+{
+  "video": {
+    "id": "ES3DnAPted0",
+    "titulo": "COMPOSITE (Así Es Como Funciona Unity) | PATRONES de DISEÑO",
+    "url": "https://www.youtube.com/watch?v=ES3DnAPted0",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "patron-composite",
+      "titulo": "Patrón Composite: jerarquías en árbol de entidades",
+      "resumen": "Composite organiza objetos en una estructura de árbol en la que cada nodo es del mismo tipo que sus hijos. Se utiliza, por ejemplo, para las jerarquías de objetos en un motor de juegos.",
+      "desarrollo": "En un motor como Unity, cada elemento de la escena (personaje, enemigos, escenario) es una entidad con sus propiedades. Una función muy cómoda es anidarlas: un personaje puede tener como hijas entidades como sus armas. Gracias a eso, mover o girar al padre arrastra a los hijos, que se desplazan en relación a él.\n\nEl patrón Composite es una forma de implementar esa idea. Se declara un tipo común y se permite que cualquier instancia suya contenga otras instancias de ese mismo tipo, cada una con la posibilidad de albergar más. El resultado es una jerarquía en forma de árbol y una estructura recursiva.\n\nLa ventaja principal es la uniformidad: desde fuera, una entidad simple y una entidad compuesta se tratan igual, porque ambas son entidades. Esto simplifica el código de quien las usa, que no necesita preguntarse si tiene delante una pieza individual o un conjunto. Aparece en entornos gráficos, videojuegos y también en interfaces de usuario, sistemas de ficheros o árboles de menús.",
+      "puntos_clave": [
+        "Estructura recursiva en la que un nodo puede contener nodos del mismo tipo",
+        "Forma un árbol de padres e hijos",
+        "Las transformaciones del padre se transmiten a los hijos",
+        "Una entidad simple y una compuesta se tratan igual",
+        "Típico en motores de juegos, interfaces y sistemas de ficheros"
+      ],
+      "cita_video": {
+        "inicio": "00:32",
+        "url": "https://www.youtube.com/watch?v=ES3DnAPted0&t=32s",
+        "que_cuenta": "Presenta el patrón con el ejemplo de la jerarquía de objetos de Unity y la estructura recursiva en árbol."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de entidades con un personaje en la raíz y armas y accesorios como hijos, junto a una vista de la escena con sus posiciones.",
+        "interaccion": "El usuario arrastra al padre por la escena y ve cómo los hijos lo acompañan; mueve un hijo y comprueba que no afecta al padre."
+      },
+      "relacionados": ["delegacion-en-entidad-compuesta", "estructura-del-composite"],
+      "avisos_rigor": [
+        "La conexión con el funcionamiento interno de Unity es una simplificación: el vídeo habla de la idea, no de su implementación real"
+      ]
+    },
+    {
+      "id": "delegacion-en-entidad-compuesta",
+      "titulo": "Entidad compuesta que delega en sus hijos",
+      "resumen": "Una entidad compuesta recibe una orden, como mover o dibujar, y la reenvía a las partes que la forman, de modo que quien la usa no necesita saber que está formada por varias piezas.",
+      "desarrollo": "Imagina un enemigo grande de un videojuego formado por un cuerpo, una pata que lanza fuego y otra que lanza agua envenenada. Cada parte tiene su lógica. Si no hubiera un patrón, el código del juego tendría que llevar cada parte por separado y moverlas o dibujarlas una a una.\n\nCon Composite se crea una entidad enemigo grande que contiene a las demás. Cuando el sistema le pide dibujarse, esa entidad se ocupa de pedírselo a sus hijas. El sistema solo conoce una entidad más y no tiene por qué saber que es compuesta. Es el padre quien gestiona la lógica de sus partes.\n\nEste diseño permite además que los hijos cambien su comportamiento según el estado del padre. En el ejemplo de un pulpo con tentáculos hechos de esferas, el pulpo puede acelerar las esferas restantes cuando quedan pocas. Toda esa lógica vive en el pulpo, y para el resto del programa da igual si tiene cinco, veinte o treinta esferas.",
+      "puntos_clave": [
+        "Una orden al padre se propaga a las partes",
+        "El sistema exterior ve una única entidad",
+        "El padre encapsula la lógica de coordinación de sus hijos",
+        "Los hijos pueden adaptarse al estado del conjunto",
+        "El número de partes no cambia el código que lo usa"
+      ],
+      "cita_video": {
+        "inicio": "02:41",
+        "url": "https://www.youtube.com/watch?v=ES3DnAPted0&t=161s",
+        "que_cuenta": "Desarrolla el ejemplo del enemigo grande y del pulpo con esferas, donde el padre delega y coordina."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un enemigo dibujado como conjunto de piezas; una flecha de la orden «dibujar» entra por el padre y se reparte a cada pieza.",
+        "interaccion": "El usuario añade o quita partes, lanza órdenes como mover y ve que siempre se envían al padre y se reparten sin cambiar el código que las pide."
+      },
+      "relacionados": ["patron-composite", "estructura-del-composite"],
+      "avisos_rigor": [
+        "El ejemplo del pulpo procede de una práctica académica del autor y es ilustrativo, no un caso de producción"
+      ]
+    },
+    {
+      "id": "estructura-del-composite",
+      "titulo": "Estructura del Composite: componente, hoja y compuesto",
+      "resumen": "El patrón tiene una abstracción común, una clase simple (hoja) y una clase compuesta que guarda una colección de la abstracción y reenvía las llamadas a sus elementos.",
+      "desarrollo": "El diagrama del patrón es sencillo, porque todo hereda del mismo tipo. Se parte de una abstracción, en el ejemplo la entidad, que declara las operaciones comunes. De ella se derivan dos clases concretas.\n\nLa primera es la hoja, un elemento simple sin hijos; en el ejemplo, la esfera. La segunda es el compuesto, el pulpo, que además de implementar la entidad tiene como atributo un conjunto de entidades. Al ejecutar cualquier operación, el compuesto la aplica a sus hijos, que pueden ser hojas u otros compuestos.\n\nDe esa forma se consigue unificar el comportamiento de todas las entidades en una abstracción limpia. La flexibilidad se paga con algo de generalidad: la interfaz común debe servir tanto a hojas como a compuestos, y a veces operaciones como añadir un hijo tienen sentido solo en uno de los dos. Es una decisión de diseño que conviene considerar al aplicarlo.",
+      "puntos_clave": [
+        "Abstracción común que define las operaciones",
+        "Hoja: elemento simple sin hijos",
+        "Compuesto: contiene una colección de la abstracción",
+        "El compuesto reenvía las operaciones a sus hijos",
+        "Las operaciones de gestión de hijos pueden no tener sentido en las hojas"
+      ],
+      "cita_video": {
+        "inicio": "05:20",
+        "url": "https://www.youtube.com/watch?v=ES3DnAPted0&t=320s",
+        "que_cuenta": "Muestra el diagrama UML del patrón con la entidad abstracta, la esfera y el pulpo como compuesto."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de clases con Entidad arriba, Esfera y Pulpo debajo, y una flecha de agregación desde Pulpo hacia Entidad.",
+        "interaccion": "El usuario añade nuevos tipos de hoja o compuestos y ve que no necesitan cambios en el resto del diagrama."
+      },
+      "relacionados": ["patron-composite", "delegacion-en-entidad-compuesta"],
+      "avisos_rigor": [
+        "La nota sobre las operaciones de gestión de hijos es un matiz añadido, no se menciona en el vídeo"
+      ]
+    }
+  ]
+}

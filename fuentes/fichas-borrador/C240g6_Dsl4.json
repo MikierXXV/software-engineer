@@ -1,0 +1,129 @@
+{
+  "video": {
+    "id": "C240g6_Dsl4",
+    "titulo": "¿En qué consiste REALMENTE la PROGRAMACIÓN DINÁMICA?",
+    "url": "https://www.youtube.com/watch?v=C240g6_Dsl4",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "subproblemas-repetidos-en-recursion",
+      "titulo": "Subproblemas repetidos: el coste oculto de la recursión ingenua",
+      "resumen": "Una función recursiva que se llama a sí misma dos veces puede recalcular los mismos valores una y otra vez, y su coste crece de forma exponencial.",
+      "desarrollo": "Con la serie de Fibonacci, cada término es la suma de los dos anteriores. Si se escribe de forma recursiva directa, el cálculo del quinto número llama al cuarto y al tercero, pero el cuarto, a su vez, vuelve a llamar al tercero y al segundo. Si se dibuja el árbol de llamadas se ven nodos que aparecen varias veces, es decir, trabajo duplicado.\n\nLa demostración práctica consiste en poner un mensaje de depuración dentro de la función y ejecutar el cálculo del quinto término: salen listados muchos valores repetidos. Al pedir el cincuenta, el programa se queda trabajando muchísimo tiempo, porque el número de llamadas crece cerca de un 60 % con cada incremento (el factor es la razón áurea, unos 1,6); se suele acotar diciendo que es O(2^n).\n\nEl problema no es la recursión en sí, sino que el algoritmo no tiene memoria de lo que ya ha hecho. Cada llamada actúa como si fuera la primera. Reconocer este patrón, en el que las soluciones de un problema se componen de soluciones de subproblemas que se repiten, es el punto de partida de la programación dinámica.",
+      "puntos_clave": [
+        "Fibonacci recursivo llama dos veces a sí mismo",
+        "El árbol de llamadas contiene nodos repetidos",
+        "El coste crece de forma exponencial",
+        "El algoritmo no recuerda lo ya calculado",
+        "Detectar subproblemas repetidos es la señal para aplicar programación dinámica"
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=C240g6_Dsl4&t=62s",
+        "que_cuenta": "Muestra con el árbol de llamadas de Fibonacci cómo se repiten cálculos, y después lo comprueba en código con un contador de llamadas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "El árbol de llamadas de Fibonacci con los nodos repetidos coloreados y un contador de llamadas totales.",
+        "interaccion": "La persona sube el número que se calcula y ve cómo crece el árbol y el número de llamadas repetidas."
+      },
+      "relacionados": [
+        "memoizacion",
+        "programacion-dinamica-bottom-up",
+        "limite-de-pila-en-recursion"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "memoizacion",
+      "titulo": "Memoización: una caché para los resultados ya calculados",
+      "resumen": "Se guarda el resultado de cada subproblema en una estructura y, antes de calcular, se consulta si ya existe, lo que reduce el coste exponencial a lineal.",
+      "desarrollo": "La memoización se puede entender como una caché: cuando se calcula algo, se guarda para no repetirlo. En Fibonacci se usa un array donde la posición 0 contiene el primer término, la 1 el segundo, y así sucesivamente. La función empieza comprobando si el valor buscado ya está en el array; si es así, lo devuelve sin hacer más llamadas.\n\nSi no está, se calcula con la misma lógica recursiva de siempre y, antes de devolverlo, se almacena en el array. Este array debe pasarse en cada llamada recursiva para que todas compartan la misma memoria. Imprimirlo en cada paso permite ver cómo se va rellenando desde los casos base hacia arriba.\n\nEl efecto es enorme. El cálculo del término cincuenta, que antes parecía bloquearse, termina enseguida porque cada valor se calcula una sola vez, y el coste pasa a ser lineal respecto a n. Es la primera técnica de programación dinámica y se llama también enfoque descendente, porque parte del problema grande y baja a los pequeños.",
+      "puntos_clave": [
+        "Funciona como una caché de resultados",
+        "Se consulta antes de calcular",
+        "Se guarda cada resultado antes de devolverlo",
+        "El almacenamiento se comparte entre las llamadas recursivas",
+        "El coste pasa de exponencial a lineal"
+      ],
+      "cita_video": {
+        "inicio": "05:44",
+        "url": "https://www.youtube.com/watch?v=C240g6_Dsl4&t=344s",
+        "que_cuenta": "Implementa Fibonacci memoizado con un array compartido y muestra cómo se rellena y cómo resuelve el caso que antes se bloqueaba."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "El árbol de llamadas con ramas que se podan al encontrar el valor en el array, y el array que se llena a la vez.",
+        "interaccion": "La persona activa y desactiva la memoización y ve cuántas llamadas se hacen en cada caso para el mismo n."
+      },
+      "relacionados": [
+        "subproblemas-repetidos-en-recursion",
+        "programacion-dinamica-bottom-up",
+        "limite-de-pila-en-recursion"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "limite-de-pila-en-recursion",
+      "titulo": "Límite de la pila de llamadas",
+      "resumen": "Aunque la memoización arregla el coste en tiempo, una recursión muy profunda agota la pila de llamadas y el programa se interrumpe.",
+      "desarrollo": "Cada llamada a una función ocupa espacio en una zona de memoria llamada pila, y esta tiene un tamaño máximo. En la versión memoizada, al pedir el término cien todavía se resuelve, pero al probar con diez mil el programa falla por haber hecho demasiadas llamadas anidadas.\n\nEs un recordatorio de que la recursión es elegante, pero no gratuita. El coste en tiempo y el uso de pila son cuestiones distintas: se puede tener un algoritmo rápido que, aun así, no funcione con entradas grandes porque desborda la pila.\n\nEsta limitación es una de las motivaciones para la solución siguiente. Si se pudiera construir la respuesta sin llamarse a sí misma, el problema de la profundidad desaparecería. Eso es lo que se logra con el enfoque ascendente.",
+      "puntos_clave": [
+        "Cada llamada consume espacio de pila",
+        "La pila tiene un tamaño máximo",
+        "Una recursión profunda puede interrumpir el programa aunque sea rápida",
+        "Tiempo y memoria de pila son costes distintos",
+        "Motiva eliminar las llamadas recursivas"
+      ],
+      "cita_video": {
+        "inicio": "08:49",
+        "url": "https://www.youtube.com/watch?v=C240g6_Dsl4&t=529s",
+        "que_cuenta": "Prueba la versión memoizada con valores cada vez mayores hasta agotar la pila de llamadas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una pila de cajas que crece con cada llamada hasta tocar un límite marcado y provocar un error.",
+        "interaccion": "La persona sube el valor de n y ve cómo crece la pila y a partir de cuál se desborda."
+      },
+      "relacionados": [
+        "memoizacion",
+        "programacion-dinamica-bottom-up",
+        "subproblemas-repetidos-en-recursion"
+      ],
+      "avisos_rigor": [
+        "El límite concreto de la pila depende del motor de ejecución y su configuración; el valor de diez mil que falla en el vídeo no es general."
+      ]
+    },
+    {
+      "id": "programacion-dinamica-bottom-up",
+      "titulo": "Programación dinámica ascendente (bottom-up) y tablas multidimensionales",
+      "resumen": "En vez de recursión, se rellena una tabla desde los casos base hacia el resultado con un bucle, obteniendo coste lineal sin riesgo de desbordar la pila.",
+      "desarrollo": "Si la memoización ya guarda los valores en un array, se puede dejar de llamar a funciones y construir el array directamente. Se parte de los casos base, el 0 y el 1 ya colocados, y con un bucle desde el tercer término se calcula cada valor como suma de los dos anteriores y se anota en su posición.\n\nSe elimina el condicional de caso base de la versión recursiva, porque queda representado en la inicialización de la tabla. No hay llamadas recursivas, de modo que el coste es lineal y no hay riesgo de agotar la pila. El valor diez mil, que antes rompía el programa, se calcula, aunque el resultado exceda lo que el lenguaje puede representar y salga infinito.\n\nLa progresión es: exponencial en la recursión simple, lineal con riesgo de pila en la memoizada y lineal sin riesgo en la ascendente. Con un solo parámetro basta un array. Si la función recursiva depende de dos parámetros, se necesitaría una matriz y se recorrería construyendo las soluciones intermedias, y con más parámetros, estructuras de más dimensiones.",
+      "puntos_clave": [
+        "Se rellena la tabla desde los casos base con un bucle",
+        "No hay llamadas recursivas",
+        "Coste lineal y sin riesgo de desbordar la pila",
+        "Un parámetro implica un array; dos, una matriz",
+        "La lógica del problema es la misma que en la versión recursiva"
+      ],
+      "cita_video": {
+        "inicio": "09:53",
+        "url": "https://www.youtube.com/watch?v=C240g6_Dsl4&t=593s",
+        "que_cuenta": "Reescribe Fibonacci de forma lineal sin recursión, compara los tres costes y explica cómo se extiende a matrices."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila de casillas que se rellenan de izquierda a derecha con flechas desde las dos anteriores, y una versión en cuadrícula para dos parámetros.",
+        "interaccion": "La persona avanza paso a paso el relleno y cambia entre una dimensión y dos para ver qué casillas dependen de cuáles."
+      },
+      "relacionados": [
+        "memoizacion",
+        "limite-de-pila-en-recursion",
+        "subproblemas-repetidos-en-recursion"
+      ],
+      "avisos_rigor": []
+    }
+  ]
+}

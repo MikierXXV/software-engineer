@@ -1,0 +1,600 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Cinco ejemplos, uno por principio, cada uno con su antes y su después. Responsabilidad única: una clase que calcula y da formato se divide en dos. Abierto/cerrado: una cadena de condicionales sobre figuras se sustituye por una jerarquía. Liskov: un pato de goma que no vuela rompe la función que espera patos voladores. Segregación de interfaces: una interfaz grande se parte en dos pequeñas. Inversión de dependencias: el módulo de negocio deja de depender de MySQL y depende de una interfaz.",
+    "resolucion": "Los cinco principios dicen lo mismo de cinco maneras: separa lo que cambia por motivos distintos y haz que las dependencias apunten hacia abstracciones, para que un cambio quede en un solo sitio.",
+    "controles": [
+      {
+        "id": "principio",
+        "etiqueta": "Principio",
+        "opciones": [
+          {
+            "id": "s",
+            "etiqueta": "S · Única responsabilidad",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "informe",
+                  "x": 50,
+                  "y": 50,
+                  "etiqueta": "Informe",
+                  "sub": "calcula y da formato",
+                  "rol": "acento"
+                },
+                {
+                  "id": "calculo",
+                  "x": 78,
+                  "y": 22,
+                  "etiqueta": "Cálculo",
+                  "sub": "solo totales",
+                  "oculto": true
+                },
+                {
+                  "id": "formato",
+                  "x": 78,
+                  "y": 78,
+                  "etiqueta": "Formato",
+                  "sub": "solo presentación",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "informe",
+                  "a": "calculo",
+                  "oculto": true,
+                  "etiqueta": "delega"
+                },
+                {
+                  "de": "informe",
+                  "a": "formato",
+                  "oculto": true,
+                  "etiqueta": "delega"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Una sola clase hace dos cosas: calcula los totales y les da formato.",
+                  "activos": [
+                    "informe"
+                  ]
+                },
+                {
+                  "texto": "Si cambia el formato, hay que abrir una clase que también contiene el cálculo: riesgo de romperlo.",
+                  "estados": {
+                    "informe": "error"
+                  }
+                },
+                {
+                  "texto": "Se separa: una clase calcula y otra da formato. Cada una tiene un único motivo para cambiar.",
+                  "muestra": [
+                    "calculo",
+                    "formato",
+                    "informe>calculo",
+                    "informe>formato"
+                  ],
+                  "sub": {
+                    "informe": "solo coordina"
+                  },
+                  "mueve": {
+                    "informe": [
+                      18,
+                      50
+                    ]
+                  }
+                },
+                {
+                  "texto": "Informe delega en las dos. Cambiar el formato ya no toca el cálculo.",
+                  "mensajes": [
+                    {
+                      "de": "informe",
+                      "a": "formato"
+                    }
+                  ],
+                  "activos": [
+                    "formato"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "o",
+            "etiqueta": "O · Abierto/cerrado",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "calc",
+                  "x": 14,
+                  "y": 50,
+                  "etiqueta": "Calculadora",
+                  "sub": "if círculo, if rectángulo",
+                  "rol": "acento"
+                },
+                {
+                  "id": "fig",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Figura",
+                  "sub": "interfaz: area()",
+                  "oculto": true
+                },
+                {
+                  "id": "circ",
+                  "x": 86,
+                  "y": 16,
+                  "etiqueta": "Círculo"
+                },
+                {
+                  "id": "rect",
+                  "x": 86,
+                  "y": 50,
+                  "etiqueta": "Rectángulo"
+                },
+                {
+                  "id": "tri",
+                  "x": 86,
+                  "y": 84,
+                  "etiqueta": "Triángulo",
+                  "sub": "nueva",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "calc",
+                  "a": "circ",
+                  "tipo": "linea"
+                },
+                {
+                  "de": "calc",
+                  "a": "rect",
+                  "tipo": "linea"
+                },
+                {
+                  "de": "calc",
+                  "a": "fig",
+                  "oculto": true
+                },
+                {
+                  "de": "fig",
+                  "a": "circ",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                },
+                {
+                  "de": "fig",
+                  "a": "rect",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                },
+                {
+                  "de": "fig",
+                  "a": "tri",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "La calculadora decide con una cadena de if según el tipo de figura.",
+                  "activos": [
+                    "calc"
+                  ]
+                },
+                {
+                  "texto": "Aparece el triángulo: hay que modificar la calculadora, que ya funcionaba.",
+                  "muestra": [
+                    "tri"
+                  ],
+                  "sub": {
+                    "calc": "if círculo, rectángulo… ¿y el triángulo?"
+                  },
+                  "estados": {
+                    "calc": "error"
+                  }
+                },
+                {
+                  "texto": "Se invierte: cada figura sabe calcular su área y la calculadora solo pregunta area().",
+                  "muestra": [
+                    "fig",
+                    "calc>fig",
+                    "fig>circ",
+                    "fig>rect",
+                    "fig>tri"
+                  ],
+                  "oculta": [
+                    "calc>circ",
+                    "calc>rect"
+                  ],
+                  "sub": {
+                    "calc": "pregunta area()"
+                  }
+                },
+                {
+                  "texto": "El triángulo es una clase más: la calculadora ni se entera. Abierto a ampliar, cerrado a modificar.",
+                  "mensajes": [
+                    {
+                      "de": "calc",
+                      "a": "fig",
+                      "etiqueta": "area()"
+                    },
+                    {
+                      "de": "fig",
+                      "a": "tri"
+                    }
+                  ],
+                  "activos": [
+                    "tri"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "l",
+            "etiqueta": "L · Sustitución de Liskov",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "func",
+                  "x": 14,
+                  "y": 50,
+                  "etiqueta": "hacerVolar",
+                  "sub": "recibe un Pato",
+                  "rol": "acento"
+                },
+                {
+                  "id": "volador",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Volador",
+                  "sub": "interfaz: volar()",
+                  "oculto": true
+                },
+                {
+                  "id": "pato",
+                  "x": 86,
+                  "y": 18,
+                  "etiqueta": "Pato",
+                  "sub": "vuela"
+                },
+                {
+                  "id": "goma",
+                  "x": 86,
+                  "y": 82,
+                  "etiqueta": "Pato de goma",
+                  "sub": "hereda de Pato"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "func",
+                  "a": "pato"
+                },
+                {
+                  "de": "func",
+                  "a": "goma"
+                },
+                {
+                  "de": "func",
+                  "a": "volador",
+                  "oculto": true
+                },
+                {
+                  "de": "pato",
+                  "a": "volador",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "hacerVolar(pato) funciona: un Pato sabe volar.",
+                  "mensajes": [
+                    {
+                      "de": "func",
+                      "a": "pato",
+                      "etiqueta": "volar()"
+                    }
+                  ],
+                  "estados": {
+                    "goma": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Un pato de goma hereda de Pato, así que la función lo acepta. Pero no puede volar.",
+                  "mensajes": [
+                    {
+                      "de": "func",
+                      "a": "goma",
+                      "etiqueta": "volar()"
+                    }
+                  ],
+                  "sub": {
+                    "goma": "✗ lanza un error"
+                  },
+                  "estados": {
+                    "goma": "error"
+                  }
+                },
+                {
+                  "texto": "El hijo no sustituye al padre sin sorpresas: se rompe el contrato de Pato.",
+                  "activos": [
+                    "func",
+                    "goma"
+                  ],
+                  "estados": {
+                    "goma": "error"
+                  }
+                },
+                {
+                  "texto": "Solución: separar lo que vuela. hacerVolar solo recibe Voladores, y el pato de goma no lo es.",
+                  "muestra": [
+                    "volador",
+                    "func>volador",
+                    "pato>volador"
+                  ],
+                  "oculta": [
+                    "func>pato",
+                    "func>goma"
+                  ],
+                  "sub": {
+                    "func": "recibe un Volador",
+                    "goma": "ya no se cuela"
+                  },
+                  "estados": {
+                    "goma": "atenuado"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "i",
+            "etiqueta": "I · Segregación de interfaces",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "gorda",
+                  "x": 16,
+                  "y": 50,
+                  "etiqueta": "Trabajador",
+                  "sub": "comer, trabajar, dormir",
+                  "rol": "acento"
+                },
+                {
+                  "id": "trabaja",
+                  "x": 50,
+                  "y": 18,
+                  "etiqueta": "Trabaja",
+                  "sub": "trabajar()",
+                  "oculto": true
+                },
+                {
+                  "id": "come",
+                  "x": 50,
+                  "y": 82,
+                  "etiqueta": "Come",
+                  "sub": "comer()",
+                  "oculto": true
+                },
+                {
+                  "id": "humano",
+                  "x": 86,
+                  "y": 20,
+                  "etiqueta": "Humano"
+                },
+                {
+                  "id": "robot",
+                  "x": 86,
+                  "y": 80,
+                  "etiqueta": "Robot"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "humano",
+                  "a": "gorda",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                },
+                {
+                  "de": "robot",
+                  "a": "gorda",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                },
+                {
+                  "de": "humano",
+                  "a": "trabaja",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                },
+                {
+                  "de": "humano",
+                  "a": "come",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                },
+                {
+                  "de": "robot",
+                  "a": "trabaja",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Una interfaz grande obliga a quien la implementa a cumplirla entera.",
+                  "activos": [
+                    "gorda"
+                  ]
+                },
+                {
+                  "texto": "El robot no come, pero debe implementar comer(): un método vacío o que falla.",
+                  "sub": {
+                    "robot": "comer(): ✗ no aplica"
+                  },
+                  "estados": {
+                    "robot": "error"
+                  }
+                },
+                {
+                  "texto": "Se parte en interfaces pequeñas: Trabaja y Come.",
+                  "muestra": [
+                    "trabaja",
+                    "come"
+                  ],
+                  "oculta": [
+                    "gorda",
+                    "humano>gorda",
+                    "robot>gorda"
+                  ],
+                  "sub": {
+                    "robot": ""
+                  }
+                },
+                {
+                  "texto": "Cada clase implementa solo lo que usa: el humano las dos y el robot solo Trabaja.",
+                  "muestra": [
+                    "humano>trabaja",
+                    "humano>come",
+                    "robot>trabaja"
+                  ],
+                  "activos": [
+                    "humano",
+                    "robot"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "d",
+            "etiqueta": "D · Inversión de dependencias",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "negocio",
+                  "x": 14,
+                  "y": 50,
+                  "etiqueta": "Pedidos",
+                  "sub": "lógica de negocio",
+                  "rol": "acento"
+                },
+                {
+                  "id": "repo",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Repositorio",
+                  "sub": "interfaz",
+                  "oculto": true
+                },
+                {
+                  "id": "mysql",
+                  "x": 86,
+                  "y": 20,
+                  "etiqueta": "MySQL"
+                },
+                {
+                  "id": "mongo",
+                  "x": 86,
+                  "y": 80,
+                  "etiqueta": "Mongo",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "negocio",
+                  "a": "mysql"
+                },
+                {
+                  "de": "negocio",
+                  "a": "repo",
+                  "oculto": true
+                },
+                {
+                  "de": "mysql",
+                  "a": "repo",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                },
+                {
+                  "de": "mongo",
+                  "a": "repo",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "El módulo de pedidos depende directamente de MySQL.",
+                  "activos": [
+                    "negocio",
+                    "mysql"
+                  ]
+                },
+                {
+                  "texto": "Cambiar de base de datos obliga a reabrir el negocio: lo importante depende de un detalle.",
+                  "estados": {
+                    "negocio": "error"
+                  }
+                },
+                {
+                  "texto": "Se invierte la dependencia: el negocio define la interfaz Repositorio y depende solo de ella.",
+                  "muestra": [
+                    "repo",
+                    "negocio>repo",
+                    "mysql>repo"
+                  ],
+                  "oculta": [
+                    "negocio>mysql"
+                  ]
+                },
+                {
+                  "texto": "MySQL y Mongo cumplen la interfaz: se cambian sin tocar el negocio.",
+                  "muestra": [
+                    "mongo",
+                    "mongo>repo"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "negocio",
+                      "a": "repo",
+                      "etiqueta": "guardar()"
+                    },
+                    {
+                      "de": "repo",
+                      "a": "mongo"
+                    }
+                  ],
+                  "estados": {
+                    "mysql": "atenuado"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [],
+    "pasos": [
+      {
+        "texto": "Elige un principio para ver su ejemplo."
+      }
+    ]
+  }
+}

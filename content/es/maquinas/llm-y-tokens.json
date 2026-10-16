@@ -1,0 +1,303 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Una frase troceada en tokens con su número, un modelo que calcula una lista de candidatos con sus probabilidades para el siguiente token, y ese token elegido que se añade a la frase. Se repite token a token. Si se elige siempre el más probable, la respuesta es la misma; si se sortea según probabilidad, puede variar.",
+    "resolucion": "Un modelo de lenguaje solo predice el siguiente token y lo repite. Los tokens son trozos de texto con un número, no palabras, y la elección entre candidatos decide si responde igual cada vez.",
+    "controles": [
+      {
+        "id": "eleccion",
+        "etiqueta": "Cómo elige el siguiente token",
+        "opciones": [
+          {
+            "id": "max",
+            "etiqueta": "Siempre el más probable"
+          },
+          {
+            "id": "sorteo",
+            "etiqueta": "Sorteo según probabilidad",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "nuevo",
+                  "etiqueta": " silla",
+                  "sub": "#5540"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "El texto se trocea en tokens, y cada token tiene un número. No son palabras exactas: a veces son sílabas o espacios.",
+                  "activos": [
+                    "k0",
+                    "k1",
+                    "k2",
+                    "k3",
+                    "k4",
+                    "k5"
+                  ]
+                },
+                {
+                  "texto": "El modelo calcula una probabilidad para cada posible siguiente token.",
+                  "mensajes": [
+                    {
+                      "de": "k5",
+                      "a": "modelo"
+                    }
+                  ],
+                  "muestra": [
+                    "cand"
+                  ],
+                  "activos": [
+                    "modelo"
+                  ]
+                },
+                {
+                  "texto": "Esta vez se sortea según esas probabilidades y sale «silla», que tenía un 21 %.",
+                  "mensajes": [
+                    {
+                      "de": "modelo",
+                      "a": "nuevo"
+                    }
+                  ],
+                  "muestra": [
+                    "nuevo"
+                  ],
+                  "resalta": {
+                    "cand": [
+                      1
+                    ]
+                  }
+                },
+                {
+                  "texto": "El token elegido se añade al texto y todo se recalcula para el siguiente.",
+                  "mensajes": [
+                    {
+                      "de": "nuevo",
+                      "a": "modelo"
+                    }
+                  ],
+                  "activos": [
+                    "modelo"
+                  ]
+                },
+                {
+                  "texto": "Con la misma frase, otra ejecución puede sacar «alfombra» o «casa»: respuestas distintas con la misma entrada.",
+                  "activos": [
+                    "nuevo"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "k0",
+        "tipo": "ficha",
+        "x": 8,
+        "y": 20,
+        "etiqueta": "El",
+        "sub": "#464",
+        "movil": [
+          14,
+          6
+        ]
+      },
+      {
+        "id": "k1",
+        "tipo": "ficha",
+        "x": 22,
+        "y": 20,
+        "etiqueta": " gato",
+        "sub": "#9812",
+        "movil": [
+          38,
+          6
+        ]
+      },
+      {
+        "id": "k2",
+        "tipo": "ficha",
+        "x": 36,
+        "y": 20,
+        "etiqueta": " se",
+        "sub": "#307",
+        "movil": [
+          62,
+          6
+        ]
+      },
+      {
+        "id": "k3",
+        "tipo": "ficha",
+        "x": 50,
+        "y": 20,
+        "etiqueta": " sentó",
+        "sub": "#6021",
+        "movil": [
+          86,
+          6
+        ]
+      },
+      {
+        "id": "k4",
+        "tipo": "ficha",
+        "x": 64,
+        "y": 20,
+        "etiqueta": " en",
+        "sub": "#287",
+        "movil": [
+          14,
+          22
+        ]
+      },
+      {
+        "id": "k5",
+        "tipo": "ficha",
+        "x": 78,
+        "y": 20,
+        "etiqueta": " la",
+        "sub": "#262",
+        "movil": [
+          38,
+          22
+        ]
+      },
+      {
+        "id": "nuevo",
+        "tipo": "ficha",
+        "x": 92,
+        "y": 20,
+        "etiqueta": " alfombra",
+        "sub": "#7733",
+        "rol": "acento",
+        "oculto": true,
+        "movil": [
+          62,
+          22
+        ]
+      },
+      {
+        "id": "modelo",
+        "x": 30,
+        "y": 60,
+        "etiqueta": "Modelo",
+        "sub": "predice el siguiente",
+        "rol": "acento",
+        "movil": [
+          50,
+          46
+        ]
+      },
+      {
+        "id": "cand",
+        "tipo": "tabla",
+        "x": 76,
+        "y": 74,
+        "etiqueta": "Candidatos",
+        "columnas": [
+          "Token",
+          "P"
+        ],
+        "filas": [
+          [
+            " alfombra",
+            "62 %"
+          ],
+          [
+            " silla",
+            "21 %"
+          ],
+          [
+            " casa",
+            "9 %"
+          ]
+        ],
+        "oculto": true,
+        "movil": [
+          50,
+          74
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "k5",
+        "a": "modelo",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "modelo",
+        "a": "nuevo",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El texto se trocea en tokens, y cada token tiene un número. No son palabras exactas: a veces son sílabas o espacios.",
+        "activos": [
+          "k0",
+          "k1",
+          "k2",
+          "k3",
+          "k4",
+          "k5"
+        ]
+      },
+      {
+        "texto": "El modelo calcula una probabilidad para cada posible siguiente token.",
+        "mensajes": [
+          {
+            "de": "k5",
+            "a": "modelo"
+          }
+        ],
+        "muestra": [
+          "cand"
+        ],
+        "activos": [
+          "modelo"
+        ]
+      },
+      {
+        "texto": "Elige el más probable: «alfombra», con un 62 %.",
+        "mensajes": [
+          {
+            "de": "modelo",
+            "a": "nuevo"
+          }
+        ],
+        "muestra": [
+          "nuevo"
+        ],
+        "resalta": {
+          "cand": [
+            0
+          ]
+        }
+      },
+      {
+        "texto": "El token elegido se añade al texto y todo se recalcula para el siguiente.",
+        "mensajes": [
+          {
+            "de": "nuevo",
+            "a": "modelo"
+          }
+        ],
+        "activos": [
+          "modelo"
+        ]
+      },
+      {
+        "texto": "Con la misma frase y esta regla la respuesta sale igual cada vez. Prueba el sorteo.",
+        "activos": [
+          "nuevo"
+        ]
+      }
+    ]
+  }
+}

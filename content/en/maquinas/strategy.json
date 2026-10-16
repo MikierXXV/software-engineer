@@ -1,0 +1,267 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "On the left, a combat that attacks through an Attack interface; on the right, the swappable strategies Sword, Bow and Magic, and a fourth, Axe, added later. In the alternative mode you see the same combat written with a chain of conditionals, which forces you to modify existing code every time a new weapon appears.",
+    "resolucion": "With Strategy, a new variant is a new class and nothing else changes. With a chain of ifs, each variant forces you to reopen code that already worked.",
+    "controles": [
+      {
+        "id": "enfoque",
+        "etiqueta": "How it is written",
+        "opciones": [
+          {
+            "id": "strategy",
+            "etiqueta": "With Strategy"
+          },
+          {
+            "id": "if",
+            "etiqueta": "With if",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "combate",
+                  "oculto": true
+                },
+                {
+                  "id": "ataque",
+                  "oculto": true
+                },
+                {
+                  "id": "espada",
+                  "oculto": true
+                },
+                {
+                  "id": "arco",
+                  "oculto": true
+                },
+                {
+                  "id": "magia",
+                  "oculto": true
+                },
+                {
+                  "id": "hacha",
+                  "oculto": true
+                },
+                {
+                  "id": "cadena",
+                  "tipo": "codigo",
+                  "x": 50,
+                  "y": 50,
+                  "etiqueta": "combat()",
+                  "lineas": [
+                    "if weapon is sword: strike()",
+                    "else if bow: shoot()",
+                    "else if magic: spell()"
+                  ]
+                },
+                {
+                  "id": "cadena2",
+                  "tipo": "codigo",
+                  "x": 50,
+                  "y": 50,
+                  "oculto": true,
+                  "etiqueta": "combat() with axe",
+                  "lineas": [
+                    "if weapon is sword: strike()",
+                    "else if bow: shoot()",
+                    "else if magic: spell()",
+                    "else if axe: chop()"
+                  ]
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "All the combat lives in a chain of conditionals: each weapon is a branch.",
+                  "resalta": {
+                    "cadena": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                {
+                  "texto": "With three weapons it works. But the chain already knows about all of them and every change goes through here.",
+                  "activos": [
+                    "cadena"
+                  ]
+                },
+                {
+                  "texto": "The axe arrives: this block has to be opened and another branch added. Each new weapon touches code that already worked.",
+                  "muestra": [
+                    "cadena2"
+                  ],
+                  "oculta": [
+                    "cadena"
+                  ],
+                  "resalta": {
+                    "cadena2": [
+                      3
+                    ]
+                  }
+                },
+                {
+                  "texto": "The longer the chain grows, the easier it is to break one branch while touching another.",
+                  "activos": [
+                    "cadena2"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "combate",
+        "x": 14,
+        "y": 50,
+        "etiqueta": "Combat",
+        "sub": "uses an Attack",
+        "rol": "acento"
+      },
+      {
+        "id": "ataque",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "Attack",
+        "sub": "interface"
+      },
+      {
+        "id": "espada",
+        "x": 84,
+        "y": 12,
+        "etiqueta": "Sword"
+      },
+      {
+        "id": "arco",
+        "x": 84,
+        "y": 37,
+        "etiqueta": "Bow"
+      },
+      {
+        "id": "magia",
+        "x": 84,
+        "y": 63,
+        "etiqueta": "Magic"
+      },
+      {
+        "id": "hacha",
+        "x": 84,
+        "y": 88,
+        "etiqueta": "Axe",
+        "sub": "new",
+        "oculto": true
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "combate",
+        "a": "ataque"
+      },
+      {
+        "de": "ataque",
+        "a": "espada",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "ataque",
+        "a": "arco",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "ataque",
+        "a": "magia",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "ataque",
+        "a": "hacha",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The combat only knows the Attack interface; no concrete weapon.",
+        "activos": [
+          "combate",
+          "ataque"
+        ]
+      },
+      {
+        "texto": "A strategy is plugged in: the combat delegates to the sword.",
+        "mensajes": [
+          {
+            "de": "combate",
+            "a": "ataque",
+            "etiqueta": "attack()"
+          },
+          {
+            "de": "ataque",
+            "a": "espada",
+            "etiqueta": "strike"
+          }
+        ],
+        "estados": {
+          "arco": "atenuado",
+          "magia": "atenuado"
+        }
+      },
+      {
+        "texto": "It is swapped on the fly: now it attacks with the bow and the combat doesn't notice.",
+        "mensajes": [
+          {
+            "de": "combate",
+            "a": "ataque",
+            "etiqueta": "attack()"
+          },
+          {
+            "de": "ataque",
+            "a": "arco",
+            "etiqueta": "shot"
+          }
+        ],
+        "estados": {
+          "espada": "atenuado",
+          "magia": "atenuado"
+        }
+      },
+      {
+        "texto": "The axe arrives: it is a new class that fulfills the interface. No existing one is touched.",
+        "muestra": [
+          "hacha",
+          "ataque>hacha"
+        ],
+        "activos": [
+          "hacha"
+        ]
+      },
+      {
+        "texto": "The combat uses the axe without changing a single line of its code.",
+        "mensajes": [
+          {
+            "de": "combate",
+            "a": "ataque",
+            "etiqueta": "attack()"
+          },
+          {
+            "de": "ataque",
+            "a": "hacha",
+            "etiqueta": "chop"
+          }
+        ],
+        "estados": {
+          "espada": "atenuado",
+          "arco": "atenuado",
+          "magia": "atenuado"
+        }
+      }
+    ]
+  }
+}

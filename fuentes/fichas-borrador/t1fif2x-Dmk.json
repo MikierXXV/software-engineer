@@ -1,0 +1,171 @@
+{
+  "video": {
+    "id": "t1fif2x-Dmk",
+    "titulo": "Todas las Ventajas Ocultas de Cada Lenguaje de Programación, Explicadas",
+    "url": "https://www.youtube.com/watch?v=t1fif2x-Dmk",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "paradigmas-de-programacion",
+      "titulo": "Paradigmas de programación: cada uno es una forma de razonar",
+      "resumen": "Un paradigma es un modelo mental para plantear soluciones: imperativo, orientado a objetos o funcional. Ninguno es mejor en abstracto, cada uno encaja con ciertos problemas.",
+      "desarrollo": "Los lenguajes no son rivales en una misma carrera; nacieron para resolver problemas distintos, y por eso las discusiones del tipo «tal lenguaje está muerto» o «tal otro es lento» suelen comparar cosas inconmensurables. Una manera útil de ordenarlos es agruparlos por paradigma, es decir, por el modelo de razonamiento que proponen al programador.\n\nEn el estilo imperativo se describe paso a paso cómo llegar al resultado, como una receta con instrucciones ordenadas. En el funcional se describe qué transformaciones deben aplicarse a los datos y se deja el cómo en segundo plano. El orientado a objetos organiza el programa alrededor de entidades que agrupan estado y comportamiento. La misma tarea, por ejemplo calcular el total de un pedido, se plantea de forma muy diferente según el marco elegido.\n\nCada paradigma funciona además como un conjunto de reglas del que cuesta salirse: facilita algunas tareas y entorpece otras. Por eso la pregunta práctica no es cuál es el mejor, sino cuál se adapta mejor al problema que tienes delante y a tu forma de trabajar.",
+      "puntos_clave": [
+        "No hay lenguajes mejores en general, sino mejor adaptados a un problema",
+        "Imperativo: se explica el procedimiento paso a paso",
+        "Funcional: se expresan transformaciones de datos",
+        "Orientado a objetos: el programa gira en torno a entidades con estado y comportamiento",
+        "Cada paradigma hace fácil unas cosas y difíciles otras"
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=t1fif2x-Dmk&t=30s",
+        "que_cuenta": "Plantea que los lenguajes difieren en su paradigma y que este cambia el modelo de razonamiento aplicado al problema."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mismo problema sencillo, sumar los precios de una lista, resuelto en tres columnas: bucle con variable acumuladora, cadena de transformaciones y objeto con método.",
+        "interaccion": "El usuario elige el paradigma y ve cómo cambia la forma del código y el flujo de datos para el mismo resultado.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "lo-que-un-lenguaje-te-prohibe",
+        "inmutabilidad-y-funciones-puras",
+        "ingredientes-de-los-paradigmas"
+      ],
+      "avisos_rigor": [
+        "La afirmación de que ningún lenguaje es mejor que otro es una tesis del autor; en la práctica hay criterios objetivos como rendimiento o ecosistema."
+      ]
+    },
+    {
+      "id": "lo-que-un-lenguaje-te-prohibe",
+      "titulo": "El valor de un lenguaje está en lo que te prohíbe",
+      "resumen": "Algunos lenguajes, como Rust, imponen restricciones deliberadas para evitar clases enteras de errores. Otros, como C, confían en el criterio del programador.",
+      "desarrollo": "Se suele medir un lenguaje por lo que permite hacer, pero a menudo lo interesante es lo contrario. Rust, por ejemplo, impide tener a la vez varias referencias capaces de modificar el mismo dato. Si quieres alterar un valor, debes pedirlo en préstamo, usarlo y devolverlo, de modo que en cada instante hay un único responsable. Esto se conoce como borrowing.\n\nLa razón es evitar los fallos de memoria típicos de lenguajes como C, donde varias partes del programa pueden compartir y cambiar una misma variable sin que nadie sepa ya quién la tocó en último lugar. Rust cambia flexibilidad por garantías y obliga a pensar en cuestiones que otros lenguajes dejan pasar.\n\nEso permite describir dos filosofías de diseño. En una, el lenguaje confía en quien programa: ofrece muchas herramientas y asume que se usarán bien. En la otra, el lenguaje acota el margen de maniobra porque no da por hecho que todas las decisiones serán acertadas. Ninguna es superior; la elección depende del entorno en que se trabaja y de cómo prefiere desarrollar cada persona.",
+      "puntos_clave": [
+        "Un lenguaje se define tanto por lo que prohíbe como por lo que permite",
+        "Rust impide varias referencias mutables simultáneas al mismo dato",
+        "El borrowing exige pedir, usar y devolver el acceso para modificar",
+        "El objetivo es eliminar errores de memoria habituales en C",
+        "Dos filosofías: confiar en el programador o limitarlo"
+      ],
+      "cita_video": {
+        "inicio": "02:04",
+        "url": "https://www.youtube.com/watch?v=t1fif2x-Dmk&t=124s",
+        "que_cuenta": "Usa la prohibición de Rust sobre referencias mutables compartidas para mostrar que las restricciones son la ventaja."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un dato en el centro y varias funciones alrededor intentando modificarlo, con un testigo de «permiso» que solo puede estar en una a la vez.",
+        "interaccion": "El usuario intenta que dos funciones escriban a la vez: en modo libre el dato se corrompe y en modo préstamo la segunda debe esperar.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "paradigmas-de-programacion",
+        "inmutabilidad-y-funciones-puras"
+      ],
+      "avisos_rigor": [
+        "La división en lenguajes que confían y lenguajes que desconfían procede de un mensaje en redes cuyo autor original no se recuerda; es una metáfora, no una clasificación formal.",
+        "El vídeo presenta el borrowing de forma simplificada: no explica que se permiten varias referencias de solo lectura."
+      ]
+    },
+    {
+      "id": "inmutabilidad-y-funciones-puras",
+      "titulo": "Inmutabilidad y funciones puras en el paradigma funcional",
+      "resumen": "Si los valores no se pueden modificar, cada cálculo produce valores nuevos y las funciones dependen solo de sus entradas, lo que hace el comportamiento predecible y fácil de probar.",
+      "desarrollo": "En los lenguajes funcionales lo habitual es que un valor, una vez definido, no cambie. Para obtener un resultado distinto se crea otro valor a partir del anterior. Esta disciplina empuja a escribir funciones puras: dan siempre la misma salida para las mismas entradas y no alteran nada fuera de sí mismas.\n\nLa consecuencia es que un programa se puede entender como una cadena de transformaciones de datos. Como los valores intermedios nunca se alteran por detrás, se puede reproducir cualquier cálculo y las pruebas resultan mucho más simples: basta con dar entradas y comparar salidas, sin preparar un estado oculto.\n\nLenguajes como Haskell u OCaml aprovechan además sistemas de tipos muy expresivos. Un invitado en el vídeo comenta que el emparejamiento de patrones obliga a cubrir todas las variantes posibles, que se puede modelar para que los estados imposibles no puedan ni escribirse (por ejemplo, evitando dos banderas booleanas incompatibles) y que esos hábitos mejoran el código en cualquier lenguaje.",
+      "puntos_clave": [
+        "Inmutable: un valor definido no se modifica, se crea otro nuevo",
+        "Esa regla empuja a funciones puras",
+        "Mismos datos de entrada, mismo resultado: pruebas más sencillas",
+        "Los tipos algebraicos y el pattern matching fuerzan a cubrir todos los casos",
+        "Diseñar para que los estados ilegales no se puedan representar"
+      ],
+      "cita_video": {
+        "inicio": "04:40",
+        "url": "https://www.youtube.com/watch?v=t1fif2x-Dmk&t=280s",
+        "que_cuenta": "Define la inmutabilidad y las funciones puras y cede la palabra a un programador de OCaml sobre tipos y manejo explícito de errores."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una tubería de datos con etapas: en el modo mutable cada etapa sobrescribe la misma caja; en el inmutable cada etapa produce una caja nueva y se conservan las anteriores.",
+        "interaccion": "El usuario retrocede por las etapas y comprueba que en modo inmutable puede repetir cualquier paso con el mismo resultado, mientras que en modo mutable el estado anterior se ha perdido.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "paradigmas-de-programacion",
+        "lo-que-un-lenguaje-te-prohibe"
+      ],
+      "avisos_rigor": [
+        "Parte de las ideas sobre OCaml son la opinión de un invitado, no un resultado medido, y se exponen de forma oral con cierta imprecisión.",
+        "La ventaja de pruebas más fáciles se afirma sin comparar costes como la creación continua de copias."
+      ]
+    },
+    {
+      "id": "ingredientes-de-los-paradigmas",
+      "titulo": "Los paradigmas como combinación de ingredientes (Van Roy)",
+      "resumen": "Un paradigma se define por un puñado de conceptos de núcleo, como procedimientos, cierres o estado; añadir o quitar uno cambia la familia a la que pertenece el lenguaje.",
+      "desarrollo": "Según un conocido trabajo de Peter Van Roy, los paradigmas no son compartimentos estancos sino puntos de un mapa que se construye añadiendo ingredientes. Se parte de lenguajes puramente descriptivos, que solo son datos (XML, HTML o JSON). Si se suman procedimientos aparece el estilo funcional de primer orden; si se añaden además los cierres (closures), funciones que capturan el entorno en que se definieron, se llega a lenguajes funcionales como Haskell.\n\nSi en lugar de cierres se dispone de celdas de estado, es decir, variables que se reasignan, aparece la programación imperativa, con C como ejemplo. Otros ingredientes son la concurrencia y el paralelismo. Algunos no son de todo o nada, sino que admiten grados: el estado puede ser más o menos expresivo, desde ninguno hasta compartido y concurrente.\n\nLa lección es que clasificar un lenguaje como funcional o no funcional es demasiado tosco. Se parece más a una ficha con niveles de habilidad en cada ingrediente. Y eso permite entender que dos lenguajes casi idénticos difieran mucho por una sola pieza, y que aprender uno nuevo sea cuestión de ver qué ingredientes cambian.",
+      "puntos_clave": [
+        "Los paradigmas se construyen sumando pocos ingredientes",
+        "Datos más procedimientos dan un lenguaje funcional de primer orden",
+        "Los cierres llevan a lo funcional moderno; las celdas de estado, a lo imperativo",
+        "Concurrencia y estado compartido son otros ingredientes",
+        "Un ingrediente puede estar presente en distinto grado"
+      ],
+      "cita_video": {
+        "inicio": "09:49",
+        "url": "https://www.youtube.com/watch?v=t1fif2x-Dmk&t=589s",
+        "que_cuenta": "Presenta el diagrama de familias de paradigmas y recorre cómo se van añadiendo ingredientes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de familias en el que cada rama añade un ingrediente, con lenguajes reales colocados en sus nodos.",
+        "interaccion": "El usuario activa o desactiva ingredientes (procedimientos, cierres, estado, concurrencia) y ve en qué paradigma cae el lenguaje resultante.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "paradigmas-de-programacion",
+        "paradigma-logico-y-declarativo"
+      ],
+      "avisos_rigor": [
+        "El vídeo resume un diagrama de un artículo académico sin mostrar su detalle; la descripción de cierres y celdas de estado es una simplificación.",
+        "Los ejemplos de lenguajes en cada familia son ilustrativos."
+      ]
+    },
+    {
+      "id": "paradigma-logico-y-declarativo",
+      "titulo": "Paradigma lógico: reglas, hechos y preguntas",
+      "resumen": "En Prolog se declaran relaciones y afirmaciones, y el programa deduce las respuestas a consultas. El mismo enfoque aparece en sistemas de permisos como Casbin.",
+      "desarrollo": "En un lenguaje lógico no se escribe el procedimiento para obtener una respuesta. Se describen reglas, hechos y relaciones entre entidades, y después se consulta. El ejemplo clásico es el parentesco: se define que dos personas son hermanas si comparten progenitor, se anota que una persona es padre de dos hijos distintos y se pregunta si esos dos son hermanos. El motor computa la deducción a partir de las reglas.\n\nA primera vista parece una curiosidad teórica y se podría resolver con cualquier lenguaje corriente. Sin embargo, la misma lógica declarativa se usa mucho en autorización. Un sistema de permisos por roles se escribe como un conjunto de reglas (qué rol puede hacer qué sobre qué recurso) y de afirmaciones (este usuario tiene este rol). Cuando se quiere comprobar un acceso, se plantea la pregunta y el motor la contesta.\n\nBibliotecas como Casbin siguen este espíritu. Por eso conviene conocer el paradigma aunque no se programe jamás en Prolog: aparece disfrazado en herramientas cotidianas del backend.",
+      "puntos_clave": [
+        "Se definen reglas y hechos, no pasos de ejecución",
+        "Las consultas se responden por deducción lógica",
+        "Ejemplo típico: relaciones de parentesco",
+        "Los permisos basados en roles encajan muy bien en este modelo",
+        "Casbin es un ejemplo de biblioteca de estilo declarativo"
+      ],
+      "cita_video": {
+        "inicio": "13:24",
+        "url": "https://www.youtube.com/watch?v=t1fif2x-Dmk&t=804s",
+        "que_cuenta": "Explica Prolog con el ejemplo de los hermanos y lo conecta con los sistemas de permisos declarativos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un grafo de personas con aristas «padre de» y una regla de hermandad que se ilumina cuando se cumple.",
+        "interaccion": "El usuario añade o quita hechos de parentesco y formula consultas; el grafo muestra la cadena de deducción que da el sí o el no.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "ingredientes-de-los-paradigmas",
+        "paradigmas-de-programacion"
+      ],
+      "avisos_rigor": [
+        "En el ejemplo oral la regla de hermandad se enuncia de forma poco precisa; la definición correcta exige un padre común y que ambos hijos sean distintos.",
+        "Se afirma que Casbin se parece al paradigma lógico; es una analogía de estilo, no que use Prolog."
+      ]
+    }
+  ]
+}

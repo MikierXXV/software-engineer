@@ -1,0 +1,318 @@
+{
+  "mecanica": "espacio-vectorial",
+  "tipo": "espacial",
+  "parametros": {
+    "k": 5,
+    "alternativa": "Un espacio con veinticuatro frases como puntos, agrupadas por tema: cocina, deporte, programación y música. Una consulta aparece como un punto distinto y se marcan sus cinco vecinos más cercanos según la métrica elegida: euclídea, Manhattan o coseno. Se puede girar el espacio arrastrando y pasar a una vista plana, donde puntos que en 3D están lejos aparecen superpuestos. La lista de debajo da los resultados en orden.",
+    "resolucion": "La similitud es geométrica: cercanía y ángulo. Una proyección plana oculta qué puntos están realmente cerca, y cada métrica puede ordenar los resultados de forma distinta.",
+    "temas": [
+      {
+        "id": "cocina",
+        "etiqueta": "Cocina"
+      },
+      {
+        "id": "deporte",
+        "etiqueta": "Deporte"
+      },
+      {
+        "id": "prog",
+        "etiqueta": "Programación"
+      },
+      {
+        "id": "musica",
+        "etiqueta": "Música"
+      }
+    ],
+    "docs": [
+      {
+        "id": "cocina-1",
+        "tema": "cocina",
+        "etiqueta": "receta de tortilla de patata",
+        "v": [
+          -5.5,
+          1.6,
+          0.5
+        ]
+      },
+      {
+        "id": "cocina-2",
+        "tema": "cocina",
+        "etiqueta": "cómo hacer pan casero",
+        "v": [
+          -5.6,
+          2.7,
+          -0.4
+        ]
+      },
+      {
+        "id": "cocina-3",
+        "tema": "cocina",
+        "etiqueta": "hervir pasta al dente",
+        "v": [
+          -3.2,
+          1.2,
+          -0.7
+        ]
+      },
+      {
+        "id": "cocina-4",
+        "tema": "cocina",
+        "etiqueta": "salsa de tomate con albahaca",
+        "v": [
+          -4.9,
+          2.7,
+          1.1
+        ]
+      },
+      {
+        "id": "cocina-5",
+        "tema": "cocina",
+        "etiqueta": "hornear una tarta de queso",
+        "v": [
+          -4,
+          1.3,
+          -0.9
+        ]
+      },
+      {
+        "id": "cocina-6",
+        "tema": "cocina",
+        "etiqueta": "cortar cebolla sin llorar",
+        "v": [
+          -5.1,
+          1.3,
+          -0.6
+        ]
+      },
+      {
+        "id": "deporte-1",
+        "tema": "deporte",
+        "etiqueta": "entrenar para una maratón",
+        "v": [
+          6.5,
+          2.7,
+          0.2
+        ]
+      },
+      {
+        "id": "deporte-2",
+        "tema": "deporte",
+        "etiqueta": "reglas del fuera de juego",
+        "v": [
+          4.2,
+          0.8,
+          -1
+        ]
+      },
+      {
+        "id": "deporte-3",
+        "tema": "deporte",
+        "etiqueta": "técnica de natación crol",
+        "v": [
+          2.1,
+          0.6,
+          0.5
+        ]
+      },
+      {
+        "id": "deporte-4",
+        "tema": "deporte",
+        "etiqueta": "resultados de la liga de baloncesto",
+        "v": [
+          3.2,
+          2,
+          1
+        ]
+      },
+      {
+        "id": "deporte-5",
+        "tema": "deporte",
+        "etiqueta": "estirar antes de correr",
+        "v": [
+          5.6,
+          3.3,
+          -0.9
+        ]
+      },
+      {
+        "id": "deporte-6",
+        "tema": "deporte",
+        "etiqueta": "ganar un set de tenis",
+        "v": [
+          4.9,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "prog-1",
+        "tema": "prog",
+        "etiqueta": "bucle for en Python",
+        "v": [
+          -0.5,
+          -4.2,
+          5.3
+        ]
+      },
+      {
+        "id": "prog-2",
+        "tema": "prog",
+        "etiqueta": "arreglar un error de memoria",
+        "v": [
+          0.4,
+          -3,
+          6.5
+        ]
+      },
+      {
+        "id": "prog-3",
+        "tema": "prog",
+        "etiqueta": "consulta SQL con join",
+        "v": [
+          -0.7,
+          -3.9,
+          5.1
+        ]
+      },
+      {
+        "id": "prog-4",
+        "tema": "prog",
+        "etiqueta": "qué es una API REST",
+        "v": [
+          0.2,
+          -2.1,
+          2.7
+        ]
+      },
+      {
+        "id": "prog-5",
+        "tema": "prog",
+        "etiqueta": "ordenar un array en JavaScript",
+        "v": [
+          1,
+          -1.3,
+          1.5
+        ]
+      },
+      {
+        "id": "prog-6",
+        "tema": "prog",
+        "etiqueta": "control de versiones con git",
+        "v": [
+          0.6,
+          -3.4,
+          5.4
+        ]
+      },
+      {
+        "id": "musica-1",
+        "tema": "musica",
+        "etiqueta": "acordes de guitarra para principiantes",
+        "v": [
+          0.6,
+          -3.6,
+          -3.9
+        ]
+      },
+      {
+        "id": "musica-2",
+        "tema": "musica",
+        "etiqueta": "afinar un piano",
+        "v": [
+          0.9,
+          -1.1,
+          -2.6
+        ]
+      },
+      {
+        "id": "musica-3",
+        "tema": "musica",
+        "etiqueta": "historia del jazz",
+        "v": [
+          -0.3,
+          -3.8,
+          -6.3
+        ]
+      },
+      {
+        "id": "musica-4",
+        "tema": "musica",
+        "etiqueta": "leer una partitura",
+        "v": [
+          1,
+          -2.7,
+          -5.3
+        ]
+      },
+      {
+        "id": "musica-5",
+        "tema": "musica",
+        "etiqueta": "concierto de orquesta sinfónica",
+        "v": [
+          -1.1,
+          -3.8,
+          -5
+        ]
+      },
+      {
+        "id": "musica-6",
+        "tema": "musica",
+        "etiqueta": "componer una melodía",
+        "v": [
+          -0.7,
+          -3.4,
+          -3.6
+        ]
+      }
+    ],
+    "consultas": [
+      {
+        "id": "q-cocina",
+        "etiqueta": "¿cómo preparo una pasta rápida?",
+        "v": [
+          -3.6,
+          1.4,
+          0.3
+        ]
+      },
+      {
+        "id": "q-deporte",
+        "etiqueta": "quiero empezar a correr",
+        "v": [
+          3.8,
+          1.6,
+          -0.2
+        ]
+      },
+      {
+        "id": "q-prog",
+        "etiqueta": "mi programa se cierra con un error",
+        "v": [
+          0.2,
+          -2.2,
+          3.3
+        ]
+      },
+      {
+        "id": "q-corta",
+        "etiqueta": "aprender guitarra con una app",
+        "v": [
+          0.1,
+          -0.6,
+          -0.3
+        ]
+      }
+    ],
+    "rotulos": {
+      "ctl_metrica": "Métrica",
+      "ctl_consulta": "Consulta",
+      "ev_m_l2": "Euclídea",
+      "ev_m_l1": "Manhattan",
+      "ev_m_cos": "Coseno",
+      "ev_ranking": "Los {k} más cercanos a «{q}»",
+      "ev_resumen": "Consulta «{q}», métrica {m}. Más cercanos: {lista}.",
+      "ev_nota_2d": "Vista plana: se ignora la profundidad. Puntos que se solapan aquí pueden estar lejos en 3D.",
+      "ev_canvas_aria": "Espacio 3D de frases y una consulta. Arrastra para girar."
+    }
+  }
+}

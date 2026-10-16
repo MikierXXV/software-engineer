@@ -1,0 +1,311 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Una tabla de pedidos donde el correo de Ana está repetido en tres filas. Al cambiarlo hay que editar tres sitios y olvidar uno deja datos contradictorios. Al separar los datos en dos tablas, clientes y pedidos, el correo vive en un solo lugar y se cambia una vez, a costa de unir las tablas para reconstruir un pedido.",
+    "resolucion": "Normalizar es guardar cada dato en un único sitio. Se gana consistencia al escribir; se paga con uniones al leer.",
+    "controles": [
+      {
+        "id": "diseno",
+        "etiqueta": "Diseño de las tablas",
+        "opciones": [
+          {
+            "id": "una",
+            "etiqueta": "Una sola tabla"
+          },
+          {
+            "id": "norm",
+            "etiqueta": "Normalizado",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "pedidos",
+                  "x": 26,
+                  "y": 40,
+                  "columnas": [
+                    "Pedido",
+                    "Cliente",
+                    "Producto"
+                  ],
+                  "filas": [
+                    [
+                      "1",
+                      "Ana",
+                      "Lápiz"
+                    ],
+                    [
+                      "2",
+                      "Ana",
+                      "Cuaderno"
+                    ],
+                    [
+                      "3",
+                      "Luis",
+                      "Goma"
+                    ],
+                    [
+                      "4",
+                      "Ana",
+                      "Regla"
+                    ]
+                  ],
+                  "movil": [
+                    50,
+                    28
+                  ]
+                },
+                {
+                  "id": "clientes",
+                  "tipo": "tabla",
+                  "x": 80,
+                  "y": 40,
+                  "etiqueta": "Clientes",
+                  "columnas": [
+                    "Cliente",
+                    "Correo"
+                  ],
+                  "filas": [
+                    [
+                      "Ana",
+                      "ana@x.com"
+                    ],
+                    [
+                      "Luis",
+                      "luis@x.com"
+                    ]
+                  ],
+                  "oculto": false,
+                  "movil": [
+                    50,
+                    62
+                  ]
+                },
+                {
+                  "id": "coste",
+                  "x": 50,
+                  "y": 88,
+                  "movil": [
+                    50,
+                    92
+                  ]
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "pedidos",
+                  "a": "clientes",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Se separa cada dato en su sitio: los clientes en una tabla, los pedidos en otra. Un pedido solo guarda el nombre del cliente.",
+                  "activos": [
+                    "pedidos",
+                    "clientes"
+                  ]
+                },
+                {
+                  "texto": "Ana cambia de correo. Ahora solo hay una celda que editar.",
+                  "resalta": {
+                    "clientes": [
+                      0
+                    ]
+                  },
+                  "celdas": {
+                    "clientes": {
+                      "0,1": "ana@nuevo.es"
+                    }
+                  },
+                  "sub": {
+                    "coste": "1 fila a editar"
+                  },
+                  "estados": {
+                    "coste": "ok"
+                  }
+                },
+                {
+                  "texto": "No hay copias que se queden con el correo viejo: los tres pedidos de Ana ya «ven» el nuevo.",
+                  "resalta": {
+                    "pedidos": [
+                      0,
+                      1,
+                      3
+                    ]
+                  },
+                  "estados": {
+                    "coste": "ok"
+                  }
+                },
+                {
+                  "texto": "Para mostrar un pedido con el correo hay que unir las dos tablas (JOIN). Es el precio de normalizar.",
+                  "mensajes": [
+                    {
+                      "de": "pedidos",
+                      "a": "clientes"
+                    }
+                  ],
+                  "resalta": {
+                    "pedidos": [
+                      0
+                    ],
+                    "clientes": [
+                      0
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "proporcion": [
+      2,
+      0.8333333333333334
+    ],
+    "elementos": [
+      {
+        "id": "pedidos",
+        "tipo": "tabla",
+        "x": 50,
+        "y": 42,
+        "etiqueta": "Pedidos",
+        "columnas": [
+          "Pedido",
+          "Cliente",
+          "Correo",
+          "Producto"
+        ],
+        "filas": [
+          [
+            "1",
+            "Ana",
+            "ana@x.com",
+            "Lápiz"
+          ],
+          [
+            "2",
+            "Ana",
+            "ana@x.com",
+            "Cuaderno"
+          ],
+          [
+            "3",
+            "Luis",
+            "luis@x.com",
+            "Goma"
+          ],
+          [
+            "4",
+            "Ana",
+            "ana@x.com",
+            "Regla"
+          ]
+        ],
+        "movil": [
+          50,
+          40
+        ]
+      },
+      {
+        "id": "clientes",
+        "tipo": "tabla",
+        "x": 80,
+        "y": 40,
+        "etiqueta": "Clientes",
+        "columnas": [
+          "Cliente",
+          "Correo"
+        ],
+        "filas": [
+          [
+            "Ana",
+            "ana@x.com"
+          ],
+          [
+            "Luis",
+            "luis@x.com"
+          ]
+        ],
+        "oculto": true
+      },
+      {
+        "id": "coste",
+        "tipo": "texto",
+        "x": 50,
+        "y": 90,
+        "etiqueta": "Ediciones",
+        "sub": "0 filas a editar",
+        "movil": [
+          50,
+          90
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "pedidos",
+        "a": "clientes",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Una sola tabla de pedidos. El correo de Ana aparece repetido en tres filas.",
+        "resalta": {
+          "pedidos": [
+            0,
+            1,
+            3
+          ]
+        },
+        "activos": [
+          "pedidos"
+        ]
+      },
+      {
+        "texto": "Ana cambia de correo: hay que editar sus tres filas.",
+        "celdas": {
+          "pedidos": {
+            "0,2": "ana@nuevo.es",
+            "1,2": "ana@nuevo.es"
+          }
+        },
+        "sub": {
+          "coste": "3 filas a editar"
+        },
+        "resalta": {
+          "pedidos": [
+            0,
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "texto": "Por descuido se actualizan dos y la tercera se queda con el correo viejo. La tabla ya se contradice.",
+        "estados": {
+          "coste": "error",
+          "pedidos": "error"
+        },
+        "sub": {
+          "coste": "¡una fila olvidada!"
+        }
+      },
+      {
+        "texto": "Mismo dato guardado en muchos sitios: tarde o temprano deja de coincidir. Prueba la opción normalizada.",
+        "activos": [
+          "coste"
+        ],
+        "estados": {
+          "coste": "error"
+        }
+      }
+    ]
+  }
+}

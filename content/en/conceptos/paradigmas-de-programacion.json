@@ -1,0 +1,199 @@
+{
+  "id": "paradigmas-de-programacion",
+  "familia_id": "fundamentos-cs",
+  "orden": 13,
+  "simbolo": "Par",
+  "titulo": "Programming paradigms",
+  "sinonimos": [
+    "paradigm",
+    "paradigma",
+    "imperative",
+    "imperativo",
+    "procedural",
+    "declarative",
+    "declarativo",
+    "logic",
+    "lógico",
+    "Prolog",
+    "multiparadigm",
+    "multiparadigma",
+    "side effects",
+    "efectos colaterales",
+    "Rust borrowing",
+    "Van Roy",
+    "Casbin"
+  ],
+  "resumen": "A paradigm is a style of approaching programs, not a language: imperative and procedural give commands that change state, declarative describes the result you want and logic declares facts and rules and lets the engine deduce. Almost all current languages combine several, and they can be seen as mixes of ingredients.",
+  "idea": "A paradigm is a style of approaching programs, not a language: almost all current languages combine several, so they are mixes of ingredients.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A map, not compartments",
+        "texto": "Paradigms are points on a map: you start from pure data and add ingredients —procedures, closures, state cells—, and depending on the ingredient one family or another appears. Labels are not a **cage**.",
+        "icono": "mapa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "A program is a state",
+      "texto": "A program is a list of operations on a state kept in memory, and a language is the syntax rules to describe them. Paradigms are the big styles of thinking about that description."
+    },
+    {
+      "titulo": "Side effects",
+      "texto": "One criterion that tells them apart. A function with a side effect, besides returning a result, modifies something outside itself, like a global counter; if it also depends on it, the same arguments can give different results."
+    },
+    {
+      "titulo": "Imperative and procedural",
+      "texto": "A step-by-step recipe: each instruction can alter the state, with conditionals and loops. Procedural groups them into reusable functions that call each other forming a tree."
+    },
+    {
+      "titulo": "Declarative",
+      "texto": "You define the goal, not the steps: SQL asks for columns and conditions and the engine decides indexes and order. CSS and templates are declarative parts inside imperative code."
+    },
+    {
+      "titulo": "Logic",
+      "texto": "It writes no procedures: it declares facts and rules, and you query it. The system deduces the answer."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Three styles of approaching the same thing",
+    "intro": "One way to see the difference is what you tell the machine: **how to do it**, **what you want** or **what is true**.",
+    "columnas": [
+      "Imperative",
+      "Declarative",
+      "Logic"
+    ],
+    "filas": [
+      {
+        "criterio": "How it is thought",
+        "valores": [
+          "The step-by-step recipe: do this, then this",
+          "You define the goal, not the steps",
+          "You declare facts and rules, and make queries"
+        ]
+      },
+      {
+        "criterio": "Example",
+        "valores": [
+          "Conditionals and loops that change the state; in its procedural evolution, functions that call each other",
+          "SQL: columns and conditions; the engine decides indexes and order",
+          "Prolog: with kinship facts and a grandfather rule, you ask whose grandfather John is"
+        ]
+      },
+      {
+        "criterio": "What it brings",
+        "valores": [
+          "It is clear because order is explicit and it resembles hardware; when many parts modify the same state, reasoning about what changed and when gets hard",
+          "It separates intent from execution and the engine can optimize better than by hand; sometimes you must understand what lies underneath when a query is slow",
+          "It separates the logic (facts and rules) from the mechanism that searches for solutions, based on backtracking"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Treating paradigms as drawers",
+    "texto": "Presenting them as closed categories is a **simplification**: real languages combine them. Try it in the machine: change “Paradigm” and see how the same thing is solved in another style."
+  },
+  "cuando": {
+    "si": [
+      "The parts of your system are of **different nature**: declarative SQL or CSS inside imperative code.",
+      "You want to separate **what** you want from **how** it is done.",
+      "Your rules are statements you can ask questions about, like **role-based permissions**."
+    ],
+    "no": [
+      "Whether functional programming is declarative is **debated**: classification varies by source.",
+      "That no language is better than another is the author’s thesis: there are **objective criteria**, like performance or ecosystem."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Prolog and the logic style",
+      "texto": "Prolog arose in 1972, in Marseille, from Colmerauer and Roussel, from Kowalski’s idea of separating logic from the search mechanism. It served symbolic AI and reappears in authorization: role-based permissions are rules and statements you query, as in Casbin."
+    },
+    {
+      "titulo": "Peter Van Roy’s map",
+      "texto": "You start from pure data (JSON, HTML), add procedures, closures —functions that capture the environment where they were defined— or state cells, and depending on the ingredient the functional or imperative family appears. Concurrency and shared state are other ingredients, and some admit degrees."
+    },
+    {
+      "titulo": "The value of what a language forbids",
+      "texto": "Rust prevents several references able to modify the same data at once, with a borrow that requests, uses and returns access, to avoid the typical memory errors of C, which trusts the programmer more."
+    }
+  ],
+  "puntos_clave": [
+    "A paradigm is a style of programming, not a language; most languages are multiparadigm",
+    "A side effect modifies state outside the function and can break repeatability",
+    "Imperative and procedural: instructions that change state, grouped into functions",
+    "Declarative (like SQL): you describe what you want and the system decides how",
+    "Logic: facts and rules plus queries by deduction, from Prolog to permission systems",
+    "Paradigms can be seen as combinations of ingredients, and a language is also defined by what it forbids"
+  ],
+  "matices": [
+    "Whether pure functional code lacks loops depends on the language: many offer constructs that look like loops and are recursion underneath.",
+    "Van Roy's diagram is summarized without showing its detail, and the languages in each family are illustrative.",
+    "The split between languages that trust and distrust the programmer is a metaphor of uncertain origin, and borrowing is explained in a simplified way: several read-only references are allowed.",
+    "Casbin resembles the logic style by analogy; it doesn't use Prolog."
+  ],
+  "video": {
+    "id": "bQITKm7-63w",
+    "titulo": "¿Qué son los PARADIGMAS de PROGRAMACIÓN?  (Ingeniería Informática)",
+    "inicio": "00:31",
+    "segundos": 31,
+    "url": "https://www.youtube.com/watch?v=bQITKm7-63w&t=31s",
+    "que_cuenta": "Defines programming paradigm and explains side effects with a function that uses global state.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "<Untitled Chapter 1>"
+      },
+      {
+        "inicio": 142,
+        "titulo": "Imperativo"
+      },
+      {
+        "inicio": 175,
+        "titulo": "Procedural"
+      },
+      {
+        "inicio": 215,
+        "titulo": "Programacion Orientada a Objetos"
+      },
+      {
+        "inicio": 294,
+        "titulo": "Declarativos"
+      },
+      {
+        "inicio": 338,
+        "titulo": "5. Funcional"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "2FE-cKIZFUQ",
+      "titulo": "¿Qué diferencias hay entre LENGUAJES de PROGRAMACIÓN?"
+    },
+    {
+      "id": "t1fif2x-Dmk",
+      "titulo": "Todas las Ventajas Ocultas de Cada Lenguaje de Programación, Explicadas"
+    },
+    {
+      "id": "GehWsIr6oFo",
+      "titulo": "Todos los Paradigmas de Programación, explicados en 14 minutos"
+    }
+  ],
+  "relacionados": [
+    "programacion-funcional",
+    "programacion-orientada-a-objetos",
+    "compiladores-e-interpretes",
+    "tipado-estatico-y-dinamico"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "The same task —filtering and doubling the even numbers of a list, or summing an order's prices— solved in columns: imperative loop with an accumulator, a filter → map chain as pipelines, an object with a method and a declarative query with the plan the engine generates. A graph of people with “parent of” edges lights up the sibling rule, and a family tree adds ingredients with real languages at its nodes.",
+    "interaccion": "The user chooses the paradigm and sees the same problem solved each way; turns a side effect on and off to see when the function stops being repeatable; queries the logic engine and sees how it tries rules and backtracks."
+  }
+}

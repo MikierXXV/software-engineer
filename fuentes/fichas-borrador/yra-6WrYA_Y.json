@@ -1,0 +1,93 @@
+{
+  "video": {
+    "id": "yra-6WrYA_Y",
+    "titulo": "Cómo utilizar la TERMINAL | Comandos básicos de BASH",
+    "url": "https://www.youtube.com/watch?v=yra-6WrYA_Y",
+    "canal": "BettaTech"
+  },
+  "familia": "herramientas",
+  "conceptos": [
+    {
+      "id": "navegacion-por-terminal",
+      "titulo": "Navegar y crear ficheros desde la terminal",
+      "resumen": "La terminal permite moverse por el sistema de ficheros y manipularlo con comandos: ls lista, cd cambia de directorio, mkdir crea carpetas, touch crea ficheros vacíos y los directorios . y .. sirven para orientarse.",
+      "desarrollo": "La terminal es el programa con el que se dan órdenes al sistema operativo mediante texto, en lugar de abrir carpetas con el ratón. Siempre hay un estado importante: el directorio actual, que suele mostrarse en el indicador de la línea de comandos. Todo lo que ejecutas se interpreta respecto a ese lugar.\n\nCon ls se listan los ficheros y carpetas del directorio actual; con la opción para mostrar todo se ven también los ocultos. Con mkdir se crea una carpeta y con touch un fichero vacío, y con cd se entra en una carpeta. Aparecen dos entradas especiales: el punto representa el propio directorio actual y los dos puntos seguidos, el directorio padre, que es la forma de subir un nivel. Con cd .. y cd / se puede recorrer todo el árbol hasta la raíz.\n\nPara no escribir nombres largos, el tabulador autocompleta rutas y, si hay varias opciones, las muestra. Para editar el contenido de un fichero existen editores de texto en terminal: vim, potente pero difícil al principio, y nano, más sencillo porque muestra sus atajos abajo. Con cat se imprime el contenido de un fichero. Con estos comandos básicos ya se puede explorar y modificar un equipo sin interfaz gráfica.",
+      "puntos_clave": [
+        "La terminal tiene un directorio actual que condiciona cada comando",
+        "ls lista, mkdir crea carpetas, touch crea ficheros vacíos, cd cambia de directorio",
+        ". es el directorio actual y .. el directorio padre",
+        "El tabulador autocompleta y muestra opciones",
+        "nano es un editor sencillo; vim es potente pero requiere aprendizaje",
+        "cat muestra el contenido de un fichero"
+      ],
+      "cita_video": {
+        "inicio": "02:02",
+        "url": "https://www.youtube.com/watch?v=yra-6WrYA_Y&t=122s",
+        "que_cuenta": "Recorre los primeros comandos (ls, mkdir, cd, touch), los directorios especiales y el autocompletado."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de carpetas junto a una terminal simulada; el nodo del directorio actual está resaltado y cada comando mueve o añade nodos.",
+        "interaccion": "El usuario escribe comandos como cd, cd .., mkdir o touch en una terminal simulada y ve cómo el árbol y el indicador cambian."
+      },
+      "relacionados": ["scripts-bash-y-permisos", "borrar-y-ayuda-en-terminal"],
+      "avisos_rigor": [
+        "El ejemplo usa macOS; en Windows los comandos y rutas equivalentes difieren"
+      ]
+    },
+    {
+      "id": "scripts-bash-y-permisos",
+      "titulo": "Scripts Bash, shebang y permisos de ejecución",
+      "resumen": "Un script de Bash es un fichero de texto con comandos. Su primera línea (shebang) indica qué intérprete lo ejecuta y chmod +x le concede permiso para correr como programa.",
+      "desarrollo": "Los comandos que se escriben en la terminal están en un lenguaje, Bash, y se pueden guardar en un fichero para repetirlos. La primera línea de un script suele ser el shebang, una marca que empieza por almohadilla y signo de exclamación seguida de la ruta del intérprete (en el ejemplo, el de Bash). Así el sistema sabe con qué programa debe leer el resto del contenido. Pasa también en los ficheros de Python.\n\nUn fichero recién creado es solo texto y el sistema se niega a ejecutarlo: al lanzarlo con punto y barra aparece un error de permiso denegado. Los permisos de un fichero se cambian con chmod, y el modificador más x añade el permiso de ejecución. Tras ello el listado lo marca de otro color y se puede lanzar con ./nombre, donde el punto y barra indica que se trata de un programa ubicado en la carpeta actual.\n\nEn el ejemplo, un script de pocas líneas crea una carpeta, entra en ella y genera un fichero dentro. Es una forma sencilla de ver que un programa no es más que una lista de órdenes que el sistema operativo sabe interpretar, y la base para automatizar tareas repetitivas.",
+      "puntos_clave": [
+        "Un script es un fichero de texto con comandos de Bash",
+        "El shebang de la primera línea indica el intérprete",
+        "Sin permiso de ejecución, el sistema rechaza el fichero",
+        "chmod +x lo marca como ejecutable",
+        "Se lanza con ./ seguido del nombre del fichero"
+      ],
+      "cita_video": {
+        "inicio": "07:44",
+        "url": "https://www.youtube.com/watch?v=yra-6WrYA_Y&t=464s",
+        "que_cuenta": "Escribe un script que crea una carpeta, explica el shebang y corrige el error de permisos con chmod."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un fichero de texto con su shebang y tres comandos, y un candado en la esquina que cambia a abierto cuando se le añade el permiso de ejecución.",
+        "interaccion": "El usuario intenta ejecutar el script, ve el error, aplica chmod +x y lo vuelve a lanzar viendo qué carpetas y ficheros aparecen."
+      },
+      "relacionados": ["navegacion-por-terminal", "borrar-y-ayuda-en-terminal"],
+      "avisos_rigor": [
+        "Se explica solo el permiso de ejecución para su propietario; el sistema de permisos tiene más detalle que no se desarrolla"
+      ]
+    },
+    {
+      "id": "borrar-y-ayuda-en-terminal",
+      "titulo": "Borrar con rm, historial y ayuda con man",
+      "resumen": "rm elimina ficheros y, con la opción recursiva, carpetas enteras, sin papelera ni vuelta atrás. El historial con la flecha arriba, clear y man ayudan a trabajar con comodidad.",
+      "desarrollo": "El comando rm elimina ficheros. Para quitar una carpeta con su contenido hay que añadir la opción recursiva; sin ella el sistema se niega, porque la carpeta no está vacía. La advertencia principal es que la terminal no tiene papelera: lo que se borra con rm desaparece de forma definitiva, así que conviene releer el comando antes de pulsar intro, sobre todo si incluye rutas con comodines.\n\nHay otros recursos que hacen más cómodo el trabajo. La flecha hacia arriba recorre el historial de comandos y permite repetir uno largo sin reescribirlo. El comando clear sube el contenido hacia arriba y deja una vista limpia sin perder lo anterior, que sigue accesible con el scroll. Y man abre el manual de un comando, por ejemplo man ls, con todas sus opciones, aunque suele ser muy largo; se sale pulsando q.\n\nEl resumen de comandos que cierra el vídeo es una buena lista de práctica: mkdir, ls, cd con sus variantes, touch, nano o vim, chmod y rm.",
+      "puntos_clave": [
+        "rm no manda a la papelera: el borrado es definitivo",
+        "Para borrar carpetas con contenido hace falta la opción recursiva",
+        "La flecha arriba recupera comandos anteriores",
+        "clear despeja la pantalla sin perder el historial visible",
+        "man muestra el manual de cualquier comando"
+      ],
+      "cita_video": {
+        "inicio": "09:50",
+        "url": "https://www.youtube.com/watch?v=yra-6WrYA_Y&t=590s",
+        "que_cuenta": "Muestra rm y rm recursivo, avisa de que no hay papelera y repasa historial, clear y man."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una carpeta con ficheros dentro y una terminal simulada; al ejecutar rm los elementos desaparecen sin pasar por una papelera dibujada y tachada.",
+        "interaccion": "El usuario prueba rm sobre un fichero y sobre una carpeta, comprueba el error sin la opción recursiva y consulta la ayuda de man."
+      },
+      "relacionados": ["navegacion-por-terminal", "scripts-bash-y-permisos"],
+      "avisos_rigor": [
+        "En algunos sistemas existen herramientas para recuperar ficheros borrados, pero no es algo con lo que se pueda contar"
+      ]
+    }
+  ]
+}

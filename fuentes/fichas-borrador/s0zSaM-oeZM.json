@@ -1,0 +1,169 @@
+{
+  "video": {
+    "id": "s0zSaM-oeZM",
+    "titulo": "El SECRETO mejor guardado de UBER",
+    "url": "https://www.youtube.com/watch?v=s0zSaM-oeZM",
+    "canal": "BettaTech"
+  },
+  "familia": "arquitectura",
+  "conceptos": [
+    {
+      "id": "acotar-el-alcance-del-diseno",
+      "titulo": "Acotar el alcance al diseñar un sistema y prever la escala",
+      "resumen": "Antes de dibujar cajas hay que decidir qué parte del producto se diseña. Un sistema que funciona con pocos usuarios puede degradarse con carga real por recursos y concurrencia.",
+      "desarrollo": "Un producto como Uber tiene millones de piezas, cada una muy especializada. Por eso el primer paso del diseño de sistemas es fijar el alcance: qué funcionalidades concretas se quieren resolver. Aquí se elige un objetivo estrecho: muchos conductores comunican su posición cada pocos segundos y, cuando un usuario pide un viaje, el sistema encuentra al conductor libre más cercano. Pagos o puntuaciones se dejan fuera aunque sean críticos.\n\nLa razón para pensar en la escala desde el principio es que en pruebas con poca gente todo funciona. Al llevarlo a producción y subir la carga aparecen dos familias de problemas. La primera, de recursos: los servidores no dan abasto con la demanda. La segunda, de concurrencia: muchas cosas ocurren a la vez y producen fallos inesperados, difíciles de identificar y aún más de corregir.\n\nLa respuesta suele estar en la etapa de diseño, organizando el sistema para que soporte el crecimiento, en lugar de parchear después. Empezar dibujando una arquitectura simple y refinarla ante cada cuello de botella es el método que sigue el resto del vídeo.",
+      "puntos_clave": [
+        "Definir qué parte del producto se diseña antes de empezar",
+        "Se dejan fuera elementos secundarios como pagos o puntuaciones",
+        "Con poca carga casi todo funciona",
+        "Al escalar aparecen límites de recursos y de concurrencia",
+        "La solución se plantea desde el diseño"
+      ],
+      "cita_video": {
+        "inicio": "01:34",
+        "url": "https://www.youtube.com/watch?v=s0zSaM-oeZM&t=94s",
+        "que_cuenta": "Plantea el objetivo acotado del diseño y advierte de los problemas que surgen al pasar de pocas pruebas a mucha carga."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mapa de funcionalidades de una aplicación de viajes con un recuadro que delimita las que se diseñan y atenúa el resto.",
+        "interaccion": "El usuario sube el número de usuarios simulados y observa en qué punto un servidor único se satura y aparecen peticiones perdidas.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "api-gateway-y-servicios",
+        "websockets-y-bus-de-mensajes"
+      ],
+      "avisos_rigor": [
+        "No se aportan cifras reales de tráfico o de capacidad; el diseño es una ilustración conceptual y no la arquitectura de Uber."
+      ]
+    },
+    {
+      "id": "api-gateway-y-servicios",
+      "titulo": "API gateway y servicios separados",
+      "resumen": "Una puerta de entrada única recibe las llamadas de las apps y las reenvía a servicios con una responsabilidad concreta, como el de viajes con su propia base de datos.",
+      "desarrollo": "El diseño parte de dos actores, el conductor y el pasajero, cada uno con su aplicación móvil. Entre ellas y el servidor se coloca un API gateway, un componente que atiende todas las peticiones externas y decide a qué servicio interno enviarlas. Así los clientes no necesitan conocer la estructura del backend.\n\nDetrás hay servicios con un único cometido. Por ejemplo, un servicio de viajes con su base de datos, que guarda el historial. Cuando un usuario consulta sus viajes, la petición HTTP llega al gateway, este llama al servicio de viajes, que lee de su base de datos y devuelve el resultado por el mismo camino.\n\nEs una versión deliberadamente cruda. Para consultas simples sirve la comunicación síncrona por HTTP, pero para flujos continuos y la búsqueda de conductor conviene otra forma de comunicación asíncrona, que se desarrolla a continuación. Lo importante de esta fase es fijar actores, punto de entrada y primer servicio.",
+      "puntos_clave": [
+        "Dos actores, conductor y pasajero, con sus apps",
+        "El API gateway es el punto de entrada único",
+        "Cada servicio tiene una responsabilidad y su base de datos",
+        "Las consultas sencillas pueden usar HTTP síncrono",
+        "Para flujos continuos hace falta comunicación asíncrona"
+      ],
+      "cita_video": {
+        "inicio": "03:38",
+        "url": "https://www.youtube.com/watch?v=s0zSaM-oeZM&t=218s",
+        "que_cuenta": "Dibuja la arquitectura inicial con los dos actores, el gateway y el servicio de viajes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos móviles conectados a un gateway que reparte a cajas de servicios, con la base de datos de viajes detrás.",
+        "interaccion": "El usuario lanza una consulta de historial y sigue la petición de ida y vuelta entre gateway, servicio y base de datos.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "acotar-el-alcance-del-diseno",
+        "websockets-y-bus-de-mensajes"
+      ],
+      "avisos_rigor": [
+        "El vídeo no discute los inconvenientes del gateway, como ser un punto único de fallo o un cuello de botella."
+      ]
+    },
+    {
+      "id": "websockets-y-bus-de-mensajes",
+      "titulo": "WebSockets y cola de mensajes para ubicaciones en tiempo real",
+      "resumen": "Los conductores envían su posición por una conexión persistente y esos datos circulan entre servicios mediante una cola o bus de mensajes con temas.",
+      "desarrollo": "Para asignar el conductor más cercano hace falta conocer la posición de todos, con una frecuencia alta; el vídeo menciona una emisión cada cuatro segundos según la documentación de Uber. Con HTTP cada envío implica abrir una petición y esperar respuesta, lo que resulta costoso. Un WebSocket mantiene una conexión abierta y permite ir enviando datos por ella sin repetir el apretón de manos.\n\nEl gateway reenvía esas ubicaciones a un servicio de WebSockets o, más en general, a una cola de mensajes. Una cola de mensajes es un bus de datos entre servicios: se definen temas, unos servicios publican eventos en ellos y varios servicios se suscriben para recibirlos. El publicador no necesita saber quién escucha.\n\nAsí, las coordenadas del conductor se publican como eventos, y un servicio de ubicación de conductores las guarda en su propia base de datos, actualizando su posición. De forma análoga, el servicio de viajes publica un evento de nuevo viaje con origen y destino. El resultado son flujos continuos desacoplados que otros componentes consumen cuando los necesiten.",
+      "puntos_clave": [
+        "HTTP repite petición y respuesta; WebSocket mantiene la conexión abierta",
+        "Ubicaciones emitidas con frecuencia constante",
+        "Una cola de mensajes actúa como bus entre servicios",
+        "Los servicios publican y se suscriben a temas",
+        "Un servicio dedicado guarda la posición actual de los conductores"
+      ],
+      "cita_video": {
+        "inicio": "05:09",
+        "url": "https://www.youtube.com/watch?v=s0zSaM-oeZM&t=309s",
+        "que_cuenta": "Justifica los WebSockets frente a HTTP y presenta la cola de mensajes con eventos de ubicación y de nuevo viaje."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Conductores como puntos que emiten posiciones por un canal abierto hacia un bus con temas y varios servicios que lo escuchan.",
+        "interaccion": "El usuario cambia entre HTTP y WebSocket y compara el número de mensajes y el retraso; añade un nuevo suscriptor al tema sin tocar al emisor.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "api-gateway-y-servicios",
+        "dispatch-y-conductor-mas-cercano"
+      ],
+      "avisos_rigor": [
+        "La frecuencia de cuatro segundos se atribuye a la documentación de Uber sin enlace; puede estar desactualizada.",
+        "Se menciona la cola de mensajes sin nombrar una tecnología concreta; las implementaciones difieren en garantías de entrega."
+      ]
+    },
+    {
+      "id": "dispatch-y-conductor-mas-cercano",
+      "titulo": "Servicio de asignación y el coste de buscar el conductor más cercano",
+      "resumen": "Un servicio de despacho une viajes y conductores, y debe ordenar candidatos por distancia. Comparar contra todos los conductores no escala.",
+      "desarrollo": "Con las posiciones de conductores y los datos de viaje en dos bases distintas, hace falta un componente que los empareje. Ese es el servidor de despacho. Cuando un viaje debe empezar a buscar conductor, por ejemplo uno programado para la madrugada, el servicio de viajes emite el evento y el despacho consulta la base de ubicaciones para obtener candidatos.\n\nLa estrategia ingenua es calcular la distancia desde el origen del viaje hasta cada conductor y ordenar para quedarse con el menor. Calcular una distancia es barato, pero hacerlo contra todos los conductores en cada viaje, con millones de unos y otros, no es viable: el trabajo crece con el producto de ambos conjuntos.\n\nHace falta alguna forma de precomputación que permita descartar de entrada a los conductores lejanos y examinar solo los vecinos. Ese problema, hallar lo más cercano a unas coordenadas, tiene un campo propio, la indexación geoespacial, que se aborda en la siguiente pieza.",
+      "puntos_clave": [
+        "El despacho empareja viajes con conductores",
+        "Los viajes programados disparan la búsqueda cuando llega su hora",
+        "Calcular distancia a todos y ordenar no escala",
+        "El coste crece con viajes por conductores",
+        "Se necesita precomputar para filtrar candidatos"
+      ],
+      "cita_video": {
+        "inicio": "08:15",
+        "url": "https://www.youtube.com/watch?v=s0zSaM-oeZM&t=495s",
+        "que_cuenta": "Describe el servidor de despacho y por qué comparar todas las posiciones por distancia no es viable a gran escala."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Un mapa con un viaje y muchos conductores, con líneas de distancia calculadas hacia cada uno.",
+        "interaccion": "El usuario aumenta el número de conductores y ve cómo crece el número de cálculos y el tiempo de respuesta de la búsqueda exhaustiva.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "websockets-y-bus-de-mensajes",
+        "indexacion-geoespacial-h3"
+      ],
+      "avisos_rigor": [
+        "El vídeo afirma que el coste puede ser exponencial; en realidad el cálculo exhaustivo sería lineal por viaje, y cuadrático al combinar todos los viajes con todos los conductores.",
+        "La distancia lineal se usa como simplificación; la real por carretera es distinta."
+      ]
+    },
+    {
+      "id": "indexacion-geoespacial-h3",
+      "titulo": "Indexación geoespacial con hexágonos (H3 de Uber)",
+      "resumen": "H3 divide la Tierra en hexágonos de varios tamaños con identificadores únicos. Convertir coordenadas en un identificador permite buscar vecinos con una consulta simple.",
+      "desarrollo": "La indexación geoespacial es el área de la geometría computacional que se ocupa de encontrar rápido lo cercano. Uber desarrolló una solución llamada H3: cubre el planeta con hexágonos en dieciséis niveles de resolución. En el nivel más grueso hay 122 celdas (110 hexágonos y 12 pentágonos) y en el más fino unos 570 billones (5,7 × 10¹⁴), cada una del tamaño aproximado de una mesa.\n\nCada hexágono de cada nivel tiene un identificador único, y el algoritmo que transforma latitud y longitud en ese identificador es muy rápido. De este modo cada posición queda asociada a una celda indexable en una base de datos.\n\nPara hallar conductores cercanos basta con calcular la celda del cliente en el nivel adecuado y pedir a la base todos los conductores que estén en esa misma celda, sin hacer cálculos de distancia con cada uno. Con ello se evita que el sistema se degrade al añadir conductores, y además resulta útil para analizar datos por zonas.",
+      "puntos_clave": [
+        "Indexación geoespacial: buscar por proximidad sin comparar todo",
+        "H3 cubre la Tierra con hexágonos en dieciséis resoluciones",
+        "Cada celda tiene un identificador único",
+        "Coordenadas a identificador se calcula muy rápido",
+        "Los vecinos se obtienen consultando por celda"
+      ],
+      "cita_video": {
+        "inicio": "10:19",
+        "url": "https://www.youtube.com/watch?v=s0zSaM-oeZM&t=619s",
+        "que_cuenta": "Presenta la indexación geoespacial y explica cómo H3 convierte las coordenadas en celdas hexagonales buscables."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Un mapa cubierto de hexágonos con conductores como puntos y la celda del cliente resaltada.",
+        "interaccion": "El usuario cambia el tamaño del hexágono y mueve al cliente; se iluminan los conductores de su celda y se compara con el número de distancias que habría que calcular.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "dispatch-y-conductor-mas-cercano",
+        "websockets-y-bus-de-mensajes"
+      ],
+      "avisos_rigor": [
+        "Quien está en la misma celda no siempre es el más cercano: un vecino cruzando el borde puede estar más cerca, por lo que en la práctica se consultan también las celdas adyacentes.",
+        "Las cifras de celdas se dan de forma aproximada y el recuento oficial incluye algunos pentágonos."
+      ]
+    }
+  ]
+}

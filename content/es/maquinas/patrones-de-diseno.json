@@ -1,0 +1,116 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Un problema típico del diseño de software, a la izquierda, lleva a la familia de patrones que lo ataca y a cuatro patrones concretos. Crear objetos lleva a los creacionales (Factory, Builder, Singleton, Prototype); conectar piezas incompatibles, a los estructurales (Adapter, Decorator, Composite, Bridge); y repartir comportamiento, a los de comportamiento (Strategy, Observer, State, Chain).",
+    "resolucion": "Los patrones se agrupan por el problema que resuelven, no por su nombre: si sabes qué te cuesta, sabes en qué familia buscar.",
+    "controles": [
+      {
+        "id": "problema",
+        "etiqueta": "Lo que me cuesta",
+        "opciones": [
+          {
+            "id": "crear",
+            "etiqueta": "Crear objetos",
+            "parche": {
+              "elementos": [
+                {"id":"problema","etiqueta":"Me cuesta crear objetos","sub":"demasiados new, demasiados casos"},
+                {"id":"familia","etiqueta":"Creacionales"},
+                {"id":"p1","etiqueta":"Factory"},
+                {"id":"p2","etiqueta":"Builder"},
+                {"id":"p3","etiqueta":"Singleton"},
+                {"id":"p4","etiqueta":"Prototype"}
+              ],
+              "pasos": [
+                {
+                  "texto": "Crear objetos se vuelve complicado: demasiadas opciones o dependencias de clases concretas.",
+                  "activos": ["problema"]
+                },
+                {
+                  "texto": "Eso es terreno de los patrones creacionales: separan cómo se crea algo de quien lo usa.",
+                  "mensajes": [{"de":"problema","a":"familia"}]
+                },
+                {
+                  "texto": "Factory elige qué clase crear, Builder monta objetos complejos por piezas, Singleton garantiza una sola instancia y Prototype copia uno existente.",
+                  "muestra": ["p1","p2","p3","p4"],
+                  "activos": ["p1","p2","p3","p4"]
+                }
+              ]
+            }
+          },
+          {
+            "id": "conectar",
+            "etiqueta": "Conectar piezas",
+            "parche": {
+              "elementos": [
+                {"id":"problema","etiqueta":"Me cuesta conectar piezas","sub":"interfaces que no encajan"},
+                {"id":"familia","etiqueta":"Estructurales"},
+                {"id":"p1","etiqueta":"Adapter"},
+                {"id":"p2","etiqueta":"Decorator"},
+                {"id":"p3","etiqueta":"Composite"},
+                {"id":"p4","etiqueta":"Bridge"}
+              ],
+              "pasos": [
+                {"texto":"Hay piezas que deberían trabajar juntas y no encajan, o que crecen en combinaciones.","activos":["problema"]},
+                {
+                  "texto": "Eso es terreno de los patrones estructurales: componen clases y objetos en estructuras mayores.",
+                  "mensajes": [{"de":"problema","a":"familia"}]
+                },
+                {
+                  "texto": "Adapter traduce una interfaz a otra, Decorator añade capas, Composite trata grupos como piezas y Bridge separa dos dimensiones.",
+                  "muestra": ["p1","p2","p3","p4"],
+                  "activos": ["p1","p2","p3","p4"]
+                }
+              ]
+            }
+          },
+          {
+            "id": "repartir",
+            "etiqueta": "Repartir comportamiento",
+            "parche": {
+              "elementos": [
+                {"id":"problema","etiqueta":"Me cuesta repartir comportamiento","sub":"ifs enormes, avisos cruzados"},
+                {"id":"familia","etiqueta":"De comportamiento"},
+                {"id":"p1","etiqueta":"Strategy"},
+                {"id":"p2","etiqueta":"Observer"},
+                {"id":"p3","etiqueta":"State"},
+                {"id":"p4","etiqueta":"Chain"}
+              ],
+              "pasos": [
+                {
+                  "texto": "El comportamiento está mezclado: cadenas de condicionales o objetos que se avisan unos a otros sin orden.",
+                  "activos": ["problema"]
+                },
+                {
+                  "texto": "Eso es terreno de los patrones de comportamiento: reparten responsabilidades entre objetos.",
+                  "mensajes": [{"de":"problema","a":"familia"}]
+                },
+                {
+                  "texto": "Strategy intercambia algoritmos, Observer avisa a quien escucha, State cambia de conducta según el estado y Chain pasa la petición de eslabón en eslabón.",
+                  "muestra": ["p1","p2","p3","p4"],
+                  "activos": ["p1","p2","p3","p4"]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {"id":"problema","x":14,"y":50,"rol":"acento","etiqueta":"","movil":[50,8]},
+      {"id":"familia","x":46,"y":50,"etiqueta":"","movil":[50,32]},
+      {"id":"p1","x":84,"y":12,"etiqueta":"","oculto":true,"movil":[25,58]},
+      {"id":"p2","x":84,"y":37,"etiqueta":"","oculto":true,"movil":[75,58]},
+      {"id":"p3","x":84,"y":63,"etiqueta":"","oculto":true,"movil":[25,84]},
+      {"id":"p4","x":84,"y":88,"etiqueta":"","oculto":true,"movil":[75,84]}
+    ],
+    "enlaces": [
+      {"de":"problema","a":"familia"},
+      {"de":"familia","a":"p1","tipo":"linea"},
+      {"de":"familia","a":"p2","tipo":"linea"},
+      {"de":"familia","a":"p3","tipo":"linea"},
+      {"de":"familia","a":"p4","tipo":"linea"}
+    ],
+    "pasos": [{"texto":"Elige lo que te cuesta."}]
+  }
+}

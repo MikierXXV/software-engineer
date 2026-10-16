@@ -1,0 +1,50 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "ciclo",
+  "parametros": {
+    "alternativa": "El ciclo rojo, verde, refactor de TDD dibujado como un triángulo con una prueba que cambia de estado, y una tabla de escenarios que se van marcando como hechos. Se escribe una prueba que falla, se añade el código mínimo para que pase, y se reorganiza el código con la prueba vigilando. Con la opción de romper algo durante el refactor se ve que la prueba lo delata al instante; sin pruebas no.",
+    "resolucion": "TDD es un ciclo corto: primero una prueba que falla, después lo mínimo para que pase, y por fin limpiar con una red de seguridad. Las pruebas son lo que permite reorganizar sin miedo.",
+    "controles": [
+      {
+        "id": "refactor",
+        "etiqueta": "Durante el refactor se rompe algo",
+        "opciones": [
+          { "id": "no", "etiqueta": "No" },
+          {
+            "id": "si",
+            "etiqueta": "Sí",
+            "parche": {
+              "pasos": [
+                { "texto": "ROJO: se escribe la primera prueba antes que el código. Falla, como debe.", "activos": ["rojo"], "mensajes": [{ "de": "prueba", "a": "rojo" }], "sub": { "prueba": "falla ✗" }, "estados": { "prueba": "error" } },
+                { "texto": "VERDE: se escribe el código mínimo para que pase. Nada más.", "activos": ["verde"], "mensajes": [{ "de": "rojo", "a": "verde" }], "sub": { "prueba": "pasa ✓" }, "estados": { "prueba": "ok" }, "celdas": { "esc": { "0,1": "hecho" } } },
+                { "texto": "REFACTOR: se reorganiza el código. Al renombrar, un cambio se cuela y cambia el resultado sin querer.", "activos": ["refactor"], "mensajes": [{ "de": "verde", "a": "refactor" }], "sub": { "prueba": "falla ✗" }, "estados": { "prueba": "error" } },
+                { "texto": "La prueba lo delata al instante. Se deshace el cambio y vuelve a verde antes de seguir.", "activos": ["refactor"], "sub": { "prueba": "pasa ✓" }, "estados": { "prueba": "ok" } },
+                { "texto": "Sin esa prueba, el error habría llegado a producción sin que nadie lo viera.", "activos": ["prueba"] }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      { "id": "rojo", "tipo": "circulo", "x": 50, "y": 12, "etiqueta": "Rojo", "movil": [50, 8] },
+      { "id": "verde", "tipo": "circulo", "x": 84, "y": 62, "etiqueta": "Verde", "movil": [80, 30] },
+      { "id": "refactor", "tipo": "circulo", "x": 16, "y": 62, "etiqueta": "Refactor", "movil": [20, 30] },
+      { "id": "prueba", "x": 82, "y": 16, "etiqueta": "Prueba", "sub": "aún no existe", "rol": "acento", "movil": [50, 50] },
+      { "id": "esc", "tipo": "tabla", "x": 50, "y": 90, "etiqueta": "Escenarios", "columnas": ["Escenario", "Estado"], "filas": [["suma dos números", "pendiente"], ["suma con cero", "pendiente"]], "movil": [50, 82] }
+    ],
+    "enlaces": [
+      { "de": "rojo", "a": "verde" },
+      { "de": "verde", "a": "refactor" },
+      { "de": "refactor", "a": "rojo" },
+      { "de": "prueba", "a": "rojo", "tipo": "linea", "estilo": "punteado" }
+    ],
+    "pasos": [
+      { "texto": "ROJO: se escribe la primera prueba antes que el código. Falla, como debe.", "activos": ["rojo"], "mensajes": [{ "de": "prueba", "a": "rojo" }], "sub": { "prueba": "falla ✗" }, "estados": { "prueba": "error" } },
+      { "texto": "VERDE: se escribe el código mínimo para que pase. Nada más.", "activos": ["verde"], "mensajes": [{ "de": "rojo", "a": "verde" }], "sub": { "prueba": "pasa ✓" }, "estados": { "prueba": "ok" }, "celdas": { "esc": { "0,1": "hecho" } } },
+      { "texto": "REFACTOR: se limpia el código con la prueba verde vigilando. Sigue pasando.", "activos": ["refactor"], "mensajes": [{ "de": "verde", "a": "refactor" }], "sub": { "prueba": "pasa ✓" }, "estados": { "prueba": "ok" } },
+      { "texto": "Siguiente ciclo: una prueba nueva para el siguiente escenario, y vuelve el rojo.", "activos": ["rojo"], "mensajes": [{ "de": "refactor", "a": "rojo" }], "sub": { "prueba": "falla ✗" }, "estados": { "prueba": "error" } },
+      { "texto": "Verde otra vez: dos escenarios hechos, cada uno con su ciclo corto.", "activos": ["verde"], "mensajes": [{ "de": "rojo", "a": "verde" }], "sub": { "prueba": "pasa ✓" }, "estados": { "prueba": "ok" }, "celdas": { "esc": { "1,1": "hecho" } } }
+    ]
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A manager governing two workers, each with replicas of an application, and a client sending requests. If a worker goes down, the manager notices replicas are missing and relaunches them on the other one. In the other option, as load rises the orchestrator increases the number of replicas and spreads the traffic.",
+    "resolucion": "An orchestrator maintains the desired state (“I want 3 replicas”): if something fails or load grows, it compares what exists with what was asked for and corrects it on its own.",
+    "controles": [
+      {
+        "id": "caso",
+        "etiqueta": "What happens",
+        "opciones": [
+          {
+            "id": "caida",
+            "etiqueta": "A worker fails"
+          },
+          {
+            "id": "carga",
+            "etiqueta": "Load rises",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Desired state: 3 replicas. The manager has spread them across the two workers.",
+                  "activos": [
+                    "mgr"
+                  ]
+                },
+                {
+                  "texto": "Requests arrive and are spread across the available replicas.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "w1"
+                    },
+                    {
+                      "de": "cliente",
+                      "a": "w2"
+                    }
+                  ],
+                  "sub": {
+                    "w1": "A, B · sharing"
+                  }
+                },
+                {
+                  "texto": "Load rises: the replicas are at their limit. A scaling rule now asks for 6.",
+                  "estados": {
+                    "w1": "error",
+                    "w2": "error"
+                  },
+                  "sub": {
+                    "mgr": "desired: 6"
+                  }
+                },
+                {
+                  "texto": "The manager orders three more replicas to be launched, spread across the workers.",
+                  "mensajes": [
+                    {
+                      "de": "mgr",
+                      "a": "w1",
+                      "etiqueta": "+ replicas"
+                    },
+                    {
+                      "de": "mgr",
+                      "a": "w2",
+                      "etiqueta": "+ replicas"
+                    }
+                  ],
+                  "sub": {
+                    "w1": "A, B, D, E",
+                    "w2": "C, F"
+                  }
+                },
+                {
+                  "texto": "With twice the replicas the traffic is spread out and the workers leave their limit.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "w1"
+                    },
+                    {
+                      "de": "cliente",
+                      "a": "w2"
+                    }
+                  ],
+                  "estados": {
+                    "w1": "ok",
+                    "w2": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 8,
+        "y": 50,
+        "etiqueta": "Client",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "mgr",
+        "x": 42,
+        "y": 50,
+        "etiqueta": "Manager",
+        "sub": "desired: 3",
+        "rol": "acento",
+        "movil": [
+          50,
+          32
+        ]
+      },
+      {
+        "id": "w1",
+        "x": 84,
+        "y": 20,
+        "etiqueta": "Worker 1",
+        "sub": "replicas A, B",
+        "movil": [
+          24,
+          68
+        ]
+      },
+      {
+        "id": "w2",
+        "x": 84,
+        "y": 80,
+        "etiqueta": "Worker 2",
+        "sub": "replica C",
+        "movil": [
+          76,
+          68
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "mgr",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "mgr",
+        "a": "w1",
+        "tipo": "linea"
+      },
+      {
+        "de": "mgr",
+        "a": "w2",
+        "tipo": "linea"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Desired state: 3 replicas. The manager has spread them across the two workers.",
+        "activos": [
+          "mgr"
+        ]
+      },
+      {
+        "texto": "Requests arrive and are spread across the replicas.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "w1"
+          },
+          {
+            "de": "cliente",
+            "a": "w2"
+          }
+        ]
+      },
+      {
+        "texto": "Worker 2 goes down. Replica C disappears: there are 2 where 3 were asked for.",
+        "estados": {
+          "w2": "error"
+        },
+        "sub": {
+          "w2": "down",
+          "mgr": "has 2 of 3"
+        }
+      },
+      {
+        "texto": "The manager compares what exists with what is desired and relaunches replica C on Worker 1.",
+        "mensajes": [
+          {
+            "de": "mgr",
+            "a": "w1",
+            "etiqueta": "launch C"
+          }
+        ],
+        "estados": {
+          "w2": "atenuado"
+        },
+        "sub": {
+          "w1": "A, B, C",
+          "mgr": "has 3 of 3"
+        }
+      },
+      {
+        "texto": "Traffic keeps being served from Worker 1 with nobody intervening by hand.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "w1"
+          }
+        ],
+        "estados": {
+          "w1": "ok",
+          "w2": "atenuado"
+        }
+      }
+    ]
+  }
+}

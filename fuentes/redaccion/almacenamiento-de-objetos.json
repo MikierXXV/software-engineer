@@ -1,0 +1,132 @@
+{
+  "simbolo": "Obj",
+  "sinonimos": [
+    "almacenamiento de objetos",
+    "object storage",
+    "S3",
+    "bucket",
+    "web estática",
+    "sitio estático",
+    "blob storage",
+    "control de acceso al origen",
+    "OAC",
+    "metadatos"
+  ],
+  "resumen": "Un almacén de objetos guarda ficheros de cualquier tamaño en contenedores llamados buckets, con capacidad prácticamente ilimitada y sin gestionar discos. Sirve para vídeos, imágenes, copias y webs estáticas; no sirve para consultar por contenido, así que se acompaña de una base de datos que apunta a cada objeto. Para publicar una web, el bucket se mantiene privado y una CDN es la única con permiso de lectura.",
+  "desarrollo": "Un fichero pesado no debe vivir en el disco del servidor de la aplicación ni en memoria. Un almacén de objetos ofrece algo parecido a un disco inmenso cuya capacidad y disponibilidad gestiona el proveedor: cada objeto es un fichero con su clave, se agrupa en un bucket y se pide por red. Las carpetas son solo una convención en el nombre de la clave. Es el sitio habitual para vídeos, imágenes, documentos, copias de seguridad o datos exportados, y el servicio que recibe las subidas se limita a reenviar el fichero hacia allí.\n\nLo que un almacén no hace es responder a preguntas sobre el contenido. Para recomendar vídeos de gatitos hace falta información estructurada, así que se añade una base de datos de metadatos, de tipo clave-valor o documental. Cada subida deja allí un registro con los enlaces a las versiones del vídeo y sus etiquetas. El registro funciona como un puntero: el fichero está en el almacén y la base solo sabe dónde. Cada herramienta hace lo que mejor sabe, y cada parte escala por separado. Mezclar almacenes distintos, una base relacional para los pagos, otra más veloz para sesiones y un almacén de objetos para ficheros, es práctica normal y no un defecto.\n\nUn caso muy rentable son las webs estáticas. Si el HTML, el CSS y el JavaScript ya están compilados, no hace falta ejecutar nada en un servidor propio: el código lo ejecuta el navegador de quien visita. Basta con un sitio donde dejar los ficheros. Se paga por espacio ocupado y por datos transferidos, no por horas de CPU, de modo que un sitio sin visitas cuesta casi nada.\n\nEl error frecuente de los tutoriales es abrir el bucket al público para que la web se vea. Con eso cualquiera que conozca el nombre lee todo, y como la salida de datos se cobra, un atacante puede encarecer la factura. Lo correcto es bloquear el acceso público y poner delante una red de distribución de contenido. La CDN conserva copias en nodos repartidos por el mundo: la primera visita de una zona viaja hasta el origen y las siguientes salen de la copia cercana, con menos latencia y menos tráfico saliente del bucket. Para que la CDN pueda leer un bucket privado, se le da una identidad y una política del bucket que dice que solo esa identidad entra. La distribución define orígenes, de dónde sale el contenido, y comportamientos, reglas que reparten cada ruta entre ellos: la API a un backend y el resto al bucket. Y al subir una versión nueva hay que invalidar la caché, porque las copias viejas siguen sirviéndose hasta que caducan.",
+  "puntos_clave": [
+    "Un almacén de objetos da espacio escalable y gestionado para ficheros pesados",
+    "Los metadatos van en una base consultable aparte que apunta al objeto",
+    "Una web estática no necesita servidor: la ejecuta el navegador",
+    "El bucket se mantiene privado y solo la CDN tiene permiso de lectura",
+    "Origen es de dónde sale el contenido; comportamiento, la regla que elige origen según la ruta",
+    "Tras desplegar una versión nueva hay que invalidar la caché de la CDN"
+  ],
+  "matices": [
+    "La arquitectura de almacenamiento de vídeo que se presenta con TikTok es un diseño propuesto por el autor, no la arquitectura real de la plataforma.",
+    "Los plazos y los importes del plan gratuito, y la opción de nombres de bucket regionales que el curso presenta como novedad, conviene comprobarlos en la documentación actual.",
+    "Ampliación de este sitio: a menudo el servidor ni siquiera reenvía el fichero; entrega al cliente una URL firmada de corta duración y el cliente sube directamente al almacén.",
+    "El tiempo de respuesta de unos milisegundos que se atribuye a la base clave-valor es una cifra del autor y depende del diseño y de la carga."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un mapamundi simplificado con un bucket en un punto, nodos de CDN repartidos y usuarios en varios continentes; una flecha traza el recorrido de cada petición. A un lado, un servicio que envía un vídeo al almacén mientras una ficha con enlaces y etiquetas se guarda en una base distinta.",
+    "interaccion": "El usuario pide el mismo fichero desde distintos continentes y ve que la primera petición llega hasta el origen y las siguientes salen del nodo cercano; abre el bucket al público y comprueba cómo se salta la CDN, y cierra el acceso para ver que solo entra la distribución."
+  },
+  "idea": "Un almacén de objetos guarda ficheros de cualquier tamaño en buckets que gestiona el proveedor; no busca por contenido, y en una web el bucket va privado detrás de una CDN.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un disco inmenso que gestiona otro",
+        "texto": "Un fichero pesado no debe vivir en el disco de tu servidor ni en memoria. El almacén se parece a un **disco inmenso** cuya capacidad y disponibilidad gestiona el proveedor: tú solo dejas ficheros y los pides por red.",
+        "icono": "datos"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Subes el fichero",
+      "texto": "Vídeos, imágenes, documentos, copias de seguridad o datos exportados. El servicio que recibe la subida se limita a **reenviar** el fichero al almacén."
+    },
+    {
+      "titulo": "Clave, bucket y red",
+      "texto": "Cada objeto es un fichero con su **clave**, se agrupa en un **bucket** y se pide por red. Las carpetas son solo una convención en el nombre de la clave."
+    },
+    {
+      "titulo": "La ficha va aparte",
+      "texto": "El almacén no responde a preguntas sobre el contenido. Cada subida deja en una **base de metadatos** (clave-valor o documental) un registro con los enlaces a las versiones y las etiquetas."
+    },
+    {
+      "titulo": "El registro es un puntero",
+      "texto": "El fichero está en el almacén y la base solo sabe dónde. Cada herramienta hace lo que mejor sabe y cada parte escala por separado."
+    },
+    {
+      "titulo": "Una web estática, sin servidor",
+      "texto": "Si el HTML, el CSS y el JavaScript ya están compilados, los ejecuta el navegador de quien visita. Basta un sitio donde dejar los ficheros: pagas por espacio y por datos transferidos, no por horas de CPU."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Publicar una web: dos formas de abrir el bucket",
+    "intro": "Los dos buckets sirven la misma web. Lo que cambia es quién puede leerlo y qué te cuesta.",
+    "columnas": [
+      "Bucket público",
+      "Bucket privado + CDN"
+    ],
+    "filas": [
+      {
+        "criterio": "Quién lee",
+        "valores": [
+          "Cualquiera puede leer sus objetos, sin pasar por la CDN",
+          "Solo la CDN, que tiene una identidad y una política del bucket que dice que solo esa identidad entra"
+        ]
+      },
+      {
+        "criterio": "Latencia y tráfico",
+        "valores": [
+          "Cada visita viaja hasta el origen",
+          "La primera visita de una zona viaja al origen; las siguientes salen de la copia cercana, con menos latencia y menos tráfico saliente del bucket"
+        ]
+      },
+      {
+        "criterio": "Factura",
+        "valores": [
+          "La salida de datos se cobra: un atacante puede encarecerla",
+          "La CDN responde con sus copias y el bucket sirve mucho menos"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Abrir el bucket al público para que la web se vea",
+    "texto": "Es el error frecuente de los tutoriales. Cualquiera puede leer los objetos directamente y, como la salida de datos se cobra, un atacante puede **encarecer la factura**. Bloquea el acceso público y pon delante una CDN. Pruébalo en la máquina: cambia «Acceso al bucket» a Público."
+  },
+  "cuando": {
+    "si": [
+      "Vídeos, imágenes, documentos, copias de seguridad o datos exportados.",
+      "Una **web estática** ya compilada: sin servidor propio y pagando por uso.",
+      "Ficheros pesados que no deben ocupar el disco ni la memoria del servidor."
+    ],
+    "no": [
+      "Consultar o recomendar **por contenido**: para eso hace falta una base de metadatos.",
+      "Dejar el bucket **abierto al público** para publicar una web."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "La CDN: orígenes y comportamientos",
+      "texto": "La distribución define **orígenes**, de dónde sale el contenido, y **comportamientos**, reglas que reparten cada ruta entre ellos: la API a un backend y el resto al bucket."
+    },
+    {
+      "titulo": "Al subir una versión nueva, invalida la caché",
+      "texto": "La CDN conserva copias en nodos repartidos por el mundo, y las copias viejas siguen sirviéndose hasta que caducan. Al desplegar hay que **invalidar la caché**, o publicar los ficheros con una huella en el nombre para que cada versión sea un fichero nuevo."
+    },
+    {
+      "titulo": "Mezclar almacenes es normal",
+      "texto": "Una base relacional para los pagos, otra más veloz para sesiones y un almacén de objetos para ficheros no es un defecto: es práctica normal."
+    }
+  ],
+  "omitido": []
+}

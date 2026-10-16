@@ -1,0 +1,158 @@
+{
+  "id": "p-vs-np",
+  "familia_id": "fundamentos-cs",
+  "orden": 12,
+  "simbolo": "P≟NP",
+  "titulo": "P versus NP",
+  "sinonimos": [
+    "P versus NP",
+    "P vs NP",
+    "NP-complete",
+    "NP-completo",
+    "millennium problem",
+    "problema del milenio",
+    "traveling salesman",
+    "viajante",
+    "polynomial time",
+    "tiempo polinomial",
+    "brute force",
+    "fuerza bruta",
+    "pruning",
+    "poda",
+    "branch and bound",
+    "optimization",
+    "optimización"
+  ],
+  "resumen": "P is the class of problems solved in polynomial time and NP the class of those that can be verified in polynomial time, like a sudoku. Nobody knows whether the two classes coincide. Meanwhile, hard optimization problems are attacked by building partial solutions and pruning branches, with or without a guarantee of the optimum.",
+  "idea": "P is the class of problems solved in polynomial time and NP the class of those verified in polynomial time; nobody knows whether they coincide.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A sudoku",
+        "texto": "With the board filled in, you only have to check rows, columns and boxes; finding the solution from scratch in large versions is **far harder**. That asymmetry between checking and discovering is the interesting part.",
+        "icono": "examen"
+      },
+      {
+        "titulo": "A tree of partial solutions",
+        "texto": "Instead of trying every combination, you build the solution step by step and **prune** the branch that can no longer win.",
+        "icono": "arbol"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "P: polynomial time",
+      "texto": "The effort grows like the size raised to a fixed power, such as n² or n³: reasonable compared with exponential growth, where every extra element multiplies the time."
+    },
+    {
+      "titulo": "NP: it can be verified",
+      "texto": "If someone hands you a solution, you can check it in polynomial time."
+    },
+    {
+      "titulo": "P sits inside NP",
+      "texto": "Every problem in P is in NP, because you can verify by solving it again. What isn't known is the converse."
+    },
+    {
+      "titulo": "The NP-complete ones",
+      "texto": "The hardest in NP: any other problem in the class can be translated into them in polynomial time, so solving one quickly would solve them all. The traveling salesman, in its decision version, is one."
+    },
+    {
+      "titulo": "Meanwhile: build and prune",
+      "texto": "In optimization you form a tree of partial solutions and prune: if a branch already costs more than the best known, you don't follow it."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "P, NP and NP-complete",
+    "columnas": [
+      "P",
+      "NP",
+      "NP-complete"
+    ],
+    "filas": [
+      {
+        "criterio": "Defined by",
+        "valores": [
+          "Solving in polynomial time",
+          "Verifying in polynomial time",
+          "Being the hardest in NP: all the others reduce to them"
+        ]
+      },
+      {
+        "criterio": "Example",
+        "valores": [
+          "Computing the determinant of a square matrix",
+          "Checking a filled-in sudoku",
+          "The traveling salesman, in its decision version"
+        ]
+      },
+      {
+        "criterio": "Relationship",
+        "valores": [
+          "Contained in NP",
+          "Contains P; whether NP is contained in P is the open question",
+          "They lie inside NP"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Confusing exact pruning with heuristics",
+    "texto": "**Exact** pruning keeps the guarantee of the optimum. Pruning based on an approximate criterion can discard the winning branch in exchange for a good solution in reasonable time."
+  },
+  "cuando": {
+    "si": [
+      "A problem is easy to **check** and hard to solve: suspect NP.",
+      "Hard optimization: **build partial solutions and prune**.",
+      "A good solution in reasonable time is enough: prune with an **approximate** criterion."
+    ],
+    "no": [
+      "Approximate pruning, if you need the **guarantee of the optimum**.",
+      "Brute force: the combinations **explode**."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "The million-dollar question",
+      "texto": "Whether P = NP is one of the seven Millennium Problems and solving it is rewarded with a million dollars. If they were equal, the traveling salesman would in theory have a polynomial algorithm; but a proof could be non-constructive, showing that one exists without saying what it is."
+    }
+  ],
+  "puntos_clave": [
+    "P: solved in polynomial time; NP: verified in polynomial time",
+    "P is contained in NP; whether the reverse inclusion holds is the open question, rewarded with a million dollars",
+    "NP-complete problems are the hardest in NP; the traveling salesman, in its decision version, is one",
+    "A proof of P = NP could be non-constructive and not give the algorithm",
+    "In optimization: brute force, a tree of partial solutions and pruning; heuristic pruning can miss the optimum"
+  ],
+  "matices": [
+    "The explanation is informal: the rigorous statement defines NP with non-deterministic Turing machines, which is equivalent to the idea of “verifying in polynomial time” used here.",
+    "The question is still open, but most specialists believe P ≠ NP: decades of attempts haven't produced a polynomial algorithm for any NP-complete problem.",
+    "That P = NP “would change the world” isn't developed: it shouldn't be taken as settled.",
+    "The video presents pruning as a general method without separating exact pruning (branch and bound), which guarantees the optimum, from the heuristic."
+  ],
+  "video": {
+    "id": "tBBfsM_0hrE",
+    "titulo": "El PROBLEMA más DIFÍCIL de la INFORMÁTICA",
+    "inicio": "02:02",
+    "segundos": 122,
+    "url": "https://www.youtube.com/watch?v=tBBfsM_0hrE&t=122s",
+    "que_cuenta": "Raises the P versus NP question, its prize and its implications, including the possibility of a non-constructive proof."
+  },
+  "tambien_en": [
+    {
+      "id": "eOow74IMTpc",
+      "titulo": "5 ALGORITMOS que DEBERÍAS (al menos) conocer"
+    }
+  ],
+  "relacionados": [
+    "notacion-asintotica",
+    "programacion-dinamica",
+    "grafos-bfs-y-dfs"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two Venn diagrams, one with P inside NP and another with both circles coinciding, with the traveling salesman in the hardest zone; a sudoku with a “check” column that lights up right away and a “solve” one with an attempts counter; and a decision tree with the discarded branches dimmed.",
+    "interaccion": "The user fills in a sudoku and compares the cost of verifying with that of solving; adjusts the pruning criterion in a tree and sees how many branches are saved and whether the optimum is lost."
+  }
+}

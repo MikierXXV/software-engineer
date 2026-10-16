@@ -1,0 +1,90 @@
+{
+  "video": {
+    "id": "uxlOPJC3NzY",
+    "titulo": "Como PLANIFICAR un PROYECTO de SOFTWARE | Metodologías WATERFALL o AGILE",
+    "url": "https://www.youtube.com/watch?v=uxlOPJC3NzY",
+    "canal": "BettaTech"
+  },
+  "familia": "proceso",
+  "conceptos": [
+    {
+      "id": "metodologia-en-cascada",
+      "titulo": "Metodología en cascada (waterfall)",
+      "resumen": "Planificación en fases secuenciales y dependientes (requisitos, diseño, desarrollo, pruebas, mantenimiento) en la que no se avanza sin cerrar la anterior.",
+      "desarrollo": "El modelo en cascada divide el proyecto en etapas que se ejecutan una detrás de otra: se recogen y analizan los requisitos con el cliente, se diseña el sistema, se programa, se prueba y se lanza, tras lo cual empieza el mantenimiento. No se empieza la fase siguiente sin haber terminado por completo la anterior.\n\nNació en la fabricación de productos físicos, donde tenía todo el sentido: una vez que empiezas a fabricar, cambiar el diseño sale carísimo, así que hay que estar seguro antes de dar el paso. Trasladado al software, donde cambiar es mucho más barato, la rigidez se vuelve un problema.\n\nSi en pruebas o en producción aparece un fallo de diseño o un requisito mal entendido, hay que retroceder a fases anteriores, lo que encarece y retrasa el proyecto. Por esa razón se ha buscado huir de él y se han propuesto alternativas más flexibles. Aun así, no es inútil: funciona bien cuando los requisitos son estables y están claros desde el principio.",
+      "puntos_clave": [
+        "Fases secuenciales: requisitos, diseño, desarrollo, pruebas, mantenimiento.",
+        "No se pasa a la siguiente sin terminar la anterior.",
+        "Viene de la fabricación, donde cambiar el diseño es muy caro.",
+        "Los errores detectados tarde obligan a retroceder y salen caros.",
+        "Encaja si los requisitos son estables y conocidos."
+      ],
+      "cita_video": {
+        "inicio": "01:34",
+        "url": "https://www.youtube.com/watch?v=uxlOPJC3NzY&t=94s",
+        "que_cuenta": "Describe la metodología en cascada, su origen industrial y por qué resulta rígida en software."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Cinco bloques escalonados que descienden como una cascada, con flechas de retroceso que aparecen al encontrar un error.",
+        "interaccion": "El usuario inyecta un error en la fase de pruebas y ve cuántas fases hay que rehacer."
+      },
+      "relacionados": ["metodologias-agiles", "eleccion-de-metodologia"],
+      "avisos_rigor": [
+        "La descripción es una versión simplificada del modelo; en la práctica muchos proyectos en cascada incluyen iteraciones y revisiones."
+      ]
+    },
+    {
+      "id": "metodologias-agiles",
+      "titulo": "Metodologías ágiles",
+      "resumen": "Enfoque que divide el trabajo en iteraciones cortas que entregan valor y se validan con el cliente, para adaptarse pronto a los cambios.",
+      "desarrollo": "En lugar de esperar al final para enseñar algo, el desarrollo ágil trocea el proyecto en bloques incrementales. Cada iteración añade las características imprescindibles para que el producto funcione, y se decide qué dejar para después. Es la lógica de ir de un patinete a una bici, de ahí a una moto y por último a un coche, aprovechando cada paso.\n\nAl terminar cada iteración, el cliente prueba lo hecho y da su opinión. Si descubre que el rumbo no es el correcto, se reorganiza y se rediseña sin haber gastado esfuerzo en todo lo planificado. Es un ciclo que se repite una y otra vez.\n\nEl punto débil es la retroalimentación. Si el cliente no prueba las versiones incrementales, el equipo no sabe si acierta y lo que se hace en realidad es una cascada disfrazada. Por eso se emplea sobre todo cuando hay que validar rápido un modelo de negocio o experimentar con nuevas funciones. Scrum y Kanban son ejemplos de marcos ágiles.",
+      "puntos_clave": [
+        "Entrega incremental en iteraciones cortas.",
+        "Cada iteración incluye lo esencial para que el producto sirva.",
+        "El cliente valida al final de cada bloque.",
+        "Permite replanificar pronto si el rumbo es erróneo.",
+        "Sin feedback del cliente se convierte en una cascada encubierta."
+      ],
+      "cita_video": {
+        "inicio": "03:38",
+        "url": "https://www.youtube.com/watch?v=uxlOPJC3NzY&t=218s",
+        "que_cuenta": "Presenta la idea ágil de validar por incrementos y advierte del riesgo de que el cliente no dé feedback."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un ciclo de iteraciones que producen versiones cada vez más completas, con el cliente probando en cada vuelta.",
+        "interaccion": "El usuario activa o desactiva el feedback del cliente y observa cuándo el proceso se comporta como una cascada."
+      },
+      "relacionados": ["metodologia-en-cascada", "eleccion-de-metodologia"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "eleccion-de-metodologia",
+      "titulo": "Cómo elegir entre cascada y ágil",
+      "resumen": "Ninguna metodología garantiza el éxito; conviene escoger según la duración del proyecto, la estabilidad de los requisitos y el contexto del equipo.",
+      "desarrollo": "Las metodologías son herramientas, no garantías. Un equipo profesional y bien coordinado puede sacar adelante un proyecto en cascada, y uno desorganizado puede fracasar usando prácticas ágiles. La profesionalidad de las personas pesa más que el método.\n\nDe todos modos, hay criterios útiles. Para un trabajo de universidad, de pocas semanas, con enunciado cerrado y casi sin cambios, las fases difíciles (requisitos y diseño) vienen resueltas, por lo que una cascada sencilla suele ser más práctica que montar Scrum.\n\nEn cambio, en un proyecto largo con un cliente que todavía no sabe bien qué necesita, donde las funciones pueden cambiar con el tiempo, tiene sentido adoptar un enfoque ágil como Scrum o Kanban porque la incertidumbre ya está en la naturaleza del trabajo. Antes de decidir, conviene preguntarse por la duración, la volatilidad de requisitos y la disponibilidad del cliente para dar feedback.",
+      "puntos_clave": [
+        "Las metodologías no garantizan resultados.",
+        "El criterio principal: duración y estabilidad de los requisitos.",
+        "Proyectos cortos y cerrados encajan con la cascada.",
+        "Proyectos largos con requisitos cambiantes piden metodologías ágiles.",
+        "Hay que contar con que el cliente participe de verdad."
+      ],
+      "cita_video": {
+        "inicio": "06:13",
+        "url": "https://www.youtube.com/watch?v=uxlOPJC3NzY&t=373s",
+        "que_cuenta": "Matiza que las metodologías son herramientas y da criterios para elegir según el tipo de proyecto."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de decisión con preguntas sobre duración, estabilidad de requisitos y feedback del cliente que termina en una recomendación.",
+        "interaccion": "El usuario contesta las preguntas y ve qué metodología se sugiere con su motivo."
+      },
+      "relacionados": ["metodologia-en-cascada", "metodologias-agiles"],
+      "avisos_rigor": [
+        "Que el autor elija cascada para proyectos universitarios es una opinión basada en su experiencia, no una regla general."
+      ]
+    }
+  ]
+}

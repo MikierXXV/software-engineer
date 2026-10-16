@@ -1,0 +1,115 @@
+{
+  "simbolo": "Att",
+  "sinonimos": [
+    "transformer",
+    "atención",
+    "attention",
+    "self-attention",
+    "red neuronal",
+    "neural network"
+  ],
+  "resumen": "Una red neuronal aprende una función a partir de ejemplos. El transformer hizo de la atención su pieza central: cada token calcula cuánto debe fijarse en todos los demás de la frase, y eso permite relacionar palabras lejanas y generar texto coherente.",
+  "desarrollo": "Una red neuronal es un modelo matemático organizado en capas, inspirado de forma muy libre en las conexiones del cerebro. Se le enseñan ejemplos y ajusta una función capaz de repartir el espacio de datos: dados puntos de dos colores, aprende una frontera y decide el color de uno nuevo. Durante años sirvió sobre todo para clasificar, por ejemplo reconocer caracteres en una imagen.\n\nSu punto débil eran las frases largas. En una frase como «el gato se quedó en casa porque hacía frío y estaba cansado», la razón que explica la situación queda lejos del sujeto, y las arquitecturas anteriores perdían ese vínculo por el camino. En 2017 apareció la arquitectura transformer con una idea sencilla de enunciar: para cada token se calcula un peso respecto a todos los demás, de modo que el modelo ve la frase completa de una vez y decide qué partes importan para interpretar cada una.\n\nEse mecanismo, la atención, es lo que permite que el texto generado mantenga el sentido en lugar de ser una cadena de palabras plausibles pero desconectadas. Está en la base de los modelos GPT y de los actuales. Conviene recordar que los pesos de atención no son una explicación del razonamiento del modelo: son parte del cálculo, y varían por capa y por cabeza.",
+  "idea": "Una red neuronal aprende una función con ejemplos; el transformer la puso en el centro: cada token pondera a todos los demás de la frase, y así relaciona palabras lejanas.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Subrayar con distinta intensidad",
+        "texto": "Para entender una palabra, imagina subrayar las demás con **más o menos fuerza** según cuánto te ayudan. Esa intensidad es el peso de atención.",
+        "icono": "lupa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Una red aprende una función",
+      "texto": "Es un modelo matemático en capas, inspirado muy libremente en el cerebro. Con ejemplos, aprende una frontera entre puntos de dos colores y decide el color de uno nuevo."
+    },
+    {
+      "titulo": "Su punto débil: las frases largas",
+      "texto": "En «el gato se quedó en casa porque hacía frío y estaba cansado», la razón queda lejos del sujeto. Las redes recurrentes, que leían palabra a palabra, tendían a perder ese vínculo por el camino."
+    },
+    {
+      "titulo": "2017: llega el transformer",
+      "texto": "La atención ya existía, pero el transformer prescinde de leer en orden y se apoya solo en ella: para cada token se calcula un **peso respecto a todos los demás**."
+    },
+    {
+      "titulo": "El modelo ve la frase entera a la vez",
+      "texto": "Con esos pesos decide qué partes importan para interpretar cada una. Eso es la atención."
+    },
+    {
+      "titulo": "El texto mantiene mejor el sentido",
+      "texto": "No es una cadena de palabras plausibles pero desconectadas. La atención está en la base de los modelos GPT y de los actuales."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Antes y después del transformer",
+    "intro": "La diferencia está en cómo se relacionan las palabras de una frase larga.",
+    "columnas": [
+      "Antes del transformer",
+      "Con atención"
+    ],
+    "filas": [
+      {
+        "criterio": "Cómo lee la frase",
+        "valores": [
+          "Las redes recurrentes la recorrían en orden y el vínculo tendía a perderse",
+          "Ve la frase completa de una vez"
+        ]
+      },
+      {
+        "criterio": "Palabras lejanas",
+        "valores": [
+          "La razón («hacía frío») queda lejos del sujeto («el gato») y se desconecta",
+          "Cada token tiene un peso respecto a todos los demás, así que el vínculo se mantiene"
+        ]
+      },
+      {
+        "criterio": "Texto generado",
+        "valores": [
+          "Riesgo de palabras plausibles pero desconectadas",
+          "Mantiene mejor el sentido"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Leer la atención como una explicación",
+    "texto": "Los pesos de atención **no son una explicación** del razonamiento del modelo: son parte del cálculo, y varían por capa y por cabeza."
+  },
+  "cuando": {
+    "si": [
+      "Quieres entender por qué un modelo **mantiene el sentido** en frases largas.",
+      "Quieres saber qué cambió en 2017 respecto a las arquitecturas anteriores."
+    ],
+    "no": [
+      "Los pesos de un ejemplo así son **ilustrativos**: los reales cambian en cada capa y en cada cabeza de atención."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Antes: clasificar",
+      "texto": "Durante años, las redes neuronales sirvieron sobre todo para clasificar, por ejemplo reconocer caracteres en una imagen."
+    }
+  ],
+  "puntos_clave": [
+    "Una red neuronal ajusta una función a partir de datos de ejemplo",
+    "Antes del transformer, relacionar palabras muy separadas era difícil",
+    "La atención asigna a cada token un peso respecto a todos los demás",
+    "El modelo ve la frase entera a la vez, no palabra a palabra",
+    "Es la base de los modelos de lenguaje actuales"
+  ],
+  "matices": [
+    "La atención no nace en 2017: se usaba en traducción automática desde 2014. Lo nuevo del artículo «Attention Is All You Need» (Vaswani y otros, 2017) fue quitar la lectura en orden y quedarse solo con ella, lo que además permite calcular en paralelo.",
+    "«Ve la frase entera» se matiza al generar: cada token solo atiende a los anteriores, porque los siguientes aún no existen."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una frase con arcos entre palabras cuyo grosor representa el peso de atención; al elegir una palabra se ve a cuáles de las demás atiende, y «cansado» resalta su vínculo con «gato».",
+    "interaccion": "El usuario selecciona un token y ve su reparto de atención; alarga la frase y comprueba que el vínculo con la palabra lejana se mantiene."
+  },
+  "omitido": []
+}

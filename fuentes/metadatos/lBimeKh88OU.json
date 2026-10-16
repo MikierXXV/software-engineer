@@ -1,0 +1,39 @@
+{
+  "id": "lBimeKh88OU",
+  "title": "Dame 30 Minutos y te enseño a implementar un RAG con Embeddings",
+  "description": "► Mi Academia de Ciencias de la Computación: https://link.bettatech.net/academia\nSígueme en https://www.instagram.com/betta_tech/\n\n\nTimestamps\n00:00 Fundamentos de RAG y limitaciones de IA \n03:35 Conceptos de Embeddings y Vectores \n06:27 Matemáticas de la Distancia (L1, L2 y Coseno) \n10:23 Implementación Técnica con PG Vector \n15:23 Automatización del Indexado con AWS Lambda \n21:51 Estrategias de Chunking y Contexto \n25:51 Evaluación y Mejora Continua del Sistema\n\n✉️  CONTACTO PROFESIONAL:\n► Respuesta no garantizada: \nbettatechyt@gmail.com\n\n📚 LIBROS 📚 \nDesign Patterns \n► https://amzn.to/39XuQlq\nHead First Design Patterns \n► https://amzn.to/2uq6XUq\nRefactoring \n► https://amzn.to/2SQnf2c\nClean Architecture \n►  https://amzn.to/3bZVonJ\nClean Code \n► https://amzn.to/32WVKq3\nIntroduction to Algorithms \n► https://amzn.to/34SyVFP\nCracking the Coding Interview \n► https://amzn.to/2QkdwC6",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "Fundamentos de RAG y limitaciones de IA"
+    },
+    {
+      "start": 215,
+      "title": "Conceptos de Embeddings y Vectores"
+    },
+    {
+      "start": 387,
+      "title": "Matemáticas de la Distancia (L1, L2 y Coseno)"
+    },
+    {
+      "start": 623,
+      "title": "Implementación Técnica con PG Vector"
+    },
+    {
+      "start": 923,
+      "title": "Automatización del Indexado con AWS Lambda"
+    },
+    {
+      "start": 1311,
+      "title": "Estrategias de Chunking y Contexto"
+    },
+    {
+      "start": 1551,
+      "title": "Evaluación y Mejora Continua del Sistema"
+    }
+  ],
+  "duration": 1836,
+  "upload_date": "2026-08-02",
+  "url": "https://www.youtube.com/watch?v=lBimeKh88OU",
+  "type": "video"
+}

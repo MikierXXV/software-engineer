@@ -1,0 +1,28 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "codigo",
+  "parametros": {
+    "alternativa": "Una función suma y una prueba que la ejecuta sin comprobar nada: la cobertura marca el cien por cien porque todas las líneas se recorren. Después se muta el código, cambiando un más por un menos, y la prueba sigue pasando: el mutante sobrevive. Al añadir una aserción que comprueba el resultado, el mutante rompe la prueba y muere.",
+    "resolucion": "La cobertura mide qué líneas se ejecutan, no si algo se comprueba. El testing de mutación pregunta lo importante: si rompo el código, ¿se entera alguna prueba?",
+    "controles": [],
+    "elementos": [
+      { "id": "funcion", "tipo": "codigo", "x": 24, "y": 30, "etiqueta": "suma.js", "lineas": ["function suma(a, b) {", "  return a + b;", "}"], "movil": [50, 12] },
+      { "id": "mutante", "tipo": "codigo", "x": 24, "y": 30, "etiqueta": "suma.js (mutante)", "lineas": ["function suma(a, b) {", "  return a - b;", "}"], "oculto": true, "movil": [50, 12] },
+      { "id": "prueba", "tipo": "codigo", "x": 24, "y": 78, "etiqueta": "suma.test.js", "lineas": ["test('suma', () => {", "  suma(2, 3);", "});"], "movil": [50, 38] },
+      { "id": "prueba2", "tipo": "codigo", "x": 24, "y": 78, "etiqueta": "suma.test.js", "lineas": ["test('suma', () => {", "  expect(suma(2, 3))", "    .toBe(5);", "});"], "oculto": true, "movil": [50, 38] },
+      { "id": "cob", "tipo": "caja", "x": 78, "y": 24, "etiqueta": "Cobertura", "sub": "sin medir", "movil": [27, 72] },
+      { "id": "mut", "tipo": "caja", "x": 78, "y": 72, "etiqueta": "Mutante", "sub": "sin probar", "movil": [73, 72] }
+    ],
+    "enlaces": [
+      { "de": "prueba", "a": "funcion", "tipo": "linea", "estilo": "punteado" }
+    ],
+    "pasos": [
+      { "texto": "Una función y una prueba que la llama. Pero la prueba no comprueba qué devuelve.", "resalta": { "prueba": [1] }, "activos": ["prueba"] },
+      { "texto": "Al ejecutar la prueba se recorren todas las líneas: la cobertura marca el 100 %.", "resalta": { "funcion": [0, 1, 2] }, "sub": { "cob": "100 %" }, "estados": { "cob": "ok" } },
+      { "texto": "Mutación: se cambia un + por un - para ver si alguna prueba se da cuenta.", "muestra": ["mutante"], "oculta": ["funcion"], "resalta": { "mutante": [1] }, "sub": { "mut": "a - b" }, "activos": ["mut"] },
+      { "texto": "La prueba sigue pasando: el mutante sobrevive. El 100 % de cobertura no protegía nada.", "sub": { "mut": "sobrevive ✗" }, "estados": { "mut": "error" } },
+      { "texto": "Se añade una aserción: ahora la prueba exige que suma(2, 3) valga 5.", "muestra": ["prueba2"], "oculta": ["prueba"], "resalta": { "prueba2": [1, 2] } },
+      { "texto": "Con el mismo mutante la prueba falla: el mutante muere. Esta prueba sí protege el código.", "sub": { "mut": "muere ✓" }, "estados": { "mut": "ok" } }
+    ]
+  }
+}

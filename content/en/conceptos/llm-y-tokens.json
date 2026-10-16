@@ -1,0 +1,122 @@
+{
+  "id": "llm-y-tokens",
+  "familia_id": "ia-agentes",
+  "orden": 1,
+  "simbolo": "LLM",
+  "titulo": "LLMs and tokens",
+  "sinonimos": [
+    "language model",
+    "modelo de lenguaje",
+    "large language model",
+    "LLM",
+    "token",
+    "tokenizer",
+    "tokenization",
+    "tokenización",
+    "training",
+    "entrenamiento",
+    "weights",
+    "pesos"
+  ],
+  "resumen": "A language model doesn't store answers: it calculates which token is most likely to come next and repeats that until a text is complete. It learns those probabilities by adjusting its weights with enormous amounts of text, and the token, its unit, is also what sets cost and limits.",
+  "idea": "A language model doesn't store answers: it computes which token is most likely next and repeats the step until the text is complete. The token also sets cost and limits.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A function that continues sentences",
+        "texto": "It takes the start of a sentence and returns a list of **possible continuations with their probability**. Given “the capital of France is”, almost all the weight falls on “Paris”.",
+        "icono": "mensaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "It takes the start of a text",
+      "texto": "And returns the possible continuations with their probability. It doesn't look things up in a table of facts."
+    },
+    {
+      "titulo": "It picks a token and appends it",
+      "texto": "Then it asks itself again, over and over, until the text is complete. A chat is that loop."
+    },
+    {
+      "titulo": "The unit is the token",
+      "texto": "Not always a word: frequent ones are usually one token; rare or long ones are split, and another language or symbols produce more tokens than they seem to."
+    },
+    {
+      "titulo": "Each token becomes a number",
+      "texto": "This happens before reaching the model, because what is computed are operations on numbers."
+    },
+    {
+      "titulo": "Its “knowledge” comes from training",
+      "texto": "The next word is hidden, the prediction is compared with the real one and the weights are corrected to reduce the error. After a huge number of rounds a statistical pattern remains."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Generating is repeating “what comes next?”",
+    "lenguaje": "ts",
+    "intro": "A toy with made-up probabilities: the function returns candidates, the loop picks one, appends it and asks again.",
+    "variantes": [
+      {
+        "etiqueta": "The loop",
+        "codigo": "type Candidate = { token: string; prob: number }\n\n// Takes the start of a text and returns continuations with their probability (made up).\nfunction next(text: string): Candidate[] {\n  if (text.endsWith(\"is\")) {\n    return [\n      { token: \" Paris\", prob: 0.92 },\n      { token: \" Lyon\", prob: 0.03 },\n      { token: \" Rome\", prob: 0.02 },\n    ]\n  }\n  return [{ token: \".\", prob: 1 }]\n}\n\nfunction generate(start: string, maxTokens: number): string {\n  let text = start\n  for (let i = 0; i < maxTokens; i++) {\n    const candidates = [...next(text)].sort((a, b) => b.prob - a.prob)\n    const best = candidates[0]\n    if (!best) break\n    text += best.token                      // pick one option (here, the most likely) and paste it at the end\n    if (best.token === \".\") break\n  }\n  return text\n}\n\nconsole.log(generate(\"The capital of France is\", 5))        // The capital of France is Paris.",
+        "nota": "A real model does the same with thousands of candidates, not a hand-written table."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: a mini-example from this site, not from the video; the probabilities are made up, not values measured from a model."
+  },
+  "error_tipico": {
+    "titulo": "Thinking it looks up a table of facts",
+    "texto": "The model **doesn't store answers**: it continues the text in whatever way best fits what it learned. What looks like knowledge is the statistical pattern that got fixed."
+  },
+  "cuando": {
+    "si": [
+      "You're about to estimate **cost**: usage is billed by tokens.",
+      "Something **doesn't fit** in a request: what fits is measured in tokens, not characters.",
+      "A text in another language or with symbols spends **more than it seems**."
+    ],
+    "no": [
+      "Each model behaves differently, depending on its architecture, its data and how it was trained.",
+      "It inherits the **biases** of the material it learned from."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Choosing isn't always taking the most likely",
+      "texto": "If the most likely candidate is always chosen, the same input gives the same answer. If one is drawn according to the probabilities —a parameter, the **temperature**, controls how much—, the answer varies. That is why the same question can get different answers."
+    }
+  ],
+  "puntos_clave": [
+    "The model calculates probabilities for the next token; repeating the step generates long texts",
+    "A token doesn't always equal a word, and the text is converted into numbers before being processed",
+    "Cost and usage limits are measured in tokens",
+    "Training is adjusting weights to reduce the error when predicting text; “knowledge” is a statistical pattern",
+    "The biases in the training data are inherited"
+  ],
+  "matices": [
+    "The probabilities for the capital of France are an illustrative example, not values measured from a specific model.",
+    "The video mentions in passing that models are already being trained on texts written by other models, as a rumor and without a source: it is not given here as fact.",
+    "The video describes pretraining. Chat assistants also go through later tuning with examples and human ratings, which changes how they answer."
+  ],
+  "video": {
+    "id": "MgtM_Ktuc5A",
+    "titulo": "Todo lo que necesitas saber sobre el desarrollo con IA",
+    "inicio": "01:03",
+    "segundos": 63,
+    "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=63s",
+    "que_cuenta": "Explains with the capital of France how an LLM distributes probabilities and defines the token with a tokenization tool."
+  },
+  "relacionados": [
+    "atencion-y-transformers",
+    "ventana-de-contexto",
+    "embeddings",
+    "agentes-y-herramientas"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "An incomplete sentence with a bar of candidates and their probabilities; when one is chosen it is added to the text and recalculated. Below, the text split into colored tokens with their number, and a training round where an error bar drops as weights are adjusted.",
+    "interaccion": "The user chooses the next token or lets the model sample according to probability; edits the sentence and sees how the splitting and the token count change."
+  }
+}

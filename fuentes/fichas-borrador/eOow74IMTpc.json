@@ -1,0 +1,191 @@
+{
+  "video": {
+    "id": "eOow74IMTpc",
+    "titulo": "5 ALGORITMOS que DEBERÍAS (al menos) conocer",
+    "url": "https://www.youtube.com/watch?v=eOow74IMTpc",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "quicksort",
+      "titulo": "Quicksort",
+      "resumen": "Algoritmo de ordenación que elige un pivote, reparte los elementos menores a un lado y los mayores al otro, y repite el proceso en cada mitad. Es el que subyace en muchas librerías estándar.",
+      "desarrollo": "Quicksort ordena eligiendo un elemento de referencia, el pivote, y reorganizando la lista para que todo lo menor quede a su izquierda y todo lo mayor a su derecha. Tras ese paso el pivote ya está en su posición definitiva. Después se aplica exactamente la misma idea, de forma recursiva, a la parte izquierda y a la derecha, hasta que los trozos son tan pequeños que ya están ordenados.\n\nLa calidad del pivote lo es todo. Si cada pivote divide la lista en dos partes parecidas, el número de niveles es logarítmico y el coste medio es n·log n. Si el pivote es siempre un extremo (por ejemplo, el mínimo en una lista ya ordenada), cada paso solo descarta un elemento y el coste se degrada a n². Por eso las implementaciones reales eligen pivotes de manera más cuidadosa, con la mediana de unos pocos valores o aleatoriamente.\n\nEn la práctica casi nunca lo escribirás a mano, porque la función de ordenar de tu lenguaje ya trae una implementación (C++ usa introsort, una variante de quicksort, y Java la usa para tipos primitivos; Python y el motor V8 de JavaScript usan Timsort, derivado de merge sort), pero saber cómo funciona ayuda a razonar sobre su rendimiento.",
+      "puntos_clave": [
+        "Elige un pivote y separa menores y mayores",
+        "El pivote queda ya en su sitio definitivo",
+        "Se repite recursivamente en cada lado",
+        "Coste medio n·log n, peor caso n²",
+        "El peor caso depende de lo mal que se elija el pivote"
+      ],
+      "cita_video": {
+        "inicio": "02:30",
+        "url": "https://www.youtube.com/watch?v=eOow74IMTpc&t=150s",
+        "que_cuenta": "Describe el mecanismo del pivote y la partición, y menciona el coste medio y el peor caso según la calidad del punto de corte."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Barras de distinta altura que se reordenan animadas; el pivote se resalta y los elementos se mueven a izquierda o derecha.",
+        "interaccion": "El usuario elige cómo se escoge el pivote (primero, aleatorio, mediana) y la lista inicial; se cuenta el número de comparaciones y se ve el caso malo con una lista ya ordenada.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "merge-sort",
+        "busqueda-binaria"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "merge-sort",
+      "titulo": "Merge sort (ordenación por mezcla)",
+      "resumen": "Ordena dividiendo la lista por la mitad una y otra vez hasta tener elementos sueltos, y luego los fusiona de dos en dos manteniendo el orden. Es un ejemplo clásico de divide y vencerás.",
+      "desarrollo": "La estrategia es dividir y vencer. Parte la lista en dos mitades, cada mitad en otras dos, y así hasta que cada trozo tenga uno o dos elementos, que son triviales de ordenar. Ahí empieza el trabajo real: ir fusionando de nuevo los trozos.\n\nFusionar dos listas ya ordenadas es sencillo y barato: se miran las cabezas de ambas, se toma la menor y se avanza. Cada fusión recorre los elementos una sola vez. Como hay del orden de log n niveles de fusión y cada uno toca todos los elementos, el coste total es n·log n, también en el peor caso, sin depender de la suerte con un pivote.\n\nLa contrapartida es que necesita memoria auxiliar para las fusiones. Es útil cuando se valora un tiempo predecible o cuando se ordenan datos que no caben en memoria y se tratan por bloques.",
+      "puntos_clave": [
+        "Divide recursivamente hasta llegar a trozos mínimos",
+        "Fusiona listas ordenadas comparando sus cabezas",
+        "Coste n·log n incluso en el peor caso",
+        "Necesita memoria adicional para mezclar",
+        "Ejemplo típico de la técnica divide y vencerás"
+      ],
+      "cita_video": {
+        "inicio": "03:22",
+        "url": "https://www.youtube.com/watch?v=eOow74IMTpc&t=202s",
+        "que_cuenta": "Cuenta cómo se parte el conjunto por la mitad y se recompone ordenando al fusionar, como ejemplo de divide y vencerás."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Árbol de divisiones que baja hasta elementos sueltos y vuelve a subir fusionando, con colores que indican qué sublistas se están mezclando.",
+        "interaccion": "El usuario avanza paso a paso y ve cómo se fusionan dos listas ordenadas comparando sus cabezas; puede cambiar el tamaño de la lista.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "quicksort",
+        "busqueda-binaria"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "busqueda-binaria",
+      "titulo": "Búsqueda binaria",
+      "resumen": "Localiza un elemento en un vector ya ordenado descartando la mitad de los candidatos en cada paso, en lugar de revisar uno a uno.",
+      "desarrollo": "Es como adivinar un número del 1 al 100 con las pistas «más alto» o «más bajo»: empiezas por el 50 y, según la pista, te quedas con la mitad que corresponde. Con la búsqueda binaria haces lo mismo sobre un vector ordenado: miras el elemento central, y si el buscado es menor sigues solo en la mitad izquierda; si es mayor, solo en la derecha.\n\nCada comparación elimina la mitad de lo que queda, así que el número de pasos crece como el logaritmo del tamaño: con un millón de elementos bastan unos veinte pasos, frente a un millón en el peor caso de una búsqueda lineal.\n\nLa condición imprescindible es que los datos estén ordenados. Por eso a menudo compensa ordenar una vez y buscar muchas. Si ya sabes que el conjunto está ordenado y buscas con frecuencia, conviene usar una función de biblioteca que ya la implemente.",
+      "puntos_clave": [
+        "Requiere que el vector esté ordenado",
+        "Compara con el elemento central y descarta una mitad",
+        "Coste logarítmico frente al lineal de recorrer todo",
+        "Ordenar una vez y buscar muchas suele compensar",
+        "Las librerías estándar ya la ofrecen"
+      ],
+      "cita_video": {
+        "inicio": "04:02",
+        "url": "https://www.youtube.com/watch?v=eOow74IMTpc&t=242s",
+        "que_cuenta": "Presenta la búsqueda binaria como algoritmo básico para encontrar elementos en un vector ordenado y recomienda usarla siempre que los datos lo estén."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila de casillas ordenadas con dos marcadores que acotan la zona candidata; en cada paso la zona se reduce a la mitad.",
+        "interaccion": "El usuario elige el valor buscado y pulsa avanzar; compara el número de pasos con una búsqueda lineal sobre la misma lista.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "quicksort",
+        "merge-sort"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "recorridos-bfs-dfs",
+      "titulo": "Recorridos de grafos: BFS y DFS",
+      "resumen": "Búsqueda en anchura y en profundidad son los dos recorridos básicos de un grafo. Sirven de base a muchos otros algoritmos, como los de caminos mínimos.",
+      "desarrollo": "Un grafo es un conjunto de nodos conectados por aristas, y recorrerlo significa visitar sus nodos sin perderse ni repetirlos. La búsqueda en anchura (BFS) explora por capas: primero los vecinos del origen, luego los vecinos de esos vecinos, y así sucesivamente; se implementa con una cola. La búsqueda en profundidad (DFS) se mete por un camino hasta el fondo antes de retroceder y probar otro; se implementa con una pila o con recursión.\n\nEl BFS tiene una propiedad muy útil: en un grafo sin pesos, el orden de descubrimiento da la distancia mínima en número de aristas desde el origen. Por eso sirve para hallar caminos más cortos. El DFS encaja mejor para detectar ciclos, ordenar dependencias o explorar todas las posibilidades.\n\nAunque los grafos asusten, hay muchas bibliotecas especializadas. Conocer estos dos recorridos permite entender qué está haciendo por debajo casi cualquier algoritmo más sofisticado.",
+      "puntos_clave": [
+        "Un grafo son nodos conectados por aristas",
+        "BFS explora por capas usando una cola",
+        "DFS baja por un camino hasta el fondo usando pila o recursión",
+        "BFS da distancias mínimas en grafos sin pesos",
+        "Son la base de algoritmos más avanzados"
+      ],
+      "cita_video": {
+        "inicio": "04:37",
+        "url": "https://www.youtube.com/watch?v=eOow74IMTpc&t=277s",
+        "que_cuenta": "Introduce los grafos y recomienda empezar por los recorridos en anchura y profundidad, que sirven de base y dan distancias al origen."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un grafo dibujado con nodos que se colorean según el orden en que se visitan, mostrando la cola o pila a un lado.",
+        "interaccion": "El usuario elige el nodo de origen y alterna entre BFS y DFS; observa el orden de visita y las distancias calculadas.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "dijkstra",
+        "optimizacion-y-poda"
+      ],
+      "avisos_rigor": [
+        "El vídeo dice que BFS y DFS «dicen la distancia» de cada nodo; eso solo es cierto con BFS en grafos sin pesos"
+      ]
+    },
+    {
+      "id": "dijkstra",
+      "titulo": "Algoritmo de Dijkstra",
+      "resumen": "Encuentra el camino de menor coste entre nodos de un grafo cuyas aristas tienen peso. Se usa en rutas de GPS y en la búsqueda de caminos de unidades en videojuegos.",
+      "desarrollo": "Cuando recorrer cada arista no cuesta lo mismo, contar saltos ya no basta. Imagina un mapa donde cruzar un río es muy caro y andar por la llanura es barato: el camino mejor no es el de menos tramos, sino el de menor suma de costes. Dijkstra resuelve justo eso.\n\nParte del origen con coste cero y mantiene, para cada nodo, el mejor coste conocido hasta ahora. En cada paso toma el nodo no visitado más barato, lo da por definitivo y mira si pasar por él mejora el coste de sus vecinos. Se repite hasta alcanzar el destino o agotar los nodos.\n\nSi asignas un peso alto al río, las unidades del juego rodearán por el puente en lugar de atravesarlo. Una limitación importante: requiere que los pesos no sean negativos, porque si lo fueran, dar por definitivo un nodo temprano podría ser un error.",
+      "puntos_clave": [
+        "Cada arista tiene un peso o coste",
+        "Busca el camino de coste total mínimo, no el de menos saltos",
+        "Siempre expande el nodo pendiente más barato",
+        "Aplicaciones: GPS, videojuegos, redes",
+        "Solo funciona con pesos no negativos"
+      ],
+      "cita_video": {
+        "inicio": "05:10",
+        "url": "https://www.youtube.com/watch?v=eOow74IMTpc&t=310s",
+        "que_cuenta": "Presenta Dijkstra como evolución de los recorridos con pesos en aristas y lo ilustra con el coste de cruzar un río en un juego de estrategia."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mapa en cuadrícula con terrenos de distinto coste, donde se expande una onda desde el origen y se dibuja el mejor camino.",
+        "interaccion": "El usuario pinta casillas de río o llanura y cambia sus costes; el camino se recalcula y rodea los obstáculos caros.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "recorridos-bfs-dfs",
+        "optimizacion-y-poda"
+      ],
+      "avisos_rigor": [
+        "El vídeo no menciona la restricción de pesos no negativos, que es la condición de validez del algoritmo"
+      ]
+    },
+    {
+      "id": "optimizacion-y-poda",
+      "titulo": "Algoritmos de optimización: fuerza bruta y poda",
+      "resumen": "Buscan maximizar o minimizar una magnitud. Probar todas las soluciones es demasiado caro, así que se construyen soluciones poco a poco y se descartan ramas poco prometedoras.",
+      "desarrollo": "Un problema de optimización pide la mejor solución según un criterio: el camino más barato, la combinación de objetos con mayor valor. La fuerza bruta lo resuelve generando todas las posibilidades y comparándolas, pero el número de combinaciones explota y puede agotar tiempo y memoria enseguida.\n\nUna alternativa es construir la solución paso a paso, de modo que el conjunto de soluciones parciales forma un árbol: cada nivel añade un elemento más. Sobre ese árbol se aplica la poda: si una rama ya cuesta más que la mejor solución conocida, o más que un objetivo fijado, no tiene sentido seguirla y se corta.\n\nLa poda ahorra muchísimo trabajo, pero ojo: un criterio demasiado agresivo, basado en un juicio aproximado, puede descartar una rama que habría acabado siendo la óptima. Se acepta a veces perder la garantía de lo óptimo a cambio de obtener una solución buena en un tiempo razonable.",
+      "puntos_clave": [
+        "Maximiza o minimiza una variable objetivo",
+        "La fuerza bruta explota en tiempo y memoria",
+        "Las soluciones parciales forman un árbol de decisiones",
+        "Podar es descartar ramas que no pueden mejorar",
+        "Una poda heurística puede perder la solución óptima"
+      ],
+      "cita_video": {
+        "inicio": "06:12",
+        "url": "https://www.youtube.com/watch?v=eOow74IMTpc&t=372s",
+        "que_cuenta": "Describe los algoritmos de optimización, el problema de la fuerza bruta y la idea de podar un árbol de soluciones parciales."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de decisiones que crece nivel a nivel con el coste acumulado en cada nodo; las ramas descartadas se atenúan.",
+        "interaccion": "El usuario ajusta el umbral de poda y ve cuántos nodos se exploran y si se pierde la solución óptima.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "dijkstra",
+        "recorridos-bfs-dfs"
+      ],
+      "avisos_rigor": [
+        "El vídeo presenta la poda como método general sin separar la poda exacta (branch and bound), que garantiza el óptimo, de la heurística, que no"
+      ]
+    }
+  ]
+}

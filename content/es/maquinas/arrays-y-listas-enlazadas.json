@@ -1,0 +1,103 @@
+{
+  "mecanica": "array-lista-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "inicial": [
+      12,
+      7,
+      31,
+      4,
+      19
+    ],
+    "capacidad": 6,
+    "reserva": [
+      21,
+      8,
+      64,
+      33,
+      5,
+      77,
+      14,
+      90
+    ],
+    "guion": [
+      {
+        "accion": "intro"
+      },
+      {
+        "accion": "acceder",
+        "arg": 3
+      },
+      {
+        "accion": "insertar",
+        "arg": 2
+      },
+      {
+        "accion": "insertar",
+        "arg": 1
+      },
+      {
+        "accion": "borrar",
+        "arg": 0
+      }
+    ],
+    "alternativa": "Dos estructuras con los mismos valores. Arriba, un array: una tira de celdas contiguas numeradas, con huecos libres al final. Abajo, una lista enlazada: nodos sueltos en sitios distintos unidos por flechas, con la cabeza marcada. Se elige una operación (insertar, borrar o acceder) y se toca una posición: en el array las celdas se desplazan una a una para hacer o cerrar el hueco, mientras en la lista los nodos no se mueven y solo cambian las flechas; al acceder, el array salta a la celda y la lista recorre nodo a nodo desde la cabeza. Cada estructura cuenta sus pasos y debajo se comparan la última operación y el acumulado. Un array lleno copia todo a una zona del doble. En modo reto hay que decir antes quién pagará menos.",
+    "resolucion": "El array accede a cualquier posición en un paso pero paga por insertar o borrar en medio; la lista cambia punteros pero paga por llegar a la posición. Se elige según la operación que domine.",
+    "rotulos": {
+      "al_ctl_modo": "Operación al tocar",
+      "al_op_insertar": "Insertar",
+      "al_op_borrar": "Borrar",
+      "al_op_acceder": "Acceder",
+      "al_btn_reto": "Reto: ¿quién gana?",
+      "al_t_array": "Array",
+      "al_t_lista": "Lista enlazada",
+      "al_pasos": "{c} {c|paso|pasos}",
+      "al_cabeza_rotulo": "cabeza",
+      "al_m_a_ult": "Array · última operación",
+      "al_m_l_ult": "Lista · última operación",
+      "al_m_a_tot": "Array · en total",
+      "al_m_l_tot": "Lista · en total",
+      "al_op_array": "Array",
+      "al_op_lista": "Lista",
+      "al_op_igual": "Igual",
+      "al_quien_gana": "¿Quién paga menos?",
+      "al_aria_insertar_a": "Posición {k} del array. Pulsa para insertar un valor ahí",
+      "al_aria_borrar_a": "Posición {k} del array. Pulsa para borrarla",
+      "al_aria_acceder_a": "Posición {k} del array. Pulsa para acceder a ella",
+      "al_aria_insertar_l": "Nodo {v}, posición {k} de la lista. Pulsa para insertar delante de él",
+      "al_aria_borrar_l": "Nodo {v}, posición {k} de la lista. Pulsa para borrarlo",
+      "al_aria_acceder_l": "Nodo {v}, posición {k} de la lista. Pulsa para acceder a él",
+      "al_aria_nodo": "Nodo {v}",
+      "al_aria_op": "{o}",
+      "al_verbo_insertar": "insertar en",
+      "al_verbo_borrar": "borrar",
+      "al_verbo_acceder": "acceder a",
+      "al_gana_a": "Paga menos el array.",
+      "al_gana_l": "Paga menos la lista.",
+      "al_gana_e": "Pagan lo mismo.",
+      "al_intro": "Un array de {cap} celdas y una lista enlazada con los mismos {n} valores. Elige una operación y **toca una posición** en cualquiera de las dos: cada una cuenta los pasos que le cuesta.",
+      "al_modo_insertar": "Ahora tocar una posición **inserta** un valor nuevo ahí. Tocar la primera celda libre del array lo añade al final.",
+      "al_modo_borrar": "Ahora tocar una posición **borra** su valor.",
+      "al_modo_acceder": "Ahora tocar una posición **accede** a su valor, sin cambiar nada.",
+      "al_lleno": "La demostración llega a {max} elementos: no caben más. Borra alguno o reinicia.",
+      "al_vacio": "No hay elementos sobre los que operar.",
+      "al_crece": "El array está lleno: reserva una zona del **doble** de tamaño y copia sus {n} {n|elemento|elementos}, uno a uno ({n} {n|paso|pasos}).",
+      "al_desplaza": "Para hacer hueco en la posición {pos}, el array **desplaza {k} {k|elemento|elementos}** una celda a la derecha, empezando por el último.",
+      "al_sin_desplaza": "Se inserta al final: el array no tiene que desplazar nada.",
+      "al_recorre": "La lista no puede saltar: **recorre {pos} {pos|nodo|nodos}** desde la cabeza hasta el anterior a la posición {pos}.",
+      "al_cabeza": "Se inserta al principio: la lista no recorre ningún nodo.",
+      "al_enlaza": "La lista crea el nodo **{v}** en un sitio libre y **cambia 2 punteros**; no mueve ningún otro nodo. Array: {ca} {ca|paso|pasos}. Lista: {cl} {cl|paso|pasos}.",
+      "al_borra": "El array borra la posición {pos} y **desplaza {k} {k|elemento|elementos}** una celda a la izquierda para cerrar el hueco.",
+      "al_cabeza_borra": "Se borra el primero: la lista no recorre ningún nodo.",
+      "al_desenlaza": "La lista saca el nodo **{v}** cambiando **un puntero**: el anterior apunta al siguiente. Array: {ca} {ca|paso|pasos}. Lista: {cl} {cl|paso|pasos}.",
+      "al_acceso_ar": "El array **salta directamente** a la posición {pos}: una cuenta y listo, 1 paso.",
+      "al_acceso_li_inicio": "La lista no tiene fórmula que lleve a la posición {pos}: parte de la cabeza y avanza nodo a nodo.",
+      "al_acceso_li": "La lista recorre **{c} {c|nodo|nodos}** hasta la posición {pos}. Array: {ca} {ca|paso|pasos}. Lista: {cl} {cl|paso|pasos}.",
+      "al_reto_on": "Modo **reto**: antes de cada operación tendrás que decir quién paga menos pasos.",
+      "al_reto_off": "Modo reto desactivado.",
+      "al_reto_pregunta": "**Reto:** vas a {op} la posición {pos}. ¿Quién paga menos pasos: el array, la lista o lo mismo? Elige.",
+      "al_reto_ok": "**¡Eso es!** {r}",
+      "al_reto_fallo": "**No.** {r}"
+    }
+  }
+}

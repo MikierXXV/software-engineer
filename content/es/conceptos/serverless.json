@@ -1,0 +1,184 @@
+{
+  "id": "serverless",
+  "familia_id": "cloud-devops",
+  "orden": 4,
+  "simbolo": "Fn",
+  "titulo": "Serverless: funciones bajo demanda",
+  "sinonimos": [
+    "serverless",
+    "sin servidor",
+    "funciones como servicio",
+    "FaaS",
+    "Lambda",
+    "API Gateway",
+    "arranque en frío",
+    "cold start",
+    "Step Functions",
+    "Fargate"
+  ],
+  "resumen": "Serverless es delegar en el proveedor la gestión de los servidores: se entrega código en forma de funciones que se ejecutan cuando un evento las dispara, y se paga por uso. Es una forma de desplegar, no una arquitectura, y tiene contrapartidas como el arranque en frío y un coste que puede crecer mucho con tráfico constante o con servicios que cobran por cada paso. Encaja con tareas breves y de picos irregulares.",
+  "idea": "Serverless no es «sin servidores», sino no gestionarlos: entregas funciones que dispara un evento y pagas por uso, algo que compensa con tráfico irregular.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Taxi frente a coche propio",
+        "texto": "Con coche propio pagas seguro, aparcamiento y mantenimiento aunque lo dejes parado. En un taxi pagas el trayecto: ideal si te mueves de vez en cuando, y caro si lo usas todo el día.",
+        "icono": "camion"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "No los gestionas tú",
+      "texto": "Hay servidores, pero no sistema operativo, parches ni dimensionado a tu cargo. Entregas una función, un manejador que recibe un evento y devuelve una respuesta, y el proveedor decide dónde y cuándo ejecutarla."
+    },
+    {
+      "titulo": "Un disparador la activa",
+      "texto": "La función no sabe quién la llama. La activa un disparador: una petición HTTP, un fichero que llega a un almacén, una tarea programada, un mensaje en una cola o un cambio en una base de datos."
+    },
+    {
+      "titulo": "Una puerta de entrada",
+      "texto": "Para el caso web, delante va un proxy inverso: declaras verbos y rutas, y cada una apunta a una función, a un servidor tradicional o a otro servicio. El navegador conoce una sola dirección."
+    },
+    {
+      "titulo": "Cada función, su escala y su coste",
+      "texto": "Si un punto de entrada recibe miles de avisos por minuto y otro genera un informe diario, como funciones distintas crecen y se facturan por separado en lugar de competir por los mismos recursos."
+    },
+    {
+      "titulo": "Se paga por uso",
+      "texto": "No por servidor encendido. Con picos fuertes y huecos largos compensa; con tráfico constante y alto, un servidor siempre encendido suele salir más barato."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Servidor siempre encendido frente a funciones",
+    "intro": "Compáralos en la máquina con «Cómo se despliega»: el cliente solo hace peticiones a mediodía.",
+    "columnas": [
+      "Servidor siempre encendido",
+      "Funciones"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué pagas",
+        "valores": [
+          "Las 24 horas, aunque casi nadie lo use",
+          "Cada ejecución: de noche, sin peticiones, el coste es cero"
+        ]
+      },
+      {
+        "criterio": "Tráfico constante y alto",
+        "valores": [
+          "Suele salir más barato",
+          "Puede acabar costando más"
+        ]
+      },
+      {
+        "criterio": "Primera llamada tras inactividad",
+        "valores": [
+          "El servidor ya está en marcha",
+          "Más lenta: hay que preparar el entorno (arranque en frío). Los proveedores lo han ido mitigando"
+        ]
+      },
+      {
+        "criterio": "Encaja con",
+        "valores": [
+          "Procesos largos y datos pesados, en un contenedor continuo",
+          "Tareas cortas, de poca CPU y poco estado compartido"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Fijarte en el precio por ejecución y no en cómo cobra cada servicio",
+    "texto": "Un servicio de orquestación de flujos que modela los pasos como una máquina de estados cobra por transición: una carga grande con muchos pasos por tarea **dispara la factura sin avisar**. Antes de adoptar un servicio gestionado averigua si cobra por llamada, por transición o por hora, y estima el volumen futuro."
+  },
+  "cuando": {
+    "si": [
+      "Tareas **cortas**, de poca CPU y poco estado compartido.",
+      "Tráfico con **picos fuertes y huecos largos**: pagar solo por uso compensa.",
+      "Piezas que necesitan **escalar y facturarse por separado**."
+    ],
+    "no": [
+      "Tráfico **constante y alto**: un servidor siempre encendido suele salir más barato.",
+      "Procesos largos con datos pesados: encaja mejor un contenedor continuo.",
+      "Cuando no puedes tolerar el **arranque en frío** de la primera llamada."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Arquitectura y despliegue son decisiones distintas",
+      "texto": "La arquitectura dice cómo se organiza el código; el despliegue, dónde corre. Un monolito puede publicarse como una sola función, y unos microservicios pueden ir en contenedores sobre un servidor propio. Serverless no equivale a microservicios."
+    },
+    {
+      "titulo": "¿Una función por endpoint?",
+      "texto": "Es una recomendación habitual, no una obligación: hay equipos que prefieren una sola función con enrutado interno por sencillez y para reducir el arranque en frío. En proyectos reales las rutas se escriben como infraestructura en código."
+    },
+    {
+      "titulo": "El caso de Prime Video",
+      "texto": "«Serverless es siempre más caro» es una generalización: depende del volumen y del patrón de uso. En 2023, Prime Video contó que había pasado un servicio de funciones orquestadas a un único proceso en contenedores, sobre todo por coste y por límites de escala. Lo valioso es entender el porqué, no copiar la arquitectura ajena."
+    }
+  ],
+  "puntos_clave": [
+    "Serverless: el código sigue corriendo en servidores, pero no los gestionas tú",
+    "Una función es una pieza de lógica con su propia escala y su propio coste",
+    "El disparador está separado de la función y puede ser de muchos tipos",
+    "Una puerta de entrada HTTP enruta verbos y rutas hacia funciones u otros destinos",
+    "Arquitectura y despliegue son decisiones distintas: serverless no equivale a microservicios",
+    "Hay que mirar el arranque en frío y el modelo de cobro antes de decidir"
+  ],
+  "matices": [
+    "La rebaja de en torno al 90 % en el caso de Prime Video es la cifra que dio la propia empresa, para un servicio con una carga muy intensa y continua: no se traslada a cualquier proyecto.",
+    "El precio por transición del servicio de flujos (unos 2,5 céntimos de dólar por cada mil en los flujos estándar) es el de la fecha del vídeo y puede haber cambiado.",
+    "Que una función escale más rápido que cualquier otro servicio depende de los límites de concurrencia y de la configuración."
+  ],
+  "video": {
+    "id": "aU_g_cOia1E",
+    "titulo": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+    "inicio": "1:56:05",
+    "segundos": 6965,
+    "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=6965s",
+    "que_cuenta": "Define serverless, enseña funciones reales de la app de ejemplo, compara una función por endpoint con un servidor único y conecta rutas con disparadores.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Día 1"
+      },
+      {
+        "inicio": 5961,
+        "titulo": "Día 2"
+      },
+      {
+        "inicio": 11083,
+        "titulo": "Día 3"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "q3YQy1lJutw",
+      "titulo": "Cada Patrón de Arquitectura Explicado en 18 Minutos"
+    },
+    {
+      "id": "FhQfG-Q4wL4",
+      "titulo": "Yo no entendía AWS hasta ver esto"
+    },
+    {
+      "id": "RPEM2Kx5-JE",
+      "titulo": "¿Amazon deja los MICROSERVICIOS?"
+    }
+  ],
+  "relacionados": [
+    "contenedores-docker",
+    "monolito-y-microservicios",
+    "colas-y-eventos",
+    "nube-regiones-y-responsabilidad-compartida",
+    "escalado-horizontal-y-balanceo"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un gráfico de carga a lo largo del día con dos endpoints, uno constante y otro con un único pico, que compara un servidor compartido con dos funciones separadas y muestra el coste de cada opción. Junto a él, una matriz de dos ejes (monolito o microservicios; servidor o funciones) con ejemplos en cada casilla.",
+    "interaccion": "El usuario cambia el patrón de tráfico (constante, con picos, casi nulo) y ve cómo se mueve el coste de servidor frente al de funciones hasta cruzarse; coloca un proyecto en la matriz y comprueba que arquitectura y despliegue se eligen por separado."
+  }
+}

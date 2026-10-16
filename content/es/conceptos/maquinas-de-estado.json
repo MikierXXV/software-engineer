@@ -1,0 +1,143 @@
+{
+  "id": "maquinas-de-estado",
+  "familia_id": "diseno-software",
+  "orden": 10,
+  "simbolo": "FSM",
+  "titulo": "Máquinas de estado y patrón State",
+  "sinonimos": [
+    "máquina de estados",
+    "state machine",
+    "patrón State",
+    "state pattern",
+    "transiciones",
+    "estados imposibles",
+    "typestate",
+    "autómata finito",
+    "XState",
+    "Step Functions"
+  ],
+  "resumen": "Una máquina de estados describe un sistema con estados posibles y transiciones permitidas entre ellos, de modo que lo imposible no se pueda expresar. Se implementa con el patrón State (una clase por estado), con estados como tipos que se comprueban al compilar, o como flujo de agentes donde cada estado ejecuta un modelo.",
+  "idea": "Modela un sistema con sus estados posibles y sus transiciones permitidas, para que lo imposible no se pueda ni expresar.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "El pedido de una tienda",
+        "texto": "Recorre pendiente, pagado, enviado y entregado, y **no se puede enviar sin pagar** porque esa transición no existe.",
+        "icono": "camion"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Sin máquina: condicionales",
+      "texto": "Las funciones se llenan de condicionales que consultan el estado antes de actuar; se multiplican con acciones y estados hasta que se cuela una transición imposible."
+    },
+    {
+      "titulo": "Un grafo de estados",
+      "texto": "Los nodos son estados y las aristas son las acciones, o eventos, que permiten pasar de uno a otro. Una publicación puede estar en borrador, privada o pública."
+    },
+    {
+      "titulo": "Lo imposible no existe",
+      "texto": "Lo que no tiene flecha no está permitido: el pedido no se puede enviar sin pagar."
+    },
+    {
+      "titulo": "State: una clase por estado",
+      "texto": "El objeto principal delega en la clase del estado actual lo que depende del estado, y cada estado conoce a cuáles puede transitar."
+    },
+    {
+      "titulo": "Estados como tipos",
+      "texto": "Un tipo por estado: el socket desconectado solo ofrece conectar, que devuelve uno conectado, y emitir sin conectar deja de poderse escribir."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Tres formas de modelar el mismo socket",
+    "lenguaje": "ts",
+    "intro": "Una conexión por websocket con conectar y emitir. Primero el problema, y después las dos formas de resolverlo.",
+    "variantes": [
+      {
+        "etiqueta": "Comprobar al ejecutar",
+        "codigo": "class Socket {\n  private conectado = false\n\n  conectar(): void { this.conectado = true }\n\n  emitir(mensaje: string): void {\n    if (!this.conectado) throw new Error(\"no está conectado\")   // el fallo solo sale al ejecutar\n    console.log(mensaje)\n  }\n}",
+        "nota": "Un fallo que **solo se descubre al ejecutar** y exige pruebas."
+      },
+      {
+        "etiqueta": "Patrón State",
+        "codigo": "interface Estado {\n  publicar(p: Publicacion): void\n}\n\nclass Borrador implements Estado {\n  publicar(p: Publicacion): void { p.estado = new Publico() }   // sabe a qué estado puede pasar\n}\n\nclass Publico implements Estado {\n  publicar(_p: Publicacion): void { throw new Error(\"ya está pública\") }\n}\n\nclass Publicacion {\n  estado: Estado = new Borrador()\n  publicar(): void { this.estado.publicar(this) }   // delega en el estado actual\n}",
+        "nota": "Una clase por estado: más **claridad** y control de las transiciones, a costa de más clases. El estado sigue siendo un campo que se consulta al ejecutar."
+      },
+      {
+        "etiqueta": "Estados como tipos",
+        "codigo": "class SocketConectado {\n  private constructor() {}\n  static desde(_origen: SocketDesconectado): SocketConectado { return new SocketConectado() }\n  emitir(mensaje: string): void { console.log(mensaje) }\n  desconectar(): SocketDesconectado { return new SocketDesconectado() }\n}\n\nclass SocketDesconectado {\n  conectar(): SocketConectado { return SocketConectado.desde(this) }\n}\n\nconst socket = new SocketDesconectado()\n// socket.emitir(\"hola\")            // no compila: el desconectado no tiene emitir\nsocket.conectar().emitir(\"hola\")   // la única forma de emitir es conectar antes",
+        "nota": "Emitir sin conectar **deja de poderse escribir**: desaparecen el manejo de ese error y sus pruebas."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: las líneas son de este sitio, no del vídeo. Siguen los ejemplos que describe la fuente (el patrón State y el socket por estados); el socket va simplificado a propósito, sin estados de error ni reconexión."
+  },
+  "error_tipico": {
+    "titulo": "Dejar el error para la ejecución",
+    "texto": "Con un único objeto y un campo de estado, un uso inválido solo se descubre al ejecutar y exige pruebas. Pruébalo en la máquina: en «Cuándo se detecta el error», pasa de «En ejecución» a «Al compilar (tipos)»."
+  },
+  "cuando": {
+    "si": [
+      "Los estados son **varios y complejos**: el patrón State rinde.",
+      "Quieres que una operación inválida **ni se pueda escribir**: estados como tipos.",
+      "Un flujo tiene un **orden** que importa: pedidos, publicaciones, conexiones."
+    ],
+    "no": [
+      "Una máquina **pequeña**: un enumerado con un par de condiciones puede ser más legible.",
+      "Estados como tipos con muchos estados: crean **más objetos** y crecen con cada estado."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "También orquesta la IA",
+      "texto": "Una orquestación en grafo es una máquina de estados en la que cada nodo ejecuta un modelo en lugar de código tradicional: la estructura impone el orden, evita estados imposibles, gestiona errores y reintentos y deja al modelo la parte creativa de cada paso."
+    },
+    {
+      "titulo": "Una técnica veterana",
+      "texto": "Muchas interfaces robustas se modelan así y los servicios de la nube ofrecen productos para definir flujos de este tipo. Conviene estudiar el modelo base y no la etiqueta del momento."
+    }
+  ],
+  "puntos_clave": [
+    "Estados, transiciones y eventos que las disparan; lo no permitido no existe",
+    "Patrón State: una clase por estado y el objeto delega en la actual, en vez de cascadas de if",
+    "Estados como tipos: las operaciones inválidas ni se pueden escribir y se detectan al compilar",
+    "Cuesta más clases u objetos y rinde más cuanto más complejas son las transiciones",
+    "Con IA, un flujo de agentes en grafo es una máquina de estados en la que cada estado ejecuta un modelo"
+  ],
+  "matices": [
+    "Para máquinas pequeñas un enumerado con unas condiciones puede ser más legible; el vídeo apenas discute ese umbral.",
+    "Los tipos de TypeScript no impiden reutilizar una referencia vieja: tras `desconectar()`, el objeto conectado de antes sigue teniendo `emitir`. Lenguajes con propiedad de los valores, como Rust, sí pueden prohibirlo al compilar.",
+    "La crítica a State es específica de usarlo para detectar errores con el sistema de tipos; el patrón sigue siendo válido para otros fines."
+  ],
+  "video": {
+    "id": "xtaqMX0OvH0",
+    "titulo": "Ya usas estos 5 Patrones de Diseño (aunque no sepas cómo se llaman)",
+    "inicio": "06:15",
+    "segundos": 375,
+    "url": "https://www.youtube.com/watch?v=xtaqMX0OvH0&t=375s",
+    "que_cuenta": "Resuelve con el patrón el caso de una publicación con estados borrador, privado y público y lo vincula con las máquinas de estados."
+  },
+  "tambien_en": [
+    {
+      "id": "2myd3cgqe2k",
+      "titulo": "¿Qué es esto del Graph Engineering?"
+    },
+    {
+      "id": "K--Lmy8qUCQ",
+      "titulo": "Si usas TYPESCRIPT, DEBERÍAS tener MENOS TESTS"
+    }
+  ],
+  "relacionados": [
+    "tipado-estatico-y-dinamico",
+    "strategy",
+    "patrones-agenticos",
+    "patrones-de-diseno"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un diagrama de estados de un pedido (pendiente, pagado, enviado, entregado) con flechas permitidas y un marcador del estado actual; un grafo de dos nodos, desconectado y conectado, donde solo el conectado muestra el botón emitir, y una variante con agentes que ejecutan cada nodo.",
+    "interaccion": "El usuario dispara acciones sobre el pedido y comprueba que las no permitidas se rechazan; alterna entre estado interno consultado en ejecución y estados como tipos para ver cuándo se detecta el error."
+  }
+}

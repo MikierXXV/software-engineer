@@ -1,0 +1,273 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Una misma tarea —sumar los precios de un pedido, 3, 5 y 2— resuelta de tres maneras: imperativa, con un acumulador que cambia paso a paso; declarativa, describiendo el resultado que se quiere y dejando que el motor decida cómo; y lógica, con hechos y una regla sobre los que se hace una consulta.",
+    "resolucion": "Los paradigmas no cambian el problema, cambian cómo se piensa: como órdenes que cambian estado, como una descripción del resultado que se quiere, o como hechos y reglas sobre los que se pregunta.",
+    "controles": [
+      {
+        "id": "paradigma",
+        "etiqueta": "Paradigma",
+        "opciones": [
+          {
+            "id": "imp",
+            "etiqueta": "Imperativo"
+          },
+          {
+            "id": "dec",
+            "etiqueta": "Declarativo",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "codigo",
+                  "etiqueta": "Declarativo",
+                  "lineas": [
+                    "SELECT SUM(precio)",
+                    "FROM pedidos;"
+                  ]
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Se describe qué se quiere, no cómo conseguirlo: la suma de los precios del pedido. No hay bucle ni acumulador.",
+                  "activos": [
+                    "codigo"
+                  ],
+                  "resalta": {
+                    "codigo": [
+                      0,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "texto": "El motor decide cómo: por dónde recorrer, con qué índices, en qué orden. Tú no lo escribes.",
+                  "mensajes": [
+                    {
+                      "de": "tarea",
+                      "a": "codigo"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El motor devuelve 10.",
+                  "mensajes": [
+                    {
+                      "de": "codigo",
+                      "a": "resultado"
+                    }
+                  ],
+                  "sub": {
+                    "resultado": "10"
+                  },
+                  "estados": {
+                    "resultado": "ok"
+                  }
+                },
+                {
+                  "texto": "Se separa la intención de la ejecución: el motor puede optimizar mejor que a mano, aunque a veces hay que entender lo de debajo si la consulta es lenta.",
+                  "activos": [
+                    "codigo"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "log",
+            "etiqueta": "Lógico",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "codigo",
+                  "etiqueta": "Lógico",
+                  "lineas": [
+                    "precio(3).",
+                    "precio(5).",
+                    "precio(2).",
+                    "total(T) :-",
+                    "  findall(P, precio(P), L),",
+                    "  sum_list(L, T).",
+                    "?- total(T)."
+                  ]
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Se declaran hechos: lo que es verdad, sin decir qué hacer con ello. Aquí, tres precios: 3, 5 y 2.",
+                  "activos": [
+                    "codigo"
+                  ],
+                  "resalta": {
+                    "codigo": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                {
+                  "texto": "Una regla dice cuándo hay total: T es la suma de todos los precios que sean un hecho.",
+                  "activos": [
+                    "codigo"
+                  ],
+                  "resalta": {
+                    "codigo": [
+                      3,
+                      4,
+                      5
+                    ]
+                  }
+                },
+                {
+                  "texto": "Ahora se pregunta: «¿cuánto vale T para que total(T) sea cierto?».",
+                  "mensajes": [
+                    {
+                      "de": "tarea",
+                      "a": "codigo",
+                      "etiqueta": "consulta"
+                    }
+                  ],
+                  "resalta": {
+                    "codigo": [
+                      6
+                    ]
+                  }
+                },
+                {
+                  "texto": "El motor busca la respuesta por su cuenta: reúne 3, 5 y 2 y contesta T = 10. Si no hubiera solución, contestaría que no.",
+                  "mensajes": [
+                    {
+                      "de": "codigo",
+                      "a": "resultado"
+                    }
+                  ],
+                  "sub": {
+                    "resultado": "T = 10"
+                  },
+                  "estados": {
+                    "resultado": "ok"
+                  }
+                },
+                {
+                  "texto": "Nadie escribió el orden de la búsqueda: la lógica (hechos y reglas) queda separada del mecanismo que busca soluciones.",
+                  "activos": [
+                    "codigo"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "tarea",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Pedido",
+        "sub": "precios 3, 5, 2",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "codigo",
+        "tipo": "codigo",
+        "x": 56,
+        "y": 50,
+        "etiqueta": "Imperativo",
+        "lineas": [
+          "total = 0",
+          "para cada precio:",
+          "  total = total + precio"
+        ],
+        "rol": "acento",
+        "movil": [
+          50,
+          48
+        ]
+      },
+      {
+        "id": "resultado",
+        "x": 91,
+        "y": 50,
+        "etiqueta": "Total",
+        "sub": "?",
+        "movil": [
+          50,
+          90
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "tarea",
+        "a": "codigo"
+      },
+      {
+        "de": "codigo",
+        "a": "resultado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Se describe cómo hacerlo, orden a orden. Primero se prepara un acumulador en cero.",
+        "activos": [
+          "codigo"
+        ],
+        "resalta": {
+          "codigo": [
+            0
+          ]
+        },
+        "sub": {
+          "resultado": "total = 0"
+        }
+      },
+      {
+        "texto": "Se recorre cada precio y se suma al acumulador: 0 → 3.",
+        "mensajes": [
+          {
+            "de": "tarea",
+            "a": "codigo"
+          }
+        ],
+        "resalta": {
+          "codigo": [
+            1,
+            2
+          ]
+        },
+        "sub": {
+          "resultado": "total = 3"
+        }
+      },
+      {
+        "texto": "Siguen el 5 y el 2: 3 → 8 → 10. La variable total cambia en cada vuelta.",
+        "resalta": {
+          "codigo": [
+            2
+          ]
+        },
+        "sub": {
+          "resultado": "total = 10"
+        }
+      },
+      {
+        "texto": "Al terminar, total vale 10. El programa es una secuencia de pasos que modifican estado.",
+        "mensajes": [
+          {
+            "de": "codigo",
+            "a": "resultado"
+          }
+        ],
+        "estados": {
+          "resultado": "ok"
+        }
+      }
+    ]
+  }
+}

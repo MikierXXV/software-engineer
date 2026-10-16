@@ -1,0 +1,98 @@
+{
+  "video": {
+    "id": "HoT3y-L2t20",
+    "titulo": "Resuelvo un EJERCICIO REAL de ENTREVISTA TÉCNICA para posición de Ingeniero de Software",
+    "url": "https://www.youtube.com/watch?v=HoT3y-L2t20",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "conteo-cuadratico",
+      "titulo": "Contar palabras por fuerza bruta: coste cuadrático",
+      "resumen": "Contar cuántas veces aparece cada palabra recorriendo el texto entero por cada palabra da un algoritmo de coste proporcional a n². Funciona con textos pequeños, pero se vuelve inviable al crecer.",
+      "desarrollo": "El enunciado: dado un texto, devolver cuántas veces aparece cada palabra, tratando igual mayúsculas y minúsculas e ignorando la puntuación. La solución más inmediata es trocear el texto en palabras y, para cada una, recorrer el resto contando coincidencias.\n\nEsto implica un bucle dentro de otro. Para n palabras, la primera se compara con las n−1 restantes, la segunda con n−2, y así hasta el final; la suma ronda n²/2 comparaciones. Con diez palabras son unas cincuenta comparaciones, con cien palabras unas cinco mil y con un millón de palabras serían cientos de miles de millones de operaciones.\n\nA eso se le llama coste cuadrático: al multiplicar por diez el tamaño de los datos, el tiempo se multiplica por cien. Detectar a tiempo que un algoritmo es cuadrático, mirando cuántos bucles se anidan, es parte esencial de la habilidad de análisis que se espera en una entrevista.",
+      "puntos_clave": [
+        "Un bucle dentro de otro implica coste cuadrático",
+        "n palabras requieren del orden de n²/2 comparaciones",
+        "Multiplicar los datos por 10 multiplica el tiempo por 100",
+        "Sirve para textos pequeños pero no escala",
+        "Saber ver el coste de un algoritmo es una habilidad básica"
+      ],
+      "cita_video": {
+        "inicio": "02:15",
+        "url": "https://www.youtube.com/watch?v=HoT3y-L2t20&t=135s",
+        "que_cuenta": "Presenta la solución directa con doble recorrido y calcula cuántas iteraciones requiere para mostrar que se degrada con el tamaño."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Una gráfica del número de operaciones frente al número de palabras, con la curva cuadrática y la lineal superpuestas.",
+        "interaccion": "El usuario desliza el número de palabras y ve el contador de iteraciones de ambos enfoques crecer de forma muy distinta.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "conteo-con-diccionario-hash",
+        "normalizacion-de-texto"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "conteo-con-diccionario-hash",
+      "titulo": "Contar frecuencias con un diccionario (tabla de hash)",
+      "resumen": "Guardar el contador de cada palabra en un diccionario evita buscarla recorriendo el texto: se consulta en tiempo constante y el total queda lineal.",
+      "desarrollo": "Lo que hacía lento al primer enfoque era buscar. Para cada palabra había que explorar el resto. Pero buscar por clave es precisamente lo que hacen bien las tablas de hash, con coste constante en promedio. La idea es crear un diccionario cuya clave sea la palabra y cuyo valor sea cuántas veces se ha visto.\n\nSe recorre la lista de palabras una sola vez. Para cada una se comprueba si ya está en el diccionario: si es así, se incrementa su contador; si no, se crea con valor 1. Al terminar, el diccionario contiene directamente el resultado pedido.\n\nHay un solo bucle, así que con cien palabras se hacen cien pasos y no cinco mil. El mensaje de fondo es que muchas pruebas de entrevistas no piden ingenio extraño sino reconocer qué estructura de datos encaja: cuando el problema es «buscar rápido», piensa en un hash. En el lenguaje del ejemplo se declara además el tipo del diccionario, con claves de texto y valores numéricos.",
+      "puntos_clave": [
+        "Clave = palabra, valor = número de apariciones",
+        "Si existe, se incrementa; si no, se inserta con 1",
+        "Un solo bucle: coste lineal",
+        "Las tablas de hash buscan en tiempo constante de media",
+        "Reconocer la estructura de datos adecuada es lo importante"
+      ],
+      "cita_video": {
+        "inicio": "04:41",
+        "url": "https://www.youtube.com/watch?v=HoT3y-L2t20&t=281s",
+        "que_cuenta": "Identifica que el problema es de búsqueda y lo resuelve con un diccionario de frecuencias que sustituye el doble recorrido."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un texto que se recorre palabra a palabra con un diccionario al lado cuyos contadores se incrementan al leer cada una.",
+        "interaccion": "El usuario escribe un texto y avanza paso a paso; ve cómo se crean las entradas y se suman los contadores, con el número de pasos frente al método cuadrático.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "conteo-cuadratico",
+        "normalizacion-de-texto"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "normalizacion-de-texto",
+      "titulo": "Normalizar texto: minúsculas y expresiones regulares",
+      "resumen": "Antes de comparar palabras hay que dejarlas en una forma común: pasar a minúsculas y quitar signos de puntuación. Se puede hacer encadenando reemplazos o con una sola expresión regular.",
+      "desarrollo": "Para que «Hola» y «hola,» cuenten como la misma palabra, hay que transformar cada una a una forma canónica antes de usarla como clave. Aquí la normalización consiste en pasar a minúsculas y eliminar comas, puntos y signos de exclamación.\n\nLa versión sencilla encadena varios reemplazos, uno por cada carácter a quitar. Funciona y es fácil de leer, pero se puede simplificar con una expresión regular, un patrón que describe un conjunto de textos. Con una sola que diga «coma, punto o exclamación» y la bandera global, que obliga a reemplazar todas las coincidencias y no solo la primera, se limpia el texto en una operación.\n\nEs un paso que se olvida con facilidad y que condiciona el resultado: sin normalizar, el programa contaría como distintas las versiones de una misma palabra. En un caso real habría que decidir qué otros caracteres limpiar, como paréntesis, comillas o acentos según el idioma.",
+      "puntos_clave": [
+        "Hay que pasar las palabras a una forma canónica antes de compararlas",
+        "Minúsculas y eliminación de puntuación son lo mínimo",
+        "Se pueden encadenar reemplazos simples",
+        "Una expresión regular con bandera global lo hace de una vez",
+        "Qué limpiar depende del problema y del idioma"
+      ],
+      "cita_video": {
+        "inicio": "06:13",
+        "url": "https://www.youtube.com/watch?v=HoT3y-L2t20&t=373s",
+        "que_cuenta": "Explica por qué hay que normalizar las palabras y muestra cómo reducir los reemplazos encadenados a una expresión regular."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una frase con palabras que pasan por una tubería de normalización y salen en minúsculas y sin puntuación.",
+        "interaccion": "El usuario activa o desactiva cada paso (minúsculas, quitar comas, quitar puntos) y ve cómo cambia el recuento final.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "conteo-con-diccionario-hash",
+        "conteo-cuadratico"
+      ],
+      "avisos_rigor": []
+    }
+  ]
+}

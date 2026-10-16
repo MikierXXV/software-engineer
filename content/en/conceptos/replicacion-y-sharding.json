@@ -1,0 +1,159 @@
+{
+  "id": "replicacion-y-sharding",
+  "familia_id": "bases-de-datos",
+  "orden": 6,
+  "simbolo": "Rep",
+  "titulo": "Read replicas and sharding",
+  "sinonimos": [
+    "read replicas",
+    "réplicas de lectura",
+    "replication",
+    "replicación",
+    "sharding",
+    "partitioning",
+    "particionado",
+    "vertical scaling",
+    "escalado vertical",
+    "horizontal scaling",
+    "escalado horizontal",
+    "replication lag",
+    "retraso de replicación",
+    "primary node",
+    "nodo principal"
+  ],
+  "resumen": "When a database falls short there are two paths: give one machine more resources or spread the work among several. Read replicas copy the data to serve queries without getting in the way of writes, and sharding spreads the data itself among servers by means of a rule.",
+  "video": {
+    "id": "xz1fJ7M2g-o",
+    "titulo": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos",
+    "inicio": "08:44",
+    "segundos": 524,
+    "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=524s",
+    "que_cuenta": "Explains what happens as data grows and contrasts vertical and horizontal scaling, with the example of sharding by region."
+  },
+  "tambien_en": [
+    {
+      "id": "dbLQ_0Ivg4U",
+      "titulo": "El Diseño de Sistemas era Difícil hasta que Aprendí Esto"
+    }
+  ],
+  "relacionados": [
+    "teorema-cap",
+    "cqrs",
+    "escalado-horizontal-y-balanceo",
+    "diseno-de-sistemas",
+    "modelado-por-patrones-de-acceso"
+  ],
+  "idea": "When a database no longer fits on one server, you spread reads with replicas or data with sharding; neither is free.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "A library with branches",
+        "texto": "A library can keep **copies of the same book** at several branches to serve more readers (replicas), or **split its holdings**: fiction in one building, science in another (sharding). Copies take time to catch up; and if the split is uneven, one building gets overloaded.",
+        "icono": "red"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "When the table grows",
+      "texto": "From a thousand to a billion records, reads slow down and limits appear that weren't noticeable before."
+    },
+    {
+      "titulo": "Vertical or horizontal",
+      "texto": "Vertical: more processor and memory for the server. It is simple and usually the path of relational databases, but it has a ceiling. Horizontal: more servers with the information spread out."
+    },
+    {
+      "titulo": "Separating reads and writes",
+      "texto": "A **primary** node receives all writes; one or more **replicas** copy its changes and answer queries only. What modifies goes to the primary; what only reads is spread across replicas."
+    },
+    {
+      "titulo": "The copy's lag",
+      "texto": "The copy isn't instant: a replica can lag behind —usually milliseconds, sometimes seconds—, and whoever saves something and reads it right away might not see it yet. In most cases it is tolerable, but you have to count on it."
+    },
+    {
+      "titulo": "Sharding",
+      "texto": "A **rule** decides which server each piece of data goes to, for example separating users by region, or hashing their identifier, which spreads them more evenly. What matters is that it spreads the load in a balanced way."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Read replicas and sharding",
+    "columnas": [
+      "Replicas",
+      "Sharding"
+    ],
+    "filas": [
+      {
+        "criterio": "How it spreads",
+        "valores": [
+          "A primary receives writes; replicas copy and answer queries",
+          "A rule assigns each piece of data to a server"
+        ]
+      },
+      {
+        "criterio": "What it avoids",
+        "valores": [
+          "Reads and writes competing for locks and resources",
+          "A single server holding all the information"
+        ]
+      },
+      {
+        "criterio": "Its price",
+        "valores": [
+          "The lag: a replica can fall somewhat behind",
+          "If the rule is uneven, one server suffers while the others rest"
+        ]
+      },
+      {
+        "criterio": "Example",
+        "valores": [
+          "What modifies goes to the primary; what reads, to replicas",
+          "Users separated by region"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Assuming the replica is up to date",
+    "texto": "Whoever saves a piece of data and reads it right away from a replica **might not see it yet**. Count on the lag when deciding which reads can go to replicas. Try it in the machine: “Technique” → “Replication”."
+  },
+  "cuando": {
+    "si": [
+      "Reads are slowing down and **competing with writes**.",
+      "A database grows beyond what one server can handle."
+    ],
+    "no": [
+      "An unbalanced split creates bottlenecks: a region with almost all the traffic overloads one server.",
+      "The chosen engine conditions which queries are possible and how the system can grow.",
+      "There are more complex variants, like several write nodes, that are not covered here."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Which engines offer it",
+      "texto": "SQL engines and MongoDB offer replication mechanisms, with differences between them."
+    },
+    {
+      "titulo": "Each family leans one way",
+      "texto": "Horizontal scaling is more natural in databases with a less rigid structure, like document or key-value ones; relational ones are harder to split. It's a tendency, not a rule."
+    }
+  ],
+  "puntos_clave": [
+    "Vertical: more resources for one machine; horizontal: more machines with the data spread out",
+    "Read replicas serve queries and all writes go to the primary node",
+    "Replication isn't instantaneous: a replica may lag behind",
+    "Sharding: a rule assigns each piece of data to a server, for example by region",
+    "An unbalanced split creates bottlenecks"
+  ],
+  "matices": [
+    "The video describes replicas and sharding in a basic way; there are more complex variants, like multiple write nodes, that it doesn't cover.",
+    "Splitting by hash balances the load, but a query that spans many users has to ask every server, and adding a server means moving data."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A primary node with copy arrows toward several replicas and read requests spread among them; beside it, servers as boxes that fill with records according to a distribution rule.",
+    "interaccion": "The user raises the read load and adds replicas, writes a piece of data and sees the delay until it reaches each copy; in sharding chooses the distribution rule and spots which server saturates."
+  }
+}

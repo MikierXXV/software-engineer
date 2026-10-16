@@ -1,0 +1,136 @@
+{
+  "video": {
+    "id": "kIbr5lN-2F8",
+    "titulo": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos",
+    "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "ai-gateway",
+      "titulo": "AI gateway: elegir el modelo según coste y regla de negocio",
+      "resumen": "Un gateway de IA es la pieza que se coloca entre la aplicación y los proveedores de modelos para decidir a qué modelo va cada petición, medir el gasto y poner límites, además de dar una única puerta de entrada.",
+      "desarrollo": "Llamar a un modelo es técnicamente llamar a una API, pero en un producto real esa llamada puede fallar, devolver algo inesperado o costar más de lo previsto. Los precios cambian, aparecen modelos más baratos y mejores, y uno que usabas puede de pronto encarecerse. Por eso conviene un punto central que gobierne todas las llamadas, en lugar de dispersar el código de cada proveedor por la aplicación.\n\nEse punto, el gateway, enruta cada petición al modelo adecuado. Resumir cuatro párrafos no necesita el modelo más potente y caro; una tarea de razonamiento complejo sí. También permite aplicar presupuestos por equipo o por modelo, atribuir el coste a quien lo genera y establecer qué modelos pueden usarse para qué acciones, como una regla de negocio más.\n\nAlrededor de la llamada hay que añadir lo que se exigiría a cualquier dependencia externa: reintentos, gestión de errores y monitorización. Una métrica útil es el tiempo hasta el primer token, que mide cuánto espera el usuario desde que pide algo hasta que ve la primera respuesta. Existen soluciones ya hechas, como LiteLLM u OpenRouter, que ofrecen una interfaz unificada para muchos modelos.",
+      "puntos_clave": [
+        "Centraliza las llamadas a modelos en un único punto",
+        "Enruta según coste y complejidad de la tarea",
+        "Permite presupuestos y atribución de gasto por equipo o modelo",
+        "Se complementa con reintentos, gestión de errores y monitorización",
+        "El tiempo hasta el primer token mide la latencia percibida"
+      ],
+      "cita_video": {
+        "inicio": "06:13",
+        "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8&t=373s",
+        "que_cuenta": "Explica por qué hacen falta monitorización y un gateway que elija modelo por coste, y menciona herramientas ya existentes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un embudo con peticiones de distinta dificultad que entran por un lado y salen hacia modelos baratos o caros, con un contador de gasto.",
+        "interaccion": "La persona mueve un deslizador de umbral de complejidad y un tope de presupuesto, y ve qué peticiones van a qué modelo y cómo cambia el gasto."
+      },
+      "relacionados": ["validacion-de-salidas-ia", "rag-embeddings", "prompt-injection"],
+      "avisos_rigor": ["Los precios y la oferta de modelos cambian muy rápido; cualquier ejemplo concreto de coste puede quedar desfasado."]
+    },
+    {
+      "id": "validacion-de-salidas-ia",
+      "titulo": "Validar la forma y el contenido de lo que responde la IA",
+      "resumen": "La salida de un modelo debe comprobarse en dos planos: que tenga la estructura esperada y que su contenido sea correcto. Lo primero se automatiza con esquemas; lo segundo exige guardarraíles y evaluación.",
+      "desarrollo": "Un modelo no determinista puede dar respuestas distintas al mismo prompt, y en un producto muchas veces se necesita un objeto estructurado, no un texto libre, por ejemplo para pasar datos a otro paso o lanzar una consulta. Para la forma sirven las bibliotecas de validación de esquemas, como Zod en TypeScript: se declara la estructura y devuelven si el objeto la cumple o qué campo falla. Ese mensaje de error se puede devolver al modelo para que se corrija.\n\nLa forma correcta no garantiza un contenido correcto. Si se pregunta por la capital de Francia y se responde con Barcelona, la cadena de texto es válida y la información falsa. Para esto se habla de guardarraíles, controles que intentan detectar respuestas inadecuadas, y de evaluaciones que comparan lo que devuelve el sistema con lo que se esperaba.\n\nComo en el software clásico se puede escribir una prueba que compruebe una iteración o un estado de base de datos, pero con IA hay un grado de subjetividad. Parte del trabajo de ingeniería es diseñar cómo decidir si la acción o el texto producido es lo que el usuario realmente pidió.",
+      "puntos_clave": [
+        "Validar la estructura con esquemas y devolver el error al modelo",
+        "Una respuesta bien formada puede ser falsa",
+        "Los guardarraíles filtran respuestas inadecuadas",
+        "Evaluar contenido es más subjetivo que probar código determinista",
+        "Hace falta definir cuándo una respuesta cuenta como buena"
+      ],
+      "cita_video": {
+        "inicio": "08:48",
+        "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8&t=528s",
+        "que_cuenta": "Distingue entre evaluar la forma con Zod y evaluar el contenido, con el ejemplo de la capital de Francia."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una cadena con dos filtros: primero el de estructura, que acepta o rechaza con un mensaje de error, y luego el de contenido, que marca respuestas correctas o falsas.",
+        "interaccion": "La persona elige respuestas de ejemplo (bien formada y correcta, bien formada y falsa, mal formada) y ve en cuál de los dos filtros se detienen."
+      },
+      "relacionados": ["ai-gateway", "rag-embeddings", "prompt-injection"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "rag-embeddings",
+      "titulo": "RAG: recuperar solo el contexto relevante con embeddings",
+      "resumen": "La generación aumentada con recuperación busca en una base de conocimiento los documentos que importan para cada pregunta y solo los carga en el contexto, a menudo comparando vectores numéricos llamados embeddings.",
+      "desarrollo": "Meter toda la documentación de una empresa en el contexto es inviable y caro. La idea del RAG es que el sistema haga una consulta y traiga únicamente lo necesario. Una búsqueda por palabra clave es el primer enfoque, pero con muchos documentos trae basura: un procedimiento de vacaciones de hace una década, o textos de recursos humanos que nada tienen que ver con la pregunta, y el modelo no sabe si son relevantes hasta cargarlos.\n\nLos embeddings atacan esto: un modelo especializado convierte cada documento, y también la pregunta, en una lista de números que sitúa el texto en un espacio con muchas dimensiones. Los textos con significado parecido quedan cerca, así que se recuperan los más próximos a la consulta. Hay que decidir cuántos documentos devolver, los cinco más cercanos o los diez, o todos los que estén dentro de cierta distancia, y cada elección pierde o añade ruido.\n\nTodo depende además de que los datos estén limpios y organizados, sin duplicados ni documentos caducados. Para guardar vectores se usan extensiones como pgvector de PostgreSQL o bases dedicadas, y para medir si la recuperación funciona se pueden usar herramientas de evaluación como Ragas, que cuenta aciertos y omisiones.",
+      "puntos_clave": [
+        "Recuperar solo lo necesario evita cargar todo el contexto",
+        "La búsqueda por palabra clave se llena de documentos irrelevantes o antiguos",
+        "Los embeddings representan el significado como coordenadas y se compara por cercanía",
+        "Elegir cuántos resultados devolver es un ajuste que hay que evaluar",
+        "Datos limpios y organizados son condición previa"
+      ],
+      "cita_video": {
+        "inicio": "11:54",
+        "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8&t=714s",
+        "que_cuenta": "Introduce el RAG, muestra por qué falla la búsqueda por texto y explica los embeddings, la elección de resultados y su evaluación."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un plano 2D con puntos para documentos agrupados por tema y un punto para la consulta con un círculo de radio ajustable.",
+        "interaccion": "La persona escribe o elige una consulta y ajusta el radio o el número de vecinos; ve qué documentos entran y cuáles relevantes se quedan fuera."
+      },
+      "relacionados": ["ai-gateway", "validacion-de-salidas-ia", "herramientas-tool-calling"],
+      "avisos_rigor": ["Presenta los embeddings y las bases vectoriales como la técnica que mejores resultados está dando; la búsqueda híbrida con texto también es habitual y la mejor opción depende del caso."]
+    },
+    {
+      "id": "herramientas-tool-calling",
+      "titulo": "Tools: dejar que el modelo dispare acciones deterministas",
+      "resumen": "Una tool es una acción concreta, implementada en código, que el modelo puede pedir usar, por ejemplo consultar el clima o los últimos datos de un usuario, para obtener información viva o actuar sobre el sistema.",
+      "desarrollo": "Un RAG sirve para conocimiento estable, pero hay datos que cambian de un momento a otro, como el tiempo que hace ahora en una ciudad. Para eso se definen herramientas: funciones con nombre y descripción que el modelo conoce. Cuando decide que necesita una, solicita llamarla, el código la ejecuta de manera determinista y devuelve el resultado, y el modelo continúa con esa información.\n\nPuede combinarse con recuperación. Imagina un servicio de música: una tool trae las últimas canciones que ha escuchado una persona, que es información al instante, y luego el RAG busca canciones relevantes en el catálogo, que es información estable. Con ambas, el modelo puede armar una lista personalizada que después se guarda en la base de datos.\n\nLos SDK de los proveedores ya incorporan este mecanismo, y existen marcos como LangChain que lo hacen independientes del modelo. El modelo decide si usa o no la herramienta según el caso. La contrapartida es seria: dar capacidad de ejecución a un modelo amplía la superficie de ataque, y por eso las herramientas deben ir con capas de seguridad.",
+      "puntos_clave": [
+        "Una tool es código determinista que el modelo puede solicitar",
+        "Es la vía para datos que cambian y para actuar sobre el sistema",
+        "Se combina con RAG: datos vivos más conocimiento estable",
+        "Los SDK y marcos como LangChain ya lo soportan",
+        "Aumenta el riesgo y exige controles de seguridad"
+      ],
+      "cita_video": {
+        "inicio": "18:06",
+        "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8&t=1086s",
+        "que_cuenta": "Define las tools con ejemplos de usuario y de música, y muestra una herramienta de clima con LangChain."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diálogo con el modelo y dos fuentes a los lados: una API en vivo y una base de conocimiento, con flechas que se iluminan según se consulte una u otra.",
+        "interaccion": "La persona hace preguntas distintas, sobre el clima actual o sobre una política interna, y ve cuál fuente se activa y por qué."
+      },
+      "relacionados": ["rag-embeddings", "prompt-injection", "ai-gateway"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "prompt-injection",
+      "titulo": "Prompt injection y humano en el bucle",
+      "resumen": "Cuando un modelo puede ejecutar acciones, un texto malicioso colado en cualquier entrada puede hacer que las ejecute. La defensa más simple es exigir que una persona apruebe las acciones sensibles.",
+      "desarrollo": "Un usuario puede escribir en un formulario una orden dirigida a una IA, por ejemplo que borre las peticiones de los últimos seis meses. Nada sucede en el momento, pero ese texto puede acabar en un registro que más tarde un sistema automático lee para diagnosticar errores. Si ese sistema tiene herramientas con acceso a datos, puede obedecer la orden oculta y ejecutar el borrado sin que nadie lo note. Es un ataque difuso, porque la IA ya está presente en monitorización, clasificación de tickets o correo, y el riesgo se extiende a cualquier punto con capacidad de acción.\n\nA diferencia de una inyección SQL, no hay una línea concreta de código desprotegida a la que apuntar. La defensa básica es introducir una validación humana antes de las acciones delicadas: no por desconfiar de las decisiones del modelo, sino porque una entrada externa puede estar manipulándolo. Antes de dar a la IA una herramienta destructiva, se coloca una aprobación obligatoria.\n\nLa lista OWASP Top 10 para aplicaciones con modelos de lenguaje recoge este y otros riesgos, como la fuga de información, el envenenamiento de datos o la filtración de las instrucciones de sistema. Es lectura recomendable porque estos riesgos son difíciles de medir con las herramientas tradicionales.",
+      "puntos_clave": [
+        "Una entrada externa puede contener órdenes para el modelo",
+        "El texto puede viajar por logs y activarse mucho después",
+        "No existe un único punto de código vulnerable que corregir",
+        "La aprobación humana es la salvaguarda más simple para acciones sensibles",
+        "OWASP publica una lista de riesgos específicos"
+      ],
+      "cita_video": {
+        "inicio": "21:44",
+        "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8&t=1304s",
+        "que_cuenta": "Describe el riesgo de dar herramientas a la IA, un ejemplo de ataque que pasa por un registro, y la validación humana con la guía OWASP."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de tiempo con un formulario, un archivo de registro y un agente que lo lee, con la orden maliciosa viajando por el recorrido hasta una herramienta peligrosa.",
+        "interaccion": "La persona activa o desactiva la aprobación humana antes de la herramienta y comprueba si el borrado llega a ejecutarse."
+      },
+      "relacionados": ["herramientas-tool-calling", "validacion-de-salidas-ia", "ai-gateway"],
+      "avisos_rigor": ["El ejemplo del borrado a través de un registro se cita como caso real visto en un artículo, sin fuente concreta en el vídeo; trátalo como ilustración."]
+    }
+  ]
+}

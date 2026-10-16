@@ -1,0 +1,232 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A piece of source code at the top and, below it, a chain of three parts: tokens, syntax tree and output. A compiler goes through the whole program and produces a binary before running anything, so an error on line three is caught up front. An interpreter executes line by line and only finds that same error on reaching it, with the first two lines already run.",
+    "resolucion": "Both go through the same phases; the difference is when things run: the compiler translates everything first and catches errors at once, the interpreter runs as it goes and finds them on arrival.",
+    "controles": [
+      {
+        "id": "modo",
+        "etiqueta": "How it runs",
+        "opciones": [
+          {
+            "id": "compilado",
+            "etiqueta": "Compiled"
+          },
+          {
+            "id": "interpretado",
+            "etiqueta": "Interpreted",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Source code is just text. First it is split into tokens: number, sign, name.",
+                  "mensajes": [
+                    {
+                      "de": "fuente",
+                      "a": "tokens",
+                      "etiqueta": "the text"
+                    }
+                  ],
+                  "resalta": {
+                    "fuente": [
+                      0
+                    ]
+                  },
+                  "sub": {
+                    "tokens": "x  =  2  +  3  *  4"
+                  }
+                },
+                {
+                  "texto": "Following the grammar, the tokens form a syntax tree: the multiplication hangs lower down and runs before the addition.",
+                  "mensajes": [
+                    {
+                      "de": "tokens",
+                      "a": "arbol",
+                      "etiqueta": "grammar"
+                    }
+                  ],
+                  "sub": {
+                    "arbol": "2 + (3 × 4)"
+                  }
+                },
+                {
+                  "texto": "The interpreter executes line 1 on the fly and leaves the result, with no binary produced.",
+                  "mensajes": [
+                    {
+                      "de": "arbol",
+                      "a": "salida",
+                      "etiqueta": "runs line 1"
+                    }
+                  ],
+                  "sub": {
+                    "salida": "x = 14"
+                  }
+                },
+                {
+                  "texto": "It goes on to line 2 without trouble: each line is executed as soon as it is read.",
+                  "resalta": {
+                    "fuente": [
+                      1
+                    ]
+                  },
+                  "mensajes": [
+                    {
+                      "de": "arbol",
+                      "a": "salida",
+                      "etiqueta": "runs line 2"
+                    }
+                  ],
+                  "sub": {
+                    "salida": "prints 14"
+                  }
+                },
+                {
+                  "texto": "Line 3 has an error, but it is only found on reaching it: the first two have already run.",
+                  "resalta": {
+                    "fuente": [
+                      2
+                    ]
+                  },
+                  "estados": {
+                    "arbol": "error",
+                    "salida": "error"
+                  },
+                  "sub": {
+                    "salida": "fails while running"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "fuente",
+        "x": 50,
+        "y": 14,
+        "etiqueta": "programa",
+        "tipo": "codigo",
+        "lineas": [
+          "x = 2 + 3 * 4",
+          "print(x)",
+          "print(y +)"
+        ],
+        "movil": [
+          50,
+          9
+        ]
+      },
+      {
+        "id": "tokens",
+        "x": 16,
+        "y": 62,
+        "etiqueta": "Tokens",
+        "sub": "not split yet",
+        "movil": [
+          50,
+          42
+        ]
+      },
+      {
+        "id": "arbol",
+        "x": 50,
+        "y": 62,
+        "etiqueta": "Tree",
+        "sub": "not built yet",
+        "rol": "acento",
+        "movil": [
+          50,
+          62
+        ]
+      },
+      {
+        "id": "salida",
+        "x": 84,
+        "y": 62,
+        "etiqueta": "Output",
+        "sub": "nothing yet",
+        "movil": [
+          50,
+          84
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "fuente",
+        "a": "tokens"
+      },
+      {
+        "de": "tokens",
+        "a": "arbol"
+      },
+      {
+        "de": "arbol",
+        "a": "salida"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Source code is just text. First it is split into tokens: number, sign, name.",
+        "mensajes": [
+          {
+            "de": "fuente",
+            "a": "tokens",
+            "etiqueta": "the text"
+          }
+        ],
+        "resalta": {
+          "fuente": [
+            0
+          ]
+        },
+        "sub": {
+          "tokens": "x  =  2  +  3  *  4"
+        }
+      },
+      {
+        "texto": "Following the grammar, the tokens form a syntax tree: the multiplication hangs lower down and runs before the addition.",
+        "mensajes": [
+          {
+            "de": "tokens",
+            "a": "arbol",
+            "etiqueta": "grammar"
+          }
+        ],
+        "sub": {
+          "arbol": "2 + (3 × 4)"
+        }
+      },
+      {
+        "texto": "The compiler translates the whole program at once into machine code and stores it in a binary.",
+        "mensajes": [
+          {
+            "de": "arbol",
+            "a": "salida",
+            "etiqueta": "generates all"
+          }
+        ],
+        "sub": {
+          "salida": "binary ready"
+        }
+      },
+      {
+        "texto": "Line 3 has an error. It is caught now, before anything runs: no binary is produced.",
+        "resalta": {
+          "fuente": [
+            2
+          ]
+        },
+        "estados": {
+          "arbol": "error",
+          "salida": "error"
+        },
+        "sub": {
+          "salida": "not generated"
+        }
+      }
+    ]
+  }
+}

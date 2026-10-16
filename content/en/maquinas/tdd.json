@@ -1,0 +1,299 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "ciclo",
+  "parametros": {
+    "alternativa": "The red, green, refactor cycle of TDD drawn as a triangle with a test that changes state, and a table of scenarios that get marked as done. A failing test is written, the minimum code to make it pass is added, and the code is reorganized with the test watching. With the option of breaking something during the refactor you see the test expose it instantly; without tests, not.",
+    "resolucion": "TDD is a short cycle: first a failing test, then the minimum to make it pass, and finally cleaning up with a safety net. Tests are what lets you reorganize without fear.",
+    "controles": [
+      {
+        "id": "refactor",
+        "etiqueta": "Something breaks during the refactor",
+        "opciones": [
+          {
+            "id": "no",
+            "etiqueta": "No"
+          },
+          {
+            "id": "si",
+            "etiqueta": "Yes",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "RED: the first test is written before the code. It fails, as it should.",
+                  "activos": [
+                    "rojo"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "prueba",
+                      "a": "rojo"
+                    }
+                  ],
+                  "sub": {
+                    "prueba": "fails ✗"
+                  },
+                  "estados": {
+                    "prueba": "error"
+                  }
+                },
+                {
+                  "texto": "GREEN: the minimum code to make it pass is written. Nothing more.",
+                  "activos": [
+                    "verde"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "rojo",
+                      "a": "verde"
+                    }
+                  ],
+                  "sub": {
+                    "prueba": "passes ✓"
+                  },
+                  "estados": {
+                    "prueba": "ok"
+                  },
+                  "celdas": {
+                    "esc": {
+                      "0,1": "done"
+                    }
+                  }
+                },
+                {
+                  "texto": "REFACTOR: the code is reorganized. While renaming, a change slips in and alters the result by accident.",
+                  "activos": [
+                    "refactor"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "verde",
+                      "a": "refactor"
+                    }
+                  ],
+                  "sub": {
+                    "prueba": "fails ✗"
+                  },
+                  "estados": {
+                    "prueba": "error"
+                  }
+                },
+                {
+                  "texto": "The test exposes it instantly. The change is undone and it goes back to green before continuing.",
+                  "activos": [
+                    "refactor"
+                  ],
+                  "sub": {
+                    "prueba": "passes ✓"
+                  },
+                  "estados": {
+                    "prueba": "ok"
+                  }
+                },
+                {
+                  "texto": "Without that test, the bug would have reached production without anyone noticing.",
+                  "activos": [
+                    "prueba"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "rojo",
+        "tipo": "circulo",
+        "x": 50,
+        "y": 12,
+        "etiqueta": "Red",
+        "movil": [
+          50,
+          8
+        ]
+      },
+      {
+        "id": "verde",
+        "tipo": "circulo",
+        "x": 84,
+        "y": 62,
+        "etiqueta": "Green",
+        "movil": [
+          80,
+          30
+        ]
+      },
+      {
+        "id": "refactor",
+        "tipo": "circulo",
+        "x": 16,
+        "y": 62,
+        "etiqueta": "Refactor",
+        "movil": [
+          20,
+          30
+        ]
+      },
+      {
+        "id": "prueba",
+        "x": 82,
+        "y": 16,
+        "etiqueta": "Test",
+        "sub": "doesn't exist yet",
+        "rol": "acento",
+        "movil": [
+          50,
+          50
+        ]
+      },
+      {
+        "id": "esc",
+        "tipo": "tabla",
+        "x": 50,
+        "y": 90,
+        "etiqueta": "Scenarios",
+        "columnas": [
+          "Scenario",
+          "Status"
+        ],
+        "filas": [
+          [
+            "adds two numbers",
+            "pending"
+          ],
+          [
+            "adds with zero",
+            "pending"
+          ]
+        ],
+        "movil": [
+          50,
+          82
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "rojo",
+        "a": "verde"
+      },
+      {
+        "de": "verde",
+        "a": "refactor"
+      },
+      {
+        "de": "refactor",
+        "a": "rojo"
+      },
+      {
+        "de": "prueba",
+        "a": "rojo",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "RED: the first test is written before the code. It fails, as it should.",
+        "activos": [
+          "rojo"
+        ],
+        "mensajes": [
+          {
+            "de": "prueba",
+            "a": "rojo"
+          }
+        ],
+        "sub": {
+          "prueba": "fails ✗"
+        },
+        "estados": {
+          "prueba": "error"
+        }
+      },
+      {
+        "texto": "GREEN: the minimum code to make it pass is written. Nothing more.",
+        "activos": [
+          "verde"
+        ],
+        "mensajes": [
+          {
+            "de": "rojo",
+            "a": "verde"
+          }
+        ],
+        "sub": {
+          "prueba": "passes ✓"
+        },
+        "estados": {
+          "prueba": "ok"
+        },
+        "celdas": {
+          "esc": {
+            "0,1": "done"
+          }
+        }
+      },
+      {
+        "texto": "REFACTOR: the code is cleaned up with the green test watching. It keeps passing.",
+        "activos": [
+          "refactor"
+        ],
+        "mensajes": [
+          {
+            "de": "verde",
+            "a": "refactor"
+          }
+        ],
+        "sub": {
+          "prueba": "passes ✓"
+        },
+        "estados": {
+          "prueba": "ok"
+        }
+      },
+      {
+        "texto": "Next cycle: a new test for the next scenario, and red returns.",
+        "activos": [
+          "rojo"
+        ],
+        "mensajes": [
+          {
+            "de": "refactor",
+            "a": "rojo"
+          }
+        ],
+        "sub": {
+          "prueba": "fails ✗"
+        },
+        "estados": {
+          "prueba": "error"
+        }
+      },
+      {
+        "texto": "Green again: two scenarios done, each with its own short cycle.",
+        "activos": [
+          "verde"
+        ],
+        "mensajes": [
+          {
+            "de": "rojo",
+            "a": "verde"
+          }
+        ],
+        "sub": {
+          "prueba": "passes ✓"
+        },
+        "estados": {
+          "prueba": "ok"
+        },
+        "celdas": {
+          "esc": {
+            "1,1": "done"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "An orders table where Ana’s email is repeated in three rows. Changing it means editing three places, and forgetting one leaves contradictory data. Splitting the data into two tables, customers and orders, keeps the email in one place and changes it once, at the cost of joining the tables to rebuild an order.",
+    "resolucion": "Normalizing means storing each fact in a single place. You gain consistency on writes and pay with joins on reads.",
+    "controles": [
+      {
+        "id": "diseno",
+        "etiqueta": "Table design",
+        "opciones": [
+          {
+            "id": "una",
+            "etiqueta": "One table"
+          },
+          {
+            "id": "norm",
+            "etiqueta": "Normalized",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "pedidos",
+                  "x": 26,
+                  "y": 40,
+                  "columnas": [
+                    "Order",
+                    "Customer",
+                    "Product"
+                  ],
+                  "filas": [
+                    [
+                      "1",
+                      "Ana",
+                      "Pencil"
+                    ],
+                    [
+                      "2",
+                      "Ana",
+                      "Notebook"
+                    ],
+                    [
+                      "3",
+                      "Luis",
+                      "Eraser"
+                    ],
+                    [
+                      "4",
+                      "Ana",
+                      "Ruler"
+                    ]
+                  ],
+                  "movil": [
+                    50,
+                    28
+                  ]
+                },
+                {
+                  "id": "clientes",
+                  "tipo": "tabla",
+                  "x": 80,
+                  "y": 40,
+                  "etiqueta": "Customers",
+                  "columnas": [
+                    "Customer",
+                    "Correo"
+                  ],
+                  "filas": [
+                    [
+                      "Ana",
+                      "ana@x.com"
+                    ],
+                    [
+                      "Luis",
+                      "luis@x.com"
+                    ]
+                  ],
+                  "oculto": false,
+                  "movil": [
+                    50,
+                    62
+                  ]
+                },
+                {
+                  "id": "coste",
+                  "x": 50,
+                  "y": 88,
+                  "movil": [
+                    50,
+                    92
+                  ]
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "pedidos",
+                  "a": "clientes",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Each fact goes to its own place: customers in one table, orders in another. An order only keeps the customer’s name.",
+                  "activos": [
+                    "pedidos",
+                    "clientes"
+                  ]
+                },
+                {
+                  "texto": "Ana changes her email. Now there is only one cell to edit.",
+                  "resalta": {
+                    "clientes": [
+                      0
+                    ]
+                  },
+                  "celdas": {
+                    "clientes": {
+                      "0,1": "ana@nuevo.es"
+                    }
+                  },
+                  "sub": {
+                    "coste": "1 row to edit"
+                  },
+                  "estados": {
+                    "coste": "ok"
+                  }
+                },
+                {
+                  "texto": "There are no copies left with the old email: Ana’s three orders already “see” the new one.",
+                  "resalta": {
+                    "pedidos": [
+                      0,
+                      1,
+                      3
+                    ]
+                  },
+                  "estados": {
+                    "coste": "ok"
+                  }
+                },
+                {
+                  "texto": "To show an order with its email the two tables must be joined (JOIN). That is the price of normalizing.",
+                  "mensajes": [
+                    {
+                      "de": "pedidos",
+                      "a": "clientes"
+                    }
+                  ],
+                  "resalta": {
+                    "pedidos": [
+                      0
+                    ],
+                    "clientes": [
+                      0
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "proporcion": [
+      2,
+      0.8333333333333334
+    ],
+    "elementos": [
+      {
+        "id": "pedidos",
+        "tipo": "tabla",
+        "x": 50,
+        "y": 42,
+        "etiqueta": "Orders",
+        "columnas": [
+          "Order",
+          "Customer",
+          "Correo",
+          "Product"
+        ],
+        "filas": [
+          [
+            "1",
+            "Ana",
+            "ana@x.com",
+            "Pencil"
+          ],
+          [
+            "2",
+            "Ana",
+            "ana@x.com",
+            "Notebook"
+          ],
+          [
+            "3",
+            "Luis",
+            "luis@x.com",
+            "Eraser"
+          ],
+          [
+            "4",
+            "Ana",
+            "ana@x.com",
+            "Ruler"
+          ]
+        ],
+        "movil": [
+          50,
+          40
+        ]
+      },
+      {
+        "id": "clientes",
+        "tipo": "tabla",
+        "x": 80,
+        "y": 40,
+        "etiqueta": "Customers",
+        "columnas": [
+          "Customer",
+          "Correo"
+        ],
+        "filas": [
+          [
+            "Ana",
+            "ana@x.com"
+          ],
+          [
+            "Luis",
+            "luis@x.com"
+          ]
+        ],
+        "oculto": true
+      },
+      {
+        "id": "coste",
+        "tipo": "texto",
+        "x": 50,
+        "y": 90,
+        "etiqueta": "Edits",
+        "sub": "0 rows to edit",
+        "movil": [
+          50,
+          90
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "pedidos",
+        "a": "clientes",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "A single orders table. Ana’s email appears repeated in three rows.",
+        "resalta": {
+          "pedidos": [
+            0,
+            1,
+            3
+          ]
+        },
+        "activos": [
+          "pedidos"
+        ]
+      },
+      {
+        "texto": "Ana changes her email: all three of her rows must be edited.",
+        "celdas": {
+          "pedidos": {
+            "0,2": "ana@nuevo.es",
+            "1,2": "ana@nuevo.es"
+          }
+        },
+        "sub": {
+          "coste": "3 rows to edit"
+        },
+        "resalta": {
+          "pedidos": [
+            0,
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "texto": "By oversight two are updated and the third keeps the old email. The table now contradicts itself.",
+        "estados": {
+          "coste": "error",
+          "pedidos": "error"
+        },
+        "sub": {
+          "coste": "one row forgotten!"
+        }
+      },
+      {
+        "texto": "The same fact stored in many places eventually stops matching. Try the normalized option.",
+        "activos": [
+          "coste"
+        ],
+        "estados": {
+          "coste": "error"
+        }
+      }
+    ]
+  }
+}

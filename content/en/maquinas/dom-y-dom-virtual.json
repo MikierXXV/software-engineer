@@ -1,0 +1,283 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Two trees of a list, one virtual and one real, and a code block with a counter of writes to the real DOM. If the code changes one element’s text three times in a row and writes directly, there are three real writes. With the virtual DOM, changes are noted on the copy, compared with the previous one and a single write is applied; the comparison has a cost of its own.",
+    "resolucion": "The virtual DOM gathers the changes and writes only the difference to the real DOM; it is neither free nor the only way, but it avoids touching the live tree more than necessary.",
+    "controles": [
+      {
+        "id": "modo",
+        "etiqueta": "How changes are applied",
+        "opciones": [
+          {
+            "id": "directo",
+            "etiqueta": "Straight to the real DOM"
+          },
+          {
+            "id": "virtual",
+            "etiqueta": "With a virtual DOM",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "With a virtual DOM the code works on a light copy of the tree, in memory, without touching the real DOM.",
+                  "activos": [
+                    "vul"
+                  ]
+                },
+                {
+                  "texto": "The same code changes “li B” three times: “one”, “two”, “three”. It is only noted on the copy.",
+                  "mensajes": [
+                    {
+                      "de": "prog",
+                      "a": "vli2",
+                      "etiqueta": "B = one"
+                    }
+                  ],
+                  "sub": {
+                    "prog": "writes: 0",
+                    "vli2": "three"
+                  }
+                },
+                {
+                  "texto": "The new copy is compared with the old one (diff): only “li B” differs from the real DOM.",
+                  "activos": [
+                    "vli2",
+                    "rli2"
+                  ],
+                  "estados": {
+                    "vli2": "error"
+                  }
+                },
+                {
+                  "texto": "What changed is applied at once: a single write to the real DOM instead of three.",
+                  "mensajes": [
+                    {
+                      "de": "vli2",
+                      "a": "rli2",
+                      "etiqueta": "B = three"
+                    }
+                  ],
+                  "sub": {
+                    "prog": "writes: 1"
+                  },
+                  "estados": {
+                    "vli2": "ok"
+                  }
+                },
+                {
+                  "texto": "The comparison costs something too. The advantage depends on the case, and some frameworks perform well without a virtual tree.",
+                  "activos": [
+                    "prog"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "vul",
+        "x": 22,
+        "y": 28,
+        "etiqueta": "ul",
+        "tipo": "ficha",
+        "movil": [
+          25,
+          16
+        ]
+      },
+      {
+        "id": "vli1",
+        "x": 8,
+        "y": 58,
+        "etiqueta": "li A",
+        "tipo": "ficha",
+        "movil": [
+          25,
+          34
+        ]
+      },
+      {
+        "id": "vli2",
+        "x": 22,
+        "y": 58,
+        "etiqueta": "li B",
+        "tipo": "ficha",
+        "movil": [
+          25,
+          52
+        ]
+      },
+      {
+        "id": "vli3",
+        "x": 36,
+        "y": 58,
+        "etiqueta": "li C",
+        "tipo": "ficha",
+        "movil": [
+          25,
+          70
+        ]
+      },
+      {
+        "id": "rul",
+        "x": 78,
+        "y": 28,
+        "etiqueta": "ul",
+        "tipo": "ficha",
+        "rol": "acento",
+        "movil": [
+          75,
+          16
+        ]
+      },
+      {
+        "id": "rli1",
+        "x": 64,
+        "y": 58,
+        "etiqueta": "li A",
+        "tipo": "ficha",
+        "movil": [
+          75,
+          34
+        ]
+      },
+      {
+        "id": "rli2",
+        "x": 78,
+        "y": 58,
+        "etiqueta": "li B",
+        "tipo": "ficha",
+        "movil": [
+          75,
+          52
+        ]
+      },
+      {
+        "id": "rli3",
+        "x": 92,
+        "y": 58,
+        "etiqueta": "li C",
+        "tipo": "ficha",
+        "movil": [
+          75,
+          70
+        ]
+      },
+      {
+        "id": "prog",
+        "x": 50,
+        "y": 90,
+        "etiqueta": "Your code",
+        "sub": "writes: 0",
+        "movil": [
+          50,
+          92
+        ]
+      },
+      {
+        "id": "tv",
+        "x": 22,
+        "y": 10,
+        "etiqueta": "Virtual DOM",
+        "tipo": "texto",
+        "movil": [
+          25,
+          4
+        ]
+      },
+      {
+        "id": "tr",
+        "x": 78,
+        "y": 10,
+        "etiqueta": "Real DOM",
+        "tipo": "texto",
+        "movil": [
+          75,
+          4
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "vul",
+        "a": "vli1",
+        "tipo": "linea"
+      },
+      {
+        "de": "vul",
+        "a": "vli2",
+        "tipo": "linea"
+      },
+      {
+        "de": "vul",
+        "a": "vli3",
+        "tipo": "linea"
+      },
+      {
+        "de": "rul",
+        "a": "rli1",
+        "tipo": "linea"
+      },
+      {
+        "de": "rul",
+        "a": "rli2",
+        "tipo": "linea"
+      },
+      {
+        "de": "rul",
+        "a": "rli3",
+        "tipo": "linea"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The real DOM is the page’s live tree. Touching it is costly: each write may force a recalculation and a repaint.",
+        "activos": [
+          "rul"
+        ]
+      },
+      {
+        "texto": "The code changes the text of “li B” to “one”. It is written straight into the real DOM.",
+        "mensajes": [
+          {
+            "de": "prog",
+            "a": "rli2",
+            "etiqueta": "B = one"
+          }
+        ],
+        "sub": {
+          "prog": "writes: 1"
+        }
+      },
+      {
+        "texto": "It changes it again to “two”. Another real write, another possible repaint.",
+        "mensajes": [
+          {
+            "de": "prog",
+            "a": "rli2",
+            "etiqueta": "B = two"
+          }
+        ],
+        "sub": {
+          "prog": "writes: 2"
+        }
+      },
+      {
+        "texto": "And a third time to “three”. Each change was applied as it arrived, though only the last one mattered.",
+        "mensajes": [
+          {
+            "de": "prog",
+            "a": "rli2",
+            "etiqueta": "B = three"
+          }
+        ],
+        "sub": {
+          "prog": "writes: 3"
+        }
+      }
+    ]
+  }
+}

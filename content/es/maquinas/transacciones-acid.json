@@ -1,0 +1,299 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Dos transacciones que leen y escriben el mismo saldo de 100. Sin aislamiento, las dos leen 100, cada una suma su ingreso y la última en escribir pisa a la otra: se pierde un ingreso. Con aislamiento la segunda espera. Una tercera opción corta una transferencia a mitad y muestra cómo se deshace entera.",
+    "resolucion": "Una transacción es todo o nada, deja los datos válidos, no se mezcla con otras a medias y, una vez confirmada, perdura. Sin esas garantías, el saldo depende de quién llegue primero.",
+    "controles": [
+      {
+        "id": "caso",
+        "etiqueta": "Qué se prueba",
+        "opciones": [
+          {
+            "id": "sin",
+            "etiqueta": "Sin aislamiento"
+          },
+          {
+            "id": "con",
+            "etiqueta": "Con aislamiento",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "El saldo es 100. A y B quieren ingresar 50 y 30 a la vez.",
+                  "activos": [
+                    "ta",
+                    "tb"
+                  ]
+                },
+                {
+                  "texto": "A empieza: lee 100 y bloquea el saldo mientras trabaja.",
+                  "mensajes": [
+                    {
+                      "de": "saldo",
+                      "a": "ta",
+                      "etiqueta": "100"
+                    }
+                  ],
+                  "sub": {
+                    "ta": "leído: 100",
+                    "saldo": "bloqueado por A"
+                  }
+                },
+                {
+                  "texto": "B quiere leer, pero el saldo está bloqueado: espera su turno.",
+                  "estados": {
+                    "tb": "atenuado"
+                  },
+                  "sub": {
+                    "tb": "esperando…"
+                  }
+                },
+                {
+                  "texto": "A escribe 150 y confirma (commit). El bloqueo se libera.",
+                  "mensajes": [
+                    {
+                      "de": "ta",
+                      "a": "saldo",
+                      "etiqueta": "150"
+                    }
+                  ],
+                  "sub": {
+                    "saldo": "150",
+                    "ta": "commit ✓"
+                  },
+                  "estados": {
+                    "saldo": "ok"
+                  }
+                },
+                {
+                  "texto": "Ahora B lee 150, suma 30 y escribe 180. Los dos ingresos cuentan: el resultado es el mismo que si hubieran ido uno tras otro.",
+                  "mensajes": [
+                    {
+                      "de": "saldo",
+                      "a": "tb",
+                      "etiqueta": "150"
+                    },
+                    {
+                      "de": "tb",
+                      "a": "saldo",
+                      "etiqueta": "180"
+                    }
+                  ],
+                  "sub": {
+                    "saldo": "180",
+                    "tb": "commit ✓"
+                  },
+                  "estados": {
+                    "saldo": "ok"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "fallo",
+            "etiqueta": "Fallo a mitad",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "ta",
+                  "etiqueta": "Transferencia",
+                  "sub": "50 de Ana a Luis"
+                },
+                {
+                  "id": "tb",
+                  "oculto": true
+                },
+                {
+                  "id": "saldo",
+                  "etiqueta": "Cuenta de Ana",
+                  "sub": "100"
+                },
+                {
+                  "id": "destino",
+                  "tipo": "cilindro",
+                  "x": 86,
+                  "y": 86,
+                  "etiqueta": "Cuenta de Luis",
+                  "sub": "0"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "ta",
+                  "a": "destino"
+                },
+                {
+                  "de": "tb",
+                  "a": "saldo",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Una transferencia de 50 hace dos pasos: restar a Ana y sumar a Luis. Debe ocurrir ambos o ninguno.",
+                  "activos": [
+                    "ta"
+                  ]
+                },
+                {
+                  "texto": "Primer paso: se resta a la cuenta de Ana.",
+                  "mensajes": [
+                    {
+                      "de": "ta",
+                      "a": "saldo",
+                      "etiqueta": "−50"
+                    }
+                  ],
+                  "sub": {
+                    "saldo": "50"
+                  }
+                },
+                {
+                  "texto": "El sistema falla antes del segundo paso. Sin transacción, 50 habrían desaparecido.",
+                  "estados": {
+                    "ta": "error"
+                  },
+                  "sub": {
+                    "ta": "¡fallo!"
+                  }
+                },
+                {
+                  "texto": "La transacción se deshace entera (rollback): el dinero de Ana vuelve a 100.",
+                  "mensajes": [
+                    {
+                      "de": "ta",
+                      "a": "saldo",
+                      "etiqueta": "rollback"
+                    }
+                  ],
+                  "sub": {
+                    "saldo": "100",
+                    "ta": "rollback"
+                  },
+                  "estados": {
+                    "saldo": "ok"
+                  }
+                },
+                {
+                  "texto": "Atomicidad: o se hace todo o no se hace nada. Los datos nunca quedan a medias.",
+                  "activos": [
+                    "saldo",
+                    "destino"
+                  ],
+                  "estados": {
+                    "saldo": "ok",
+                    "destino": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "ta",
+        "x": 14,
+        "y": 20,
+        "etiqueta": "Transacción A",
+        "sub": "ingresa 50",
+        "rol": "acento"
+      },
+      {
+        "id": "tb",
+        "x": 14,
+        "y": 82,
+        "etiqueta": "Transacción B",
+        "sub": "ingresa 30"
+      },
+      {
+        "id": "saldo",
+        "tipo": "cilindro",
+        "x": 80,
+        "y": 50,
+        "etiqueta": "Saldo",
+        "sub": "100"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "ta",
+        "a": "saldo",
+        "tipo": "doble"
+      },
+      {
+        "de": "tb",
+        "a": "saldo",
+        "tipo": "doble"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El saldo es 100. A y B quieren ingresar 50 y 30 a la vez.",
+        "activos": [
+          "ta",
+          "tb"
+        ]
+      },
+      {
+        "texto": "Las dos leen el saldo antes de que ninguna escriba: ambas ven 100.",
+        "mensajes": [
+          {
+            "de": "saldo",
+            "a": "ta",
+            "etiqueta": "100"
+          },
+          {
+            "de": "saldo",
+            "a": "tb",
+            "etiqueta": "100"
+          }
+        ],
+        "sub": {
+          "ta": "leído: 100",
+          "tb": "leído: 100"
+        }
+      },
+      {
+        "texto": "A suma 50 y escribe 150.",
+        "mensajes": [
+          {
+            "de": "ta",
+            "a": "saldo",
+            "etiqueta": "150"
+          }
+        ],
+        "sub": {
+          "saldo": "150"
+        }
+      },
+      {
+        "texto": "B suma 30 a lo que leyó (100) y escribe 130, pisando el resultado de A.",
+        "mensajes": [
+          {
+            "de": "tb",
+            "a": "saldo",
+            "etiqueta": "130"
+          }
+        ],
+        "sub": {
+          "saldo": "130"
+        },
+        "estados": {
+          "saldo": "error"
+        }
+      },
+      {
+        "texto": "El saldo final es 130, no 180: el ingreso de A se ha perdido. Sin aislamiento, el resultado depende de quién llega primero.",
+        "activos": [
+          "saldo"
+        ],
+        "estados": {
+          "saldo": "error"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,339 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 8La pila y la cola están vacías. Toca el número de arriba para meterlo en las dos a la vez. Luego saca: ¿en qué orden salen?",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 8Mete el 0 en las dos: en la pila queda en la cima; en la cola, al final.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 8Mete el 1 en las dos: en la pila queda en la cima; en la cola, al final.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 8Mete el 2 en las dos: en la pila queda en la cima; en la cola, al final.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 8Saca de cada una: la pila devuelve el 2 (el último en entrar) y la cola el 0 (el primero en entrar).",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 8Saca de cada una: la pila devuelve el 1 (el último en entrar) y la cola el 1 (el primero en entrar).",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 8Mete el 3 en las dos: en la pila queda en la cima; en la cola, al final.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 8Saca de cada una: la pila devuelve el 3 (el último en entrar) y la cola el 2 (el primero en entrar).",
+    "med": "",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Platos y fila",
+    "Grafo con pila",
+    "Grafo con cola",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Meter el siguiente",
+    "Sacar uno de cada",
+    "Reto: adivina qué sale",
+    "Visitar el siguiente"
+   ],
+   "medidores": [],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Dos estructuras con los mismos números. A la izquierda, una pila de platos de la que solo se entra y se sale por la cima; a la derecha, una fila de cine donde se entra por detrás y se sale por delante. Tocar el número de entrada lo mete en las dos a la vez; tocar el plato de la cima o el botón saca ",
+   "total": 8
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 8The stack and the queue are empty. Tap the number above to put it into both at once. Then take one out: in what order do they come out?",
+    "med": "",
+    "problemas": [
+     "recortado \"ticket booth\""
+    ]
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 8Puts 0 into both: in the stack it sits on top; in the queue, at the back.",
+    "med": "",
+    "problemas": [
+     "recortado \"ticket booth\"",
+     "pisan \"ticket booth\"/\"front\""
+    ]
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 8Puts 1 into both: in the stack it sits on top; in the queue, at the back.",
+    "med": "",
+    "problemas": [
+     "recortado \"ticket booth\"",
+     "pisan \"ticket booth\"/\"front\""
+    ]
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 8Puts 2 into both: in the stack it sits on top; in the queue, at the back.",
+    "med": "",
+    "problemas": [
+     "recortado \"ticket booth\"",
+     "pisan \"ticket booth\"/\"front\""
+    ]
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 8Takes one out of each: the stack returns 2 (the last in) and the queue 0 (the first in).",
+    "med": "",
+    "problemas": [
+     "recortado \"ticket booth\"",
+     "pisan \"ticket booth\"/\"front\""
+    ]
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 8Takes one out of each: the stack returns 1 (the last in) and the queue 1 (the first in).",
+    "med": "",
+    "problemas": [
+     "recortado \"ticket booth\"",
+     "pisan \"ticket booth\"/\"front\""
+    ]
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 8Puts 3 into both: in the stack it sits on top; in the queue, at the back.",
+    "med": "",
+    "problemas": [
+     "recortado \"ticket booth\"",
+     "pisan \"ticket booth\"/\"front\""
+    ]
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 8Takes one out of each: the stack returns 3 (the last in) and the queue 2 (the first in).",
+    "med": "",
+    "problemas": [
+     "recortado \"ticket booth\"",
+     "pisan \"ticket booth\"/\"front\""
+    ]
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Plates and queue",
+    "Graph with a stack",
+    "Graph with a queue",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Add the next one",
+    "Take one out of each",
+    "Challenge: guess what comes out",
+    "Visit the next one"
+   ],
+   "medidores": [],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Two structures holding the same numbers. On the left, a stack of plates you can only enter and leave by the top; on the right, a cinema queue where you join at the back and are served at the front. Tapping the entry number puts it into both at once; tapping the top plate or the button takes one out ",
+   "total": 8
+  },
+  "medInicial": [
+   "recortado \"ticket booth\""
+  ]
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 8La pila y la cola están vacías. Toca el número de arriba para meterlo en las dos a la vez. Luego saca: ¿en qué orden salen?",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 8Mete el 0 en las dos: en la pila queda en la cima; en la cola, al final.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 8Mete el 1 en las dos: en la pila queda en la cima; en la cola, al final.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 8Mete el 2 en las dos: en la pila queda en la cima; en la cola, al final.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 8Saca de cada una: la pila devuelve el 2 (el último en entrar) y la cola el 0 (el primero en entrar).",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 8Saca de cada una: la pila devuelve el 1 (el último en entrar) y la cola el 1 (el primero en entrar).",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 8Mete el 3 en las dos: en la pila queda en la cima; en la cola, al final.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 8Saca de cada una: la pila devuelve el 3 (el último en entrar) y la cola el 2 (el primero en entrar).",
+    "med": "",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Platos y fila",
+    "Grafo con pila",
+    "Grafo con cola",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Meter el siguiente",
+    "Sacar uno de cada",
+    "Reto: adivina qué sale",
+    "Visitar el siguiente"
+   ],
+   "medidores": [],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Dos estructuras con los mismos números. A la izquierda, una pila de platos de la que solo se entra y se sale por la cima; a la derecha, una fila de cine donde se entra por detrás y se sale por delante. Tocar el número de entrada lo mete en las dos a la vez; tocar el plato de la cima o el botón saca ",
+   "total": 8
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 8The stack and the queue are empty. Tap the number above to put it into both at once. Then take one out: in what order do they come out?",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 8Puts 0 into both: in the stack it sits on top; in the queue, at the back.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 8Puts 1 into both: in the stack it sits on top; in the queue, at the back.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 8Puts 2 into both: in the stack it sits on top; in the queue, at the back.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 8Takes one out of each: the stack returns 2 (the last in) and the queue 0 (the first in).",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 8Takes one out of each: the stack returns 1 (the last in) and the queue 1 (the first in).",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 8Puts 3 into both: in the stack it sits on top; in the queue, at the back.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 8Takes one out of each: the stack returns 3 (the last in) and the queue 2 (the first in).",
+    "med": "",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Plates and queue",
+    "Graph with a stack",
+    "Graph with a queue",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Add the next one",
+    "Take one out of each",
+    "Challenge: guess what comes out",
+    "Visit the next one"
+   ],
+   "medidores": [],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Two structures holding the same numbers. On the left, a stack of plates you can only enter and leave by the top; on the right, a cinema queue where you join at the back and are served at the front. Tapping the entry number puts it into both at once; tapping the top plate or the button takes one out ",
+   "total": 8
+  },
+  "medInicial": []
+ }
+}

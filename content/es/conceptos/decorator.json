@@ -1,0 +1,145 @@
+{
+  "id": "decorator",
+  "familia_id": "diseno-software",
+  "orden": 6,
+  "simbolo": "Dc",
+  "titulo": "Decorator",
+  "sinonimos": [
+    "decorator",
+    "decorador",
+    "envoltorio",
+    "wrapper",
+    "composición",
+    "FilterInputStream",
+    "BufferedInputStream",
+    "explosión de clases",
+    "anotaciones",
+    "@decorator"
+  ],
+  "resumen": "Decorator añade comportamiento a un objeto envolviéndolo en otro que cumple su misma interfaz y delega en él, sin tocar su código ni crear una subclase por cada combinación de extras. Las capas se apilan como las de una cebolla, el orden importa y la biblioteca de flujos de Java lo usa a diario.",
+  "idea": "Decorator añade comportamiento envolviendo un objeto en otro con su misma interfaz que delega en él, sin una subclase por cada combinación de extras.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Las capas de una cebolla",
+        "texto": "Un enemigo base y, encima, capas: el casco contiene la armadura, que contiene al enemigo. Hacia fuera nadie distingue entre un enemigo y uno decorado; hacia dentro, cada capa envuelve a la siguiente.",
+        "icono": "capas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "El problema: una clase por combinación",
+      "texto": "Si los enemigos pueden llevar casco, armadura o ambos, la herencia pide una clase por combinación, y cada prenda nueva, como unos guantes, duplica la lista. **Strategy** tampoco sirve: exigiría una estrategia por combinación."
+    },
+    {
+      "titulo": "Componer en vez de heredar",
+      "texto": "**Decorator**, un patrón estructural, cambia el enfoque: un enemigo básico y piezas pequeñas que se colocan encima y alteran una operación concreta, como el cálculo del daño."
+    },
+    {
+      "titulo": "Misma interfaz, otro dentro",
+      "texto": "Un decorador cumple la misma interfaz que el objeto decorado y guarda una referencia a otro de ese tipo. Un decorador envuelve al base o a otro decorador."
+    },
+    {
+      "titulo": "El decorador base delega",
+      "texto": "Los concretos reciben el componente por constructor y sobrescriben solo lo que cambian. Añadir un extra es crear **una sola clase**."
+    },
+    {
+      "titulo": "El mensaje desciende",
+      "texto": "La petición baja capa a capa y cada una puede **completar** la respuesta de la interior o **sustituirla**. Por eso el orden de las capas importa."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Capas que se acumulan y una capa que registra",
+    "intro": "Dos usos del mismo molde: un decorador implementa la interfaz del componente y además contiene otro componente.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Capas de daño",
+        "codigo": "interface Enemigo {\n  recibirDanio(danio: number): number\n}\n\nclass EnemigoBase implements Enemigo {\n  recibirDanio(danio: number) { return danio }\n}\n\nabstract class Decorador implements Enemigo {      // decorador base: solo delega\n  constructor(protected interior: Enemigo) {}\n  recibirDanio(danio: number) { return this.interior.recibirDanio(danio) }\n}\n\nclass Casco extends Decorador {                    // divide por dos\n  recibirDanio(danio: number) { return super.recibirDanio(danio) / 2 }\n}\nclass Armadura extends Decorador {                 // divide entre uno y medio\n  recibirDanio(danio: number) { return super.recibirDanio(danio) / 1.5 }\n}\n\n// el casco contiene la armadura, que contiene al enemigo\nconst enemigo: Enemigo = new Casco(new Armadura(new EnemigoBase()))\nconsole.log(enemigo.recibirDanio(30))              // 10: se acumulan las capas",
+        "nota": "Un casco que divide por dos y una armadura que divide entre uno y medio **acumulan** sus efectos: de 30 de daño llegan 10."
+      },
+      {
+        "etiqueta": "Registrar consultas",
+        "codigo": "interface Consulta {\n  ejecutar(texto: string): string\n}\n\nclass ConsultaReal implements Consulta {\n  ejecutar(texto: string) { return \"filas de \" + texto }\n}\n\nclass ConLog implements Consulta {                 // no se edita la clase real\n  constructor(private interior: Consulta) {}\n  ejecutar(texto: string) {\n    console.log(\"antes:\", texto)\n    const resultado = this.interior.ejecutar(texto)\n    console.log(\"después:\", resultado)\n    return resultado\n  }\n}\n\nconst consulta: Consulta = new ConLog(new ConsultaReal())\nconsulta.ejecutar(\"usuarios\")",
+        "nota": "Para registrar cada consulta **no se edita la clase**: el decorador escribe, llama a la consulta real y vuelve a escribir."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue los ejemplos de la fuente (enemigos con casco y armadura, registro de consultas), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Olvidar que el orden de las capas importa",
+    "texto": "Si todas las capas dividen, el orden da igual; si una **resta** y otra **divide**, no: con 10 de ataque, un casco que quita 2 y una armadura que divide a la mitad dejan 4 o 3 según cuál quede fuera. Por eso se documenta y se prueba el orden y se piensa qué combinaciones no tienen sentido. Pruébalo en la máquina: alterna «Armadura fuera» y «Casco fuera»."
+  },
+  "cuando": {
+    "si": [
+      "Quieres añadir extras a un objeto **sin tocar su código** ni crear una subclase por combinación.",
+      "Los extras deben ser **combinables** y valer para cualquier base, incluso una nueva.",
+      "Casos típicos: logs, permisos, caché, métricas, tiempos o reintentos."
+    ],
+    "no": [
+      "El **orden** de las capas cambia el resultado: documéntalo y pruébalo.",
+      "Hay combinaciones que **no tienen sentido** y conviene descartar de antemano.",
+      "Se parece en forma a **Proxy** y **Adapter**, pero la intención es distinta: Decorator añade capacidades y conserva la interfaz."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "El orden se fija al construir, pero puede cambiar",
+      "texto": "Se fija al construir y puede cambiar en ejecución, quitando el casco tras un golpe o añadiendo una mejora temporal. Un casco que ante un golpe en la cabeza responde cero sin consultar lo de debajo **corta la cadena**."
+    },
+    {
+      "titulo": "Está en la biblioteca de Java",
+      "texto": "En Java, `InputStream` hace de componente abstracto, `FilterInputStream` de decorador base y `BufferedInputStream` de decorador concreto que añade un búfer de lectura."
+    },
+    {
+      "titulo": "Los decoradores con arroba",
+      "texto": "Los decoradores con arroba de Python (como las rutas de Flask) o de TypeScript aplican la misma idea de envolver, aunque no son exactamente el patrón del catálogo."
+    }
+  ],
+  "puntos_clave": [
+    "El decorador implementa la misma interfaz que el componente y además contiene otro componente",
+    "Evita una subclase por cada combinación de extras: composición dinámica en lugar de herencia",
+    "Las capas se apilan; cada una puede completar, sustituir o cortar la cadena",
+    "El orden de las capas cambia el resultado: documentarlo y probarlo",
+    "Ejemplos reales: logs, permisos, caché y métricas, y los flujos de entrada de java.io"
+  ],
+  "matices": [
+    "La metáfora de la cebolla simplifica: según la implementación, un decorador no siempre se puede quitar de la cadena una vez creada.",
+    "El vídeo descarta Strategy para este caso con rapidez; en otros contextos ambos se combinan.",
+    "El ejemplo del daño es ilustrativo y no hay reglas generales para elegir el orden."
+  ],
+  "video": {
+    "id": "nLy4x_LPPWU",
+    "titulo": "DECORATOR | Patrones de diseño",
+    "inicio": "03:05",
+    "segundos": 185,
+    "url": "https://www.youtube.com/watch?v=nLy4x_LPPWU&t=185s",
+    "que_cuenta": "Define componente y decorador y explica la estructura por capas con un enemigo con armadura y casco."
+  },
+  "tambien_en": [
+    {
+      "id": "Ab9HxiPLryg",
+      "titulo": "Patrón DECORATOR con CÓDIGO | Ejemplo REAL"
+    },
+    {
+      "id": "rqOaZf4xMlI",
+      "titulo": "7 Patrones de Diseño que todo Programador Debería Conocer"
+    }
+  ],
+  "relacionados": [
+    "bridge",
+    "composite",
+    "strategy",
+    "patrones-de-diseno",
+    "principios-solid"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un enemigo rodeado de capas concéntricas de casco y armadura con una flecha de daño que atraviesa cada una y cambia de valor tras cada capa; al lado, una tabla de combinaciones que crece con cada extra frente a una pila lineal de decoradores, y el árbol de clases de los flujos de Java con cada rol coloreado.",
+    "interaccion": "El usuario añade, quita y reordena decoradores y ve cómo cambia el daño final; activa un casco que corta la cadena y comprueba qué capas dejan de ejecutarse."
+  }
+}

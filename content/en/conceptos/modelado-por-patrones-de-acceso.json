@@ -1,0 +1,166 @@
+{
+  "id": "modelado-por-patrones-de-acceso",
+  "familia_id": "bases-de-datos",
+  "orden": 7,
+  "simbolo": "PK",
+  "titulo": "Modeling from the queries (DynamoDB)",
+  "sinonimos": [
+    "access patterns",
+    "patrones de acceso",
+    "DynamoDB",
+    "partition key",
+    "clave de partición",
+    "sort key",
+    "clave de ordenación",
+    "secondary indexes",
+    "índices secundarios",
+    "query-driven design",
+    "diseño desde las consultas",
+    "single table design"
+  ],
+  "resumen": "In a key-value database like DynamoDB the usual order is reversed: first you list the questions that will be asked of the data and the keys come out of them. Lookup by key is very fast because a hash decides the partition, but filtering by any other attribute means scanning the table, and forgetting a pattern may force a redesign.",
+  "video": {
+    "id": "aU_g_cOia1E",
+    "titulo": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+    "inicio": "2:37:09",
+    "segundos": 9429,
+    "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=9429s",
+    "que_cuenta": "Contrasts SQL with DynamoDB, explains the hash-based split into partitions and shows how it models the keys of its quiz app.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Día 1"
+      },
+      {
+        "inicio": 5961,
+        "titulo": "Día 2"
+      },
+      {
+        "inicio": 11083,
+        "titulo": "Día 3"
+      }
+    ]
+  },
+  "relacionados": [
+    "tipos-de-bases-de-datos",
+    "normalizacion",
+    "tabla-hash",
+    "serverless",
+    "replicacion-y-sharding"
+  ],
+  "idea": "In DynamoDB you first list the access patterns —what questions will be asked— and build the keys from them; reading by key is immediate, but there are no free-form queries.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The tabbed filing cabinet",
+        "texto": "You decide **what you'll look it up by** —customer, date— before filing each folder. Finding what you planned is immediate; searching by something you didn't think of means rearranging the cabinet.",
+        "icono": "lupa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The reverse of SQL",
+      "texto": "In SQL you model entities and tables and improvise the queries afterward. DynamoDB, AWS's managed key-value service, **reverses the procedure**: access patterns first, then the keys."
+    },
+    {
+      "titulo": "The key decides the partition",
+      "texto": "Records are spread across internal partitions and each one's is computed by applying a **hash function** to its key. When a key is requested, the system knows which partition to go to without scanning anything."
+    },
+    {
+      "titulo": "You can't query by just any column",
+      "texto": "That is the price of speed: filtering by another attribute means scanning the whole table and paying for every read. To support more queries there are two tools, coming next."
+    },
+    {
+      "titulo": "Composite keys and suffixes",
+      "texto": "The key can have two parts: the **partition** key, which groups —for example, the user—, and the **sort** key, with prefixes or suffixes like “ORDER#2026-10”. One query then fetches a group's list, or only what starts with a prefix."
+    },
+    {
+      "titulo": "Secondary indexes",
+      "texto": "Secondary indexes are added for other queries. Since you pay per read and write unit, well-thought keys lower the bill."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Modeling in SQL and in DynamoDB",
+    "columnas": [
+      "SQL database",
+      "DynamoDB"
+    ],
+    "filas": [
+      {
+        "criterio": "You start with",
+        "valores": [
+          "Entities and tables",
+          "Access patterns: what questions will be asked"
+        ]
+      },
+      {
+        "criterio": "Queries",
+        "valores": [
+          "Improvised afterward with filters, sorting and joins",
+          "Only those the keys allow"
+        ]
+      },
+      {
+        "criterio": "What it offers",
+        "valores": [
+          "Flexibility, although a complex query takes time",
+          "Immediate read by key, thanks to the key's hash"
+        ]
+      },
+      {
+        "criterio": "If a pattern is missing",
+        "valores": [
+          "You write another query",
+          "The table has to be redesigned; secondary indexes only ease it"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Forgetting an access pattern",
+    "texto": "Adding it late can force you to **redesign the whole table**, and secondary indexes only ease it. List the questions before choosing keys. Try it in the machine: “When the date pattern is known” → “After modeling”."
+  },
+  "cuando": {
+    "si": [
+      "Access is **predictable**: sessions always looked up by their identifier.",
+      "You want immediate read by key at any scale."
+    ],
+    "no": [
+      "The business changes its questions every month: the model falls short.",
+      "You need to filter by any attribute as in SQL: you can, but by scanning the whole table and paying for every read.",
+      "Bad keys blow up the bill, which is paid per read and write."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Not to be confused with MongoDB",
+      "texto": "DynamoDB has no relation to MongoDB beyond both being non-relational."
+    },
+    {
+      "titulo": "And if you want classic relational",
+      "texto": "RDS, also from AWS, offers managed classic relational databases, where you choose the machine size and the replicas."
+    }
+  ],
+  "puntos_clave": [
+    "Access patterns are designed first and then the keys",
+    "The key decides the partition through a hash, which is why reading by key is immediate",
+    "Filtering by any attribute, as in SQL, means scanning the whole table",
+    "Composite keys, repeating the partition key with suffixes and secondary indexes widen the possible queries",
+    "Forgetting a pattern and adding it late may force you to redesign the table",
+    "You pay per read and write, so bad modeling translates into spending"
+  ],
+  "matices": [
+    "The video talks about responses under ten nanoseconds; that is an exaggeration: the advertised typical latency is single-digit milliseconds and only the optional cache gets down to microseconds.",
+    "Whether it is cheaper than a SQL database depends on the load and on the keys being well designed.",
+    "The comparison with Redis is an analogy of use, not a technical equivalence."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A table of records on the left, a hash function in the middle and three partitions on the right where each record lands according to its key.",
+    "interaccion": "The user defines their access patterns, the design proposes the key and marks which queries are solved and which are not; when a new pattern is added you see which part of the table would have to be redone."
+  }
+}

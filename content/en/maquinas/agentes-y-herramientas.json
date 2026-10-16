@@ -1,0 +1,254 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "ciclo",
+  "parametros": {
+    "alternativa": "Three actors in a row —machine, harness and model— with an approval gate above the harness and a context store below. The harness sends the model the task and the tool catalog; the model only answers by asking for one; the harness passes it through the gate and, if approved, runs it on the machine and returns the result to the model, in a loop. If rejected, the model gets the refusal and looks for another way.",
+    "resolucion": "The model does not act: it asks. The harness around it is what runs, approves and remembers, which is why it is the place to set limits.",
+    "controles": [
+      {
+        "id": "permiso",
+        "etiqueta": "The requested tool",
+        "opciones": [
+          {
+            "id": "ok",
+            "etiqueta": "Is approved"
+          },
+          {
+            "id": "no",
+            "etiqueta": "Is rejected",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "The harness sends the model the task and the tool catalog: the name and description of each tool.",
+                  "activos": [
+                    "arnes"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "arnes",
+                      "a": "modelo",
+                      "etiqueta": "task + catalog"
+                    }
+                  ],
+                  "sub": {
+                    "contexto": "1 message"
+                  }
+                },
+                {
+                  "texto": "The model runs nothing: it answers by asking for a tool, for example reading a file.",
+                  "mensajes": [
+                    {
+                      "de": "modelo",
+                      "a": "arnes",
+                      "etiqueta": "asks read(a.ts)"
+                    }
+                  ],
+                  "sub": {
+                    "contexto": "2 messages"
+                  }
+                },
+                {
+                  "texto": "Before running anything, the harness sends the request through the approval gate.",
+                  "activos": [
+                    "puerta"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "arnes",
+                      "a": "puerta",
+                      "etiqueta": "allow?"
+                    }
+                  ]
+                },
+                {
+                  "texto": "It is rejected: the gate lets nothing through and the machine is untouched.",
+                  "activos": [
+                    "puerta"
+                  ],
+                  "estados": {
+                    "puerta": "error"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "puerta",
+                      "a": "arnes",
+                      "etiqueta": "denied"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The harness tells the model about the refusal, and it has to find another way with what it has.",
+                  "mensajes": [
+                    {
+                      "de": "arnes",
+                      "a": "modelo",
+                      "etiqueta": "denied"
+                    }
+                  ],
+                  "sub": {
+                    "contexto": "3 messages"
+                  }
+                },
+                {
+                  "texto": "The model asks for a narrower alternative and the loop goes on: a refusal is information, not an ending.",
+                  "mensajes": [
+                    {
+                      "de": "modelo",
+                      "a": "arnes",
+                      "etiqueta": "asks again"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "maquina",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Machine",
+        "sub": "files, terminal"
+      },
+      {
+        "id": "arnes",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "Harness",
+        "sub": "the program",
+        "rol": "acento"
+      },
+      {
+        "id": "modelo",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Model",
+        "sub": "text only"
+      },
+      {
+        "id": "puerta",
+        "x": 46,
+        "y": 12,
+        "etiqueta": "Approval",
+        "tipo": "ficha"
+      },
+      {
+        "id": "contexto",
+        "x": 46,
+        "y": 88,
+        "etiqueta": "Context",
+        "tipo": "cilindro",
+        "sub": "empty"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "arnes",
+        "a": "modelo",
+        "tipo": "doble"
+      },
+      {
+        "de": "arnes",
+        "a": "maquina",
+        "tipo": "doble"
+      },
+      {
+        "de": "arnes",
+        "a": "puerta",
+        "tipo": "doble"
+      },
+      {
+        "de": "arnes",
+        "a": "contexto",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The harness sends the model the task and the tool catalog: the name and description of each tool.",
+        "activos": [
+          "arnes"
+        ],
+        "mensajes": [
+          {
+            "de": "arnes",
+            "a": "modelo",
+            "etiqueta": "task + catalog"
+          }
+        ],
+        "sub": {
+          "contexto": "1 message"
+        }
+      },
+      {
+        "texto": "The model runs nothing: it answers by asking for a tool, for example reading a file.",
+        "mensajes": [
+          {
+            "de": "modelo",
+            "a": "arnes",
+            "etiqueta": "asks read(a.ts)"
+          }
+        ],
+        "sub": {
+          "contexto": "2 messages"
+        }
+      },
+      {
+        "texto": "Before running anything, the harness sends the request through the approval gate.",
+        "activos": [
+          "puerta"
+        ],
+        "mensajes": [
+          {
+            "de": "arnes",
+            "a": "puerta",
+            "etiqueta": "allow?"
+          }
+        ]
+      },
+      {
+        "texto": "Approved: the harness runs the tool on the machine, not the model.",
+        "mensajes": [
+          {
+            "de": "arnes",
+            "a": "maquina",
+            "etiqueta": "read(a.ts)"
+          }
+        ],
+        "activos": [
+          "maquina"
+        ]
+      },
+      {
+        "texto": "The result returns to the harness and is added to the context, which grows with every turn.",
+        "mensajes": [
+          {
+            "de": "maquina",
+            "a": "arnes",
+            "etiqueta": "contents"
+          }
+        ],
+        "sub": {
+          "contexto": "3 messages"
+        }
+      },
+      {
+        "texto": "The harness hands it to the model and the loop repeats until the model answers without asking for any tool.",
+        "mensajes": [
+          {
+            "de": "arnes",
+            "a": "modelo",
+            "etiqueta": "result"
+          }
+        ],
+        "activos": [
+          "modelo"
+        ]
+      }
+    ]
+  }
+}

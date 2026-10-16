@@ -1,0 +1,35 @@
+{
+  "mecanica": "curva-de-coste",
+  "tipo": "comparar",
+  "parametros": {
+    "modo": "cumpleanos",
+    "alternativa": "Una curva que sube con el número de elementos repartidos al azar entre un número fijo de casillas y muestra la probabilidad de que al menos dos caigan en la misma. Con 365 casillas, los días del año, la curva llega al 50 % con solo 23 personas. Se puede cambiar el número de casillas a las de un hash de 16 o de 32 bits y ver cuántos elementos bastan para que haya colisión.",
+    "resolucion": "Las colisiones llegan mucho antes de llenar el espacio: el 50 % aparece con unos √N elementos, porque se comparan todas las parejas. Por eso un hash de 32 bits ya choca con unos 77.000 elementos, y por eso la seguridad exige hashes largos.",
+    "espacios": [
+      {
+        "id": "dias",
+        "etiqueta": "365 (días del año)",
+        "valor": 365
+      },
+      {
+        "id": "h16",
+        "etiqueta": "65.536 (hash de 16 bits)",
+        "valor": 65536
+      },
+      {
+        "id": "h32",
+        "etiqueta": "4.294.967.296 (hash de 32 bits)",
+        "valor": 4294967296
+      }
+    ],
+    "rotulos": {
+      "ctl_espacio": "Casillas posibles",
+      "ctl_n": "Elementos",
+      "eje_x": "Elementos repartidos",
+      "eje_y": "Prob. de colisión",
+      "s_prob": "Probabilidad",
+      "n50": "50 % con {n}",
+      "lec_cumple": "Con {n} {n|elemento|elementos} repartidos al azar en {N} casillas, la probabilidad de que al menos dos coincidan es del {p} %. Se llega al 50 % con solo {n50}."
+    }
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Concepto",
+  "description": "Un concepto del canal, con su explicación, el tramo de vídeo donde se cuenta y la máquina que lo hará visible. Un fichero por concepto e idioma en content/<idioma>/conceptos/. Dos formatos de texto conviven durante la migración: `desarrollo` (tres párrafos, el de siempre) o los bloques de la fase 2 (idea, analogia, pasos, ejemplo, error_tipico, cuando, detalles). Si hay bloques, se usan; content/reglas.json → bloques dice cuáles son obligatorios y con qué límites.",
+  "type": "object",
+  "required": [
+    "id",
+    "familia_id",
+    "orden",
+    "simbolo",
+    "titulo",
+    "resumen",
+    "puntos_clave",
+    "video",
+    "relacionados",
+    "maquina"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "familia_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "orden": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "simbolo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5,
+      "description": "Dos o tres letras (hasta cinco) de la baldosa de la Tabla: Ob, RAG, O(n)."
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "sinonimos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Otras formas de llamarlo, en español y en inglés, que el buscador reconoce."
+    },
+    "resumen": {
+      "type": "string",
+      "description": "Cubre el concepto entero, también lo que otras fichas fusionadas aportan."
+    },
+    "desarrollo": {
+      "type": "string",
+      "description": "Formato antiguo: explicación con palabras propias; los párrafos se separan con una línea en blanco. Solo mientras el concepto no tenga bloques."
+    },
+    "idea": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Bloque «En una frase»: lo que se lleva quien solo lea esto. Markdown mínimo (**negrita**, *cursiva*, `código`)."
+    },
+    "analogia": {
+      "type": "object",
+      "description": "Bloque «Piénsalo así». `origen: \"editorial\"` marca una analogía que NO sale de la fuente: se enseña con su aviso y el revisor la aprueba o la quita.",
+      "required": [
+        "origen",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "origen": {
+          "type": "string",
+          "enum": [
+            "fuente",
+            "editorial"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "titulo",
+              "texto",
+              "icono"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "titulo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "texto": {
+                "type": "string",
+                "minLength": 1
+              },
+              "icono": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Lista cerrada, pero no se enumera aquí: los trazos viven en ICONOS_ANALOGIA (src/app/bloques.ts) y validar-contenido.mjs comprueba que el icono exista (reglas.json → bloques.iconos)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "pasos": {
+      "type": "array",
+      "description": "Bloque «Cómo funciona»: secuencia, no prosa.",
+      "items": {
+        "type": "object",
+        "required": [
+          "titulo",
+          "texto"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "ejemplo": {
+      "type": "object",
+      "description": "Bloque de lo concreto. `tipo: \"codigo\"` lleva lenguaje, variantes y aviso_codigo; `tipo: \"comparativa\"` lleva columnas y filas. El autor elige el que aclara.",
+      "required": [
+        "tipo",
+        "titulo"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "codigo",
+            "comparativa"
+          ]
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lenguaje": {
+          "type": "string",
+          "enum": [
+            "ts"
+          ],
+          "description": "Solo ts por ahora: validar-codigo.mjs lo compila con tsc."
+        },
+        "variantes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "etiqueta",
+              "codigo"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "etiqueta": {
+                "type": "string",
+                "minLength": 1
+              },
+              "codigo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nota": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "aviso_codigo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "El aviso visible bajo el código: es ilustrativo, no sale de la fuente."
+        },
+        "columnas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "filas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "criterio",
+              "valores"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "criterio": {
+                "type": "string",
+                "minLength": 1
+              },
+              "valores": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "error_tipico": {
+      "type": "object",
+      "required": [
+        "titulo",
+        "texto"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "titulo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "texto": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "cuando": {
+      "type": "object",
+      "description": "Bloque «Cuándo sí y cuándo no». `no` puede faltar o ir vacío (la columna no se dibuja); `no_titulo` elige su rótulo.",
+      "required": [
+        "si"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "si": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "no": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "no_titulo": {
+          "type": "string",
+          "enum": [
+            "cuando_no",
+            "ojo_con"
+          ]
+        }
+      }
+    },
+    "detalles": {
+      "type": "array",
+      "description": "Bloque «Para ir más lejos»: letra pequeña plegable que corta el ritmo.",
+      "items": {
+        "type": "object",
+        "required": [
+          "titulo",
+          "texto"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "puntos_clave": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "matices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lo que el vídeo cuenta como regla y es opinión, lo que caduca y las correcciones de rigor. Se enseña como «según el vídeo» o con su salvedad."
+    },
+    "video": {
+      "type": "object",
+      "description": "El tramo principal. Los demás vídeos donde aparece el concepto van en `tambien_en`.",
+      "required": [
+        "id",
+        "titulo",
+        "inicio",
+        "segundos",
+        "url",
+        "que_cuenta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "inicio": {
+          "type": "string",
+          "pattern": "^[0-9]{1,2}:[0-9]{2}(:[0-9]{2})?$"
+        },
+        "segundos": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://www[.]youtube[.]com/watch[?]v=[A-Za-z0-9_-]+&t=[0-9]+s$"
+        },
+        "que_cuenta": {
+          "type": "string"
+        },
+        "capitulos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "inicio",
+              "titulo"
+            ],
+            "properties": {
+              "inicio": {
+                "type": "integer"
+              },
+              "titulo": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "tambien_en": {
+      "type": "array",
+      "description": "Otros vídeos del canal donde aparece (fichas fusionadas o absorbidas).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "titulo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relacionados": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    },
+    "maquina": {
+      "type": "object",
+      "description": "Encargo de la visualización (se construye en la tarea de visualizaciones). Ahora solo se declara qué se vería.",
+      "required": [
+        "tecnica",
+        "idea",
+        "interaccion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tecnica": {
+          "type": "string",
+          "enum": [
+            "svg",
+            "canvas",
+            "3d"
+          ]
+        },
+        "idea": {
+          "type": "string"
+        },
+        "interaccion": {
+          "type": "string"
+        },
+        "justificacion_3d": {
+          "type": "string",
+          "minLength": 40
+        }
+      }
+    }
+  }
+}

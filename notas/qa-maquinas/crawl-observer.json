@@ -1,0 +1,330 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 8Tres suscriptores están en la lista del canal. El canal solo conoce su interfaz: no sabe quiénes son. Toca el canal para publicar un vídeo, o a un suscriptor para que se vaya.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 8El canal publica «Patrones» y recorre su lista avisando de uno en uno: Ana, Luis, Eva.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 8Luis se da de baja: el canal lo saca de su lista. Los avisos ya no le llegan y el canal sigue igual.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 8El canal publica «Strategy» y recorre su lista avisando de uno en uno: Ana, Eva.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 8Marta se apunta: el canal añade una referencia a su lista y no cambia ni una línea. Eso es programar contra una interfaz.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 8El canal publica «Factory» y recorre su lista avisando de uno en uno: Ana, Eva, Marta.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 8Eva cierra la pestaña sin darse de baja. Ya no está, pero sigue en la lista del canal. Publica un vídeo y mira qué pasa.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 8El canal publica «Singleton» y recorre su lista avisando de uno en uno: Ana, Eva, Marta.",
+    "med": "",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Preguntando (pull)",
+    "En el aviso (push)",
+    "Opciones siguientes",
+    "Opciones anteriores",
+    "Se da de baja",
+    "Se olvida",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Publicar un vídeo"
+   ],
+   "medidores": [],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Un canal de vídeos a la izquierda y, a la derecha, cinco tarjetas: tres suscriptores —Ana, Luis y Eva— y dos huecos libres. Al tocar el canal publica un vídeo y avisa, uno por uno y por orden, a quienes están en su lista. Al tocar un suscriptor se va: si se da de baja, el canal lo saca de la lista; ",
+   "total": 8
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 8Three subscribers are on the channel's list. The channel only knows their interface: it doesn't know who they are. Tap the channel to publish a video, or a subscriber to make them leave.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 8The channel publishes “Patrones” and walks its list notifying one by one: Ana, Luis, Eva.",
+    "med": "",
+    "problemas": [
+     "pisan \"L\"/\"Patrones\"",
+     "pisan \"2\"/\"Patrones\"",
+     "pisan \"3\"/\"what?\""
+    ]
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 8Luis unsubscribes: the channel removes them from its list. Notices no longer reach them and the channel stays the same.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 8The channel publishes “Strategy” and walks its list notifying one by one: Ana, Eva.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 8Marta signs up: the channel adds a reference to its list and doesn't change a single line. That is programming against an interface.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 8The channel publishes “Factory” and walks its list notifying one by one: Ana, Eva, Marta.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 8Eva closes the tab without unsubscribing. They're gone, but still on the channel's list. Publish a video and see what happens.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 8The channel publishes “Singleton” and walks its list notifying one by one: Ana, Eva, Marta.",
+    "med": "",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "By asking (pull)",
+    "In the notice (push)",
+    "Next options",
+    "Previous options",
+    "Unsubscribes",
+    "Forgets to",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Publish a video"
+   ],
+   "medidores": [],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "A video channel on the left and, on the right, five cards: three subscribers —Ana, Luis and Eva— and two free slots. Tapping the channel publishes a video and notifies, one by one and in order, everyone on its list. Tapping a subscriber makes them leave: if they unsubscribe, the channel removes them",
+   "total": 8
+  },
+  "medInicial": []
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 8Tres suscriptores están en la lista del canal. El canal solo conoce su interfaz: no sabe quiénes son. Toca el canal para publicar un vídeo, o a un suscriptor para que se vaya.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 8El canal publica «Patrones» y recorre su lista avisando de uno en uno: Ana, Luis, Eva.",
+    "med": "",
+    "problemas": [
+     "pisan \"L\"/\"Patrones\"",
+     "pisan \"2\"/\"Patrones\"",
+     "pisan \"3\"/\"¿qué?\""
+    ]
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 8Luis se da de baja: el canal lo saca de su lista. Los avisos ya no le llegan y el canal sigue igual.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 8El canal publica «Strategy» y recorre su lista avisando de uno en uno: Ana, Eva.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 8Marta se apunta: el canal añade una referencia a su lista y no cambia ni una línea. Eso es programar contra una interfaz.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 8El canal publica «Factory» y recorre su lista avisando de uno en uno: Ana, Eva, Marta.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 8Eva cierra la pestaña sin darse de baja. Ya no está, pero sigue en la lista del canal. Publica un vídeo y mira qué pasa.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 8El canal publica «Singleton» y recorre su lista avisando de uno en uno: Ana, Eva, Marta.",
+    "med": "",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Preguntando (pull)",
+    "En el aviso (push)",
+    "Opciones siguientes",
+    "Opciones anteriores",
+    "Se da de baja",
+    "Se olvida",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Publicar un vídeo"
+   ],
+   "medidores": [],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Un canal de vídeos a la izquierda y, a la derecha, cinco tarjetas: tres suscriptores —Ana, Luis y Eva— y dos huecos libres. Al tocar el canal publica un vídeo y avisa, uno por uno y por orden, a quienes están en su lista. Al tocar un suscriptor se va: si se da de baja, el canal lo saca de la lista; ",
+   "total": 8
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 8Three subscribers are on the channel's list. The channel only knows their interface: it doesn't know who they are. Tap the channel to publish a video, or a subscriber to make them leave.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 8The channel publishes “Patrones” and walks its list notifying one by one: Ana, Luis, Eva.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 8Luis unsubscribes: the channel removes them from its list. Notices no longer reach them and the channel stays the same.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 8The channel publishes “Strategy” and walks its list notifying one by one: Ana, Eva.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 8Marta signs up: the channel adds a reference to its list and doesn't change a single line. That is programming against an interface.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 8The channel publishes “Factory” and walks its list notifying one by one: Ana, Eva, Marta.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 8Eva closes the tab without unsubscribing. They're gone, but still on the channel's list. Publish a video and see what happens.",
+    "med": "",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 8The channel publishes “Singleton” and walks its list notifying one by one: Ana, Eva, Marta.",
+    "med": "",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "By asking (pull)",
+    "In the notice (push)",
+    "Next options",
+    "Previous options",
+    "Unsubscribes",
+    "Forgets to",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Publish a video"
+   ],
+   "medidores": [],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "A video channel on the left and, on the right, five cards: three subscribers —Ana, Luis and Eva— and two free slots. Tapping the channel publishes a video and notifies, one by one and in order, everyone on its list. Tapping a subscriber makes them leave: if they unsubscribe, the channel removes them",
+   "total": 8
+  },
+  "medInicial": []
+ }
+}

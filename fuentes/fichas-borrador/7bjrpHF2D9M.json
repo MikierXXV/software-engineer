@@ -1,0 +1,137 @@
+{
+  "video": {
+    "id": "7bjrpHF2D9M",
+    "titulo": "Así se Aplica Extreme Programming En Un Equipo Real",
+    "url": "https://www.youtube.com/watch?v=7bjrpHF2D9M",
+    "canal": "BettaTech"
+  },
+  "familia": "proceso",
+  "conceptos": [
+    {
+      "id": "extreme-programming-ciclos-cortos",
+      "titulo": "Extreme Programming: valores y prácticas para ciclos muy cortos",
+      "resumen": "Es un conjunto de prácticas y principios para desarrollar producto entregando en ciclos muy breves y recibiendo comentarios del usuario con gran frecuencia.",
+      "desarrollo": "Extreme Programming, o XP, no es una receta cerrada sino una colección de valores, principios y prácticas pensados para construir mejor producto. Su eje es acortar al máximo el ciclo entre escribir algo y ver cómo reacciona quien lo usa. Si se entrega una porción pequeña, bien probada y funcional, el usuario puede opinar enseguida, y el equipo itera sobre lo aprendido.\n\nEl vídeo es una entrevista informal con una desarrolladora que cuenta su experiencia en un equipo concreto, no una exposición del libro de referencia. Por eso el relato refleja cómo se vive la metodología más que su definición formal. Se compara con Scrum: ambas prometen iteraciones y entregas, pero XP lleva la idea más lejos, al reducir los ciclos hasta el nivel de horas.\n\nUn matiz importante es que cada equipo puede adoptar solo las prácticas que le convengan. Dentro de una misma empresa distintos equipos aplican versiones distintas. La metodología se adapta al equipo, y no al revés.",
+      "puntos_clave": [
+        "Conjunto de valores, principios y prácticas",
+        "Ciclos cortos con comentarios frecuentes del usuario",
+        "Entregar partes pequeñas, probadas y funcionales",
+        "Se parece a Scrum pero con iteraciones más cortas",
+        "Cada equipo adopta las prácticas que le sirven"
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=7bjrpHF2D9M&t=30s",
+        "que_cuenta": "Describe XP como prácticas de ciclo corto y la comparación con otras metodologías."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos bucles de desarrollo, uno largo de varias semanas y otro corto de horas, con el número de veces que se recibe comentario del usuario.",
+        "interaccion": "El usuario acorta el ciclo con un deslizador y ve cómo aumentan las entregas y se adelantan los descubrimientos de errores.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "entrega-continua-en-xp",
+        "adaptar-las-practicas-al-equipo",
+        "tdd-desarrollo-guiado-por-pruebas"
+      ],
+      "avisos_rigor": [
+        "La entrevistada afirma no haber leído el libro de referencia; el contenido es experiencia personal y no una definición autorizada de XP."
+      ]
+    },
+    {
+      "id": "entrega-continua-en-xp",
+      "titulo": "Entrega continua: subir a producción varias veces al día",
+      "resumen": "En XP se despliega a producción muy a menudo, incluso varias veces al día, para obtener comentarios rápidos y reducir el riesgo de cada cambio.",
+      "desarrollo": "Mientras en Scrum se entrega al final de cada sprint, en la práctica descrita se llega a subir cambios a producción varias veces cada día. Esto es lo que se conoce como entrega continua, o CD por sus siglas en inglés. En lugar de acumular semanas de trabajo en una versión grande, se lanzan trozos pequeños nada más estar listos.\n\nEl beneficio es doble. Primero, el usuario ve y prueba los cambios casi de inmediato, y los comentarios llegan mientras el contexto está fresco. Segundo, cada despliegue es pequeño, de modo que si algo falla es fácil localizar la causa y revertir.\n\nPara que esto sea sostenible hacen falta otras prácticas: pruebas automáticas que den confianza, y un proceso de despliegue sin fricción. Sin esas condiciones, desplegar a menudo sería una fuente de errores. Por eso las prácticas de XP se refuerzan entre sí.",
+      "puntos_clave": [
+        "Despliegues pequeños y muy frecuentes",
+        "Se llama entrega continua (CD)",
+        "El usuario da comentarios casi de inmediato",
+        "Un cambio pequeño es fácil de localizar y revertir",
+        "Exige pruebas automáticas y un despliegue sin fricción"
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=7bjrpHF2D9M&t=62s",
+        "que_cuenta": "Explica que XP lleva la iteración al extremo con entregas a producción varias veces al día."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de tiempo con despliegues como puntos, comparando entregas quincenales con varias al día.",
+        "interaccion": "El usuario introduce un fallo en un despliegue y ve cuánto código hay que revisar en cada frecuencia de entrega.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "extreme-programming-ciclos-cortos",
+        "tdd-desarrollo-guiado-por-pruebas"
+      ],
+      "avisos_rigor": [
+        "Las condiciones necesarias para entregar tanto, como pruebas automáticas y despliegue sencillo, no se mencionan en el vídeo; se añaden como contexto del concepto."
+      ]
+    },
+    {
+      "id": "adaptar-las-practicas-al-equipo",
+      "titulo": "Adaptar las prácticas al equipo: el caso de la programación en pareja",
+      "resumen": "XP es un libro de recetas, no una ideología: se pueden adoptar unas prácticas y modificar otras según las necesidades de las personas del equipo.",
+      "desarrollo": "Una idea central del testimonio es que no hay que aplicar todo. XP se comporta como un recetario del que se eligen elementos, y es el equipo quien debe moldear la metodología, no al contrario. Si una práctica no funciona tal como está escrita, se le da la vuelta.\n\nEl ejemplo es la programación en pareja, en la que dos personas trabajan juntas en la misma tarea. A la entrevistada le generaba incomodidad, por su sensación de no estar a la altura, y notó que necesitaba trabajar a su ritmo, con su música, sin tener siempre a alguien al lado. El equipo ajustó la práctica: ella empezó a asumir también tareas en solitario.\n\nLa lección es práctica: una metodología es un medio para trabajar mejor, y si perjudica el bienestar o la productividad de alguien conviene revisarla. Las prácticas se evalúan por su efecto en el equipo concreto.",
+      "puntos_clave": [
+        "XP es un recetario, no una ideología",
+        "El equipo adapta la metodología, no al revés",
+        "Programación en pareja: dos personas en una tarea",
+        "Se ajustó permitiendo tareas individuales",
+        "Evaluar cada práctica por su efecto real"
+      ],
+      "cita_video": {
+        "inicio": "02:05",
+        "url": "https://www.youtube.com/watch?v=7bjrpHF2D9M&t=125s",
+        "que_cuenta": "Cuenta cómo su equipo adaptó la programación en pareja para que cada persona pudiera trabajar también a su ritmo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un menú de prácticas de XP con interruptores y un indicador de cómo encaja cada una con el equipo.",
+        "interaccion": "El usuario activa o desactiva prácticas y ajusta preferencias del equipo, y ve una sugerencia de combinación razonable.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "extreme-programming-ciclos-cortos",
+        "tdd-desarrollo-guiado-por-pruebas"
+      ],
+      "avisos_rigor": [
+        "Contiene una anécdota personal de la entrevistada; es un ejemplo, no evidencia general sobre la programación en pareja."
+      ]
+    },
+    {
+      "id": "tdd-desarrollo-guiado-por-pruebas",
+      "titulo": "TDD: desarrollo guiado por pruebas",
+      "resumen": "Se escribe primero una prueba que falla y luego el código mínimo para que pase; ese ciclo en pasos pequeños ayuda a diseñar el código.",
+      "desarrollo": "En TDD, el desarrollo guiado por pruebas, el orden habitual se invierte: antes del código de producción se escribe una prueba que describe lo que se quiere. Esa prueba falla porque la funcionalidad no existe, y se escribe lo necesario para que pase. Se repite el ciclo en pasos muy pequeños.\n\nLa ventaja que se destaca es que las pruebas facilitan el diseño del propio código. Al tener que escribir primero cómo se usará una pieza, se piensa en su interfaz antes que en su implementación, y cada prueba obliga a cubrir una pequeña porción. El resultado es un código con cobertura desde el principio.\n\nLa dificultad es de hábito. Quien llega con la mentalidad de ir directo a la implementación se ve tentado a saltarse los pasitos, y cuesta bastante contenerse. La entrevistada reconoce que aún le cuesta, lo que muestra que TDD es una disciplina que se aprende con práctica y no solo un conjunto de reglas.",
+      "puntos_clave": [
+        "Primero la prueba, luego el código",
+        "Pasos muy pequeños: una prueba por cada avance",
+        "Las pruebas ayudan a diseñar la interfaz del código",
+        "El código nace cubierto por pruebas",
+        "Resistir la tentación de ir directo a la implementación"
+      ],
+      "cita_video": {
+        "inicio": "02:36",
+        "url": "https://www.youtube.com/watch?v=7bjrpHF2D9M&t=156s",
+        "que_cuenta": "Explica TDD como guía del diseño del código y la dificultad de seguir los pasos pequeños."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un ciclo de tres fases con una prueba en rojo, el código mínimo y la prueba en verde, y un contador de ciclos.",
+        "interaccion": "El usuario avanza una a una las fases con un ejemplo y comprueba cómo la interfaz del código emerge de las pruebas.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "extreme-programming-ciclos-cortos",
+        "entrega-continua-en-xp"
+      ],
+      "avisos_rigor": [
+        "La ventaja sobre el diseño es la experiencia de la entrevistada; los estudios sobre TDD dan resultados mixtos y no se mencionan.",
+        "El vídeo no nombra explícitamente la fase de refactorización del ciclo habitual."
+      ]
+    }
+  ]
+}

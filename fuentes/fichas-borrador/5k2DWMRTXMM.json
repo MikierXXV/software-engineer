@@ -1,0 +1,201 @@
+{
+  "video": {
+    "id": "5k2DWMRTXMM",
+    "titulo": "6 ESTRUCTURAS de DATOS que todo INGENIERO debería CONOCER",
+    "url": "https://www.youtube.com/watch?v=5k2DWMRTXMM",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "notacion-asintotica",
+      "titulo": "Notación asintótica: medir cómo crece el coste",
+      "resumen": "Describe cómo aumenta el tiempo o la memoria de un algoritmo o una estructura de datos al crecer el tamaño de la entrada, ignorando constantes. Es la regla para comparar estructuras.",
+      "desarrollo": "Una estructura de datos es una forma de organizar información, por ejemplo una serie de temperaturas medidas durante días. Según cómo se organice, ciertas operaciones serán rápidas y otras lentas. Para compararlas hace falta un lenguaje común, y ese lenguaje es la notación asintótica.\n\nLo que expresa es la forma de la curva de crecimiento. Piensa en correr cien metros en un minuto a ritmo constante: doscientos metros llevan el doble y, en general, el tiempo para n metros es proporcional a n. Si se dibuja, sale una recta. En notación asintótica se dice que el coste es lineal, y se escribe O(n). Otros comportamientos habituales son el constante, que no depende del tamaño, y el logarítmico, que crece muy despacio.\n\nNo se miden segundos exactos, que dependen de la máquina, sino cómo escala el coste cuando la entrada se hace grande. Con esta herramienta se pueden analizar las estructuras siguientes y decidir cuál conviene para cada problema.",
+      "puntos_clave": [
+        "Una estructura de datos organiza información de cierta manera",
+        "La notación asintótica describe el crecimiento del coste con el tamaño",
+        "Lineal: el coste crece en proporción a la entrada",
+        "Constante: el coste no depende del tamaño",
+        "Permite comparar estructuras sin depender del hardware"
+      ],
+      "cita_video": {
+        "inicio": "01:01",
+        "url": "https://www.youtube.com/watch?v=5k2DWMRTXMM&t=61s",
+        "que_cuenta": "Introduce la notación asintótica con la analogía de correr metros a ritmo constante."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una gráfica con las curvas de coste constante, logarítmico, lineal y cuadrático frente al tamaño de la entrada.",
+        "interaccion": "El usuario mueve el tamaño de la entrada y ve cuánto sube cada curva, con una cuenta de operaciones al lado.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "array-o-vector",
+        "lista-enlazada",
+        "tabla-hash"
+      ],
+      "avisos_rigor": [
+        "La explicación simplifica: la notación O describe una cota superior, y el vídeo no distingue entre peor caso, caso medio y coste amortizado."
+      ]
+    },
+    {
+      "id": "array-o-vector",
+      "titulo": "Array o vector",
+      "resumen": "Una secuencia de elementos guardados contiguos en memoria. Acceder por índice es instantáneo, pero insertar o buscar puede costar tiempo lineal.",
+      "desarrollo": "En un array los datos ocupan posiciones de memoria consecutivas. Gracias a eso, conociendo la dirección del primer elemento, una sencilla fórmula da la del elemento número k, por lo que acceder a cualquiera cuesta lo mismo, tenga el array mil o cuatro mil millones de entradas. Es el motivo de que casi todos los lenguajes lo ofrezcan.\n\nLa contigüidad tiene un precio. Para almacenar los datos juntos hace falta un bloque libre suficientemente grande. En lenguajes de bajo nivel como C se fija el tamaño por adelantado, y añadir elementos de uno en uno al final no es buena idea: cuando el bloque ya no puede crecer porque el espacio siguiente está ocupado, el sistema debe copiar todo el contenido a otra zona. Esa inserción pasa a costar tiempo lineal.\n\nLa búsqueda también es lineal salvo que se sepa que el array está ordenado: el elemento buscado puede ser el último, así que en el peor caso hay que recorrerlo entero con un bucle y una condición. Por eso un array brilla cuando el tamaño es estable y se accede mucho por posición.",
+      "puntos_clave": [
+        "Elementos contiguos en memoria",
+        "Acceso por índice en tiempo constante",
+        "Crecer puede obligar a copiar todo, con coste lineal",
+        "Buscar sin orden previo es lineal",
+        "Ideal con tamaño estable y mucho acceso por posición"
+      ],
+      "cita_video": {
+        "inicio": "02:34",
+        "url": "https://www.youtube.com/watch?v=5k2DWMRTXMM&t=154s",
+        "que_cuenta": "Explica por qué el acceso por índice es constante y por qué insertar o buscar puede ser lineal."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila de celdas de memoria numeradas, con una fórmula de dirección y un bloque vecino ocupado que impide crecer.",
+        "interaccion": "El usuario accede a un índice y ve que es directo; añade elementos hasta que el array debe mudarse y se anima la copia.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "notacion-asintotica",
+        "lista-enlazada",
+        "pilas-y-colas"
+      ],
+      "avisos_rigor": [
+        "En lenguajes modernos los vectores dinámicos redimensionan con estrategia de duplicado, lo que da coste amortizado constante al añadir; el vídeo describe el peor caso."
+      ]
+    },
+    {
+      "id": "lista-enlazada",
+      "titulo": "Lista enlazada",
+      "resumen": "Nodos repartidos por la memoria y unidos por punteros. Insertar y borrar es muy barato, pero llegar a un elemento exige recorrer desde el principio.",
+      "desarrollo": "En una lista enlazada los elementos no ocupan posiciones contiguas. Cada nodo guarda su dato y un puntero al nodo siguiente; en las listas dobles, también al anterior. El conjunto se recorre siguiendo esa cadena de punteros.\n\nEsta forma hace que modificar la lista sea muy fácil. Para insertar, se crea el nodo y se ajustan un par de punteros. Para eliminar, se hace que el nodo anterior apunte al posterior y el elemento queda fuera sin mover nada más. Si ya se tiene la posición, ambas operaciones tardan lo mismo con diez elementos que con un millón.\n\nLa contrapartida es el acceso. Como los nodos están dispersos, no existe una fórmula que lleve al elemento número k; hay que partir de la cabeza y avanzar puntero a puntero, con coste lineal. Es el reverso del array: inserciones baratas y accesos caros, frente a accesos baratos e inserciones caras.",
+      "puntos_clave": [
+        "Nodos dispersos conectados con punteros",
+        "Simple (siguiente) o doble (anterior y siguiente)",
+        "Insertar y eliminar solo reajusta punteros",
+        "Acceder a un elemento exige recorrer la lista",
+        "Contrapuesta al array en sus costes"
+      ],
+      "cita_video": {
+        "inicio": "04:38",
+        "url": "https://www.youtube.com/watch?v=5k2DWMRTXMM&t=278s",
+        "que_cuenta": "Compara la lista enlazada con el array y detalla qué operaciones salen baratas y cuáles caras."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Cajas con flechas entre ellas que se reconfiguran al insertar o borrar un nodo.",
+        "interaccion": "El usuario inserta o elimina nodos y ve cuántos punteros cambian; también pide el elemento k y cuenta los saltos necesarios.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "array-o-vector",
+        "notacion-asintotica"
+      ],
+      "avisos_rigor": [
+        "Se presentan inserciones constantes sin precisar que antes hay que localizar la posición, lo que sí cuesta tiempo lineal.",
+        "No se menciona que en hardware actual la mala localidad de memoria penaliza a las listas más de lo que sugiere la teoría."
+      ]
+    },
+    {
+      "id": "tabla-hash",
+      "titulo": "Tabla hash",
+      "resumen": "Guarda pares clave-valor y usa una función de dispersión que convierte la clave en un índice, de modo que buscar y almacenar cuesta tiempo constante en el caso típico.",
+      "desarrollo": "Una tabla hash almacena valores asociados a claves, y la clave puede ser un número, un texto o incluso un objeto. El truco es la función hash: recibe la clave y devuelve un índice, que indica en qué posición se guarda el valor. Para recuperarlo se aplica la misma función y se va directamente al sitio, sin recorrer nada.\n\nPor eso el acceso, la inserción y la búsqueda por clave son de coste constante de media, independientemente de cuántos pares haya, igual que un array pero con claves arbitrarias. Es una de las estructuras más usadas y de las más preguntadas en entrevistas técnicas.\n\nHay una complicación que el vídeo deja para otro: dos claves distintas pueden producir el mismo índice, lo que se llama colisión, y las implementaciones necesitan una estrategia para resolverlo. Aun así, en la práctica un diccionario o mapa de cualquier lenguaje es una tabla hash, y suele ser la opción cuando se quiere buscar rápido por clave.",
+      "puntos_clave": [
+        "Pares clave-valor",
+        "La función hash convierte una clave en un índice",
+        "Acceso y búsqueda por clave en tiempo constante",
+        "La clave puede ser texto u objeto, no solo un número",
+        "Las colisiones requieren una estrategia de resolución"
+      ],
+      "cita_video": {
+        "inicio": "06:11",
+        "url": "https://www.youtube.com/watch?v=5k2DWMRTXMM&t=371s",
+        "que_cuenta": "Resume cómo funciona una tabla hash y por qué sus accesos son constantes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila de cubetas numeradas y una función hash que traduce palabras en índices con flechas.",
+        "interaccion": "El usuario inserta claves y ve a qué cubeta van; al forzar una colisión se muestra cómo se encadenan en la misma posición.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "array-o-vector",
+        "notacion-asintotica"
+      ],
+      "avisos_rigor": [
+        "El coste constante es el caso típico; con muchas colisiones o una mala función hash puede degradarse hasta lineal, y el vídeo lo remite a otro contenido."
+      ]
+    },
+    {
+      "id": "pilas-y-colas",
+      "titulo": "Pilas y colas",
+      "resumen": "Dos estructuras restringidas: la pila entrega primero lo último que entró, la cola lo primero. Son la base de los recorridos en profundidad y en anchura de grafos.",
+      "desarrollo": "Pilas y colas se implementan normalmente sobre un array, pero se diferencian por el orden en que dejan sacar los datos. En una pila solo se puede retirar el último elemento colocado, como en un montón de platos donde solo se coge el de arriba. Se llama LIFO, último en entrar, primero en salir, y la operación de sacar se conoce como pop.\n\nLa cola funciona al revés, como la fila de un cine o un supermercado: el primero en llegar es el primero en ser atendido. Es FIFO, primero en entrar, primero en salir.\n\nEsta diferencia tiene consecuencias en algoritmos. El recorrido en profundidad de un grafo emplea una pila, de modo que se sigue un camino hasta el fondo antes de volver. El recorrido en anchura emplea una cola y visita los nodos nivel por nivel. Elegir una u otra estructura cambia el orden en que se explora el mismo grafo.",
+      "puntos_clave": [
+        "Pila: LIFO, solo se retira el último añadido",
+        "Cola: FIFO, sale primero el que llegó antes",
+        "Suelen implementarse sobre arrays",
+        "La búsqueda en profundidad usa una pila",
+        "La búsqueda en anchura usa una cola"
+      ],
+      "cita_video": {
+        "inicio": "07:14",
+        "url": "https://www.youtube.com/watch?v=5k2DWMRTXMM&t=434s",
+        "que_cuenta": "Contrasta pilas y colas con las imágenes de los platos y la fila y las enlaza con recorridos de grafos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una pila vertical de platos y una cola horizontal de personas, ambas con operaciones de entrada y salida.",
+        "interaccion": "El usuario encola y apila los mismos elementos y retira uno a uno, comprobando que el orden de salida se invierte.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "grafos-arboles-y-heaps",
+        "array-o-vector"
+      ],
+      "avisos_rigor": [
+        "Se dice que ambas son prácticamente vectores; es una implementación habitual pero no la única, y una cola eficiente puede basarse en una lista enlazada."
+      ]
+    },
+    {
+      "id": "grafos-arboles-y-heaps",
+      "titulo": "Grafos, árboles y heaps",
+      "resumen": "Un grafo representa relaciones entre entidades. Los árboles son grafos con un solo camino entre dos nodos, y los heaps son árboles que permiten obtener el mínimo o el máximo enseguida.",
+      "desarrollo": "Un grafo modela relaciones: distancias entre ciudades, conexiones entre personas. Existen muchos tipos. Los árboles son un caso especial en el que entre dos nodos cualquiera hay un único camino; todos los árboles son grafos, pero no al revés. Esa jerarquía permite optimizar muchos algoritmos, sobre todo de búsqueda, y hay variantes con usos concretos, como los árboles de Merkle en las cadenas de bloques para verificar datos con rapidez.\n\nUn heap es un árbol binario completo con una regla sobre el orden. En un heap de mínimos cada nodo es menor que sus hijos, y en uno de máximos, mayor. Con eso el elemento extremo siempre queda en la raíz y se consulta en tiempo constante. Es la base de las colas de prioridad.\n\nEl precio es mantener la regla. Al insertar o eliminar hay que reubicar nodos para restaurar el orden, y eso cuesta tiempo logarítmico, porque solo se recorre una rama del árbol.",
+      "puntos_clave": [
+        "Un grafo expresa relaciones entre entidades",
+        "Árbol: grafo con un único camino entre cada par de nodos",
+        "Heap: árbol binario completo con orden entre padre e hijos",
+        "El mínimo o máximo se obtiene en tiempo constante",
+        "Insertar y borrar en un heap cuesta tiempo logarítmico"
+      ],
+      "cita_video": {
+        "inicio": "08:46",
+        "url": "https://www.youtube.com/watch?v=5k2DWMRTXMM&t=526s",
+        "que_cuenta": "Presenta los grafos y los árboles y añade los heaps como estructura bonus para colas de prioridad."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol binario dibujado como heap con la raíz resaltada y animaciones de intercambio de nodos al insertar.",
+        "interaccion": "El usuario inserta números en un heap de mínimos o máximos y ve cómo el nuevo valor sube hasta su sitio; extrae la raíz y observa la reordenación.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "pilas-y-colas",
+        "notacion-asintotica"
+      ],
+      "avisos_rigor": [
+        "El vídeo condensa los grafos en una frase aunque son un campo enorme; es una introducción y no cubre sus algoritmos.",
+        "El heap se llama a veces «árbol binario completo» y su obtención de mínimo en tiempo constante supone que no se busca otro elemento."
+      ]
+    }
+  ]
+}

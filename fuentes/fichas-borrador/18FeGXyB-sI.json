@@ -1,0 +1,145 @@
+{
+  "video": {
+    "id": "18FeGXyB-sI",
+    "titulo": "¿Qué es esto del Loop Engineering?",
+    "url": "https://www.youtube.com/watch?v=18FeGXyB-sI",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "loop-engineering",
+      "titulo": "Loop engineering: de pedir prompts a diseñar bucles",
+      "resumen": "Diseñar un flujo automático en el que un agente de IA sigue pasos definidos con una capa de retroalimentación, en lugar de lanzar un prompt suelto cada vez.",
+      "desarrollo": "La forma habitual de trabajar con IA es conversacional: se le pide algo, como corregir un fallo o implementar una función, y se supervisa el resultado sentado delante del ordenador. Incluso con herramientas avanzadas, todo arranca con una petición humana.\n\nLa idea que se ha popularizado con el nombre de loop engineering es dar un paso más: diseñar un ciclo completo que la IA recorre sola. Hay un disparador que lo inicia, unos pasos encadenados, una comprobación de resultados y un cierre. Para describirlo se habla de bucle abierto, que es el uso tradicional con prompts, y bucle cerrado, en el que el propio sistema recibe feedback y se ajusta.\n\nHay que distinguirlo del bucle agéntico interno, donde un agente recibe una entrada y va usando herramientas hasta responder. El que aquí se menciona es un bucle de orquestación, que decide cuándo arrancar sesiones de agentes y cuándo se da por terminado el trabajo. El autor lo ve como una automatización con IA, algo que ya existía con otro nombre.",
+      "puntos_clave": [
+        "Pasa de un prompt puntual a un flujo que se repite solo.",
+        "Bucle abierto: prompt manual; bucle cerrado: con feedback.",
+        "Incluye disparador, pasos, verificación y cierre.",
+        "No es lo mismo que el bucle interno de un agente con herramientas.",
+        "Es un bucle de orquestación entre sesiones de agentes."
+      ],
+      "cita_video": {
+        "inicio": "03:07",
+        "url": "https://www.youtube.com/watch?v=18FeGXyB-sI&t=187s",
+        "que_cuenta": "Define el concepto de bucle de orquestación y lo separa del bucle agéntico interno."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos diagramas: una flecha única humano → prompt → IA, y un ciclo cerrado con disparador, agente, prueba y retroalimentación.",
+        "interaccion": "El usuario pulsa disparar y sigue el recorrido del ciclo, activando o desactivando el paso de feedback."
+      },
+      "relacionados": ["bucle-cerrado-de-correccion-de-errores", "harness-vs-loop-engineering", "human-in-the-loop-vs-on-the-loop"],
+      "avisos_rigor": [
+        "Loop engineering es un término muy reciente y sin definición estable; la descripción refleja la interpretación del autor tras revisar publicaciones en redes.",
+        "El autor lo presenta como una etiqueta nueva para automatizaciones que ya existían."
+      ]
+    },
+    {
+      "id": "bucle-cerrado-de-correccion-de-errores",
+      "titulo": "Ejemplo: un bucle cerrado que corrige errores",
+      "resumen": "Una herramienta de monitorización dispara un agente que escribe una prueba del fallo, lo arregla y abre una pull request sin intervención humana inicial.",
+      "desarrollo": "En el modo abierto, el desarrollador abre el asistente de código y le pide que arregle un fallo o implemente un ticket. Con un bucle cerrado, la petición sale del propio sistema: una herramienta de seguimiento de errores, como Sentry, detecta una excepción y lanza un disparador.\n\nEse disparador construye un prompt con la traza de la pila y la información relevante y arranca un agente. El agente escribe primero un test que reproduce el fallo, después modifica el código hasta que el test pasa y, al terminar, abre una pull request con el arreglo. Nadie tuvo que escribir un prompt.\n\nLa clave no es la IA sino la estructura: hay un evento de entrada, una secuencia con verificación mediante pruebas y un resultado entregable. Los humanos suelen entrar al final para revisar la PR. Es, en esencia, una automatización clásica de integración continua en la que uno de los pasos lo ejecuta un modelo.",
+      "puntos_clave": [
+        "El evento (un error registrado) inicia el flujo, no una persona.",
+        "El agente crea un test que reproduce el fallo.",
+        "Luego corrige el código hasta superar ese test.",
+        "Termina abriendo una pull request para revisión.",
+        "Es una automatización donde un paso lo hace un modelo."
+      ],
+      "cita_video": {
+        "inicio": "04:39",
+        "url": "https://www.youtube.com/watch?v=18FeGXyB-sI&t=279s",
+        "que_cuenta": "Baja el concepto a tierra con un ejemplo de un error que dispara un agente hasta crear la pull request."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una cadena de pasos: error detectado, prompt generado, test, corrección y pull request.",
+        "interaccion": "El usuario provoca un error y ve avanzar cada etapa, con la opción de pausar la ejecución en la revisión."
+      },
+      "relacionados": ["loop-engineering", "human-in-the-loop-vs-on-the-loop"],
+      "avisos_rigor": [
+        "El ejemplo con Sentry es ilustrativo del autor, no una configuración descrita por los creadores de las herramientas citadas."
+      ]
+    },
+    {
+      "id": "harness-vs-loop-engineering",
+      "titulo": "Harness engineering frente a loop engineering",
+      "resumen": "El harness es el conjunto de herramientas y capacidades que se da a un agente; el loop es el flujo que decide cuándo y cómo se lanzan esos agentes.",
+      "desarrollo": "Con tantos nombres nuevos, es fácil confundirlos. Una forma de separarlos es por el nivel al que actúan. Harness engineering es todo lo que rodea al agente para que trabaje bien: skills, herramientas, servidores MCP y el ecosistema que se le ofrece.\n\nLoop engineering queda un nivel por encima: orquesta cuándo se lanza una nueva sesión de agentes ante un evento y cuándo se considera terminado su trabajo. Un ejemplo: se crea un ticket en una herramienta de gestión con una necesidad de usuario; eso dispara agentes que redactan las especificaciones y te mandan una notificación para revisarlas. Si las apruebas, otros agentes implementan y entregan una pull request con sus tests.\n\nDicho de otra manera, el harness define con qué trabaja el agente y el loop define qué hace en secuencia y con qué disparadores. Esta frontera es la interpretación del autor; en la comunidad no hay consenso formal sobre ella.",
+      "puntos_clave": [
+        "Harness: skills, herramientas, MCP y entorno del agente.",
+        "Loop: orquestación de sesiones, disparadores y condición de fin.",
+        "Un ticket nuevo puede iniciar un flujo de especificación e implementación.",
+        "El humano puede aprobar pasos intermedios.",
+        "La distinción es una lectura personal, sin estándar."
+      ],
+      "cita_video": {
+        "inicio": "06:12",
+        "url": "https://www.youtube.com/watch?v=18FeGXyB-sI&t=372s",
+        "que_cuenta": "Aclara la diferencia entre harness y loop y propone un flujo desde un ticket hasta una pull request."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos capas concéntricas: dentro el agente con su harness de herramientas; fuera el bucle que lo dispara y evalúa.",
+        "interaccion": "El usuario activa un evento y ve qué parte corresponde al harness y qué parte al loop."
+      },
+      "relacionados": ["loop-engineering", "human-in-the-loop-vs-on-the-loop"],
+      "avisos_rigor": [
+        "La frontera entre harness y loop engineering la fija el autor según su criterio; otras fuentes pueden usar los términos de otra manera."
+      ]
+    },
+    {
+      "id": "human-in-the-loop-vs-on-the-loop",
+      "titulo": "Human in the loop frente a human on the loop",
+      "resumen": "En el primer caso la persona interviene en cada paso; en el segundo diseña y supervisa el flujo sin estar dentro de cada iteración.",
+      "desarrollo": "Estas expresiones aparecen mucho en los artículos sobre bucles. Human in the loop significa que una persona forma parte de cada paso: revisa, corrige y da el visto bueno de manera continua, tal como ocurre al trabajar con un asistente en modo conversacional.\n\nHuman on the loop coloca a la persona un nivel más arriba. Es quien define el flujo de trabajo, fija las reglas y los puntos de control, y observa su funcionamiento, pero no está dentro de cada vuelta. Puede intervenir en hitos concretos, como aprobar unas especificaciones antes de que se implementen.\n\nLa diferencia es de grado de autonomía, y no hay una opción mejor en general. Cuanta más autonomía se deja al sistema, más importante es acotar permisos, definir cuándo parar y revisar los resultados con criterio. Son conceptos que ya existían en automatización y en sistemas supervisados.",
+      "puntos_clave": [
+        "In the loop: la persona participa en cada paso.",
+        "On the loop: la persona diseña y vigila el flujo.",
+        "El humano puede aprobar en hitos concretos.",
+        "Más autonomía exige más límites y revisión.",
+        "Son términos nuevos para ideas que ya existían."
+      ],
+      "cita_video": {
+        "inicio": "07:45",
+        "url": "https://www.youtube.com/watch?v=18FeGXyB-sI&t=465s",
+        "que_cuenta": "Explica los términos in the loop y on the loop como nuevas etiquetas de ideas ya conocidas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un ciclo de pasos con la figura de una persona dentro del ciclo y otra versión con la persona fuera, junto al diseño del flujo.",
+        "interaccion": "El usuario mueve a la persona dentro o fuera del ciclo y se muestra qué pasos quedan automáticos."
+      },
+      "relacionados": ["loop-engineering", "coste-de-los-bucles-de-agentes"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "coste-de-los-bucles-de-agentes",
+      "titulo": "Coste y control de los bucles de agentes",
+      "resumen": "Los flujos que lanzan agentes de forma repetida consumen tokens y pueden disparar la factura, así que conviene automatizar con criterio y medir el gasto.",
+      "desarrollo": "Cada ejecución de un agente consume tokens, y los precios de las suscripciones y del uso van al alza. Si un diseño lanza subagentes en cascada y los mantiene funcionando de manera continua, el coste puede crecer sin que nadie lo note hasta recibir la factura.\n\nPor eso, antes de montar bucles complejos solo porque estén de moda, hay que preguntarse qué problema resuelven y si compensan su coste. Cabe limitar el número de iteraciones, poner un presupuesto máximo por ejecución, medir el consumo y empezar con flujos pequeños.\n\nEl argumento general del vídeo es más amplio: más que memorizar términos que caducan en semanas, interesa aprender los fundamentos y juzgar con criterio propio cuándo algo es realmente nuevo y cuándo es un viejo concepto reempaquetado.",
+      "puntos_clave": [
+        "Cada ejecución de agente consume tokens.",
+        "Los bucles continuos pueden disparar el coste.",
+        "Conviene fijar límites de iteraciones y presupuesto.",
+        "Empieza con automatizaciones pequeñas y mide el gasto.",
+        "Prioriza los fundamentos sobre los nombres de moda."
+      ],
+      "cita_video": {
+        "inicio": "08:16",
+        "url": "https://www.youtube.com/watch?v=18FeGXyB-sI&t=496s",
+        "que_cuenta": "Advierte del coste de lanzar subagentes en bucle y reivindica aprender fundamentos frente a seguir modas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un contador de coste que sube con el número de agentes e iteraciones de un bucle.",
+        "interaccion": "El usuario ajusta agentes e iteraciones y ve el gasto estimado y el efecto de poner un límite."
+      },
+      "relacionados": ["loop-engineering", "human-in-the-loop-vs-on-the-loop"],
+      "avisos_rigor": [
+        "Las afirmaciones sobre precios crecientes de tokens y suscripciones son una apreciación del autor y pueden estar desactualizadas."
+      ]
+    }
+  ]
+}

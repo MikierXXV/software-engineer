@@ -1,0 +1,219 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A specification that an AI turns into code, and a table linking each requirement to its test. In spec-first the specification is written beforehand, but the code is edited by hand and the spec falls out of date. In spec-as-source the code is always regenerated from the specification and never touched. Removing a test flags the requirement as uncovered.",
+    "resolucion": "Developing with specifications moves intent into a document the AI can act on. What matters is which source is in charge: if the code is edited by hand, the spec ages.",
+    "controles": [
+      {
+        "id": "carril",
+        "etiqueta": "Which source is in charge",
+        "opciones": [
+          {
+            "id": "first",
+            "etiqueta": "Spec-first"
+          },
+          {
+            "id": "source",
+            "etiqueta": "Spec-as-source",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "codigo",
+                  "sub": "generated, never edited"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The specification is the only source: it describes what the system must do, in plain language.",
+                  "activos": [
+                    "spec"
+                  ]
+                },
+                {
+                  "texto": "The AI generates the code from the specification. Nobody edits it by hand.",
+                  "mensajes": [
+                    {
+                      "de": "spec",
+                      "a": "ia"
+                    },
+                    {
+                      "de": "ia",
+                      "a": "codigo"
+                    }
+                  ],
+                  "sub": {
+                    "codigo": "generated v1"
+                  }
+                },
+                {
+                  "texto": "The requirement changes: now the coupon expires after 30 days. Only the specification is edited.",
+                  "activos": [
+                    "spec"
+                  ],
+                  "sub": {
+                    "spec": "v2: expires in 30 days"
+                  }
+                },
+                {
+                  "texto": "The code is regenerated from the new specification. Spec and code cannot drift apart.",
+                  "mensajes": [
+                    {
+                      "de": "spec",
+                      "a": "ia"
+                    },
+                    {
+                      "de": "ia",
+                      "a": "codigo"
+                    }
+                  ],
+                  "sub": {
+                    "codigo": "generated v2"
+                  },
+                  "estados": {
+                    "codigo": "ok"
+                  }
+                },
+                {
+                  "texto": "Removing a test by hand leaves a requirement unchecked: the traceability table flags it.",
+                  "celdas": {
+                    "traza": {
+                      "1,1": "no test"
+                    }
+                  },
+                  "estados": {
+                    "traza": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "spec",
+        "x": 14,
+        "y": 22,
+        "etiqueta": "Specification",
+        "sub": "v1: the coupon expires",
+        "rol": "acento",
+        "movil": [
+          22,
+          8
+        ]
+      },
+      {
+        "id": "ia",
+        "tipo": "circulo",
+        "x": 44,
+        "y": 22,
+        "etiqueta": "AI",
+        "movil": [
+          50,
+          8
+        ]
+      },
+      {
+        "id": "codigo",
+        "x": 78,
+        "y": 22,
+        "etiqueta": "Code",
+        "sub": "generated v1",
+        "movil": [
+          78,
+          8
+        ]
+      },
+      {
+        "id": "traza",
+        "tipo": "tabla",
+        "x": 50,
+        "y": 74,
+        "etiqueta": "Traceability",
+        "columnas": [
+          "Requirement",
+          "Test"
+        ],
+        "filas": [
+          [
+            "The coupon applies",
+            "✓ tested"
+          ],
+          [
+            "The coupon expires",
+            "✓ tested"
+          ]
+        ],
+        "movil": [
+          50,
+          40
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "spec",
+        "a": "ia"
+      },
+      {
+        "de": "ia",
+        "a": "codigo"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The specification is written before the code: clear, checkable requirements.",
+        "activos": [
+          "spec"
+        ]
+      },
+      {
+        "texto": "The AI generates the code from it.",
+        "mensajes": [
+          {
+            "de": "spec",
+            "a": "ia"
+          },
+          {
+            "de": "ia",
+            "a": "codigo"
+          }
+        ],
+        "sub": {
+          "codigo": "generated v1"
+        }
+      },
+      {
+        "texto": "An odd case appears and someone fixes the code by hand, directly.",
+        "activos": [
+          "codigo"
+        ],
+        "sub": {
+          "codigo": "edited by hand"
+        }
+      },
+      {
+        "texto": "The specification still says what it said before: it no longer describes what the code does.",
+        "estados": {
+          "spec": "error"
+        },
+        "sub": {
+          "spec": "out of date"
+        }
+      },
+      {
+        "texto": "Removing a test by hand leaves a requirement unchecked: the traceability table flags it.",
+        "celdas": {
+          "traza": {
+            "1,1": "no test"
+          }
+        },
+        "estados": {
+          "traza": "error"
+        }
+      }
+    ]
+  }
+}

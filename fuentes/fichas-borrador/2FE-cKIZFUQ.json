@@ -1,0 +1,96 @@
+{
+  "video": {
+    "id": "2FE-cKIZFUQ",
+    "titulo": "¿Qué diferencias hay entre LENGUAJES de PROGRAMACIÓN?",
+    "url": "https://www.youtube.com/watch?v=2FE-cKIZFUQ",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "paradigmas-de-programacion",
+      "titulo": "Paradigmas de programación",
+      "resumen": "Un paradigma es el estilo de pensamiento sobre el que se construye un lenguaje: imperativo, funcional, lógico o mezclas de ellos. Saber cuál usas te dice qué problemas se expresan con naturalidad.",
+      "desarrollo": "Un programa es, en el fondo, una lista de operaciones que se aplican sobre un estado guardado en memoria. Un lenguaje de programación es el conjunto de reglas de sintaxis con el que describimos esas operaciones, y casi todos se agrupan en unos pocos arquetipos llamados paradigmas.\n\nEn el paradigma imperativo das órdenes paso a paso: haz esto, luego esto otro, con condicionales y bucles que modifican variables. En el funcional se evitan los bucles explícitos y se componen funciones pequeñas que transforman datos, apoyándose en la recursión. En el lógico no das pasos sino hechos y reglas, y el motor decide si una proposición se cumple. Hoy los lenguajes más usados son multiparadigma: mezclan objetos, funciones y rasgos declarativos.\n\nLa utilidad práctica se ve con un ejemplo: filtrar y transformar una lista. En estilo imperativo recorres con un bucle, vas añadiendo a un array nuevo lo que pasa el filtro y luego lo procesas. En estilo funcional encadenas filter y map, cada uno con una responsabilidad concreta, y el razonamiento es otro. Elegir paradigma, o al menos reconocer en cuál se apoya tu lenguaje, es la primera forma de distinguir lenguajes: la semántica, cómo se piensa en ellos.",
+      "puntos_clave": [
+        "Un programa es un conjunto de operaciones más estado en memoria",
+        "El lenguaje aporta las reglas de sintaxis para describirlo",
+        "Imperativo: órdenes secuenciales con condicionales y bucles",
+        "Funcional: funciones que transforman datos y recursión en lugar de bucles",
+        "Lógico: reglas y hechos que el motor evalúa",
+        "La mayoría de lenguajes generalistas son multiparadigma"
+      ],
+      "cita_video": {
+        "inicio": "03:06",
+        "url": "https://www.youtube.com/watch?v=2FE-cKIZFUQ&t=186s",
+        "que_cuenta": "Define qué es un lenguaje de programación y recorre los paradigmas imperativo, funcional, lógico y mixto."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una misma tarea (filtrar y duplicar los números pares de una lista) mostrada en dos columnas: a la izquierda el bucle imperativo con un acumulador, a la derecha la cadena filter → map como tuberías.",
+        "interaccion": "El usuario cambia la lista de entrada y avanza paso a paso; en cada paso se resalta qué línea o qué tubería actúa y cómo cambia el estado."
+      },
+      "relacionados": ["lenguajes-compilados-vs-interpretados"],
+      "avisos_rigor": [
+        "Presenta los paradigmas como categorías cerradas, pero la mayoría de lenguajes reales los combinan",
+        "La afirmación de que el funcional puro carece de bucles es una simplificación: depende del lenguaje"
+      ]
+    },
+    {
+      "id": "lenguajes-compilados-vs-interpretados",
+      "titulo": "Lenguajes compilados frente a interpretados",
+      "resumen": "Un lenguaje compilado se traduce de antemano a código máquina de una arquitectura concreta; uno interpretado se lee y ejecuta sobre la marcha. Eso explica diferencias de velocidad, portabilidad y momento en que aparecen los errores.",
+      "desarrollo": "Cada procesador entiende un repertorio de instrucciones propio de su arquitectura (x86, ARM, MIPS…). Un compilador toma el código fuente y lo traduce entero a esas instrucciones nativas, de modo que el resultado se ejecuta directamente en el chip. Es el caso de C, C++, Go o Rust. La consecuencia es velocidad y binarios compactos, pero también que el ejecutable de una arquitectura no sirve en otra: hay que compilar uno por plataforma. La transición de los Mac de Intel a los chips M1 lo ilustra, y por eso existe una capa de traducción como Rosetta, que cuesta rendimiento.\n\nUn lenguaje interpretado, como JavaScript o Python, lo lee un intérprete mientras se ejecuta. Se gana portabilidad: basta con que cada plataforma tenga su intérprete, y por eso domina en la web. A cambio, un error como usar una variable inexistente solo salta cuando la ejecución llega a esa línea, es decir, en tiempo de ejecución, mientras que el compilador suele detener esos fallos antes de generar el binario.\n\nTypeScript es un caso intermedio: no genera código máquina, sino que se transpila a JavaScript, pero aun así permite comprobar tipos antes de ejecutar y recuperar parte de la seguridad de la compilación. Elegir entre uno y otro es elegir entre rendimiento y control cercano al hardware o alcance multiplataforma.",
+      "puntos_clave": [
+        "Compilar es traducir todo el programa a instrucciones nativas del procesador",
+        "Un binario compilado está atado a una arquitectura concreta",
+        "El intérprete lee el código mientras corre, con errores solo en ejecución",
+        "El compilador atrapa fallos antes de que el programa llegue a ejecutarse",
+        "TypeScript se transpila a JavaScript y añade comprobación de tipos",
+        "Web y frontend tienden a lo interpretado; sistemas y backends, a lo compilado"
+      ],
+      "cita_video": {
+        "inicio": "05:40",
+        "url": "https://www.youtube.com/watch?v=2FE-cKIZFUQ&t=340s",
+        "que_cuenta": "Explica el código máquina por arquitectura, qué hace un compilador y cómo se contrapone al intérprete."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos tuberías paralelas: a un lado el código fuente pasa por un compilador y sale un binario x86 o ARM; al otro, un intérprete lee línea a línea y ejecuta. Un indicador marca cuándo se detecta un error en cada camino.",
+        "interaccion": "El usuario introduce un error en una línea del programa y elige el modo; ve que en el compilado se bloquea antes de generar el binario y en el interpretado explota al llegar a esa línea."
+      },
+      "relacionados": ["paradigmas-de-programacion", "jvm-y-compilacion-jit"],
+      "avisos_rigor": [
+        "La separación compilado/interpretado es una simplificación: muchas implementaciones modernas combinan ambas técnicas",
+        "La afirmación de que los compilados son «más seguros» se refiere solo a errores detectables en compilación, no a seguridad en general"
+      ]
+    },
+    {
+      "id": "jvm-y-compilacion-jit",
+      "titulo": "La JVM, el bytecode y la compilación JIT",
+      "resumen": "Java y Kotlin compilan a un código intermedio (bytecode) que ejecuta una máquina virtual compilada para cada arquitectura; el compilador JIT convierte en nativo los fragmentos calientes para acercarse al rendimiento de lo compilado.",
+      "desarrollo": "Java y Kotlin no encajan en ninguno de los dos grupos clásicos. Su compilador no produce código máquina de un procesador real, sino bytecode: instrucciones de una máquina imaginaria, la Java Virtual Machine. La JVM sí es un programa compilado de forma nativa, con una versión para cada arquitectura. Así, el mismo bytecode corre en un móvil o en un servidor x86 siempre que exista una JVM para esa plataforma, y de ahí la fama multiplataforma de Java.\n\nEl precio de esa capa intermedia era el rendimiento, porque la máquina virtual interpretaba el bytecode. La solución fue el compilador Just-In-Time: mientras el programa se ejecuta, la JVM detecta bloques de bytecode que se usan mucho y los traduce a código máquina nativo de esa arquitectura, guardándolos para reutilizarlos.\n\nEl resultado es un punto medio. No llega a la cercanía al metal de C++ o Rust, pero está bastante por delante de un intérprete puro. Es un buen ejemplo de que las categorías compilado e interpretado son los extremos de un espectro, y que el diseño de un entorno de ejecución puede combinar ambos mundos.",
+      "puntos_clave": [
+        "El compilador de Java genera bytecode, no código de un procesador real",
+        "La JVM está compilada de forma nativa para cada arquitectura",
+        "Misma aplicación, distintas plataformas: portabilidad vía la máquina virtual",
+        "El JIT compila a nativo en tiempo de ejecución los bloques más usados",
+        "El rendimiento queda entre lo interpretado y lo compilado a nativo"
+      ],
+      "cita_video": {
+        "inicio": "09:48",
+        "url": "https://www.youtube.com/watch?v=2FE-cKIZFUQ&t=588s",
+        "que_cuenta": "Presenta Java y Kotlin como caso mixto: bytecode para la JVM y el JIT como mejora de rendimiento."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama en capas: código Java → bytecode → JVM (una por arquitectura) → CPU. Los bloques de bytecode se colorean según el número de veces que se ejecutan y los más calientes saltan a una caja de código nativo.",
+        "interaccion": "El usuario ajusta cuántas veces se repite un bucle y ve el momento en que el JIT compila el bloque y baja el tiempo por iteración; también cambia de arquitectura y comprueba que el bytecode no cambia."
+      },
+      "relacionados": ["lenguajes-compilados-vs-interpretados"],
+      "avisos_rigor": [
+        "La valoración sobre su rendimiento («bastante buena») es cualitativa: depende de la carga y del calentamiento del JIT"
+      ]
+    }
+  ]
+}

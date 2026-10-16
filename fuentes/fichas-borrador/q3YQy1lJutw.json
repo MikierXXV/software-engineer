@@ -1,0 +1,204 @@
+{
+  "video": {
+    "id": "q3YQy1lJutw",
+    "titulo": "Cada Patrón de Arquitectura Explicado en 18 Minutos",
+    "url": "https://www.youtube.com/watch?v=q3YQy1lJutw",
+    "canal": "BettaTech"
+  },
+  "familia": "arquitectura",
+  "conceptos": [
+    {
+      "id": "monolito",
+      "titulo": "El monolito y la bola de barro",
+      "resumen": "Un monolito es una aplicación que se despliega entera de una sola vez. No es malo en sí; resulta problemático cuando el código se vuelve una maraña acoplada.",
+      "desarrollo": "Lo que define a un monolito no es la tecnología ni que todo el código esté en una carpeta, sino que se publica como una unidad: cuando cambias algo, despliegas todo a la vez. Ese rasgo, y no otro, lo distingue de otras formas de repartir un sistema.\n\nSu mala fama viene de lo que suele ocurrir con el tiempo. Sin disciplina, el código crece mezclando responsabilidades, con partes muy acopladas que son difíciles de cambiar sin romper otras. Se le llama bola de barro, y es el resultado de un diseño descuidado, no de la forma de despliegue. Un monolito bien hecho conserva fronteras claras dentro del código y puede mantenerse con comodidad durante años.\n\nPor eso conviene tratar las arquitecturas como herramientas con ventajas y límites, no como modas. Muchos equipos adoptan microservicios o serverless por prestigio, sin analizar si su problema lo pide. La capacidad de analizar, comparar y decidir es lo que diferencia el criterio de la imitación. El camino sano suele ser evolutivo: partir de un monolito simple y mejorarlo por etapas.",
+      "puntos_clave": [
+        "Monolito = un único despliegue del código completo",
+        "Su definición no depende del lenguaje ni de la tecnología",
+        "La bola de barro es código acoplado y confuso, un problema de diseño",
+        "Un monolito bien estructurado puede durar años",
+        "Elegir arquitectura con criterio, no por moda"
+      ],
+      "cita_video": {
+        "inicio": "00:31",
+        "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=31s",
+        "que_cuenta": "Defiende que el monolito no es malo por definición y explica qué es la bola de barro."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos bloques: un monolito ordenado con compartimentos y otro enredado con líneas cruzadas entre todas sus partes.",
+        "interaccion": "El usuario intenta cambiar un módulo en cada versión y ve cuántas otras partes se ven afectadas, mientras el despliegue sigue siendo único.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "arquitectura-por-capas-clean-y-hexagonal",
+        "monolito-modular",
+        "microservicios-cuando-si-y-cuando-no"
+      ],
+      "avisos_rigor": [
+        "Se presenta como hecho que el monolito «no es malo por definición»; es una postura razonable pero depende del equipo y del tamaño del sistema."
+      ]
+    },
+    {
+      "id": "arquitectura-por-capas-clean-y-hexagonal",
+      "titulo": "Arquitectura por capas, clean y hexagonal",
+      "resumen": "Separar un backend en capas (transporte, dominio, datos) aísla responsabilidades. Clean y hexagonal llevan esa separación más lejos controlando las dependencias, a cambio de más estructura.",
+      "desarrollo": "La separación básica son tres capas. La de transporte se ocupa de lo que habla con el exterior: protocolo HTTP, definición de la API. La de dominio contiene la lógica y los cálculos, y no sabe si la petición llegó por la web, por otro protocolo o desde una herramienta de línea de comandos. La de datos o repositorios reúne el acceso a bases de datos y servicios de terceros. Se puede aplicar en un monolito completo o dentro de cada microservicio.\n\nCuando el sistema crece surgen más bases de datos, más APIs externas y más puntos de entrada, como una aplicación de escritorio además de la API pública. Entonces las arquitecturas clean y hexagonal ayudan a gestionar las dependencias: el dominio se mantiene en el centro y lo demás se conecta mediante interfaces, de forma que se puede cambiar un adaptador sin tocar la lógica.\n\nTienen un coste. Una crítica frecuente a la hexagonal es que exige conocer por adelantado las funcionalidades del negocio, algo que choca con el prototipado rápido de los métodos ágiles. Además requieren bastante código repetitivo. Encajan mejor en fases estables de mantenimiento. No son mejores por defecto: lo importante es que el equipo pueda mantener la estructura que elija.",
+      "puntos_clave": [
+        "Tres capas: transporte, dominio y datos",
+        "El dominio no depende de cómo llega la petición",
+        "Clean y hexagonal controlan las dependencias hacia el dominio",
+        "Exigen más estructura y conocer requisitos desde el principio",
+        "Más útiles cuando hay varios puntos de entrada y varias fuentes de datos"
+      ],
+      "cita_video": {
+        "inicio": "04:10",
+        "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=250s",
+        "que_cuenta": "Describe su división en tres capas y luego sitúa clean y hexagonal con sus críticas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres capas apiladas con la lógica de dominio en el centro; al activar un modo «hexagonal», aparecen adaptadores alrededor (API, CLI, base de datos).",
+        "interaccion": "El usuario sustituye el tipo de base de datos o añade una entrada por línea de comandos y ve qué capas cambian en cada modelo.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "monolito",
+        "monolito-modular",
+        "microservicios-cuando-si-y-cuando-no"
+      ],
+      "avisos_rigor": [
+        "Se mencionan críticas a la arquitectura hexagonal a partir de una entrada de blog; es un debate abierto, no una conclusión establecida."
+      ]
+    },
+    {
+      "id": "monolito-modular",
+      "titulo": "Monolito modular",
+      "resumen": "Es un monolito bien organizado: se despliega junto, pero sus módulos tienen responsabilidades claras y fronteras definidas. Es una etapa estable antes de plantearse microservicios.",
+      "desarrollo": "Parece una contradicción hablar de modularidad sin microservicios, pero la modularidad es una cuestión de organización del código, no de despliegue. En un monolito modular todo sale en la misma publicación, pero un equipo puede tocar el módulo de pagos sin que eso afecte al de compras, porque cada uno tiene sus límites y se comunican por puntos acordados.\n\nEl reparto en módulos puede apoyarse en capas, en arquitectura limpia o hexagonal, o en un criterio propio que el equipo entienda y sepa conservar. Lo decisivo es que cada módulo tenga una responsabilidad nítida. Ayuda estudiar antes qué funciones hay, quién las usa y de qué depende cada una. Técnicas como el diseño dirigido por el dominio sirven, aunque el autor las considera quizá excesivas.\n\nMuchas empresas se sienten cómodas en esta etapa durante años. Además, tener el sistema ya modularizado es la mejor preparación si en algún momento una parte necesita escalar por separado: ese módulo ya está acotado y se puede extraer. Por eso se plantea como paso intermedio antes de dar el salto, y no como un destino provisional del que haya que huir.",
+      "puntos_clave": [
+        "Se despliega junto pero se organiza en módulos separados",
+        "Permite cambiar una parte sin romper otras",
+        "Se logra con capas, arquitectura hexagonal o un criterio propio",
+        "Requiere análisis de funcionalidades y dependencias",
+        "Facilita extraer un módulo si más adelante hace falta"
+      ],
+      "cita_video": {
+        "inicio": "07:46",
+        "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=466s",
+        "que_cuenta": "Presenta el monolito modular como equilibrio entre orden y velocidad y como etapa previa a los microservicios."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un único contenedor que alberga módulos (pagos, compras, usuarios) con interfaces entre ellos.",
+        "interaccion": "El usuario arrastra un módulo fuera del contenedor para convertirlo en servicio independiente y ve qué interfaces deben volverse llamadas de red.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "monolito",
+        "arquitectura-por-capas-clean-y-hexagonal",
+        "microservicios-cuando-si-y-cuando-no"
+      ],
+      "avisos_rigor": [
+        "La opinión de que el diseño dirigido por el dominio es «demasiado extremo» es del autor, no un consenso."
+      ]
+    },
+    {
+      "id": "microservicios-cuando-si-y-cuando-no",
+      "titulo": "Microservicios: cuándo tienen sentido",
+      "resumen": "Los microservicios reparten el sistema en servicios que se despliegan por separado. Aportan escalado y autonomía, pero añaden complejidad que solo compensa en ciertos contextos.",
+      "desarrollo": "Durante años la palabra se usó como reclamo de modernidad y escalabilidad, incluso para atraer inversión. Muchas empresas migraron por moda y se encontraron con más problemas que soluciones. En el estudio citado, un porcentaje relevante dijo haber tenido solo éxito parcial, y los fallos se atribuyeron más a contexto y a equipos que a la tecnología. La primera pregunta previa es si los equipos tienen claras sus responsabilidades; si no, los microservicios las enredan más.\n\nVarios autores respaldan empezar por un monolito. Martin Fowler recomienda arrancar así, modularizarlo y separar solo cuando sea un problema real. Sam Newman añade el criterio del tamaño del equipo: en un equipo pequeño el riesgo es alto y las ventajas, como desplegar con más rapidez, no compensan el coste técnico.\n\nEl autor resume su razonamiento en un diagrama de decisión. Si hay transacciones fuertes y frecuentes entre dominios, el sistema está acoplado y conviene mantener el monolito. Si está bien modularizado, se mira el objetivo: en una fase estable pueden aplicarse clean o hexagonal. Si no, el criterio crítico es el tamaño del equipo: pequeño, monolito; grande, modularizar y, si un módulo recibe mucha más carga, valorar extraerlo como servicio independiente.",
+      "puntos_clave": [
+        "Muchos intentos por moda terminaron en más complejidad",
+        "Los fallos suelen venir del contexto y del equipo, no de la tecnología",
+        "Fowler y Newman recomiendan empezar con un monolito",
+        "El tamaño del equipo es un criterio central",
+        "Extraer un servicio solo cuando un módulo necesita escalar de forma distinta"
+      ],
+      "cita_video": {
+        "inicio": "09:20",
+        "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=560s",
+        "que_cuenta": "Critica la adopción por moda, aporta las posturas de Fowler y Newman y cierra con su diagrama de decisión."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de flujo de decisión con preguntas de sí o no (acoplamiento, fase, tamaño del equipo, carga) que acaba en monolito, monolito modular o microservicio.",
+        "interaccion": "El usuario responde a cada pregunta con un clic y ve resaltado el camino y la recomendación final, pudiendo volver atrás para comparar.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "monolito",
+        "monolito-modular",
+        "serverless-y-su-relacion-con-los-microservicios",
+        "cqrs-separar-comandos-y-consultas"
+      ],
+      "avisos_rigor": [
+        "Las cifras del estudio citado se interpretan en sentido pesimista; la misma fuente las presentaba de forma más positiva, y la muestra era de empresas que ya usaban microservicios.",
+        "El diagrama de decisión refleja la experiencia personal del autor, no una regla general."
+      ]
+    },
+    {
+      "id": "cqrs-separar-comandos-y-consultas",
+      "titulo": "CQRS: separar lecturas y escrituras",
+      "resumen": "CQRS separa el modelo con el que se escriben los datos del modelo con el que se leen, de modo que cada uno se diseña y se escala por su lado. Es una herramienta para sistemas con muchísimo tráfico, no un patrón de uso general.",
+      "desarrollo": "Las siglas vienen de «segregación de responsabilidad entre comandos y consultas». En su formulación clásica (Greg Young, a partir de la separación comando-consulta de Bertrand Meyer), CQRS usa un modelo para escribir y otro distinto, a menudo desnormalizado, para leer. Los comandos cambian el estado y no devuelven datos; las consultas devuelven datos y no cambian nada. Con esa frontera, el lado de escritura puede estar normalizado y centrado en las reglas de negocio, y el de lectura puede ser una copia preparada exactamente con la forma que pide cada pantalla.\n\nLa ventaja es poder escalar y optimizar cada lado por separado: muchas lecturas no obligan a sobredimensionar las escrituras, y la entrada puede absorberse con una cola. Encaja con arquitecturas guiadas por eventos y con sistemas que ingieren mucha información, como el registro de clics y desplazamientos en una página para analizar su uso. El vídeo lo ilustra con un cliente que manda comandos por WebSocket, cada uno con un identificador, y recibe las respuestas por otro canal; ese ejemplo es mensajería asíncrona, un modo habitual de implementarlo y no el patrón en sí.\n\nA cambio, el desarrollo se complica: hay que mantener sincronizados los dos modelos, aceptar que la lectura puede ir un poco por detrás (consistencia eventual) y gestionar respuestas tardías. No tiene sentido aplicarlo a una aplicación que un único modelo resuelve bien. Se trata de una herramienta para cuando se está ya con microservicios o con volúmenes que lo justifican.",
+      "puntos_clave": [
+        "Un modelo para escribir y otro para leer",
+        "Los comandos cambian el estado; las consultas solo lo leen",
+        "Cada lado se optimiza y escala por separado",
+        "El modelo de lectura puede ir por detrás: consistencia eventual",
+        "Añade complejidad que no hace falta en aplicaciones sencillas"
+      ],
+      "cita_video": {
+        "inicio": "10:53",
+        "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=653s",
+        "que_cuenta": "Explica el patrón con un ejemplo de comandos por WebSocket y lo limita a escenarios de mucho tráfico."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos modelos de datos separados: un lado de escritura que recibe comandos y un lado de lectura con una copia ya preparada para consultar, unidos por un canal de eventos.",
+        "interaccion": "El usuario manda escrituras y ve cómo se propagan al modelo de lectura con retraso; sube el número de lecturas y comprueba que solo escala el lado de lectura.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "microservicios-cuando-si-y-cuando-no"
+      ],
+      "avisos_rigor": [
+        "El vídeo presenta como CQRS un ejemplo de mensajería asíncrona con identificadores de comando (WebSocket); la definición clásica es la separación de los modelos de escritura y lectura.",
+        "Corregido en revisión: la ficha daba como definición lo que es solo una forma de implementarlo."
+      ]
+    },
+    {
+      "id": "serverless-y-su-relacion-con-los-microservicios",
+      "titulo": "Serverless no equivale a microservicios",
+      "resumen": "Desplegar con funciones gestionadas es una forma de ejecutar código, no una arquitectura. Se puede tener un monolito en funciones o microservicios en un servidor propio.",
+      "desarrollo": "La arquitectura describe cómo se organiza el código; el despliegue, dónde y cómo se ejecuta. Se confunden a menudo. Un monolito puede publicarse como una sola función en la nube, y unos microservicios pueden correr en un servidor dedicado con contenedores. Serverless solo significa delegar la gestión de los servidores a un proveedor cloud.\n\nTiene contrapartidas. Una es el arranque en frío: la primera llamada a una función que llevaba tiempo inactiva es más lenta porque hay que iniciar el entorno. Se usaban trucos como llamarla de forma periódica para mantenerla caliente, y los proveedores han mejorado el problema. La otra es el precio: por lo general resulta más caro que un servidor dedicado, así que compensa sobre todo cuando se necesita alta disponibilidad o cuando el tráfico llega en picos, como una avalancha a las nueve de la mañana que luego baja. Con tráfico constante suele salir mejor un servidor propio.\n\nEl caso del equipo de vídeo de Amazon que volvió de funciones a un servidor se interpretó como el fracaso de los microservicios. Según el autor, la causa fue el coste: el problema concreto encajaba mal con ese modelo, no que la tecnología fuera mala.",
+      "puntos_clave": [
+        "Arquitectura y despliegue son decisiones distintas",
+        "Un monolito puede ir en funciones; microservicios, en servidores",
+        "Arranque en frío: primera llamada más lenta",
+        "Suele costar más que un servidor dedicado",
+        "Compensa con picos de tráfico o necesidad de alta disponibilidad"
+      ],
+      "cita_video": {
+        "inicio": "12:58",
+        "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=778s",
+        "que_cuenta": "Aclara la confusión entre serverless y microservicios, enumera arranque en frío y coste y comenta el caso de Prime Video."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una matriz de dos ejes: arquitectura (monolito o microservicios) y despliegue (servidor o funciones) con ejemplos en cada casilla.",
+        "interaccion": "El usuario selecciona un patrón de tráfico (constante o con picos) y ve una gráfica de coste comparado entre servidor dedicado y funciones.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "microservicios-cuando-si-y-cuando-no",
+        "monolito"
+      ],
+      "avisos_rigor": [
+        "«Serverless es siempre más caro» es una generalización; depende del volumen y del patrón de uso.",
+        "Se interpreta el caso del equipo de Prime Video como cuestión de coste; la explicación completa está en su artículo original, que aquí solo se resume."
+      ]
+    }
+  ]
+}

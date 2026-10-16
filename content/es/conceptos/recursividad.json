@@ -1,0 +1,138 @@
+{
+  "id": "recursividad",
+  "familia_id": "fundamentos-cs",
+  "orden": 10,
+  "simbolo": "f(f)",
+  "titulo": "Recursividad",
+  "sinonimos": [
+    "recursion",
+    "caso base",
+    "pila de llamadas",
+    "call stack",
+    "stack overflow",
+    "desbordamiento de pila",
+    "recursión de cola",
+    "tail recursion",
+    "factorial"
+  ],
+  "resumen": "Una función recursiva resuelve un problema invocándose a sí misma con una versión más pequeña y necesita un caso base que corte la cadena. Equivale a un bucle, gana claridad y pierde algo de velocidad, y si la profundidad es enorme agota la pila de llamadas.",
+  "idea": "Una función recursiva resuelve un problema llamándose con una versión más pequeña, y un caso base corta la cadena.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Muñecas que contienen muñecas",
+        "texto": "Abres una y dentro hay otra igual, más pequeña, hasta que llegas a la más pequeña, que ya no contiene nada: el **caso base**.",
+        "icono": "caja"
+      },
+      {
+        "titulo": "Los platos de la pila de llamadas",
+        "texto": "Cada llamada pone un plato encima del anterior y solo se puede quitar el de arriba: cada llamada espera, debajo, a que terminen todas las que se apilaron después.",
+        "icono": "platos"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Una versión reducida de sí misma",
+      "texto": "El factorial de 5 es 5·4·3·2·1, o sea, 5 por el factorial de 4: `factorial(n) = n · factorial(n − 1)`. Esa es la parte recursiva."
+    },
+    {
+      "titulo": "El caso base corta la cadena",
+      "texto": "Sin él, factorial(1) pediría factorial(0), este pediría factorial(−1) y nunca acabaría. Con caso base, `factorial(0)` vale 1."
+    },
+    {
+      "titulo": "Siempre dos ramas",
+      "texto": "La base devuelve un valor directo; la recursiva se acerca a la base en cada llamada."
+    },
+    {
+      "titulo": "Cada llamada ocupa un hueco",
+      "texto": "Reserva un hueco en la pila de ejecución, con sus variables y su punto de retorno. Ninguno se libera hasta alcanzar el caso base y volver."
+    },
+    {
+      "titulo": "Igual de potente que un bucle",
+      "texto": "Recorrer un array puede escribirse como una función que procesa un elemento y se llama con el índice siguiente: cada llamada hace el trabajo de una vuelta."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Dos funciones, la misma forma",
+    "lenguaje": "ts",
+    "intro": "En las dos hay una rama base y una recursiva que se acerca a ella en cada llamada.",
+    "variantes": [
+      {
+        "etiqueta": "Factorial",
+        "codigo": "function factorial(n: number): number {\n  if (n === 0) return 1             // caso base: se responde sin más llamadas\n  return n * factorial(n - 1)       // se acerca a la base en cada llamada\n}\n\nconsole.log(factorial(5))   // 120",
+        "nota": "Cada llamada espera el resultado de la siguiente y lo multiplica por su `n`."
+      },
+      {
+        "etiqueta": "Recorrer un array",
+        "codigo": "function buscar(valores: number[], objetivo: number, i = 0): number {\n  if (i === valores.length) return -1       // caso base: el índice alcanza la longitud, «no encontrado»\n  if (valores[i] === objetivo) return i     // lo encuentra: devuelve su posición\n  return buscar(valores, objetivo, i + 1)   // procesa un elemento y sigue con el siguiente\n}\n\nconsole.log(buscar([4, 8, 15, 16], 15))   // 2",
+        "nota": "Hace lo mismo que un bucle: **cada llamada es una vuelta**."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: las líneas son de este sitio, no del vídeo. Siguen los dos ejemplos que describe la fuente (el factorial y el recorrido de un array)."
+  },
+  "error_tipico": {
+    "titulo": "Sin caso base, o con la pila llena",
+    "texto": "Sin caso base la recursión no termina por sí sola; con una profundidad enorme la pila, que tiene un tamaño máximo, se llena y el programa falla por **desbordamiento**. Pruébalo en la máquina: elige «Sin caso base»."
+  },
+  "cuando": {
+    "si": [
+      "El problema se descompone de forma **natural** y la profundidad es **acotada**.",
+      "Estructuras que se contienen a sí mismas, como los **árboles**.",
+      "Lenguajes puramente funcionales, donde sustituye a los bucles."
+    ],
+    "no": [
+      "Datos muy grandes: la versión **iterativa**.",
+      "Subproblemas que se repiten: la versión **memoizada**."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Tiempo y pila son costes distintos",
+      "texto": "Llamar a una función cuesta más que dar otra vuelta de bucle, así que en lenguajes procedurales la recursiva suele ser algo más lenta. Un algoritmo puede ser rápido y aun así no funcionar con entradas grandes."
+    }
+  ],
+  "puntos_clave": [
+    "Una función recursiva se llama a sí misma con un problema más pequeño",
+    "Sin caso base no termina; cada llamada debe acercarse a él",
+    "Encaja con árboles y estructuras autosemejantes; sustituye a los bucles en lenguajes funcionales puros",
+    "Cada llamada ocupa pila: demasiada profundidad provoca desbordamiento",
+    "Más legible que un bucle pero algo más lenta; iteración o memoización como alternativas"
+  ],
+  "matices": [
+    "La lentitud depende del lenguaje: algunos compiladores optimizan la recursión de cola —cuando la llamada recursiva es lo último que se hace— y eliminan el coste de pila. El factorial de arriba no lo es, porque aún multiplica al volver, y en JavaScript casi ningún motor aplica esa optimización.",
+    "El límite concreto de la pila depende del motor y su configuración; el valor de diez mil que falla en el vídeo no es general."
+  ],
+  "video": {
+    "id": "yX5kR63Dpdw",
+    "titulo": "La MAGIA de la RECURSIVIDAD",
+    "inicio": "00:30",
+    "segundos": 30,
+    "url": "https://www.youtube.com/watch?v=yX5kR63Dpdw&t=30s",
+    "que_cuenta": "Introduce la recursividad con el factorial, muestra por qué su definición se auto-referencia y por qué hace falta un caso base para detenerla."
+  },
+  "tambien_en": [
+    {
+      "id": "C240g6_Dsl4",
+      "titulo": "¿En qué consiste REALMENTE la PROGRAMACIÓN DINÁMICA?"
+    },
+    {
+      "id": "MgMDhF8K3F4",
+      "titulo": "Prueba Técnica de ENTREVISTA para JUNIOR... ¡sin IF's ni BUCLES!"
+    }
+  ],
+  "relacionados": [
+    "programacion-dinamica",
+    "pilas-y-colas",
+    "programacion-funcional",
+    "arboles-heaps-y-tries",
+    "busqueda-binaria"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una pila de cajas que representan las llamadas de factorial(5) bajando hasta factorial(0) y luego devolviendo valores hacia arriba que se multiplican; un indicador de capacidad máxima de la pila que se desborda en rojo al profundizar demasiado.",
+    "interaccion": "El usuario elige n, avanza llamada a llamada, quita el caso base para ver la caída infinita y sube la profundidad hasta provocar el desbordamiento."
+  }
+}

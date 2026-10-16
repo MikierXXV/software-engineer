@@ -1,0 +1,232 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Un servicio de subida a la izquierda, una política en el centro y dos buckets a la derecha, fotos y facturas. El servicio guarda una foto y la política lo permite. Después alguien lo compromete e intenta leer las facturas: con una política de comodín pasa y todo se filtra; con mínimo privilegio, que solo permite guardar en fotos, se deniega.",
+    "resolucion": "Todo está denegado salvo lo que una política permita: dar a cada pieza solo lo que necesita reduce lo que se pierde cuando una pieza se compromete.",
+    "controles": [
+      {
+        "id": "politica",
+        "etiqueta": "La política",
+        "opciones": [
+          {
+            "id": "ancha",
+            "etiqueta": "Comodín (todo)"
+          },
+          {
+            "id": "minima",
+            "etiqueta": "Mínimo privilegio",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "politica",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Política",
+                  "tipo": "codigo",
+                  "lineas": [
+                    "permitir s3:PutObject",
+                    "en  fotos"
+                  ]
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Un servicio de subida solo necesita guardar fotos. Cada petición que hace se evalúa: quién la pide, qué acción, sobre qué recurso.",
+                  "activos": [
+                    "app"
+                  ]
+                },
+                {
+                  "texto": "Todo está denegado salvo que una política lo permita. La política decide cada petición.",
+                  "activos": [
+                    "politica"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "app",
+                      "a": "politica",
+                      "etiqueta": "PutObject fotos"
+                    }
+                  ]
+                },
+                {
+                  "texto": "La petición de guardar una foto está permitida y llega al bucket de fotos.",
+                  "mensajes": [
+                    {
+                      "de": "politica",
+                      "a": "fotos",
+                      "etiqueta": "PutObject"
+                    }
+                  ],
+                  "estados": {
+                    "fotos": "ok"
+                  }
+                },
+                {
+                  "texto": "Ahora alguien compromete el servicio e intenta leer las facturas, que no tienen nada que ver con su trabajo.",
+                  "mensajes": [
+                    {
+                      "de": "app",
+                      "a": "politica",
+                      "etiqueta": "GetObject facturas"
+                    }
+                  ],
+                  "estados": {
+                    "fotos": "atenuado"
+                  }
+                },
+                {
+                  "texto": "La política solo permitía PutObject en fotos. Esta petición no está permitida en ninguna parte, así que se deniega.",
+                  "estados": {
+                    "politica": "ok",
+                    "facturas": "atenuado"
+                  },
+                  "sub": {
+                    "facturas": "protegidas ✓"
+                  }
+                },
+                {
+                  "texto": "El daño de un compromiso se limita a lo que el servicio ya podía hacer. Una denegación explícita ganaría además a cualquier permiso, y los roles temporales caducan solos.",
+                  "activos": [
+                    "politica"
+                  ],
+                  "estados": {
+                    "politica": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "app",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Servicio de subida",
+        "movil": [
+          50,
+          8
+        ]
+      },
+      {
+        "id": "politica",
+        "x": 48,
+        "y": 50,
+        "etiqueta": "Política",
+        "tipo": "codigo",
+        "rol": "acento",
+        "lineas": [
+          "permitir s3:*",
+          "en  *"
+        ],
+        "movil": [
+          50,
+          34
+        ]
+      },
+      {
+        "id": "fotos",
+        "x": 88,
+        "y": 22,
+        "etiqueta": "Fotos",
+        "tipo": "cilindro",
+        "movil": [
+          26,
+          68
+        ]
+      },
+      {
+        "id": "facturas",
+        "x": 88,
+        "y": 78,
+        "etiqueta": "Facturas",
+        "tipo": "cilindro",
+        "movil": [
+          76,
+          68
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "app",
+        "a": "politica"
+      },
+      {
+        "de": "politica",
+        "a": "fotos"
+      },
+      {
+        "de": "politica",
+        "a": "facturas"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Un servicio de subida solo necesita guardar fotos. Cada petición que hace se evalúa: quién la pide, qué acción, sobre qué recurso.",
+        "activos": [
+          "app"
+        ]
+      },
+      {
+        "texto": "Todo está denegado salvo que una política lo permita. La política decide cada petición.",
+        "activos": [
+          "politica"
+        ],
+        "mensajes": [
+          {
+            "de": "app",
+            "a": "politica",
+            "etiqueta": "PutObject fotos"
+          }
+        ]
+      },
+      {
+        "texto": "La petición de guardar una foto está permitida y llega al bucket de fotos.",
+        "mensajes": [
+          {
+            "de": "politica",
+            "a": "fotos",
+            "etiqueta": "PutObject"
+          }
+        ],
+        "estados": {
+          "fotos": "ok"
+        }
+      },
+      {
+        "texto": "Ahora alguien compromete el servicio e intenta leer las facturas, que no tienen nada que ver con su trabajo.",
+        "mensajes": [
+          {
+            "de": "app",
+            "a": "politica",
+            "etiqueta": "GetObject facturas"
+          }
+        ],
+        "estados": {
+          "fotos": "atenuado"
+        }
+      },
+      {
+        "texto": "La política dice «permitir todo en todo»: la lectura pasa. El daño de un fallo ahora alcanza todo lo que la cuenta guarda.",
+        "mensajes": [
+          {
+            "de": "politica",
+            "a": "facturas",
+            "etiqueta": "GetObject"
+          }
+        ],
+        "estados": {
+          "facturas": "error"
+        },
+        "sub": {
+          "facturas": "filtradas ✗"
+        }
+      }
+    ]
+  }
+}

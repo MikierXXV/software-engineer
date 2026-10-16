@@ -1,0 +1,144 @@
+{
+  "simbolo": "LB",
+  "sinonimos": [
+    "escalado horizontal",
+    "escalado vertical",
+    "balanceador de carga",
+    "load balancer",
+    "round robin",
+    "turno rotatorio",
+    "proxy inverso",
+    "reverse proxy",
+    "nginx",
+    "servidores sin estado",
+    "stateless",
+    "sesiones pegajosas",
+    "sticky sessions",
+    "autoescalado",
+    "auto scaling",
+    "api gateway"
+  ],
+  "resumen": "Cuando un servidor se queda corto hay dos salidas: comprar una máquina mayor o repartir el trabajo entre varias iguales. Lo segundo exige una puerta de entrada que reparta las peticiones y servidores que no guarden nada propio entre una petición y la siguiente. Balanceador y proxy inverso se parecen, pero reparten con criterios distintos.",
+  "desarrollo": "Un servidor tiene un tope de procesador y memoria. Para superarlo se puede crecer en vertical, con una máquina más potente, o en horizontal, con más máquinas idénticas trabajando a la vez; ambas vías se pueden combinar. La horizontal tiene un problema inmediato: el cliente no sabe a qué copia dirigirse. De ahí el balanceador de carga, que es la única dirección visible, conoce el grupo de réplicas y decide el destino de cada petición. La regla más simple es el turno rotatorio (round robin): la primera al primero, la segunda al segundo y, al acabar la fila, vuelta a empezar. No distingue una petición ligera de una pesada, así que se suele refinar enviando el trabajo a la réplica con menos conexiones abiertas o menos carga de procesador. Hay más criterios, como el hash consistente, los pesos o la latencia, cada uno con sus compromisos.\n\nLo que más estorba al escalado horizontal es el estado que vive dentro del servidor. Si una réplica guarda un fichero o una sesión en su propio disco y la siguiente petición del mismo usuario cae en otra, ese dato no está allí. La salida limpia es diseñar servidores sin memoria entre peticiones y sacar el estado a una base de datos, una caché compartida o un almacén de objetos. Las sesiones pegajosas, que mandan siempre al mismo cliente a la misma réplica, funcionan como parche, pero atan al usuario a una máquina concreta y dificultan retirarla. Cuando el servicio se puede duplicar sin dolor, un grupo de autoescalado añade o quita réplicas según umbrales de uso: la capacidad acompaña a la demanda y en los valles no se paga por máquinas ociosas.\n\nConviene no confundir el balanceador con el proxy inverso. El primero reparte entre réplicas equivalentes, que saben hacer lo mismo, mirando la carga. El segundo mira lo que se pide y lo manda al sistema que sabe atenderlo: lo que empieza por /users, al servicio de usuarios; lo que empieza por /orders, al de pedidos. Así un único dominio sirve a muchos servicios, sin un registro DNS por cada uno. En la práctica se combinan —una capa de entrada que enruta por funcionalidad y, tras cada servicio, otro balanceador— y herramientas como Nginx hacen ambos papeles. Un API gateway es esa misma idea de puerta única aplicada a las llamadas externas. Un proxy delante también puede filtrar ataques de denegación de servicio o concentrar miles de conexiones de clientes en unas pocas hacia un clúster delicado. El precio de toda puerta única es que, si cae o se satura, arrastra todo lo que hay detrás.",
+  "idea": "Un servidor tiene un tope: para superarlo se añaden máquinas iguales y un balanceador que es la única dirección visible y reparte el trabajo entre ellas.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Las cajas del supermercado",
+        "texto": "Una sola caja tiene un límite. Con varias iguales, alguien en la entrada **indica a cuál ir**; y si una se cierra, las demás siguen cobrando. Pero si tu carrito se quedó en una caja concreta, otra no lo tiene.",
+        "icono": "tienda"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Vertical u horizontal",
+      "texto": "Un servidor tiene un tope de procesador y memoria. Se puede crecer en **vertical**, con una máquina más potente, o en **horizontal**, con más máquinas idénticas trabajando a la vez. Ambas se pueden combinar."
+    },
+    {
+      "titulo": "Una única dirección visible",
+      "texto": "En horizontal el cliente no sabe a qué copia dirigirse. El **balanceador de carga** conoce el grupo de réplicas y decide el destino de cada petición."
+    },
+    {
+      "titulo": "Cómo reparte",
+      "texto": "El turno rotatorio (**round robin**) manda la primera al primero, la segunda al segundo y vuelve a empezar. No distingue una petición ligera de una pesada, así que se refina mirando conexiones abiertas o carga de procesador."
+    },
+    {
+      "titulo": "Servidores sin estado",
+      "texto": "Si una réplica guarda una sesión o un fichero en su disco, otra no lo tiene. La salida limpia: servidores sin memoria entre peticiones y el estado en una base de datos, una caché compartida o un almacén de objetos."
+    },
+    {
+      "titulo": "Autoescalado",
+      "texto": "Cuando el servicio se puede duplicar sin dolor, un grupo de autoescalado añade o quita réplicas según umbrales de uso: la capacidad acompaña a la demanda y en los valles no se paga por máquinas ociosas."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Balanceador de carga y proxy inverso",
+    "intro": "Se confunden a menudo. En la práctica se combinan: una capa de entrada que enruta por funcionalidad y, tras cada servicio, otro balanceador. Herramientas como Nginx hacen ambos papeles.",
+    "columnas": [
+      "Balanceador de carga",
+      "Proxy inverso"
+    ],
+    "filas": [
+      {
+        "criterio": "Reparte entre",
+        "valores": [
+          "Réplicas equivalentes, que saben hacer lo mismo",
+          "Sistemas distintos, cada uno con su función"
+        ]
+      },
+      {
+        "criterio": "En qué se fija",
+        "valores": [
+          "En la carga",
+          "En lo que se pide"
+        ]
+      },
+      {
+        "criterio": "Ejemplo",
+        "valores": [
+          "Dos peticiones iguales van a réplicas distintas",
+          "Lo que empieza por /users, al servicio de usuarios; /orders, al de pedidos"
+        ]
+      },
+      {
+        "criterio": "Qué aporta",
+        "valores": [
+          "Una dirección visible para muchas copias",
+          "Un único dominio para muchos servicios, sin un registro DNS por cada uno"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Dejar estado dentro de la réplica",
+    "texto": "Si la siguiente petición del mismo usuario cae en otra réplica, **su dato no está allí**. Las sesiones pegajosas, que mandan siempre al mismo cliente a la misma réplica, son un parche: atan al usuario a una máquina y dificultan retirarla. Pruébalo en la máquina: con la sesión de Ana «En la réplica», pide /users varias veces; luego pásala a «Compartida»."
+  },
+  "cuando": {
+    "si": [
+      "Un servidor ya no da más de sí y hay que **sumar máquinas iguales**.",
+      "La demanda sube y baja: el **autoescalado** evita pagar por máquinas ociosas.",
+      "Un solo dominio debe servir a **muchos servicios**: pon delante un proxy inverso."
+    ],
+    "no": [
+      "Toda puerta única es también un **punto único de fallo**: si cae o se satura, arrastra lo de detrás.",
+      "El turno rotatorio ignora el coste de cada petición.",
+      "El autoescalado exige que el servicio no dependa de estado local."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Más criterios de reparto",
+      "texto": "Hay más reglas que el turno rotatorio o menos conexiones: el hash consistente, los pesos o la latencia, cada uno con sus compromisos."
+    },
+    {
+      "titulo": "API gateway y proxy delante",
+      "texto": "Un API gateway es la misma idea de puerta única aplicada a las llamadas externas. Un proxy delante también puede filtrar ataques de denegación de servicio o concentrar miles de conexiones de clientes en unas pocas hacia un clúster delicado."
+    }
+  ],
+  "puntos_clave": [
+    "Vertical es una máquina mayor; horizontal son más máquinas iguales, y pueden combinarse",
+    "El balanceador es la única dirección visible y reparte entre réplicas equivalentes",
+    "El turno rotatorio ignora el coste de cada petición; mirar conexiones o carga lo tiene en cuenta",
+    "El estado local es el enemigo: moverlo a una base de datos o a un almacén externo",
+    "El balanceador reparte por carga; el proxy inverso enruta por lo que se pide",
+    "El autoescalado ajusta el número de réplicas a la demanda, si el servicio no depende de estado local",
+    "Toda puerta única es también un punto único de fallo"
+  ],
+  "matices": [
+    "El vídeo solo explica dos algoritmos de reparto; en la práctica hay más, con otros compromisos.",
+    "Los vídeos no discuten los inconvenientes del API gateway, como ser cuello de botella o punto único de fallo.",
+    "Una CDN y un proxy inverso de protección comparten posición en la cadena y a menudo el proveedor, pero persiguen fines distintos: velocidad frente a seguridad.",
+    "Cómo organizan su tráfico TikTok, Twitter, Uber o Netflix son reconstrucciones de los autores, no arquitecturas documentadas.",
+    "La frontera entre balanceador y proxy inverso es la que traza el vídeo. En sentido estricto, un proxy inverso es cualquier intermediario que recibe las peticiones en nombre de los servidores, y repartir carga es una de las cosas que puede hacer."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un balanceador a la izquierda y tres servidores a la derecha; las peticiones llegan como puntos de distinto tamaño según su coste y cada servidor muestra una barra de uso. Una curva de demanda diaria dibuja cuántas instancias hay activas.",
+    "interaccion": "El usuario alterna entre turno rotatorio, menos conexiones y reparto por ruta (proxy inverso), activa o no el estado local en el servidor y ve qué ocurre al caer una réplica; con el autoescalado, mueve los umbrales y observa cómo aparecen y desaparecen instancias."
+  },
+  "omitido": []
+}

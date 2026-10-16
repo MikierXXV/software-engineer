@@ -1,0 +1,161 @@
+{
+  "video": {
+    "id": "MgtM_Ktuc5A",
+    "titulo": "Todo lo que necesitas saber sobre el desarrollo con IA",
+    "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "llm-y-tokens",
+      "titulo": "LLM y tokens: predecir la siguiente pieza de texto",
+      "resumen": "Un modelo de lenguaje recibe un texto incompleto y devuelve probabilidades para el siguiente token; repetido en bucle, genera textos enteros. El token es la unidad en la que el modelo divide y numera el texto.",
+      "desarrollo": "Imagina una función que recibe el comienzo de una frase y responde con una lista de candidatos y su probabilidad. Ante la frase sobre la capital de Francia, podría asignar la mayor parte a París y repartir el resto entre otras ciudades. El modelo elige uno, lo añade a la frase y vuelve a preguntarse, y así construye una respuesta completa. Así funciona un chat: no consulta una base de datos de hechos, sino que continúa texto de la manera más probable según lo aprendido.\n\nLa unidad de trabajo es el token. A menudo coincide con una palabra, pero no siempre: una palabra poco común puede partirse en varios fragmentos, y una frase corta puede dar más tokens de los que se esperan. Internamente el texto se convierte en identificadores numéricos, porque el modelo opera con matemáticas, no con letras. Con un visor de tokenización se puede comprobar cómo se trocea cualquier frase.\n\nEntender el token importa en la práctica porque es la medida sobre la que se factura el uso de estas herramientas y la que limita cuánto texto cabe en una consulta.",
+      "puntos_clave": [
+        "El modelo calcula probabilidades del siguiente token",
+        "Repetir ese paso genera textos largos",
+        "Un token no equivale siempre a una palabra",
+        "El texto se transforma en números antes de procesarse",
+        "El coste y los límites se miden en tokens"
+      ],
+      "cita_video": {
+        "inicio": "01:03",
+        "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=63s",
+        "que_cuenta": "Explica con la capital de Francia cómo un LLM reparte probabilidades y define el token con una herramienta de tokenización."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una frase incompleta con una barra de candidatos y probabilidades, y un texto troceado en tokens de colores con sus números.",
+        "interaccion": "La persona escribe una frase y ve cómo se trocea en tokens; después elige el siguiente token de la lista y comprueba cómo cambia el nuevo reparto."
+      },
+      "relacionados": ["transformers-y-atencion", "entrenamiento-de-modelos", "ventana-de-contexto"],
+      "avisos_rigor": ["Las probabilidades de la capital de Francia son un ejemplo ilustrativo, no valores medidos de un modelo concreto."]
+    },
+    {
+      "id": "transformers-y-atencion",
+      "titulo": "Redes neuronales y transformers: la atención entre tokens",
+      "resumen": "Una red neuronal aprende una función a partir de ejemplos. La arquitectura transformer añade un mecanismo que pondera cuánto se relaciona cada token con todos los demás de la frase.",
+      "desarrollo": "Una red neuronal es un modelo matemático de capas inspirado, de forma libre, en las conexiones del cerebro. Dado un conjunto de datos, por ejemplo puntos de dos colores, ajusta una función que reparte el espacio y asigna cada nuevo punto a un color. Se ha usado durante años para reconocer caracteres en una foto o clasificar elementos de una imagen.\n\nSu punto débil estaba en frases largas. En la oración sobre un gato que no cruzó la calle porque estaba cansado, la palabra que explica el estado queda lejos del sujeto, y las redes anteriores tenían problemas para vincularlos. En 2017 se publicó el artículo sobre atención que presentó la arquitectura transformer: a cada palabra se le asigna un peso respecto de todas las demás, de manera que el modelo ve la frase entera y capta qué elementos son importantes entre sí.\n\nEsa capacidad es clave para que el texto generado tenga sentido en lugar de ser una cadena de palabras sueltas. Es la base de los primeros modelos de la familia GPT y de los modelos actuales; para profundizar hay explicaciones visuales y matemáticas más detalladas.",
+      "puntos_clave": [
+        "Una red neuronal aprende una función a partir de datos",
+        "Funcionaba bien para clasificar y reconocer patrones",
+        "Le costaba relacionar palabras distantes en una frase",
+        "El transformer pondera cada token respecto a todos los demás",
+        "Esa ponderación es la base de los modelos de lenguaje actuales"
+      ],
+      "cita_video": {
+        "inicio": "05:45",
+        "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=345s",
+        "que_cuenta": "Muestra el problema de las frases largas con el ejemplo del gato cansado y presenta el transformer con pesos entre palabras."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una frase con arcos entre palabras cuyo grosor representa el peso de atención, con la palabra cansado resaltando su vínculo con gato.",
+        "interaccion": "La persona selecciona una palabra y ve con qué otras se relaciona más; puede cambiar la frase y comprobar cómo se redistribuyen los pesos."
+      },
+      "relacionados": ["llm-y-tokens", "entrenamiento-de-modelos"],
+      "avisos_rigor": ["El peso del 65 % entre cansado y gato es un número ilustrativo; los pesos reales de atención varían por capa y por cabeza."]
+    },
+    {
+      "id": "entrenamiento-de-modelos",
+      "titulo": "Entrenamiento: de dónde sale lo que sabe el modelo",
+      "resumen": "El modelo ajusta sus pesos internos tratando de predecir la siguiente palabra en enormes colecciones de texto, y de ese proceso proceden tanto su conocimiento como sus sesgos.",
+      "desarrollo": "Para entrenar un modelo hace falta un conjunto de ejemplos acorde con lo que se quiere que haga. Si ha de escribir texto, se le dan libros, guiones y artículos web; las grandes empresas han recurrido a internet como fuente. El procedimiento puede imaginarse con una saga de novelas: se toma una frase, se oculta la última palabra y se le pide al modelo que la complete con lo que queda.\n\nSe compara su resultado con la palabra real. Si se parece, se sigue en esa dirección; si no, se registra el error y se corrigen los valores internos, los pesos, para intentarlo de nuevo. Repetido millones de veces, el modelo encuentra una configuración que acierta cada vez más. Lo que parece conocimiento es en realidad el patrón estadístico que quedó fijado.\n\nEsto explica por qué cada modelo se comporta distinto. Influyen la arquitectura, con cuántas capas y cómo se organiza, y también los datos y el modo de entrenamiento. Los sesgos de los datos se heredan. Además, ya hay modelos que se entrenan con textos generados por otros modelos, algo que el vídeo cita como anécdota sobre rumores.",
+      "puntos_clave": [
+        "Se necesitan ejemplos adecuados a la tarea",
+        "El modelo intenta completar texto y se corrige con su error",
+        "Los pesos internos se reajustan en cada intento",
+        "El conocimiento es un patrón aprendido de los datos",
+        "Los sesgos y diferencias entre modelos dependen del entrenamiento"
+      ],
+      "cita_video": {
+        "inicio": "07:50",
+        "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=470s",
+        "que_cuenta": "Describe el entrenamiento ocultando la última palabra de frases de libros y ajustando pesos según el error, y por qué difieren los modelos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una frase con la última palabra tapada, la predicción del modelo y una barra de error que baja a medida que se repiten rondas de ajuste.",
+        "interaccion": "La persona avanza rondas de entrenamiento y ve cómo mejora la predicción y cómo cambian los pesos; puede probar con un conjunto de datos sesgado."
+      },
+      "relacionados": ["llm-y-tokens", "transformers-y-atencion"],
+      "avisos_rigor": ["La mención a modelos entrenados con respuestas de otro modelo se presenta como comentario de humor; no se aporta ninguna fuente."]
+    },
+    {
+      "id": "ventana-de-contexto",
+      "titulo": "Ventana de contexto y cómo se gestiona su límite",
+      "resumen": "El modelo solo puede atender a una cantidad limitada de tokens de entrada; cuando se llena, se descarta, se resume o se da menos peso a lo antiguo, y por eso conviene controlar qué información se le pasa.",
+      "desarrollo": "Cada consulta consume cálculo en proporción a los tokens que se envían, y la suma de todo el historial más las respuestas ocupa un espacio finito llamado ventana de contexto. Quien usa un asistente de programación durante horas nota que parece olvidar o volverse torpe, y en parte es literal: ha perdido de vista lo que se dijo hace tiempo.\n\nHay varias estrategias para manejar el límite. La más simple descarta los tokens más antiguos al llegar al tope. Otra los resume en una forma más breve que ocupa menos. Otra da más importancia a lo reciente que a lo viejo, con una especie de gradiente. Cada modelo y herramienta combina estas ideas a su manera.\n\nLa lección práctica para un desarrollador es que el contexto es un recurso que se gestiona. Todo lo que el agente lee, cada fichero y cada salida de un script, ocupa espacio, así que cuantos más archivos abra, antes se llenará y más posible será que se pierda algo importante.",
+      "puntos_clave": [
+        "El contexto es finito y se mide en tokens",
+        "El olvido al alargar una sesión tiene una causa técnica",
+        "Estrategias: descartar, resumir o ponderar por antigüedad",
+        "Todo lo que el agente lee consume contexto",
+        "Hay que decidir con cuidado qué información se da al modelo"
+      ],
+      "cita_video": {
+        "inicio": "10:25",
+        "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=625s",
+        "que_cuenta": "Relaciona el consumo de tokens con la ventana de contexto y enumera las técnicas para manejar su límite."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una cinta de tokens que entra por un lado y sale por otro, con tres modos de gestión: cortar, resumir o atenuar los más antiguos.",
+        "interaccion": "La persona añade mensajes y cambia de estrategia; ve qué información sobrevive en cada una."
+      },
+      "relacionados": ["llm-y-tokens", "agentes-de-ia"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "agentes-de-ia",
+      "titulo": "Agentes: percibir, decidir y actuar con un modelo como cerebro",
+      "resumen": "Un agente es un programa que usa un modelo para decidir y que además ejecuta acciones, como leer ficheros o lanzar scripts, en un bucle de percibir, pensar y actuar.",
+      "desarrollo": "En un chat la persona escribe, el modelo contesta con texto y la conversación previa se reenvía como entrada la siguiente vez. Un agente rompe ese esquema porque, además de generar texto, observa lo que hay a su alrededor, toma decisiones y pone en marcha herramientas. Si se le encarga comprobar las pruebas de un proyecto, no explica cómo hacerlo: propone lanzar el script, espera la autorización y después lee lo que salió.\n\nEl razonamiento sigue siendo cosa del modelo, pero el programa que lo envuelve le da acceso al sistema de ficheros o a la línea de comandos. A esa repetición de observar, razonar y actuar se la denomina agente, y un asistente de programación en terminal es un ejemplo típico.\n\nHay una consecuencia ligada a la ventana de contexto: todo lo que el agente lee o ejecuta se acumula en ella. Cuanto más poderoso es, más cuidado exige administrar lo que va quedando almacenado.",
+      "puntos_clave": [
+        "Un chat solo genera texto; un agente también actúa",
+        "Percibir, decidir y ejecutar forma un bucle",
+        "El modelo es el cerebro; el programa aporta las manos",
+        "Las acciones pueden requerir permiso de la persona",
+        "Lo que el agente hace llena el contexto"
+      ],
+      "cita_video": {
+        "inicio": "12:29",
+        "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=749s",
+        "que_cuenta": "Distingue la interacción por chat de la de un agente y lo muestra ejecutando las pruebas de un proyecto con permiso."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un ciclo con tres nodos, percibir, pensar y actuar, junto a un contador de contexto que sube con cada acción.",
+        "interaccion": "La persona lanza una petición, aprueba o niega una acción y observa cómo cambia el ciclo y el contador."
+      },
+      "relacionados": ["ventana-de-contexto", "skills-y-mcp"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "skills-y-mcp",
+      "titulo": "Skills y MCP: capacidades y puertas hacia herramientas",
+      "resumen": "Una skill enseña a un agente cómo hacer algo y se carga en el contexto solo cuando hace falta; MCP es un protocolo estándar para que los modelos se conecten con herramientas como una base de datos o un calendario.",
+      "desarrollo": "Una skill es una capacidad que se le da al agente: buscar en la web, consultar el clima o preguntar a una base de datos. En vez de meter todo ese conocimiento en las instrucciones permanentes, se ofrece como un módulo que el modelo puede invocar cuando decide que lo necesita. Eso ayuda a administrar la ventana de contexto: si nunca va a consultar la base de datos, no tiene sentido tener ese saber siempre cargado.\n\nLa skill explica el cómo, pero hace falta una puerta de acceso. Ahí entra MCP, siglas de Model Context Protocol. De la misma forma que REST o GraphQL estandarizan cómo se comunican las aplicaciones web, MCP define cómo se comunican los modelos con herramientas tradicionales. Un servidor MCP ofrece un listado de herramientas, y distintos modelos pueden usarlas del mismo modo.\n\nEn la práctica, en un asistente de código se instalan servidores como el de correo o el de calendario, y se combinan con skills que indican cómo aprovecharlos. Cada herramienta gestiona estas piezas de forma distinta, y el propio autor recomienda no perseguir cada novedad, sino adoptar con calma lo que resulte útil.",
+      "puntos_clave": [
+        "Una skill es una capacidad que se incorpora al contexto bajo demanda",
+        "Ayuda a no llenar la ventana con conocimiento que no se usa",
+        "La skill explica cómo; el MCP da acceso a la herramienta",
+        "MCP es un protocolo estándar entre modelos y herramientas",
+        "Cada herramienta los gestiona a su manera"
+      ],
+      "cita_video": {
+        "inicio": "14:31",
+        "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=871s",
+        "que_cuenta": "Define skills y MCP, su relación con el contexto y los muestra instalados en un asistente de programación."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un agente con un cajón de skills que se cargan bajo demanda y, al otro lado, servidores MCP conectados a una base de datos y un calendario.",
+        "interaccion": "La persona hace una petición y ve qué skill se carga y qué servidor MCP se usa; el contador de contexto indica el efecto de cada carga."
+      },
+      "relacionados": ["agentes-de-ia", "ventana-de-contexto"],
+      "avisos_rigor": ["La descripción de las skills corresponde a la implementación de una herramienta concreta; otros entornos las definen de forma diferente."]
+    }
+  ]
+}

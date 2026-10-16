@@ -1,0 +1,165 @@
+{
+  "id": "cache",
+  "familia_id": "arquitectura",
+  "orden": 3,
+  "simbolo": "$",
+  "titulo": "Cache and invalidation",
+  "sinonimos": [
+    "cache",
+    "caché",
+    "invalidation",
+    "cache invalidation",
+    "invalidación",
+    "redis",
+    "memcached",
+    "hit and miss",
+    "acierto y fallo",
+    "cache hit",
+    "cache miss",
+    "ttl",
+    "expiration",
+    "caducidad",
+    "precomputed feed",
+    "feed precalculado",
+    "read replicas",
+    "réplicas de lectura",
+    "sharding"
+  ],
+  "resumen": "A cache stores in a fast layer what has already been computed or read so the work isn't repeated. Its value depends on reading far more than writing, and its real difficulty is deciding when a copy stops being valid.",
+  "idea": "A cache keeps in a fast layer what was already read or computed so the work isn't repeated; the hard part isn't storing, it's deciding when a copy stops being valid.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The fridge at home",
+        "texto": "Opening it is instant; going to the supermarket isn't. As long as what's inside is still good, you don't leave the house. When the milk expires —or someone changed the shopping— the copy is no longer valid: that is **invalidating**.",
+        "icono": "nevera"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The first bottleneck",
+      "texto": "The database usually is. If a user's name almost never changes, asking for it on every request is **wasted work**."
+    },
+    {
+      "titulo": "The answer is stored",
+      "texto": "In a fast layer, normally in memory. The following reads come from there."
+    },
+    {
+      "titulo": "Hit or miss",
+      "texto": "A read that finds it is a **hit**; one that doesn't is a **miss** and has to go to the source."
+    },
+    {
+      "titulo": "Inside the app or apart",
+      "texto": "It can live in the application itself or be a separate service, like **Redis** or **Memcached**, shared by all the replicas."
+    },
+    {
+      "titulo": "The result",
+      "texto": "Even if the number of requests grows, the pressure on the database grows **much more slowly**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "The problem: the copy goes stale",
+    "intro": "That is why you have to choose an invalidation strategy. **Each one buys one thing and sacrifices another.**",
+    "columnas": [
+      "Delete on write",
+      "Expire by time"
+    ],
+    "filas": [
+      {
+        "criterio": "How it works",
+        "valores": [
+          "The entry is deleted every time the original data is written; the next read fills it with the new value",
+          "After a period, the copy is discarded and queried again"
+        ]
+      },
+      {
+        "criterio": "What it buys",
+        "valores": [
+          "Fresh data",
+          "Simplicity"
+        ]
+      },
+      {
+        "criterio": "What it sacrifices",
+        "valores": [
+          "The code that writes has to know about the cache",
+          "It allows stale reads during that period"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Setting up a cache without measuring first",
+    "texto": "If the data is written non-stop, the cache is invalidated almost every step: it **adds little and adds complexity**. It is worth measuring the ratio of reads to writes before setting it up. Try it in the machine: raise the writes."
+  },
+  "cuando": {
+    "si": [
+      "**High-read** loads with **rare writes**.",
+      "Data that almost never changes, like a user's name."
+    ],
+    "no": [
+      "Data that is **written non-stop**.",
+      "If you haven't measured the ratio of reads to writes."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Getting ahead of the work: the precomputed feed",
+      "texto": "A recommendation feed can be recomputed in the background and left ready, so opening the app only requires reading a list that is already made. You gain speed at the cost of some lag."
+    },
+    {
+      "titulo": "A CDN",
+      "texto": "It is, in essence, a cache spread around the world."
+    },
+    {
+      "titulo": "When the cache isn't enough",
+      "texto": "The database scales with **read replicas**, which serve queries, and with **sharding**, which spreads the data across servers. Both are considerably more delicate than adding replicas of a stateless server."
+    }
+  ],
+  "puntos_clave": [
+    "Stores the result of frequent reads in a fast layer so they aren't repeated",
+    "Can be local to the application or a shared service like Redis or Memcached",
+    "The difficulty is invalidation: when to delete or refresh a copy",
+    "Deleting on write keeps freshness but couples; expiring by time is simple but allows stale data",
+    "With many writes it loses almost all its value: measure the read-to-write ratio first",
+    "Precomputing in the background is the same idea: fast response in exchange for some lag"
+  ],
+  "matices": [
+    "Read replicas and sharding are only named: their real cost (replica lag, key distribution) is left out.",
+    "The precomputed feed is the author's simplification; real recommendation systems are far more complex."
+  ],
+  "video": {
+    "id": "2nEiIG-xca4",
+    "titulo": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+    "inicio": "09:47",
+    "segundos": 587,
+    "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=587s",
+    "que_cuenta": "Identifies the database as a bottleneck and presents the cache with two ways of invalidating it."
+  },
+  "tambien_en": [
+    {
+      "id": "dbLQ_0Ivg4U",
+      "titulo": "El Diseño de Sistemas era Difícil hasta que Aprendí Esto"
+    },
+    {
+      "id": "8OcPdAbSKMU",
+      "titulo": "La INFRAESTRUCTURA detrás de TikTok"
+    }
+  ],
+  "relacionados": [
+    "cdn",
+    "replicacion-y-sharding",
+    "programacion-dinamica",
+    "diseno-de-sistemas",
+    "api-rest-y-metodos-http"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Client, cache and database in a row; each read goes through the cache first and is marked as a hit or a miss. One counter shows how many queries reach the database and another the age of what is served.",
+    "interaccion": "The user adjusts the ratio of reads to writes, chooses to invalidate on write or expire by time, and watches the hit rate and how many reads return stale data."
+  }
+}

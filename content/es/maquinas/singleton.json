@@ -1,0 +1,100 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Tres módulos piden una configuración. Con Singleton, todos reciben el mismo objeto único porque el constructor es privado. En la versión alternativa, cada módulo recibe su dependencia desde fuera, y en las pruebas se sustituye por un doble sin tocar el código.",
+    "resolucion": "Singleton garantiza una sola instancia y un acceso global, pero ese acceso global es un acoplamiento oculto. Pasar la dependencia desde fuera permite sustituirla en las pruebas.",
+    "controles": [
+      {
+        "id": "version",
+        "etiqueta": "Cómo se obtiene",
+        "opciones": [
+          {"id":"global","etiqueta":"Singleton global"},
+          {
+            "id": "inyectada",
+            "etiqueta": "Dependencia pasada",
+            "parche": {
+              "elementos": [
+                {"id":"instancia","etiqueta":"Config real","sub":"se crea una vez"},
+                {"id":"doble","tipo":"caja","x":78,"y":84,"etiqueta":"Config falsa","sub":"solo para pruebas","oculto":true},
+                {"id":"montaje","tipo":"ficha","x":42,"y":50,"etiqueta":"main"}
+              ],
+              "enlaces": [
+                {"de":"modA","a":"instancia","quitar":true},
+                {"de":"modB","a":"instancia","quitar":true},
+                {"de":"modC","a":"instancia","quitar":true},
+                {"de":"montaje","a":"instancia"},
+                {"de":"montaje","a":"modA"},
+                {"de":"montaje","a":"modB"},
+                {"de":"montaje","a":"modC"},
+                {"de":"montaje","a":"doble","oculto":true}
+              ],
+              "pasos": [
+                {
+                  "texto": "Los módulos no buscan la configuración: la reciben ya hecha por el constructor.",
+                  "activos": ["modA","modB","modC"]
+                },
+                {
+                  "texto": "Quien monta la aplicación crea la configuración una sola vez.",
+                  "mensajes": [{"de":"montaje","a":"instancia","etiqueta":"crea"}]
+                },
+                {
+                  "texto": "Y se la entrega a cada módulo: todos usan la misma, sin acceso global.",
+                  "mensajes": [{"de":"montaje","a":"modA"},{"de":"montaje","a":"modB"},{"de":"montaje","a":"modC"}]
+                },
+                {
+                  "texto": "En las pruebas, se entrega una configuración falsa en su lugar: el módulo ni lo nota.",
+                  "muestra": ["doble"],
+                  "oculta": ["instancia"],
+                  "mensajes": [{"de":"montaje","a":"modA","etiqueta":"doble"}],
+                  "estados": {"modB":"atenuado","modC":"atenuado"}
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {"id":"modA","x":12,"y":14,"etiqueta":"Módulo A"},
+      {"id":"modB","x":12,"y":50,"etiqueta":"Módulo B"},
+      {"id":"modC","x":12,"y":86,"etiqueta":"Módulo C"},
+      {"id":"instancia","x":74,"y":50,"etiqueta":"Config","sub":"aún no existe","rol":"acento"},
+      {
+        "id": "privado",
+        "tipo": "ficha",
+        "x": 74,
+        "y": 14,
+        "etiqueta": "constructor privado",
+        "sub": "new Config() no compila",
+        "oculto": true
+      }
+    ],
+    "enlaces": [{"de":"modA","a":"instancia"},{"de":"modB","a":"instancia"},{"de":"modC","a":"instancia"}],
+    "pasos": [
+      {
+        "texto": "Tres módulos necesitan la misma configuración y no deben crear una cada uno.",
+        "activos": ["modA","modB","modC"]
+      },
+      {
+        "texto": "El primero pide la instancia con getInstance(): la clase la crea en ese momento.",
+        "mensajes": [{"de":"modA","a":"instancia","etiqueta":"getInstance()"}],
+        "sub": {"instancia":"creada"}
+      },
+      {
+        "texto": "Los demás reciben el mismo objeto: no se crea otro.",
+        "mensajes": [{"de":"modB","a":"instancia","etiqueta":"getInstance()"},{"de":"modC","a":"instancia","etiqueta":"getInstance()"}],
+        "sub": {"instancia":"la misma para todos"}
+      },
+      {
+        "texto": "Un constructor privado impide que alguien cree una segunda por su cuenta.",
+        "muestra": ["privado"],
+        "activos": ["privado"]
+      },
+      {
+        "texto": "El precio: cualquier módulo alcanza la instancia desde cualquier sitio, y eso es un acoplamiento escondido.",
+        "activos": ["modA","modB","modC","instancia"]
+      }
+    ]
+  }
+}

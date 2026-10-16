@@ -1,0 +1,42 @@
+node_modules/
+dist/
+capturas/
+.vite/
+*.local
+.DS_Store
+
+# Modelos 3D originales descargados. Pesan megas, no son del proyecto y `npm run modelo` los
+# convierte en el GLB que sí se versiona (public/modelos/). Ver assets-originales/CREDITOS.md.
+assets-originales/*
+!assets-originales/CREDITOS*.md
+
+# Rastro de las sesiones con navegador dirigido. Es material de quien depura, no del proyecto.
+.playwright-mcp/
+
+# Ajustes personales del asistente: llevan rutas absolutas de cada máquina. El fichero compartido
+# sería `.claude/settings.json`; este, por convenio, es el de uno.
+.claude/settings.local.json
+
+# Material de vídeos de terceros (BettaTech): transcripciones, subtítulos y metadatos completos de
+# yt-dlp. Se quedan en local; el sitio solo publica la redacción propia. `componer-conceptos.mjs`
+# tolera que falten las transcripciones (solo sirven para vigilar que no se copia).
+fuentes/transcripciones/
+fuentes/temp_videos/
+fuentes/descartado/
+fuentes/lotes/
+*.vtt
+*.srt
+*.info.json
+
+# Credenciales, por si acaso.
+*.pem
+*.key
+*cookies*.txt
+.env*
+
+# Capturas y registros de QA: pesan cientos de MB y se regeneran con `npm run capturar`.
+notas/**/*.png
+notas/**/*.log
+maquetas/capturas/
+maquetas/fase2/
+!notas/publicacion/*.png

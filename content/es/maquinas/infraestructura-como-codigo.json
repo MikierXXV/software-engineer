@@ -1,0 +1,318 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Un fichero que describe la infraestructura y un entorno con servidores y base de datos. Con código, un plan muestra qué cambiaría, apply lo crea, se añade un tercer servidor editando el fichero y destroy lo borra todo. A mano, dos entornos montados con clics acaban siendo distintos sin que nadie lo note.",
+    "resolucion": "Describir la infraestructura en ficheros la hace repetible, revisable y reversible: el mismo código da el mismo entorno, y el plan enseña el cambio antes de aplicarlo.",
+    "controles": [
+      {
+        "id": "via",
+        "etiqueta": "Cómo se monta el entorno",
+        "opciones": [
+          {
+            "id": "codigo",
+            "etiqueta": "Con código"
+          },
+          {
+            "id": "mano",
+            "etiqueta": "A mano",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "fichero",
+                  "oculto": true
+                },
+                {
+                  "id": "fichero2",
+                  "oculto": true
+                },
+                {
+                  "id": "srv",
+                  "etiqueta": "Entorno de pruebas",
+                  "sub": "memoria: 2 GB",
+                  "oculto": true
+                },
+                {
+                  "id": "srv2",
+                  "etiqueta": "Entorno de producción",
+                  "sub": "memoria: 4 GB",
+                  "oculto": true
+                },
+                {
+                  "id": "bd",
+                  "oculto": true
+                },
+                {
+                  "id": "estado",
+                  "oculto": true
+                },
+                {
+                  "id": "persona",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "fichero",
+                  "a": "srv",
+                  "oculto": true
+                },
+                {
+                  "de": "srv",
+                  "a": "bd",
+                  "oculto": true
+                },
+                {
+                  "de": "persona",
+                  "a": "srv",
+                  "oculto": false
+                },
+                {
+                  "de": "persona",
+                  "a": "srv2",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Alguien monta el entorno de pruebas con clics en una consola, de memoria.",
+                  "mensajes": [
+                    {
+                      "de": "persona",
+                      "a": "srv",
+                      "etiqueta": "clics"
+                    }
+                  ],
+                  "muestra": [
+                    "srv"
+                  ]
+                },
+                {
+                  "texto": "Semanas después monta producción igual… o eso cree. Sube la memoria a 4 GB por un problema y no lo apunta.",
+                  "mensajes": [
+                    {
+                      "de": "persona",
+                      "a": "srv2",
+                      "etiqueta": "clics"
+                    }
+                  ],
+                  "muestra": [
+                    "srv2"
+                  ]
+                },
+                {
+                  "texto": "Los dos entornos ya no son iguales. Lo que funciona en pruebas puede fallar en producción.",
+                  "estados": {
+                    "srv": "error",
+                    "srv2": "error"
+                  }
+                },
+                {
+                  "texto": "Y nadie sabe exactamente qué hay montado: no hay vista previa, ni historial, ni forma de repetirlo.",
+                  "activos": [
+                    "persona"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "fichero",
+        "tipo": "codigo",
+        "x": 18,
+        "y": 42,
+        "etiqueta": "infra.tf",
+        "lineas": [
+          "servidor web: 2 GB",
+          "base de datos: pequeña"
+        ],
+        "movil": [
+          50,
+          16
+        ]
+      },
+      {
+        "id": "fichero2",
+        "tipo": "codigo",
+        "x": 18,
+        "y": 42,
+        "etiqueta": "infra.tf",
+        "lineas": [
+          "servidor web: 2 GB",
+          "servidor web: 2 GB",
+          "base de datos: pequeña"
+        ],
+        "oculto": true,
+        "movil": [
+          50,
+          16
+        ]
+      },
+      {
+        "id": "persona",
+        "tipo": "ficha",
+        "x": 18,
+        "y": 50,
+        "etiqueta": "Persona",
+        "oculto": true,
+        "movil": [
+          50,
+          16
+        ]
+      },
+      {
+        "id": "srv",
+        "x": 74,
+        "y": 16,
+        "etiqueta": "Servidor web",
+        "sub": "no existe",
+        "oculto": true,
+        "rol": "acento",
+        "movil": [
+          26,
+          56
+        ]
+      },
+      {
+        "id": "srv2",
+        "x": 74,
+        "y": 50,
+        "etiqueta": "Servidor web 2",
+        "oculto": true,
+        "movil": [
+          74,
+          56
+        ]
+      },
+      {
+        "id": "bd",
+        "tipo": "cilindro",
+        "x": 74,
+        "y": 84,
+        "etiqueta": "Base de datos",
+        "oculto": true,
+        "movil": [
+          50,
+          84
+        ]
+      },
+      {
+        "id": "estado",
+        "tipo": "texto",
+        "x": 18,
+        "y": 88,
+        "etiqueta": "Plan",
+        "sub": "sin cambios",
+        "movil": [
+          50,
+          40
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "fichero",
+        "a": "srv",
+        "oculto": true
+      },
+      {
+        "de": "srv",
+        "a": "bd",
+        "oculto": true
+      },
+      {
+        "de": "persona",
+        "a": "srv",
+        "oculto": true
+      },
+      {
+        "de": "persona",
+        "a": "srv2",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El fichero describe el entorno que se quiere: un servidor web y una base de datos pequeña. Es solo texto, va a git.",
+        "activos": [
+          "fichero"
+        ]
+      },
+      {
+        "texto": "plan: la herramienta compara el fichero con lo que existe y enseña lo que haría, sin tocar nada.",
+        "activos": [
+          "estado"
+        ],
+        "sub": {
+          "estado": "+2 por crear"
+        }
+      },
+      {
+        "texto": "apply: se crean el servidor y la base de datos tal como dice el fichero.",
+        "mensajes": [
+          {
+            "de": "fichero",
+            "a": "srv",
+            "etiqueta": "apply"
+          }
+        ],
+        "muestra": [
+          "srv",
+          "bd",
+          "srv>bd"
+        ],
+        "sub": {
+          "srv": "creado",
+          "estado": "aplicado"
+        },
+        "estados": {
+          "srv": "ok",
+          "bd": "ok"
+        }
+      },
+      {
+        "texto": "Se edita el fichero para añadir un segundo servidor. El plan muestra solo la diferencia: +1.",
+        "muestra": [
+          "fichero2"
+        ],
+        "oculta": [
+          "fichero"
+        ],
+        "activos": [
+          "fichero2"
+        ],
+        "sub": {
+          "estado": "+1 por crear"
+        }
+      },
+      {
+        "texto": "apply crea solo lo que falta. El resultado siempre coincide con lo que dice el fichero.",
+        "muestra": [
+          "srv2"
+        ],
+        "sub": {
+          "srv2": "creado",
+          "estado": "aplicado"
+        },
+        "estados": {
+          "srv2": "ok"
+        }
+      },
+      {
+        "texto": "destroy: el entorno efímero se borra entero y se puede recrear idéntico cuando haga falta.",
+        "oculta": [
+          "srv",
+          "srv2",
+          "bd"
+        ],
+        "sub": {
+          "estado": "destruido"
+        }
+      }
+    ]
+  }
+}

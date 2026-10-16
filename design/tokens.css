@@ -1,0 +1,301 @@
+/*
+ * Tokens del sistema de diseño. Refleja design/tokens.json.
+ *
+ * Los acentos por familia NO están aquí: los inyecta el runtime desde content/<idioma>/familias.json,
+ * porque son contenido. Verificar con `npm run validar:contraste` después de tocar cualquier color.
+ */
+
+/*
+ * LAS TIPOGRAFÍAS SE SIRVEN DESDE EL PROPIO SITIO.
+ *
+ * Los tokens las nombraban y nadie las cargaba: todo se veía con las de respaldo del sistema, que
+ * es la diferencia entre un sitio con voz propia y uno que parece una plantilla sin terminar.
+ *
+ * Van en variable y con el subconjunto latino —48 kB y 132 kB—, sin pedirlas a un tercero: una
+ * hoja de estilos de fuentes ajena añade dos conexiones antes de poder pintar una letra, y de paso
+ * le cuenta a alguien quién visita el sitio.
+ *
+ * `swap`: el texto se pinta desde el primer momento con la de respaldo y cambia al llegar la buena.
+ * Con `block` la portada se quedaría en blanco esperando, que es justo lo que mide el LCP.
+ */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fuentes/inter-latin.woff2') format('woff2-variations');
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2070-209F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fuentes/newsreader-latin.woff2') format('woff2-variations');
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2070-209F, U+20AC, U+2122, U+2212;
+}
+
+/*
+ * LAS DE RESPALDO, AJUSTADAS PARA QUE EL CAMBIO NO MUEVA NADA.
+ *
+ * Con `swap` el texto se pinta antes con la del sistema. Si ocupa otra cosa, al llegar la buena
+ * salta todo lo que hay debajo: el CLS del móvil se fue de 0,000 a 0,071 el día que se cargaron las
+ * fuentes. Estas dos caras son la del sistema con el tamaño y la caja de la nuestra, así que las
+ * líneas caen donde van a caer desde el primer pintado.
+ *
+ * Los números NO se copian de ningún sitio: los mide `scripts/metricas-respaldo.mjs` preguntándole
+ * al navegador. Al cambiar de tipografía, se vuelve a correr.
+ */
+@font-face {
+  font-family: 'Inter respaldo';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 104.48%;
+  ascent-override: 92.75%;
+  descent-override: 23.07%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Newsreader respaldo';
+  src: local('Times New Roman'), local('Times'), local('Liberation Serif');
+  size-adjust: 110.23%;
+  ascent-override: 66.68%;
+  descent-override: 24.04%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* ---- tipografía ---- */
+  --fuente-titulo: "Newsreader", "Newsreader respaldo", ui-serif, Georgia, serif;
+  --fuente-texto: "Inter", "Inter respaldo", ui-sans-serif, system-ui, sans-serif;
+
+  --peso-regular: 400;
+  --peso-medio: 500;
+  --peso-semibold: 600;
+
+  --fuente-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Escala de razón ≈ 1,25. Los tamaños de interfaz son fijos; solo la lectura y los titulares fluyen. */
+  --t-xs: 0.75rem;                                    /* 12  contadores, etiquetas */
+  --t-sm: 0.875rem;                                   /* 14  chips, botones, meta */
+  --t-base: 1rem;                                     /* 16  interfaz y buscador (≥ 16 evita el zoom de iOS) */
+  --t-lectura: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);   /* 16 → 17  cuerpo de lectura */
+  --t-md: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);      /* 17 → 19  título de tarjeta, entradilla */
+  --t-lg: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);        /* 20 → 24  título de familia y de sección */
+  --t-xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);         /* 28 → 40  titular de concepto */
+  --t-hero: clamp(1.875rem, 1.4rem + 1.7vw, 2.75rem);     /* 30 → 44  titular de portada */
+
+  /* Alturas de control */
+  --alto-ui: 44px;     /* buscador, botón primario: objetivo táctil */
+  --alto-btn: 40px;
+  --alto-cabecera: 56px; /* barra superior fija; de ella cuelga la barra de herramientas de la portada */
+  --alto-chip: 34px;   /* chip visible; el área táctil llega a 44 px con un pseudo-elemento invisible */
+
+  /* Forma. Ver design/tokens.json. */
+  --radio-pequeno: 6px;
+  --radio-medio: 10px;
+  --radio-grande: 14px;
+  --radio-pildora: 999px;
+
+  --medida-texto: 68ch;
+  --medida: 68ch;
+  --medida-corta: min(100%, 46ch);
+  --il-apretado: 1.15;
+  --il-titulo: 1.15;
+  --il-texto: 1.65;
+
+  /* ---- espaciado (escala de 4px) ---- */
+  --e1: 0.25rem;  --e2: 0.5rem;   --e3: 0.75rem;  --e4: 1rem;
+  --e5: 1.25rem;
+  --e6: 1.5rem;   --e8: 2rem;     --e10: 2.5rem;  --e12: 3rem;    --e16: 4rem;
+  --e24: 6rem;    --e32: 8rem;
+
+  /* ---- movimiento ---- */
+  --m-instantaneo: 120ms;
+  --m-rapido: 220ms;
+  --m-medio: 400ms;
+  --m-lento: 700ms;
+  --m-trazo: 900ms;
+  --curva-entrada: cubic-bezier(0.16, 1, 0.3, 1);
+  --curva-salida: cubic-bezier(0.4, 0, 1, 1);
+  --curva-suave: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- visualizaciones ----
+     CON UNIDADES. Ver la nota de design/tokens.json: un token de longitud sin unidad invalida en
+     silencio cada regla que lo use. */
+  --vis-proporcion: 7 / 3;
+  /* Proporción (ancho / alto) del lienzo por debajo de 560 px de ancho: cuadrado. La leen las
+     mecánicas con proporcionMovil(); antes salía de un 5 / 6 escrito dentro de diagrama.ts. */
+  --vis-proporcion-movil: 1 / 1;
+  /* Alto que se reserva antes de montar la máquina, para que la página no salte (CLS). */
+  --vis-reserva: 26rem;
+  --vis-reserva-movil: 34rem;
+  --trazo-fino: 1px;
+  --trazo-base: 1.5px;
+  --trazo-enfasis: 3px;
+  --vis-atenuado: 0.35;
+
+  /* ---- escenografía ---- */
+  --entrada-desplazamiento: 20px;
+  --entrada-desenfoque: 8px;
+  --entrada-escala: 0.985;
+  --escalonado: 60ms;
+  --paralaje-recorrido: 10%;
+  --portada-alto: min(88svh, 760px);
+  --franja-ancho-tarjeta: min(78vw, 22rem);
+  --velo-alto: clamp(4rem, 12vh, 9rem);
+
+  /* Lo publica src/app/escenografia.ts: 0 cuando la parada entra por abajo, 1 cuando sale por
+     arriba. El respaldo 0.5 —posición media— es el que se usa si el motor no llega a arrancar, y
+     por eso deja las capas centradas en vez de en un extremo. */
+  --avance: 0.5;
+}
+
+/*
+ * Los dos juegos de color, con nombre propio y disponibles SIEMPRE.
+ *
+ * Están declarados aparte de --fondo/--texto porque el tema no es lo único que los elige: una
+ * parada puede pedir tono contrario al del sitio (`escena.tono` en familias.json) y necesita los
+ * valores del otro juego sin repetirlos. Antes estaban escritos tres veces —claro, oscuro y el
+ * respaldo de prefers-color-scheme—, y tres copias de una paleta divergen a la primera corrección.
+ */
+:root {
+  --claro-fondo: #FAFAFB;
+  --claro-fondo-elevado: #FFFFFF;
+  --claro-fondo-hundido: #F0F0F3;
+  --claro-texto: #141418;
+  --claro-texto-secundario: #56565F;
+  --claro-separador: #D8D8E0;
+  --claro-borde-interactivo: #76767F;
+  --claro-foco: #141418;
+  --claro-enlace: #B54708;
+  --claro-accion: #B54708;
+  /*
+   * El texto que va ENCIMA del acento, y cambia de tema porque el acento cambia de luminosidad: el
+   * naranja del tema claro es oscuro, y el texto negro encima se quedaba en 1,9:1 —la insignia de
+   * favoritos era una mancha con un número dentro que no se leía—.
+   */
+  --claro-sobre-accion: #FFFFFF;
+  --claro-sombra: 0 1px 2px rgba(20, 20, 24, 0.05), 0 8px 24px rgba(20, 20, 24, 0.06);
+  --claro-sombra-boton: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 2px 0 rgba(0, 0, 0, 0.28), 0 4px 10px rgba(181, 71, 8, 0.22);
+  /* Fase 2. El rojo de «error típico» y «cuándo no», y cuánto acento de la familia lleva un tinte.
+     Los porcentajes se repiten en design/tokens.json (tinte, tinte_fuerte) y check-contraste los mide. */
+  --claro-aviso: #B42318;
+  --claro-tinte-pct: 8%;
+  --claro-tinte-fuerte-pct: 16%;
+  --claro-aviso-tinte-pct: 7%;
+
+  --oscuro-fondo: #0B0B0F;
+  --oscuro-fondo-elevado: #15151C;
+  --oscuro-fondo-hundido: #08080B;
+  --oscuro-texto: #F4F4F7;
+  --oscuro-texto-secundario: #9B9BAA;
+  --oscuro-separador: #26262F;
+  --oscuro-borde-interactivo: #6D6D7E;
+  --oscuro-foco: #FF7A1A;
+  --oscuro-enlace: #FF7A1A;
+  --oscuro-accion: #FF7A1A;
+  --oscuro-sobre-accion: #14110C;
+  --oscuro-sombra: 0 1px 2px rgba(0, 0, 0, 0.6), 0 12px 32px rgba(0, 0, 0, 0.5);
+  --oscuro-sombra-boton: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 2px 0 rgba(0, 0, 0, 0.55), 0 4px 14px rgba(255, 122, 26, 0.18);
+  --oscuro-aviso: #E5484D;
+  --oscuro-tinte-pct: 8%;
+  --oscuro-tinte-fuerte-pct: 22%;
+  --oscuro-aviso-tinte-pct: 7%;
+}
+
+/*
+ * Qué juego está activo. Se resuelve por atributo, no por media query, porque el sitio ofrece un
+ * selector y una preferencia guardada tiene que poder ganarle al sistema. El atributo lo pone el
+ * script síncrono de index.html antes del primer pintado.
+ *
+ * `[data-tono]` es lo mismo aplicado a un trozo del documento. Al usar los mismos ocho valores,
+ * una parada de tono contrario cumple el contraste que check-contraste.mjs ya verifica: no hay una
+ * segunda paleta a la que nadie esté mirando.
+ */
+:root[data-tema="claro"],
+[data-tono="claro"] {
+  /*
+   * `color-scheme` le dice al navegador de qué color pintar lo que pinta ÉL: casillas, barras de
+   * desplazamiento, la x de un campo de búsqueda. Sin esto, el tema oscuro salía con casillas
+   * blancas como azulejos y una barra de desplazamiento clara en mitad de una página casi negra.
+   */
+  color-scheme: light;
+  --fondo: var(--claro-fondo);
+  --fondo-elevado: var(--claro-fondo-elevado);
+  --fondo-hundido: var(--claro-fondo-hundido);
+  --texto: var(--claro-texto);
+  --texto-secundario: var(--claro-texto-secundario);
+  --separador: var(--claro-separador);
+  --borde-interactivo: var(--claro-borde-interactivo);
+  --foco: var(--claro-foco);
+  --enlace: var(--claro-enlace);
+  --accion: var(--claro-accion);
+  --sobre-accion: var(--claro-sobre-accion);
+  --sombra: var(--claro-sombra);
+  --sombra-boton: var(--claro-sombra-boton);
+  --aviso: var(--claro-aviso);
+  --tinte-pct: var(--claro-tinte-pct);
+  --tinte-fuerte-pct: var(--claro-tinte-fuerte-pct);
+  --aviso-tinte: color-mix(in srgb, var(--aviso) var(--claro-aviso-tinte-pct), var(--fondo-elevado));
+}
+
+:root[data-tema="oscuro"],
+[data-tono="oscuro"] {
+  color-scheme: dark;
+  --fondo: var(--oscuro-fondo);
+  --fondo-elevado: var(--oscuro-fondo-elevado);
+  --fondo-hundido: var(--oscuro-fondo-hundido);
+  --texto: var(--oscuro-texto);
+  --texto-secundario: var(--oscuro-texto-secundario);
+  --separador: var(--oscuro-separador);
+  --borde-interactivo: var(--oscuro-borde-interactivo);
+  --foco: var(--oscuro-foco);
+  --enlace: var(--oscuro-enlace);
+  --accion: var(--oscuro-accion);
+  --sobre-accion: var(--oscuro-sobre-accion);
+  --sombra: var(--oscuro-sombra);
+  --sombra-boton: var(--oscuro-sombra-boton);
+  --aviso: var(--oscuro-aviso);
+  --tinte-pct: var(--oscuro-tinte-pct);
+  --tinte-fuerte-pct: var(--oscuro-tinte-fuerte-pct);
+  --aviso-tinte: color-mix(in srgb, var(--aviso) var(--oscuro-aviso-tinte-pct), var(--fondo-elevado));
+}
+
+/*
+ * `--acento` NO se resuelve aquí, aunque encajaría. Una variable se resuelve en el elemento donde
+ * se declara: si `--acento: var(--acento-claro)` se escribiera en :root, leería el --acento-claro
+ * de :root —que no existe— y no el de la parada, y todas las familias saldrían del mismo color.
+ * Lo pone aplicarAcento() en src/main.ts, que sí sabe el tono efectivo de cada parada.
+ */
+
+/*
+ * Respaldo por si el atributo no llegara a ponerse (JavaScript desactivado). Va después para no
+ * ganarle a la elección explícita, y usa :not() para no pisarla cuando sí existe.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fondo: var(--oscuro-fondo);
+    --fondo-elevado: var(--oscuro-fondo-elevado);
+    --fondo-hundido: var(--oscuro-fondo-hundido);
+    --texto: var(--oscuro-texto);
+    --texto-secundario: var(--oscuro-texto-secundario);
+    --separador: var(--oscuro-separador);
+    --borde-interactivo: var(--oscuro-borde-interactivo);
+    --foco: var(--oscuro-foco);
+    --aviso: var(--oscuro-aviso);
+    --tinte-pct: var(--oscuro-tinte-pct);
+    --tinte-fuerte-pct: var(--oscuro-tinte-fuerte-pct);
+    --aviso-tinte: color-mix(in srgb, var(--aviso) var(--oscuro-aviso-tinte-pct), var(--fondo-elevado));
+  }
+}
+
+/* Nadie se mueve si el sistema pide que no. Es la red de seguridad global; las piezas además lo
+   consultan con movimientoReducido() para elegir un estado final en vez de una animación cortada. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

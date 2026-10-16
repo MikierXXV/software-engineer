@@ -1,0 +1,175 @@
+{
+  "id": "rag",
+  "familia_id": "ia-agentes",
+  "orden": 5,
+  "simbolo": "RAG",
+  "titulo": "RAG: generación aumentada por recuperación",
+  "sinonimos": [
+    "retrieval augmented generation",
+    "generación aumentada por recuperación",
+    "chunking",
+    "fragmentos",
+    "recall",
+    "precisión",
+    "evaluación de recuperación",
+    "búsqueda semántica"
+  ],
+  "resumen": "RAG responde con conocimiento que el modelo no tiene: primero recupera de una base propia los fragmentos más relacionados con la pregunta y luego se los da como contexto para generar. La calidad depende de recuperar bien, así que se cortan los documentos en trozos y se mide con recall y precisión.",
+  "idea": "RAG responde con conocimiento que el modelo no tiene: recupera de tu base los fragmentos más pertinentes a la pregunta y se los da como contexto para generar la respuesta.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un examen a libro abierto",
+        "texto": "El modelo no memoriza el temario, pero alguien le **pasa las páginas adecuadas** antes de contestar.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "El modelo no conoce tus documentos",
+      "texto": "Contesta con lo que aprendió y con lo que recibe en el prompt. Pegar todos tus documentos en él no cabe o sale carísimo."
+    },
+    {
+      "titulo": "Se trocean los documentos",
+      "texto": "Se cortan antes de calcular vectores: uno por documento mezcla temas y se vuelve difuso. Los trozos se solapan un poco para no partir una idea en la frontera."
+    },
+    {
+      "titulo": "Se vectorizan y se guardan",
+      "texto": "Con embeddings, cada trozo se convierte en un vector y se guarda en la base de conocimiento."
+    },
+    {
+      "titulo": "Al preguntar, se recupera",
+      "texto": "La pregunta también se convierte en vector y se consulta la base para traer **solo los fragmentos más pertinentes**: los **más cercanos**."
+    },
+    {
+      "titulo": "Se meten en el prompt y se genera",
+      "texto": "Los fragmentos se insertan en el prompt del sistema y el modelo responde apoyándose en ellos."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Recall frente a precisión",
+    "intro": "Para mejorar sin adivinar hace falta un conjunto de pruebas: preguntas guardadas con los documentos que deberían aparecer. Con él se miden dos cosas, que tiran en sentidos opuestos.",
+    "columnas": [
+      "Recall",
+      "Precisión"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué mide",
+        "valores": [
+          "Qué parte de los documentos esperados se recupera",
+          "Qué parte de lo recuperado era pertinente"
+        ]
+      },
+      {
+        "criterio": "Lo que le falta",
+        "valores": [
+          "Documentos que debían salir y no salieron",
+          "Falsos positivos: lo recuperado que no sirve"
+        ]
+      },
+      {
+        "criterio": "Al recuperar más trozos",
+        "valores": [
+          "Tiende a subir: es más probable incluir el dato",
+          "Tiende a bajar: entra más ruido"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Ajustar sin medir y con datos sucios",
+    "texto": "Si la recuperación falla, la respuesta falla. Y **ningún ajuste arregla un almacén desordenado**: los duplicados y los documentos caducados hay que limpiarlos antes. Pruébalo en la máquina: con «Uno (k = 1)» el único trozo recuperado no tiene el dato."
+  },
+  "cuando": {
+    "si": [
+      "Lo que el modelo necesita está en **tus documentos**.",
+      "Pegar todos los documentos en el prompt **no cabe** o sale carísimo.",
+      "Puedes medir la recuperación con preguntas y documentos esperados."
+    ],
+    "no": [
+      "La búsqueda por **palabra clave** con muchos documentos trae basura, como un procedimiento obsoleto con las mismas palabras.",
+      "Cuántos fragmentos devolver (los cinco más próximos o todos los que estén bajo una distancia) **añade o pierde ruido**."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Cómo cortar los trozos",
+      "texto": "Se cortan por número de tokens o respetando la estructura, por ejemplo una sección por título. El tamaño y el criterio se ajustan midiendo."
+    },
+    {
+      "titulo": "Qué se compara con el conjunto de pruebas",
+      "texto": "Con él se comparan modelos, métricas y tamaños de trozo, y se alimenta con opiniones reales de usuarios."
+    }
+  ],
+  "puntos_clave": [
+    "El modelo no conoce tus documentos privados ni recientes: RAG se los acerca al preguntar",
+    "Dos fases: recuperar los fragmentos relevantes y generar la respuesta con ellos en el contexto",
+    "Se corta cada documento en trozos con solapamiento; el tamaño y el criterio se ajustan midiendo",
+    "Recall (cuántos de los esperados aparecen) y precisión (cuánto de lo devuelto sirve) guían la mejora",
+    "Si la recuperación falla, la respuesta falla; los datos limpios son condición previa"
+  ],
+  "matices": [
+    "Uno de los vídeos presenta embeddings y bases vectoriales como lo que mejor funciona; la búsqueda híbrida, con texto y vectores, también es habitual y la mejor opción depende del caso."
+  ],
+  "video": {
+    "id": "lBimeKh88OU",
+    "titulo": "Dame 30 Minutos y te enseño a implementar un RAG con Embeddings",
+    "inicio": "00:31",
+    "segundos": 31,
+    "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=31s",
+    "que_cuenta": "Define RAG y explica la limitación del chat de una academia que solo conocía la lección actual.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Fundamentos de RAG y limitaciones de IA"
+      },
+      {
+        "inicio": 215,
+        "titulo": "Conceptos de Embeddings y Vectores"
+      },
+      {
+        "inicio": 387,
+        "titulo": "Matemáticas de la Distancia (L1, L2 y Coseno)"
+      },
+      {
+        "inicio": 623,
+        "titulo": "Implementación Técnica con PG Vector"
+      },
+      {
+        "inicio": 923,
+        "titulo": "Automatización del Indexado con AWS Lambda"
+      },
+      {
+        "inicio": 1311,
+        "titulo": "Estrategias de Chunking y Contexto"
+      },
+      {
+        "inicio": 1551,
+        "titulo": "Evaluación y Mejora Continua del Sistema"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "kIbr5lN-2F8",
+      "titulo": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos"
+    }
+  ],
+  "relacionados": [
+    "embeddings",
+    "ventana-de-contexto",
+    "agentes-y-herramientas",
+    "ai-gateway",
+    "llm-y-tokens"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un flujo con pregunta, un almacén de documentos troceados y un prompt que se va rellenando con los fragmentos recuperados antes de llegar al modelo; debajo, dos conjuntos superpuestos —esperados y recuperados— con recall y precisión.",
+    "interaccion": "El usuario cambia el tamaño y el solapamiento de los trozos y el número de resultados y ve qué se recupera y cómo se mueven el recall y la precisión."
+  }
+}

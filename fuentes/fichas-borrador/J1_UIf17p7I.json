@@ -1,0 +1,158 @@
+{
+  "video": {
+    "id": "J1_UIf17p7I",
+    "titulo": "Algoritmos y Estructuras de Datos en el Mundo Real: La Paradoja del Cumpleaños",
+    "url": "https://www.youtube.com/watch?v=J1_UIf17p7I",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "tabla-hash-y-funcion-hash",
+      "titulo": "Tablas hash y función hash",
+      "resumen": "Una tabla hash guarda cada dato en una posición calculada a partir de su clave mediante una función hash, lo que da acceso casi directo; esa misma función se usa también en criptografía y verificación.",
+      "desarrollo": "Una estructura de datos organiza la información para que operar con ella sea más fácil. Con una lista se puede recorrer, tomar el primer elemento o ordenar. Con una tabla hash se busca otra ventaja, el acceso rápido: se elige una clave, por ejemplo el nombre de usuario, y una función de hash la convierte en la posición de memoria donde está el dato, sin tener que recorrer todos.\n\nTodo descansa en esa función, que convierte una clave en un valor. Pero no solo sirve para tablas. Se emplea también para comprobar integridad: si se conoce el hash de un fichero, se puede detectar si alguien lo modificó, porque el contenido alterado producirá otro valor. Con las contraseñas se usa algo parecido para verificarlas sin guardarlas en texto plano.\n\nLos lenguajes ya ofrecen estas estructuras, así que rara vez hay que programarlas, y de ahí que a veces se consideren prescindibles. El vídeo defiende que conocer cómo funcionan ayuda a entender fallos reales y decisiones de diseño de herramientas, como se ve con las colisiones.",
+      "puntos_clave": [
+        "Una función hash convierte la clave en una posición",
+        "Permite acceder al dato sin recorrer la colección",
+        "También sirve para comprobar integridad de ficheros",
+        "Se usa para verificar contraseñas sin guardarlas en claro",
+        "Conocer la teoría ayuda a entender fallos reales"
+      ],
+      "cita_video": {
+        "inicio": "02:04",
+        "url": "https://www.youtube.com/watch?v=J1_UIf17p7I&t=124s",
+        "que_cuenta": "Repasa qué es una tabla hash y por qué entender las estructuras de datos importa aunque los lenguajes ya las incluyan."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila de casillas numeradas y una función que convierte un nombre en un índice, con una flecha hacia la casilla donde se guarda el dato.",
+        "interaccion": "La persona escribe un nombre y ve a qué casilla lo envía la función; después compara con una búsqueda lineal."
+      },
+      "relacionados": [
+        "paradoja-del-cumpleanos",
+        "colisiones-de-hash",
+        "sha1-roto"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "paradoja-del-cumpleanos",
+      "titulo": "La paradoja del cumpleaños",
+      "resumen": "Con solo 23 personas hay un 50 % de probabilidad de que dos compartan cumpleaños, porque se comparan todas las parejas posibles y no solo cada persona con una fecha fija.",
+      "desarrollo": "Si se pregunta cuán probable es que en un grupo dos personas cumplan el mismo día, la intuición suele decir que poco, ya que hay 365 fechas. Sin embargo, con 23 personas se llega a la mitad de probabilidad y con 50 se supera el 90 %. Es una paradoja porque el resultado choca con lo que se espera, no porque haya contradicción lógica.\n\nLa explicación es que no se compara a una persona contra todas las demás, sino a todas contra todas. Cada nueva persona se añade al grupo y forma una pareja con cada una de las ya presentes, así que el número de comparaciones crece mucho más rápido que el número de personas. Visualmente, es como rellenar un tablero: cada muestra marca una casilla y aumentan las posibilidades de que dos caigan en la misma.\n\nSe puede comprobar con un grupo de quince o veinte amigos. Lo importante es la idea de fondo: las colisiones aparecen mucho antes de que el espacio de posibilidades se agote, lo que tiene consecuencias directas para las funciones hash.",
+      "puntos_clave": [
+        "23 personas dan un 50 % de probabilidad de coincidencia",
+        "Con 50 se supera el 90 %",
+        "Se comparan todas las parejas, no una persona contra el resto",
+        "Las comparaciones crecen más rápido que el grupo",
+        "Las colisiones aparecen antes de llenar el espacio"
+      ],
+      "cita_video": {
+        "inicio": "03:35",
+        "url": "https://www.youtube.com/watch?v=J1_UIf17p7I&t=215s",
+        "que_cuenta": "Plantea la paradoja con las cifras de 23 y 50 personas y la explica con la comparación de todos los pares."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una cuadrícula de 365 casillas que se va marcando con fechas y una curva de probabilidad que sube con el número de personas.",
+        "interaccion": "La persona añade personas una a una con fechas al azar y ve cuándo aparece la primera coincidencia, junto a la curva teórica."
+      },
+      "relacionados": [
+        "colisiones-de-hash",
+        "tabla-hash-y-funcion-hash",
+        "sha1-roto"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "colisiones-de-hash",
+      "titulo": "Colisiones: por qué son inevitables",
+      "resumen": "Una función hash comprime entradas de tamaño ilimitado en un conjunto finito de salidas, así que forzosamente algunas entradas distintas darán el mismo hash; la paradoja del cumpleaños indica que aparecen antes de lo que se supone.",
+      "desarrollo": "El cumpleaños de cada persona hace de función hash: convierte algo muy variado en un índice entre 365 posibles. Hay mucha más gente que fechas, y las entradas posibles de un hash son potencialmente infinitas, mientras que sus salidas son finitas. Los algoritmos de la familia SHA (SHA-1, SHA-256 o SHA-512) reducen datos de cualquier tamaño a 160, 256 o 512 bits, y ese número de resultados, aunque enorme, tiene tope.\n\nPor tanto, dos entradas distintas acabarán asignadas al mismo resultado: una colisión. Es matemáticamente inevitable y es la misma situación que cuando dos personas coinciden en la fecha. Lo que se puede variar es cuán difícil resulta encontrar una colisión, y eso depende del diseño y del tamaño de la salida.\n\nEn una tabla hash una colisión significa que dos claves disputan la misma posición y hay que resolverlo. En seguridad el problema es más serio, porque si alguien puede fabricar a propósito dos datos con el mismo hash, puede hacer pasar uno por otro. Por eso el tamaño de la salida y la robustez del algoritmo importan.",
+      "puntos_clave": [
+        "Entradas ilimitadas, salidas finitas",
+        "Las colisiones son inevitables por principio",
+        "Lo que varía es la dificultad de provocarlas",
+        "En una tabla hash hay que resolver el choque de posiciones",
+        "En seguridad permiten suplantar un dato por otro"
+      ],
+      "cita_video": {
+        "inicio": "05:11",
+        "url": "https://www.youtube.com/watch?v=J1_UIf17p7I&t=311s",
+        "que_cuenta": "Relaciona la paradoja del cumpleaños con la compresión de las funciones hash y explica por qué las colisiones no se pueden evitar."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un embudo con muchas entradas distintas que se reparten en un número limitado de casillas de salida, donde algunas reciben dos.",
+        "interaccion": "La persona reduce o amplía el número de bits de salida y ve cuántas colisiones aparecen con el mismo número de entradas."
+      },
+      "relacionados": [
+        "paradoja-del-cumpleanos",
+        "tabla-hash-y-funcion-hash",
+        "sha1-roto"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "sha1-roto",
+      "titulo": "Por qué SHA-1 dejó de ser seguro",
+      "resumen": "SHA-1 se usaba para firmas, control de versiones e integridad de ficheros; en 2017 investigadores de Google y de un instituto de Ámsterdam generaron dos ficheros distintos con el mismo hash, y desde entonces se recomienda migrar a SHA-256.",
+      "desarrollo": "Durante años se asumió que una colisión en SHA-1 era algo teórico, muy improbable, y por eso se aceptaba para usos prácticos como firmas digitales, sistemas de control de versiones y comprobación de que un fichero no ha cambiado. La lógica de la comprobación es sencilla: si el contenido se altera pero el hash publicado no, la discrepancia revela la modificación.\n\nEn 2017 un equipo de Google, junto con un instituto de Ámsterdam, anunció una técnica práctica para generar una colisión, más de veinte años después de su publicación en 1995, y como prueba publicó dos ficheros distintos con idéntico SHA-1. Ojo al matiz: es una colisión, no una preimagen. El atacante controla los dos ficheros y los fabrica a la vez (por ejemplo, consigue que se firme uno y luego lo cambia por el otro); encontrar un fichero que coincida con un hash ya existente sigue sin ser práctico en SHA-1.\n\nEl vídeo da un ejemplo simplificado con contraseñas: quien conozca el hash de una contraseña podría buscar otra distinta que produzca el mismo valor y entrar con ella; en rigor eso sería un ataque de preimagen, más difícil que la colisión demostrada. Hay medidas intermedias en la práctica que complican el ataque, pero el mensaje es claro: usar alternativas como SHA-256, que en el estado de conocimiento actual no presenta este problema.",
+      "puntos_clave": [
+        "SHA-1 se usó en firmas, control de versiones e integridad",
+        "Una colisión parecía solo teórica",
+        "En 2017 se demostró una colisión práctica con dos ficheros",
+        "Permite suplantar un fichero o una credencial",
+        "La recomendación es migrar a SHA-256"
+      ],
+      "cita_video": {
+        "inicio": "08:51",
+        "url": "https://www.youtube.com/watch?v=J1_UIf17p7I&t=531s",
+        "que_cuenta": "Cuenta el anuncio de 2017 sobre la colisión en SHA-1 y sus implicaciones con el ejemplo de las contraseñas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos ficheros distintos que pasan por la misma función y salen con el mismo hash, junto a una comprobación que los da por idénticos.",
+        "interaccion": "La persona sustituye el algoritmo por uno robusto y ve que ambos ficheros dejan de coincidir."
+      },
+      "relacionados": [
+        "colisiones-de-hash",
+        "tabla-hash-y-funcion-hash",
+        "paradoja-del-cumpleanos"
+      ],
+      "avisos_rigor": [
+        "El ejemplo de entrar con otra contraseña es una simplificación: el autor reconoce que en sistemas reales hay otras medidas intermedias."
+      ]
+    },
+    {
+      "id": "ordenacion-externa-en-bases-de-datos",
+      "titulo": "Ordenación externa: cómo ordena una base de datos más datos que su RAM",
+      "resumen": "Cuando los datos no caben en memoria, la base de datos los ordena por trozos usando el disco y combina los resultados con un algoritmo de mezcla externa.",
+      "desarrollo": "Al ordenar un array en código, los datos ya están cargados en la RAM. Una base de datos puede guardar terabytes, mucho más de los dieciséis o sesenta y cuatro gigas de un servidor, y aun así una consulta con ordenación devuelve el resultado ordenado. No puede cargar todo en memoria y aplicar un quicksort o un merge sort normal.\n\nLa técnica descrita es un merge sort externo. Los datos se organizan en páginas; se ordenan por partes en memoria, se escriben de vuelta al disco ya ordenadas y después se combinan esas partes en pasadas sucesivas. En todo momento solo está en memoria lo que se está ordenando. Según cuántas páginas se mezclen a la vez, el proceso es más rápido o necesita más pasos.\n\nPara quien programa, la lección es que una orden aparentemente simple oculta algoritmos avanzados y decisiones de bajo nivel. Conocerlos ayuda a razonar sobre rendimiento y a valorar el trabajo que hay detrás de las abstracciones.",
+      "puntos_clave": [
+        "Los datos de una base pueden superar la RAM disponible",
+        "Se ordenan por trozos en memoria y se escriben al disco",
+        "Los trozos se combinan con una mezcla externa",
+        "El número de páginas afecta a velocidad y pasadas",
+        "Una cláusula sencilla oculta algoritmos complejos"
+      ],
+      "cita_video": {
+        "inicio": "11:59",
+        "url": "https://www.youtube.com/watch?v=J1_UIf17p7I&t=719s",
+        "que_cuenta": "Explica de forma resumida cómo las bases de datos ordenan más información que la que cabe en memoria usando páginas y mezcla externa."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un disco con bloques desordenados, una memoria pequeña que ordena un trozo cada vez, y una mezcla final que produce la secuencia ordenada.",
+        "interaccion": "La persona cambia el tamaño de la memoria y el número de bloques a mezclar y ve cuántas pasadas y cuánto movimiento de disco hace falta."
+      },
+      "relacionados": [
+        "tabla-hash-y-funcion-hash"
+      ],
+      "avisos_rigor": [
+        "El vídeo no entra en el detalle del algoritmo y remite a otro vídeo; la explicación es un resumen y los motores reales combinan varias técnicas."
+      ]
+    }
+  ]
+}

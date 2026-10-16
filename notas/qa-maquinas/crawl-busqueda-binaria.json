@@ -1,0 +1,297 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 6Quince números ordenados y el objetivo 63. Cada paso hace una comparación de la binaria y otra de la lineal: ¿cuál llega antes? Mueve el deslizador para cambiar el objetivo.",
+    "med": "Comparaciones, binaria0 | Comparaciones, lineal0 | Posiciones candidatas (binaria)15",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 6Binaria: en la posición 8 hay un 35, menor que 63: descarta la mitad izquierda. Quedan 7 posiciones: como mucho 3 comparaciones más. Lineal: mira la posición 1 (3).",
+    "med": "Comparaciones, binaria1 | Comparaciones, lineal1 | Posiciones candidatas (binaria)7",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 6Binaria: en la posición 12 hay un 58, menor que 63: descarta la mitad izquierda. Quedan 3 posiciones: como mucho 2 comparaciones más. Lineal: mira la posición 2 (8).",
+    "med": "Comparaciones, binaria2 | Comparaciones, lineal2 | Posiciones candidatas (binaria)3",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 6Binaria: en la posición 14 hay un 70, mayor que 63: descarta la mitad derecha. Quedan 1 posición: como mucho 1 comparación más. Lineal: mira la posición 3 (12).",
+    "med": "Comparaciones, binaria3 | Comparaciones, lineal3 | Posiciones candidatas (binaria)1",
+    "problemas": [
+     "pisan \"izq=der\"/\"der\""
+    ]
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 6Binaria: en la posición 13 está el 63. Encontrado en 4 comparaciones. Lineal: mira la posición 4 (17).",
+    "med": "Comparaciones, binaria4 | Comparaciones, lineal4 | Posiciones candidatas (binaria)1",
+    "problemas": [
+     "pisan \"izq=der\"/\"der\""
+    ]
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 6Lineal: mira la posición 9 (41).",
+    "med": "Comparaciones, binaria4 | Comparaciones, lineal9 | Posiciones candidatas (binaria)1",
+    "problemas": [
+     "pisan \"izq=der\"/\"der\""
+    ]
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Ordenada",
+    "Desordenada",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Siguiente paso",
+    "Reto: ¿hacia dónde sigue?"
+   ],
+   "medidores": [
+    "Comparaciones, binaria0",
+    "Comparaciones, lineal0",
+    "Posiciones candidatas (binaria)15"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Dos filas con los mismos quince números ordenados. Arriba, la búsqueda binaria mira la posición central, la compara con el objetivo y descarta la mitad que no puede contenerlo: la mitad descartada se apaga y los marcadores izq, medio y der se van estrechando. Abajo, la búsqueda lineal recorre la mis",
+   "total": 6
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 6Fifteen sorted numbers and the target 63. Each step makes one binary comparison and one linear one: which arrives first? Move the slider to change the target.",
+    "med": "Comparisons, binary0 | Comparisons, linear0 | Candidate positions (binary)15",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 6Binary: position 8 holds a 35, smaller than 63: it discards the left half. 7 positions left: at most 3 more comparisons. Linear: looks at position 1 (3).",
+    "med": "Comparisons, binary1 | Comparisons, linear1 | Candidate positions (binary)7",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 6Binary: position 12 holds a 58, smaller than 63: it discards the left half. 3 positions left: at most 2 more comparisons. Linear: looks at position 2 (8).",
+    "med": "Comparisons, binary2 | Comparisons, linear2 | Candidate positions (binary)3",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 6Binary: position 14 holds a 70, larger than 63: it discards the right half. 1 position left: at most 1 more comparison. Linear: looks at position 3 (12).",
+    "med": "Comparisons, binary3 | Comparisons, linear3 | Candidate positions (binary)1",
+    "problemas": [
+     "pisan \"lo=hi\"/\"hi\""
+    ]
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 6Binary: the 63 is at position 13. Found in 4 comparisons. Linear: looks at position 4 (17).",
+    "med": "Comparisons, binary4 | Comparisons, linear4 | Candidate positions (binary)1",
+    "problemas": [
+     "pisan \"lo=hi\"/\"hi\""
+    ]
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 6Linear: looks at position 9 (41).",
+    "med": "Comparisons, binary4 | Comparisons, linear9 | Candidate positions (binary)1",
+    "problemas": [
+     "pisan \"lo=hi\"/\"hi\""
+    ]
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Sorted",
+    "Unsorted",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Next step",
+    "Challenge: which way next?"
+   ],
+   "medidores": [
+    "Comparisons, binary0",
+    "Comparisons, linear0",
+    "Candidate positions (binary)15"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Two rows with the same fifteen sorted numbers. On top, binary search looks at the middle position, compares it with the target and discards the half that cannot contain it: the discarded half fades and the lo, mid and hi markers close in. Below, linear search walks the same row one item at a time. E",
+   "total": 6
+  },
+  "medInicial": []
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 6Quince números ordenados y el objetivo 63. Cada paso hace una comparación de la binaria y otra de la lineal: ¿cuál llega antes? Mueve el deslizador para cambiar el objetivo.",
+    "med": "Comparaciones, binaria0 | Comparaciones, lineal0 | Posiciones candidatas (binaria)15",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 6Binaria: en la posición 8 hay un 35, menor que 63: descarta la mitad izquierda. Quedan 7 posiciones: como mucho 3 comparaciones más. Lineal: mira la posición 1 (3).",
+    "med": "Comparaciones, binaria1 | Comparaciones, lineal1 | Posiciones candidatas (binaria)7",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 6Binaria: en la posición 12 hay un 58, menor que 63: descarta la mitad izquierda. Quedan 3 posiciones: como mucho 2 comparaciones más. Lineal: mira la posición 2 (8).",
+    "med": "Comparaciones, binaria2 | Comparaciones, lineal2 | Posiciones candidatas (binaria)3",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 6Binaria: en la posición 14 hay un 70, mayor que 63: descarta la mitad derecha. Quedan 1 posición: como mucho 1 comparación más. Lineal: mira la posición 3 (12).",
+    "med": "Comparaciones, binaria3 | Comparaciones, lineal3 | Posiciones candidatas (binaria)1",
+    "problemas": [
+     "pisan \"Búsqueda lineal · 3 comp\"/\"der\"",
+     "pisan \"izq=der\"/\"der\""
+    ]
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 6Binaria: en la posición 13 está el 63. Encontrado en 4 comparaciones. Lineal: mira la posición 4 (17).",
+    "med": "Comparaciones, binaria4 | Comparaciones, lineal4 | Posiciones candidatas (binaria)1",
+    "problemas": [
+     "pisan \"Búsqueda lineal · 4 comp\"/\"der\"",
+     "pisan \"izq=der\"/\"der\""
+    ]
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 6Lineal: mira la posición 9 (41).",
+    "med": "Comparaciones, binaria4 | Comparaciones, lineal9 | Posiciones candidatas (binaria)1",
+    "problemas": [
+     "pisan \"Búsqueda lineal · 9 comp\"/\"der\"",
+     "pisan \"izq=der\"/\"der\""
+    ]
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Ordenada",
+    "Desordenada",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Siguiente paso",
+    "Reto: ¿hacia dónde sigue?"
+   ],
+   "medidores": [
+    "Comparaciones, binaria0",
+    "Comparaciones, lineal0",
+    "Posiciones candidatas (binaria)15"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Dos filas con los mismos quince números ordenados. Arriba, la búsqueda binaria mira la posición central, la compara con el objetivo y descarta la mitad que no puede contenerlo: la mitad descartada se apaga y los marcadores izq, medio y der se van estrechando. Abajo, la búsqueda lineal recorre la mis",
+   "total": 6
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 6Fifteen sorted numbers and the target 63. Each step makes one binary comparison and one linear one: which arrives first? Move the slider to change the target.",
+    "med": "Comparisons, binary0 | Comparisons, linear0 | Candidate positions (binary)15",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 6Binary: position 8 holds a 35, smaller than 63: it discards the left half. 7 positions left: at most 3 more comparisons. Linear: looks at position 1 (3).",
+    "med": "Comparisons, binary1 | Comparisons, linear1 | Candidate positions (binary)7",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 6Binary: position 12 holds a 58, smaller than 63: it discards the left half. 3 positions left: at most 2 more comparisons. Linear: looks at position 2 (8).",
+    "med": "Comparisons, binary2 | Comparisons, linear2 | Candidate positions (binary)3",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 6Binary: position 14 holds a 70, larger than 63: it discards the right half. 1 position left: at most 1 more comparison. Linear: looks at position 3 (12).",
+    "med": "Comparisons, binary3 | Comparisons, linear3 | Candidate positions (binary)1",
+    "problemas": [
+     "pisan \"lo=hi\"/\"hi\""
+    ]
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 6Binary: the 63 is at position 13. Found in 4 comparisons. Linear: looks at position 4 (17).",
+    "med": "Comparisons, binary4 | Comparisons, linear4 | Candidate positions (binary)1",
+    "problemas": [
+     "pisan \"lo=hi\"/\"hi\""
+    ]
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 6Linear: looks at position 9 (41).",
+    "med": "Comparisons, binary4 | Comparisons, linear9 | Candidate positions (binary)1",
+    "problemas": [
+     "pisan \"lo=hi\"/\"hi\""
+    ]
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Sorted",
+    "Unsorted",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Next step",
+    "Challenge: which way next?"
+   ],
+   "medidores": [
+    "Comparisons, binary0",
+    "Comparisons, linear0",
+    "Candidate positions (binary)15"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Two rows with the same fifteen sorted numbers. On top, binary search looks at the middle position, compares it with the target and discards the half that cannot contain it: the discarded half fades and the lo, mid and hi markers close in. Below, linear search walks the same row one item at a time. E",
+   "total": 6
+  },
+  "medInicial": []
+ }
+}

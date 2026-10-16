@@ -1,0 +1,94 @@
+{
+  "mecanica": "tabla-hash-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "A “hash” box sits between the next key to insert and a column of numbered buckets. On insert, the key goes through the box, gets the number of its bucket and is placed at the end of that bucket’s chain; if the bucket already held keys there is a collision and the chain grows. Tapping a stored key looks it up: it walks its chain and counts the steps. You can choose a function that spreads keys well or a bad one that piles them up, and the number of buckets; in challenge mode you have to guess which bucket each key lands in. Below, gauges for occupied buckets, collisions, longest chain and steps of the last lookup.",
+    "resolucion": "Looking up a key in a hash table means computing the bucket and going straight there: constant time on average. With a bad function, or too few buckets, chains grow and the lookup degrades into walking a list.",
+    "casillas": [
+      8,
+      5
+    ],
+    "claves": [
+      "ana",
+      "luis",
+      "eva",
+      "pablo",
+      "marta",
+      "jorge",
+      "sara",
+      "juan",
+      "rosa",
+      "pedro",
+      "nora",
+      "diego"
+    ],
+    "guion": [
+      {
+        "accion": "intro"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "buscar",
+        "arg": "sara"
+      }
+    ],
+    "rotulos": {
+      "th_ctl_funcion": "Hash function",
+      "th_f_buena": "Spreads well",
+      "th_f_mala": "Poor (key length)",
+      "th_ctl_casillas": "Buckets",
+      "th_btn_insertar": "Insert the next one",
+      "th_btn_buscar": "Look up the last one",
+      "th_btn_reto": "Challenge: guess the bucket",
+      "th_t_clave": "Next",
+      "th_t_hash": "Function",
+      "th_t_casillas": "Buckets",
+      "th_hash": "hash",
+      "th_sin_claves_rotulo": "—",
+      "th_aria_clave": "Next key: {k}. Press to insert it",
+      "th_aria_sin_claves": "No keys left to insert",
+      "th_aria_nodo": "Key {k}. Press to look it up",
+      "th_aria_casilla": "Bucket {i}. Press if you think the key lands here",
+      "th_m_ocupadas": "Occupied buckets",
+      "th_m_ocupadas_v": "{o} of {m}",
+      "th_m_colisiones": "Collisions",
+      "th_m_cadena": "Longest chain",
+      "th_m_busqueda": "Last lookup",
+      "th_m_busqueda_v": "{p} {p|step|steps} of {n}",
+      "th_intro": "A table of {m} buckets, empty. Tap the key on the left to **insert it**: the hash function turns it into the number of its bucket.",
+      "th_inserta": "hash(“{k}”) = **{i}**: bucket {i} was free and the key is stored there.",
+      "th_colision": "hash(“{k}”) = **{i}**, but bucket {i} already held {n} {n|key|keys}: that is a **collision**. The key is chained behind the ones already there.",
+      "th_degenera": "A chain of {n}: looking up here already costs {n} steps, almost like walking a list.",
+      "th_sin_claves": "No keys left to insert. Look one up by tapping it, or restart.",
+      "th_busca": "Looks up “{k}”: computes hash = **{i}**, goes straight to that bucket and walks its chain: **{p} {p|step|steps}**, not all {n} in the table.",
+      "th_busca_no": "Looks up “{k}”: goes to bucket **{i}**, walks {p} {p|key|keys} without finding it and concludes it is not there.",
+      "th_busca_vacia": "There is nothing to look up yet. Insert a key first.",
+      "th_reto_on": "**Challenge** mode: before inserting, you will have to tap the number of the bucket where you think the key will land.",
+      "th_reto_off": "Challenge mode off.",
+      "th_reto_pregunta": "**Challenge:** which bucket does “{k}” land in? Tap its number.",
+      "th_reto_ok": "**That’s it!** It was bucket {i}.",
+      "th_reto_fallo": "**No: “{k}” lands in {i}, not in {r}.** The same key always gives the same bucket, but you cannot guess it without computing it.",
+      "th_reto_marcador": "You have {a} of {t}."
+    }
+  }
+}

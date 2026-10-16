@@ -1,0 +1,118 @@
+{
+  "simbolo": "CB",
+  "sinonimos": [
+    "circuit breaker",
+    "cortacircuitos",
+    "timeout",
+    "tiempo de espera",
+    "fallo en cascada",
+    "cascading failure",
+    "resiliencia",
+    "dns",
+    "dependencia de proveedor",
+    "multirregión",
+    "punto único de fallo",
+    "postmortem"
+  ],
+  "resumen": "Cuando un servicio depende de otro, la caída del segundo puede arrastrar al primero y de ahí a todos. Los tiempos de espera acotan cuánto se aguarda y el cortacircuitos deja de llamar a un destino que falla, para que el sistema degrade con elegancia en lugar de hundirse en cadena.",
+  "desarrollo": "Imagina un servicio que llama a otro y espera la respuesta sin límite. Si el segundo está caído, el primero se queda colgado con la petición abierta, acumula otras detrás y acaba sin recursos: ha caído por contagio. La primera defensa es el timeout, un tiempo máximo pasado el cual la llamada se da por fallida. No basta con cortar: hay que gestionar el fallo, con un mensaje comprensible para la persona y un aviso al sistema de monitorización, en vez de una pantalla en blanco.\n\nSobre los tiempos de espera se construye el circuit breaker, o cortacircuitos. Cuenta los fallos de un destino y, al llegar a cierto número seguidos, se abre: durante un rato ya no se le envía nada. Eso da respiro al servicio dañado —quizá se quedó sin memoria y lo último que necesita es una avalancha— y facilita el diagnóstico, porque no se mezcla la causa con un diluvio de errores derivados. Pasado un tiempo, el cortacircuitos deja pasar alguna petición de prueba y, si el destino responde, vuelve a cerrarse. El objetivo común es la resiliencia: aguantar la presión sin que alguien reinicie nada a mano.\n\nA gran escala el mismo fenómeno se ve en las caídas de los proveedores de nube. Los componentes se apoyan unos en otros; si falla uno básico, como la base de datos que sostiene los nombres DNS internos de una región, se paralizan los que lo consultan, y con ellos otros más. Elegir bien dónde se despliega influye en cuánto te alcanza. Por eso se habla también de la dependencia de un proveedor: la infraestructura de internet se concentra en pocas empresas y un producto pequeño puede apoyarse sin saberlo en uno grande. Las medidas van de más barata a más cara: poder desactivar rápido la CDN o el proxy y apuntar al origen, conocer lo bastante estas piezas para cambiar de proveedor, y mantener un mínimo de infraestructura en otra región a la que redirigir el DNS. No siempre compensa; si el negocio puede esperar unas horas, la redundancia total puede costar más que la caída, y la decisión es económica.",
+  "idea": "Si un servicio depende de otro, la caída del segundo puede arrastrar al primero. Un timeout acota la espera y el cortacircuitos deja de llamar a quien falla.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El automático de casa",
+        "texto": "Ante una sobrecarga, **salta** y corta la corriente para que nada se queme. No arregla la avería, pero evita que se propague. El patrón toma de él el nombre; la diferencia es que el software lo **vuelve a subir solo**, a modo de prueba.",
+        "icono": "rayo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Esperar sin límite contagia",
+      "texto": "Si un servicio espera la respuesta de otro caído, se queda colgado con la petición abierta, acumula otras detrás y acaba **sin recursos**: ha caído por contagio."
+    },
+    {
+      "titulo": "Timeout: un tiempo máximo",
+      "texto": "Pasado ese plazo la llamada se da por fallida. Es la primera defensa, y sobre los tiempos de espera se construye todo lo demás."
+    },
+    {
+      "titulo": "Gestionar el fallo",
+      "texto": "No basta con cortar: hay que dar un mensaje comprensible a la persona y un **aviso a la monitorización**, en vez de una pantalla en blanco."
+    },
+    {
+      "titulo": "El cortacircuitos se abre",
+      "texto": "Cuenta los fallos de un destino y, al llegar a cierto número **seguidos**, se abre: durante un rato ya no se le envía nada. Da respiro al servicio dañado y facilita el diagnóstico."
+    },
+    {
+      "titulo": "Prueba y se cierra",
+      "texto": "Pasado un tiempo deja pasar alguna petición de prueba. Si el destino responde, vuelve a cerrarse: el sistema aguanta la presión sin que nadie reinicie nada a mano."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Un timeout y un cortacircuitos mínimos",
+    "lenguaje": "ts",
+    "intro": "Dos piezas pequeñas: acotar la espera de una llamada y dejar de llamar a un destino tras varios fallos seguidos. Cada variante es un programa completo.",
+    "variantes": [
+      {
+        "etiqueta": "Timeout",
+        "codigo": "function conTimeout<T>(llamada: Promise<T>, ms: number): Promise<T> {\n  const limite = new Promise<never>((_, rechazar) =>\n    setTimeout(() => rechazar(new Error(\"timeout\")), ms))\n  return Promise.race([llamada, limite])      // gana lo que llegue antes\n}\n\nasync function pedirPerfil(): Promise<string> {\n  try {\n    return await conTimeout(fetch(\"/perfil\").then((r) => r.text()), 2000)\n  } catch {\n    console.warn(\"perfil: sin respuesta\")     // aviso a la monitorización\n    return \"Ahora no podemos cargar tu perfil.\"  // mensaje para la persona\n  }\n}",
+        "nota": "Si el otro servicio no responde en 2 segundos, la llamada **se da por fallida** y se gestiona el fallo."
+      },
+      {
+        "etiqueta": "Cortacircuitos",
+        "codigo": "class Cortacircuitos {\n  private fallos = 0\n  private abiertoHasta = 0\n\n  constructor(private maxFallos: number, private esperaMs: number) {}\n\n  async llamar<T>(accion: () => Promise<T>): Promise<T> {\n    if (Date.now() < this.abiertoHasta) {\n      throw new Error(\"abierto: ni se intenta\")   // no se envía nada\n    }\n    try {\n      const resultado = await accion()\n      this.fallos = 0                              // respondió: se cierra\n      return resultado\n    } catch (error) {\n      this.fallos += 1\n      if (this.fallos >= this.maxFallos) {\n        this.abiertoHasta = Date.now() + this.esperaMs   // se abre un rato\n      }\n      throw error\n    }\n  }\n}\n\nconst hacia = new Cortacircuitos(3, 10_000)\nhacia.llamar(() => fetch(\"/pagos\").then((r) => r.text()))",
+        "nota": "Tras 3 fallos seguidos se abre 10 segundos; pasado ese tiempo, la siguiente llamada hace de prueba."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo de este sitio, no del vídeo. Las bibliotecas reales añaden estados y reintentos con espera creciente. Y este timeout no cancela la petición: en código real se usaría una señal como AbortSignal.timeout(2000)."
+  },
+  "error_tipico": {
+    "titulo": "Llamar a otro servicio sin límite de espera",
+    "texto": "El primer servicio queda colgado, otras peticiones se acumulan detrás y **se agotan sus recursos**: cae aunque su código esté bien. Una avería ajena se convierte en propia. Pruébalo en la máquina: elige «Ninguna», tumba B y suelta tráfico; después repite con «Timeout y cortacircuitos»."
+  },
+  "cuando": {
+    "si": [
+      "Un servicio depende de otro que puede caer: pon un **timeout** en cada llamada.",
+      "Un destino empieza a fallar y quieres darle **respiro** en lugar de una avalancha.",
+      "Quieres que el sistema degrade con elegancia sin reinicios manuales."
+    ],
+    "no": [
+      "Un timeout demasiado largo no protege; uno demasiado corto corta llamadas que iban a salir bien.",
+      "Si el negocio puede esperar unas horas, la redundancia total puede costar más que la caída.",
+      "No basta con cortar: sin mensaje a la persona y aviso a la monitorización, el fallo queda mudo."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "La cascada a gran escala",
+      "texto": "Las caídas de los proveedores de nube lo muestran: los componentes se apoyan unos en otros. Si falla uno básico —en la caída de AWS de octubre de 2025, el nombre DNS de su base de datos DynamoDB en una región dejó de resolverse—, se paralizan los servicios que dependen de él, y con ellos otros más. Elegir bien dónde se despliega influye en cuánto te alcanza."
+    },
+    {
+      "titulo": "La dependencia de un proveedor",
+      "texto": "La infraestructura de internet se concentra en pocas empresas y un producto pequeño puede apoyarse sin saberlo en una grande. Las medidas, de más barata a más cara: poder desactivar rápido la CDN o el proxy y apuntar al origen, conocer lo bastante estas piezas para cambiar de proveedor, y mantener un mínimo de infraestructura en otra región a la que redirigir el DNS."
+    }
+  ],
+  "puntos_clave": [
+    "Sin timeout, un servicio caído puede bloquear a quien lo llama y contagiar el fallo",
+    "Al agotarse el plazo se informa a la persona y se avisa a la monitorización",
+    "El cortacircuitos se abre tras varios fallos seguidos y deja de enviar peticiones",
+    "Da respiro al destino dañado y simplifica el diagnóstico; después prueba si ya se recuperó",
+    "En una cascada, un componente básico arrastra a todos los que dependen de él",
+    "Poder desactivar la CDN o tener otra región es la defensa frente a un proveedor caído",
+    "Redundar solo compensa si la caída cuesta más que mantener la alternativa"
+  ],
+  "matices": [
+    "La explicación del DNS es simplificada. Según el informe oficial de AWS (aws.amazon.com/message/101925), un defecto latente en la gestión automática del DNS de DynamoDB dejó sin resolver su punto de acceso en us-east-1, y de ahí cayeron los servicios que dependían de él.",
+    "«Una o dos caídas gordas al año» es una estimación a ojo, no una estadística.",
+    "Los vídeos describen el cortacircuitos con tres comportamientos básicos; las bibliotecas reales añaden estados, umbrales y reintentos con espera creciente."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos servicios unidos por una flecha con un interruptor que pasa de cerrado a abierto al acumular fallos, y un grafo de dependencias (base de datos, DNS, servidores, balanceadores, colas) donde la avería de un nodo se propaga por las aristas.",
+    "interaccion": "El usuario tumba el servicio de destino, activa o desactiva el timeout y el cortacircuitos y compara cómo se agotan los recursos del llamador; después rompe un nodo básico del grafo y ve a cuántos arrastra, con un conmutador a una ruta de reserva y su coste."
+  },
+  "omitido": []
+}

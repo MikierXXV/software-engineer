@@ -1,0 +1,117 @@
+{
+  "id": "llm-y-tokens",
+  "familia_id": "ia-agentes",
+  "orden": 1,
+  "simbolo": "LLM",
+  "titulo": "LLM y tokens",
+  "sinonimos": [
+    "modelo de lenguaje",
+    "large language model",
+    "token",
+    "tokenizer",
+    "tokenización",
+    "entrenamiento",
+    "pesos"
+  ],
+  "resumen": "Un modelo de lenguaje no guarda respuestas: calcula qué token es más probable que venga a continuación y lo repite hasta completar un texto. Aprende esas probabilidades al ajustar sus pesos con enormes cantidades de texto, y el token, su unidad, es también lo que marca el coste y los límites.",
+  "idea": "Un modelo de lenguaje no guarda respuestas: calcula qué token es más probable a continuación y repite el paso hasta completar el texto. El token también marca coste y límites.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Una función que continúa frases",
+        "texto": "Recibe el principio de una frase y devuelve una lista de **continuaciones posibles con su probabilidad**. Ante «la capital de Francia es», casi todo el peso cae en «París».",
+        "icono": "mensaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Recibe el principio de un texto",
+      "texto": "Y devuelve las continuaciones posibles con su probabilidad. No consulta una tabla de hechos."
+    },
+    {
+      "titulo": "Elige un token y lo pega al final",
+      "texto": "Después vuelve a preguntarse, una y otra vez, hasta completar el texto. Un chat es ese bucle."
+    },
+    {
+      "titulo": "La unidad es el token",
+      "texto": "No siempre es una palabra: las frecuentes suelen ser un token; las raras o largas se parten, y otro idioma o los símbolos generan más tokens de los que parece."
+    },
+    {
+      "titulo": "Cada token pasa a ser un número",
+      "texto": "Ocurre antes de entrar al modelo, porque lo que se calcula son operaciones sobre números."
+    },
+    {
+      "titulo": "Su «saber» sale del entrenamiento",
+      "texto": "Se oculta la siguiente palabra, se compara la predicción con la real y se corrigen los pesos para reducir el error. Tras muchísimas rondas queda un patrón estadístico."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Generar es repetir «¿qué viene ahora?»",
+    "lenguaje": "ts",
+    "intro": "Un juguete con probabilidades inventadas: la función devuelve candidatos, el bucle elige uno, lo añade y vuelve a preguntar.",
+    "variantes": [
+      {
+        "etiqueta": "El bucle",
+        "codigo": "type Candidato = { token: string; prob: number }\n\n// Recibe el principio de un texto y devuelve continuaciones con su probabilidad (inventadas).\nfunction siguiente(texto: string): Candidato[] {\n  if (texto.endsWith(\"es\")) {\n    return [\n      { token: \" París\", prob: 0.92 },\n      { token: \" Lyon\", prob: 0.03 },\n      { token: \" Roma\", prob: 0.02 },\n    ]\n  }\n  return [{ token: \".\", prob: 1 }]\n}\n\nfunction generar(inicio: string, maxTokens: number): string {\n  let texto = inicio\n  for (let i = 0; i < maxTokens; i++) {\n    const candidatos = [...siguiente(texto)].sort((a, b) => b.prob - a.prob)\n    const mejor = candidatos[0]\n    if (!mejor) break\n    texto += mejor.token                      // elige una opción (aquí, la más probable) y la pega al final\n    if (mejor.token === \".\") break\n  }\n  return texto\n}\n\nconsole.log(generar(\"La capital de Francia es\", 5))        // La capital de Francia es París.",
+        "nota": "Un modelo real hace lo mismo con miles de candidatos, no con una tabla escrita a mano."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: es un mini-ejemplo de este sitio, no del vídeo; las probabilidades son inventadas, no valores medidos de un modelo."
+  },
+  "error_tipico": {
+    "titulo": "Creer que consulta una tabla de hechos",
+    "texto": "El modelo **no guarda respuestas**: continúa el texto de la forma que más encaja con lo que aprendió. Lo que parece conocimiento es el patrón estadístico que quedó fijado."
+  },
+  "cuando": {
+    "si": [
+      "Vas a estimar el **coste**: el uso se factura por tokens.",
+      "Algo **no cabe** en una consulta: lo que cabe se mide en tokens, no en caracteres.",
+      "Un texto en otro idioma o con símbolos gasta **más de lo que parece**."
+    ],
+    "no": [
+      "Cada modelo se comporta distinto, según su arquitectura, sus datos y cómo se entrenó.",
+      "Hereda los **sesgos** del material con el que aprendió."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Elegir no es siempre tomar el más probable",
+      "texto": "Si se elige siempre el candidato más probable, la misma entrada da la misma respuesta. Si se sortea según las probabilidades —un parámetro, la **temperatura**, regula cuánto—, la respuesta varía. Por eso la misma pregunta puede dar respuestas distintas."
+    }
+  ],
+  "puntos_clave": [
+    "El modelo calcula probabilidades para el siguiente token; repetir el paso genera textos largos",
+    "Un token no equivale siempre a una palabra, y el texto se convierte en números antes de procesarse",
+    "El coste y los límites de uso se miden en tokens",
+    "Entrenar es ajustar pesos para reducir el error al predecir texto; el «conocimiento» es un patrón estadístico",
+    "Los sesgos de los datos de entrenamiento se heredan"
+  ],
+  "matices": [
+    "Las probabilidades de la capital de Francia son un ejemplo ilustrativo, no valores medidos de un modelo concreto.",
+    "El vídeo comenta de pasada que ya se entrena con textos escritos por otros modelos, como rumor y sin fuente: no se da aquí como dato.",
+    "El vídeo describe el preentrenamiento. Los asistentes de chat pasan además por un ajuste posterior con ejemplos y valoraciones humanas, que cambia cómo responden."
+  ],
+  "video": {
+    "id": "MgtM_Ktuc5A",
+    "titulo": "Todo lo que necesitas saber sobre el desarrollo con IA",
+    "inicio": "01:03",
+    "segundos": 63,
+    "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=63s",
+    "que_cuenta": "Explica con la capital de Francia cómo un LLM reparte probabilidades y define el token con una herramienta de tokenización."
+  },
+  "relacionados": [
+    "atencion-y-transformers",
+    "ventana-de-contexto",
+    "embeddings",
+    "agentes-y-herramientas"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una frase incompleta con una barra de candidatos y sus probabilidades; al elegir uno se añade al texto y se recalcula. Debajo, el texto troceado en tokens de colores con su número, y una ronda de entrenamiento donde una barra de error baja al ajustar pesos.",
+    "interaccion": "El usuario elige el siguiente token o deja que el modelo sortee según la probabilidad; edita la frase y ve cómo cambia el troceado y el recuento de tokens."
+  }
+}

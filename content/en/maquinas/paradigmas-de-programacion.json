@@ -1,0 +1,273 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "One task —adding up the prices in an order, 3, 5 and 2— solved three ways: imperative, with an accumulator changing step by step; declarative, describing the result you want and letting the engine decide how; and logic, with facts and a rule you run a query against.",
+    "resolucion": "Paradigms do not change the problem, they change how you think about it: as orders that change state, as a description of the result you want, or as facts and rules you ask questions of.",
+    "controles": [
+      {
+        "id": "paradigma",
+        "etiqueta": "Paradigm",
+        "opciones": [
+          {
+            "id": "imp",
+            "etiqueta": "Imperative"
+          },
+          {
+            "id": "dec",
+            "etiqueta": "Declarative",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "codigo",
+                  "etiqueta": "Declarative",
+                  "lineas": [
+                    "SELECT SUM(price)",
+                    "FROM orders;"
+                  ]
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "It describes what you want, not how to get it: the sum of the order's prices. There is no loop and no accumulator.",
+                  "activos": [
+                    "codigo"
+                  ],
+                  "resalta": {
+                    "codigo": [
+                      0,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "texto": "The engine decides how: where to scan, with which indexes, in what order. You do not write that.",
+                  "mensajes": [
+                    {
+                      "de": "tarea",
+                      "a": "codigo"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The engine returns 10.",
+                  "mensajes": [
+                    {
+                      "de": "codigo",
+                      "a": "resultado"
+                    }
+                  ],
+                  "sub": {
+                    "resultado": "10"
+                  },
+                  "estados": {
+                    "resultado": "ok"
+                  }
+                },
+                {
+                  "texto": "Intent is separated from execution: the engine can optimize better than by hand, though sometimes you must understand what lies underneath when a query is slow.",
+                  "activos": [
+                    "codigo"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "log",
+            "etiqueta": "Logic",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "codigo",
+                  "etiqueta": "Logic",
+                  "lineas": [
+                    "price(3).",
+                    "price(5).",
+                    "price(2).",
+                    "total(T) :-",
+                    "  findall(P, price(P), L),",
+                    "  sum_list(L, T).",
+                    "?- total(T)."
+                  ]
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Facts are declared: what is true, without saying what to do with it. Here, three prices: 3, 5 and 2.",
+                  "activos": [
+                    "codigo"
+                  ],
+                  "resalta": {
+                    "codigo": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                {
+                  "texto": "A rule says when there is a total: T is the sum of all the prices that are a fact.",
+                  "activos": [
+                    "codigo"
+                  ],
+                  "resalta": {
+                    "codigo": [
+                      3,
+                      4,
+                      5
+                    ]
+                  }
+                },
+                {
+                  "texto": "Now a question is asked: “what value of T makes total(T) true?”.",
+                  "mensajes": [
+                    {
+                      "de": "tarea",
+                      "a": "codigo",
+                      "etiqueta": "query"
+                    }
+                  ],
+                  "resalta": {
+                    "codigo": [
+                      6
+                    ]
+                  }
+                },
+                {
+                  "texto": "The engine looks for the answer on its own: it gathers 3, 5 and 2 and answers T = 10. If there were no solution, it would answer no.",
+                  "mensajes": [
+                    {
+                      "de": "codigo",
+                      "a": "resultado"
+                    }
+                  ],
+                  "sub": {
+                    "resultado": "T = 10"
+                  },
+                  "estados": {
+                    "resultado": "ok"
+                  }
+                },
+                {
+                  "texto": "Nobody wrote the order of the search: the logic (facts and rules) stays separate from the mechanism that looks for solutions.",
+                  "activos": [
+                    "codigo"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "tarea",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Order",
+        "sub": "prices 3, 5, 2",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "codigo",
+        "tipo": "codigo",
+        "x": 56,
+        "y": 50,
+        "etiqueta": "Imperative",
+        "lineas": [
+          "total = 0",
+          "for each price:",
+          "  total = total + price"
+        ],
+        "rol": "acento",
+        "movil": [
+          50,
+          48
+        ]
+      },
+      {
+        "id": "resultado",
+        "x": 91,
+        "y": 50,
+        "etiqueta": "Total",
+        "sub": "?",
+        "movil": [
+          50,
+          90
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "tarea",
+        "a": "codigo"
+      },
+      {
+        "de": "codigo",
+        "a": "resultado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "It describes how to do it, order by order. First an accumulator is prepared at zero.",
+        "activos": [
+          "codigo"
+        ],
+        "resalta": {
+          "codigo": [
+            0
+          ]
+        },
+        "sub": {
+          "resultado": "total = 0"
+        }
+      },
+      {
+        "texto": "Each price is visited and added to the accumulator: 0 → 3.",
+        "mensajes": [
+          {
+            "de": "tarea",
+            "a": "codigo"
+          }
+        ],
+        "resalta": {
+          "codigo": [
+            1,
+            2
+          ]
+        },
+        "sub": {
+          "resultado": "total = 3"
+        }
+      },
+      {
+        "texto": "The 5 and the 2 follow: 3 → 8 → 10. The variable total changes on every loop.",
+        "resalta": {
+          "codigo": [
+            2
+          ]
+        },
+        "sub": {
+          "resultado": "total = 10"
+        }
+      },
+      {
+        "texto": "When done, total is 10. The program is a sequence of steps that modify state.",
+        "mensajes": [
+          {
+            "de": "codigo",
+            "a": "resultado"
+          }
+        ],
+        "estados": {
+          "resultado": "ok"
+        }
+      }
+    ]
+  }
+}

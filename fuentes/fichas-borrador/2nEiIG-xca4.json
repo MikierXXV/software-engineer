@@ -1,0 +1,202 @@
+{
+  "video": {
+    "id": "2nEiIG-xca4",
+    "titulo": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+    "url": "https://www.youtube.com/watch?v=2nEiIG-xca4",
+    "canal": "BettaTech"
+  },
+  "familia": "arquitectura",
+  "conceptos": [
+    {
+      "id": "arquitectura-cliente-servidor-base-de-datos",
+      "titulo": "Arquitectura de tres capas: cliente, servidor y base de datos",
+      "resumen": "Es el punto de partida de casi cualquier sistema: una capa que el usuario toca, otra que ejecuta la lógica común y otra que guarda los datos. Con ella basta durante mucho tiempo.",
+      "desarrollo": "El cliente es todo lo que corre en el equipo del usuario: el navegador con su página, una app móvil o una herramienta de línea de comandos. El servidor recibe las peticiones de todos los clientes y se ocupa de lo que debe ser común y fiable, como comprobar quién es cada usuario, aplicar las reglas del dominio y decidir qué datos se devuelven, para no filtrar información a quien no debe verla. Detrás, la base de datos conserva el estado de manera persistente.\n\nEsta separación no exige estar en la nube. Una aplicación de escritorio puede llevar su interfaz, un proceso que hace de servidor y una base local ligera dentro del mismo ordenador, y sigue siendo la misma estructura. Lo que cambia es cómo se hablan las capas: por internet suele usarse HTTP, aunque existen WebSockets para comunicación continua o FTP para mover ficheros, y entre procesos de una misma máquina se pueden usar los sockets del sistema operativo.\n\nLa lección práctica es empezar por aquí. La inmensa mayoría de productos arranca con pocos usuarios y esta forma sencilla aguanta cargas enormes si se escala con cabeza. Antes de añadir nada, conviene preguntarse qué problema se resuelve: no es lo mismo un sistema dominado por lecturas, como un catálogo de vídeo, que otro dominado por escrituras, como la ingesta de datos de sensores, porque cada uno tensa una parte distinta.",
+      "puntos_clave": [
+        "Cliente: lo que se ejecuta en el dispositivo del usuario",
+        "Servidor: lógica compartida, autenticación y filtrado de datos",
+        "Base de datos: el estado persistente",
+        "Las tres capas pueden vivir en una sola máquina o repartidas",
+        "Antes de diseñar, distinguir si el sistema es de muchas lecturas o de muchas escrituras"
+      ],
+      "cita_video": {
+        "inicio": "01:33",
+        "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=93s",
+        "que_cuenta": "Define las tres capas con ejemplos de web y escritorio y menciona los protocolos con los que se comunican."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres bloques en fila (cliente, servidor, base de datos) con flechas que representan peticiones y respuestas, y un conmutador que los coloca en la nube o dentro de un único ordenador.",
+        "interaccion": "El usuario pulsa «iniciar sesión» y sigue el mensaje por las capas; luego cambia el protocolo de comunicación y observa qué se mantiene igual.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "escalado-horizontal-y-balanceador-de-carga",
+        "cache-e-invalidacion"
+      ],
+      "avisos_rigor": [
+        "La afirmación de que esta arquitectura vale para «casi todas» las situaciones es una opinión práctica del autor, no un dato medido."
+      ]
+    },
+    {
+      "id": "escalado-horizontal-y-balanceador-de-carga",
+      "titulo": "Escalado horizontal, balanceador de carga y servidores sin estado",
+      "resumen": "Para soportar más tráfico se añaden réplicas del servidor y se pone delante un reparto de peticiones. Funciona bien solo si los servidores no guardan estado propio.",
+      "desarrollo": "Hay dos maneras de crecer. El escalado vertical consiste en hacer más grande la máquina, con más procesador o memoria. El horizontal añade más máquinas iguales. No se excluyen: se pueden combinar. Al tener varias réplicas hace falta un punto de entrada que decida a cuál enviar cada petición; esa pieza es el balanceador de carga.\n\nEl algoritmo más sencillo es el turno rotatorio: la primera petición va al primer servidor, la segunda al segundo, y al llegar al último se vuelve a empezar. No mira si una tarea es pesada. Una variante más inteligente elige el servidor con menos conexiones abiertas en ese instante, de modo que quien sigue ocupado con una operación larga no recibe más trabajo. También existen criterios basados en consumo de procesador o en preferencias de enrutado.\n\nEl gran obstáculo es el estado local. Si un servidor guarda un fichero en su propio disco y la siguiente petición del mismo usuario cae en otro, ese fichero no existe allí. Por eso se recomienda que los servidores no recuerden nada entre peticiones y que el estado viva fuera: en la base de datos o en un almacén de objetos. Existen parches como las sesiones pegajosas, que mandan siempre al mismo cliente al mismo servidor, pero diseñar sin estado es más limpio y permite añadir o quitar máquinas sin sorpresas.",
+      "puntos_clave": [
+        "Vertical: máquina más potente; horizontal: más máquinas",
+        "El balanceador reparte el tráfico entre réplicas",
+        "Turno rotatorio ignora el coste de cada petición; menos conexiones activas lo tiene en cuenta",
+        "El estado dentro del servidor es el enemigo del escalado",
+        "Mover el estado a una base de datos o a un almacén externo",
+        "Las sesiones pegajosas son un remedio, no la solución ideal"
+      ],
+      "cita_video": {
+        "inicio": "06:09",
+        "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=369s",
+        "que_cuenta": "Plantea añadir máquinas, presenta el balanceador con dos algoritmos y explica por qué el estado local rompe el reparto."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un balanceador a la izquierda y tres servidores a la derecha, con peticiones que llegan como puntos de distinto tamaño según su coste.",
+        "interaccion": "El usuario alterna entre turno rotatorio y menos conexiones, lanza peticiones largas y ve cuál servidor se satura. Después activa un modo «fichero en disco local» y comprueba cómo una petición posterior falla si cae en otra réplica.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "arquitectura-cliente-servidor-base-de-datos",
+        "cache-e-invalidacion",
+        "colas-de-mensajes-y-asincronia"
+      ],
+      "avisos_rigor": [
+        "Se presentan solo dos algoritmos de reparto; en la práctica hay más (hash consistente, ponderados, por latencia) con otros compromisos."
+      ]
+    },
+    {
+      "id": "cache-e-invalidacion",
+      "titulo": "Cachés y estrategias de invalidación",
+      "resumen": "Una caché guarda resultados de consultas frecuentes para no repetirlas en la base de datos. El reto es decidir cuándo un dato guardado deja de ser válido.",
+      "desarrollo": "Cuando la base de datos se convierte en cuello de botella, lo primero que se prueba es evitarle trabajo repetido. Si sabes que el nombre de un usuario cambia casi nunca, preguntarlo a la base cada vez es un gasto innecesario: se guarda en una capa rápida y las siguientes lecturas salen de ahí. Así, aunque crezcan las peticiones, la presión sobre la base crece mucho más despacio.\n\nEl problema es que los datos guardados pueden quedar desfasados. Por eso hay que elegir una estrategia de invalidación, es decir, una regla para borrar o refrescar la copia. Una opción consiste en vaciar la entrada cada vez que se escribe el dato original: al cambiar el nombre, todas las copias se descartan y la próxima lectura vuelve a poblar la caché. Otra es la caducidad por tiempo: tras un día, la copia se tira y se vuelve a consultar. Cada estrategia compra una cosa y sacrifica otra, y de ella depende cuán actual será lo que ve el usuario.\n\nLa caché no es el único recurso. Para repartir lecturas existen las réplicas de lectura, copias de la base que atienden consultas, y para dividir el volumen de datos está el sharding, que reparte la información entre varios servidores. Todo esto se mencionó solo de pasada, pero deja claro que escalar la base de datos es mucho más delicado que añadir réplicas de servidores sin estado.",
+      "puntos_clave": [
+        "La base de datos suele ser el primer cuello de botella serio",
+        "Una caché evita repetir consultas sobre datos que cambian poco",
+        "Hay que decidir cómo y cuándo invalidar la copia",
+        "Invalidar al escribir mantiene los datos frescos pero añade acoplamiento",
+        "Caducar por tiempo es sencillo pero admite lecturas desactualizadas",
+        "Réplicas de lectura y sharding son las siguientes herramientas"
+      ],
+      "cita_video": {
+        "inicio": "09:47",
+        "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=587s",
+        "que_cuenta": "Identifica la base de datos como cuello de botella y presenta la caché con dos formas de invalidarla."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un servidor, una caché y una base de datos en línea; las lecturas pasan primero por la caché y se marcan como acierto o fallo.",
+        "interaccion": "El usuario cambia el dato en la base de datos y elige la estrategia (invalidar al escribir o caducar a las 24 horas) para ver cuánto tarda la caché en servir el valor nuevo y cuántas consultas se ahorran.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "escalado-horizontal-y-balanceador-de-carga",
+        "red-de-entrega-de-contenido-cdn"
+      ],
+      "avisos_rigor": [
+        "Réplicas de lectura y sharding solo se nombran; su complejidad (retraso de réplica, reparto de claves) no se explica en este vídeo."
+      ]
+    },
+    {
+      "id": "red-de-entrega-de-contenido-cdn",
+      "titulo": "Red de entrega de contenido (CDN)",
+      "resumen": "Una CDN replica el contenido en servidores repartidos por el mundo para que cada usuario lo reciba desde uno cercano, reduciendo la latencia.",
+      "desarrollo": "Aunque el sistema aguante mucho tráfico, la distancia física sigue importando. Si toda la infraestructura está en España, alguien en Latinoamérica espera más porque cada petición recorre miles de kilómetros de cable. El objetivo es que usuarios de cualquier lugar tengan una experiencia comparable.\n\nUna CDN lo consigue con una idea muy parecida a la caché: se colocan nodos en varias regiones que guardan copias de los datos más pedidos. Cuando alguien solicita un fichero, responde el nodo más próximo y solo se viaja al origen si la copia no existe. Es lo que hacen las plataformas de vídeo: al dar a reproducir, la película no sale siempre del mismo país, sino de infraestructura cercana al espectador. En AWS existe un servicio de este tipo, y también hay proveedores especializados.\n\nHay que tener presente que la CDN sirve mejor contenido que cambia poco, como imágenes, vídeos, hojas de estilo o scripts. Al igual que ocurre con cualquier caché, los cambios del original tardan en reflejarse hasta que se invalida la copia o esta caduca. Y con la CDN, junto con balanceadores, réplicas y cachés, el sistema gana capas intermedias que desacoplan lo que pide el usuario de lo que ocurre en el origen, lo cual abre la puerta a la asincronía.",
+      "puntos_clave": [
+        "La latencia crece con la distancia entre usuario y servidor",
+        "Una CDN guarda copias en nodos cercanos a cada usuario",
+        "Solo se consulta el origen cuando falta la copia",
+        "Encaja con contenido que cambia poco",
+        "Añade capas que separan la petición del procesamiento real"
+      ],
+      "cita_video": {
+        "inicio": "12:55",
+        "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=775s",
+        "que_cuenta": "Explica el problema de la distancia y presenta la CDN con el ejemplo de la distribución de películas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un planisferio con un servidor origen y varios nodos de CDN; un usuario lejano lanza una petición.",
+        "interaccion": "El usuario cambia su ubicación y activa o desactiva la CDN; se muestra el recorrido de la petición y el tiempo estimado, y se ve cómo la segunda visita ya sale del nodo cercano.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "cache-e-invalidacion",
+        "colas-de-mensajes-y-asincronia"
+      ],
+      "avisos_rigor": [
+        "Se simplifica diciendo que la CDN tiene «los mismos datos» que el origen; en realidad solo guarda lo que se ha pedido o se ha precargado."
+      ]
+    },
+    {
+      "id": "colas-de-mensajes-y-asincronia",
+      "titulo": "Procesos síncronos y asíncronos con colas de mensajes",
+      "resumen": "Una cola guarda trabajo pendiente para procesarlo cuando haya capacidad, de modo que el usuario no espere bloqueado ni reciba un error por sobrecarga.",
+      "desarrollo": "En un proceso síncrono, quien pide se queda esperando la respuesta, como el usuario que pulsa un botón y ve la rueda girar mientras el servidor trabaja. En uno asíncrono, la petición se acepta, se guarda y la respuesta llega después, por ejemplo con un aviso de que el informe se enviará por correo. Esta diferencia puede darse en cualquier punto del sistema, no solo de cara al usuario.\n\nLa herramienta típica es la cola de mensajes, una especie de base de datos donde se apilan las peticiones. Imagina que generar un PDF es costoso y todos los servidores están ocupados. En modo síncrono el usuario recibiría un error de saturación. Con una cola, la solicitud se anota, se informa al usuario y los servidores de trabajo van tomando elementos de la cola según se liberan. Así se decide cuándo hacer los trabajos pesados y se absorben los picos sin caerse.\n\nEl coste es una infraestructura más compleja. Hay que pensar cómo entregar el resultado: un correo, una notificación o un panel interno donde consultarlo. Además, el sistema ya no ofrece siempre el último dato ni procesa de inmediato, lo que obliga a razonar con consistencia diferida. Por eso conviene añadir cada pieza solo cuando resuelve un problema real. En AWS un servicio de colas conocido es SQS; para casos más exigentes se menciona Kafka.",
+      "puntos_clave": [
+        "Síncrono: se espera bloqueado; asíncrono: se responde más tarde",
+        "Una cola almacena peticiones hasta que hay capacidad",
+        "Los servidores de trabajo consumen de la cola a su ritmo",
+        "Evita errores por saturación en picos",
+        "Hay que diseñar cómo devolver el resultado al usuario",
+        "Más piezas implican más complejidad y más puntos de fallo"
+      ],
+      "cita_video": {
+        "inicio": "14:28",
+        "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=868s",
+        "que_cuenta": "Contrasta síncrono y asíncrono con el ejemplo del informe en PDF y presenta las colas con trabajadores."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila de peticiones entrando en una cola y varios trabajadores que las extraen; un indicador muestra el estado de cada petición.",
+        "interaccion": "El usuario sube el ritmo de llegada de peticiones y alterna entre modo síncrono (aparecen errores al llenarse) y modo con cola (la cola crece y se vacía después).",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "escalado-horizontal-y-balanceador-de-carga",
+        "observabilidad-logs-metricas-y-trazas"
+      ],
+      "avisos_rigor": [
+        "Kafka y SQS se citan como si fueran opciones equivalentes; son modelos distintos (registro de eventos frente a cola gestionada)."
+      ]
+    },
+    {
+      "id": "observabilidad-logs-metricas-y-trazas",
+      "titulo": "Observabilidad: logs estructurados, métricas y trazas",
+      "resumen": "En un sistema distribuido hay que medir para entender su salud. La observabilidad se apoya en tres señales complementarias: registros, métricas y trazas.",
+      "desarrollo": "Cuantas más piezas hay, más cosas pueden fallar por separado, así que se asume que habrá errores y se necesita ver qué ocurre. Dos magnitudes básicas son la disponibilidad (si un servicio puede aceptar peticiones o va siempre al límite) y la latencia (cuánto tarda en responder o en hablar con otro servidor). Herramientas como OpenTelemetry ayudan a recogerlas. Con esos datos se pueden decidir medidas como reintentar peticiones fallidas o usar cortacircuitos que impidan que un fallo se propague.\n\nLos registros, o logs, describen sucesos concretos. Para que sirvan deben ser consultables: no vale escribir un «he llegado aquí», sino incluir el usuario, el servidor y lo que se consultaba, preferiblemente en formato estructurado, para luego preguntar qué le pasó a cierto usuario en cierto intervalo. Las métricas son números sobre cosas que importan, como la latencia a lo largo de tres días, y permiten ver de un vistazo si algo va bien o mal.\n\nLa tercera señal son las trazas. Cuando una acción atraviesa un servidor, una cola, otro proceso y una respuesta final, resulta difícil reconstruir la historia con logs sueltos. Se resuelve asignando un identificador único a la petición y propagándolo por cada servicio y mensaje; con ese identificador se obtiene todo el recorrido en un único hilo. Los logs sirven para investigar después, las métricas para vigilar, las trazas para seguir un caso de principio a fin.",
+      "puntos_clave": [
+        "Disponibilidad y latencia son señales de salud básicas",
+        "Logs estructurados con identificador de usuario y contexto",
+        "Las métricas dan una vista rápida de la tendencia",
+        "Las trazas enlazan toda la vida de una petición con un ID único",
+        "Reintentos y cortacircuitos contienen los fallos",
+        "Sin observabilidad un sistema distribuido se conduce a ciegas"
+      ],
+      "cita_video": {
+        "inicio": "18:02",
+        "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=1082s",
+        "que_cuenta": "Justifica la necesidad de medir en sistemas distribuidos y desarrolla los tres pilares con ejemplos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una petición que atraviesa cuatro servicios dibujados como una línea de tiempo; debajo, un panel de logs y una gráfica de latencia.",
+        "interaccion": "El usuario selecciona un identificador de petición y se resaltan sus logs y sus tramos en la línea de tiempo; después introduce un fallo en un servicio y ve el pico en la métrica y la traza afectada.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "colas-de-mensajes-y-asincronia",
+        "escalado-horizontal-y-balanceador-de-carga"
+      ],
+      "avisos_rigor": [
+        "La definición de «tres pilares» es habitual pero discutida: algunos autores consideran que no basta con tener las tres señales para tener observabilidad."
+      ]
+    }
+  ]
+}

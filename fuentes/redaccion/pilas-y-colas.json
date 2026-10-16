@@ -1,0 +1,125 @@
+{
+  "simbolo": "P/C",
+  "sinonimos": [
+    "stack",
+    "queue",
+    "pila",
+    "cola",
+    "LIFO",
+    "FIFO",
+    "push",
+    "pop",
+    "deshacer"
+  ],
+  "resumen": "La pila y la cola limitan por dónde se entra y se sale de una colección: la pila devuelve primero lo último que entró (LIFO) y la cola lo primero (FIFO). Esa restricción garantiza un orden y decide, por ejemplo, si un grafo se recorre en profundidad o en anchura.",
+  "desarrollo": "Una pila se comporta como un montón de platos: solo se añade o se retira por arriba, así que el último en llegar es el primero en salir. Si entran 0, 1 y 2, salen 2, 1 y 0. Sacar el de arriba se suele llamar pop. Sirve siempre que haya que deshacer en orden inverso al de entrada: el historial de llamadas de las funciones o el botón de deshacer de un editor.\n\nUna cola es la fila de un cine: se entra por detrás, se atiende por delante y el primero en llegar es el primero en salir. Con 0, 1 y 2, salen 0, 1 y 2. Encaja con procesar trabajo por orden de llegada, como tareas pendientes.\n\nAmbas pueden construirse sobre un array o sobre una lista enlazada; en una cola eficiente la lista enlazada es una opción razonable, porque sacar por delante de un array obliga a desplazar. Su valor está en la restricción: al prohibir ciertas operaciones se asegura un orden que hace correctos algunos algoritmos. El caso más visible es el recorrido de un grafo: con una pila se sigue un camino hasta el fondo antes de volver (profundidad) y con una cola se visitan los nodos nivel por nivel (anchura). El mismo grafo, otra estructura auxiliar, otro orden de exploración.",
+  "idea": "La pila devuelve primero lo último que entró (LIFO) y la cola lo primero (FIFO): limitar por dónde se entra y se sale es lo que garantiza un orden.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Pila: un montón de platos",
+        "texto": "Solo se añade o se retira **por arriba**, así que el último en llegar es el primero en salir.",
+        "icono": "platos"
+      },
+      {
+        "titulo": "Cola: la fila del cine",
+        "texto": "Se entra **por detrás**, se atiende **por delante** y el primero en llegar es el primero en salir.",
+        "icono": "fila"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Pila: solo por arriba",
+      "texto": "Si entran 0, 1 y 2, salen **2, 1 y 0**. Sacar el de arriba se suele llamar *pop*."
+    },
+    {
+      "titulo": "Cola: por detrás y por delante",
+      "texto": "Con 0, 1 y 2, salen **0, 1 y 2**."
+    },
+    {
+      "titulo": "Un array o una lista enlazada",
+      "texto": "Pila y cola se pueden construir tanto sobre un array como sobre una lista enlazada."
+    },
+    {
+      "titulo": "La restricción es el valor",
+      "texto": "Al prohibir ciertas operaciones se asegura un **orden** que hace correctos algunos algoritmos."
+    },
+    {
+      "titulo": "Mismo grafo, otro orden",
+      "texto": "Con una pila se sigue un camino hasta el fondo antes de volver (**profundidad**); con una cola se visitan los nodos nivel por nivel (**anchura**)."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Frente a frente",
+    "columnas": [
+      "Pila",
+      "Cola"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué sale primero",
+        "valores": [
+          "Lo último que entró (LIFO)",
+          "Lo primero que entró (FIFO)"
+        ]
+      },
+      {
+        "criterio": "Entran 0, 1, 2",
+        "valores": [
+          "Salen 2, 1, 0",
+          "Salen 0, 1, 2"
+        ]
+      },
+      {
+        "criterio": "Por dónde se opera",
+        "valores": [
+          "Solo por la cima",
+          "Se entra por detrás, se sale por delante"
+        ]
+      },
+      {
+        "criterio": "Sirve para",
+        "valores": [
+          "Deshacer en orden inverso al de entrada: el historial de llamadas de las funciones, el botón de deshacer de un editor",
+          "Procesar trabajo por orden de llegada, como tareas pendientes"
+        ]
+      },
+      {
+        "criterio": "En un grafo",
+        "valores": [
+          "Recorrido en profundidad",
+          "Recorrido en anchura"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Una cola sobre un array que saca por delante",
+    "texto": "Sacar por delante de un array **obliga a desplazar** el resto. En una cola eficiente, la **lista enlazada** es una opción razonable."
+  },
+  "cuando": {
+    "si": [
+      "**Pila**: hay que deshacer en orden inverso al de entrada, o seguir un camino hasta el fondo antes de volver.",
+      "**Cola**: hay que procesar por orden de llegada, o visitar un grafo nivel por nivel."
+    ]
+  },
+  "puntos_clave": [
+    "Pila: LIFO, solo se opera por la cima",
+    "Cola: FIFO, se entra por detrás y se sale por delante",
+    "Se implementan con arrays o con listas enlazadas",
+    "La restricción garantiza un orden que ciertos algoritmos necesitan",
+    "Pila para el recorrido en profundidad y cola para el recorrido en anchura"
+  ],
+  "matices": [
+    "Un vídeo dice que ambas son «prácticamente vectores»: es una implementación habitual, no la única."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un contenedor vertical (pila) y otro horizontal (cola) con fichas numeradas, ambos con sus operaciones de entrada y salida, y un pequeño grafo cuyo recorrido cambia al conmutar la estructura auxiliar.",
+    "interaccion": "El usuario mete y saca fichas y ve el orden de salida; cambia entre pila y cola para recorrer el grafo y observa cómo se explora en profundidad o por niveles."
+  },
+  "omitido": []
+}

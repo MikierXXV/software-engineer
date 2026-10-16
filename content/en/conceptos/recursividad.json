@@ -1,0 +1,140 @@
+{
+  "id": "recursividad",
+  "familia_id": "fundamentos-cs",
+  "orden": 10,
+  "simbolo": "f(f)",
+  "titulo": "Recursion",
+  "sinonimos": [
+    "recursion",
+    "recursividad",
+    "base case",
+    "caso base",
+    "call stack",
+    "pila de llamadas",
+    "stack overflow",
+    "desbordamiento de pila",
+    "tail recursion",
+    "recursión de cola",
+    "factorial"
+  ],
+  "resumen": "A recursive function solves a problem by calling itself with a smaller version and needs a base case to cut the chain. It is equivalent to a loop, gains clarity and loses some speed, and if the depth is huge it exhausts the call stack.",
+  "idea": "A recursive function solves a problem by calling itself with a smaller version of it, and a base case cuts the chain.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Dolls containing dolls",
+        "texto": "You open one and there is another just like it, smaller, until you reach the smallest, which contains nothing: the **base case**.",
+        "icono": "caja"
+      },
+      {
+        "titulo": "The plates of the call stack",
+        "texto": "Each call puts a plate on top of the previous one and only the top plate can be taken off: each call waits underneath until all the ones stacked after it have finished.",
+        "icono": "platos"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "A reduced version of itself",
+      "texto": "The factorial of 5 is 5·4·3·2·1, that is, 5 times the factorial of 4: `factorial(n) = n · factorial(n − 1)`. That is the recursive part."
+    },
+    {
+      "titulo": "The base case cuts the chain",
+      "texto": "Without it, factorial(1) would ask for factorial(0), which would ask for factorial(−1) and never end. With a base case, `factorial(0)` is 1."
+    },
+    {
+      "titulo": "Always two branches",
+      "texto": "The base returns a direct value; the recursive one gets closer to the base on every call."
+    },
+    {
+      "titulo": "Every call takes a slot",
+      "texto": "It reserves a slot on the call stack, with its variables and its return point. None is released until the base case is reached and the calls return."
+    },
+    {
+      "titulo": "As powerful as a loop",
+      "texto": "Walking an array can be written as a function that processes one element and calls itself with the next index: each call does the work of one iteration."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Two functions, the same shape",
+    "lenguaje": "ts",
+    "intro": "Both have a base branch and a recursive one that gets closer to it on every call.",
+    "variantes": [
+      {
+        "etiqueta": "Factorial",
+        "codigo": "function factorial(n: number): number {\n  if (n === 0) return 1             // base case: answered with no more calls\n  return n * factorial(n - 1)       // gets closer to the base on every call\n}\n\nconsole.log(factorial(5))   // 120",
+        "nota": "Each call waits for the next one's result and multiplies it by its own `n`."
+      },
+      {
+        "etiqueta": "Walking an array",
+        "codigo": "function find(values: number[], target: number, i = 0): number {\n  if (i === values.length) return -1       // base case: the index reaches the length, “not found”\n  if (values[i] === target) return i     // found it: return its position\n  return find(values, target, i + 1)   // process one element and go on with the next\n}\n\nconsole.log(find([4, 8, 15, 16], 15))   // 2",
+        "nota": "It does the same as a loop: **each call is one iteration**."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: the lines are this site's, not the video's. They follow the two examples the source describes (the factorial and walking an array)."
+  },
+  "error_tipico": {
+    "titulo": "No base case, or a full stack",
+    "texto": "Without a base case the recursion never ends on its own; with an enormous depth the stack, which has a maximum size, fills up and the program fails with an **overflow**. Try it in the machine: pick “No base case”."
+  },
+  "cuando": {
+    "si": [
+      "The problem breaks down **naturally** and the depth is **bounded**.",
+      "Structures that contain themselves, such as **trees**.",
+      "Purely functional languages, where it replaces loops."
+    ],
+    "no": [
+      "Very large data: the **iterative** version.",
+      "Repeated subproblems: the **memoized** version."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Time and stack are different costs",
+      "texto": "Calling a function costs more than going round a loop once more, so in procedural languages the recursive version tends to be somewhat slower. An algorithm can be fast and still not work with large inputs."
+    }
+  ],
+  "puntos_clave": [
+    "A recursive function calls itself with a smaller problem",
+    "Without a base case it doesn't end; each call must get closer to it",
+    "It fits trees and self-similar structures; it replaces loops in pure functional languages",
+    "Each call takes up stack: too much depth causes overflow",
+    "More readable than a loop but somewhat slower; iteration or memoization as alternatives"
+  ],
+  "matices": [
+    "The slowness depends on the language: some compilers optimize tail recursion —when the recursive call is the last thing done— and remove the stack cost. The factorial above isn't tail-recursive, because it still multiplies on the way back, and in JavaScript almost no engine applies that optimization.",
+    "The specific stack limit depends on the engine and its configuration; the ten-thousand value that fails in the video isn't general."
+  ],
+  "video": {
+    "id": "yX5kR63Dpdw",
+    "titulo": "La MAGIA de la RECURSIVIDAD",
+    "inicio": "00:30",
+    "segundos": 30,
+    "url": "https://www.youtube.com/watch?v=yX5kR63Dpdw&t=30s",
+    "que_cuenta": "Introduces recursion with the factorial, shows why its definition refers to itself and why a base case is needed to stop it."
+  },
+  "tambien_en": [
+    {
+      "id": "C240g6_Dsl4",
+      "titulo": "¿En qué consiste REALMENTE la PROGRAMACIÓN DINÁMICA?"
+    },
+    {
+      "id": "MgMDhF8K3F4",
+      "titulo": "Prueba Técnica de ENTREVISTA para JUNIOR... ¡sin IF's ni BUCLES!"
+    }
+  ],
+  "relacionados": [
+    "programacion-dinamica",
+    "pilas-y-colas",
+    "programacion-funcional",
+    "arboles-heaps-y-tries",
+    "busqueda-binaria"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A stack of boxes representing the calls of factorial(5) going down to factorial(0) and then returning values upward that get multiplied; a maximum-capacity indicator for the stack that overflows in red when going too deep.",
+    "interaccion": "The user chooses n, advances call by call, removes the base case to see the infinite descent and raises the depth until causing the overflow."
+  }
+}

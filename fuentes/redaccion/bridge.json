@@ -1,0 +1,103 @@
+{
+  "simbolo": "Br",
+  "sinonimos": [
+    "bridge",
+    "puente",
+    "abstracción e implementación",
+    "dos jerarquías",
+    "producto cartesiano de clases",
+    "acoplamiento",
+    "composición sobre herencia"
+  ],
+  "resumen": "Cuando un diseño varía en dos ejes y se resuelve con herencia, el número de clases es el producto de ambos. Bridge separa la abstracción de su implementación en dos jerarquías unidas por composición, de modo que las clases pasan a ser la suma de los ejes y cada uno evoluciona sin tocar el otro.",
+  "desarrollo": "Una aplicación muestra una lista de contenidos con dos ejes de variación: qué tipo de elemento es (vídeo, directo) y cómo se dibuja (con miniatura, solo con título). Con herencia pura hay una clase por combinación: vídeo con miniatura, vídeo sin miniatura, directo con miniatura, directo sin ella. Al crecer se ve el problema: un tercer tipo, como una publicación de comunidad, exige una clase por cada modo existente; un modo de dibujo nuevo, una por cada tipo. El número de clases es el producto cartesiano de los ejes, y la lógica de «con miniatura» se repite en cada tipo. Es acoplamiento: dos cosas están acopladas cuando para cambiar una hay que cambiar la otra, y aquí tipo de contenido y modo de dibujo no pueden evolucionar por separado.\n\nLa definición de manual dice que Bridge independiza la abstracción respecto de la implementación para que cada una cambie por su lado. Con el ejemplo se entiende: en lugar de una jerarquía con todas las combinaciones, se crean dos. Una es la abstracción, las vistas de elemento con su método dibujar; la otra es la implementación, una interfaz de modelo de vista que define cómo exponer título e imagen y sus clases concretas, una para vídeo y otra para directo, que devuelven sus datos propios, como el número de espectadores. La clave es que la vista no hereda del modelo, sino que guarda una referencia a la interfaz, el puente, y le pregunta lo que necesita. Solo conoce la interfaz y nunca una clase concreta: es polimorfismo.\n\nAl usarlo, para cada elemento de la lista se decide en ejecución qué vista construir y se le pasa por constructor el modelo correspondiente. Añadir un contenido nuevo es implementar la interfaz del modelo; añadir un modo oscuro es una subclase de la vista. Ninguno provoca una explosión: las clases pasan de producto a suma, y el patrón se apoya en composición y polimorfismo, no en herencia. Se parece a Decorator en que ambos prefieren componer a heredar, pero Bridge reparte dos dimensiones desde el diseño y Decorator apila extras sobre un mismo objeto.",
+  "idea": "Bridge separa dos ejes de variación en dos jerarquías unidas por composición, para que las clases crezcan en suma y no en producto.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "El puente entre dos jerarquías",
+        "texto": "La vista no hereda del modelo: guarda una **referencia a su interfaz** y le pregunta lo que necesita. Esa referencia es el **puente** que une la jerarquía de *qué se muestra* con la de *cómo se dibuja*.",
+        "icono": "puente"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Dos ejes que se multiplican",
+      "texto": "Una lista varía en el **tipo** de elemento (vídeo, directo) y en el **modo de dibujo** (con miniatura, solo título). Con herencia pura hay una clase por cada combinación."
+    },
+    {
+      "titulo": "El problema: un producto",
+      "texto": "Un tercer tipo, como una publicación de comunidad, exige una clase por cada modo; un modo nuevo, una por cada tipo. Y la lógica de «con miniatura» se repite en cada tipo."
+    },
+    {
+      "titulo": "Dos jerarquías",
+      "texto": "La **abstracción** son las vistas, con su método dibujar. La **implementación** es una interfaz de modelo de vista (título, imagen) con una clase por tipo, que devuelve sus datos propios."
+    },
+    {
+      "titulo": "La vista guarda el puente",
+      "texto": "No hereda del modelo: guarda una referencia a la interfaz y le pregunta lo que necesita. Solo conoce la interfaz, nunca una clase concreta: es **polimorfismo**."
+    },
+    {
+      "titulo": "Se combina al construir",
+      "texto": "Para cada elemento se decide en ejecución qué vista construir y se le pasa por constructor su modelo. Las clases pasan de **producto a suma**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "La explosión de clases y su solución",
+    "intro": "Dos eras del mismo diseño. Con **herencia** hay una clase por combinación de tipo y modo de dibujo. Con **Bridge** la vista guarda el modelo por constructor y solo conoce su interfaz.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Con herencia",
+        "codigo": "abstract class Elemento { abstract dibujar(): string }\n\nclass VideoConMiniatura extends Elemento {\n  dibujar() { return \"[miniatura] Vídeo: Patrones de diseño\" }\n}\nclass VideoSoloTitulo extends Elemento {\n  dibujar() { return \"Vídeo: Patrones de diseño\" }\n}\nclass DirectoConMiniatura extends Elemento {\n  dibujar() { return \"[miniatura] Directo: 120 espectadores\" }\n}\nclass DirectoSoloTitulo extends Elemento {\n  dibujar() { return \"Directo: 120 espectadores\" }\n}\n\n// Un tipo nuevo (publicación de comunidad): 2 clases más.\n// Un modo de dibujo nuevo: 1 clase más por cada tipo.\nconsole.log(new VideoConMiniatura().dibujar())",
+        "nota": "Cuatro clases para 2 × 2. La lógica de «con miniatura» está **repetida** en cada tipo."
+      },
+      {
+        "etiqueta": "Con Bridge",
+        "codigo": "interface ModeloVista {              // la implementación\n  titulo(): string\n  imagen(): string\n}\nclass ModeloVideo implements ModeloVista {\n  titulo() { return \"Patrones de diseño\" }\n  imagen() { return \"video.jpg\" }\n}\nclass ModeloDirecto implements ModeloVista {\n  constructor(private espectadores: number) {}\n  titulo() { return \"Directo: \" + this.espectadores + \" espectadores\" }\n  imagen() { return \"directo.jpg\" }\n}\n\nabstract class Vista {               // la abstracción\n  constructor(protected modelo: ModeloVista) {}   // el puente\n  abstract dibujar(): string\n}\nclass VistaConMiniatura extends Vista {\n  dibujar() { return \"[\" + this.modelo.imagen() + \"] \" + this.modelo.titulo() }\n}\nclass VistaSoloTitulo extends Vista {\n  dibujar() { return this.modelo.titulo() }\n}\n\nconst lista: Vista[] = [\n  new VistaConMiniatura(new ModeloVideo()),\n  new VistaSoloTitulo(new ModeloDirecto(120)),\n]\nlista.forEach(v => console.log(v.dibujar()))",
+        "nota": "Ahora **suma**: dos modelos más dos vistas. Un contenido nuevo es implementar `ModeloVista`; un modo oscuro, una subclase de `Vista`."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue el ejemplo de la fuente (una vista que guarda la interfaz del modelo de vista), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Seguir heredando por combinaciones",
+    "texto": "Resolver dos ejes con herencia pura es **acoplamiento**: para cambiar una cosa hay que cambiar la otra, y tipo de contenido y modo de dibujo no pueden evolucionar por separado. Pruébalo en la máquina: recorre los pasos con «Herencia» y luego con «Bridge» y mira el contador de clases."
+  },
+  "cuando": {
+    "si": [
+      "Tu diseño varía en **dos ejes** a la vez, como el tipo de elemento y el modo de dibujo.",
+      "Quieres que **cada eje evolucione sin tocar el otro**.",
+      "La herencia te está pidiendo **una clase por combinación**."
+    ],
+    "no": [
+      "Solo hay **un eje** de variación: una interfaz o la herencia bastan, y Bridge añade una capa sin necesidad."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Bridge frente a Decorator",
+      "texto": "Se parecen en que ambos prefieren componer a heredar, pero Bridge **reparte dos dimensiones desde el diseño** y Decorator **apila extras** sobre un mismo objeto."
+    }
+  ],
+  "puntos_clave": [
+    "Dos ejes de variación con herencia pura dan un producto de clases y lógica duplicada",
+    "Bridge crea dos jerarquías, abstracción e implementación, unidas por composición",
+    "La abstracción guarda una referencia a la interfaz de la implementación: ese es el puente",
+    "El número de clases pasa de producto a suma",
+    "Cada eje puede crecer sin tocar el otro, y la combinación se decide al construir los objetos"
+  ],
+  "matices": [
+    "La lectura del nombre «puente» es del propio autor del vídeo, no una definición oficial.",
+    "En el libro de la Banda de los Cuatro, la «implementación» suele ser la capa de bajo nivel (por ejemplo, la API de dibujo de cada plataforma). Poner ahí los modelos de cada tipo, como hace el vídeo, es una aplicación libre del patrón: lo esencial, dos jerarquías unidas por composición, se mantiene."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una rejilla cuyas filas son los tipos de contenido y cuyas columnas los modos de dibujo, con cada celda una clase, frente a dos columnas de clases unidas por una flecha de composición que forma el puente; una lista donde cada fila combina una vista y un modelo elegidos.",
+    "interaccion": "El usuario añade un tipo de contenido o un modo de dibujo y ve cuántas clases hacen falta con herencia y con Bridge; combina vista y modelo para cada elemento de la lista."
+  },
+  "omitido": []
+}

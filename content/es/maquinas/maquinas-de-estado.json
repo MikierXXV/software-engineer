@@ -1,0 +1,89 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "ciclo",
+  "parametros": {
+    "alternativa": "El ciclo de vida de un pedido como máquina de estados: Pendiente, Pagado, Enviado y Entregado, con flechas solo para las transiciones permitidas y un marcador que indica el estado actual. Una acción sin flecha desde el estado actual se rechaza. En el modo alternativo, los estados son tipos distintos y la llamada incorrecta ni siquiera se puede escribir: el error se detecta al compilar.",
+    "resolucion": "Una máquina de estados hace explícito qué puede ocurrir en cada momento. Lo que no tiene flecha no es una excepción rara: es imposible por construcción, y cuanto antes se detecte, mejor.",
+    "controles": [
+      {
+        "id": "deteccion",
+        "etiqueta": "Cuándo se detecta el error",
+        "opciones": [
+          {"id":"ejecucion","etiqueta":"En ejecución"},
+          {
+            "id": "tipos",
+            "etiqueta": "Al compilar (tipos)",
+            "parche": {
+              "pasos": [
+                {"texto":"Cada estado es un tipo distinto: un PedidoPendiente solo tiene el método pagar().","activos":["pend"]},
+                {
+                  "texto": "pagar() devuelve un PedidoPagado: el pedido «se convierte» en otro tipo.",
+                  "mensajes": [{"de":"pend","a":"pag"}],
+                  "mueve": {"marca":[38,14]},
+                  "activos": ["pag"]
+                },
+                {
+                  "texto": "Escribir entregar() sobre un pedido pagado no compila: ese método no existe en ese tipo.",
+                  "sub": {"pag":"✗ no compila"},
+                  "estados": {"pag":"error"}
+                },
+                {
+                  "texto": "enviar() sí existe en PedidoPagado y devuelve un PedidoEnviado.",
+                  "mensajes": [{"de":"pag","a":"env"}],
+                  "mueve": {"marca":[64,14]},
+                  "activos": ["env"],
+                  "sub": {"pag":""}
+                },
+                {
+                  "texto": "El error no llega a producción: se detecta antes de ejecutar nada.",
+                  "mensajes": [{"de":"env","a":"ent"}],
+                  "mueve": {"marca":[90,14]},
+                  "activos": ["ent"]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {"id":"marca","tipo":"ficha","x":12,"y":14,"etiqueta":"▶ actual","rol":"acento"},
+      {"id":"pend","x":12,"y":55,"etiqueta":"Pendiente"},
+      {"id":"pag","x":38,"y":55,"etiqueta":"Pagado"},
+      {"id":"env","x":64,"y":55,"etiqueta":"Enviado"},
+      {"id":"ent","x":90,"y":55,"etiqueta":"Entregado","sub":"final"}
+    ],
+    "enlaces": [
+      {"de":"pend","a":"pag","etiqueta":"pagar"},
+      {"de":"pag","a":"env","etiqueta":"enviar"},
+      {"de":"env","a":"ent","etiqueta":"entregar"}
+    ],
+    "pasos": [
+      {"texto":"El pedido está en el estado inicial: Pendiente. Solo se puede pagar.","activos":["pend"]},
+      {
+        "texto": "pagar(): hay una flecha desde Pendiente, así que el pedido pasa a Pagado.",
+        "mensajes": [{"de":"pend","a":"pag"}],
+        "mueve": {"marca":[38,14]},
+        "activos": ["pag"]
+      },
+      {
+        "texto": "entregar() estando Pagado: no hay flecha. La acción se rechaza y el estado no cambia.",
+        "sub": {"pag":"✗ entregar() rechazado"},
+        "estados": {"pag":"error"}
+      },
+      {
+        "texto": "enviar(): sí hay flecha. El pedido pasa a Enviado.",
+        "mensajes": [{"de":"pag","a":"env"}],
+        "mueve": {"marca":[64,14]},
+        "activos": ["env"],
+        "sub": {"pag":""}
+      },
+      {
+        "texto": "entregar(): llega al estado final. Desde aquí ya no sale ninguna flecha.",
+        "mensajes": [{"de":"env","a":"ent"}],
+        "mueve": {"marca":[90,14]},
+        "activos": ["ent"]
+      }
+    ]
+  }
+}

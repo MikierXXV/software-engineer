@@ -1,0 +1,194 @@
+{
+  "id": "paradigmas-de-programacion",
+  "familia_id": "fundamentos-cs",
+  "orden": 13,
+  "simbolo": "Par",
+  "titulo": "Paradigmas de programación",
+  "sinonimos": [
+    "paradigma",
+    "imperativo",
+    "procedural",
+    "declarativo",
+    "lógico",
+    "Prolog",
+    "multiparadigma",
+    "efectos colaterales",
+    "side effects",
+    "Rust borrowing",
+    "Van Roy",
+    "Casbin"
+  ],
+  "resumen": "Un paradigma es un estilo de plantear programas, no un lenguaje: imperativo y procedural dan órdenes que cambian el estado, el declarativo describe el resultado que se quiere y el lógico declara hechos y reglas y deja que el motor deduzca. Casi todos los lenguajes actuales combinan varios, y se pueden ver como mezclas de ingredientes.",
+  "idea": "Un paradigma es un estilo de plantear programas, no un lenguaje: casi todos los lenguajes actuales combinan varios, así que son mezclas de ingredientes.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un mapa, no compartimentos",
+        "texto": "Los paradigmas son puntos de un mapa: se parte de datos puros y se suman ingredientes —procedimientos, cierres, celdas de estado—, y según el ingrediente aparece una familia u otra. Las etiquetas no son una **cárcel**.",
+        "icono": "mapa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Un programa es un estado",
+      "texto": "Un programa es una lista de operaciones sobre un estado guardado en memoria, y un lenguaje son las reglas de sintaxis para describirlas. Los paradigmas son los grandes estilos de pensar esa descripción."
+    },
+    {
+      "titulo": "Efectos colaterales",
+      "texto": "Un criterio que los distingue. Una función con efecto colateral, además de devolver un resultado, modifica algo fuera de ella, como un contador global; si además depende de él, con los mismos argumentos puede dar resultados distintos."
+    },
+    {
+      "titulo": "Imperativo y procedural",
+      "texto": "Receta paso a paso: cada instrucción puede alterar el estado, con condicionales y bucles. El procedural las agrupa en funciones reutilizables que se llaman entre sí formando un árbol."
+    },
+    {
+      "titulo": "Declarativo",
+      "texto": "Se define el objetivo y no los pasos: SQL pide columnas y condiciones y es el motor quien decide índices y orden. CSS y las plantillas son partes declarativas dentro de código imperativo."
+    },
+    {
+      "titulo": "Lógico",
+      "texto": "No escribe procedimientos: declara hechos y reglas, y se consulta. El sistema deduce la respuesta."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Tres estilos de plantear lo mismo",
+    "intro": "Una forma de ver la diferencia es qué le dices a la máquina: **cómo hacerlo**, **qué quieres** o **qué es verdad**.",
+    "columnas": [
+      "Imperativo",
+      "Declarativo",
+      "Lógico"
+    ],
+    "filas": [
+      {
+        "criterio": "Cómo se piensa",
+        "valores": [
+          "La receta paso a paso: haz esto, luego esto",
+          "Se define el objetivo y no los pasos",
+          "Se declaran hechos y reglas, y se hacen consultas"
+        ]
+      },
+      {
+        "criterio": "Ejemplo",
+        "valores": [
+          "Condicionales y bucles que cambian el estado; en su evolución procedural, funciones que se llaman entre sí",
+          "SQL: columnas y condiciones; el motor decide índices y orden",
+          "Prolog: con hechos de parentesco y una regla de abuelo, se pregunta de quién lo es Juan"
+        ]
+      },
+      {
+        "criterio": "Lo que aporta",
+        "valores": [
+          "Es claro porque el orden es explícito y se parece al hardware; si muchas partes modifican el mismo estado, razonar sobre qué cambió y cuándo se vuelve difícil",
+          "Separa la intención de la ejecución y el motor puede optimizar mejor que a mano; a veces hay que entender lo de debajo cuando una consulta es lenta",
+          "Separa la lógica (hechos y reglas) del mecanismo que busca soluciones, basado en retroceso"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Tratar los paradigmas como cajones",
+    "texto": "Presentarlos como categorías cerradas es una **simplificación**: los lenguajes reales los combinan. Pruébalo en la máquina: cambia «Paradigma» y mira cómo se resuelve lo mismo con otro estilo."
+  },
+  "cuando": {
+    "si": [
+      "Las partes de tu sistema son de **naturaleza distinta**: SQL o CSS declarativos dentro de código imperativo.",
+      "Quieres separar **qué** quieres de **cómo** se hace.",
+      "Tus reglas son afirmaciones sobre las que preguntar, como los **permisos por roles**."
+    ],
+    "no": [
+      "Si la programación funcional es declarativa **se discute**: la clasificación varía según la fuente.",
+      "Que ningún lenguaje sea mejor que otro es una tesis del autor: hay **criterios objetivos**, como el rendimiento o el ecosistema."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Prolog y el estilo lógico",
+      "texto": "Prolog surgió en 1972, en Marsella, de la mano de Colmerauer y Roussel, desde la idea de Kowalski de separar la lógica del mecanismo de búsqueda. Sirvió a la IA simbólica y reaparece en la autorización: los permisos por roles son reglas y afirmaciones sobre las que se pregunta, como en Casbin."
+    },
+    {
+      "titulo": "El mapa de Peter Van Roy",
+      "texto": "Se parte de datos puros (JSON, HTML), se suman procedimientos, cierres —funciones que capturan el entorno donde se definieron— o celdas de estado, y según el ingrediente aparece la familia funcional o la imperativa. Concurrencia y estado compartido son otros ingredientes, y algunos admiten grados."
+    },
+    {
+      "titulo": "El valor de lo que un lenguaje prohíbe",
+      "texto": "Rust impide varias referencias capaces de modificar el mismo dato a la vez, con un préstamo que pide, usa y devuelve el acceso, para evitar los errores de memoria típicos de C, que confía más en quien programa."
+    }
+  ],
+  "puntos_clave": [
+    "Un paradigma es un estilo de programar, no un lenguaje; la mayoría de los lenguajes son multiparadigma",
+    "Un efecto colateral modifica estado fuera de la función y puede romper la repetibilidad",
+    "Imperativo y procedural: instrucciones que cambian el estado, agrupadas en funciones",
+    "Declarativo (como SQL): se describe qué se quiere y el sistema decide cómo",
+    "Lógico: hechos y reglas más consultas por deducción, de Prolog a los sistemas de permisos",
+    "Los paradigmas se pueden ver como combinaciones de ingredientes, y un lenguaje se define también por lo que prohíbe"
+  ],
+  "matices": [
+    "Que el funcional puro carezca de bucles depende del lenguaje: muchos ofrecen construcciones que lo parecen y por debajo son recursión.",
+    "El diagrama de Van Roy se resume sin mostrar su detalle, y los lenguajes en cada familia son ilustrativos.",
+    "La división entre lenguajes que confían y que desconfían del programador es una metáfora de origen incierto, y el borrowing se explica de forma simplificada: se permiten varias referencias de solo lectura.",
+    "Casbin se parece al estilo lógico por analogía; no usa Prolog."
+  ],
+  "video": {
+    "id": "bQITKm7-63w",
+    "titulo": "¿Qué son los PARADIGMAS de PROGRAMACIÓN?  (Ingeniería Informática)",
+    "inicio": "00:31",
+    "segundos": 31,
+    "url": "https://www.youtube.com/watch?v=bQITKm7-63w&t=31s",
+    "que_cuenta": "Define paradigma de programación y explica los efectos colaterales con una función que usa estado global.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "<Untitled Chapter 1>"
+      },
+      {
+        "inicio": 142,
+        "titulo": "Imperativo"
+      },
+      {
+        "inicio": 175,
+        "titulo": "Procedural"
+      },
+      {
+        "inicio": 215,
+        "titulo": "Programacion Orientada a Objetos"
+      },
+      {
+        "inicio": 294,
+        "titulo": "Declarativos"
+      },
+      {
+        "inicio": 338,
+        "titulo": "5. Funcional"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "2FE-cKIZFUQ",
+      "titulo": "¿Qué diferencias hay entre LENGUAJES de PROGRAMACIÓN?"
+    },
+    {
+      "id": "t1fif2x-Dmk",
+      "titulo": "Todas las Ventajas Ocultas de Cada Lenguaje de Programación, Explicadas"
+    },
+    {
+      "id": "GehWsIr6oFo",
+      "titulo": "Todos los Paradigmas de Programación, explicados en 14 minutos"
+    }
+  ],
+  "relacionados": [
+    "programacion-funcional",
+    "programacion-orientada-a-objetos",
+    "compiladores-e-interpretes",
+    "tipado-estatico-y-dinamico"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una misma tarea —filtrar y duplicar los pares de una lista, o sumar los precios de un pedido— resuelta en columnas: bucle imperativo con acumulador, cadena filter → map como tuberías, objeto con método y consulta declarativa con el plan que genera el motor. Un grafo de personas con aristas «padre de» ilumina la regla de hermandad, y un árbol de familias suma ingredientes con lenguajes reales en sus nodos.",
+    "interaccion": "El usuario elige el paradigma y ve el mismo problema resuelto de cada forma; activa y desactiva un efecto colateral para ver cuándo la función deja de ser repetible; pregunta al motor lógico y ve cómo prueba reglas y retrocede."
+  }
+}

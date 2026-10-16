@@ -1,0 +1,114 @@
+{
+  "mecanica": "busqueda-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Dos filas con los mismos quince números ordenados. Arriba, la búsqueda binaria mira la posición central, la compara con el objetivo y descarta la mitad que no puede contenerlo: la mitad descartada se apaga y los marcadores izq, medio y der se van estrechando. Abajo, la búsqueda lineal recorre la misma fila de uno en uno. Cada «Siguiente ronda» es una ronda con una comparación de cada una, y los contadores muestran que la binaria termina en cuatro o menos mientras la lineal puede necesitar quince. El objetivo se cambia con un deslizador; en «Desordenada» la binaria descarta la mitad equivocada y falla. En modo reto hay que decir hacia dónde sigue la binaria.",
+    "resolucion": "Cada comparación de la binaria descarta la mitad de lo que queda, así que el coste crece con el logaritmo del tamaño: un millón de elementos, unos veinte pasos. Pero solo funciona si la fila está ordenada y se puede saltar por índice.",
+    "ordenada": [
+      3,
+      8,
+      12,
+      17,
+      21,
+      26,
+      30,
+      35,
+      41,
+      47,
+      52,
+      58,
+      63,
+      70,
+      77
+    ],
+    "desordenada": [
+      41,
+      8,
+      63,
+      17,
+      52,
+      3,
+      35,
+      70,
+      26,
+      12,
+      77,
+      21,
+      58,
+      30,
+      47
+    ],
+    "objetivo": {
+      "min": 1,
+      "max": 80,
+      "inicial": 63
+    },
+    "guion": [
+      {
+        "accion": "intro"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "terminar"
+      }
+    ],
+    "rotulos": {
+      "bs_ctl_objetivo": "Objetivo",
+      "bs_ctl_fila": "Fila",
+      "bs_fila_ordenada": "Ordenada",
+      "bs_fila_desordenada": "Desordenada",
+      "bs_btn_avanzar": "Siguiente ronda",
+      "bs_btn_reto": "Reto: ¿hacia dónde sigue?",
+      "bs_m_bin": "Comparaciones, binaria",
+      "bs_m_lin": "Comparaciones, lineal",
+      "bs_m_cand": "Posiciones candidatas (binaria)",
+      "bs_fila_bin": "Búsqueda binaria · {n} {n|comparación|comparaciones}",
+      "bs_fila_lin": "Búsqueda lineal · {n} {n|comparación|comparaciones}",
+      "bs_fila_bin_c": "Binaria · {n} {n|comparación|comparaciones}",
+      "bs_fila_lin_c": "Lineal · {n} {n|comparación|comparaciones}",
+      "bs_marca_medio": "medio",
+      "bs_marca_izq": "izq",
+      "bs_marca_der": "der",
+      "bs_marca_izq_der": "izq=der",
+      "bs_rastro": "Candidatas:",
+      "bs_op_izq": "◀ Izquierda",
+      "bs_op_aqui": "Aquí",
+      "bs_op_der": "Derecha ▶",
+      "bs_aria_izq": "Sigue por la mitad izquierda",
+      "bs_aria_aqui": "Está justo en la posición del medio",
+      "bs_aria_der": "Sigue por la mitad derecha",
+      "bs_dir_izq": "sigue por la izquierda",
+      "bs_dir_aqui": "está ahí mismo",
+      "bs_dir_der": "sigue por la derecha",
+      "bs_intro": "Quince números ordenados y el objetivo {x}. Cada paso hace una comparación de la binaria y otra de la lineal: ¿cuál llega antes? Mueve el deslizador para cambiar el objetivo.",
+      "bs_intro_ausente": "Quince números ordenados y el objetivo {x}, que no está. Cada paso hace una comparación de la binaria y otra de la lineal: ¿cuál se da cuenta antes?",
+      "bs_bin_menor": "Binaria: en la posición {mid} hay un {v}, menor que {x}: descarta la mitad izquierda.",
+      "bs_bin_mayor": "Binaria: en la posición {mid} hay un {v}, mayor que {x}: descarta la mitad derecha.",
+      "bs_bin_hallado": "Binaria: en la posición {mid} está el {x}. Encontrado en {n} {n|comparación|comparaciones}.",
+      "bs_bin_ausente": "Los límites se cruzan, así que el {x} no está según la binaria ({n} {n|comparación|comparaciones}).",
+      "bs_bin_falla": "Pero sí está, en la posición {pos}: sin orden, descartar una mitad deja fuera el dato.",
+      "bs_quedan": "Quedan {k} {k|posición|posiciones}: como mucho {p} {p|comparación|comparaciones} más.",
+      "bs_lin_mira": "Lineal: mira la posición {i} ({v}).",
+      "bs_lin_hallado": "Lineal: lo encuentra en la posición {i} tras {n} {n|comparación|comparaciones}.",
+      "bs_lin_ausente": "Lineal: ha revisado las {n} posiciones y no está.",
+      "bs_fin": "Resultado: binaria, {b} {b|comparación|comparaciones}; lineal, {l}.",
+      "bs_ya": "Las dos han terminado. Cambia el objetivo o la fila, o pulsa Reiniciar.",
+      "bs_reto_on": "Modo **reto**: antes de cada comparación de la binaria tendrás que decir hacia dónde sigue. El guion no pregunta.",
+      "bs_reto_off": "Modo reto desactivado.",
+      "bs_reto_pregunta": "**Reto:** la binaria mira la posición {mid}, que tiene un {v}. El objetivo es el {x}. ¿Hacia dónde sigue?",
+      "bs_reto_ok": "**¡Eso es!** En la posición {mid} hay un {v} y el objetivo es el {x}: {d}.",
+      "bs_reto_fallo": "**No:** en la posición {mid} hay un {v} y el objetivo es el {x}, así que {d}."
+    }
+  }
+}

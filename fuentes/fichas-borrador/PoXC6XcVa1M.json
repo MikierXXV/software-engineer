@@ -1,0 +1,137 @@
+{
+  "video": {
+    "id": "PoXC6XcVa1M",
+    "titulo": "Implemento el sistema de Agentes de Uncle Bob, te lo muestro",
+    "url": "https://www.youtube.com/watch?v=PoXC6XcVa1M",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "especificacion-con-humano-en-el-bucle",
+      "titulo": "Especificación ampliada con IA y aprobada por una persona",
+      "resumen": "El flujo parte de una especificación breve escrita a mano, que un agente conversa y amplía hasta una versión completa; la persona la revisa y la aprueba antes de que nada se implemente.",
+      "desarrollo": "En lugar de pedir a un modelo que invente la especificación entera, el flujo comienza con un texto sencillo redactado por el desarrollador. Un agente, que en el ejemplo se llama socio de especificación, no la implementa: hace preguntas y debate los puntos abiertos. Por ejemplo, si una fecha debe validarse con un patrón o como fecha real, o si importa la hora exacta o solo el día. Las respuestas van cerrando decisiones hasta tener una versión dura, con muchos más casos y problemas contemplados.\n\nEl proceso no es completamente automático. Hay dos puertas de aprobación humana: una sobre la especificación ampliada y otra sobre su traducción a un formato formal. La persona lee el resultado, puede añadir o quitar escenarios y solo entonces da el visto bueno. Esa responsabilidad se considera del desarrollador de producto, no de la máquina.\n\nEl valor está en que la IA hace el trabajo de detalle, pero las decisiones de qué debe hacer el sistema siguen pasando por una revisión humana. Quien lo comenta también aclara que le parece un método para quien revisa lo que produce la IA, no para dejar el sistema funcionando muchas horas sin mirar.",
+      "puntos_clave": [
+        "Se empieza con una especificación breve escrita a mano",
+        "Un agente pregunta y debate en lugar de implementar de golpe",
+        "Se obtiene una versión ampliada con más casos",
+        "Hay aprobación humana antes de pasar a la siguiente fase",
+        "Encaja con quien revisa el trabajo, no con un flujo desatendido"
+      ],
+      "cita_video": {
+        "inicio": "01:01",
+        "url": "https://www.youtube.com/watch?v=PoXC6XcVa1M&t=61s",
+        "que_cuenta": "Describe cómo se parte de una especificación manual que un agente amplía, con revisión humana, y muestra después el agente conversacional en acción."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una cadena de etapas con dos compuertas de aprobación humana, que muestra cómo crece una especificación de unas pocas líneas a una lista de casos.",
+        "interaccion": "La persona responde preguntas del agente y activa o desactiva las compuertas; ve cómo cambian los casos incluidos."
+      },
+      "relacionados": ["especificaciones-en-gherkin", "tdd-con-agentes", "traspaso-entre-agentes"],
+      "avisos_rigor": ["El flujo se atribuye a Robert C. Martin a partir de una publicación en redes que el vídeo no cita con enlace; la implementación mostrada es una reproducción del autor, no el sistema original."]
+    },
+    {
+      "id": "especificaciones-en-gherkin",
+      "titulo": "Especificaciones ejecutables con Gherkin",
+      "resumen": "Gherkin es un formato para describir requisitos como escenarios de tipo dado, cuando, entonces, con identificadores, de modo que se puedan convertir en pruebas.",
+      "desarrollo": "Un fichero Gherkin define una funcionalidad con su nombre y una breve historia de usuario, y debajo una lista de escenarios. Cada escenario lleva un identificador y se escribe con tres partes: la situación de partida, el suceso que ocurre y el resultado esperado. Por ejemplo: dado un almacén con varias notas, cuando se ejecuta el listado con una fecha, entonces la salida incluye la nota creada justo ese día.\n\nEl interés es doble. Para las personas, es un lenguaje claro y estandarizado de requisitos, que existe junto a otros muchos formatos de especificación. Para los agentes, es una definición formal de la que se pueden derivar pruebas, una por escenario, lo que permite luego comprobar que todo caso descrito tiene su test.\n\nEn el flujo del vídeo, un agente dedicado convierte la especificación aprobada en este formato y marca la tarea como especificada. La persona revisa esos escenarios antes de que alguien implemente nada. En el ejemplo se obtuvieron nueve escenarios para una función de filtrado por fecha, incluyendo el caso límite de que el día indicado se incluya.",
+      "puntos_clave": [
+        "Estructura: funcionalidad, historia de usuario y escenarios con identificador",
+        "Cada escenario tiene situación, suceso y resultado esperado",
+        "Sirve a personas y a agentes como contrato formal",
+        "De cada escenario se puede derivar un test",
+        "Es un formato posible entre varios"
+      ],
+      "cita_video": {
+        "inicio": "02:05",
+        "url": "https://www.youtube.com/watch?v=PoXC6XcVa1M&t=125s",
+        "que_cuenta": "Muestra el formato Gherkin con un ejemplo de funcionalidad y escenarios con identificador, y después un agente que lo genera."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un documento con escenarios a la izquierda y, a la derecha, los tests que se derivan de cada uno unidos por líneas.",
+        "interaccion": "La persona edita la parte de resultado de un escenario y ve qué test correspondiente cambia."
+      },
+      "relacionados": ["especificacion-con-humano-en-el-bucle", "tdd-con-agentes"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "tdd-con-agentes",
+      "titulo": "TDD con agentes: rojo, verde y refactor, uno a uno",
+      "resumen": "Un agente aplica el ciclo clásico de desarrollo guiado por pruebas: primero un test que falla, luego el código mínimo para que pase y después una refactorización, dejando traza de cada ciclo.",
+      "desarrollo": "El desarrollo guiado por pruebas se resume en tres reglas: no escribir código de producción salvo para hacer pasar un test que falla, no escribir más test de los necesarios para fallar y no escribir más código del necesario para que el test pase. Un agente encargado de este flujo parte de los escenarios formales y crea los tests desde ellos, que al principio están en rojo. Luego implementa lo justo para ponerlos en verde y, con todo pasando, mejora la estructura.\n\nEn el ejemplo, el agente trabaja test a test, no los cuarenta a la vez. Eso hace más sencillo revisar qué hace, aunque otras personas prefieren generar todos de golpe. En cada ciclo anota en un fichero qué test creó y si estaba en rojo o en verde, de modo que otros agentes puedan reconstruir el proceso.\n\nUn agente juez revisa después comprobaciones simples, como que cada escenario tenga al menos un test y que se hayan seguido los ciclos de refactorización, para evitar que se declare terminado el trabajo tras unos pocos tests. Todo este flujo con muchos agentes puede consumir muchos tokens, porque reduce el contexto de cada uno pero multiplica las llamadas.",
+      "puntos_clave": [
+        "Las tres reglas limitan el código al estrictamente necesario",
+        "Los tests se derivan de los escenarios formales",
+        "Se trabaja un test cada vez para facilitar la revisión",
+        "Cada ciclo se anota en un fichero con su estado",
+        "Un juez comprueba que cada escenario tenga test",
+        "El conjunto puede costar muchos tokens"
+      ],
+      "cita_video": {
+        "inicio": "07:45",
+        "url": "https://www.youtube.com/watch?v=PoXC6XcVa1M&t=465s",
+        "que_cuenta": "Presenta el agente de TDD con las tres leyes y el juez que comprueba escenarios y ciclos, y lo muestra trabajando test a test."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un semáforo cíclico rojo, verde y refactor, con una lista de escenarios que se van marcando conforme se completan sus ciclos.",
+        "interaccion": "La persona avanza paso a paso el ciclo para un escenario y ve el registro que queda para el juez."
+      },
+      "relacionados": ["especificaciones-en-gherkin", "mutation-testing", "traspaso-entre-agentes"],
+      "avisos_rigor": ["Que trabajar un test cada vez sea mejor que generarlos todos es una preferencia personal del autor, no un resultado demostrado."]
+    },
+    {
+      "id": "mutation-testing",
+      "titulo": "Mutation testing: comprobar que los tests detectan errores",
+      "resumen": "Consiste en introducir cambios pequeños y deliberados en el código y ejecutar los tests; si alguno de esos cambios sobrevive sin que ningún test falle, la batería de pruebas es incompleta.",
+      "desarrollo": "Quien ha escrito tests conoce el truco intuitivo: tras ver todo en verde, se cambia a mano una condición o se borra una línea para ver si algún test se queja. Si ninguno lo hace, esos tests no cubren ese comportamiento. El mutation testing automatiza esto con un programa que aplica mutaciones simples, como convertir un mayor o igual en mayor, un igual en distinto, un y en un o, o un verdadero en falso.\n\nDespués de cada mutación se ejecuta la batería. Si falla, la mutación murió, y eso es lo deseable. Si sigue pasando, la mutación sobrevivió y señala un caso sin cubrir, de modo que habrá que añadir un test que lo detecte. En la demostración quedaron cuatro supervivientes, pero correspondían a código fuera del alcance de la funcionalidad, así que el resultado se consideró bueno.\n\nEn el flujo, un agente ejecuta el script de mutaciones y no arregla nada por sí mismo: redacta un informe y se lo pasa al agente de TDD para que complete los tests. El script del ejemplo está hecho para un proyecto en Python; en otro lenguaje habría que usar herramientas equivalentes.",
+      "puntos_clave": [
+        "Se alteran condiciones y valores de forma deliberada",
+        "Un mutante muerto significa que un test lo detectó",
+        "Un superviviente revela un caso sin test",
+        "Se automatiza lo que muchos hacen a mano",
+        "Los supervivientes fuera del alcance se pueden ignorar"
+      ],
+      "cita_video": {
+        "inicio": "04:09",
+        "url": "https://www.youtube.com/watch?v=PoXC6XcVa1M&t=249s",
+        "que_cuenta": "Explica qué es el mutation testing con ejemplos de mutaciones y muestra después un agente que ejecuta el script y entrega el informe."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un fragmento de código con un operador resaltado que cambia, junto a una fila de tests que se ponen verdes o rojos tras cada mutación.",
+        "interaccion": "La persona elige qué mutación aplicar y ve si algún test falla; si no, añade un test y comprueba que ya detecta el cambio."
+      },
+      "relacionados": ["tdd-con-agentes", "traspaso-entre-agentes"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "traspaso-entre-agentes",
+      "titulo": "Traspaso entre agentes mediante ficheros",
+      "resumen": "Cada agente hace su parte, deja el resultado escrito en un fichero y el siguiente lo lee, lo que mantiene pequeño el contexto de cada uno y conserva la trazabilidad.",
+      "desarrollo": "En el flujo hay un agente padre que define el orden de las etapas y delega en agentes especializados: socio de especificación, autor de Gherkin, TDD, juez y probador de mutaciones. Para que no hereden un contexto enorme, cada uno escribe sus resultados en ficheros de memoria y el siguiente los recoge. A este paso de testigo con un contexto determinado se le llama traspaso o handoff.\n\nEl probador de mutaciones es un ejemplo claro: no corrige tests, entrega un informe al agente de TDD y le indica qué falta. El juez, por su parte, lee la especificación, el fichero de funcionalidad y el registro de ciclos de TDD para decidir si se hizo bien. Los ficheros pueden ser simples documentos de texto o un sistema de memoria externo.\n\nEl resultado es que ningún agente acumula todo el proceso y se aprovechan mejor los tokens, aunque el flujo completo siga siendo costoso. Además queda un registro de lo ocurrido: un fichero de trabajo actual y un historial, que se limpian o cierran al terminar la sesión.",
+      "puntos_clave": [
+        "Un agente padre fija el orden de las etapas",
+        "Cada agente deja su resultado en un fichero",
+        "El siguiente agente lee solo lo que necesita",
+        "Mantener contextos pequeños optimiza tokens",
+        "Los ficheros dejan trazabilidad del proceso"
+      ],
+      "cita_video": {
+        "inicio": "10:24",
+        "url": "https://www.youtube.com/watch?v=PoXC6XcVa1M&t=624s",
+        "que_cuenta": "Introduce el concepto de traspaso con el agente de mutaciones y lo vuelve a mostrar con el juez leyendo los artefactos del implementador."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una cadena de agentes con carpetas entre ellos; cada flecha lleva un fichero de un agente al siguiente.",
+        "interaccion": "La persona elimina el fichero intermedio y ve cómo el agente siguiente se queda sin información que necesitaba."
+      },
+      "relacionados": ["tdd-con-agentes", "mutation-testing", "especificacion-con-humano-en-el-bucle"],
+      "avisos_rigor": []
+    }
+  ]
+}

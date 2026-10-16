@@ -1,0 +1,309 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A list of access patterns, a hash function and three partitions. The key chosen from the queries decides where each order lands. When a new pattern arrives, “all users’ orders for one day”, a query has to visit all three partitions; if the pattern was known beforehand, a date index is designed and it resolves in one.",
+    "resolucion": "In distributed databases the key is designed from the questions that will have to be answered. An access pattern that was not foreseen forces a scan of all partitions or a redesign of the model.",
+    "controles": [
+      {
+        "id": "cuando",
+        "etiqueta": "When the date pattern is known",
+        "opciones": [
+          {
+            "id": "despues",
+            "etiqueta": "After modeling"
+          },
+          {
+            "id": "antes",
+            "etiqueta": "Before modeling",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "patrones",
+                  "lineas": [
+                    "1. orders of one user",
+                    "2. orders for one day"
+                  ]
+                },
+                {
+                  "id": "indice",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "hash",
+                  "a": "indice",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Both accesses are listed from the start: orders of one user and orders for one day.",
+                  "activos": [
+                    "patrones"
+                  ]
+                },
+                {
+                  "texto": "Each access gets its own key: user for the first and a date index for the second.",
+                  "mensajes": [
+                    {
+                      "de": "reg",
+                      "a": "hash",
+                      "etiqueta": "user = Ana"
+                    },
+                    {
+                      "de": "hash",
+                      "a": "indice",
+                      "etiqueta": "date"
+                    }
+                  ],
+                  "activos": [
+                    "indice"
+                  ]
+                },
+                {
+                  "texto": "“Orders of one user” goes to a single partition.",
+                  "mensajes": [
+                    {
+                      "de": "hash",
+                      "a": "p2",
+                      "etiqueta": "query 1"
+                    }
+                  ],
+                  "estados": {
+                    "p2": "ok"
+                  }
+                },
+                {
+                  "texto": "“Orders for one day” queries the date index, which already has them grouped: no need to visit all of them.",
+                  "mensajes": [
+                    {
+                      "de": "indice",
+                      "a": "p1",
+                      "etiqueta": "query 2"
+                    }
+                  ],
+                  "estados": {
+                    "indice": "ok",
+                    "p1": "ok"
+                  }
+                },
+                {
+                  "texto": "Both patterns are resolved because they were foreseen. The cost: storing the data twice and keeping it up to date.",
+                  "activos": [
+                    "indice",
+                    "p2"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "patrones",
+        "tipo": "codigo",
+        "x": 18,
+        "y": 22,
+        "etiqueta": "Accesses",
+        "lineas": [
+          "1. orders of one user"
+        ],
+        "movil": [
+          50,
+          8
+        ]
+      },
+      {
+        "id": "reg",
+        "tipo": "ficha",
+        "x": 10,
+        "y": 80,
+        "etiqueta": "Ana’s order",
+        "movil": [
+          28,
+          22
+        ]
+      },
+      {
+        "id": "hash",
+        "tipo": "circulo",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "hash",
+        "movil": [
+          50,
+          40
+        ]
+      },
+      {
+        "id": "p1",
+        "tipo": "cilindro",
+        "x": 88,
+        "y": 14,
+        "etiqueta": "Partition 1",
+        "movil": [
+          20,
+          66
+        ]
+      },
+      {
+        "id": "p2",
+        "tipo": "cilindro",
+        "x": 88,
+        "y": 50,
+        "etiqueta": "Partition 2",
+        "movil": [
+          50,
+          66
+        ]
+      },
+      {
+        "id": "p3",
+        "tipo": "cilindro",
+        "x": 88,
+        "y": 86,
+        "etiqueta": "Partition 3",
+        "movil": [
+          80,
+          66
+        ]
+      },
+      {
+        "id": "indice",
+        "tipo": "caja",
+        "x": 66,
+        "y": 86,
+        "etiqueta": "Date index",
+        "oculto": true,
+        "rol": "acento",
+        "movil": [
+          50,
+          90
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "reg",
+        "a": "hash"
+      },
+      {
+        "de": "hash",
+        "a": "p1",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "hash",
+        "a": "p2",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "hash",
+        "a": "p3",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "hash",
+        "a": "indice",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "You start from the questions, not the tables: these are the accesses the application needs.",
+        "activos": [
+          "patrones"
+        ]
+      },
+      {
+        "texto": "From there comes the partition key: user. With it, the hash decides which partition each record lands in.",
+        "mensajes": [
+          {
+            "de": "reg",
+            "a": "hash",
+            "etiqueta": "user = Ana"
+          }
+        ],
+        "activos": [
+          "hash"
+        ]
+      },
+      {
+        "texto": "Ana’s orders land together in partition 2.",
+        "mensajes": [
+          {
+            "de": "hash",
+            "a": "p2",
+            "etiqueta": "→ 2"
+          }
+        ],
+        "sub": {
+          "p2": "Ana’s orders"
+        }
+      },
+      {
+        "texto": "First access, “orders for one user”: it goes to a single partition. Fast and cheap.",
+        "mensajes": [
+          {
+            "de": "hash",
+            "a": "p2",
+            "etiqueta": "query 1"
+          }
+        ],
+        "estados": {
+          "p2": "ok"
+        }
+      },
+      {
+        "texto": "A new pattern arrives: “all users’ orders for one day”. A day’s orders are scattered by user.",
+        "activos": [
+          "patrones"
+        ]
+      },
+      {
+        "texto": "There is no way to know where they are: the query has to visit all three partitions.",
+        "mensajes": [
+          {
+            "de": "hash",
+            "a": "p1"
+          },
+          {
+            "de": "hash",
+            "a": "p2"
+          },
+          {
+            "de": "hash",
+            "a": "p3"
+          }
+        ],
+        "estados": {
+          "p1": "error",
+          "p2": "error",
+          "p3": "error"
+        }
+      },
+      {
+        "texto": "Part of the model must be redone for this access. That is why queries are designed before tables.",
+        "activos": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "estados": {
+          "p1": "error",
+          "p2": "error",
+          "p3": "error"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A typical software design problem, on the left, leads to the family of patterns that tackles it and to four specific patterns. Creating objects leads to the creational ones (Factory, Builder, Singleton, Prototype); connecting incompatible pieces, to the structural ones (Adapter, Decorator, Composite, Bridge); and distributing behavior, to the behavioral ones (Strategy, Observer, State, Chain).",
+    "resolucion": "Patterns are grouped by the problem they solve, not by their name: if you know what is hurting, you know which family to look in.",
+    "controles": [
+      {
+        "id": "problema",
+        "etiqueta": "What hurts",
+        "opciones": [
+          {
+            "id": "crear",
+            "etiqueta": "Creating objects",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "problema",
+                  "etiqueta": "Creating objects is hard",
+                  "sub": "too many new, too many cases"
+                },
+                {
+                  "id": "familia",
+                  "etiqueta": "Creational"
+                },
+                {
+                  "id": "p1",
+                  "etiqueta": "Factory"
+                },
+                {
+                  "id": "p2",
+                  "etiqueta": "Builder"
+                },
+                {
+                  "id": "p3",
+                  "etiqueta": "Singleton"
+                },
+                {
+                  "id": "p4",
+                  "etiqueta": "Prototype"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Creating objects gets complicated: too many options or dependencies on concrete classes.",
+                  "activos": [
+                    "problema"
+                  ]
+                },
+                {
+                  "texto": "That is the territory of creational patterns: they separate how something is created from whoever uses it.",
+                  "mensajes": [
+                    {
+                      "de": "problema",
+                      "a": "familia"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Factory chooses which class to create, Builder assembles complex objects piece by piece, Singleton guarantees a single instance and Prototype copies an existing one.",
+                  "muestra": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ],
+                  "activos": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "conectar",
+            "etiqueta": "Connecting pieces",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "problema",
+                  "etiqueta": "Connecting pieces is hard",
+                  "sub": "interfaces that don't fit"
+                },
+                {
+                  "id": "familia",
+                  "etiqueta": "Structural"
+                },
+                {
+                  "id": "p1",
+                  "etiqueta": "Adapter"
+                },
+                {
+                  "id": "p2",
+                  "etiqueta": "Decorator"
+                },
+                {
+                  "id": "p3",
+                  "etiqueta": "Composite"
+                },
+                {
+                  "id": "p4",
+                  "etiqueta": "Bridge"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Some pieces should work together and don't fit, or they grow in combinations.",
+                  "activos": [
+                    "problema"
+                  ]
+                },
+                {
+                  "texto": "That is the territory of structural patterns: they compose classes and objects into larger structures.",
+                  "mensajes": [
+                    {
+                      "de": "problema",
+                      "a": "familia"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Adapter translates one interface into another, Decorator adds layers, Composite treats groups as single pieces and Bridge separates two dimensions.",
+                  "muestra": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ],
+                  "activos": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "repartir",
+            "etiqueta": "Distributing behavior",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "problema",
+                  "etiqueta": "Distributing behavior is hard",
+                  "sub": "huge ifs, tangled notifications"
+                },
+                {
+                  "id": "familia",
+                  "etiqueta": "Behavioral"
+                },
+                {
+                  "id": "p1",
+                  "etiqueta": "Strategy"
+                },
+                {
+                  "id": "p2",
+                  "etiqueta": "Observer"
+                },
+                {
+                  "id": "p3",
+                  "etiqueta": "State"
+                },
+                {
+                  "id": "p4",
+                  "etiqueta": "Chain"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Behavior is mixed up: chains of conditionals or objects that notify each other with no order.",
+                  "activos": [
+                    "problema"
+                  ]
+                },
+                {
+                  "texto": "That is the territory of behavioral patterns: they distribute responsibilities among objects.",
+                  "mensajes": [
+                    {
+                      "de": "problema",
+                      "a": "familia"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Strategy swaps algorithms, Observer notifies whoever is listening, State changes conduct depending on the state and Chain passes the request from link to link.",
+                  "muestra": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ],
+                  "activos": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "problema",
+        "x": 14,
+        "y": 50,
+        "rol": "acento",
+        "etiqueta": "",
+        "movil": [
+          50,
+          8
+        ]
+      },
+      {
+        "id": "familia",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "",
+        "movil": [
+          50,
+          32
+        ]
+      },
+      {
+        "id": "p1",
+        "x": 84,
+        "y": 12,
+        "etiqueta": "",
+        "oculto": true,
+        "movil": [
+          25,
+          58
+        ]
+      },
+      {
+        "id": "p2",
+        "x": 84,
+        "y": 37,
+        "etiqueta": "",
+        "oculto": true,
+        "movil": [
+          75,
+          58
+        ]
+      },
+      {
+        "id": "p3",
+        "x": 84,
+        "y": 63,
+        "etiqueta": "",
+        "oculto": true,
+        "movil": [
+          25,
+          84
+        ]
+      },
+      {
+        "id": "p4",
+        "x": 84,
+        "y": 88,
+        "etiqueta": "",
+        "oculto": true,
+        "movil": [
+          75,
+          84
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "problema",
+        "a": "familia"
+      },
+      {
+        "de": "familia",
+        "a": "p1",
+        "tipo": "linea"
+      },
+      {
+        "de": "familia",
+        "a": "p2",
+        "tipo": "linea"
+      },
+      {
+        "de": "familia",
+        "a": "p3",
+        "tipo": "linea"
+      },
+      {
+        "de": "familia",
+        "a": "p4",
+        "tipo": "linea"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Choose what hurts."
+      }
+    ]
+  }
+}

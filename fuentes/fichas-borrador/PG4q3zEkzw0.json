@@ -1,0 +1,159 @@
+{
+  "video": {
+    "id": "PG4q3zEkzw0",
+    "titulo": "¡SE ACABARON las discusiones de ESTILO en el CÓDIGO!",
+    "url": "https://www.youtube.com/watch?v=PG4q3zEkzw0",
+    "canal": "BettaTech"
+  },
+  "familia": "herramientas",
+  "conceptos": [
+    {
+      "id": "conventional-commits",
+      "titulo": "Conventional Commits y commitlint",
+      "resumen": "Una convención para escribir los mensajes de commit con estructura fija, y una herramienta que comprueba automáticamente que se cumple.",
+      "desarrollo": "El historial de commits sirve para entender cómo ha cambiado un proyecto, pero si cada persona escribe sus mensajes a su manera resulta difícil de leer. Conventional Commits propone una estructura: un tipo (por ejemplo feat o fix), un ámbito opcional entre paréntesis, una descripción breve y, si hace falta, un cuerpo con más detalle.\n\nLa ventaja no es solo humana. Como el formato es predecible, las máquinas pueden leerlo y construir cosas encima: generar de forma automática un registro de cambios o decidir cuál debe ser el siguiente número de versión, según si hubo correcciones, funcionalidades nuevas o cambios incompatibles.\n\nUna convención que depende de la memoria de cada persona acaba incumpliéndose, así que se verifica con commitlint, un linter de mensajes de commit. Analiza el texto y rechaza el que no sigue el estándar, con un paquete de reglas preconfigurado para Conventional Commits. Se puede adaptar a otra convención editando su fichero de configuración.",
+      "puntos_clave": [
+        "Estructura: tipo, ámbito opcional, descripción y cuerpo opcional.",
+        "El formato fijo lo entienden personas y herramientas.",
+        "Permite generar changelogs y versiones automáticamente.",
+        "commitlint valida los mensajes contra la convención.",
+        "La configuración se puede cambiar a otra norma."
+      ],
+      "cita_video": {
+        "inicio": "04:38",
+        "url": "https://www.youtube.com/watch?v=PG4q3zEkzw0&t=278s",
+        "que_cuenta": "Presenta el estándar de mensajes de commit y la herramienta que comprueba que se cumple."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mensaje de commit descompuesto en bloques de colores: tipo, ámbito, descripción y cuerpo.",
+        "interaccion": "El usuario escribe un mensaje y la vista lo valida, marca la parte que falla y muestra qué número de versión se derivaría.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "git-hooks-con-husky"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "git-hooks-con-husky",
+      "titulo": "Ganchos de Git con Husky",
+      "resumen": "Los hooks ejecutan comandos automáticamente en ciertos momentos del flujo de Git, y Husky facilita configurarlos desde el proyecto.",
+      "desarrollo": "Git permite enganchar acciones a eventos: justo antes de confirmar un commit, antes de subir cambios y otros. Son los git hooks. De serie viven en una carpeta oculta del repositorio y no se comparten con el equipo, lo que los hace incómodos de mantener.\n\nHusky resuelve esa parte: permite declarar los hooks dentro del proyecto, por ejemplo en el package.json, de modo que quien clone el repositorio y lo instale los tenga activos. Con él se puede decidir que antes de cada push se ejecuten las pruebas, o que al escribir un mensaje de commit se pase por commitlint.\n\nSi el comando enganchado termina con error, Git cancela la operación. Eso convierte las reglas del equipo en barreras automáticas en vez de acuerdos que dependen de la buena voluntad. Husky es la pieza común que dispara las demás herramientas de calidad.\n\nConviene recordar que los hooks se ejecutan en local y se pueden saltar; por eso se refuerzan en la integración continua del servidor.",
+      "puntos_clave": [
+        "Los hooks lanzan comandos antes o después de acciones de Git.",
+        "Husky los declara en el proyecto para compartirlos con el equipo.",
+        "Un error en el comando cancela el commit o el push.",
+        "Sirve de disparador para tests, linters y validación de mensajes.",
+        "Son saltables en local; se refuerzan en el servidor de CI."
+      ],
+      "cita_video": {
+        "inicio": "07:13",
+        "url": "https://www.youtube.com/watch?v=PG4q3zEkzw0&t=433s",
+        "que_cuenta": "Presenta Husky como la herramienta que ejecuta comprobaciones al pasar por un hook y la configura con commitlint."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un flujo de Git (escribir, commit, push) con compuertas donde se ejecutan los comandos enganchados.",
+        "interaccion": "El usuario hace pasar un cambio por cada compuerta y ve cuál lo detiene y con qué mensaje.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "conventional-commits",
+        "verificacion-antes-del-commit"
+      ],
+      "avisos_rigor": [
+        "Muestra una configuración de Husky mediante package.json; las versiones recientes de Husky organizan los hooks de otra forma (ficheros en una carpeta propia)."
+      ]
+    },
+    {
+      "id": "formateador-prettier",
+      "titulo": "Prettier: formateo automático del código",
+      "resumen": "Prettier reescribe el código con un estilo uniforme, de modo que las discusiones sobre espacios o llaves desaparecen.",
+      "desarrollo": "En un equipo cada persona tiene sus costumbres: dónde va la llave, cuántos espacios, cuándo partir una línea. Mezcladas, esas diferencias hacen el código más difícil de leer y generan discusiones y cambios ruidosos en las revisiones.\n\nPrettier es un formateador con criterio propio. Analiza el código, lo interpreta y lo vuelve a escribir según unas reglas fijas: parte las líneas que superan cierto ancho, ajusta sangrías y añade o quita signos de puntuación. El resultado es el mismo sin importar cómo lo escribiera cada persona.\n\nSe configura con un pequeño fichero de opciones, que puede dejarse vacío para usar los valores por defecto. Lo importante es automatizarlo, por ejemplo ejecutándolo en un hook previo al commit, para que nadie tenga que acordarse. Prettier solo se ocupa de la estética: no detecta fallos de lógica, para eso están los linters.",
+      "puntos_clave": [
+        "Unifica el estilo sin discusión entre personas.",
+        "Reescribe el código a partir de su análisis, no con reglas sueltas.",
+        "Ajusta sangrías, saltos de línea y puntuación.",
+        "Se configura con poco o ningún fichero de opciones.",
+        "No detecta errores funcionales."
+      ],
+      "cita_video": {
+        "inicio": "11:22",
+        "url": "https://www.youtube.com/watch?v=PG4q3zEkzw0&t=682s",
+        "que_cuenta": "Muestra el efecto de Prettier en un editor online y propone ejecutarlo antes de cada commit."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos paneles de código: a la izquierda uno desordenado y a la derecha el mismo ya formateado.",
+        "interaccion": "El usuario cambia el ancho máximo de línea o el uso de punto y coma y ve cómo se recoloca el código.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "linter-eslint",
+        "verificacion-antes-del-commit"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "linter-eslint",
+      "titulo": "ESLint: análisis estático de errores",
+      "resumen": "Un linter revisa el código sin ejecutarlo para encontrar errores y malas prácticas, como variables sin usar o tipos any.",
+      "desarrollo": "A diferencia de un formateador, ESLint se ocupa de lo funcional. Lee el código y aplica un conjunto de reglas para detectar problemas: una variable asignada pero nunca utilizada, un tipo any que desactiva la comprobación de TypeScript, un uso sospechoso de una función. Eso ocurre sin ejecutar el programa.\n\nSe inicializa con un asistente que crea un fichero de configuración. Allí se elige qué conjunto de reglas aplicar y se amplía con otros, como el que desactiva las reglas que chocan con las de Prettier, de forma que ambos convivan sin pelearse sobre el formato.\n\nMuchos fallos se pueden corregir solos con la opción de arreglo automático; el resto se muestran como avisos o errores. Si el linter se conecta a un hook, un error impide que el código defectuoso llegue al repositorio.\n\nLa regla práctica: Prettier para la estética, ESLint para la corrección y la calidad.",
+      "puntos_clave": [
+        "Analiza el código sin ejecutarlo.",
+        "Detecta variables sin usar, usos de any y otras malas prácticas.",
+        "Se configura con conjuntos de reglas ampliables.",
+        "Debe coordinarse con Prettier para evitar conflictos.",
+        "Puede corregir automáticamente parte de los problemas."
+      ],
+      "cita_video": {
+        "inicio": "12:26",
+        "url": "https://www.youtube.com/watch?v=PG4q3zEkzw0&t=746s",
+        "que_cuenta": "Distingue ESLint de Prettier, lo instala y muestra el aviso de una variable que nunca se usa."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un fragmento de código con subrayados en las líneas que incumplen reglas y un panel con el listado de avisos.",
+        "interaccion": "El usuario activa o desactiva reglas y aplica el arreglo automático; ve qué avisos desaparecen.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "formateador-prettier",
+        "verificacion-antes-del-commit"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "verificacion-antes-del-commit",
+      "titulo": "Calidad automática antes del commit",
+      "resumen": "Combinar hooks, formateador y linter para que el código que no cumple el estándar no pueda ni confirmarse.",
+      "desarrollo": "La idea de fondo es mover la comprobación al momento más barato: antes de que el código entre en el historial. Se configura un hook previo al commit que ejecuta Prettier para reformatear y ESLint con autocorrección sobre la carpeta de código fuente propio, y no sobre las dependencias, que no se controlan.\n\nSi ESLint encuentra un problema que no puede arreglar solo, por ejemplo una variable sin usar, el commit se rechaza y hay que corregirlo antes de reintentar. Si todo está bien, el hook deja el código formateado y el commit se completa, incluso con retoques automáticos como los puntos y coma que faltaban.\n\nJunto a la validación del mensaje con commitlint, esto crea un filtro de dos pasos: el mensaje cumple la convención y el código cumple el estilo y las reglas. Se pueden añadir más comprobaciones, como las pruebas antes de un push.\n\nEl siguiente paso es repetir las mismas verificaciones en el servidor de integración continua, porque un hook local se puede omitir.",
+      "puntos_clave": [
+        "Comprobar antes del commit es más barato que hacerlo en revisión.",
+        "El hook ejecuta Prettier y ESLint sobre el código propio.",
+        "Un error del linter impide completar el commit.",
+        "Se combina con commitlint para validar el mensaje.",
+        "Conviene replicarlo en la integración continua."
+      ],
+      "cita_video": {
+        "inicio": "15:40",
+        "url": "https://www.youtube.com/watch?v=PG4q3zEkzw0&t=940s",
+        "que_cuenta": "Configura el hook previo al commit con Prettier y ESLint y muestra un commit rechazado y otro aceptado."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un embudo con los pasos de un commit: formateo, linter y mensaje, y el resultado aceptado o rechazado.",
+        "interaccion": "El usuario introduce código con errores o un mensaje mal formado y ve en qué paso se detiene el commit.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "git-hooks-con-husky",
+        "formateador-prettier",
+        "linter-eslint",
+        "conventional-commits"
+      ],
+      "avisos_rigor": []
+    }
+  ]
+}

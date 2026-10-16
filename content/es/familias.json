@@ -1,0 +1,15 @@
+{
+  "$comment": "Las diez familias de la Tabla. Cada una declara dos acentos (claro y oscuro) con el tono de diseno/experiencia.md §8; scripts/check-contraste.mjs exige AA a los dos. El color orienta, no identifica: la familia siempre se nombra.",
+  "familias": [
+    { "id": "ia-agentes", "nombre": "IA y agentes", "orden": 1, "descripcion": "Cómo funcionan los modelos de lenguaje y cómo se construyen sistemas con ellos: contexto, recuperación, agentes y sus riesgos.", "color_acento": { "claro": "#A232C9", "oscuro": "#BA62D8" } },
+    { "id": "fundamentos-cs", "nombre": "Fundamentos de CS", "orden": 2, "descripcion": "Estructuras de datos, algoritmos, complejidad y paradigmas: lo que no cambia con cada lenguaje ni cada moda.", "color_acento": { "claro": "#2366C5", "oscuro": "#4987DF" } },
+    { "id": "diseno-software", "nombre": "Diseño de software y patrones", "orden": 3, "descripcion": "Patrones de diseño, principios y refactorización: soluciones probadas a problemas que se repiten al estructurar código.", "color_acento": { "claro": "#1E7651", "oscuro": "#54D49F" } },
+    { "id": "arquitectura", "nombre": "Arquitectura y sistemas", "orden": 4, "descripcion": "Cómo se reparte un sistema para que crezca y aguante fallos: escalado, cachés, colas, microservicios y diseño de sistemas.", "color_acento": { "claro": "#C52A51", "oscuro": "#DC5B7B" } },
+    { "id": "backend", "nombre": "Backend y APIs", "orden": 5, "descripcion": "El lado del servidor: APIs, autenticación, tiempo real y los errores sutiles de la concurrencia.", "color_acento": { "claro": "#167280", "oscuro": "#49CBDF" } },
+    { "id": "frontend", "nombre": "Frontend y web", "orden": 6, "descripcion": "Lo que ocurre entre escribir una dirección y ver una página: el DOM, el bucle de eventos y las formas de renderizar.", "color_acento": { "claro": "#77690D", "oscuro": "#EAD33E" } },
+    { "id": "bases-de-datos", "nombre": "Bases de datos", "orden": 7, "descripcion": "Cómo se guardan y consultan los datos: tipos de bases, normalización, índices, transacciones y reparto entre máquinas.", "color_acento": { "claro": "#417426", "oscuro": "#82C95E" } },
+    { "id": "cloud-devops", "nombre": "Cloud y DevOps", "orden": 8, "descripcion": "Llevar el software a producción y mantenerlo: nube, contenedores, infraestructura como código, despliegue continuo y observabilidad.", "color_acento": { "claro": "#5C5CD6", "oscuro": "#7C7CDE" } },
+    { "id": "herramientas", "nombre": "Herramientas", "orden": 9, "descripcion": "Las herramientas de uso diario del desarrollador: control de versiones, terminal y calidad automática del código.", "color_acento": { "claro": "#B23498", "oscuro": "#CF5BB8" } },
+    { "id": "proceso", "nombre": "Proceso", "orden": 10, "descripcion": "Cómo se organiza el trabajo y se garantiza la calidad: metodologías, pruebas, cobertura y estimación.", "color_acento": { "claro": "#5A7014", "oscuro": "#B9DF49" } }
+  ]
+}

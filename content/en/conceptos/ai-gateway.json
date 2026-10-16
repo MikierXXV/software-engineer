@@ -1,0 +1,144 @@
+{
+  "id": "ai-gateway",
+  "familia_id": "ia-agentes",
+  "orden": 12,
+  "simbolo": "GW",
+  "titulo": "AI gateway: routing models, costs and fallback",
+  "sinonimos": [
+    "AI gateway",
+    "gateway de IA",
+    "LiteLLM",
+    "OpenRouter",
+    "fallback",
+    "fallback model",
+    "modelo de respaldo",
+    "model provider",
+    "proveedor de modelos",
+    "time to first token",
+    "model routing",
+    "enrutado de modelos"
+  ],
+  "resumen": "An AI gateway is the single door between the application and the model providers: it decides which model each request goes to based on cost and complexity, measures spending, applies limits and switches to a fallback model if one fails. It relies on its own interface that hides the differences between providers.",
+  "idea": "An AI gateway is the single door between your app and the models: it routes each request, tracks spend and switches to a fallback model if the primary fails.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "A universal plug",
+        "texto": "Your code talks to **one interface** and each provider is an adapter plugged in behind it, like the travel adapter that lets the same device work in any country.",
+        "icono": "puente"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "A call can fail or cost a lot",
+      "texto": "Calling a model is calling an API: it can fail, return something unexpected or cost more than planned, and prices and models change every few months."
+    },
+    {
+      "titulo": "One central point governs calls",
+      "texto": "Instead of scattering each provider's code through the app, every request goes through the same place."
+    },
+    {
+      "titulo": "It routes by task",
+      "texto": "Summarizing four paragraphs doesn't need the most powerful, expensive model; complex reasoning does. Budgets are set here too, and spend is attributed to whoever generates it."
+    },
+    {
+      "titulo": "Own interface, one adapter per provider",
+      "texto": "The code uses generic message, response and tool types; each provider lives in one module that translates outward and inward."
+    },
+    {
+      "titulo": "Primary down? The fallback steps in",
+      "texto": "If it goes down, runs out of quota or fails, the system moves to the secondary and the conversation goes on."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Own interface and a fallback model",
+    "lenguaje": "ts",
+    "intro": "Two providers behind the same interface. The calling code doesn't know which one answers, so adding a fallback costs no rewrite.",
+    "variantes": [
+      {
+        "etiqueta": "One adapter",
+        "codigo": "type Message = { role: \"user\" | \"assistant\"; text: string }\ntype Reply = { text: string; model: string }\n\n// Our own interface: the rest of the code only knows this.\ninterface ModelProvider {\n  name: string\n  reply(messages: Message[]): Promise<Reply>\n}\n\n// One adapter per provider: here, and only here, its SDK would be imported.\nconst cloud: ModelProvider = {\n  name: \"cloud\",\n  async reply(messages) {\n    return { text: \"Messages received: \" + messages.length, model: \"cloud\" }\n  },\n}\n\nasync function call(messages: Message[], provider: ModelProvider): Promise<Reply> {\n  return provider.reply(messages)        // it doesn't matter who is behind it\n}\n\ncall([{ role: \"user\", text: \"Summarize this text\" }], cloud).then((r) => console.log(r.model, r.text))",
+        "nota": "The rest of the app depends on `ModelProvider`, not on any SDK."
+      },
+      {
+        "etiqueta": "With fallback",
+        "codigo": "type Message = { role: \"user\" | \"assistant\"; text: string }\ntype Reply = { text: string; model: string }\n\n// Our own interface: the rest of the code only knows this.\ninterface ModelProvider {\n  name: string\n  reply(messages: Message[]): Promise<Reply>\n}\n\n// One adapter per provider: here, and only here, its SDK would be imported.\nconst cloud: ModelProvider = {\n  name: \"cloud\",\n  async reply() {\n    throw new Error(\"quota exhausted\")\n  },\n}\n\n// Another adapter with the same shape: a local model.\nconst local: ModelProvider = {\n  name: \"local\",\n  async reply(messages) {\n    return { text: \"Messages received: \" + messages.length, model: \"local\" }\n  },\n}\n\nasync function call(\n  messages: Message[],\n  primary: ModelProvider,\n  fallback: ModelProvider,\n): Promise<Reply> {\n  try {\n    return await primary.reply(messages)\n  } catch {\n    return await fallback.reply(messages)  // the primary fails: the conversation goes on with the fallback\n  }\n}\n\ncall([{ role: \"user\", text: \"Summarize this text\" }], cloud, local).then((r) => console.log(r.model, r.text))",
+        "nota": "If `cloud` fails, `local` answers and the caller never notices."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: a mini-example from this site, not from the video; the source describes the interface and the adapter, not this code."
+  },
+  "error_tipico": {
+    "titulo": "Importing the SDK everywhere",
+    "texto": "If a provider's SDK is used all over the app, switching models means rewriting. It must live in **a single adapter module**: the only place where it is imported."
+  },
+  "cuando": {
+    "si": [
+      "Your product calls models and a **provider outage** can't stop it.",
+      "You want **budgets** per team or per model and to know who generates the spend.",
+      "You want to fix which models may be used for which actions, as one more business rule."
+    ],
+    "no": [
+      "A weaker fallback model may give **different results**.",
+      "**Prices** and the model lineup change very fast: a cost figure can go stale."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Ready-made solutions",
+      "texto": "LiteLLM or OpenRouter offer a unified interface for many models, without building the gateway from scratch."
+    },
+    {
+      "titulo": "What any external dependency needs",
+      "texto": "Retries, error handling and monitoring. A useful metric is time to first token: how long the user waits from asking until the first answer appears."
+    },
+    {
+      "titulo": "Local and simulated models",
+      "texto": "Adding a local model is another adapter with the same shape, and a simulated one lets you run tests with no cost or network."
+    }
+  ],
+  "puntos_clave": [
+    "Centralizes model calls and routes by the task's cost and complexity",
+    "Allows budgets and spending attribution per team or model",
+    "Completed with retries, error handling and monitoring; time to first token measures perceived wait",
+    "Its own interface with one adapter per provider avoids dependence on an SDK",
+    "A fallback model keeps a single provider from being a point of failure"
+  ],
+  "matices": [
+    "Which models can be used from each tool depends on the provider's terms at that moment and may have changed."
+  ],
+  "video": {
+    "id": "kIbr5lN-2F8",
+    "titulo": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos",
+    "inicio": "06:13",
+    "segundos": 373,
+    "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8&t=373s",
+    "que_cuenta": "Explains why monitoring is needed, and a gateway that picks a model by cost, and mentions existing tools."
+  },
+  "tambien_en": [
+    {
+      "id": "2B9QTg_-nyc",
+      "titulo": "Construyo mi propio arnés de IA… y te enseño como hacer el tuyo"
+    },
+    {
+      "id": "PYHSDl3Ru54",
+      "titulo": "Construí agentes de IA con mi API en OpenClaw (Aquí está cómo)"
+    }
+  ],
+  "relacionados": [
+    "llm-y-tokens",
+    "harness-engineering",
+    "rag",
+    "escalado-horizontal-y-balanceo",
+    "circuit-breaker-y-fallos-en-cascada"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A funnel with requests of varying difficulty entering on one side and exiting toward cheap or expensive models, with a spending counter. A central socket with the interface and several interchangeable connectors (cloud, local, simulated), and a main model with a failure switch that activates the fallback.",
+    "interaccion": "The user fires easy and hard requests, adjusts the routing rule and the budget, takes down the main model and sees how the fallback steps in and how spending changes."
+  }
+}

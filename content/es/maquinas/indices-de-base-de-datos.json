@@ -1,0 +1,294 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Una tabla de seis filas y una consulta que busca una fila concreta. Sin índice hay que leer las filas una a una hasta encontrarla. Con un índice, un pequeño árbol ordenado lleva directamente a la fila tras pocas comparaciones. Al insertar una fila nueva, el índice también hay que actualizarlo.",
+    "resolucion": "Un índice cambia leer toda la tabla por seguir un camino corto en un árbol ordenado. Lo paga cada escritura: hay que mantenerlo al día.",
+    "controles": [
+      {
+        "id": "indice",
+        "etiqueta": "Búsqueda",
+        "opciones": [
+          {
+            "id": "sin",
+            "etiqueta": "Sin índice"
+          },
+          {
+            "id": "con",
+            "etiqueta": "Con índice",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "raiz",
+                  "oculto": false
+                },
+                {
+                  "id": "hoja",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "consulta",
+                  "a": "raiz",
+                  "oculto": false
+                },
+                {
+                  "de": "raiz",
+                  "a": "hoja",
+                  "oculto": false
+                },
+                {
+                  "de": "hoja",
+                  "a": "tabla",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "La consulta busca id = 5. Esta vez existe un índice ordenado sobre el id.",
+                  "activos": [
+                    "consulta"
+                  ]
+                },
+                {
+                  "texto": "Se entra por la raíz del árbol: 5 es mayor que 3, así que se descarta la mitad izquierda.",
+                  "mensajes": [
+                    {
+                      "de": "consulta",
+                      "a": "raiz"
+                    }
+                  ],
+                  "sub": {
+                    "lecturas": "1 nodo"
+                  }
+                },
+                {
+                  "texto": "En el siguiente nodo, 5 está entre 4 y 6: la hoja apunta a la fila exacta.",
+                  "mensajes": [
+                    {
+                      "de": "raiz",
+                      "a": "hoja",
+                      "etiqueta": "≥ 4"
+                    }
+                  ],
+                  "sub": {
+                    "lecturas": "2 nodos"
+                  }
+                },
+                {
+                  "texto": "Se lee solo la fila 5. Dos nodos y una fila, en vez de cinco filas.",
+                  "mensajes": [
+                    {
+                      "de": "hoja",
+                      "a": "tabla",
+                      "etiqueta": "fila 5"
+                    }
+                  ],
+                  "resalta": {
+                    "tabla": [
+                      4
+                    ]
+                  },
+                  "sub": {
+                    "lecturas": "2 nodos + 1 fila"
+                  },
+                  "estados": {
+                    "lecturas": "ok"
+                  }
+                },
+                {
+                  "texto": "Con un millón de filas un árbol binario como este tendría unos 20 niveles; un índice real (un B-tree) guarda muchas claves por nodo y se queda en 3 o 4. Pero cada inserción debe actualizar también el índice.",
+                  "activos": [
+                    "raiz",
+                    "hoja"
+                  ],
+                  "sub": {
+                    "lecturas": "escrituras más lentas"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "consulta",
+        "movil": [
+          25,
+          7
+        ],
+        "x": 12,
+        "y": 18,
+        "etiqueta": "Consulta",
+        "sub": "id = 5",
+        "rol": "acento"
+      },
+      {
+        "id": "raiz",
+        "movil": [
+          25,
+          26
+        ],
+        "x": 12,
+        "y": 60,
+        "etiqueta": "Árbol",
+        "sub": "raíz: 3",
+        "oculto": true
+      },
+      {
+        "id": "hoja",
+        "movil": [
+          75,
+          26
+        ],
+        "x": 12,
+        "y": 90,
+        "etiqueta": "Hoja",
+        "sub": "4 · 5 · 6",
+        "oculto": true
+      },
+      {
+        "id": "tabla",
+        "tipo": "tabla",
+        "x": 68,
+        "y": 50,
+        "etiqueta": "Tabla clientes",
+        "columnas": [
+          "id",
+          "nombre"
+        ],
+        "filas": [
+          [
+            "1",
+            "Ana"
+          ],
+          [
+            "2",
+            "Bea"
+          ],
+          [
+            "3",
+            "Carlos"
+          ],
+          [
+            "4",
+            "Diana"
+          ],
+          [
+            "5",
+            "Elena"
+          ],
+          [
+            "6",
+            "Fran"
+          ]
+        ],
+        "movil": [
+          50,
+          70
+        ]
+      },
+      {
+        "id": "lecturas",
+        "tipo": "texto",
+        "x": 38,
+        "y": 50,
+        "etiqueta": "Lecturas",
+        "sub": "0 filas",
+        "movil": [
+          75,
+          7
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "consulta",
+        "a": "tabla"
+      },
+      {
+        "de": "consulta",
+        "a": "raiz",
+        "oculto": true
+      },
+      {
+        "de": "raiz",
+        "a": "hoja",
+        "oculto": true
+      },
+      {
+        "de": "hoja",
+        "a": "tabla",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "La consulta busca id = 5. Sin índice, la base no sabe dónde está: empieza por el principio.",
+        "activos": [
+          "consulta"
+        ]
+      },
+      {
+        "texto": "Lee la fila 1, 2 y 3 y las descarta una a una.",
+        "mensajes": [
+          {
+            "de": "consulta",
+            "a": "tabla"
+          }
+        ],
+        "resalta": {
+          "tabla": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "sub": {
+          "lecturas": "3 filas"
+        }
+      },
+      {
+        "texto": "Sigue con la 4. Cada fila leída es una lectura de disco.",
+        "resalta": {
+          "tabla": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        "sub": {
+          "lecturas": "4 filas"
+        }
+      },
+      {
+        "texto": "Por fin, la fila 5. Ha leído cinco filas para encontrar una.",
+        "resalta": {
+          "tabla": [
+            4
+          ]
+        },
+        "sub": {
+          "lecturas": "5 filas"
+        },
+        "estados": {
+          "lecturas": "error"
+        }
+      },
+      {
+        "texto": "Con un millón de filas serían, de media, medio millón de lecturas. Prueba la opción con índice.",
+        "activos": [
+          "lecturas"
+        ],
+        "estados": {
+          "lecturas": "error"
+        }
+      }
+    ]
+  }
+}

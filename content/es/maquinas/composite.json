@@ -1,0 +1,94 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Un árbol de entidades de un juego: un jefe con un escuadrón de esbirros y un arma, y un subgrupo con dos arqueros. Una orden, mover o dibujar, entra por la raíz y se reparte a cada pieza, sea una hoja o un compuesto que a su vez reparte a sus hijos. Añadir una pieza nueva no cambia el código que da la orden.",
+    "resolucion": "Composite trata igual a una pieza simple y a un grupo de piezas: quien da la orden no distingue y no necesita recorrer el árbol, porque cada compuesto la reparte entre sus hijos.",
+    "controles": [
+      {
+        "id": "orden",
+        "etiqueta": "Orden",
+        "opciones": [
+          {"id":"mover","etiqueta":"mover()"},
+          {
+            "id": "dibujar",
+            "etiqueta": "dibujar()",
+            "parche": {
+              "pasos": [
+                {"texto":"El escuadrón tiene hojas (esbirros, arma) y un compuesto (subgrupo).","activos":["jefe","sub"]},
+                {
+                  "texto": "El motor pide dibujar() al jefe: no sabe qué hay dentro.",
+                  "mensajes": [{"de":"motor","a":"jefe","etiqueta":"dibujar()"}]
+                },
+                {
+                  "texto": "El jefe se dibuja y reenvía la orden a cada hijo.",
+                  "mensajes": [
+                    {"de":"jefe","a":"e1","etiqueta":"dibujar()"},
+                    {"de":"jefe","a":"arma","etiqueta":"dibujar()"},
+                    {"de":"jefe","a":"sub","etiqueta":"dibujar()"}
+                  ]
+                },
+                {
+                  "texto": "El subgrupo, que es otro compuesto, la reenvía a los suyos.",
+                  "mensajes": [{"de":"sub","a":"a1","etiqueta":"dibujar()"},{"de":"sub","a":"a2","etiqueta":"dibujar()"}]
+                },
+                {
+                  "texto": "Toda la escena queda dibujada con una sola llamada desde fuera.",
+                  "activos": ["jefe","e1","arma","sub","a1","a2"]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {"id":"motor","x":8,"y":50,"etiqueta":"Motor","sub":"da la orden","rol":"acento","movil":[50,6]},
+      {"id":"jefe","x":32,"y":50,"etiqueta":"Jefe","sub":"compuesto","movil":[50,26]},
+      {"id":"e1","x":62,"y":16,"etiqueta":"Esbirro","sub":"hoja","movil":[17,48]},
+      {"id":"arma","x":62,"y":40,"etiqueta":"Arma","sub":"hoja","movil":[50,48]},
+      {"id":"sub","x":62,"y":66,"etiqueta":"Subgrupo","sub":"compuesto","movil":[83,48]},
+      {"id":"a1","x":90,"y":56,"etiqueta":"Arquero 1","sub":"hoja","movil":[60,76]},
+      {"id":"a2","x":90,"y":80,"etiqueta":"Arquero 2","sub":"hoja","movil":[87,76]},
+      {"id":"nuevo","x":90,"y":22,"etiqueta":"Escudo","sub":"pieza nueva","oculto":true,"movil":[17,76]}
+    ],
+    "enlaces": [
+      {"de":"motor","a":"jefe"},
+      {"de":"jefe","a":"e1"},
+      {"de":"jefe","a":"arma"},
+      {"de":"jefe","a":"sub"},
+      {"de":"sub","a":"a1"},
+      {"de":"sub","a":"a2"},
+      {"de":"jefe","a":"nuevo","oculto":true}
+    ],
+    "pasos": [
+      {"texto":"El jefe es un compuesto: tiene hojas (esbirro, arma) y otro compuesto (subgrupo).","activos":["jefe","sub"]},
+      {
+        "texto": "El motor pide mover() al jefe. No sabe qué hay dentro ni cuántas piezas son.",
+        "mensajes": [{"de":"motor","a":"jefe","etiqueta":"mover()"}]
+      },
+      {
+        "texto": "El jefe se mueve y reenvía la orden a cada hijo, sea hoja o compuesto.",
+        "mensajes": [
+          {"de":"jefe","a":"e1","etiqueta":"mover()"},
+          {"de":"jefe","a":"arma","etiqueta":"mover()"},
+          {"de":"jefe","a":"sub","etiqueta":"mover()"}
+        ]
+      },
+      {
+        "texto": "El subgrupo, otro compuesto, reparte la misma orden entre sus arqueros.",
+        "mensajes": [{"de":"sub","a":"a1","etiqueta":"mover()"},{"de":"sub","a":"a2","etiqueta":"mover()"}]
+      },
+      {
+        "texto": "Se añade un escudo al jefe: el motor sigue dando la misma orden y no cambia nada.",
+        "muestra": ["nuevo","jefe>nuevo"],
+        "activos": ["nuevo"]
+      },
+      {
+        "texto": "La siguiente orden ya alcanza al escudo, sin tocar el código de quien la da.",
+        "mensajes": [{"de":"motor","a":"jefe","etiqueta":"mover()"},{"de":"jefe","a":"nuevo","etiqueta":"mover()"}]
+      }
+    ],
+    "proporcion": [2.3333333333333335,0.62]
+  }
+}

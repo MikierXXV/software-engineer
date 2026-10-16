@@ -1,0 +1,141 @@
+{
+  "video": {
+    "id": "FhQfG-Q4wL4",
+    "titulo": "Yo no entendía AWS hasta ver esto",
+    "url": "https://www.youtube.com/watch?v=FhQfG-Q4wL4",
+    "canal": "BettaTech"
+  },
+  "familia": "cloud-devops",
+  "conceptos": [
+    {
+      "id": "concepto-de-nube",
+      "titulo": "Qué es la nube y cómo ordenar los servicios de AWS",
+      "resumen": "La nube es infraestructura alquilable bajo demanda y de forma automatizada; para no perderse en AWS conviene agrupar sus servicios en cómputo, almacenamiento y comunicación.",
+      "desarrollo": "Alquilar un servidor en una web y subir allí una aplicación no basta para hablar de nube. La característica central es poder pedir y liberar recursos (servidores, bases de datos, colas) bajo demanda y de forma automática, pagando por lo que se usa.\n\nEl catálogo de AWS impresiona por su cantidad de servicios con siglas poco amigables. El error habitual al empezar es intentar memorizar cada uno. Resulta más útil mirar la arquitectura y clasificarlos por la necesidad que cubren: dónde se ejecuta el código (cómputo), dónde se guardan datos y ficheros (almacenamiento) y cómo se hablan las piezas entre sí (comunicación).\n\nCon ese mapa, cada servicio nuevo se coloca en un grupo y se compara con sus vecinos. Los nombres también se desmitifican: SQS es Simple Queue Service y S3, Simple Storage Service. Un mismo producto puede combinar piezas de distintos grupos, y esas piezas son las que aparecen en la mayoría de infraestructuras.",
+      "puntos_clave": [
+        "Nube = recursos alquilables bajo demanda y automatizados.",
+        "No hay que aprender todos los servicios de golpe.",
+        "Tres grupos: cómputo, datos y comunicación.",
+        "Aprender la arquitectura es mejor que memorizar nombres.",
+        "Muchas siglas se entienden al conocer su significado."
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=FhQfG-Q4wL4&t=62s",
+        "que_cuenta": "Define qué requisitos hacen que algo sea nube y propone agrupar los servicios de AWS en tres categorías."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mapa con tres zonas (cómputo, datos, comunicación) donde se colocan los servicios como piezas.",
+        "interaccion": "El usuario arrastra servicios hacia su zona y recibe una explicación de para qué sirve cada uno.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["espectro-de-computo-aws", "almacenamiento-en-aws", "mensajeria-en-aws"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "espectro-de-computo-aws",
+      "titulo": "EC2, ECS y Lambda: control frente a responsabilidad",
+      "resumen": "Los tres modos de ejecutar código en AWS forman un espectro: cuanto más control se tiene, más responsabilidad se asume, y al revés.",
+      "desarrollo": "En EC2 se alquila una máquina virtual con su sistema operativo. Se entra por SSH, se instala lo necesario y se ejecuta el código. Hay control total, pero también responsabilidad total: si el firewall está mal configurado y hackean el servidor, el fallo es del cliente.\n\nECS es un orquestador de contenedores. Se entrega una imagen de Docker y se pide, por ejemplo, siete réplicas; no se gestiona el sistema operativo. Con Fargate, AWS se ocupa de dónde y cómo se ejecuta, y el dimensionamiento se razona en CPU y memoria del contenedor, no en tamaño de máquina.\n\nLambda va un paso más lejos, con funciones que AWS ejecuta cuando ocurre un evento, como una llamada a una API, sin que se sepa dónde. Es el modelo serverless: mínimo control y mínima responsabilidad de infraestructura.\n\nNo es una elección única. Con API Gateway, un mismo dominio puede dirigir un endpoint a una Lambda, otro a un contenedor y otro a una instancia de EC2, de modo que cada parte use la herramienta adecuada.",
+      "puntos_clave": [
+        "EC2: servidor propio, control y responsabilidad totales.",
+        "ECS/Fargate: se entrega un contenedor y AWS lo ejecuta.",
+        "Lambda: funciones sin servidor, mínima gestión.",
+        "A más control, más responsabilidad.",
+        "API Gateway permite mezclar los tres bajo una misma API."
+      ],
+      "cita_video": {
+        "inicio": "06:45",
+        "url": "https://www.youtube.com/watch?v=FhQfG-Q4wL4&t=405s",
+        "que_cuenta": "Compara EC2, ECS y Lambda como grados de delegación de responsabilidad y cómo combinarlos con API Gateway."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una regla horizontal de «control» a «delegación» con EC2, ECS y Lambda colocados, y las capas que gestiona cada parte a cada lado.",
+        "interaccion": "El usuario desliza un cursor por el espectro y ve qué capas pasan de ser suyas a ser de AWS, incluida la de seguridad.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["concepto-de-nube", "mensajeria-en-aws"],
+      "avisos_rigor": ["El reparto de responsabilidades se simplifica; en AWS sigue habiendo un modelo de responsabilidad compartida también en ECS y Lambda (por ejemplo, el código y los permisos son del cliente)."]
+    },
+    {
+      "id": "almacenamiento-en-aws",
+      "titulo": "RDS, DynamoDB y S3: elegir dónde guardar cada dato",
+      "resumen": "Un mismo producto puede usar una base relacional, una de clave-valor y un almacén de ficheros según lo que cada dato necesite.",
+      "desarrollo": "RDS despliega bases relacionales conocidas, como PostgreSQL o MySQL, dentro de AWS. Es el punto de partida habitual y exige decidir el tamaño del servidor.\n\nDynamoDB es una base NoSQL gestionada por completo por AWS. A cambio de delegar la operación, hay que diseñar los datos según su modelo de acceso. Bien diseñada, responde en pocos milisegundos, lo que la hace adecuada para casos como comprobar sesiones de usuario, que generan una avalancha de lecturas que no conviene cargar sobre la base principal.\n\nS3 es un almacén de objetos prácticamente ilimitado para ficheros como PDF, CSV o vídeos. Se organiza en buckets y se pueden simular carpetas, por ejemplo una por usuario.\n\nPara quien empieza, el consejo es dominar RDS y S3 y dejar DynamoDB para después, cuando se entienda su cambio de mentalidad. Lo importante es que mezclar almacenes distintos en un mismo sistema es una práctica normal y no un defecto.",
+      "puntos_clave": [
+        "RDS: bases relacionales gestionadas, como PostgreSQL o MySQL.",
+        "DynamoDB: NoSQL gestionada y rápida, exige diseñar según el acceso.",
+        "S3: almacenamiento de objetos organizado en buckets.",
+        "Se pueden combinar varios almacenes en un mismo producto.",
+        "Para empezar, RDS y S3 antes que DynamoDB."
+      ],
+      "cita_video": {
+        "inicio": "11:25",
+        "url": "https://www.youtube.com/watch?v=FhQfG-Q4wL4&t=685s",
+        "que_cuenta": "Muestra con el caso de las sesiones y los vídeos subidos por usuarios por qué se mezclan RDS, DynamoDB y S3."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una aplicación en el centro conectada a tres almacenes, con un tipo de dato (pago, sesión, vídeo) fluyendo a cada uno.",
+        "interaccion": "El usuario elige un tipo de dato y se ilumina el almacén más adecuado, con sus ventajas y límites.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["concepto-de-nube", "espectro-de-computo-aws"],
+      "avisos_rigor": ["El tiempo de respuesta «menor de 10 ms» de DynamoDB es una cifra del autor; depende del diseño y de la carga."]
+    },
+    {
+      "id": "mensajeria-en-aws",
+      "titulo": "SQS, SNS y EventBridge: colas, difusión y eventos",
+      "resumen": "Servicios para comunicar piezas sin acoplarlas: colas que absorben picos, difusión a varios destinos y buses de eventos.",
+      "desarrollo": "SQS es una cola de trabajo. Si llegan más peticiones de las que el servidor puede procesar, se encolan y se atienden a su ritmo en lugar de perderse o devolver errores. Funciona como un amortiguador entre quien produce trabajo y quien lo consume.\n\nSNS resuelve otra necesidad: con una sola petición hay que lanzar varias acciones a la vez, como mandar un correo de confirmación, cobrar y actualizar el stock en otro servicio. Publica el mensaje y lo reparte a todos los suscriptores (fan-out). Combinado con SQS, cada servicio receptor tiene su propia cola y la procesa a su velocidad.\n\nEventBridge lleva la idea más lejos con un bus de eventos. Cuando algo sucede, por ejemplo un registro o una subida de vídeo, no se llama a nadie directamente: se deja un evento en el bus. Los servicios interesados lo observan y reaccionan. Se obtiene una arquitectura muy desacoplada, típica de microservicios, donde añadir un consumidor nuevo no obliga a tocar al productor.",
+      "puntos_clave": [
+        "SQS: cola que amortigua picos de tráfico.",
+        "SNS: difunde un mensaje a varios receptores.",
+        "SNS más SQS es una combinación habitual.",
+        "EventBridge: bus de eventos para arquitecturas desacopladas.",
+        "El productor no necesita conocer a los consumidores."
+      ],
+      "cita_video": {
+        "inicio": "14:31",
+        "url": "https://www.youtube.com/watch?v=FhQfG-Q4wL4&t=871s",
+        "que_cuenta": "Describe qué problema resuelve cada servicio de comunicación con ejemplos de picos de tráfico y de acciones múltiples."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Una animación de mensajes que llegan a una cola, se reparten a varios servicios o se publican en un bus.",
+        "interaccion": "El usuario sube la tasa de peticiones y ve crecer la cola cuando el consumidor es lento; cambia entre cola, difusión y bus para comparar el flujo.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["espectro-de-computo-aws", "concepto-de-nube"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "iam-y-costes-aws",
+      "titulo": "Permisos con IAM y control de costes",
+      "resumen": "IAM define quién puede hacer qué sobre cada recurso, y el control de costes evita sustos en la factura; ambos se saltan en muchos tutoriales.",
+      "desarrollo": "IAM es el sistema de identidad y autorización de AWS. En él se decide qué usuario o servicio puede realizar qué acción sobre qué recurso. Por ejemplo, que un servidor pueda leer ciertas tablas pero no borrarlas, o que determinados usuarios no puedan eliminar a otros. Es la base para tener una aplicación segura y a la vez una de las partes que más confunde.\n\nEl principio útil es dar el mínimo permiso necesario. Un permiso demasiado amplio funciona hoy, pero amplía el daño si algo se compromete mañana.\n\nSobre el coste, el miedo a la factura frena a mucha gente. AWS ofrece una capa gratuita con horas de servidor, invocaciones de Lambda o mensajes de SQS, así que un proyecto pequeño puede costar muy poco. Pero una mala configuración puede generar una factura sorpresa, por lo que conviene entender qué se está lanzando y vigilar el gasto antes de dejar nada en marcha.",
+      "puntos_clave": [
+        "IAM gestiona identidades y permisos sobre recursos.",
+        "Aplicar el mínimo privilegio reduce el daño de un fallo.",
+        "La capa gratuita permite proyectos pequeños casi sin coste.",
+        "Una mala configuración puede disparar la factura.",
+        "Permisos y costes suelen omitirse en los tutoriales."
+      ],
+      "cita_video": {
+        "inicio": "17:03",
+        "url": "https://www.youtube.com/watch?v=FhQfG-Q4wL4&t=1023s",
+        "que_cuenta": "Aborda los dos temas que más dudas generan en AWS: los permisos de IAM y el miedo al coste."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de servicios con flechas permitidas o bloqueadas según la política elegida.",
+        "interaccion": "El usuario edita la política de un servicio (conceder o quitar un permiso) y ve qué llamadas dejan de funcionar.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["concepto-de-nube", "almacenamiento-en-aws"],
+      "avisos_rigor": ["La capa gratuita y sus límites cambian con el tiempo; hay que consultar las condiciones vigentes de AWS."]
+    }
+  ]
+}

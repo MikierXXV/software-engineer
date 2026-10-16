@@ -1,0 +1,51 @@
+{
+  "id": "Yld4FlRk3Kk",
+  "title": "¿What the HACK is GIT? Charla #HackFromHome (INGLÉS)",
+  "description": "Para los que no pudistéis verlo en directo, os dejo aquí la charla que hice sobre GIT para los compañeros de #HackFromHome (https://hackfromhome.hackersatupc.org/).\n\nIndice:\nQue es GIT: 3:02\nCrear un repositorio: 11:30\nStaging Area: 14:35\nHaciendo COMMITS: 16:27\nConfigurando repositorios remotos: 23:47\nComo trabajar con Pull Requests: 32:00\nComo resolver conflictos: 36:04\nUsos de GIT (Semantic Versioning): 45:20\nQ&A: 49:33\n\nCANAL DE SLACK AQUI! 👇🏻👇🏻👇🏻👇🏻\nhttps://bit.ly/33gaDDM\n\nLIBROS!\nClean Code 👉https://amzn.to/32WVKq3\nIntroduction to Algorithms 👉https://amzn.to/34SyVFP\nCracking the Coding Interview 👉https://amzn.to/2QkdwC6\n\n---MI EQUIPO\nRATÓN LOGITECH MX MASTER 2S: https://amzn.to/2QkdxGa\nCAMARA: https://amzn.to/34WytGi\nMICROFONO: https://amzn.to/32Q3fPt\nDISCO DURO EXTERNO SEAGATE: https://amzn.to/31ElQh9\nONE PLUS 6: https://amzn.to/32U4Wvk",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "<Untitled Chapter 1>"
+    },
+    {
+      "start": 182,
+      "title": "Que es GIT"
+    },
+    {
+      "start": 690,
+      "title": "Crear un repositorio"
+    },
+    {
+      "start": 875,
+      "title": "Staging Area"
+    },
+    {
+      "start": 987,
+      "title": "Haciendo COMMITS"
+    },
+    {
+      "start": 1427,
+      "title": "Configurando repositorios remotos"
+    },
+    {
+      "start": 1920,
+      "title": "Como trabajar con Pull Requests"
+    },
+    {
+      "start": 2164,
+      "title": "Como resolver conflictos"
+    },
+    {
+      "start": 2720,
+      "title": "Usos de GIT (Semantic Versioning)"
+    },
+    {
+      "start": 2973,
+      "title": "Q&A"
+    }
+  ],
+  "duration": 3486,
+  "upload_date": "2020-04-10",
+  "url": "https://www.youtube.com/watch?v=Yld4FlRk3Kk",
+  "type": "video"
+}

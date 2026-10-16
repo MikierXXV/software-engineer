@@ -1,0 +1,844 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 12Dos tipos de petición llegan a la puerta única, que las reparte entre 3 servidores iguales con turno rotatorio: uno tras otro, sin mirar lo que pesa cada una. /users pesa 1, /orders pesa 3 y cada servidor aguanta 6. Toca un cliente para pedir.",
+    "med": "Aceptadas0 | Rechazadas0 | Sesiones perdidas0 | Carga media0 %",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 12/orders (peso 3) va a S1, que pasa a tener 3 de 6 unidades pendientes.",
+    "med": "Aceptadas1 | Rechazadas0 | Sesiones perdidas0 | Carga media17 %",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 12/users (peso 1) va a S2, que pasa a tener 1 de 6 unidades pendientes. Ana inicia sesión: queda guardada dentro de S2.",
+    "med": "Aceptadas2 | Rechazadas0 | Sesiones perdidas0 | Carga media22 %",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 12/users (peso 1) va a S3, que pasa a tener 1 de 6 unidades pendientes. Pero la sesión de Ana estaba en S2 y esta petición ha caído en S3: aquí no existe y tiene que volver a iniciar sesión.",
+    "med": "Aceptadas3 | Rechazadas0 | Sesiones perdidas1 | Carga media28 %",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 12/orders (peso 3) va a S1, que pasa a tener 6 de 6 unidades pendientes.",
+    "med": "Aceptadas4 | Rechazadas0 | Sesiones perdidas1 | Carga media44 %",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 12/users (peso 1) va a S2, que pasa a tener 2 de 6 unidades pendientes. Pero la sesión de Ana estaba en S3 y esta petición ha caído en S2: aquí no existe y tiene que volver a iniciar sesión.",
+    "med": "Aceptadas5 | Rechazadas0 | Sesiones perdidas2 | Carga media50 %",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 12/users (peso 1) va a S3, que pasa a tener 2 de 6 unidades pendientes. Pero la sesión de Ana estaba en S2 y esta petición ha caído en S3: aquí no existe y tiene que volver a iniciar sesión.",
+    "med": "Aceptadas6 | Rechazadas0 | Sesiones perdidas3 | Carga media56 %",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 12S1 ya tiene 6 de 6 unidades pendientes y rechaza la petición, aunque otros servidores tienen sitio.",
+    "med": "Aceptadas6 | Rechazadas1 | Sesiones perdidas3 | Carga media56 %",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 12S2 cae: se pierde su trabajo pendiente (2 unidades). La puerta deja de enviarle tráfico y reparte entre los 2 que quedan.",
+    "med": "Aceptadas6 | Rechazadas1 | Sesiones perdidas3 | Carga media67 %",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Paso 10 de 12/users (peso 1) va a S3, que pasa a tener 3 de 6 unidades pendientes.",
+    "med": "Aceptadas7 | Rechazadas1 | Sesiones perdidas3 | Carga media75 %",
+    "problemas": []
+   },
+   {
+    "i": 11,
+    "estado": "Paso 11 de 12Se añade S4: ya son 3 réplicas repartiéndose el trabajo.",
+    "med": "Aceptadas7 | Rechazadas1 | Sesiones perdidas3 | Carga media50 %",
+    "problemas": []
+   },
+   {
+    "i": 12,
+    "estado": "Paso 12 de 12/orders (peso 3) va a S4, que pasa a tener 3 de 6 unidades pendientes.",
+    "med": "Aceptadas8 | Rechazadas1 | Sesiones perdidas3 | Carga media67 %",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Turno rotatorio",
+    "Menos carga",
+    "Por ruta (proxy inverso)",
+    "En la réplica",
+    "Compartida",
+    "Opciones anteriores",
+    "Manual",
+    "Automático",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Soltar tráfico",
+    "+ Servidor",
+    "Quitar servidor",
+    "Tirar un servidor"
+   ],
+   "medidores": [
+    "Aceptadas0",
+    "Rechazadas0",
+    "Sesiones perdidas0",
+    "Carga media0 %"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Dos clientes, /users y /orders, mandan peticiones a una puerta única que las reparte entre hasta cinco servidores. /users es ligera, de peso 1, y /orders es pesada, de peso 3. Cada servidor muestra una barra con el trabajo que tiene pendiente, aguanta seis unidades y despacha dos por segundo. Se pue",
+   "total": 12
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 12Two kinds of request reach the front door, which spreads them across 3 identical servers with round robin: one after another, without looking at how heavy each is. /users weighs 1, /orders weighs 3 and each server holds 6. Tap a client to send a request.",
+    "med": "Accepted0 | Rejected0 | Lost sessions0 | Average load0 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 12/orders (weight 3) goes to S1, which now has 3 of 6 units pending.",
+    "med": "Accepted1 | Rejected0 | Lost sessions0 | Average load17 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 12/users (weight 1) goes to S2, which now has 1 of 6 units pending. Ana signs in: her session is stored inside S2.",
+    "med": "Accepted2 | Rejected0 | Lost sessions0 | Average load22 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 12/users (weight 1) goes to S3, which now has 1 of 6 units pending. But Ana's session was on S2 and this request landed on S3: it does not exist here, and she has to sign in again.",
+    "med": "Accepted3 | Rejected0 | Lost sessions1 | Average load28 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 12/orders (weight 3) goes to S1, which now has 6 of 6 units pending.",
+    "med": "Accepted4 | Rejected0 | Lost sessions1 | Average load44 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 12/users (weight 1) goes to S2, which now has 2 of 6 units pending. But Ana's session was on S3 and this request landed on S2: it does not exist here, and she has to sign in again.",
+    "med": "Accepted5 | Rejected0 | Lost sessions2 | Average load50 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 12/users (weight 1) goes to S3, which now has 2 of 6 units pending. But Ana's session was on S2 and this request landed on S3: it does not exist here, and she has to sign in again.",
+    "med": "Accepted6 | Rejected0 | Lost sessions3 | Average load56 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 12S1 already has 6 of 6 units pending and rejects the request, even though other servers have room.",
+    "med": "Accepted6 | Rejected1 | Lost sessions3 | Average load56 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 12S2 goes down: its pending work is lost (2 units). The front door stops sending it traffic and spreads over the 2 that remain.",
+    "med": "Accepted6 | Rejected1 | Lost sessions3 | Average load67 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   },
+   {
+    "i": 10,
+    "estado": "Step 10 of 12/users (weight 1) goes to S3, which now has 3 of 6 units pending.",
+    "med": "Accepted7 | Rejected1 | Lost sessions3 | Average load75 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   },
+   {
+    "i": 11,
+    "estado": "Step 11 of 12S4 is added: there are now 3 replicas sharing the work.",
+    "med": "Accepted7 | Rejected1 | Lost sessions3 | Average load50 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   },
+   {
+    "i": 12,
+    "estado": "Step 12 of 12/orders (weight 3) goes to S4, which now has 3 of 6 units pending.",
+    "med": "Accepted8 | Rejected1 | Lost sessions3 | Average load67 %",
+    "problemas": [
+     "pisan \"/users\"/\"light\"",
+     "pisan \"/orders\"/\"heavy\"",
+     "táctil<24 Go to step 1 of 12 23x24",
+     "táctil<24 Go to step 2 of 12 23x24",
+     "táctil<24 Go to step 3 of 12 23x24",
+     "táctil<24 Go to step 4 of 12 23x24",
+     "táctil<24 Go to step 5 of 12 23x24",
+     "táctil<24 Go to step 6 of 12 23x24",
+     "táctil<24 Go to step 7 of 12 23x24",
+     "táctil<24 Go to step 8 of 12 23x24",
+     "táctil<24 Go to step 9 of 12 23x24",
+     "táctil<24 Go to step 10 of 12 23x24",
+     "táctil<24 Go to step 11 of 12 23x24",
+     "táctil<24 Go to step 12 of 12 23x24"
+    ]
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Round robin",
+    "Least load",
+    "By path (reverse proxy)",
+    "In the replica",
+    "Shared",
+    "Previous options",
+    "Manual",
+    "Automatic",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Start traffic",
+    "+ Server",
+    "Remove a server",
+    "Knock a server down"
+   ],
+   "medidores": [
+    "Accepted0",
+    "Rejected0",
+    "Lost sessions0",
+    "Average load0 %"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Two clients, /users and /orders, send requests to a single front door that spreads them across up to five servers. /users is light, weight 1, and /orders is heavy, weight 3. Each server shows a bar with its pending work, holds six units and handles two per second. You can choose round robin, least l",
+   "total": 12
+  },
+  "medInicial": [
+   "pisan \"/users\"/\"light\"",
+   "pisan \"/orders\"/\"heavy\"",
+   "táctil<24 Go to step 1 of 12 23x24",
+   "táctil<24 Go to step 2 of 12 23x24",
+   "táctil<24 Go to step 3 of 12 23x24",
+   "táctil<24 Go to step 4 of 12 23x24",
+   "táctil<24 Go to step 5 of 12 23x24",
+   "táctil<24 Go to step 6 of 12 23x24",
+   "táctil<24 Go to step 7 of 12 23x24",
+   "táctil<24 Go to step 8 of 12 23x24",
+   "táctil<24 Go to step 9 of 12 23x24",
+   "táctil<24 Go to step 10 of 12 23x24",
+   "táctil<24 Go to step 11 of 12 23x24",
+   "táctil<24 Go to step 12 of 12 23x24"
+  ]
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 12Dos tipos de petición llegan a la puerta única, que las reparte entre 3 servidores iguales con turno rotatorio: uno tras otro, sin mirar lo que pesa cada una. /users pesa 1, /orders pesa 3 y cada servidor aguanta 6. Toca un cliente para pedir.",
+    "med": "Aceptadas0 | Rechazadas0 | Sesiones perdidas0 | Carga media0 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 12/orders (peso 3) va a S1, que pasa a tener 3 de 6 unidades pendientes.",
+    "med": "Aceptadas1 | Rechazadas0 | Sesiones perdidas0 | Carga media17 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 12/users (peso 1) va a S2, que pasa a tener 1 de 6 unidades pendientes. Ana inicia sesión: queda guardada dentro de S2.",
+    "med": "Aceptadas2 | Rechazadas0 | Sesiones perdidas0 | Carga media22 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 12/users (peso 1) va a S3, que pasa a tener 1 de 6 unidades pendientes. Pero la sesión de Ana estaba en S2 y esta petición ha caído en S3: aquí no existe y tiene que volver a iniciar sesión.",
+    "med": "Aceptadas3 | Rechazadas0 | Sesiones perdidas1 | Carga media28 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 12/orders (peso 3) va a S1, que pasa a tener 6 de 6 unidades pendientes.",
+    "med": "Aceptadas4 | Rechazadas0 | Sesiones perdidas1 | Carga media44 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 12/users (peso 1) va a S2, que pasa a tener 2 de 6 unidades pendientes. Pero la sesión de Ana estaba en S3 y esta petición ha caído en S2: aquí no existe y tiene que volver a iniciar sesión.",
+    "med": "Aceptadas5 | Rechazadas0 | Sesiones perdidas2 | Carga media50 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 12/users (peso 1) va a S3, que pasa a tener 2 de 6 unidades pendientes. Pero la sesión de Ana estaba en S2 y esta petición ha caído en S3: aquí no existe y tiene que volver a iniciar sesión.",
+    "med": "Aceptadas6 | Rechazadas0 | Sesiones perdidas3 | Carga media56 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 12S1 ya tiene 6 de 6 unidades pendientes y rechaza la petición, aunque otros servidores tienen sitio.",
+    "med": "Aceptadas6 | Rechazadas1 | Sesiones perdidas3 | Carga media56 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 12S2 cae: se pierde su trabajo pendiente (2 unidades). La puerta deja de enviarle tráfico y reparte entre los 2 que quedan.",
+    "med": "Aceptadas6 | Rechazadas1 | Sesiones perdidas3 | Carga media67 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   },
+   {
+    "i": 10,
+    "estado": "Paso 10 de 12/users (peso 1) va a S3, que pasa a tener 3 de 6 unidades pendientes.",
+    "med": "Aceptadas7 | Rechazadas1 | Sesiones perdidas3 | Carga media75 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   },
+   {
+    "i": 11,
+    "estado": "Paso 11 de 12Se añade S4: ya son 3 réplicas repartiéndose el trabajo.",
+    "med": "Aceptadas7 | Rechazadas1 | Sesiones perdidas3 | Carga media50 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   },
+   {
+    "i": 12,
+    "estado": "Paso 12 de 12/orders (peso 3) va a S4, que pasa a tener 3 de 6 unidades pendientes.",
+    "med": "Aceptadas8 | Rechazadas1 | Sesiones perdidas3 | Carga media67 %",
+    "problemas": [
+     "pisan \"/users\"/\"ligera\"",
+     "pisan \"/orders\"/\"pesada\"",
+     "táctil<24 Ir al paso 1 de 12 23x24",
+     "táctil<24 Ir al paso 2 de 12 23x24",
+     "táctil<24 Ir al paso 3 de 12 23x24",
+     "táctil<24 Ir al paso 4 de 12 23x24",
+     "táctil<24 Ir al paso 5 de 12 23x24",
+     "táctil<24 Ir al paso 6 de 12 23x24",
+     "táctil<24 Ir al paso 7 de 12 23x24",
+     "táctil<24 Ir al paso 8 de 12 23x24",
+     "táctil<24 Ir al paso 9 de 12 23x24",
+     "táctil<24 Ir al paso 10 de 12 23x24",
+     "táctil<24 Ir al paso 11 de 12 23x24",
+     "táctil<24 Ir al paso 12 de 12 23x24"
+    ]
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Turno rotatorio",
+    "Menos carga",
+    "Por ruta (proxy inverso)",
+    "En la réplica",
+    "Compartida",
+    "Opciones anteriores",
+    "Manual",
+    "Automático",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Soltar tráfico",
+    "+ Servidor",
+    "Quitar servidor",
+    "Tirar un servidor"
+   ],
+   "medidores": [
+    "Aceptadas0",
+    "Rechazadas0",
+    "Sesiones perdidas0",
+    "Carga media0 %"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Dos clientes, /users y /orders, mandan peticiones a una puerta única que las reparte entre hasta cinco servidores. /users es ligera, de peso 1, y /orders es pesada, de peso 3. Cada servidor muestra una barra con el trabajo que tiene pendiente, aguanta seis unidades y despacha dos por segundo. Se pue",
+   "total": 12
+  },
+  "medInicial": [
+   "pisan \"/users\"/\"ligera\"",
+   "pisan \"/orders\"/\"pesada\"",
+   "táctil<24 Ir al paso 1 de 12 23x24",
+   "táctil<24 Ir al paso 2 de 12 23x24",
+   "táctil<24 Ir al paso 3 de 12 23x24",
+   "táctil<24 Ir al paso 4 de 12 23x24",
+   "táctil<24 Ir al paso 5 de 12 23x24",
+   "táctil<24 Ir al paso 6 de 12 23x24",
+   "táctil<24 Ir al paso 7 de 12 23x24",
+   "táctil<24 Ir al paso 8 de 12 23x24",
+   "táctil<24 Ir al paso 9 de 12 23x24",
+   "táctil<24 Ir al paso 10 de 12 23x24",
+   "táctil<24 Ir al paso 11 de 12 23x24",
+   "táctil<24 Ir al paso 12 de 12 23x24"
+  ]
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 12Two kinds of request reach the front door, which spreads them across 3 identical servers with round robin: one after another, without looking at how heavy each is. /users weighs 1, /orders weighs 3 and each server holds 6. Tap a client to send a request.",
+    "med": "Accepted0 | Rejected0 | Lost sessions0 | Average load0 %",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 12/orders (weight 3) goes to S1, which now has 3 of 6 units pending.",
+    "med": "Accepted1 | Rejected0 | Lost sessions0 | Average load17 %",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 12/users (weight 1) goes to S2, which now has 1 of 6 units pending. Ana signs in: her session is stored inside S2.",
+    "med": "Accepted2 | Rejected0 | Lost sessions0 | Average load22 %",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 12/users (weight 1) goes to S3, which now has 1 of 6 units pending. But Ana's session was on S2 and this request landed on S3: it does not exist here, and she has to sign in again.",
+    "med": "Accepted3 | Rejected0 | Lost sessions1 | Average load28 %",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 12/orders (weight 3) goes to S1, which now has 6 of 6 units pending.",
+    "med": "Accepted4 | Rejected0 | Lost sessions1 | Average load44 %",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 12/users (weight 1) goes to S2, which now has 2 of 6 units pending. But Ana's session was on S3 and this request landed on S2: it does not exist here, and she has to sign in again.",
+    "med": "Accepted5 | Rejected0 | Lost sessions2 | Average load50 %",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 12/users (weight 1) goes to S3, which now has 2 of 6 units pending. But Ana's session was on S2 and this request landed on S3: it does not exist here, and she has to sign in again.",
+    "med": "Accepted6 | Rejected0 | Lost sessions3 | Average load56 %",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 12S1 already has 6 of 6 units pending and rejects the request, even though other servers have room.",
+    "med": "Accepted6 | Rejected1 | Lost sessions3 | Average load56 %",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 12S2 goes down: its pending work is lost (2 units). The front door stops sending it traffic and spreads over the 2 that remain.",
+    "med": "Accepted6 | Rejected1 | Lost sessions3 | Average load67 %",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Step 10 of 12/users (weight 1) goes to S3, which now has 3 of 6 units pending.",
+    "med": "Accepted7 | Rejected1 | Lost sessions3 | Average load75 %",
+    "problemas": []
+   },
+   {
+    "i": 11,
+    "estado": "Step 11 of 12S4 is added: there are now 3 replicas sharing the work.",
+    "med": "Accepted7 | Rejected1 | Lost sessions3 | Average load50 %",
+    "problemas": []
+   },
+   {
+    "i": 12,
+    "estado": "Step 12 of 12/orders (weight 3) goes to S4, which now has 3 of 6 units pending.",
+    "med": "Accepted8 | Rejected1 | Lost sessions3 | Average load67 %",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Round robin",
+    "Least load",
+    "By path (reverse proxy)",
+    "In the replica",
+    "Shared",
+    "Previous options",
+    "Manual",
+    "Automatic",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Start traffic",
+    "+ Server",
+    "Remove a server",
+    "Knock a server down"
+   ],
+   "medidores": [
+    "Accepted0",
+    "Rejected0",
+    "Lost sessions0",
+    "Average load0 %"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Two clients, /users and /orders, send requests to a single front door that spreads them across up to five servers. /users is light, weight 1, and /orders is heavy, weight 3. Each server shows a bar with its pending work, holds six units and handles two per second. You can choose round robin, least l",
+   "total": 12
+  },
+  "medInicial": []
+ }
+}

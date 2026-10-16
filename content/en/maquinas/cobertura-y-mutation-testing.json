@@ -1,0 +1,192 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "codigo",
+  "parametros": {
+    "alternativa": "A sum function and a test that runs it without checking anything: coverage reads one hundred percent because every line is executed. Then the code is mutated, swapping a plus for a minus, and the test still passes: the mutant survives. When an assertion that checks the result is added, the mutant breaks the test and dies.",
+    "resolucion": "Coverage measures which lines run, not whether anything is checked. Mutation testing asks the important question: if I break the code, does any test notice?",
+    "controles": [],
+    "elementos": [
+      {
+        "id": "funcion",
+        "tipo": "codigo",
+        "x": 24,
+        "y": 30,
+        "etiqueta": "sum.js",
+        "lineas": [
+          "function sum(a, b) {",
+          "  return a + b;",
+          "}"
+        ],
+        "movil": [
+          50,
+          12
+        ]
+      },
+      {
+        "id": "mutante",
+        "tipo": "codigo",
+        "x": 24,
+        "y": 30,
+        "etiqueta": "sum.js (mutant)",
+        "lineas": [
+          "function sum(a, b) {",
+          "  return a - b;",
+          "}"
+        ],
+        "oculto": true,
+        "movil": [
+          50,
+          12
+        ]
+      },
+      {
+        "id": "prueba",
+        "tipo": "codigo",
+        "x": 24,
+        "y": 78,
+        "etiqueta": "sum.test.js",
+        "lineas": [
+          "test('sum', () => {",
+          "  sum(2, 3);",
+          "});"
+        ],
+        "movil": [
+          50,
+          38
+        ]
+      },
+      {
+        "id": "prueba2",
+        "tipo": "codigo",
+        "x": 24,
+        "y": 78,
+        "etiqueta": "sum.test.js",
+        "lineas": [
+          "test('sum', () => {",
+          "  expect(sum(2, 3))",
+          "    .toBe(5);",
+          "});"
+        ],
+        "oculto": true,
+        "movil": [
+          50,
+          38
+        ]
+      },
+      {
+        "id": "cob",
+        "tipo": "caja",
+        "x": 78,
+        "y": 24,
+        "etiqueta": "Coverage",
+        "sub": "not measured",
+        "movil": [
+          27,
+          72
+        ]
+      },
+      {
+        "id": "mut",
+        "tipo": "caja",
+        "x": 78,
+        "y": 72,
+        "etiqueta": "Mutant",
+        "sub": "untested",
+        "movil": [
+          73,
+          72
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "prueba",
+        "a": "funcion",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "A function and a test that calls it. But the test doesn't check what it returns.",
+        "resalta": {
+          "prueba": [
+            1
+          ]
+        },
+        "activos": [
+          "prueba"
+        ]
+      },
+      {
+        "texto": "Running the test goes through every line: coverage reads 100 %.",
+        "resalta": {
+          "funcion": [
+            0,
+            1,
+            2
+          ]
+        },
+        "sub": {
+          "cob": "100 %"
+        },
+        "estados": {
+          "cob": "ok"
+        }
+      },
+      {
+        "texto": "Mutation: a + is changed to a - to see whether any test notices.",
+        "muestra": [
+          "mutante"
+        ],
+        "oculta": [
+          "funcion"
+        ],
+        "resalta": {
+          "mutante": [
+            1
+          ]
+        },
+        "sub": {
+          "mut": "a - b"
+        },
+        "activos": [
+          "mut"
+        ]
+      },
+      {
+        "texto": "The test still passes: the mutant survives. The 100 % coverage protected nothing.",
+        "sub": {
+          "mut": "survives ✗"
+        },
+        "estados": {
+          "mut": "error"
+        }
+      },
+      {
+        "texto": "An assertion is added: now the test demands that sum(2, 3) equals 5.",
+        "muestra": [
+          "prueba2"
+        ],
+        "oculta": [
+          "prueba"
+        ],
+        "resalta": {
+          "prueba2": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "texto": "With the same mutant the test fails: the mutant dies. This test does protect the code.",
+        "sub": {
+          "mut": "dies ✓"
+        },
+        "estados": {
+          "mut": "ok"
+        }
+      }
+    ]
+  }
+}

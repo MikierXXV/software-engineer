@@ -1,0 +1,390 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 11Vamos a calcular factorial(4). Cada llamada se apila y espera a la siguiente hasta llegar al caso base. Toca el hueco libre para llamar, o pulsa Paso.",
+    "med": "Profundidad de la pila0 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 11El programa llama a factorial(4) y la pila recibe su primera caja. No sabe su valor: necesita otra llamada.",
+    "med": "Profundidad de la pila1 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 11factorial(4) llama a factorial(3) y se queda esperando su resultado.",
+    "med": "Profundidad de la pila2 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 11factorial(3) llama a factorial(2) y se queda esperando su resultado.",
+    "med": "Profundidad de la pila3 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 11factorial(2) llama a factorial(1) y se queda esperando su resultado.",
+    "med": "Profundidad de la pila4 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 11factorial(0) es el caso base: devuelve 1 sin llamar a nadie. Ahora la pila se deshace de arriba abajo: toca la cima para devolver.",
+    "med": "Profundidad de la pila5 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 11factorial(0) devuelve 1 y desaparece. factorial(1) ya puede calcular 1 × 1 = 1.",
+    "med": "Profundidad de la pila4 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 11factorial(1) devuelve 1 y desaparece. factorial(2) ya puede calcular 2 × 1 = 2.",
+    "med": "Profundidad de la pila3 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 11factorial(2) devuelve 2 y desaparece. factorial(3) ya puede calcular 3 × 2 = 6.",
+    "med": "Profundidad de la pila2 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Paso 10 de 11factorial(3) devuelve 6 y desaparece. factorial(4) ya puede calcular 4 × 6 = 24.",
+    "med": "Profundidad de la pila1 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 11,
+    "estado": "Paso 11 de 11factorial(4) devuelve 24. La pila queda vacía: ese es el resultado.",
+    "med": "Profundidad de la pila0 de 8 | Resultado24",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Con caso base",
+    "Sin caso base",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Llamar",
+    "Devolver",
+    "Reto: ¿qué devuelve?"
+   ],
+   "medidores": [
+    "Profundidad de la pila0 de 8",
+    "Resultado—"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Una columna de ocho huecos que representa la pila de llamadas de factorial. Tocar el hueco libre llama a la función: aparece una caja factorial(n) encima de la anterior, que se queda esperando. Al llegar al caso base, factorial(0) devuelve 1 sin llamar a nadie; entonces se toca la caja de la cima pa",
+   "total": 11
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 11Let’s compute factorial(4). Each call is stacked and waits for the next one until the base case. Tap the free slot to call, or press Step.",
+    "med": "Stack depth0 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 11The program calls factorial(4) and the stack gets its first box. It does not know its value: it needs another call.",
+    "med": "Stack depth1 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 11factorial(4) calls factorial(3) and waits for its result.",
+    "med": "Stack depth2 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 11factorial(3) calls factorial(2) and waits for its result.",
+    "med": "Stack depth3 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 11factorial(2) calls factorial(1) and waits for its result.",
+    "med": "Stack depth4 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 11factorial(0) is the base case: it returns 1 without calling anyone. Now the stack unwinds from the top: tap the top box to return.",
+    "med": "Stack depth5 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 11factorial(0) returns 1 and disappears. factorial(1) can now compute 1 × 1 = 1.",
+    "med": "Stack depth4 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 11factorial(1) returns 1 and disappears. factorial(2) can now compute 2 × 1 = 2.",
+    "med": "Stack depth3 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 11factorial(2) returns 2 and disappears. factorial(3) can now compute 3 × 2 = 6.",
+    "med": "Stack depth2 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Step 10 of 11factorial(3) returns 6 and disappears. factorial(4) can now compute 4 × 6 = 24.",
+    "med": "Stack depth1 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 11,
+    "estado": "Step 11 of 11factorial(4) returns 24. The stack is empty: that is the result.",
+    "med": "Stack depth0 of 8 | Result24",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "With base case",
+    "No base case",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Call",
+    "Return",
+    "Challenge: what does it return?"
+   ],
+   "medidores": [
+    "Stack depth0 of 8",
+    "Result—"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "A column of eight slots representing the call stack of factorial. Tapping the free slot calls the function: a factorial(n) box appears on top of the previous one, which keeps waiting. At the base case, factorial(0) returns 1 without calling anyone; then you tap the top box to return: each box receiv",
+   "total": 11
+  },
+  "medInicial": []
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 11Vamos a calcular factorial(4). Cada llamada se apila y espera a la siguiente hasta llegar al caso base. Toca el hueco libre para llamar, o pulsa Paso.",
+    "med": "Profundidad de la pila0 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 11El programa llama a factorial(4) y la pila recibe su primera caja. No sabe su valor: necesita otra llamada.",
+    "med": "Profundidad de la pila1 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 11factorial(4) llama a factorial(3) y se queda esperando su resultado.",
+    "med": "Profundidad de la pila2 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 11factorial(3) llama a factorial(2) y se queda esperando su resultado.",
+    "med": "Profundidad de la pila3 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 11factorial(2) llama a factorial(1) y se queda esperando su resultado.",
+    "med": "Profundidad de la pila4 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 11factorial(0) es el caso base: devuelve 1 sin llamar a nadie. Ahora la pila se deshace de arriba abajo: toca la cima para devolver.",
+    "med": "Profundidad de la pila5 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 11factorial(0) devuelve 1 y desaparece. factorial(1) ya puede calcular 1 × 1 = 1.",
+    "med": "Profundidad de la pila4 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 11factorial(1) devuelve 1 y desaparece. factorial(2) ya puede calcular 2 × 1 = 2.",
+    "med": "Profundidad de la pila3 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 11factorial(2) devuelve 2 y desaparece. factorial(3) ya puede calcular 3 × 2 = 6.",
+    "med": "Profundidad de la pila2 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Paso 10 de 11factorial(3) devuelve 6 y desaparece. factorial(4) ya puede calcular 4 × 6 = 24.",
+    "med": "Profundidad de la pila1 de 8 | Resultado—",
+    "problemas": []
+   },
+   {
+    "i": 11,
+    "estado": "Paso 11 de 11factorial(4) devuelve 24. La pila queda vacía: ese es el resultado.",
+    "med": "Profundidad de la pila0 de 8 | Resultado24",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Con caso base",
+    "Sin caso base",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Llamar",
+    "Devolver",
+    "Reto: ¿qué devuelve?"
+   ],
+   "medidores": [
+    "Profundidad de la pila0 de 8",
+    "Resultado—"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Una columna de ocho huecos que representa la pila de llamadas de factorial. Tocar el hueco libre llama a la función: aparece una caja factorial(n) encima de la anterior, que se queda esperando. Al llegar al caso base, factorial(0) devuelve 1 sin llamar a nadie; entonces se toca la caja de la cima pa",
+   "total": 11
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 11Let’s compute factorial(4). Each call is stacked and waits for the next one until the base case. Tap the free slot to call, or press Step.",
+    "med": "Stack depth0 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 11The program calls factorial(4) and the stack gets its first box. It does not know its value: it needs another call.",
+    "med": "Stack depth1 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 11factorial(4) calls factorial(3) and waits for its result.",
+    "med": "Stack depth2 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 11factorial(3) calls factorial(2) and waits for its result.",
+    "med": "Stack depth3 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 11factorial(2) calls factorial(1) and waits for its result.",
+    "med": "Stack depth4 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 11factorial(0) is the base case: it returns 1 without calling anyone. Now the stack unwinds from the top: tap the top box to return.",
+    "med": "Stack depth5 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 11factorial(0) returns 1 and disappears. factorial(1) can now compute 1 × 1 = 1.",
+    "med": "Stack depth4 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 11factorial(1) returns 1 and disappears. factorial(2) can now compute 2 × 1 = 2.",
+    "med": "Stack depth3 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 11factorial(2) returns 2 and disappears. factorial(3) can now compute 3 × 2 = 6.",
+    "med": "Stack depth2 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Step 10 of 11factorial(3) returns 6 and disappears. factorial(4) can now compute 4 × 6 = 24.",
+    "med": "Stack depth1 of 8 | Result—",
+    "problemas": []
+   },
+   {
+    "i": 11,
+    "estado": "Step 11 of 11factorial(4) returns 24. The stack is empty: that is the result.",
+    "med": "Stack depth0 of 8 | Result24",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "With base case",
+    "No base case",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Call",
+    "Return",
+    "Challenge: what does it return?"
+   ],
+   "medidores": [
+    "Stack depth0 of 8",
+    "Result—"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "A column of eight slots representing the call stack of factorial. Tapping the free slot calls the function: a factorial(n) box appears on top of the previous one, which keeps waiting. At the base case, factorial(0) returns 1 without calling anyone; then you tap the top box to return: each box receiv",
+   "total": 11
+  },
+  "medInicial": []
+ }
+}

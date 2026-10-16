@@ -1,0 +1,142 @@
+{
+  "video": {
+    "id": "vd1jVajZZ3M",
+    "titulo": "4 razones por las que tu código APESTA",
+    "url": "https://www.youtube.com/watch?v=vd1jVajZZ3M",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "code-smells",
+      "titulo": "Code smells (olores de código)",
+      "resumen": "Los code smells son indicios en el código de que su estructura podría mejorar. No son errores ni reglas obligatorias, sino pistas para reflexionar sobre el diseño.",
+      "desarrollo": "Un olor de código es un síntoma superficial que suele apuntar a un problema más profundo de estructura. No dice que el programa falle: puede funcionar perfectamente y aun así ser difícil de leer, cambiar o ampliar. Lo que señala es el diseño, no la funcionalidad.\n\nLo importante es entenderlos como indicadores, no como mandamientos. Que una función tenga demasiados parámetros no la prohíbe; simplemente invita a preguntarse si hay algo que reorganizar. Hay casos en los que ignorarlos es razonable, por ejemplo en una prueba de concepto desechable. Nada es blanco o negro.\n\nSe aprenden con la práctica al escribir y revisar código, propio o ajeno, y además hay herramientas que los detectan automáticamente. Un analizador estático como SonarQube permite configurar qué olores buscar y cuáles ignorar, y comentarlos en una pull request. Conocer los más comunes sirve como vocabulario: cuando uno aparece, ya existe una receta conocida para corregirlo.",
+      "puntos_clave": [
+        "Son pistas sobre la estructura, no fallos funcionales",
+        "No son reglas absolutas y admiten excepciones",
+        "Se descubren al programar y al revisar código ajeno",
+        "Los analizadores estáticos pueden detectarlos de forma automática",
+        "Cada olor suele tener una refactorización conocida"
+      ],
+      "cita_video": {
+        "inicio": "00:00",
+        "url": "https://www.youtube.com/watch?v=vd1jVajZZ3M&t=0s",
+        "que_cuenta": "Introduce qué son los code smells y por qué se dice que el código huele mal."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un fragmento de código con marcadores de olor sobre las líneas sospechosas y una lista lateral que explica cada marca.",
+        "interaccion": "El usuario pasa el ratón por cada marcador, ve el olor que representa y puede aplicar la refactorización para ver cómo desaparece la marca."
+      },
+      "relacionados": ["demasiados-parametros", "obsesion-por-primitivas", "codigo-muerto", "clase-dios"],
+      "avisos_rigor": [
+        "El vídeo habla de pistas y no de reglas; algunas guías proponen umbrales fijos (como cinco parámetros) que el autor no defiende como obligatorios"
+      ]
+    },
+    {
+      "id": "demasiados-parametros",
+      "titulo": "Lista de parámetros demasiado larga",
+      "resumen": "Una función con muchos parámetros suele indicar que hace demasiado o que sus datos no están bien agrupados. Se corrige dividiendo la función o agrupando los parámetros en un objeto.",
+      "desarrollo": "Es habitual ver funciones con cero, uno, dos o tres parámetros, pero a veces la firma crece hasta una docena de argumentos, muchos opcionales, y nadie recuerda para qué sirve cada uno. Esas funciones son difíciles de mantener y tienden a seguir creciendo cada vez que aparece una nueva necesidad.\n\nHay dos lecturas posibles del problema. La primera, que la función hace demasiadas cosas: conviene partirla en varias más pequeñas y encadenar las salidas con las entradas. La segunda, que varios parámetros hablan del mismo concepto, como los distintos valores de una configuración. En ese caso, se crea un objeto o una clase que los agrupe y se pasa una sola cosa.\n\nLa ventaja es doble: la llamada se lee mejor y el código es más fácil de evolucionar. Si hace falta un ajuste nuevo, se añade un campo al objeto y no se cambia la firma de la función ni de todos los sitios que la usan.",
+      "puntos_clave": [
+        "Muchos parámetros dificultan leer y mantener la función",
+        "Puede significar que la función tiene demasiadas responsabilidades",
+        "Se puede partir en funciones encadenadas",
+        "Los parámetros relacionados se agrupan en un objeto",
+        "Añadir un campo al objeto no obliga a cambiar la firma"
+      ],
+      "cita_video": {
+        "inicio": "02:04",
+        "url": "https://www.youtube.com/watch?v=vd1jVajZZ3M&t=124s",
+        "que_cuenta": "Describe el olor de la lista larga de parámetros y propone dividir la función o crear un objeto de configuración."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una llamada con diez argumentos que se agrupan visualmente en una sola caja de configuración con campos nombrados.",
+        "interaccion": "El usuario arrastra parámetros hacia una caja «Config» y ve cómo se acorta la firma de la función."
+      },
+      "relacionados": ["code-smells", "clase-dios"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "obsesion-por-primitivas",
+      "titulo": "Obsesión por tipos primitivos",
+      "resumen": "Representar conceptos del dominio, como el dinero, con tipos primitivos (números o cadenas) trae problemas de precisión y de significado. Un objeto del dominio los resuelve.",
+      "desarrollo": "Los tipos primitivos son cómodos: los incorpora el lenguaje y ocupan poca memoria. Pero un precio guardado como número decimal parece sencillo hasta que se analiza. No todas las monedas usan la misma cantidad de decimales: el yen no tiene céntimos, euros y dólares tienen dos y las criptomonedas pueden tener muchísimos más. Un mismo tipo no sirve para todos.\n\nEl uso de coma flotante añade más complicaciones: hay que decidir cómo redondear, y las comparaciones entre números decimales pueden dar resultados inesperados. Además, un número suelto no dice qué moneda es, de modo que se puede sumar euros con dólares sin que nada lo impida.\n\nLa alternativa es crear un tipo propio, como una clase Dinero que guarda la cantidad y la moneda y define sus operaciones y su redondeo. Así las reglas del dominio viven en un único sitio. Para el caso concreto de las monedas ya existen librerías maduras que lo hacen, y suele ser mejor usarlas que reinventarlas.",
+      "puntos_clave": [
+        "Un número suelto no expresa moneda ni precisión",
+        "Cada moneda tiene su propio número de decimales",
+        "Comparar y redondear coma flotante da problemas",
+        "Un objeto de dominio concentra las reglas",
+        "Para dinero conviene usar librerías especializadas"
+      ],
+      "cita_video": {
+        "inicio": "03:36",
+        "url": "https://www.youtube.com/watch?v=vd1jVajZZ3M&t=216s",
+        "que_cuenta": "Explica con el ejemplo de las monedas por qué abusar de primitivas es un problema y qué alternativa hay."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una calculadora que suma importes en euros, yenes y bitcoin como números simples y muestra errores de redondeo; al lado, la versión con un tipo Dinero que los gestiona bien.",
+        "interaccion": "El usuario cambia la moneda y el importe y compara el resultado del número primitivo con el del objeto de dominio."
+      },
+      "relacionados": ["code-smells", "demasiados-parametros"],
+      "avisos_rigor": [
+        "La afirmación de que las primitivas ocupan menos memoria es general y depende del lenguaje y del tipo concreto"
+      ]
+    },
+    {
+      "id": "codigo-muerto",
+      "titulo": "Código muerto",
+      "resumen": "Es código que ya no se usa o que nunca llega a ejecutarse. Se acumula y confunde, y conviene borrarlo porque el control de versiones permite recuperarlo.",
+      "desarrollo": "Es tentador dejar una función sin uso por si algún día vuelve a hacer falta. Con el tiempo se acumulan piezas cuya utilidad ya nadie recuerda, y cada una dificulta decidir si algo puede tocarse. Con las funciones se puede buscar si tienen referencias, pero más sutil es el código inalcanzable dentro de un condicional: tras varios cambios, una condición ya no puede cumplirse y el bloque nunca se ejecuta sin que nadie lo note.\n\nLa recomendación es cuidar las modificaciones y eliminar lo que ya no se usa, incluyendo las funciones guardadas por si acaso, y los trozos de código comentado. Para eso están los sistemas de control de versiones: si se necesita recuperar algo, se vuelve a un commit anterior y se encuentra.\n\nDejar solo lo vivo hace el código más pequeño y más fácil de leer, y mantiene claro qué partes están realmente en uso. Las herramientas de análisis y los editores también ayudan a localizar las funciones sin referencias.",
+      "puntos_clave": [
+        "Funciones sin uso y ramas imposibles son código muerto",
+        "Se acumula y dificulta saber qué se puede modificar",
+        "Es más fácil detectar funciones sin referencias que condiciones inalcanzables",
+        "Borrar es seguro porque git guarda el historial",
+        "Evitar dejar código comentado «por si acaso»"
+      ],
+      "cita_video": {
+        "inicio": "05:11",
+        "url": "https://www.youtube.com/watch?v=vd1jVajZZ3M&t=311s",
+        "que_cuenta": "Presenta el código muerto como olor, sus variantes y la solución de borrarlo apoyándose en git."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un grafo de llamadas entre funciones en el que las que no tienen referencias entrantes aparecen en gris, junto a un condicional con una rama tachada.",
+        "interaccion": "El usuario elimina nodos grises y comprueba que el programa sigue igual, y puede recuperar uno desde un historial simulado de commits."
+      },
+      "relacionados": ["code-smells", "clase-dios"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "clase-dios",
+      "titulo": "Clases gigantes (clase Dios)",
+      "resumen": "Una clase que acumula responsabilidades distintas, como una clase de utilidades que crece sin control, indica mala organización. Se corrige separándola por cohesión.",
+      "desarrollo": "Un ejemplo muy común es la clase de utilidades. Empieza con una función que calcula una media, se añade otra para la varianza, luego una que mide la distancia entre dos puntos. Como cada pieza es pequeña, nadie piensa en crear otra clase. Poco a poco acaba mezclando aritmética, estadística y geometría en un sitio sin una responsabilidad clara, y se infla sin control.\n\nLa señal es que cuesta explicar para qué sirve la clase en una frase. La solución es dividirla por temas coherentes: utilidades matemáticas por un lado, geometría por otro, y así cada clase tiene una razón para existir y un nombre que la describe.\n\nEsto se relaciona con el principio de responsabilidad única: una clase debería tener un único motivo para cambiar. Cuando algo es demasiado grande y hace de todo, suele reflejar que la estructura no se planificó o no se revisó al crecer, y es un buen momento para reorganizar.",
+      "puntos_clave": [
+        "Crece añadiendo funciones sueltas sin criterio",
+        "Mezcla responsabilidades de áreas distintas",
+        "Es difícil describir su propósito en una frase",
+        "Se divide en clases cohesionadas por tema",
+        "Refleja falta de planificación o de revisión de la estructura"
+      ],
+      "cita_video": {
+        "inicio": "06:13",
+        "url": "https://www.youtube.com/watch?v=vd1jVajZZ3M&t=373s",
+        "que_cuenta": "Describe la clase de utilidades que se infla con funciones de áreas distintas y propone separarla."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un bloque grande con funciones de colores distintos (aritmética, estadística, geometría) que se separa en tres bloques pequeños de un solo color.",
+        "interaccion": "El usuario arrastra cada función a la clase de su tema y ve cómo disminuye el tamaño del bloque original hasta que queda cohesionado."
+      },
+      "relacionados": ["code-smells", "demasiados-parametros", "codigo-muerto"],
+      "avisos_rigor": [
+        "La conexión con el principio de responsabilidad única es un añadido: el vídeo no lo nombra"
+      ]
+    }
+  ]
+}

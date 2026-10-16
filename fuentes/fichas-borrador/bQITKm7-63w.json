@@ -1,0 +1,138 @@
+{
+  "video": {
+    "id": "bQITKm7-63w",
+    "titulo": "¿Qué son los PARADIGMAS de PROGRAMACIÓN?  (Ingeniería Informática)",
+    "url": "https://www.youtube.com/watch?v=bQITKm7-63w",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "paradigma-de-programacion",
+      "titulo": "Paradigma de programación y efectos colaterales",
+      "resumen": "Un paradigma es un estilo de programar, definido por cosas como el modelo de ejecución y si se permiten efectos colaterales; los lenguajes suelen combinar varios.",
+      "desarrollo": "Un paradigma de programación no es un lenguaje concreto, sino una manera de plantear y organizar los programas. Hay lenguajes que facilitan más unos estilos que otros, por eso se les etiqueta, pero la etiqueta no es una cárcel: la mayoría de lenguajes modernos son multiparadigma y permiten mezclar elementos de varios.\n\nUno de los criterios que distinguen paradigmas es si se admiten efectos colaterales. Un efecto colateral ocurre cuando una función, además de devolver un resultado, modifica algo fuera de ella. Imagina una función que suma dos números y añade el valor de un contador global que ella misma incrementa. La primera vez devuelve a + b, la segunda a + b + 1: con los mismos argumentos da resultados distintos, y su comportamiento ya no es repetible.\n\nOtros factores son las prácticas habituales del lenguaje y su modelo de ejecución. Los paradigmas no son excluyentes y conviene conocerlos como herramientas que se pueden combinar.",
+      "puntos_clave": [
+        "Es un estilo de programar, no un lenguaje concreto.",
+        "Cada lenguaje favorece unos paradigmas más que otros.",
+        "Un efecto colateral modifica estado fuera de la función.",
+        "Con efectos colaterales, mismos datos pueden dar distinto resultado.",
+        "Muchos lenguajes son multiparadigma."
+      ],
+      "cita_video": {
+        "inicio": "00:31",
+        "url": "https://www.youtube.com/watch?v=bQITKm7-63w&t=31s",
+        "que_cuenta": "Define paradigma de programación y explica los efectos colaterales con una función que usa estado global."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una función como caja con entradas y salida, y una variable externa que se modifica a escondidas en la versión con efecto colateral.",
+        "interaccion": "El usuario llama dos veces a la función y compara los resultados con y sin estado externo."
+      },
+      "relacionados": ["paradigma-imperativo-y-procedural", "programacion-funcional"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "paradigma-imperativo-y-procedural",
+      "titulo": "Paradigmas imperativo y procedural",
+      "resumen": "El programa es una secuencia de instrucciones que modifican el estado; en la variante procedural se agrupan en funciones que se llaman entre sí.",
+      "desarrollo": "El paradigma imperativo es el clásico: se describe una receta paso a paso. Ejecuta esto, luego esto otro, después esto, y cada instrucción puede alterar el estado de la aplicación (variables, memoria, ficheros). Lenguajes como C, C++, Java o Python se escriben en buena parte de esta forma.\n\nEl estilo procedural es una evolución natural. Además de instrucciones sueltas, se agrupan en procedimientos o funciones que se pueden reutilizar y llamar desde otras. Un programa se convierte en un árbol de funciones que invocan a funciones, cada una resolviendo un trozo, hasta combinarse en el resultado final.\n\nLa ventaja es la claridad: el orden de ejecución es explícito y se parece a cómo funciona el hardware. El inconveniente es que, cuando muchas partes modifican el mismo estado, se hace difícil razonar sobre qué cambió y cuándo. Los otros paradigmas surgen en parte para domar ese problema.",
+      "puntos_clave": [
+        "El programa es una secuencia de instrucciones.",
+        "Cada instrucción puede cambiar el estado.",
+        "Procedural: agrupa instrucciones en funciones reutilizables.",
+        "Las funciones llaman a otras funciones formando una jerarquía.",
+        "Con mucho estado compartido cuesta razonar sobre el programa."
+      ],
+      "cita_video": {
+        "inicio": "02:22",
+        "url": "https://www.youtube.com/watch?v=bQITKm7-63w&t=142s",
+        "que_cuenta": "Explica el paradigma imperativo y su variante procedural con funciones que llaman a otras funciones."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de flujo con una lista de pasos que modifican una variable, y un árbol de funciones que se llaman entre sí.",
+        "interaccion": "El usuario ejecuta paso a paso y observa los cambios de estado en cada instrucción."
+      },
+      "relacionados": ["paradigma-de-programacion", "programacion-orientada-a-objetos"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "programacion-orientada-a-objetos",
+      "titulo": "Programación orientada a objetos",
+      "resumen": "Agrupa funciones y datos en objetos que gestionan su propio estado y se comunican entre sí.",
+      "desarrollo": "En la programación orientada a objetos las funciones ya no actúan sobre todo el estado del programa, sino solo sobre el del objeto al que pertenecen. Un objeto reúne datos y los métodos que los modifican.\n\nPiensa en un coche con operaciones como acelerar, frenar y girar. Cambian su velocidad, su ángulo de giro y su posición, pero no pueden alterar el clima. El clima será otro objeto, con su método de llover, que puede afectar a la carretera por la que circula el coche, aunque éste no tiene poder para controlarlo.\n\nEl resultado es un programa organizado en unidades lógicas con responsabilidades claras, que colaboran enviándose mensajes. Es el paradigma dominante en lenguajes como Java y está presente en Python y muchos más. La ventaja principal es el encapsulamiento: se limita quién puede cambiar qué, y eso hace el código más fácil de mantener.",
+      "puntos_clave": [
+        "Un objeto agrupa estado y las operaciones que lo cambian.",
+        "Cada método modifica solo el estado de su objeto.",
+        "Los objetos colaboran comunicándose entre sí.",
+        "Encapsula responsabilidades en unidades lógicas.",
+        "Presente en Java, Python y muchos otros lenguajes."
+      ],
+      "cita_video": {
+        "inicio": "03:35",
+        "url": "https://www.youtube.com/watch?v=bQITKm7-63w&t=215s",
+        "que_cuenta": "Presenta la orientación a objetos con el ejemplo del coche y del clima, cada uno con su propio estado."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos cajas, Coche y Clima, cada una con su estado y sus métodos, y una flecha de influencia del clima hacia el coche.",
+        "interaccion": "El usuario llama a métodos de cada objeto y ve qué estado cambia y cuál queda protegido."
+      },
+      "relacionados": ["paradigma-imperativo-y-procedural", "paradigma-declarativo"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "paradigma-declarativo",
+      "titulo": "Paradigma declarativo",
+      "resumen": "El programador describe qué resultado quiere y deja que el sistema decida cómo obtenerlo, como ocurre con SQL.",
+      "desarrollo": "En los estilos imperativos defines los pasos. En los declarativos defines el objetivo. El ejemplo más claro es SQL: pides ciertas columnas de una tabla con unas condiciones y es el motor de bases de datos quien decide cómo acceder a los datos, qué índices usar y en qué orden calcular.\n\nLa gran ventaja es que se separa la intención de la ejecución. Quien escribe la consulta no tiene que preocuparse por la mecánica, y el motor puede optimizar de formas que el programador no haría a mano; además el mismo texto puede ganar velocidad al mejorar el motor.\n\nLa contrapartida es el control: a veces hace falta entender qué hace por debajo para explicar por qué una consulta es lenta. En la práctica, muchas tecnologías combinan partes declarativas, como las consultas, los estilos CSS o las plantillas, con código imperativo alrededor.",
+      "puntos_clave": [
+        "Se describe qué se quiere, no cómo conseguirlo.",
+        "SQL es el ejemplo más conocido.",
+        "El sistema decide el plan de ejecución.",
+        "Permite optimizaciones automáticas.",
+        "A veces hay que entender lo que ocurre por debajo."
+      ],
+      "cita_video": {
+        "inicio": "04:54",
+        "url": "https://www.youtube.com/watch?v=bQITKm7-63w&t=294s",
+        "que_cuenta": "Contrapone el estilo declarativo al imperativo con SQL como ejemplo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una consulta a la izquierda y, a la derecha, el plan de pasos que el motor genera por su cuenta.",
+        "interaccion": "El usuario cambia la consulta y ve cómo cambia el plan interno elegido por el motor."
+      },
+      "relacionados": ["programacion-funcional", "paradigma-imperativo-y-procedural"],
+      "avisos_rigor": [
+        "El autor duda si la programación funcional debe considerarse dentro del paradigma declarativo; la clasificación varía según la fuente."
+      ]
+    },
+    {
+      "id": "programacion-funcional",
+      "titulo": "Programación funcional y funciones puras",
+      "resumen": "Construye programas componiendo funciones puras, que no modifican estado externo y dan siempre el mismo resultado para los mismos argumentos.",
+      "desarrollo": "En el paradigma funcional el programa es un conjunto de funciones que reciben datos y devuelven resultados, sin tocar el estado de la aplicación. Una función pura cumple dos condiciones: no tiene efectos colaterales y su salida depende únicamente de sus entradas. Una suma de dos números es pura; una función que genera números aleatorios no, porque con la misma llamada da valores distintos.\n\nDe ahí nacen las ventajas. Las funciones puras se prueban con facilidad, porque basta comparar entrada y salida sin preparar el estado global. Y suelen producir menos errores, ya que no hay cambios ocultos que rastrear.\n\nLa influencia se nota en lenguajes cotidianos. Funciones como `map`, que aplican una operación a cada elemento de una lista, vienen de este mundo y existen en Python y JavaScript. Un lenguaje puramente funcional como Haskell obliga a pensar sin bucles mutables, recorriendo estructuras con recursión, lo cual amplía la forma de resolver problemas.",
+      "puntos_clave": [
+        "Función pura: sin efectos colaterales y misma entrada, misma salida.",
+        "Los programas son composición de funciones.",
+        "Las funciones puras son fáciles de probar.",
+        "Menos errores por falta de estado oculto.",
+        "Se refleja en funciones como map de lenguajes multiparadigma."
+      ],
+      "cita_video": {
+        "inicio": "05:38",
+        "url": "https://www.youtube.com/watch?v=bQITKm7-63w&t=338s",
+        "que_cuenta": "Explica la premisa de las funciones puras, su facilidad para probar y su presencia en lenguajes modernos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Cajas de funciones encadenadas con entradas y salidas, marcando en rojo las que dependen de estado externo.",
+        "interaccion": "El usuario introduce un efecto colateral en una función y ve cómo deja de ser predecible."
+      },
+      "relacionados": ["paradigma-de-programacion", "paradigma-declarativo"],
+      "avisos_rigor": []
+    }
+  ]
+}

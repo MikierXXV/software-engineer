@@ -1,0 +1,133 @@
+{
+  "id": "normalizacion",
+  "familia_id": "bases-de-datos",
+  "orden": 2,
+  "simbolo": "NF",
+  "titulo": "Normalización y desnormalización",
+  "sinonimos": [
+    "formas normales",
+    "1FN",
+    "2FN",
+    "3FN",
+    "desnormalización",
+    "duplicación de datos",
+    "dependencia transitiva",
+    "diseño de esquemas"
+  ],
+  "resumen": "Normalizar es repartir los datos en varias tablas siguiendo unas reglas, las formas normales, para que cada dato viva en un solo sitio y modificarlo no obligue a tocar muchas filas. En bases sin relaciones ni joins se hace a menudo lo contrario: se duplica a propósito para que las consultas sean rápidas.",
+  "idea": "Normalizar es ordenar las tablas en pasos sucesivos para que cada dato exista una sola vez y un cambio se haga en un único lugar; el precio es tener que unir tablas.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Tu dirección, apuntada una vez",
+        "texto": "Si cada nota que tomas lleva tu dirección escrita, al mudarte tendrás que corregirlas todas y alguna se te quedará con la vieja. Mejor **una ficha** con tu dirección y notas que solo la señalen.",
+        "icono": "datos"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "El punto de partida",
+      "texto": "Una tabla de pedidos con el cliente, su correo y una lista de productos en una sola celda. La lista no se puede consultar ni actualizar por elementos, y los datos del cliente **se repiten en cada pedido**."
+    },
+    {
+      "titulo": "Primera forma normal",
+      "texto": "Valores **atómicos**: nada de listas dentro de una celda. Cada producto de un pedido pasa a su propia fila."
+    },
+    {
+      "titulo": "Segunda forma normal",
+      "texto": "Cada columna depende de la **clave completa**, no de una parte. El cliente depende del pedido, no del producto, así que se separan pedidos, productos y líneas de pedido."
+    },
+    {
+      "titulo": "Tercera forma normal",
+      "texto": "Se eliminan las dependencias **transitivas**: columnas que dependen de otra que no es la clave. El correo es del cliente, no del pedido: se crea una tabla de clientes y el pedido guarda la referencia."
+    },
+    {
+      "titulo": "El resultado y su precio",
+      "texto": "Cada dato existe una sola vez. Para reconstruir un pedido completo, en cambio, hay que **unir varias tablas**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Las tres primeras formas normales",
+    "columnas": [
+      "Primera",
+      "Segunda",
+      "Tercera"
+    ],
+    "filas": [
+      {
+        "criterio": "Pide",
+        "valores": [
+          "Valores atómicos: nada de listas en una celda",
+          "Que cada columna dependa de la clave completa, no de una parte",
+          "Sin dependencias transitivas: nada que dependa de una columna que no es la clave"
+        ]
+      },
+      {
+        "criterio": "En el ejemplo de pedidos",
+        "valores": [
+          "Cada producto de un pedido pasa a su propia fila",
+          "Se separan pedidos, productos y líneas de pedido",
+          "El correo va a una tabla de clientes; el pedido solo guarda la referencia"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Repetir los datos del cliente en cada pedido",
+    "texto": "Si cambia el correo hay que editar muchas filas, y es fácil dejarse alguna con el valor viejo: la base **se contradice a sí misma**. Pruébalo en la máquina: «Diseño de las tablas» → «Una sola tabla»."
+  },
+  "cuando": {
+    "si": [
+      "Quieres que un cambio se haga en **un único lugar**.",
+      "Una celda guarda una lista que necesitas consultar o actualizar por elementos."
+    ],
+    "no": [
+      "Reconstruir un pedido completo obliga a unir varias tablas.",
+      "En bases sin relaciones ni joins, como DynamoDB, se **desnormaliza** a propósito."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Desnormalizar a propósito",
+      "texto": "En bases como DynamoDB el criterio se invierte: se duplica información para que una consulta lea todo de golpe."
+    },
+    {
+      "titulo": "La idea de fondo es la misma",
+      "texto": "En ambos mundos se diseña el esquema según las consultas que se van a hacer y el coste de mantener la coherencia que se está dispuesto a asumir. Normalizar no es siempre mejor."
+    }
+  ],
+  "puntos_clave": [
+    "Objetivo: que cada dato exista en un solo lugar para no tener que actualizarlo en varios",
+    "Primera forma normal: valores atómicos, sin listas dentro de una celda",
+    "Segunda forma normal: cada columna depende de toda la clave, no de una parte",
+    "Tercera forma normal: se eliminan las dependencias transitivas con tablas propias y referencias",
+    "En bases sin joins se desnormaliza a propósito para consultar más rápido"
+  ],
+  "matices": [
+    "El vídeo cubre solo las tres primeras formas normales; existen formas superiores que no menciona.",
+    "La máquina enlaza los pedidos con el nombre del cliente para que se lea mejor; en una base real se usaría un identificador, porque los nombres se repiten y cambian."
+  ],
+  "video": {
+    "id": "xz1fJ7M2g-o",
+    "titulo": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos",
+    "inicio": "16:31",
+    "segundos": 991,
+    "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=991s",
+    "que_cuenta": "Recorre las tres formas normales con un ejemplo de pedidos, hasta llegar a una estructura sin repeticiones."
+  },
+  "relacionados": [
+    "tipos-de-bases-de-datos",
+    "indices-de-base-de-datos",
+    "modelado-por-patrones-de-acceso",
+    "transacciones-acid"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una tabla de pedidos que se divide con una animación en varias al pasar de la primera a la tercera forma normal, con las celdas repetidas resaltadas antes de la separación.",
+    "interaccion": "El usuario avanza de una forma normal a otra y cambia el correo de un cliente: ve cuántas filas hay que editar en cada estado y cuántas uniones cuesta reconstruir un pedido."
+  }
+}

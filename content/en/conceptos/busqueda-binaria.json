@@ -1,0 +1,142 @@
+{
+  "id": "busqueda-binaria",
+  "familia_id": "fundamentos-cs",
+  "orden": 8,
+  "simbolo": "BS",
+  "titulo": "Binary search",
+  "sinonimos": [
+    "binary search",
+    "búsqueda binaria",
+    "linear search",
+    "búsqueda lineal",
+    "dichotomic search",
+    "búsqueda dicotómica",
+    "divide and conquer",
+    "divide y vencerás",
+    "log n"
+  ],
+  "resumen": "Binary search locates a value in a sorted, index-accessible collection by discarding half of the candidates at each step, at logarithmic cost: a million elements in about twenty steps. It is written with recursion or a loop, and it requires keeping the order.",
+  "idea": "Binary search looks at the middle element of a sorted collection and discards half at every step: a million elements are solved in about twenty steps.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Finding page 859 in a 2,000-page book",
+        "texto": "You open at the middle and see you have reached page 1020: the whole second half is **unnecessary**. You repeat with the half that remains.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The starting point: linear",
+      "texto": "Compare with every element, in order. In [4, 1, 3, 5, 2, 6], looking for 6 means checking all six positions: linear cost, **O(n)**."
+    },
+    {
+      "titulo": "Two conditions",
+      "texto": "Being able to jump to any position by its index (an array can, a linked list cannot) and the data being **sorted**."
+    },
+    {
+      "titulo": "Look at the middle element",
+      "texto": "If it is the one sought, stop; if the target is smaller go left, if larger go right. You must know whether the order is ascending or descending."
+    },
+    {
+      "titulo": "Repeat with the remaining half",
+      "texto": "Splitting the problem in half at each step, the number of steps grows with the **logarithm** of the size."
+    },
+    {
+      "titulo": "Sort once, search many times",
+      "texto": "Sorting once and searching many times usually pays off, or use the function the library already provides."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Recursive or with a loop",
+    "lenguaje": "ts",
+    "intro": "The recursive version receives the array, the left and right bounds and the target. The iterative one keeps the same bounds in variables inside a `while` loop. Both assume an ascending sorted row.",
+    "variantes": [
+      {
+        "etiqueta": "Recursive",
+        "codigo": "function search(v: number[], left: number, right: number, target: number): number {\n  if (left > right) return -1                          // bounds crossed: not found (base case)\n  const mid = left + Math.floor((right - left) / 2)   // avoids overflow with large indices\n  if (v[mid] === target) return mid                    // found (base case)\n  if (v[mid] > target) return search(v, left, mid - 1, target)\n  return search(v, mid + 1, right, target)             // the ±1: mid was already checked\n}\n\nconst row = [3, 8, 12, 17, 21, 26, 30]\nsearch(row, 0, row.length - 1, 26)                    // 5",
+        "nota": "Two base cases: the bounds cross (−1 is returned, a **sentinel** value) or the middle is the target."
+      },
+      {
+        "etiqueta": "Iterative",
+        "codigo": "function searchIterative(v: number[], target: number): number {\n  let left = 0\n  let right = v.length - 1\n  while (left <= right) {                              // keep going while they do not cross\n    const mid = left + Math.floor((right - left) / 2)\n    if (v[mid] === target) return mid\n    if (v[mid] > target) right = mid - 1\n    else left = mid + 1\n  }\n  return -1\n}\n\nsearchIterative([3, 8, 12, 17, 21, 26, 30], 26)        // 5",
+        "nota": "Same result **without using call-stack space**; that is why it is the usual one in production."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the source’s description (bounds, midpoint, two base cases), but the lines are this site’s, not the video’s."
+  },
+  "error_tipico": {
+    "titulo": "Searching an unsorted row",
+    "texto": "If the data is not sorted, discarding a half can leave out the very item. Try it in the machine: under “Row” choose “Unsorted” and watch binary search miss a value that is there."
+  },
+  "cuando": {
+    "si": [
+      "The collection is **sorted** and accessed by **index**, as in an array.",
+      "You will **search many times** over the same data: sorting once pays off.",
+      "The collection is large: a million elements, **about twenty steps**."
+    ],
+    "no": [
+      "The data is **unsorted**: any position may hide the item and only linear search remains.",
+      "You cannot jump by index, as in a **linked list**."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "puntos_clave": [
+    "Requires sorted data and direct index access",
+    "Compares with the middle element and discards the half that can't contain the target",
+    "Logarithmic cost versus linear: a million elements, about twenty steps",
+    "Recursive or with a while loop; the bounds cross when the value doesn't exist",
+    "Sorting once and searching many times usually pays off"
+  ],
+  "video": {
+    "id": "OfqrO2hUEZY",
+    "titulo": "El ALGORITMO de Búsqueda que todo desarrollador DEBERÍA CONOCER",
+    "inicio": "03:03",
+    "segundos": 183,
+    "url": "https://www.youtube.com/watch?v=OfqrO2hUEZY&t=183s",
+    "que_cuenta": "Introduces binary search with the analogy of the 2000-page book and explains the rule of discarding half.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Teoría"
+      },
+      {
+        "inicio": 333,
+        "titulo": "Anuncio"
+      },
+      {
+        "inicio": 360,
+        "titulo": "Empieza el código"
+      },
+      {
+        "inicio": 495,
+        "titulo": "Versión recursiva"
+      },
+      {
+        "inicio": 835,
+        "titulo": "Versión iterativa"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "eOow74IMTpc",
+      "titulo": "5 ALGORITMOS que DEBERÍAS (al menos) conocer"
+    }
+  ],
+  "relacionados": [
+    "notacion-asintotica",
+    "algoritmos-de-ordenacion",
+    "arrays-y-listas-enlazadas",
+    "recursividad",
+    "indices-de-base-de-datos"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A sorted row of numbers where a range narrows step by step, striking out the discarded half and highlighting the midpoint; beside it, the same row traversed by a linear cursor with a comparison counter, and a call stack or a table of left, right and mid depending on the version.",
+    "interaccion": "The user chooses the target and the size, advances step by step and compares the number of linear and binary comparisons; switches between the recursive and iterative versions and unsorts the row to see the algorithm fail."
+  }
+}

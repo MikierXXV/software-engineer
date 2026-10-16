@@ -1,0 +1,366 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 10Empezamos en A: es lo único en la cola. Una cola saca siempre al que lleva más tiempo esperando. Pulsa «Visitar el siguiente», o toca otro nodo para cambiar el origen.",
+    "med": "Visitados0 de 9 | En la frontera1",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 10Sale A de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: B y C y D.",
+    "med": "Visitados1 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 10Sale B de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: E.",
+    "med": "Visitados2 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 10Sale C de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: F.",
+    "med": "Visitados3 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 10Sale D de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: G.",
+    "med": "Visitados4 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 10Sale E de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: H.",
+    "med": "Visitados5 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 10Sale F de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: I.",
+    "med": "Visitados6 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 10Sale G de la cabeza de la cola (el primero en entrar). No tiene vecinos nuevos: no entra nada.",
+    "med": "Visitados7 de 9 | En la frontera2",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 10Sale H de la cabeza de la cola (el primero en entrar). No tiene vecinos nuevos: no entra nada.",
+    "med": "Visitados8 de 9 | En la frontera1",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Paso 10 de 10Sale I de la cabeza de la cola (el primero en entrar). No tiene vecinos nuevos: no entra nada. Recorrido en anchura terminado: A → B → C → D → E → F → G → H → I. Visitó nivel a nivel, como una onda.",
+    "med": "Visitados9 de 9 | En la frontera0",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "En anchura (cola)",
+    "En profundidad (pila)",
+    "Dijkstra (prioridad)",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Visitar el siguiente",
+    "Reto: ¿qué nodo sale?"
+   ],
+   "medidores": [
+    "Visitados0 de 9",
+    "En la frontera1"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Un grafo de nueve nodos, de la A a la I, recorrido desde un nodo de origen que se cambia tocándolo. A la derecha (debajo, en pantallas estrechas) se ve la frontera: la estructura que guarda lo pendiente, que es una cola en el recorrido en anchura, una pila en el de profundidad y una cola de priorida",
+   "total": 10
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 10We start at A: it is the only thing in the queue. A queue always takes out whoever has waited longest. Press “Visit the next one”, or tap another node to change the start.",
+    "med": "Visited0 of 9 | In the frontier1",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 10A leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: B and C and D.",
+    "med": "Visited1 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 10B leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: E.",
+    "med": "Visited2 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 10C leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: F.",
+    "med": "Visited3 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 10D leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: G.",
+    "med": "Visited4 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 10E leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: H.",
+    "med": "Visited5 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 10F leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: I.",
+    "med": "Visited6 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 10G leaves from the head of the queue (the first one in). It has no new neighbors: nothing enters.",
+    "med": "Visited7 of 9 | In the frontier2",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 10H leaves from the head of the queue (the first one in). It has no new neighbors: nothing enters.",
+    "med": "Visited8 of 9 | In the frontier1",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Step 10 of 10I leaves from the head of the queue (the first one in). It has no new neighbors: nothing enters. Breadth-first traversal done: A → B → C → D → E → F → G → H → I. It went level by level, like a wave.",
+    "med": "Visited9 of 9 | In the frontier0",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Breadth-first (queue)",
+    "Depth-first (stack)",
+    "Dijkstra (priority)",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Visit the next one",
+    "Challenge: which node leaves?"
+   ],
+   "medidores": [
+    "Visited0 of 9",
+    "In the frontier1"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "A graph of nine nodes, A to I, traversed from a starting node you change by tapping it. On the right (below, on narrow screens) you see the frontier: the structure holding what is pending, which is a queue in breadth-first traversal, a stack in depth-first and a priority queue in Dijkstra; the token",
+   "total": 10
+  },
+  "medInicial": []
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 10Empezamos en A: es lo único en la cola. Una cola saca siempre al que lleva más tiempo esperando. Pulsa «Visitar el siguiente», o toca otro nodo para cambiar el origen.",
+    "med": "Visitados0 de 9 | En la frontera1",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 10Sale A de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: B y C y D.",
+    "med": "Visitados1 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 10Sale B de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: E.",
+    "med": "Visitados2 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 10Sale C de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: F.",
+    "med": "Visitados3 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 10Sale D de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: G.",
+    "med": "Visitados4 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 10Sale E de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: H.",
+    "med": "Visitados5 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 10Sale F de la cabeza de la cola (el primero en entrar). Entran al final sus vecinos aún no descubiertos: I.",
+    "med": "Visitados6 de 9 | En la frontera3",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 10Sale G de la cabeza de la cola (el primero en entrar). No tiene vecinos nuevos: no entra nada.",
+    "med": "Visitados7 de 9 | En la frontera2",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 10Sale H de la cabeza de la cola (el primero en entrar). No tiene vecinos nuevos: no entra nada.",
+    "med": "Visitados8 de 9 | En la frontera1",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Paso 10 de 10Sale I de la cabeza de la cola (el primero en entrar). No tiene vecinos nuevos: no entra nada. Recorrido en anchura terminado: A → B → C → D → E → F → G → H → I. Visitó nivel a nivel, como una onda.",
+    "med": "Visitados9 de 9 | En la frontera0",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "En anchura (cola)",
+    "En profundidad (pila)",
+    "Dijkstra (prioridad)",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Visitar el siguiente",
+    "Reto: ¿qué nodo sale?"
+   ],
+   "medidores": [
+    "Visitados0 de 9",
+    "En la frontera1"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Un grafo de nueve nodos, de la A a la I, recorrido desde un nodo de origen que se cambia tocándolo. A la derecha (debajo, en pantallas estrechas) se ve la frontera: la estructura que guarda lo pendiente, que es una cola en el recorrido en anchura, una pila en el de profundidad y una cola de priorida",
+   "total": 10
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 10We start at A: it is the only thing in the queue. A queue always takes out whoever has waited longest. Press “Visit the next one”, or tap another node to change the start.",
+    "med": "Visited0 of 9 | In the frontier1",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 10A leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: B and C and D.",
+    "med": "Visited1 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 10B leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: E.",
+    "med": "Visited2 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 10C leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: F.",
+    "med": "Visited3 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 10D leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: G.",
+    "med": "Visited4 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 10E leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: H.",
+    "med": "Visited5 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 10F leaves from the head of the queue (the first one in). Its not-yet-discovered neighbors join at the end: I.",
+    "med": "Visited6 of 9 | In the frontier3",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 10G leaves from the head of the queue (the first one in). It has no new neighbors: nothing enters.",
+    "med": "Visited7 of 9 | In the frontier2",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 10H leaves from the head of the queue (the first one in). It has no new neighbors: nothing enters.",
+    "med": "Visited8 of 9 | In the frontier1",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Step 10 of 10I leaves from the head of the queue (the first one in). It has no new neighbors: nothing enters. Breadth-first traversal done: A → B → C → D → E → F → G → H → I. It went level by level, like a wave.",
+    "med": "Visited9 of 9 | In the frontier0",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Breadth-first (queue)",
+    "Depth-first (stack)",
+    "Dijkstra (priority)",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Visit the next one",
+    "Challenge: which node leaves?"
+   ],
+   "medidores": [
+    "Visited0 of 9",
+    "In the frontier1"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "A graph of nine nodes, A to I, traversed from a starting node you change by tapping it. On the right (below, on narrow screens) you see the frontier: the structure holding what is pending, which is a queue in breadth-first traversal, a stack in depth-first and a priority queue in Dijkstra; the token",
+   "total": 10
+  },
+  "medInicial": []
+ }
+}

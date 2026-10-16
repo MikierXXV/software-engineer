@@ -1,0 +1,229 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "ciclo",
+  "parametros": {
+    "alternativa": "The Scrum cycle: a backlog prioritized by the Product Owner feeds sprint planning; during the sprint there is a daily meeting; at the end come the increment review and the retrospective, and it starts over. If a change arrives mid-sprint, it doesn't go in: it is added to the backlog and handled in the next one.",
+    "resolucion": "Scrum chops work into short cycles with a fixed goal. Changing course is possible, but between sprints: that way the team can concentrate while the business still rules over priorities.",
+    "controles": [
+      {
+        "id": "caso",
+        "etiqueta": "What happens",
+        "opciones": [
+          {
+            "id": "normal",
+            "etiqueta": "A normal sprint"
+          },
+          {
+            "id": "cambio",
+            "etiqueta": "A change arrives mid-sprint",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "The sprint is under way with its goal fixed. The team works on the chosen backlog items.",
+                  "activos": [
+                    "sprint"
+                  ]
+                },
+                {
+                  "texto": "An urgent request arrives from the business mid-sprint.",
+                  "muestra": [
+                    "cambio"
+                  ],
+                  "activos": [
+                    "cambio"
+                  ]
+                },
+                {
+                  "texto": "It doesn't go into the current sprint: the Product Owner adds it to the backlog and decides its priority.",
+                  "mensajes": [
+                    {
+                      "de": "cambio",
+                      "a": "backlog",
+                      "etiqueta": "new"
+                    }
+                  ],
+                  "activos": [
+                    "po"
+                  ]
+                },
+                {
+                  "texto": "The sprint ends with its goal intact, and what has been done is reviewed.",
+                  "mensajes": [
+                    {
+                      "de": "sprint",
+                      "a": "revision"
+                    }
+                  ],
+                  "activos": [
+                    "revision"
+                  ]
+                },
+                {
+                  "texto": "At the next planning, the request competes with the rest to get in.",
+                  "mensajes": [
+                    {
+                      "de": "backlog",
+                      "a": "plan",
+                      "etiqueta": "chooses"
+                    }
+                  ],
+                  "activos": [
+                    "plan"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "po",
+        "tipo": "ficha",
+        "x": 14,
+        "y": 12,
+        "etiqueta": "Product Owner",
+        "rol": "acento"
+      },
+      {
+        "id": "backlog",
+        "tipo": "cilindro",
+        "x": 14,
+        "y": 50,
+        "etiqueta": "Backlog",
+        "sub": "prioritized"
+      },
+      {
+        "id": "plan",
+        "x": 40,
+        "y": 18,
+        "etiqueta": "Planning"
+      },
+      {
+        "id": "sprint",
+        "x": 66,
+        "y": 50,
+        "etiqueta": "Sprint",
+        "sub": "daily meeting"
+      },
+      {
+        "id": "revision",
+        "x": 40,
+        "y": 82,
+        "etiqueta": "Review"
+      },
+      {
+        "id": "retro",
+        "x": 86,
+        "y": 84,
+        "etiqueta": "Retrospective"
+      },
+      {
+        "id": "cambio",
+        "tipo": "ficha",
+        "x": 86,
+        "y": 16,
+        "etiqueta": "Urgent change",
+        "oculto": true
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "po",
+        "a": "backlog",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "backlog",
+        "a": "plan"
+      },
+      {
+        "de": "plan",
+        "a": "sprint"
+      },
+      {
+        "de": "sprint",
+        "a": "revision"
+      },
+      {
+        "de": "revision",
+        "a": "retro"
+      },
+      {
+        "de": "retro",
+        "a": "backlog",
+        "estilo": "punteado"
+      },
+      {
+        "de": "cambio",
+        "a": "backlog",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The Product Owner keeps the backlog ordered by value.",
+        "activos": [
+          "po",
+          "backlog"
+        ]
+      },
+      {
+        "texto": "At planning, the team chooses what fits in the sprint and sets its goal.",
+        "mensajes": [
+          {
+            "de": "backlog",
+            "a": "plan",
+            "etiqueta": "chooses"
+          }
+        ],
+        "activos": [
+          "plan"
+        ]
+      },
+      {
+        "texto": "During the sprint, the team works and syncs every day in a short meeting.",
+        "mensajes": [
+          {
+            "de": "plan",
+            "a": "sprint"
+          }
+        ],
+        "activos": [
+          "sprint"
+        ]
+      },
+      {
+        "texto": "At the end, the review shows the finished increment to the business and collects its opinion.",
+        "mensajes": [
+          {
+            "de": "sprint",
+            "a": "revision"
+          }
+        ],
+        "activos": [
+          "revision"
+        ]
+      },
+      {
+        "texto": "The retrospective looks at how the work went and decides what to improve. And around again.",
+        "mensajes": [
+          {
+            "de": "revision",
+            "a": "retro"
+          },
+          {
+            "de": "retro",
+            "a": "backlog"
+          }
+        ],
+        "activos": [
+          "retro"
+        ]
+      }
+    ]
+  }
+}

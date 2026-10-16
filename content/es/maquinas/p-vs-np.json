@@ -1,0 +1,41 @@
+{
+  "mecanica": "curva-de-coste",
+  "tipo": "comparar",
+  "parametros": {
+    "modo": "exponencial",
+    "alternativa": "Una gráfica en escala logarítmica con el tamaño del problema en horizontal y las operaciones en vertical. Las curvas polinómicas, n al cuadrado y n al cubo, suben despacio; la exponencial 2 elevado a n y el factorial se disparan fuera de la gráfica. Un deslizador elige n y se lee cuánto tardaría cada una en un ordenador o en un supercomputador.",
+    "resolucion": "Un algoritmo polinómico sigue siendo práctico al crecer el problema; uno exponencial deja de serlo con tamaños modestos, ni con una máquina mil millones de veces más rápida. Los problemas NP-completos no tienen un algoritmo polinómico conocido: de ahí la pregunta de P contra NP.",
+    "ritmos": [
+      {
+        "id": "pc",
+        "etiqueta": "Un ordenador (10⁹ op/s)",
+        "valor": 1000000000
+      },
+      {
+        "id": "super",
+        "etiqueta": "Un supercomputador (10¹⁸ op/s)",
+        "valor": 1000000000000000000
+      }
+    ],
+    "rotulos": {
+      "ctl_n": "Tamaño n",
+      "ctl_ritmo": "Velocidad",
+      "eje_x": "Tamaño del problema (n)",
+      "eje_y": "Operaciones (escala log.)",
+      "s_cuad": "n²",
+      "s_cub": "n³",
+      "s_exp": "2ⁿ",
+      "s_fact": "n!",
+      "lec_item": "{ops} operaciones ({t})",
+      "lec_exp": "Con n = {n}: n² → {cuad}; n³ → {cub}; 2ⁿ → {exp}; n! → {fact}.",
+      "t_instante": "menos de un milisegundo",
+      "t_ms": "{v} ms",
+      "t_s": "{v} s",
+      "t_min": "{v} min",
+      "t_h": "{v} h",
+      "t_d": "{v} días",
+      "t_a": "{v} años",
+      "t_universo": "{v} veces la edad del universo"
+    }
+  }
+}

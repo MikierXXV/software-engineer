@@ -1,0 +1,186 @@
+{
+  "video": {
+    "id": "rqOaZf4xMlI",
+    "titulo": "7 Patrones de Diseño que todo Programador Debería Conocer",
+    "url": "https://www.youtube.com/watch?v=rqOaZf4xMlI",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "factory-method",
+      "titulo": "Factory Method",
+      "resumen": "Patrón creacional que delega en una fábrica la decisión de qué clase concreta instanciar, de modo que el código cliente solo conoce una abstracción.",
+      "desarrollo": "Cuando programas contra interfaces, tarde o temprano alguien tiene que escribir el `new` de una clase real. Si ese `new` vive en el código principal, la dependencia con la clase concreta vuelve por la puerta de atrás y se rompe la idea de depender de abstracciones. El Factory Method aparta esa decisión a un lugar propio: una interfaz de fábrica con un método que devuelve un producto abstracto.\n\nImagina una aplicación de logística que maneja vehículos. Definimos una fábrica abstracta con un método `crearVehiculo()`, y tres fábricas hijas: una devuelve coches, otra motos y otra camiones. El código que necesita un vehículo recibe una fábrica y le pide uno; no sabe ni le importa qué tipo ha salido, solo que cumple el contrato de vehículo.\n\nLa ventaja es que añadir un cuarto tipo, por ejemplo bicicletas, consiste en escribir una nueva fábrica y un nuevo producto, sin tocar el código que ya funciona. El coste es más clases y más indirección, así que compensa cuando de verdad hay variantes que pueden crecer.",
+      "puntos_clave": [
+        "Evita escribir `new` de clases concretas en el código de negocio.",
+        "Se apoya en herencia: una fábrica abstracta y varias fábricas concretas.",
+        "Pone en práctica la D de SOLID: depender de abstracciones y no de clases reales.",
+        "Añadir variantes no obliga a modificar a los clientes.",
+        "Es un patrón creacional: resuelve cómo se construyen los objetos."
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=rqOaZf4xMlI&t=62s",
+        "que_cuenta": "Plantea el problema de crear objetos sin depender de clases concretas y lo ilustra con fábricas de coches, motos y camiones."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Diagrama con un cliente, la fábrica abstracta y tres fábricas concretas, cada una produciendo un tipo de vehículo distinto.",
+        "interaccion": "El usuario elige una fábrica y ve cómo el cliente recibe un producto diferente sin que cambie ninguna de sus flechas."
+      },
+      "relacionados": [
+        "principios-solid",
+        "builder",
+        "inyeccion-de-dependencias"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "patron-strategy",
+      "titulo": "Strategy",
+      "resumen": "Patrón de comportamiento que encapsula algoritmos intercambiables detrás de una interfaz para poder cambiarlos en ejecución.",
+      "desarrollo": "Strategy separa el qué se hace del cómo se hace. Un objeto no lleva el algoritmo dentro, sino que guarda una referencia a otro objeto que lo implementa, y le delega el trabajo cada vez que hace falta. Como todas las variantes comparten interfaz, se pueden sustituir mientras el programa corre.\n\nPiensa en un videojuego donde los enemigos atacan según el arma que llevan. Existe una abstracción `Arma` con el método `atacar()`, y las clases `Espada` y `Lanza` lo implementan a su manera. El enemigo tiene un atributo de tipo `Arma`; si recoge otra del suelo, simplemente se reasigna y su forma de atacar cambia, sin condicionales ni subclases de enemigo.\n\nHay un matiz moderno importante. En lenguajes donde las funciones son valores, como JavaScript o TypeScript, la misma idea se resuelve pasando una función por parámetro, sin clases ni jerarquías. Por eso el patrón se ve menos en estilo funcional y conserva su sitio sobre todo en lenguajes muy orientados a objetos.",
+      "puntos_clave": [
+        "Inyecta comportamiento en lugar de codificarlo con condicionales.",
+        "El comportamiento se puede cambiar en tiempo de ejecución.",
+        "Cada estrategia es una clase que implementa la misma interfaz.",
+        "En lenguajes multiparadigma suele bastar con pasar una función.",
+        "Es un patrón de comportamiento."
+      ],
+      "cita_video": {
+        "inicio": "03:05",
+        "url": "https://www.youtube.com/watch?v=rqOaZf4xMlI&t=185s",
+        "que_cuenta": "Explica Strategy con enemigos y armas intercambiables y apunta que pierde peso cuando se pueden pasar funciones."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un enemigo con una ranura de arma; al lado, espada y lanza como piezas que encajan en esa ranura.",
+        "interaccion": "El usuario arrastra un arma a la ranura y pulsa atacar para ver cómo cambia el resultado del ataque."
+      },
+      "relacionados": [
+        "polimorfismo",
+        "inyeccion-de-dependencias",
+        "programacion-funcional"
+      ],
+      "avisos_rigor": [
+        "Que Strategy esté en desuso en paradigmas modernos es una apreciación del autor; sigue siendo habitual en código orientado a objetos."
+      ]
+    },
+    {
+      "id": "patron-observer",
+      "titulo": "Observer",
+      "resumen": "Patrón de comportamiento en el que un objeto avisa automáticamente a una lista de suscriptores cada vez que cambia.",
+      "desarrollo": "Observer resuelve la comunicación uno a muchos sin acoplar al emisor con los receptores. El objeto observado mantiene una colección de suscriptores y, cuando ocurre algo relevante, recorre esa colección y llama a un método común de cada uno. Todos los suscriptores implementan la misma interfaz, así que el emisor no necesita saber qué hace cada cual con el aviso.\n\nUn canal de vídeo es un buen ejemplo. El canal guarda a sus seguidores; al publicar un vídeo nuevo itera sobre ellos y les envía la notificación. Un seguidor puede apuntarse o borrarse en cualquier momento y el canal no cambia una línea.\n\nEs la base de muchísimo código de interfaces: pulsar un botón y que se actualice otra zona de la pantalla, o los observables de librerías como Angular y RxJS. El riesgo está en perder de vista quién reacciona a qué, y en olvidar darse de baja, lo que provoca fugas de memoria.",
+      "puntos_clave": [
+        "Relación uno a muchos entre un emisor y sus suscriptores.",
+        "Los suscriptores comparten una interfaz de notificación.",
+        "El emisor no conoce los detalles de quien le escucha.",
+        "Muy usado en frontend y en programación reactiva.",
+        "Conviene gestionar las bajas para no dejar suscripciones huérfanas."
+      ],
+      "cita_video": {
+        "inicio": "04:39",
+        "url": "https://www.youtube.com/watch?v=rqOaZf4xMlI&t=279s",
+        "que_cuenta": "Presenta Observer con el ejemplo de un canal que avisa a sus suscriptores y lo conecta con el uso en Angular y frontend."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un nodo emisor central con flechas hacia varios suscriptores que se iluminan cuando el emisor cambia.",
+        "interaccion": "El usuario añade o quita suscriptores y pulsa publicar para ver quién recibe el aviso."
+      },
+      "relacionados": [
+        "programacion-reactiva",
+        "patron-strategy"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "patron-decorator",
+      "titulo": "Decorator",
+      "resumen": "Patrón estructural que envuelve un objeto o función para añadirle comportamiento sin modificar su implementación.",
+      "desarrollo": "Decorator parece una paradoja: ampliar algo sin tocarlo. Se consigue con una envoltura que expone la misma interfaz que el objeto original, delega en él y añade su propio trabajo antes o después de la llamada. Quien lo usa no distingue si habla con el original o con el envuelto.\n\nSupón una clase que lanza consultas a una base de datos. Si quieres registrar cada consulta en un log, no la editas: creas un decorador que escribe en el log, llama a la consulta real y vuelve a escribir al terminar. Puedes apilar varios decoradores, uno para el log, otro para medir tiempos, otro para reintentos.\n\nEn el desarrollo de APIs lo vemos a diario. Las anotaciones con arroba sobre una función en Python (Flask) o en TypeScript aplican la misma idea de envolver (aunque no son exactamente el patrón del catálogo clásico), por ejemplo para comprobar permisos antes de ejecutar un endpoint sin tocar su cuerpo. Cuidado: el patrón comparte forma con proxy y adapter, pero la intención es distinta; el decorator añade capacidades y conserva la interfaz.",
+      "puntos_clave": [
+        "Añade funcionalidad sin modificar el código original.",
+        "La envoltura mantiene la misma interfaz que lo envuelto.",
+        "Se pueden apilar varios decoradores.",
+        "Las arrobas de Flask o TypeScript son una forma de escribirlo.",
+        "Casos típicos: logs, permisos, caché y métricas."
+      ],
+      "cita_video": {
+        "inicio": "06:13",
+        "url": "https://www.youtube.com/watch?v=rqOaZf4xMlI&t=373s",
+        "que_cuenta": "Muestra el decorator como envoltorio que añade logs o permisos y lo relaciona con las anotaciones de servidores web."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Capas concéntricas, como una cebolla, alrededor de una función central; la llamada atraviesa cada capa de ida y vuelta.",
+        "interaccion": "El usuario activa o desactiva capas (log, permisos, caché) y ve cómo cambia el recorrido de la petición."
+      },
+      "relacionados": [
+        "patron-adapter",
+        "middleware"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "builder",
+      "titulo": "Builder",
+      "resumen": "Patrón creacional que construye objetos complejos paso a paso mediante un constructor auxiliar, evitando constructores con decenas de parámetros.",
+      "desarrollo": "Las clases crecen y sus constructores también. Cuando llegas a veinte parámetros, una llamada como `new Config(true, true, \"\", false, [], ...)` es ilegible: nadie sabe qué significa cada posición. Builder propone un objeto auxiliar con métodos para fijar cada valor de forma explícita y un método final que entrega el resultado.\n\nEs como encargar una reforma a un contratista. No compras la pintura ni colocas ladrillos tú mismo: le dices qué suelo, qué paredes y qué tejado quieres, y al terminar te entrega la casa. Con código sería `new HouseBuilder().suelo(\"madera\").paredes(\"blanco\").tejado(\"teja\").build()`.\n\nLos nombres de los métodos documentan la intención, los valores opcionales se omiten sin ruido y la validación puede ejecutarse una sola vez en `build()`. Muchas librerías lo ofrecen ya con una interfaz fluida, y es habitual en la construcción de peticiones HTTP o consultas.",
+      "puntos_clave": [
+        "Resuelve los constructores con muchos parámetros.",
+        "Fija los valores con métodos que se leen por su nombre.",
+        "El método final (`build`, `create`) devuelve el objeto terminado.",
+        "Permite validar el conjunto antes de construir.",
+        "Es un patrón creacional."
+      ],
+      "cita_video": {
+        "inicio": "08:47",
+        "url": "https://www.youtube.com/watch?v=rqOaZf4xMlI&t=527s",
+        "que_cuenta": "Describe el problema de los constructores interminables y presenta el builder con la analogía del contratista."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una casa que se va dibujando por piezas según se llaman los pasos del builder, comparada con un constructor lleno de booleanos.",
+        "interaccion": "El usuario elige suelo, paredes y tejado y pulsa construir para ver el objeto final y el código equivalente."
+      },
+      "relacionados": [
+        "factory-method",
+        "patron-singleton"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "patron-singleton",
+      "titulo": "Singleton",
+      "resumen": "Patrón creacional que garantiza una única instancia de una clase con un punto de acceso global, muy usado y muy discutido.",
+      "desarrollo": "Singleton persigue dos cosas distintas: que solo exista una instancia (por ejemplo, una conexión a base de datos) y que cualquiera pueda alcanzarla con una llamada como `getInstance()`. La primera meta es razonable; la segunda es la que genera problemas.\n\nEl acceso global esconde las dependencias. Mirando la firma de una clase no se ve que necesita la base de datos, porque la pide por dentro. Además, en las pruebas no puedes pasarle una base de datos falsa sin trucos para sustituir lo que devuelve el singleton, lo que vuelve los tests frágiles.\n\nLa alternativa es crear la instancia una vez en el punto de arranque y pasarla a quien la necesite, por constructor o por setter. Si propagarla a mano por toda la jerarquía resulta pesado, un contenedor de inyección de dependencias, como el de Angular, mantiene una sola instancia sin acceso global. Usar singleton es aceptable cuando ahorra mucho trabajo, asumiendo sus riesgos.",
+      "puntos_clave": [
+        "Dos objetivos: instancia única y acceso global.",
+        "El acceso global oculta dependencias y complica los tests.",
+        "Una sola instancia sí tiene sentido para recursos como conexiones.",
+        "La inyección de dependencias da la unicidad sin el acceso global.",
+        "Úsalo con moderación y sabiendo qué se arriesga."
+      ],
+      "cita_video": {
+        "inicio": "10:52",
+        "url": "https://www.youtube.com/watch?v=rqOaZf4xMlI&t=652s",
+        "que_cuenta": "Expone qué problemas intenta resolver el singleton y por qué el autor desconfía de su acceso global."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos diagramas: muchas clases que alcanzan directamente una única base de datos, frente a clases que la reciben desde fuera.",
+        "interaccion": "El usuario sustituye la base de datos por una falsa y ve en qué esquema hace falta tocar el código."
+      },
+      "relacionados": [
+        "inyeccion-de-dependencias",
+        "principios-solid",
+        "builder"
+      ],
+      "avisos_rigor": [
+        "La valoración negativa del singleton es una opinión del autor, aunque compartida por muchos; no es una verdad cerrada."
+      ]
+    }
+  ]
+}

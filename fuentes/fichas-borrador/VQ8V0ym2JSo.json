@@ -1,0 +1,136 @@
+{
+  "video": {
+    "id": "VQ8V0ym2JSo",
+    "titulo": "STRATEGY | PATRONES de DISEÑO",
+    "url": "https://www.youtube.com/watch?v=VQ8V0ym2JSo",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "problema-de-los-condicionales-por-variante",
+      "titulo": "El problema: lógica variable resuelta con condicionales",
+      "resumen": "Cuando una acción tiene muchas variantes de comportamiento, resolverlas con if o switch hace crecer el código sin control y obliga a modificarlo con cada variante nueva.",
+      "desarrollo": "El patrón Strategy pertenece a la familia de los patrones de comportamiento, los que ayudan a encapsular lógica. Su finalidad es disponer de varios algoritmos intercambiables y poder pasar de uno a otro con facilidad. Para ver por qué hace falta, el vídeo propone un videojuego de combates con criaturas.\n\nCada ataque produce un efecto distinto: hacer daño, provocar un cambio de estado en el rival, alterar el clima del combate, hacer que el oponente huya. Si se programa sin pensar, aparece una cadena de condicionales que pregunta por el tipo de ataque y ejecuta el código correspondiente en cada rama, cada una con sus peculiaridades, como un efecto que solo ocurre en la mitad de los casos.\n\nCon unos pocos ataques parece manejable, pero un juego real tiene cientos. El bloque de condicionales se vuelve ilegible, cada ataque nuevo obliga a editar el mismo código central, y el riesgo de romper lo existente crece. Sustituir los if por un switch solo disfraza el problema. La pregunta de diseño es cómo añadir variantes sin tocar la función que las ejecuta.",
+      "puntos_clave": [
+        "Strategy es un patrón de comportamiento",
+        "Su meta es intercambiar algoritmos encapsulados",
+        "Muchas variantes con if o switch crean código inmanejable",
+        "Cada variante nueva obliga a modificar el código central",
+        "Se busca añadir comportamientos sin tocar la función principal"
+      ],
+      "cita_video": {
+        "inicio": "00:31",
+        "url": "https://www.youtube.com/watch?v=VQ8V0ym2JSo&t=31s",
+        "que_cuenta": "Introduce el patrón con el ejemplo de los ataques de un juego y muestra por qué los condicionales no escalan."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un bloque de código con una cadena de ramas que se alarga a medida que se añaden ataques, con un indicador de líneas a modificar.",
+        "interaccion": "El usuario añade un ataque nuevo y ve que debe editar el bloque central; después activa la versión con estrategias y comprueba que no se toca.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "estrategias-con-interfaz-comun",
+        "estructura-del-patron-strategy"
+      ],
+      "avisos_rigor": [
+        "La cifra de más de setecientos ataques procede de la memoria del autor sobre el juego; es ilustrativa y no una fuente verificable."
+      ]
+    },
+    {
+      "id": "estrategias-con-interfaz-comun",
+      "titulo": "Estrategias como objetos intercambiables con una interfaz común",
+      "resumen": "Cada variante se convierte en una clase que implementa la misma interfaz, y la función que las usa solo depende de esa abstracción.",
+      "desarrollo": "La solución es crear un objeto por cada comportamiento. Todos cumplen un mismo contrato, una interfaz o clase abstracta con una operación, por ejemplo ejecutar ataque, que recibe como entrada el estado actual del combate: quiénes luchan, el clima, el terreno. Al tener una forma común, se pueden usar de manera polimórfica.\n\nLo decisivo es que la función que lanza el ataque no conoce ningún ataque concreto. Depende solo de la abstracción y le da igual cuál se haya seleccionado. Un ataque que provoca lluvia es una clase; otro que reduce la defensa del rival es otra; uno que combina congelación, bajada de defensa y lluvia, otra más. Según lo elegido, se utiliza una u otra estrategia.\n\nEl resultado es que se pueden inventar ataques nuevos sin modificar el código de combate: solo se escribe una clase nueva. Esto elimina el riesgo de romper los ataques existentes, y facilita probar cada uno aislado. Cuando se quieren efectos muy combinados, el vídeo sugiere que la estructura se queda corta y que se puede complementar con otro patrón.",
+      "puntos_clave": [
+        "Una clase por cada comportamiento",
+        "Todas implementan la misma interfaz",
+        "El código cliente depende de la abstracción, no de un ataque concreto",
+        "Añadir un comportamiento no exige tocar el código de combate",
+        "Para efectos combinados puede hacer falta otro patrón"
+      ],
+      "cita_video": {
+        "inicio": "02:05",
+        "url": "https://www.youtube.com/watch?v=VQ8V0ym2JSo&t=125s",
+        "que_cuenta": "Muestra cómo definir una interfaz de ataque y varias estrategias polimórficas sin modificar la lógica del combate."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un bloque «combate» conectado a una interfaz y a varias cajas de ataques intercambiables en un enchufe.",
+        "interaccion": "El usuario selecciona un ataque y ve que el bloque de combate llama siempre igual; crea uno nuevo arrastrando una pieza y no hay que modificar el combate.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "problema-de-los-condicionales-por-variante",
+        "estructura-del-patron-strategy"
+      ],
+      "avisos_rigor": [
+        "Sugiere que un patrón complementario resolvería los efectos múltiples pero no lo nombra, y deja la pregunta a los espectadores."
+      ]
+    },
+    {
+      "id": "strategy-en-el-logging",
+      "titulo": "Ejemplo cotidiano: estrategias para escribir logs",
+      "resumen": "Una interfaz de logger con implementaciones para consola, fichero o servidor permite cambiar el destino de los registros sin modificar el resto del programa.",
+      "desarrollo": "Fuera de los videojuegos, un ejemplo muy cercano son los registros de actividad. La mayoría de aplicaciones los escribe en consola, pero puede llegar el momento de enviarlos a un fichero o a un servicio remoto mediante HTTP o sockets. Si el código llama directamente a la función de imprimir en consola, cada cambio de destino obliga a editar todos los sitios donde se registra.\n\nTratando la escritura de registros como una estrategia, se define una interfaz de logger con una operación de escribir. Se crea una implementación para consola que hace lo mismo que antes y, cuando se necesita otra salida, se añade otra clase, como una que escribe en fichero. El programa solo utiliza la interfaz, por lo que no cambia su comportamiento al sustituir la implementación.\n\nAsí se delega la decisión de dónde escribir a un conjunto de estrategias, y se pueden combinar o intercambiar según el entorno: consola en desarrollo, servicio remoto en producción. Es un uso muy común del patrón y un buen primer ejercicio para practicarlo.",
+      "puntos_clave": [
+        "Los registros pueden ir a consola, fichero o servidor",
+        "Una interfaz de logger define la operación de escribir",
+        "Cada destino es una implementación distinta",
+        "El resto del programa no cambia al sustituir una por otra",
+        "Permite elegir el logger según el entorno"
+      ],
+      "cita_video": {
+        "inicio": "04:40",
+        "url": "https://www.youtube.com/watch?v=VQ8V0ym2JSo&t=280s",
+        "que_cuenta": "Aplica el patrón al registro de mensajes con implementaciones para consola y fichero."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una aplicación que envía mensajes a una interfaz de logger con tres destinos posibles: pantalla, fichero y servidor.",
+        "interaccion": "El usuario cambia el destino en un selector y los mismos mensajes aparecen en la salida elegida, sin tocar el código de la aplicación.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "estrategias-con-interfaz-comun",
+        "estructura-del-patron-strategy"
+      ],
+      "avisos_rigor": [
+        "Los nombres de las clases del ejemplo se transcriben con errores en el vídeo; la estructura descrita es la habitual."
+      ]
+    },
+    {
+      "id": "estructura-del-patron-strategy",
+      "titulo": "Estructura del patrón: contexto, interfaz y estrategias concretas",
+      "resumen": "Tres piezas: el contexto que usa una estrategia, la interfaz que define su contrato y las clases concretas que implementan cada variante.",
+      "desarrollo": "En el diagrama del patrón aparecen tres elementos. El contexto es la parte del programa que necesita ejecutar una lógica variable. Guarda una referencia a una estrategia y le delega el trabajo. La interfaz, o clase abstracta, declara las operaciones que toda estrategia debe ofrecer. Y cada estrategia concreta es una clase que implementa esa interfaz a su manera.\n\nAplicado al juego, el contexto es la función que ejecuta el turno de la batalla y cada estrategia es un ataque. En el ejemplo de registros, el contexto es cualquier clase que quiere escribir un mensaje y cada estrategia es un destino. Lo esencial es que el contexto no necesita saber qué implementación utiliza.\n\nLa regla práctica del autor es detenerse a pensar, cada vez que se tiene una lógica que puede cambiar con el tiempo, si merece ser una estrategia. Otros usos son intercambiar algoritmos de optimización, como búsqueda local o algoritmos genéticos, para comparar sus métricas, o montar piezas como las de un sistema de plugins que encajan unas con otras.",
+      "puntos_clave": [
+        "Contexto: quien usa la estrategia y delega en ella",
+        "Interfaz: contrato común de las estrategias",
+        "Estrategias concretas: una clase por variante",
+        "El contexto ignora la implementación concreta",
+        "Útil para algoritmos intercambiables y sistemas de plugins"
+      ],
+      "cita_video": {
+        "inicio": "05:44",
+        "url": "https://www.youtube.com/watch?v=VQ8V0ym2JSo&t=344s",
+        "que_cuenta": "Presenta el diagrama del patrón y lo aplica a los dos ejemplos; añade usos como intercambiar algoritmos de optimización."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "El diagrama de clases con contexto, interfaz y tres estrategias, y la referencia del contexto apuntando a una de ellas.",
+        "interaccion": "El usuario cambia la estrategia asignada al contexto y observa que la llamada del contexto es idéntica pero el resultado difiere.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "estrategias-con-interfaz-comun",
+        "strategy-en-el-logging",
+        "problema-de-los-condicionales-por-variante"
+      ],
+      "avisos_rigor": [
+        "El ejemplo laboral de algoritmos de optimización se cuenta de pasada, sin detalles verificables."
+      ]
+    }
+  ]
+}

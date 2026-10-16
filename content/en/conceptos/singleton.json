@@ -1,0 +1,130 @@
+{
+  "id": "singleton",
+  "familia_id": "diseno-software",
+  "orden": 4,
+  "simbolo": "Sg",
+  "titulo": "Singleton",
+  "sinonimos": [
+    "singleton",
+    "single instance",
+    "instancia única",
+    "getInstance",
+    "global state",
+    "estado global",
+    "dependency injection",
+    "inyección de dependencias",
+    "global variable",
+    "variable global"
+  ],
+  "resumen": "Singleton guarantees a single instance of a class with a global access point, with a private constructor and a static method. Uniqueness is reasonable for a resource such as a connection; global access hides dependencies and makes testing hard, which is why it is usually preferred to create the object once and pass it as a dependency.",
+  "idea": "Singleton guarantees a single instance with one global access point; uniqueness can be defended, global access hides dependencies and complicates tests.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The building’s logbook",
+        "texto": "There is only one, at the front desk: anyone passing by can write in it. That is **uniqueness** and **global access**. And since everyone writes in the same one, it is hard to tell who changed what.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Two different goals",
+      "texto": "Make it **impossible**, not just unlikely, for two instances to exist (a database connection, a log file). And let anyone reach it with a call like `getInstance()`."
+    },
+    {
+      "titulo": "It is not just creating one",
+      "texto": "Deciding for convenience that your program will create a single object is not Singleton: there it is enough to instantiate it once. The pattern imposes that restriction in the design."
+    },
+    {
+      "titulo": "Private constructor",
+      "texto": "Only the class’s own code can create objects; any attempt from outside fails to compile. (In TypeScript, `private` is a compiler check: the resulting JavaScript doesn't enforce it.)"
+    },
+    {
+      "titulo": "Static attribute and method",
+      "texto": "A static attribute holds the instance and a public static method hands it out: if empty it calls the constructor, stores and returns; otherwise it returns what is stored. Being static, it is reachable from anywhere."
+    },
+    {
+      "titulo": "Mind the threads",
+      "texto": "The basic scheme ignores concurrency: with several threads you must **protect creation** so two don’t build the instance at the same time."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "The single instance and its alternative",
+    "intro": "First, the classic pattern. Then, what is usually preferred: create the object once and **pass it in** as a dependency.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Classic Singleton",
+        "codigo": "class Log {\n  private static instance: Log | null = null\n  private lines: string[] = []\n\n  private constructor() {}                        // from outside, new Log() won't compile\n\n  static getInstance(): Log {\n    if (Log.instance === null) Log.instance = new Log()\n    return Log.instance                           // always the same one\n  }\n\n  write(line: string) { this.lines.push(line) }\n}\n\nLog.getInstance().write(\"starting\")\nconsole.log(Log.getInstance() === Log.getInstance())   // true",
+        "nota": "Uniqueness is guaranteed, but any part of the program can call `getInstance()`: a **global variable** inside a class."
+      },
+      {
+        "etiqueta": "Passed dependency",
+        "codigo": "interface Log { write(line: string): void }\n\nclass RealLog implements Log {\n  write(line: string) { console.log(line) }\n}\nclass FakeLog implements Log {                     // for tests\n  lines: string[] = []\n  write(line: string) { this.lines.push(line) }\n}\n\nclass Service {\n  constructor(private log: Log) {}                 // the dependency shows in the signature\n  run() { this.log.write(\"done\") }\n}\n\nconst log = new RealLog()                          // created once, at startup\nnew Service(log).run()\n\nconst fake = new FakeLog()                         // and here there is a clean place to swap it\nnew Service(fake).run()",
+        "nota": "Looking at the signature of `Service` you **can see** it needs a log, and in tests there is a clean place to replace it."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the implementation the source describes (private constructor, static attribute and method), but the lines are this site’s, not the video’s."
+  },
+  "error_tipico": {
+    "titulo": "Using it as a handy global variable",
+    "texto": "At heart it is a global variable inside a class: any part can modify it and **dependencies stay hidden**. In tests it is worse: since the code gets the instance by itself, there is no clean place to swap it, and you resort to tricks. Try it in the machine: “Global Singleton” versus “Injected dependency”."
+  },
+  "cuando": {
+    "si": [
+      "A resource where **two instances would be a fault**, like a connection or a log file.",
+      "A small program where passing the dependency by hand **costs more** than the global access risks."
+    ],
+    "no": [
+      "You just want to **create an object once**: instantiating it once is enough.",
+      "You need to **replace it in tests**: often you need two instances, the real one and a fake.",
+      "You don’t want **hidden dependencies** in your classes’ signatures."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "The usual alternative",
+      "texto": "Create the object once at startup and pass it by constructor or setter. If passing it around by hand is a burden, a dependency-injection container, like **Angular**’s, keeps a single instance without global access."
+    }
+  ],
+  "puntos_clave": [
+    "Guarantees a single instance and provides a global access point",
+    "Implemented with a private constructor, a static attribute and a static method that creates or returns",
+    "Global access is a global variable in disguise: it hides dependencies and complicates tests",
+    "With several threads, instance creation must be protected",
+    "Dependency injection gives uniqueness without global access"
+  ],
+  "matices": [
+    "The negative assessment of the singleton is the author's opinion, shared by many but not unanimous; some defend it in bounded uses.",
+    "The video deliberately leaves out whether it is a pattern or an antipattern."
+  ],
+  "video": {
+    "id": "GGq6s7xhHzY",
+    "titulo": "SINGLETON | PATRONES de DISEÑO",
+    "inicio": "01:35",
+    "segundos": 95,
+    "url": "https://www.youtube.com/watch?v=GGq6s7xhHzY&t=95s",
+    "que_cuenta": "Defines the goal of Singleton, the difference between wanting a single instance and preventing more from existing, and the few cases where it is justified."
+  },
+  "tambien_en": [
+    {
+      "id": "rqOaZf4xMlI",
+      "titulo": "7 Patrones de Diseño que todo Programador Debería Conocer"
+    }
+  ],
+  "relacionados": [
+    "factory-y-abstract-factory",
+    "principios-solid",
+    "patrones-de-diseno",
+    "piramide-de-testing"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Several modules connected to a single central box, versus the case of modules that each create their own; a class with a lock on the constructor and a method that decides between creating or returning, and two dependency diagrams, one global and one where the dependency is passed and can be swapped for a test double.",
+    "interaccion": "The user requests the instance from several clients and sees that all receive the same one; replaces the dependency with a double in the test diagram and checks which version allows it."
+  }
+}

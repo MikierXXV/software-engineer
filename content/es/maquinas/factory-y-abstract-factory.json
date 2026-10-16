@@ -1,0 +1,69 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Un generador de enemigos que no sabe de qué tipo son: pide cada uno a una factoría enchufada a través de una interfaz, y al cambiar de factoría cambian los enemigos sin tocar el generador. En la versión Abstract Factory, una pantalla pide a una fábrica de estilo una moneda y un bloque que siempre salen del mismo estilo, clásico o moderno.",
+    "resolucion": "Factory aparta la decisión de qué clase crear del código que la usa. Abstract Factory añade una garantía: todas las piezas de una familia son del mismo estilo y no se pueden mezclar.",
+    "controles": [
+      {
+        "id": "patron",
+        "etiqueta": "Patrón",
+        "opciones": [
+          { "id": "factory", "etiqueta": "Factory" },
+          {
+            "id": "abstracta",
+            "etiqueta": "Abstract Factory",
+            "parche": {
+              "elementos": [
+                { "id": "generador", "etiqueta": "Pantalla", "sub": "pide piezas" },
+                { "id": "fabrica", "etiqueta": "FábricaEstilo", "sub": "interfaz" },
+                { "id": "f1", "etiqueta": "Clásica", "y": 28 },
+                { "id": "f2", "etiqueta": "Moderna", "y": 72 },
+                { "id": "f3", "oculto": true },
+                { "id": "o1", "etiqueta": "Moneda y bloque clásicos", "y": 28 },
+                { "id": "o2", "etiqueta": "Moneda y bloque modernos", "y": 72 },
+                { "id": "o3", "oculto": true }
+              ],
+              "enlaces": [
+                { "de": "fabrica", "a": "f3", "quitar": true },
+                { "de": "f3", "a": "o3", "quitar": true }
+              ],
+              "pasos": [
+                { "texto": "La pantalla necesita una moneda y un bloque, y los pide a una fábrica de estilo.", "activos": ["generador", "fabrica"] },
+                { "texto": "Con la fábrica clásica, las dos piezas salen en estilo clásico.", "mensajes": [{ "de": "generador", "a": "fabrica", "etiqueta": "crear" }, { "de": "fabrica", "a": "f1", "etiqueta": "clásico" }], "muestra": ["o1"], "estados": { "f2": "atenuado" }, "sub": { "generador": "estilo clásico" } },
+                { "texto": "Se cambia de fábrica: moneda y bloque cambian a la vez, sin tocar la pantalla.", "mensajes": [{ "de": "generador", "a": "fabrica", "etiqueta": "crear" }, { "de": "fabrica", "a": "f2", "etiqueta": "moderno" }], "muestra": ["o2"], "oculta": ["o1"], "estados": { "f1": "atenuado" }, "sub": { "generador": "estilo moderno" } },
+                { "texto": "La pantalla solo ve cajas abstractas (Moneda, Bloque): no puede mezclar estilos aunque quiera.", "activos": ["generador", "fabrica"], "sub": { "generador": "sin saber el estilo" } }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      { "id": "generador", "x": 10, "y": 50, "etiqueta": "Generador", "sub": "pide enemigos", "rol": "acento" },
+      { "id": "fabrica", "x": 38, "y": 50, "etiqueta": "Factoría", "sub": "interfaz" },
+      { "id": "f1", "x": 66, "y": 14, "etiqueta": "Fácil" },
+      { "id": "f2", "x": 66, "y": 50, "etiqueta": "Difícil" },
+      { "id": "f3", "x": 66, "y": 86, "etiqueta": "Jefes", "sub": "nueva", "oculto": true },
+      { "id": "o1", "tipo": "ficha", "x": 91, "y": 14, "etiqueta": "Goblin", "oculto": true },
+      { "id": "o2", "tipo": "ficha", "x": 91, "y": 50, "etiqueta": "Orco", "oculto": true },
+      { "id": "o3", "tipo": "ficha", "x": 91, "y": 86, "etiqueta": "Dragón", "oculto": true }
+    ],
+    "enlaces": [
+      { "de": "generador", "a": "fabrica" },
+      { "de": "fabrica", "a": "f1", "tipo": "linea", "estilo": "punteado" },
+      { "de": "fabrica", "a": "f2", "tipo": "linea", "estilo": "punteado" },
+      { "de": "fabrica", "a": "f3", "tipo": "linea", "estilo": "punteado", "oculto": true },
+      { "de": "f1", "a": "o1" },
+      { "de": "f2", "a": "o2" },
+      { "de": "f3", "a": "o3", "oculto": true }
+    ],
+    "pasos": [
+      { "texto": "El generador pide los enemigos a una factoría, sin saber cuál es.", "activos": ["generador", "fabrica"] },
+      { "texto": "Se enchufa la factoría fácil: produce goblins.", "mensajes": [{ "de": "generador", "a": "fabrica", "etiqueta": "crear()" }, { "de": "fabrica", "a": "f1", "etiqueta": "fácil" }], "muestra": ["o1"], "estados": { "f2": "atenuado" } },
+      { "texto": "Se cambia a la difícil: el generador sigue igual y ahora salen orcos.", "mensajes": [{ "de": "generador", "a": "fabrica", "etiqueta": "crear()" }, { "de": "fabrica", "a": "f2", "etiqueta": "difícil" }], "muestra": ["o2"], "oculta": ["o1"], "estados": { "f1": "atenuado" } },
+      { "texto": "Se añade una factoría de jefes sin modificar el generador ni las otras factorías.", "muestra": ["f3", "fabrica>f3"], "activos": ["f3"] },
+      { "texto": "El generador la usa igual que las demás: ahora aparecen dragones.", "mensajes": [{ "de": "generador", "a": "fabrica", "etiqueta": "crear()" }, { "de": "fabrica", "a": "f3", "etiqueta": "jefes" }], "muestra": ["o3", "f3>o3"], "oculta": ["o2"], "estados": { "f1": "atenuado", "f2": "atenuado" } }
+    ]
+  }
+}

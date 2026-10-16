@@ -1,0 +1,389 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A request passing through AI nodes according to the chosen pattern. In a pipeline it goes through three fixed steps. In a router, one node classifies and sends the request to a single specialist, or to a person if it is unsure. In an evaluator, a writer and a critic repeat until the rubric is met or the round limit runs out. A counter shows the cost in calls.",
+    "resolucion": "Agentic patterns are ways to connect calls to a model: a fixed chain, routing by request or an improvement loop. The freer they are, the more flexible, and the more costly and unpredictable.",
+    "controles": [
+      {
+        "id": "patron",
+        "etiqueta": "Pattern",
+        "opciones": [
+          {
+            "id": "pipeline",
+            "etiqueta": "Pipeline"
+          },
+          {
+            "id": "router",
+            "etiqueta": "Router",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "n1",
+                  "x": 34,
+                  "y": 50,
+                  "etiqueta": "Router",
+                  "sub": "classifies",
+                  "rol": "acento"
+                },
+                {
+                  "id": "n2",
+                  "x": 80,
+                  "y": 14,
+                  "etiqueta": "Billing"
+                },
+                {
+                  "id": "n3",
+                  "x": 80,
+                  "y": 50,
+                  "etiqueta": "Tech support"
+                },
+                {
+                  "id": "n4",
+                  "x": 80,
+                  "y": 86,
+                  "etiqueta": "Person",
+                  "oculto": false
+                },
+                {
+                  "id": "coste",
+                  "sub": "0 calls"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "n1",
+                  "a": "n3",
+                  "oculto": false
+                },
+                {
+                  "de": "n1",
+                  "a": "n4",
+                  "oculto": false
+                },
+                {
+                  "de": "n2",
+                  "a": "n3",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A request arrives: “my October invoice is charged twice”.",
+                  "mensajes": [
+                    {
+                      "de": "entrada",
+                      "a": "n1"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The router is a model call that only classifies: “billing”, with confidence 0.92.",
+                  "activos": [
+                    "n1"
+                  ],
+                  "sub": {
+                    "n1": "billing · 0.92"
+                  }
+                },
+                {
+                  "texto": "The request goes to ONE specialist, not all. Two calls in total.",
+                  "mensajes": [
+                    {
+                      "de": "n1",
+                      "a": "n2"
+                    }
+                  ],
+                  "estados": {
+                    "n3": "atenuado",
+                    "n4": "atenuado"
+                  },
+                  "sub": {
+                    "coste": "2 calls"
+                  }
+                },
+                {
+                  "texto": "Another ambiguous request gets confidence 0.41, below the minimum: the router does not guess.",
+                  "activos": [
+                    "n1"
+                  ],
+                  "estados": {
+                    "n1": "error"
+                  },
+                  "sub": {
+                    "n1": "? · 0.41"
+                  }
+                },
+                {
+                  "texto": "With low confidence the request goes to a person. Better than answering wrong with confidence.",
+                  "mensajes": [
+                    {
+                      "de": "n1",
+                      "a": "n4"
+                    }
+                  ],
+                  "estados": {
+                    "n4": "ok"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "loop",
+            "etiqueta": "Evaluator",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "n1",
+                  "x": 38,
+                  "y": 50,
+                  "etiqueta": "Writer"
+                },
+                {
+                  "id": "n2",
+                  "x": 74,
+                  "y": 50,
+                  "etiqueta": "Critic",
+                  "sub": "rubric: 3 criteria"
+                },
+                {
+                  "id": "n3",
+                  "oculto": true
+                },
+                {
+                  "id": "n4",
+                  "oculto": true
+                },
+                {
+                  "id": "coste",
+                  "sub": "0 calls"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "n2",
+                  "a": "n3",
+                  "oculto": true
+                },
+                {
+                  "de": "n2",
+                  "a": "n1",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The request arrives: “write a product description”.",
+                  "mensajes": [
+                    {
+                      "de": "entrada",
+                      "a": "n1"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The writer produces a first draft.",
+                  "mensajes": [
+                    {
+                      "de": "n1",
+                      "a": "n2"
+                    }
+                  ],
+                  "sub": {
+                    "coste": "1 call"
+                  }
+                },
+                {
+                  "texto": "The critic compares it with the rubric: it meets 2 of 3 criteria. It sends back its comments.",
+                  "mensajes": [
+                    {
+                      "de": "n2",
+                      "a": "n1"
+                    }
+                  ],
+                  "sub": {
+                    "n2": "2 of 3",
+                    "coste": "3 calls"
+                  },
+                  "estados": {
+                    "n2": "error"
+                  }
+                },
+                {
+                  "texto": "Second round: the writer fixes it and the critic now sees 3 of 3. It stops.",
+                  "mensajes": [
+                    {
+                      "de": "n1",
+                      "a": "n2"
+                    }
+                  ],
+                  "sub": {
+                    "n2": "3 of 3",
+                    "coste": "5 calls"
+                  },
+                  "estados": {
+                    "n2": "ok"
+                  }
+                },
+                {
+                  "texto": "Better quality in exchange for more calls. That is why a round limit is set: without it, it could repeat forever.",
+                  "activos": [
+                    "coste"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "entrada",
+        "tipo": "ficha",
+        "x": 8,
+        "y": 50,
+        "etiqueta": "Request",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "n1",
+        "x": 32,
+        "y": 50,
+        "etiqueta": "Extract data",
+        "movil": [
+          50,
+          26
+        ]
+      },
+      {
+        "id": "n2",
+        "x": 58,
+        "y": 50,
+        "etiqueta": "Summarize",
+        "movil": [
+          50,
+          48
+        ]
+      },
+      {
+        "id": "n3",
+        "x": 84,
+        "y": 50,
+        "etiqueta": "Translate",
+        "movil": [
+          50,
+          70
+        ]
+      },
+      {
+        "id": "n4",
+        "x": 84,
+        "y": 86,
+        "etiqueta": "",
+        "oculto": true,
+        "movil": [
+          80,
+          70
+        ]
+      },
+      {
+        "id": "coste",
+        "tipo": "texto",
+        "x": 50,
+        "y": 92,
+        "etiqueta": "Cost",
+        "sub": "0 calls",
+        "movil": [
+          82,
+          6
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "entrada",
+        "a": "n1"
+      },
+      {
+        "de": "n1",
+        "a": "n2"
+      },
+      {
+        "de": "n2",
+        "a": "n3"
+      },
+      {
+        "de": "n1",
+        "a": "n3",
+        "oculto": true
+      },
+      {
+        "de": "n1",
+        "a": "n4",
+        "oculto": true
+      },
+      {
+        "de": "n2",
+        "a": "n1",
+        "oculto": true,
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The request arrives. The path is fixed in advance: three steps, always the same.",
+        "mensajes": [
+          {
+            "de": "entrada",
+            "a": "n1"
+          }
+        ]
+      },
+      {
+        "texto": "First step: a model extracts the data from the text.",
+        "activos": [
+          "n1"
+        ],
+        "sub": {
+          "coste": "1 call"
+        }
+      },
+      {
+        "texto": "Second step: another model summarizes what was extracted.",
+        "mensajes": [
+          {
+            "de": "n1",
+            "a": "n2"
+          }
+        ],
+        "sub": {
+          "coste": "2 calls"
+        }
+      },
+      {
+        "texto": "Third step: the summary is translated. Each step receives the output of the previous one.",
+        "mensajes": [
+          {
+            "de": "n2",
+            "a": "n3"
+          }
+        ],
+        "sub": {
+          "coste": "3 calls"
+        }
+      },
+      {
+        "texto": "It is predictable and cheap: always three calls. But it does not adapt if the request asks for something else.",
+        "activos": [
+          "coste"
+        ]
+      }
+    ]
+  }
+}

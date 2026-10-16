@@ -1,0 +1,283 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Dos árboles de una lista, uno virtual y otro real, y un bloque de código con un contador de escrituras al DOM real. Si el código cambia el texto de un elemento tres veces seguidas y escribe directo, hay tres escrituras reales. Con el DOM virtual, los cambios se anotan en la copia, se compara con la anterior y se aplica una sola escritura; la comparación tiene su propio coste.",
+    "resolucion": "El DOM virtual junta los cambios y escribe en el DOM real solo la diferencia; no es gratis ni la única vía, pero evita tocar el árbol vivo más de lo necesario.",
+    "controles": [
+      {
+        "id": "modo",
+        "etiqueta": "Cómo se aplican los cambios",
+        "opciones": [
+          {
+            "id": "directo",
+            "etiqueta": "Directo al DOM real"
+          },
+          {
+            "id": "virtual",
+            "etiqueta": "Con DOM virtual",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Con DOM virtual el código trabaja sobre una copia ligera del árbol, en memoria, sin tocar el DOM real.",
+                  "activos": [
+                    "vul"
+                  ]
+                },
+                {
+                  "texto": "El mismo código cambia «li B» tres veces: «uno», «dos», «tres». Solo se anota en la copia.",
+                  "mensajes": [
+                    {
+                      "de": "prog",
+                      "a": "vli2",
+                      "etiqueta": "B = uno"
+                    }
+                  ],
+                  "sub": {
+                    "prog": "escrituras: 0",
+                    "vli2": "tres"
+                  }
+                },
+                {
+                  "texto": "Se compara la copia nueva con la anterior (diff): solo «li B» difiere del DOM real.",
+                  "activos": [
+                    "vli2",
+                    "rli2"
+                  ],
+                  "estados": {
+                    "vli2": "error"
+                  }
+                },
+                {
+                  "texto": "Se aplica a la vez lo que cambió: una sola escritura al DOM real en lugar de tres.",
+                  "mensajes": [
+                    {
+                      "de": "vli2",
+                      "a": "rli2",
+                      "etiqueta": "B = tres"
+                    }
+                  ],
+                  "sub": {
+                    "prog": "escrituras: 1"
+                  },
+                  "estados": {
+                    "vli2": "ok"
+                  }
+                },
+                {
+                  "texto": "La comparación también cuesta. La ventaja depende del caso, y hay frameworks que rinden bien sin árbol virtual.",
+                  "activos": [
+                    "prog"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "vul",
+        "x": 22,
+        "y": 28,
+        "etiqueta": "ul",
+        "tipo": "ficha",
+        "movil": [
+          25,
+          16
+        ]
+      },
+      {
+        "id": "vli1",
+        "x": 8,
+        "y": 58,
+        "etiqueta": "li A",
+        "tipo": "ficha",
+        "movil": [
+          25,
+          34
+        ]
+      },
+      {
+        "id": "vli2",
+        "x": 22,
+        "y": 58,
+        "etiqueta": "li B",
+        "tipo": "ficha",
+        "movil": [
+          25,
+          52
+        ]
+      },
+      {
+        "id": "vli3",
+        "x": 36,
+        "y": 58,
+        "etiqueta": "li C",
+        "tipo": "ficha",
+        "movil": [
+          25,
+          70
+        ]
+      },
+      {
+        "id": "rul",
+        "x": 78,
+        "y": 28,
+        "etiqueta": "ul",
+        "tipo": "ficha",
+        "rol": "acento",
+        "movil": [
+          75,
+          16
+        ]
+      },
+      {
+        "id": "rli1",
+        "x": 64,
+        "y": 58,
+        "etiqueta": "li A",
+        "tipo": "ficha",
+        "movil": [
+          75,
+          34
+        ]
+      },
+      {
+        "id": "rli2",
+        "x": 78,
+        "y": 58,
+        "etiqueta": "li B",
+        "tipo": "ficha",
+        "movil": [
+          75,
+          52
+        ]
+      },
+      {
+        "id": "rli3",
+        "x": 92,
+        "y": 58,
+        "etiqueta": "li C",
+        "tipo": "ficha",
+        "movil": [
+          75,
+          70
+        ]
+      },
+      {
+        "id": "prog",
+        "x": 50,
+        "y": 90,
+        "etiqueta": "Tu código",
+        "sub": "escrituras: 0",
+        "movil": [
+          50,
+          92
+        ]
+      },
+      {
+        "id": "tv",
+        "x": 22,
+        "y": 10,
+        "etiqueta": "DOM virtual",
+        "tipo": "texto",
+        "movil": [
+          25,
+          4
+        ]
+      },
+      {
+        "id": "tr",
+        "x": 78,
+        "y": 10,
+        "etiqueta": "DOM real",
+        "tipo": "texto",
+        "movil": [
+          75,
+          4
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "vul",
+        "a": "vli1",
+        "tipo": "linea"
+      },
+      {
+        "de": "vul",
+        "a": "vli2",
+        "tipo": "linea"
+      },
+      {
+        "de": "vul",
+        "a": "vli3",
+        "tipo": "linea"
+      },
+      {
+        "de": "rul",
+        "a": "rli1",
+        "tipo": "linea"
+      },
+      {
+        "de": "rul",
+        "a": "rli2",
+        "tipo": "linea"
+      },
+      {
+        "de": "rul",
+        "a": "rli3",
+        "tipo": "linea"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El DOM real es el árbol vivo de la página. Tocarlo es caro: cada escritura puede obligar a recalcular y a repintar.",
+        "activos": [
+          "rul"
+        ]
+      },
+      {
+        "texto": "El código cambia el texto de «li B» a «uno». Se escribe directamente en el DOM real.",
+        "mensajes": [
+          {
+            "de": "prog",
+            "a": "rli2",
+            "etiqueta": "B = uno"
+          }
+        ],
+        "sub": {
+          "prog": "escrituras: 1"
+        }
+      },
+      {
+        "texto": "Lo cambia otra vez a «dos». Otra escritura real, otro posible repintado.",
+        "mensajes": [
+          {
+            "de": "prog",
+            "a": "rli2",
+            "etiqueta": "B = dos"
+          }
+        ],
+        "sub": {
+          "prog": "escrituras: 2"
+        }
+      },
+      {
+        "texto": "Y una tercera vez a «tres». Cada cambio se aplicó en cuanto llegó, aunque solo importaba el último.",
+        "mensajes": [
+          {
+            "de": "prog",
+            "a": "rli2",
+            "etiqueta": "B = tres"
+          }
+        ],
+        "sub": {
+          "prog": "escrituras: 3"
+        }
+      }
+    ]
+  }
+}

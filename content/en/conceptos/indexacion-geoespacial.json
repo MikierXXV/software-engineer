@@ -1,0 +1,145 @@
+{
+  "id": "indexacion-geoespacial",
+  "familia_id": "arquitectura",
+  "orden": 10,
+  "simbolo": "H3",
+  "titulo": "Geospatial indexing (H3)",
+  "sinonimos": [
+    "geospatial indexing",
+    "indexación geoespacial",
+    "H3",
+    "hexagons",
+    "hexágonos",
+    "cell",
+    "celda",
+    "geohash",
+    "proximity search",
+    "búsqueda por proximidad",
+    "nearest neighbors",
+    "vecinos más cercanos",
+    "uber",
+    "dispatch",
+    "despacho"
+  ],
+  "resumen": "To find what is closest to some coordinates without comparing against everything, the map is divided into cells with identifiers. Converting a position into its cell lets you look up neighbors with a simple database query; H3, from Uber, uses hexagons at sixteen resolutions.",
+  "idea": "To find the nearest thing without comparing against everything, the map is split into cells with identifiers and queried by cell.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A hash table for the map",
+        "texto": "The cell acts as the slot: you compute the client's cell and the query **jumps straight to it**, without going through every driver.",
+        "icono": "mapa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The problem: compare with all",
+      "texto": "Measuring a distance is cheap, but doing it against every driver for every trip, with millions of each, doesn't scale: the work grows with the product of both sets."
+    },
+    {
+      "titulo": "Precompute to discard",
+      "texto": "You need something that rules out the distant ones up front and lets you look only at the nearby ones. That field is geospatial indexing."
+    },
+    {
+      "titulo": "H3: hexagons in sixteen sizes",
+      "texto": "H3, Uber's open-source library, covers the planet with hexagons: the coarsest level has 122 cells (110 hexagons and 12 pentagons) and the finest about 570 trillion, each roughly the size of a table."
+    },
+    {
+      "titulo": "Each position, a key",
+      "texto": "Every cell at every level has a unique identifier, and turning latitude and longitude into it is very fast: the position becomes indexable like any other key."
+    },
+    {
+      "titulo": "Searching is asking for a cell",
+      "texto": "You compute the client's cell at the right resolution and ask the database for everything in it, without computing distances one by one. As long as each cell holds few drivers, the system barely degrades as more are added."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Three ways to look for the driver",
+    "columnas": [
+      "Compare with all",
+      "Only the cell",
+      "Cell and neighbors"
+    ],
+    "filas": [
+      {
+        "criterio": "What it does",
+        "valores": [
+          "Computes the distance to every driver",
+          "Asks the database for what is in the client's cell",
+          "Also asks for the neighboring cells and sorts the result by distance"
+        ]
+      },
+      {
+        "criterio": "Work",
+        "valores": [
+          "Grows with the product of trips and drivers",
+          "Barely grows as drivers are added, if each cell holds few",
+          "A few cells, a small set"
+        ]
+      },
+      {
+        "criterio": "Risk",
+        "valores": [
+          "It doesn't scale",
+          "The nearest one may be across the border",
+          "Covers the edge"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Thinking the same cell means the nearest",
+    "texto": "Being in the same cell doesn't mean being the nearest: someone across the border may be closer. **The edge misleads**. Try it in the machine: with “Client cell only”, the index misses the driver in the ring."
+  },
+  "cuando": {
+    "si": [
+      "Finding the **nearest** thing to some coordinates without comparing against everything.",
+      "**Neighbors** are obtained with a simple database query.",
+      "Analyzing data **by zone**: the same grid works."
+    ],
+    "no": [
+      "Trusting **a single cell**: query the neighboring ones too."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Straight line, not road",
+      "texto": "Straight-line distance is a simplification; by road it is different."
+    }
+  ],
+  "puntos_clave": [
+    "Searching by proximity without comparing against all elements",
+    "H3 covers the Earth with hexagons at sixteen resolutions",
+    "Each cell has a unique identifier and converting coordinates to a cell is very fast",
+    "Neighbors are obtained by querying by cell in a database",
+    "Adjacent cells must also be checked, because the border is deceiving"
+  ],
+  "matices": [
+    "The H3 figures match its documentation: 122 cells at resolution 0 and about 5.7 × 10¹⁴ at resolution 15, under a square meter each on average. Every resolution has exactly 12 pentagons; the rest are hexagons, and their area varies somewhat across the planet.",
+    "The video says the cost of comparing against all can be exponential; in reality it is linear per trip and quadratic when combining all trips with all drivers.",
+    "Hexagons are chosen because their six neighbors are all the same distance from the center; a square grid has edge and corner neighbors at different distances.",
+    "This concept relies on a single video; what it says about Uber's internal architecture is the author's account."
+  ],
+  "video": {
+    "id": "s0zSaM-oeZM",
+    "titulo": "El SECRETO mejor guardado de UBER",
+    "inicio": "10:19",
+    "segundos": 619,
+    "url": "https://www.youtube.com/watch?v=s0zSaM-oeZM&t=619s",
+    "que_cuenta": "Presents geospatial indexing and explains how H3 turns coordinates into searchable hexagonal cells."
+  },
+  "relacionados": [
+    "indices-de-base-de-datos",
+    "diseno-de-sistemas",
+    "websockets-y-tiempo-real",
+    "tabla-hash"
+  ],
+  "maquina": {
+    "tecnica": "canvas",
+    "idea": "A map covered in hexagons with drivers as dots and the client's cell highlighted; on one side, the cost of comparing against all versus querying only the nearby cells.",
+    "interaccion": "The user places a client, changes the grid resolution and turns adjacent cells on or off to see when the closest driver on the other side of the border is missed; raises the number of drivers and compares the work of both methods."
+  }
+}

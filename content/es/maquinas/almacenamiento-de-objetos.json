@@ -1,0 +1,274 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Un visitante, una CDN y un bucket de almacenamiento en fila, con una base de datos debajo. La primera petición llega hasta el bucket y la CDN se queda con una copia; las siguientes salen de la copia. Un acceso directo al bucket se rechaza si es privado y se salta la CDN si es público. La base de datos guarda la ficha y la ruta de cada objeto, porque el almacén no busca por contenido.",
+    "resolucion": "Un bucket privado con la CDN como única puerta da velocidad, ahorro y control; abrirlo al público tira las tres cosas a la vez.",
+    "controles": [
+      {
+        "id": "acceso",
+        "etiqueta": "Acceso al bucket",
+        "opciones": [
+          {
+            "id": "privado",
+            "etiqueta": "Privado"
+          },
+          {
+            "id": "publico",
+            "etiqueta": "Público",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Un visitante pide index.html. Pasa por la CDN, el único con permiso de lectura sobre el bucket privado.",
+                  "mensajes": [
+                    {
+                      "de": "visitante",
+                      "a": "cdn",
+                      "etiqueta": "GET /index.html"
+                    }
+                  ],
+                  "sub": {
+                    "cdn": "copias: ninguna"
+                  }
+                },
+                {
+                  "texto": "La CDN no tiene copia: va al bucket, el origen, a por el fichero.",
+                  "mensajes": [
+                    {
+                      "de": "cdn",
+                      "a": "bucket",
+                      "etiqueta": "pide el fichero"
+                    }
+                  ],
+                  "activos": [
+                    "bucket"
+                  ]
+                },
+                {
+                  "texto": "El bucket entrega el objeto y la CDN guarda una copia cerca del visitante antes de contestar.",
+                  "mensajes": [
+                    {
+                      "de": "bucket",
+                      "a": "cdn",
+                      "etiqueta": "objeto"
+                    },
+                    {
+                      "de": "cdn",
+                      "a": "visitante",
+                      "etiqueta": "index.html"
+                    }
+                  ],
+                  "sub": {
+                    "cdn": "copias: index.html"
+                  }
+                },
+                {
+                  "texto": "Segunda petición: la CDN responde con su copia y el bucket ni se entera. Es más rápido y más barato.",
+                  "mensajes": [
+                    {
+                      "de": "visitante",
+                      "a": "cdn",
+                      "etiqueta": "GET /index.html"
+                    },
+                    {
+                      "de": "cdn",
+                      "a": "visitante",
+                      "etiqueta": "desde copia"
+                    }
+                  ],
+                  "estados": {
+                    "bucket": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Con el bucket abierto al público, cualquiera lo lee directo: se salta la CDN, su caché y su protección.",
+                  "mensajes": [
+                    {
+                      "de": "visitante",
+                      "a": "bucket",
+                      "etiqueta": "GET directo"
+                    },
+                    {
+                      "de": "bucket",
+                      "a": "visitante",
+                      "etiqueta": "objeto"
+                    }
+                  ],
+                  "estados": {
+                    "bucket": "error"
+                  },
+                  "sub": {
+                    "bucket": "público ✗"
+                  }
+                },
+                {
+                  "texto": "El almacén no sabe buscar por contenido: la base de datos guarda la ficha de cada objeto y apunta a su ruta.",
+                  "activos": [
+                    "bd"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "bd",
+                      "a": "bucket",
+                      "etiqueta": "apunta a"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "visitante",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Visitante"
+      },
+      {
+        "id": "cdn",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "CDN",
+        "sub": "copias: ninguna",
+        "rol": "acento"
+      },
+      {
+        "id": "bucket",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Bucket",
+        "tipo": "cilindro",
+        "sub": "privado"
+      },
+      {
+        "id": "bd",
+        "x": 86,
+        "y": 88,
+        "etiqueta": "Base de datos",
+        "tipo": "cilindro",
+        "sub": "ruta de cada objeto"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "visitante",
+        "a": "cdn",
+        "tipo": "doble"
+      },
+      {
+        "de": "cdn",
+        "a": "bucket",
+        "tipo": "doble"
+      },
+      {
+        "de": "bd",
+        "a": "bucket",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "visitante",
+        "a": "bucket",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Un visitante pide index.html. Pasa por la CDN, el único con permiso de lectura sobre el bucket privado.",
+        "mensajes": [
+          {
+            "de": "visitante",
+            "a": "cdn",
+            "etiqueta": "GET /index.html"
+          }
+        ],
+        "sub": {
+          "cdn": "copias: ninguna"
+        }
+      },
+      {
+        "texto": "La CDN no tiene copia: va al bucket, el origen, a por el fichero.",
+        "mensajes": [
+          {
+            "de": "cdn",
+            "a": "bucket",
+            "etiqueta": "pide el fichero"
+          }
+        ],
+        "activos": [
+          "bucket"
+        ]
+      },
+      {
+        "texto": "El bucket entrega el objeto y la CDN guarda una copia cerca del visitante antes de contestar.",
+        "mensajes": [
+          {
+            "de": "bucket",
+            "a": "cdn",
+            "etiqueta": "objeto"
+          },
+          {
+            "de": "cdn",
+            "a": "visitante",
+            "etiqueta": "index.html"
+          }
+        ],
+        "sub": {
+          "cdn": "copias: index.html"
+        }
+      },
+      {
+        "texto": "Segunda petición: la CDN responde con su copia y el bucket ni se entera. Es más rápido y más barato.",
+        "mensajes": [
+          {
+            "de": "visitante",
+            "a": "cdn",
+            "etiqueta": "GET /index.html"
+          },
+          {
+            "de": "cdn",
+            "a": "visitante",
+            "etiqueta": "desde copia"
+          }
+        ],
+        "estados": {
+          "bucket": "atenuado"
+        }
+      },
+      {
+        "texto": "Un acceso directo al bucket se rechaza: solo la CDN tiene permiso, así que todo pasa por ella.",
+        "mensajes": [
+          {
+            "de": "visitante",
+            "a": "bucket",
+            "etiqueta": "GET directo"
+          }
+        ],
+        "estados": {
+          "bucket": "ok"
+        },
+        "sub": {
+          "bucket": "403 denegado"
+        }
+      },
+      {
+        "texto": "El almacén no sabe buscar por contenido: la base de datos guarda la ficha de cada objeto y apunta a su ruta.",
+        "activos": [
+          "bd"
+        ],
+        "mensajes": [
+          {
+            "de": "bd",
+            "a": "bucket",
+            "etiqueta": "apunta a"
+          }
+        ]
+      }
+    ]
+  }
+}

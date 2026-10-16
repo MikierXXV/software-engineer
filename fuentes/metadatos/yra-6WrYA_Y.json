@@ -1,0 +1,35 @@
+{
+  "id": "yra-6WrYA_Y",
+  "title": "Cómo utilizar la TERMINAL | Comandos básicos de BASH",
+  "description": "En éste vídeo vamos a explicar los comandos básicos de bash, como navegar por los directorios del sistema y a crear un pequeño script, todo ello desde terminal!\n\n###############################################\n\nLIBROS!\nClean Code 👉https://amzn.to/32WVKq3\nIntroduction to Algorithms 👉https://amzn.to/34SyVFP\nCracking the Coding Interview 👉https://amzn.to/2QkdwC6\n\n---MI EQUIPO\nRATÓN LOGITECH MX MASTER 2S: https://amzn.to/2QkdxGa\nCAMARA: https://amzn.to/34WytGi\nMICROFONO: https://amzn.to/32Q3fPt\nDISCO DURO EXTERNO SEAGATE: https://amzn.to/31ElQh9\nONE PLUS 6: https://amzn.to/32U4Wvk",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "<Untitled Chapter 1>"
+    },
+    {
+      "start": 172,
+      "title": "mkdir"
+    },
+    {
+      "start": 216,
+      "title": "touch"
+    },
+    {
+      "start": 437,
+      "title": "cat"
+    },
+    {
+      "start": 563,
+      "title": "chmod"
+    },
+    {
+      "start": 669,
+      "title": "clear"
+    }
+  ],
+  "duration": 760,
+  "upload_date": "2018-12-01",
+  "url": "https://www.youtube.com/watch?v=yra-6WrYA_Y",
+  "type": "video"
+}

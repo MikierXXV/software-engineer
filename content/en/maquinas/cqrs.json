@@ -1,0 +1,213 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A client on the left and, on the right, a write model on top and a read model below, joined by an event channel. A command updates the write side, the event takes time to arrive and a query in between reads the old figure until the read side updates. The other option is a single shared model, always current but unable to scale each side separately.",
+    "resolucion": "CQRS uses one model to write and another to read, and accepts that reads lag slightly behind in exchange for scaling and tuning each side: it is for heavy traffic, not a general pattern.",
+    "controles": [
+      {
+        "id": "modelo",
+        "etiqueta": "Data models",
+        "opciones": [
+          {
+            "id": "cqrs",
+            "etiqueta": "CQRS"
+          },
+          {
+            "id": "unico",
+            "etiqueta": "One shared",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "escritura",
+                  "x": 46,
+                  "y": 16,
+                  "etiqueta": "",
+                  "quitar": true
+                },
+                {
+                  "id": "lectura",
+                  "x": 46,
+                  "y": 84,
+                  "etiqueta": "",
+                  "quitar": true
+                },
+                {
+                  "id": "unico",
+                  "x": 70,
+                  "y": 50,
+                  "etiqueta": "Single model",
+                  "tipo": "cilindro",
+                  "sub": "stock: 10",
+                  "rol": "acento"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cliente",
+                  "a": "escritura",
+                  "quitar": true
+                },
+                {
+                  "de": "cliente",
+                  "a": "lectura",
+                  "quitar": true
+                },
+                {
+                  "de": "escritura",
+                  "a": "lectura",
+                  "quitar": true
+                },
+                {
+                  "de": "cliente",
+                  "a": "unico",
+                  "tipo": "doble"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A single model receives both commands and queries.",
+                  "activos": [
+                    "unico"
+                  ]
+                },
+                {
+                  "texto": "The “sell 1” command updates the figure in the single place.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "unico",
+                      "etiqueta": "sell 1"
+                    }
+                  ],
+                  "sub": {
+                    "unico": "stock: 9"
+                  }
+                },
+                {
+                  "texto": "The next query already sees 9: with no copies or events, reads are always current.",
+                  "mensajes": [
+                    {
+                      "de": "unico",
+                      "a": "cliente",
+                      "etiqueta": "stock: 9"
+                    }
+                  ],
+                  "estados": {
+                    "unico": "ok"
+                  }
+                },
+                {
+                  "texto": "But reads and writes compete for the same model, and at large scale they cannot be tuned or scaled separately.",
+                  "estados": {
+                    "unico": "error"
+                  },
+                  "sub": {
+                    "unico": "overloaded"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Client"
+      },
+      {
+        "id": "escritura",
+        "x": 62,
+        "y": 16,
+        "etiqueta": "Write",
+        "tipo": "cilindro",
+        "sub": "stock: 10",
+        "rol": "acento"
+      },
+      {
+        "id": "lectura",
+        "x": 62,
+        "y": 84,
+        "etiqueta": "Read",
+        "tipo": "cilindro",
+        "sub": "stock: 10"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "escritura"
+      },
+      {
+        "de": "cliente",
+        "a": "lectura",
+        "estilo": "punteado"
+      },
+      {
+        "de": "escritura",
+        "a": "lectura",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "A client sends a command, “sell 1”. It goes to the write model, built for validating and storing.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "escritura",
+            "etiqueta": "sell 1"
+          }
+        ],
+        "sub": {
+          "escritura": "stock: 9"
+        }
+      },
+      {
+        "texto": "The change travels by events to the read model, a copy prepared for querying. It takes a little while.",
+        "mensajes": [
+          {
+            "de": "escritura",
+            "a": "lectura",
+            "etiqueta": "event: sold"
+          }
+        ]
+      },
+      {
+        "texto": "While it is on its way, another client queries: the read side still returns the old figure. That is the price of splitting.",
+        "mensajes": [
+          {
+            "de": "lectura",
+            "a": "cliente",
+            "etiqueta": "stock: 10"
+          }
+        ],
+        "estados": {
+          "lectura": "error"
+        },
+        "sub": {
+          "lectura": "stock: 10 (stale)"
+        }
+      },
+      {
+        "texto": "The event arrives and the read side catches up: from now on it returns 9.",
+        "estados": {
+          "lectura": "ok"
+        },
+        "sub": {
+          "lectura": "stock: 9"
+        }
+      },
+      {
+        "texto": "With heavy query traffic, read copies are added without touching the write side, and each side is tuned on its own.",
+        "activos": [
+          "lectura"
+        ]
+      }
+    ]
+  }
+}

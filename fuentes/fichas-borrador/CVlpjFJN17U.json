@@ -1,0 +1,135 @@
+{
+  "video": {
+    "id": "CVlpjFJN17U",
+    "titulo": "ABSTRACT FACTORY | PATRONES de DISEÑO",
+    "url": "https://www.youtube.com/watch?v=CVlpjFJN17U",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "limite-de-usar-solo-factory",
+      "titulo": "El problema: una factoría por cada familia de objetos",
+      "resumen": "Con varias factorías sueltas hay que gestionar muchas clases y nada impide mezclar piezas de estilos distintos. Abstract Factory aborda ambos problemas.",
+      "desarrollo": "El editor de niveles de un juego de plataformas sirve de ejemplo. Los elementos del nivel, como bloques interrogante o monedas, pueden dibujarse con el estilo gráfico de una consola portátil clásica o con el de una más moderna. Con el patrón Factory se puede tener una factoría de bloques que, según el estilo del nivel, devuelve la versión adecuada del bloque.\n\nAhora se quiere que las monedas también cambien de estilo, y entonces hace falta una segunda factoría para ellas. Cada elemento afectado exige otra factoría, y se acaba gestionando una colección creciente de clases. Hay además un fallo de fondo: al ofrecer todas las factorías de manera independiente, nada garantiza que se usen coherentemente. Un fragmento de código podría pedir una moneda de estilo tridimensional dentro de un nivel de estilo clásico.\n\nEl problema, por tanto, no es crear objetos sino crear familias de objetos que deben ir juntos. Para eso sirve la factoría abstracta, que agrupa la creación de todos los elementos de un mismo estilo bajo una única interfaz.",
+      "puntos_clave": [
+        "Factory resuelve la creación de un tipo de objeto",
+        "Cada elemento nuevo obliga a otra factoría",
+        "Muchas factorías sueltas son difíciles de gestionar",
+        "Nada impide mezclar piezas de estilos incompatibles",
+        "Se necesita crear familias coherentes de objetos"
+      ],
+      "cita_video": {
+        "inicio": "01:32",
+        "url": "https://www.youtube.com/watch?v=CVlpjFJN17U&t=92s",
+        "que_cuenta": "Describe con un editor de niveles por qué las factorías individuales se multiplican y no controlan la coherencia."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos filas de elementos de distinto estilo y varias factorías independientes conectadas con flechas que pueden cruzarse entre estilos.",
+        "interaccion": "El usuario pide elementos a las factorías sueltas y puede mezclar estilos por error; luego activa una factoría única y la mezcla se bloquea.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "definicion-de-abstract-factory",
+        "estructura-del-abstract-factory"
+      ],
+      "avisos_rigor": [
+        "Se supone que el espectador conoce el patrón Factory; el vídeo remite a otro anterior para esa base."
+      ]
+    },
+    {
+      "id": "definicion-de-abstract-factory",
+      "titulo": "Qué es Abstract Factory",
+      "resumen": "Patrón creacional que ofrece una interfaz para crear familias de objetos relacionados sin especificar sus clases concretas.",
+      "desarrollo": "La definición clásica dice que Abstract Factory ofrece un punto único desde el que producir conjuntos de piezas que van unidas entre sí, sin nombrar las clases reales que se instancian. En el ejemplo, la relación entre objetos es el estilo visual: de un lado están los de la consola clásica y de otro los de la moderna.\n\nLa parte importante es no especificar la clase concreta. El código cliente trabaja siempre con abstracciones: pide una moneda, no una moneda de un estilo determinado, y le es indiferente cuál recibe. Se mantiene así lo bueno de las factorías, que es aislar a quien usa los objetos de las clases concretas, y se añade algo más: se vinculan los objetos entre sí para que no puedan emplearse de manera arbitraria.\n\nUna misma factoría concreta produce solo piezas del mismo estilo, de modo que es imposible, sin ir en contra del diseño, combinar una moneda de un estilo con un bloque de otro. Eso protege de errores sutiles y facilita cambiar de familia completa con solo cambiar la factoría que se usa.",
+      "puntos_clave": [
+        "Patrón creacional",
+        "Crea familias de objetos relacionados",
+        "El cliente depende solo de abstracciones",
+        "La factoría garantiza que los objetos sean coherentes entre sí",
+        "Cambiar de familia equivale a cambiar de factoría"
+      ],
+      "cita_video": {
+        "inicio": "03:06",
+        "url": "https://www.youtube.com/watch?v=CVlpjFJN17U&t=186s",
+        "que_cuenta": "Lee la definición formal del patrón y la explica con las familias de estilos visuales."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos fábricas, una por estilo, que producen cada una su moneda y su bloque; el cliente solo ve las cajas abstractas.",
+        "interaccion": "El usuario enchufa una u otra fábrica y todos los elementos del nivel cambian de estilo a la vez.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "limite-de-usar-solo-factory",
+        "estructura-del-abstract-factory"
+      ],
+      "avisos_rigor": [
+        "Se dice que el patrón evita que se use un objeto de otra familia; en lenguajes sin tipado estricto esto es una convención más que una garantía."
+      ]
+    },
+    {
+      "id": "estructura-del-abstract-factory",
+      "titulo": "Estructura: factoría abstracta, factorías concretas y productos",
+      "resumen": "Una interfaz declara un método de creación por cada tipo de producto, y cada factoría concreta lo implementa devolviendo los productos de su familia.",
+      "desarrollo": "En lugar de una factoría con un solo método, aquí hay una factoría abstracta con varios métodos de creación, uno por cada tipo de objeto de la familia: crear bloque interrogante, crear moneda, etcétera. Cada implementación concreta de esa factoría se encarga de instanciar los productos de un estilo. Una crea siempre los gráficos de la consola clásica y otra siempre los de la consola moderna.\n\nPor el lado de los productos hay también una estructura de dos niveles. Arriba están las abstracciones, como moneda y bloque, de las que depende el código cliente. Debajo están las clases concretas, como la moneda del estilo clásico o la del moderno. La factoría concreta decide qué clase concreta se crea, pero desde fuera nunca se sabe cuál es, y no debería importar.\n\nTodo descansa en el polimorfismo. Para cambiar de estilo basta con entregar al cliente otra factoría concreta; el resto del código permanece intacto. Añadir una familia nueva es sencillo, aunque añadir un tipo de producto nuevo obliga a tocar todas las factorías.",
+      "puntos_clave": [
+        "Un método de creación por cada tipo de producto",
+        "Cada factoría concreta produce una familia coherente",
+        "Productos abstractos para el cliente, concretos por debajo",
+        "El cliente nunca conoce la clase concreta",
+        "Nueva familia: fácil; nuevo tipo de producto: toca todas las factorías"
+      ],
+      "cita_video": {
+        "inicio": "04:38",
+        "url": "https://www.youtube.com/watch?v=CVlpjFJN17U&t=278s",
+        "que_cuenta": "Describe la factoría abstracta con sus métodos de creación y las implementaciones por estilo, y repasa el diagrama de clases."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de clases con la factoría abstracta, dos factorías concretas y dos jerarquías de productos con flechas de creación.",
+        "interaccion": "El usuario añade un tipo de producto y ve que debe modificar todas las factorías, o añade una familia y ve que solo crea una clase nueva.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "definicion-de-abstract-factory",
+        "aplicaciones-de-abstract-factory"
+      ],
+      "avisos_rigor": [
+        "La última afirmación sobre el coste de añadir un tipo de producto es una consecuencia habitual del patrón, no algo dicho en el vídeo."
+      ]
+    },
+    {
+      "id": "aplicaciones-de-abstract-factory",
+      "titulo": "Aplicaciones: interfaces multiplataforma y modo oscuro",
+      "resumen": "El patrón sirve cuando una aplicación debe cambiar entre estilos o plataformas completos, como interfaces de iOS y Android o un tema claro y otro oscuro.",
+      "desarrollo": "Un primer ejemplo son los frameworks multiplataforma. Una misma aplicación se ve distinta en cada sistema operativo, porque los botones, los campos de texto y otros elementos tienen un aspecto propio. Una forma de implementarlo es tener una factoría abstracta de elementos de interfaz y una factoría concreta para cada plataforma, de modo que cada una produce los controles con el estilo de su sistema.\n\nUn segundo ejemplo es el tema oscuro que ofrecen tantas aplicaciones. Una implementación de la factoría crea elementos con colores claros y otra los crea con colores oscuros. Cambiar de tema es sustituir la factoría activa, sin tocar el código que construye la pantalla.\n\nLo común de los tres casos, el editor de niveles, las plataformas y el tema, es que existe una dimensión de variación que afecta a muchos objetos a la vez, y que esos objetos deben mantenerse coherentes entre sí. Cuando hay una sola pieza que varía, basta con Factory; cuando hay una familia completa, Abstract Factory.",
+      "puntos_clave": [
+        "Controles de interfaz distintos por plataforma",
+        "Tema claro y oscuro como dos factorías",
+        "Cambiar de variante equivale a cambiar de factoría",
+        "Sirve cuando muchos objetos varían a la vez",
+        "Una sola pieza variable se resuelve con Factory"
+      ],
+      "cita_video": {
+        "inicio": "05:42",
+        "url": "https://www.youtube.com/watch?v=CVlpjFJN17U&t=342s",
+        "que_cuenta": "Propone aplicaciones del patrón en frameworks multiplataforma y en el tema oscuro de las aplicaciones."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una pantalla de ejemplo con botón, campo de texto y casilla, que se redibuja con distinto estilo según la factoría activa.",
+        "interaccion": "El usuario alterna entre plataforma y tema; todos los controles cambian a la vez y se muestra la factoría empleada.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "estructura-del-abstract-factory",
+        "limite-de-usar-solo-factory"
+      ],
+      "avisos_rigor": [
+        "Los ejemplos de frameworks multiplataforma son una hipótesis del autor de cómo podrían implementarse, no una descripción de su código real."
+      ]
+    }
+  ]
+}

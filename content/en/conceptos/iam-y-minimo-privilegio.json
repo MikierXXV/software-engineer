@@ -1,0 +1,157 @@
+{
+  "id": "iam-y-minimo-privilegio",
+  "familia_id": "cloud-devops",
+  "orden": 2,
+  "simbolo": "IAM",
+  "titulo": "IAM and least privilege",
+  "sinonimos": [
+    "IAM",
+    "identity and access management",
+    "permissions",
+    "permisos",
+    "access policies",
+    "políticas de acceso",
+    "role",
+    "rol",
+    "principal",
+    "least privilege",
+    "mínimo privilegio",
+    "deny by default",
+    "denegado por defecto"
+  ],
+  "resumen": "IAM is a cloud provider's permissions system: each operation is evaluated according to who requests it, what action it is, on what resource and under what conditions. Everything is denied unless a policy allows it, and an explicit deny beats any permission. Least privilege means giving each piece only what it needs, preferably through temporary roles.",
+  "puntos_clave": [
+    "Four questions per operation: principal, action, resource and condition",
+    "The principal can be a user, a service, a role or an account",
+    "Policies are statements with effect, actions and resources",
+    "Denied by default; an explicit deny always prevails",
+    "Better temporary roles than fixed credentials attached to a person",
+    "Least privilege: each piece only with what it needs, to limit the damage of a failure"
+  ],
+  "matices": [
+    "The course's explanation omits layers such as organization policies and permission boundaries, which can deny even when the user's policy allows.",
+    "The names and the evaluation described are AWS's. Other providers use other terminology, such as roles assigned to a scope, with the same underlying idea."
+  ],
+  "video": {
+    "id": "aU_g_cOia1E",
+    "titulo": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+    "inicio": "3:36:03",
+    "segundos": 12963,
+    "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=12963s",
+    "que_cuenta": "Presents the four questions that IAM resolves, shows real S3 and DynamoDB actions and walks through a policy and a role in JSON.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Día 1"
+      },
+      {
+        "inicio": 5961,
+        "titulo": "Día 2"
+      },
+      {
+        "inicio": 11083,
+        "titulo": "Día 3"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "FhQfG-Q4wL4",
+      "titulo": "Yo no entendía AWS hasta ver esto"
+    }
+  ],
+  "relacionados": [
+    "autenticacion-y-autorizacion",
+    "nube-regiones-y-responsabilidad-compartida",
+    "prompt-injection",
+    "almacenamiento-de-objetos"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A request represented as a card with four slots (who, action, resource, condition) that passes through a policy filter and comes out allowed or denied. Beside it, a diagram of services with arrows that open or block depending on the chosen policy.",
+    "interaccion": "The user edits a policy (adds a permission, puts in an explicit deny, replaces the wildcard with a specific resource) and fires requests to see which pass; compares the extent of damage if a piece is compromised with broad permissions and with minimal ones."
+  },
+  "idea": "IAM decides each operation by who asks, what they do and on which resource: everything is denied unless a policy allows it, and each piece gets only what it needs.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The hotel key card",
+        "texto": "Your card opens **your room** and stops working at check-out. Nobody hands you the master key “just in case”: if it gets lost, that's what a stranger could open.",
+        "icono": "llave"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Four questions per operation",
+      "texto": "Who acts (the **principal**: person, service, role or account), what they want to do (the **action**), on which **resource**, and under what circumstances, such as source network or time."
+    },
+    {
+      "titulo": "Actions are looked up",
+      "texto": "There are thousands and they are very fine-grained, like reading an object in a bucket versus writing it. You don't memorize them: you look them up."
+    },
+    {
+      "titulo": "The rules are policies",
+      "texto": "JSON documents with a list of statements. Each combines an effect (allow or deny), a set of actions and the resources it affects."
+    },
+    {
+      "titulo": "Denied by default",
+      "texto": "Without a statement that authorizes it, access is refused. If two statements clash, the **explicit deny wins**."
+    },
+    {
+      "titulo": "A role beats a person",
+      "texto": "Policies attach to roles that a user or a service assumes for a while. A serverless function assumes a role that only lets it read one specific bucket, and when the session ends the credentials expire."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Evaluating a policy: denied unless allowed",
+    "lenguaje": "ts",
+    "intro": "A mini-evaluator with the underlying rule: without a statement that allows it, access is refused; and an explicit deny beats any allow. Each variant is a complete program.",
+    "variantes": [
+      {
+        "etiqueta": "Denied by default",
+        "codigo": "type Statement = {\n  effect: \"allow\" | \"deny\"\n  actions: string[]\n  resources: string[]\n}\n\nfunction matches(pattern: string, value: string): boolean {\n  return pattern === \"*\" || pattern === value\n}\n\nfunction applies(s: Statement, action: string, resource: string): boolean {\n  const coversAction = s.actions.some((a) => matches(a, action))\n  const coversResource = s.resources.some((r) => matches(r, resource))\n  return coversAction && coversResource\n}\n\nfunction evaluate(policy: Statement[], action: string, resource: string): boolean {\n  const applicable = policy.filter((s) => applies(s, action, resource))\n  if (applicable.some((s) => s.effect === \"deny\")) return false   // an explicit deny wins\n  return applicable.some((s) => s.effect === \"allow\")              // no allow, refused\n}\n\nconst policy: Statement[] = [\n  { effect: \"allow\", actions: [\"save\"], resources: [\"photos\"] },\n]\n\nconsole.log(evaluate(policy, \"save\", \"photos\"))     // true: someone allowed it\nconsole.log(evaluate(policy, \"read\", \"invoices\"))   // false: nobody allowed it",
+        "nota": "Nobody wrote “deny reading invoices”, and it is still refused: that is the general rejection."
+      },
+      {
+        "etiqueta": "Wildcard and minimum",
+        "codigo": "type Statement = {\n  effect: \"allow\" | \"deny\"\n  actions: string[]\n  resources: string[]\n}\n\nfunction matches(pattern: string, value: string): boolean {\n  return pattern === \"*\" || pattern === value\n}\n\nfunction applies(s: Statement, action: string, resource: string): boolean {\n  const coversAction = s.actions.some((a) => matches(a, action))\n  const coversResource = s.resources.some((r) => matches(r, resource))\n  return coversAction && coversResource\n}\n\nfunction evaluate(policy: Statement[], action: string, resource: string): boolean {\n  const applicable = policy.filter((s) => applies(s, action, resource))\n  if (applicable.some((s) => s.effect === \"deny\")) return false\n  return applicable.some((s) => s.effect === \"allow\")\n}\n\nconst wildcard: Statement[] = [{ effect: \"allow\", actions: [\"*\"], resources: [\"*\"] }]\nconst minimum: Statement[] = [{ effect: \"allow\", actions: [\"save\"], resources: [\"photos\"] }]\n\n// The upload service has been compromised and wants to read the invoices\nconsole.log(\"wildcard:\", evaluate(wildcard, \"read\", \"invoices\"))   // true: everything leaks\nconsole.log(\"minimum:\", evaluate(minimum, \"read\", \"invoices\"))      // false: the damage is contained",
+        "nota": "What can be done with the credentials is the blast radius: with the wildcard it is everything."
+      },
+      {
+        "etiqueta": "The deny wins",
+        "codigo": "type Statement = {\n  effect: \"allow\" | \"deny\"\n  actions: string[]\n  resources: string[]\n}\n\nfunction matches(pattern: string, value: string): boolean {\n  return pattern === \"*\" || pattern === value\n}\n\nfunction applies(s: Statement, action: string, resource: string): boolean {\n  const coversAction = s.actions.some((a) => matches(a, action))\n  const coversResource = s.resources.some((r) => matches(r, resource))\n  return coversAction && coversResource\n}\n\nfunction evaluate(policy: Statement[], action: string, resource: string): boolean {\n  const applicable = policy.filter((s) => applies(s, action, resource))\n  if (applicable.some((s) => s.effect === \"deny\")) return false\n  return applicable.some((s) => s.effect === \"allow\")\n}\n\nconst clash: Statement[] = [\n  { effect: \"allow\", actions: [\"*\"], resources: [\"*\"] },\n  { effect: \"deny\", actions: [\"read\"], resources: [\"invoices\"] },\n]\n\nconsole.log(evaluate(clash, \"save\", \"photos\"))      // true: the first one allows it\nconsole.log(evaluate(clash, \"read\", \"invoices\"))    // false: they clash and the deny wins",
+        "nota": "Two statements that clash: the explicit deny prevails over any allow."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: a mini-example from this site, not from the video; real engines evaluate many more layers and conditions."
+  },
+  "error_tipico": {
+    "titulo": "Granting permission to everything to avoid access errors",
+    "texto": "It avoids failures during development, but turns any future failure or intrusion into a much bigger problem: what can be done with those credentials is the **blast radius**. Start closed and open only what's needed. Try it in the machine: switch “The policy” between Wildcard (all) and Least privilege."
+  },
+  "cuando": {
+    "si": [
+      "Any piece that accesses resources: **each with what it needs** and nothing more.",
+      "Functions or services: a **temporary role** instead of fixed credentials attached to a person.",
+      "An AI agent with tools: it's the same principle."
+    ],
+    "no": [
+      "Long-lived **fixed credentials**, like keys saved in a file, are the ones that leak most.",
+      "Free-tier limits change: check the provider's **current terms**."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "The same document all over the console",
+      "texto": "A bucket's policy, the authorization a content delivery network uses to read a private origin and a function's role are, underneath, the same kind of document. Recognizing its shape makes them stop looking like different things."
+    },
+    {
+      "titulo": "Spending control",
+      "texto": "The free tier allows projects at almost no cost, but a bad configuration can blow up the bill. Set budget alerts before leaving anything running."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "video": {
+    "id": "dGY1e_ebn4w",
+    "titulo": "RESOLVIENDO Problemas de Programación (Advent Of Code 2021)",
+    "url": "https://www.youtube.com/watch?v=dGY1e_ebn4w",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "parseo-de-entrada-de-problemas",
+      "titulo": "Leer y transformar la entrada de un problema",
+      "resumen": "Antes de resolver un reto de algoritmos hay que convertir el texto de entrada en estructuras útiles: dividir por líneas, separar campos y pasar cadenas a números.",
+      "desarrollo": "En problemas de este tipo la entrada llega como un fichero de texto. El primer paso, casi siempre, es un pequeño bloque de preparación: leer el fichero, dividirlo por saltos de línea y transformar cada línea en el tipo que necesitamos. Si cada línea es un número, un map que convierta cada cadena a número deja un array numérico listo para recorrer.\n\nSi las líneas tienen varias partes, como una orden y una cantidad separadas por un espacio, se divide cada una y se obtiene un array de pares. La trampa habitual es que, tras el split, todo sigue siendo texto. Sumar sin convertir concatena cadenas en lugar de sumar números y produce resultados absurdos, como se ve cuando el programa devuelve un valor enorme y erróneo. La solución es convertir la cantidad a número al leer, usando por ejemplo desestructuración para dar nombres claros a cada campo.\n\nDedicar un poco de cuidado a esta fase evita errores difíciles de rastrear después, porque la lógica del problema puede ser correcta y fallar solo por haber trabajado con el tipo equivocado.",
+      "puntos_clave": [
+        "La entrada es texto y hay que interpretarla",
+        "Dividir por líneas y luego por espacios para obtener los campos",
+        "Convertir a número lo que sea numérico",
+        "Sumar cadenas las concatena en lugar de sumarlas",
+        "Desestructurar los campos ayuda a leer el código"
+      ],
+      "cita_video": {
+        "inicio": "04:07",
+        "url": "https://www.youtube.com/watch?v=dGY1e_ebn4w&t=247s",
+        "que_cuenta": "Muestra la plantilla de lectura del fichero de entrada y, más adelante, el fallo por no convertir texto a número."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un fichero de texto en el que cada línea se separa y se colorea según su tipo: cadena a la izquierda y número a la derecha tras la conversión.",
+        "interaccion": "El usuario activa o desactiva la conversión a número y ve cómo el resultado de la suma pasa de una cadena concatenada a un valor correcto."
+      },
+      "relacionados": ["ventana-deslizante", "simulacion-con-estado"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "ventana-deslizante",
+      "titulo": "Ventana deslizante y comparación de sumas",
+      "resumen": "En vez de comparar elementos de dos en dos, se comparan las sumas de grupos consecutivos (ventanas) de un tamaño fijo. Basta con recorrer el array una vez, con un índice.",
+      "desarrollo": "El problema de la primera parte consiste en contar cuántas veces una medida es mayor que la anterior. Un bucle que empieza en la segunda posición y compara cada elemento con el previo lo resuelve. En la segunda parte, la comparación se hace entre ventanas de tres medidas: se suman tres consecutivas y se compara con la suma de las tres siguientes, desplazadas una posición.\n\nLa implementación directa conserva la estructura anterior. El bucle empieza en la posición en la que ya existe una ventana anterior completa y calcula la suma de la ventana previa y de la actual en cada paso, comparándolas. Hay que cuidar los índices, porque una ventana mal alineada produce resultados cercanos pero equivocados.\n\nHay una simplificación útil que explica por qué funciona de forma tan sencilla: dos ventanas contiguas comparten dos de sus tres elementos. Al compararlas, esos dos elementos comunes se cancelan, de modo que la comparación se reduce a ver si el elemento que entra es mayor que el que sale. Es la idea de la técnica de ventana deslizante: reutilizar el trabajo de la ventana anterior en lugar de recalcularlo.",
+      "puntos_clave": [
+        "Contar subidas consecutivas con un solo recorrido",
+        "Una ventana es un grupo de elementos contiguos de tamaño fijo",
+        "Se comparan las sumas de ventanas desplazadas una posición",
+        "Cuidado con el índice inicial y el final para no salirse del array",
+        "Las ventanas contiguas comparten elementos, que se pueden reutilizar"
+      ],
+      "cita_video": {
+        "inicio": "05:09",
+        "url": "https://www.youtube.com/watch?v=dGY1e_ebn4w&t=309s",
+        "que_cuenta": "Pasa de comparar medidas de dos en dos a comparar sumas de ventanas de tres y ajusta los índices del bucle."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila de números con un marco que se desliza por encima abarcando tres elementos; la suma de la ventana actual y de la anterior se muestra junto a un contador de subidas.",
+        "interaccion": "El usuario avanza la ventana paso a paso o cambia su tamaño y observa cómo cambian la suma y el número de incrementos, con los elementos compartidos resaltados."
+      },
+      "relacionados": ["parseo-de-entrada-de-problemas", "simulacion-con-estado"],
+      "avisos_rigor": [
+        "La explicación de que los elementos compartidos se cancelan no aparece en el vídeo: se ha añadido como razonamiento complementario"
+      ]
+    },
+    {
+      "id": "simulacion-con-estado",
+      "titulo": "Simular órdenes con variables de estado",
+      "resumen": "Algunos problemas se resuelven recorriendo una lista de órdenes y actualizando variables (posición, profundidad, rumbo) con un switch según el tipo de orden.",
+      "desarrollo": "En el segundo problema, un submarino recibe órdenes como avanzar, bajar o subir con una cantidad. El estado inicial son dos variables, la posición horizontal y la profundidad, a cero. Se recorre la lista una vez y, con un switch sobre la orden, se actualiza lo que corresponda: avanzar suma a la posición, bajar suma a la profundidad y subir la resta. Al final se multiplica el resultado de ambas variables, y esa cifra es la respuesta.\n\nLa segunda parte cambia las reglas añadiendo un tercer valor de estado, la puntería. Ahora bajar y subir modifican solo la puntería, mientras que avanzar suma a la posición y además hace variar la profundidad en función de esa puntería multiplicada por la cantidad. La estructura del código no cambia: sigue siendo un recorrido con un switch, pero con una variable más.\n\nEs una forma muy típica de pensar: definir qué información hay que recordar entre pasos, cómo reacciona cada tipo de orden y qué se devuelve al final. Ese esquema recuerda a una máquina de estados y reaparece en muchísimos problemas reales, desde intérpretes de comandos hasta simulaciones de juegos.",
+      "puntos_clave": [
+        "Identificar qué variables hay que recordar entre órdenes",
+        "Recorrer la lista una vez aplicando una acción por tipo de orden",
+        "Un switch o un mapa de acciones organiza los casos",
+        "Añadir una regla nueva suele ser añadir una variable de estado",
+        "El resultado se calcula con los valores finales"
+      ],
+      "cita_video": {
+        "inicio": "08:23",
+        "url": "https://www.youtube.com/watch?v=dGY1e_ebn4w&t=503s",
+        "que_cuenta": "Plantea las órdenes del submarino con posición y profundidad y las resuelve con un bucle y un switch."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un submarino en un plano con ejes de posición y profundidad, una lista de órdenes a un lado y los valores de las variables actualizándose en un panel.",
+        "interaccion": "El usuario ejecuta las órdenes una a una y alterna entre las reglas de la primera parte y las de la segunda, con puntería, para ver cómo cambia la trayectoria."
+      },
+      "relacionados": ["parseo-de-entrada-de-problemas", "ventana-deslizante"],
+      "avisos_rigor": [
+        "El enunciado concreto pertenece a un reto de 2021 y puede cambiar su descripción en la web original"
+      ]
+    }
+  ]
+}

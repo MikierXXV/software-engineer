@@ -1,0 +1,234 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Un botón de pagar, un servidor y un contador de cobros. El cliente pulsa pagar, la red falla y reintenta; sin protección cada intento cobra otra vez. Con una clave de idempotencia el servidor la anota en un registro y, al ver el reintento, devuelve lo ya hecho sin cobrar de nuevo.",
+    "resolucion": "Repetir una operación idempotente deja el mismo resultado que hacerla una vez. La clave permite al servidor reconocer el intento repetido y devolver lo ya hecho.",
+    "controles": [
+      {
+        "id": "clave",
+        "etiqueta": "Protección contra repeticiones",
+        "opciones": [
+          {
+            "id": "sin",
+            "etiqueta": "Sin clave"
+          },
+          {
+            "id": "con",
+            "etiqueta": "Con clave de idempotencia",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "registro",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "servidor",
+                  "a": "registro",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "El cliente genera una clave única para esta acción de pago: K-7.",
+                  "activos": [
+                    "boton"
+                  ],
+                  "sub": {
+                    "boton": "clave K-7"
+                  }
+                },
+                {
+                  "texto": "Primer intento: el servidor anota K-7 en su registro y cobra una vez.",
+                  "mensajes": [
+                    {
+                      "de": "boton",
+                      "a": "servidor",
+                      "etiqueta": "pagar + K-7"
+                    },
+                    {
+                      "de": "servidor",
+                      "a": "registro",
+                      "etiqueta": "anota K-7"
+                    },
+                    {
+                      "de": "servidor",
+                      "a": "saldo",
+                      "etiqueta": "cobra"
+                    }
+                  ],
+                  "sub": {
+                    "saldo": "1 cobro",
+                    "registro": "K-7"
+                  }
+                },
+                {
+                  "texto": "La respuesta se pierde por el camino. El cliente no sabe si se cobró y reintenta con la misma clave.",
+                  "mensajes": [
+                    {
+                      "de": "boton",
+                      "a": "servidor",
+                      "etiqueta": "pagar + K-7"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El servidor ve que K-7 ya está en el registro: no ejecuta nada y devuelve la respuesta guardada.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "registro",
+                      "etiqueta": "¿K-7?"
+                    },
+                    {
+                      "de": "servidor",
+                      "a": "boton",
+                      "etiqueta": "ya hecho"
+                    }
+                  ],
+                  "estados": {
+                    "saldo": "ok"
+                  }
+                },
+                {
+                  "texto": "Aunque el cliente repita diez veces, solo hay un cobro. Reintentar deja de ser un riesgo.",
+                  "activos": [
+                    "saldo"
+                  ],
+                  "estados": {
+                    "saldo": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "boton",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Botón Pagar",
+        "sub": "sin clave",
+        "rol": "acento"
+      },
+      {
+        "id": "servidor",
+        "x": 50,
+        "y": 50,
+        "etiqueta": "Servidor"
+      },
+      {
+        "id": "registro",
+        "tipo": "cilindro",
+        "x": 86,
+        "y": 14,
+        "etiqueta": "Registro de claves",
+        "sub": "vacío",
+        "oculto": true
+      },
+      {
+        "id": "saldo",
+        "x": 86,
+        "y": 86,
+        "etiqueta": "Cobros",
+        "sub": "0 cobros"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "boton",
+        "a": "servidor"
+      },
+      {
+        "de": "servidor",
+        "a": "registro",
+        "oculto": true
+      },
+      {
+        "de": "servidor",
+        "a": "saldo"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El cliente pulsa «Pagar». El servidor recibe la petición y cobra.",
+        "mensajes": [
+          {
+            "de": "boton",
+            "a": "servidor",
+            "etiqueta": "pagar"
+          },
+          {
+            "de": "servidor",
+            "a": "saldo",
+            "etiqueta": "cobra"
+          }
+        ],
+        "sub": {
+          "saldo": "1 cobro"
+        }
+      },
+      {
+        "texto": "La respuesta se pierde en la red. El cliente no sabe si funcionó y reintenta.",
+        "mensajes": [
+          {
+            "de": "boton",
+            "a": "servidor",
+            "etiqueta": "reintento"
+          }
+        ]
+      },
+      {
+        "texto": "El servidor no puede distinguir un reintento de un pago nuevo: cobra otra vez.",
+        "mensajes": [
+          {
+            "de": "servidor",
+            "a": "saldo",
+            "etiqueta": "cobra"
+          }
+        ],
+        "sub": {
+          "saldo": "2 cobros"
+        },
+        "estados": {
+          "saldo": "error"
+        }
+      },
+      {
+        "texto": "Un doble clic más y son tres cobros. Cada repetición tiene su propio efecto.",
+        "mensajes": [
+          {
+            "de": "boton",
+            "a": "servidor",
+            "etiqueta": "doble clic"
+          },
+          {
+            "de": "servidor",
+            "a": "saldo",
+            "etiqueta": "cobra"
+          }
+        ],
+        "sub": {
+          "saldo": "3 cobros"
+        },
+        "estados": {
+          "saldo": "error"
+        }
+      },
+      {
+        "texto": "La acción no es idempotente: repetirla cambia el resultado. Prueba la opción con clave.",
+        "activos": [
+          "saldo"
+        ],
+        "estados": {
+          "saldo": "error"
+        }
+      }
+    ]
+  }
+}

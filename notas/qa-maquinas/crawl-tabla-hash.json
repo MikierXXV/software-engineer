@@ -1,0 +1,374 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 9Una tabla de 8 casillas, vacía. Toca la clave de la izquierda para insertarla: la función de hash la convierte en el número de su casilla.",
+    "med": "Casillas ocupadas0 de 8 | Colisiones0 | Cadena más larga0 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 9hash(«ana») = 5: la casilla 5 estaba libre y la clave se guarda ahí.",
+    "med": "Casillas ocupadas1 de 8 | Colisiones0 | Cadena más larga1 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 9hash(«luis») = 7: la casilla 7 estaba libre y la clave se guarda ahí.",
+    "med": "Casillas ocupadas2 de 8 | Colisiones0 | Cadena más larga1 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 9hash(«eva») = 1: la casilla 1 estaba libre y la clave se guarda ahí.",
+    "med": "Casillas ocupadas3 de 8 | Colisiones0 | Cadena más larga1 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 9hash(«pablo») = 7, pero la casilla 7 ya tenía 1 clave: es una colisión. La clave se encadena detrás de las que ya había.",
+    "med": "Casillas ocupadas3 de 8 | Colisiones1 | Cadena más larga2 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 9hash(«marta») = 4: la casilla 4 estaba libre y la clave se guarda ahí.",
+    "med": "Casillas ocupadas4 de 8 | Colisiones1 | Cadena más larga2 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 9hash(«jorge») = 5, pero la casilla 5 ya tenía 1 clave: es una colisión. La clave se encadena detrás de las que ya había.",
+    "med": "Casillas ocupadas4 de 8 | Colisiones2 | Cadena más larga2 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 9hash(«sara») = 1, pero la casilla 1 ya tenía 1 clave: es una colisión. La clave se encadena detrás de las que ya había.",
+    "med": "Casillas ocupadas4 de 8 | Colisiones3 | Cadena más larga2 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 9Busca «sara»: calcula hash = 1, va directo a esa casilla y recorre su cadena: 2 pasos, no los 7 de la tabla entera.",
+    "med": "Casillas ocupadas4 de 8 | Colisiones3 | Cadena más larga2 | Última búsqueda2 pasos de 7",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Reparte bien",
+    "Mala (longitud de la clave)",
+    "Opciones siguientes",
+    "Opciones anteriores",
+    "8",
+    "5",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Insertar la siguiente",
+    "Buscar la última",
+    "Reto: adivina la casilla"
+   ],
+   "medidores": [
+    "Casillas ocupadas0 de 8",
+    "Colisiones0",
+    "Cadena más larga0",
+    "Última búsqueda—"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Una caja «hash» entre la clave que toca insertar y una columna de casillas numeradas. Al insertar, la clave pasa por la caja, recibe el número de su casilla y se coloca al final de la cadena de esa casilla; si la casilla ya tenía claves hay una colisión y la cadena crece. Tocar una clave guardada la",
+   "total": 9
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 9A table of 8 buckets, empty. Tap the key on the left to insert it: the hash function turns it into the number of its bucket.",
+    "med": "Occupied buckets0 of 8 | Collisions0 | Longest chain0 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 9hash(“ana”) = 5: bucket 5 was free and the key is stored there.",
+    "med": "Occupied buckets1 of 8 | Collisions0 | Longest chain1 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 9hash(“luis”) = 7: bucket 7 was free and the key is stored there.",
+    "med": "Occupied buckets2 of 8 | Collisions0 | Longest chain1 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 9hash(“eva”) = 1: bucket 1 was free and the key is stored there.",
+    "med": "Occupied buckets3 of 8 | Collisions0 | Longest chain1 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 9hash(“pablo”) = 7, but bucket 7 already held 1 key: that is a collision. The key is chained behind the ones already there.",
+    "med": "Occupied buckets3 of 8 | Collisions1 | Longest chain2 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 9hash(“marta”) = 4: bucket 4 was free and the key is stored there.",
+    "med": "Occupied buckets4 of 8 | Collisions1 | Longest chain2 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 9hash(“jorge”) = 5, but bucket 5 already held 1 key: that is a collision. The key is chained behind the ones already there.",
+    "med": "Occupied buckets4 of 8 | Collisions2 | Longest chain2 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 9hash(“sara”) = 1, but bucket 1 already held 1 key: that is a collision. The key is chained behind the ones already there.",
+    "med": "Occupied buckets4 of 8 | Collisions3 | Longest chain2 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 9Looks up “sara”: computes hash = 1, goes straight to that bucket and walks its chain: 2 steps, not all 7 in the table.",
+    "med": "Occupied buckets4 of 8 | Collisions3 | Longest chain2 | Last lookup2 steps of 7",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "Spreads well",
+    "Poor (key length)",
+    "Next options",
+    "Previous options",
+    "8",
+    "5",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Insert the next one",
+    "Look up the last one",
+    "Challenge: guess the bucket"
+   ],
+   "medidores": [
+    "Occupied buckets0 of 8",
+    "Collisions0",
+    "Longest chain0",
+    "Last lookup—"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "A “hash” box sits between the next key to insert and a column of numbered buckets. On insert, the key goes through the box, gets the number of its bucket and is placed at the end of that bucket’s chain; if the bucket already held keys there is a collision and the chain grows. Tapping a stored key lo",
+   "total": 9
+  },
+  "medInicial": []
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 9Una tabla de 8 casillas, vacía. Toca la clave de la izquierda para insertarla: la función de hash la convierte en el número de su casilla.",
+    "med": "Casillas ocupadas0 de 8 | Colisiones0 | Cadena más larga0 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 9hash(«ana») = 5: la casilla 5 estaba libre y la clave se guarda ahí.",
+    "med": "Casillas ocupadas1 de 8 | Colisiones0 | Cadena más larga1 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 9hash(«luis») = 7: la casilla 7 estaba libre y la clave se guarda ahí.",
+    "med": "Casillas ocupadas2 de 8 | Colisiones0 | Cadena más larga1 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 9hash(«eva») = 1: la casilla 1 estaba libre y la clave se guarda ahí.",
+    "med": "Casillas ocupadas3 de 8 | Colisiones0 | Cadena más larga1 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 9hash(«pablo») = 7, pero la casilla 7 ya tenía 1 clave: es una colisión. La clave se encadena detrás de las que ya había.",
+    "med": "Casillas ocupadas3 de 8 | Colisiones1 | Cadena más larga2 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 9hash(«marta») = 4: la casilla 4 estaba libre y la clave se guarda ahí.",
+    "med": "Casillas ocupadas4 de 8 | Colisiones1 | Cadena más larga2 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 9hash(«jorge») = 5, pero la casilla 5 ya tenía 1 clave: es una colisión. La clave se encadena detrás de las que ya había.",
+    "med": "Casillas ocupadas4 de 8 | Colisiones2 | Cadena más larga2 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 9hash(«sara») = 1, pero la casilla 1 ya tenía 1 clave: es una colisión. La clave se encadena detrás de las que ya había.",
+    "med": "Casillas ocupadas4 de 8 | Colisiones3 | Cadena más larga2 | Última búsqueda—",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 9Busca «sara»: calcula hash = 1, va directo a esa casilla y recorre su cadena: 2 pasos, no los 7 de la tabla entera.",
+    "med": "Casillas ocupadas4 de 8 | Colisiones3 | Cadena más larga2 | Última búsqueda2 pasos de 7",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Reparte bien",
+    "Mala (longitud de la clave)",
+    "Opciones siguientes",
+    "Opciones anteriores",
+    "8",
+    "5",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Insertar la siguiente",
+    "Buscar la última",
+    "Reto: adivina la casilla"
+   ],
+   "medidores": [
+    "Casillas ocupadas0 de 8",
+    "Colisiones0",
+    "Cadena más larga0",
+    "Última búsqueda—"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Una caja «hash» entre la clave que toca insertar y una columna de casillas numeradas. Al insertar, la clave pasa por la caja, recibe el número de su casilla y se coloca al final de la cadena de esa casilla; si la casilla ya tenía claves hay una colisión y la cadena crece. Tocar una clave guardada la",
+   "total": 9
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 9A table of 8 buckets, empty. Tap the key on the left to insert it: the hash function turns it into the number of its bucket.",
+    "med": "Occupied buckets0 of 8 | Collisions0 | Longest chain0 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 9hash(“ana”) = 5: bucket 5 was free and the key is stored there.",
+    "med": "Occupied buckets1 of 8 | Collisions0 | Longest chain1 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 9hash(“luis”) = 7: bucket 7 was free and the key is stored there.",
+    "med": "Occupied buckets2 of 8 | Collisions0 | Longest chain1 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 9hash(“eva”) = 1: bucket 1 was free and the key is stored there.",
+    "med": "Occupied buckets3 of 8 | Collisions0 | Longest chain1 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 9hash(“pablo”) = 7, but bucket 7 already held 1 key: that is a collision. The key is chained behind the ones already there.",
+    "med": "Occupied buckets3 of 8 | Collisions1 | Longest chain2 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 9hash(“marta”) = 4: bucket 4 was free and the key is stored there.",
+    "med": "Occupied buckets4 of 8 | Collisions1 | Longest chain2 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 9hash(“jorge”) = 5, but bucket 5 already held 1 key: that is a collision. The key is chained behind the ones already there.",
+    "med": "Occupied buckets4 of 8 | Collisions2 | Longest chain2 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 9hash(“sara”) = 1, but bucket 1 already held 1 key: that is a collision. The key is chained behind the ones already there.",
+    "med": "Occupied buckets4 of 8 | Collisions3 | Longest chain2 | Last lookup—",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 9Looks up “sara”: computes hash = 1, goes straight to that bucket and walks its chain: 2 steps, not all 7 in the table.",
+    "med": "Occupied buckets4 of 8 | Collisions3 | Longest chain2 | Last lookup2 steps of 7",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "Spreads well",
+    "Poor (key length)",
+    "Next options",
+    "Previous options",
+    "8",
+    "5",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Insert the next one",
+    "Look up the last one",
+    "Challenge: guess the bucket"
+   ],
+   "medidores": [
+    "Occupied buckets0 of 8",
+    "Collisions0",
+    "Longest chain0",
+    "Last lookup—"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "A “hash” box sits between the next key to insert and a column of numbered buckets. On insert, the key goes through the box, gets the number of its bucket and is placed at the end of that bucket’s chain; if the bucket already held keys there is a collision and the chain grows. Tapping a stored key lo",
+   "total": 9
+  },
+  "medInicial": []
+ }
+}

@@ -1,0 +1,228 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A request crossing four services (web, API, payments and database) and three panels: metrics, traces and logs. Metrics warn that something is wrong, the trace pinpoints the slow service and logs explain the cause. A selector compares a three-nines availability target with a four-nines one and shows how much downtime each allows.",
+    "resolucion": "Observing means being able to ask a system new questions without deploying code: metrics to alert, traces to locate, logs to explain. The SLO turns reliability into an error budget.",
+    "controles": [
+      {
+        "id": "nueves",
+        "etiqueta": "Availability target (SLO)",
+        "opciones": [
+          {
+            "id": "tres",
+            "etiqueta": "99.9%"
+          },
+          {
+            "id": "cuatro",
+            "etiqueta": "99.99%",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "slo",
+                  "sub": "99.99% → 4 min a month"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A request crosses four services. Each one emits metrics, logs and traces.",
+                  "mensajes": [
+                    {
+                      "de": "web",
+                      "a": "api"
+                    },
+                    {
+                      "de": "api",
+                      "a": "pagos"
+                    },
+                    {
+                      "de": "pagos",
+                      "a": "bd"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Metrics warn that something is wrong: latency for the slowest 1 % spikes. They do not say where.",
+                  "activos": [
+                    "metricas"
+                  ],
+                  "sub": {
+                    "metricas": "p99: 2.4 s ↑"
+                  },
+                  "estados": {
+                    "metricas": "error"
+                  }
+                },
+                {
+                  "texto": "The trace follows ONE request across the four services and shows where the time goes: in Payments.",
+                  "activos": [
+                    "trazas"
+                  ],
+                  "estados": {
+                    "pagos": "error"
+                  },
+                  "sub": {
+                    "pagos": "2.1 s",
+                    "trazas": "the slow span"
+                  }
+                },
+                {
+                  "texto": "Logs, filtered by user or country, answer what no dashboard anticipated: it only fails with cards from one bank.",
+                  "activos": [
+                    "logs"
+                  ],
+                  "sub": {
+                    "logs": "bank X: timeout"
+                  }
+                },
+                {
+                  "texto": "With 99.99% only about 4 minutes of downtime a month are tolerated. Each extra nine costs redundancy, on-call duty and more careful deployments.",
+                  "activos": [
+                    "slo"
+                  ],
+                  "estados": {
+                    "slo": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "web",
+        "x": 8,
+        "y": 20,
+        "etiqueta": "Web"
+      },
+      {
+        "id": "api",
+        "x": 34,
+        "y": 20,
+        "etiqueta": "API"
+      },
+      {
+        "id": "pagos",
+        "x": 62,
+        "y": 20,
+        "etiqueta": "Payments",
+        "sub": "120 ms"
+      },
+      {
+        "id": "bd",
+        "tipo": "cilindro",
+        "x": 90,
+        "y": 20,
+        "etiqueta": "DB"
+      },
+      {
+        "id": "metricas",
+        "x": 14,
+        "y": 62,
+        "etiqueta": "Metrics",
+        "sub": "p99: 180 ms"
+      },
+      {
+        "id": "trazas",
+        "x": 50,
+        "y": 62,
+        "etiqueta": "Traces",
+        "sub": "one request"
+      },
+      {
+        "id": "logs",
+        "x": 86,
+        "y": 62,
+        "etiqueta": "Logs",
+        "sub": "events"
+      },
+      {
+        "id": "slo",
+        "x": 50,
+        "y": 92,
+        "etiqueta": "SLO",
+        "sub": "99.9% → 43 min a month",
+        "rol": "acento",
+        "movil": [
+          50,
+          94
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "web",
+        "a": "api"
+      },
+      {
+        "de": "api",
+        "a": "pagos"
+      },
+      {
+        "de": "pagos",
+        "a": "bd"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "A request crosses four services. Each one emits metrics, logs and traces.",
+        "mensajes": [
+          {
+            "de": "web",
+            "a": "api"
+          },
+          {
+            "de": "api",
+            "a": "pagos"
+          },
+          {
+            "de": "pagos",
+            "a": "bd"
+          }
+        ]
+      },
+      {
+        "texto": "Metrics warn that something is wrong: latency for the slowest 1 % spikes. They do not say where.",
+        "activos": [
+          "metricas"
+        ],
+        "sub": {
+          "metricas": "p99: 2.4 s ↑"
+        },
+        "estados": {
+          "metricas": "error"
+        }
+      },
+      {
+        "texto": "The trace follows ONE request across the four services and shows where the time goes: in Payments.",
+        "activos": [
+          "trazas"
+        ],
+        "estados": {
+          "pagos": "error"
+        },
+        "sub": {
+          "pagos": "2.1 s",
+          "trazas": "the slow span"
+        }
+      },
+      {
+        "texto": "Logs, filtered by user or country, answer what no dashboard anticipated: it only fails with cards from one bank.",
+        "activos": [
+          "logs"
+        ],
+        "sub": {
+          "logs": "bank X: timeout"
+        }
+      },
+      {
+        "texto": "With 99.9% about 43 minutes of downtime a month are tolerated. How much of that margin is spent decides whether you ship or stabilize.",
+        "activos": [
+          "slo"
+        ]
+      }
+    ]
+  }
+}

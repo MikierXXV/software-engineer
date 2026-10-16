@@ -1,0 +1,105 @@
+{
+  "video": {
+    "id": "DT2NEBCAPHw",
+    "titulo": "Scrum y Metodologías Ágiles en INGENIERÍA INFORMÁTICA",
+    "url": "https://www.youtube.com/watch?v=DT2NEBCAPHw",
+    "canal": "BettaTech"
+  },
+  "familia": "proceso",
+  "conceptos": [
+    {
+      "id": "scrum-premisa-y-origen",
+      "titulo": "Scrum: gestionar proyectos asumiendo que los requisitos cambian",
+      "resumen": "Scrum es un marco de trabajo ágil que parte de que los requisitos de un proyecto cambian con el tiempo y, en lugar de combatirlo, organiza el trabajo en ciclos cortos para adaptarse.",
+      "desarrollo": "En casi cualquier proyecto, quien lo encarga cambia de opinión a medida que ve avances o descubre nuevas necesidades. Esa volatilidad hace muy difícil predecir con exactitud cuánto tiempo y dinero costará, sobre todo si se intenta definir todo al principio, como en un enfoque en cascada. Scrum acepta esa realidad como punto de partida y, en vez de pretender una especificación completa de antemano, apuesta por la capacidad de adaptación del equipo.\n\nSu nombre se usó por primera vez en un artículo de 1986 de Hirotaka Takeuchi e Ikujiro Nonaka en Harvard Business Review («The New New Product Development Game»); Ken Schwaber y Jeff Sutherland lo adaptaron al software en 1995. Los autores lo plantearon sobre un nuevo enfoque del desarrollo de productos, basado en estudios de empresas de fabricación. Defendían que trabajar así acelera y flexibiliza la creación de conocimiento y favorece la innovación continua de forma incremental. Es un marco, no un método cerrado: da un conjunto de reglas y roles dentro del cual el equipo organiza su trabajo.\n\nEl resultado buscado es una versión del software utilizable al final de cada ciclo, en lugar de una gran entrega única al final del proyecto. Esa regularidad permite reaccionar a los cambios del cliente sin tirar por tierra todo el plan.",
+      "puntos_clave": [
+        "Los requisitos cambian y eso impide predecir tiempo y coste de antemano",
+        "Scrum asume la incertidumbre en lugar de intentar eliminarla",
+        "Es un marco de trabajo, no una receta rígida",
+        "Se apoya en entregas pequeñas e incrementales",
+        "Su nombre procede de un artículo de 1986 sobre desarrollo de productos"
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=DT2NEBCAPHw&t=30s",
+        "que_cuenta": "Presenta Scrum como marco que acepta los cambios de requisitos y repasa su origen en 1986."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos líneas de tiempo: una cascada con una gran entrega final y requisitos que cambian a mitad del camino, y otra con ciclos cortos que incorporan cada cambio.",
+        "interaccion": "El usuario introduce un cambio de requisitos en un punto del proyecto y compara cuánto trabajo se descarta en cada enfoque."
+      },
+      "relacionados": [
+        "sprints-y-reuniones-scrum",
+        "roles-de-scrum"
+      ],
+      "avisos_rigor": [
+        "El vídeo presenta Scrum como solución al cambio de requisitos, pero la evidencia sobre su eficacia en cada contexto es variada",
+        "El nombre de la universidad del artículo original está mal transcrito en la fuente; conviene comprobar los datos de los autores"
+      ]
+    },
+    {
+      "id": "sprints-y-reuniones-scrum",
+      "titulo": "Sprints y reuniones de Scrum",
+      "resumen": "El proyecto se divide en sprints de duración fija, normalmente de una a cuatro semanas, y cada uno se estructura con reuniones de planificación, diaria, revisión y retrospectiva.",
+      "desarrollo": "Un sprint es un intervalo de tiempo fijo, recomendablemente no mayor de un mes y habitualmente de dos semanas, en el que el equipo se compromete con unos objetivos alcanzables. Para organizarlo, Scrum define varias reuniones.\n\nAl comienzo está la planificación, donde se eligen tareas de la lista de pendientes del producto y se estima qué cabe en el sprint; ser realista aquí es lo más importante. Cada día hay una reunión corta de unos quince minutos, la daily, en la que cada miembro cuenta en qué trabajó, en qué trabajará y si algo le bloquea, lo que da visibilidad y permite resolver bloqueos rápido.\n\nAl final hay dos encuentros. La revisión analiza lo que se completó y lo que no, y suele incluir una demostración a clientes e interesados para que vean el estado real del producto. La retrospectiva mira hacia dentro: cómo trabajó el equipo, qué problemas hubo y qué acciones concretas se aplicarán en el siguiente sprint, preferiblemente pequeñas para comprobar pronto si funcionan. Los tiempos recomendados para un sprint de dos semanas son unas cuatro horas de planificación, quince minutos de daily, dos horas de revisión y hora y media de retrospectiva.",
+      "puntos_clave": [
+        "Sprint: periodo fijo, normalmente de dos semanas, con objetivos alcanzables",
+        "Planificación: se eligen y estiman las tareas del sprint",
+        "Daily: sincronización breve diaria y detección de bloqueos",
+        "Revisión: se enseña el producto y se repasa lo hecho",
+        "Retrospectiva: mejora del propio modo de trabajar con acciones concretas"
+      ],
+      "cita_video": {
+        "inicio": "02:35",
+        "url": "https://www.youtube.com/watch?v=DT2NEBCAPHw&t=155s",
+        "que_cuenta": "Describe qué es un sprint y recorre las reuniones de planificación, diaria, revisión y retrospectiva con sus duraciones."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de tiempo de un sprint de diez días con las cuatro reuniones marcadas y su duración representada como bloques proporcionales.",
+        "interaccion": "El usuario cambia la duración del sprint y ve cómo se redistribuyen las reuniones y qué porcentaje del tiempo consumen."
+      },
+      "relacionados": [
+        "scrum-premisa-y-origen",
+        "roles-de-scrum"
+      ],
+      "avisos_rigor": [
+        "Las duraciones recomendadas son orientativas; hay equipos que consideran excesivo el tiempo en reuniones",
+        "El autor advierte de que muchas empresas dicen usar Scrum sin hacer todas las reuniones"
+      ]
+    },
+    {
+      "id": "roles-de-scrum",
+      "titulo": "Roles de Scrum: Product Owner, Scrum Master y equipo",
+      "resumen": "Scrum requiere tres roles con responsabilidades distintas: el Product Owner define y prioriza qué construir, el Scrum Master facilita el proceso y el equipo de desarrollo lo ejecuta.",
+      "desarrollo": "El Product Owner es la voz del cliente y responsable del resultado de negocio. Mantiene y ordena la lista de pendientes del producto, decide qué características entran y explica el porqué, y sirve de puente entre el equipo y los interesados.\n\nEl Scrum Master es un facilitador. Vela por que el marco se aplique bien, dirige buena parte de las reuniones y protege al equipo de interferencias externas para que se centre en lo que planificó. No es un jefe de proyecto: no dicta cómo se hace el trabajo, porque Scrum supone que el equipo de desarrollo es autogestionado.\n\nEl equipo de desarrollo hace el trabajo necesario para construir el producto. Los intereses de estos roles pueden chocar: un Product Owner puede querer meter más tareas en el sprint, y el Scrum Master debe valorar si eso perjudica al equipo. Esa tensión es deliberada y forma parte del equilibrio del marco. Según el vídeo, si falta alguno de los tres perfiles, no se está haciendo Scrum de forma correcta, aunque el autor también anima a adaptar las reglas a las necesidades reales del equipo.",
+      "puntos_clave": [
+        "Product Owner: qué se construye y en qué orden",
+        "Scrum Master: facilita el marco y protege al equipo",
+        "Scrum Master no equivale a jefe de proyecto",
+        "El equipo de desarrollo es autogestionado y hace el trabajo",
+        "Los intereses distintos de cada rol crean un equilibrio"
+      ],
+      "cita_video": {
+        "inicio": "06:08",
+        "url": "https://www.youtube.com/watch?v=DT2NEBCAPHw&t=368s",
+        "que_cuenta": "Detalla las responsabilidades de Product Owner, Scrum Master y equipo y por qué se necesitan los tres."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un triángulo con los tres roles en los vértices y flechas etiquetadas: prioridades, facilitación y entregas.",
+        "interaccion": "El usuario elige una situación (cliente pide cambio, bloqueo técnico, presión externa) y se resalta qué rol debe actuar y cómo."
+      },
+      "relacionados": [
+        "scrum-premisa-y-origen",
+        "sprints-y-reuniones-scrum"
+      ],
+      "avisos_rigor": [
+        "La afirmación de que sin los tres perfiles «no es Scrum» es la interpretación estricta de la guía; en la práctica los equipos adaptan",
+        "El vídeo usa nombres en español adaptados («producto nerd», «stud master») por errores de transcripción: los términos correctos son Product Owner y Scrum Master",
+        "La Guía Scrum de 2020 sustituye «equipo de desarrollo» por «Developers» y habla de equipo autogestionado."
+      ]
+    }
+  ]
+}

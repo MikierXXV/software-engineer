@@ -1,0 +1,129 @@
+{
+  "video": {
+    "id": "Ab9HxiPLryg",
+    "titulo": "Patrón DECORATOR con CÓDIGO | Ejemplo REAL",
+    "url": "https://www.youtube.com/watch?v=Ab9HxiPLryg",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "decorator-explosion-de-clases",
+      "titulo": "Decorator: evitar una clase por cada combinación",
+      "resumen": "El patrón Decorator permite añadir o modificar comportamiento de un objeto envolviéndolo, en lugar de crear una subclase para cada combinación posible de extras.",
+      "desarrollo": "Imagina un videojuego con enemigos que pueden llevar casco, armadura o ambos, y cuyo daño recibido cambia según lo que vistan. Con herencia habría que crear un enemigo base, otro con casco, otro con armadura y otro con casco y armadura, y cada extra nuevo duplicaría la lista. Esa multiplicación de clases se vuelve inmanejable cuando el sistema crece.\n\nEl Decorator ataca el problema desde otro ángulo: define un enemigo básico y, aparte, piezas pequeñas que se colocan encima y alteran una operación concreta, como el cálculo del daño. Casco y armadura son decoradores independientes que se pueden combinar libremente y aplicar a cualquier tipo de enemigo, incluso a uno nuevo y más resistente.\n\nEl resultado es un sistema flexible, que se puede extender más adelante sin una explosión de herencia. Además, como los decoradores se aplican al crear o durante la ejecución, el comportamiento puede cambiar sobre la marcha: quitar el casco tras un golpe fuerte o añadir una mejora temporal de velocidad.",
+      "puntos_clave": [
+        "La herencia para cada combinación multiplica las clases",
+        "Los decoradores son piezas independientes y combinables",
+        "Cada decorador modifica una operación concreta",
+        "Sirven para cualquier objeto base compatible",
+        "Permiten cambiar el comportamiento en tiempo de ejecución"
+      ],
+      "cita_video": {
+        "inicio": "04:11",
+        "url": "https://www.youtube.com/watch?v=Ab9HxiPLryg&t=251s",
+        "que_cuenta": "Plantea el problema de las combinaciones de casco y armadura y propone el decorador como alternativa a crear una clase por cada una."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos paneles: a un lado un árbol de clases que crece con cada extra y al otro un enemigo con piezas apilables.",
+        "interaccion": "La persona añade tipos de equipamiento y ve cómo crece el número de clases con herencia frente al número de piezas con decoradores."
+      },
+      "relacionados": [
+        "decorator-estructura",
+        "decorator-capas-en-ejecucion",
+        "decorator-en-java-io"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "decorator-estructura",
+      "titulo": "Estructura: componente, base concreta y decorador que es y tiene un componente",
+      "resumen": "Una interfaz común define la operación; el objeto base la implementa, y el decorador abstracto la implementa también y guarda dentro otro objeto de ese mismo tipo al que delega.",
+      "desarrollo": "Primero se escribe la abstracción, en el ejemplo una interfaz de enemigo con la operación de recibir daño, que devuelve un número. El enemigo básico implementa esa interfaz y, por ejemplo, devuelve diez unidades. Al usar la interfaz, cualquier código puede tratar a todos los enemigos por igual: es polimorfismo.\n\nEl decorador abstracto tiene una doble relación. Por un lado es un enemigo, porque implementa la misma interfaz, y por eso puede ponerse en cualquier sitio donde se espere uno. Por otro, contiene dentro otro enemigo, que recibe por el constructor. La operación del decorador base se limita a llamar a la del enemigo interno, por lo que, sin añadir nada, no cambia el comportamiento.\n\nLos decoradores concretos heredan de esa base y sobrescriben solo lo que quieren alterar. Como el atributo interno es protegido, los hijos tienen acceso a él. El sistema de tipos garantiza en compilación que todos ofrecen la misma operación, y el código que usa un enemigo no necesita saber si está decorado.",
+      "puntos_clave": [
+        "Una interfaz común para el objeto base y los decoradores",
+        "El decorador es un componente y además contiene un componente",
+        "El decorador base delega sin modificar nada",
+        "Los decoradores concretos sobrescriben una sola operación",
+        "El cliente no distingue entre objeto base y decorado"
+      ],
+      "cita_video": {
+        "inicio": "05:14",
+        "url": "https://www.youtube.com/watch?v=Ab9HxiPLryg&t=314s",
+        "que_cuenta": "Programa el decorador abstracto que implementa la interfaz de enemigo y guarda un enemigo interno al que delega."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de clases con la interfaz arriba, el enemigo base y el decorador a los lados, y una flecha de composición del decorador hacia la interfaz.",
+        "interaccion": "La persona selecciona una clase y se resaltan las operaciones que hereda, las que sobrescribe y el componente que contiene."
+      },
+      "relacionados": [
+        "decorator-explosion-de-clases",
+        "decorator-capas-en-ejecucion",
+        "decorator-en-java-io"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "decorator-capas-en-ejecucion",
+      "titulo": "Apilar decoradores: capas de cebolla que modifican el resultado",
+      "resumen": "Como un decorador puede envolver a otro decorador, se forman capas; cada una transforma o delega y los efectos se acumulan hasta llegar al objeto base.",
+      "desarrollo": "Puede visualizarse como una cebolla o una muñeca rusa, o como una lista enlazada cuyo último elemento es el enemigo básico. Un decorador de casco, en el ejemplo, sobrescribe la operación de daño. La primera versión devolvía cero, lo que hace inmune al enemigo y no consulta lo que hay debajo. Una versión más útil pide el daño al componente interno y lo divide entre dos, de modo que el enemigo base de diez unidades pasa a recibir cinco.\n\nPara añadir otro efecto basta con crear otro decorador. El de armadura divide por uno y medio, que quita menos daño que el casco. Como un enemigo decorado es también un enemigo, se puede pasar uno ya decorado al constructor de otro decorador y los efectos se acumulan: con casco y armadura, el resultado combina ambas divisiones.\n\nLos mismos decoradores sirven con cualquier enemigo base, por ejemplo uno difícil que solo recibe dos unidades. El orden y la composición se deciden al construir el objeto, y pueden cambiarse durante la ejecución.",
+      "puntos_clave": [
+        "Cada capa delega al componente interno y transforma el resultado",
+        "Un decorador puede no consultar el interior (cortocircuito)",
+        "Los efectos de varios decoradores se acumulan",
+        "Se aplican a cualquier enemigo base",
+        "El orden se fija al construir el objeto"
+      ],
+      "cita_video": {
+        "inicio": "09:23",
+        "url": "https://www.youtube.com/watch?v=Ab9HxiPLryg&t=563s",
+        "que_cuenta": "Muestra el decorador de casco devolviendo cero, luego la mitad del daño interno, y el de armadura acumulándose encima."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un enemigo rodeado de capas concéntricas de casco y armadura, con una flecha de daño que atraviesa cada una y cambia de valor.",
+        "interaccion": "La persona añade, quita y reordena capas y ve cómo cambia el daño final recibido."
+      },
+      "relacionados": [
+        "decorator-estructura",
+        "decorator-explosion-de-clases",
+        "decorator-en-java-io"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "decorator-en-java-io",
+      "titulo": "Decorator en la vida real: los streams de entrada de Java",
+      "resumen": "La biblioteca estándar de Java construye sus flujos de entrada con este patrón: un flujo concreto se envuelve en decoradores como el que añade buffer.",
+      "desarrollo": "En Java existe una clase abstracta para cualquier flujo de bytes, con operaciones como leer. De ella heredan flujos concretos, por ejemplo el que lee audio. Aquí el flujo abstracto hace el papel de la interfaz y los concretos, el de nuestro enemigo base.\n\nEl decorador base es una clase de filtro que hereda del flujo abstracto y, a la vez, tiene dentro otro flujo, igual que el enemigo decorador del ejemplo. De ella cuelgan decoradores concretos como el que usa un búfer de memoria. Cambian el comportamiento de lectura sin que quien lo usa lo note, porque siguen siendo un flujo de entrada.\n\nPara usarlos, primero se crea el flujo concreto y después se envuelve con los decoradores que interesen. Es una prueba de que el patrón no es solo teoría: aparece en bibliotecas de uso diario, y entenderlo ayuda a leer y componer esas piezas.",
+      "puntos_clave": [
+        "InputStream hace de componente abstracto",
+        "Los flujos concretos son el objeto base",
+        "El filtro es el decorador base: es un flujo y contiene uno",
+        "Los decoradores concretos modifican la lectura, por ejemplo con búfer",
+        "Se crea el flujo concreto y luego se decora"
+      ],
+      "cita_video": {
+        "inicio": "13:37",
+        "url": "https://www.youtube.com/watch?v=Ab9HxiPLryg&t=817s",
+        "que_cuenta": "Relaciona las clases del ejemplo con la jerarquía de flujos de entrada de Java y su decorador base."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de clases de flujos de entrada con la clase abstracta arriba, los flujos concretos a un lado y la rama de decoradores al otro, cada rol con su color.",
+        "interaccion": "La persona monta un flujo eligiendo un concreto y añadiendo decoradores, y ve la cadena de envolturas resultante."
+      },
+      "relacionados": [
+        "decorator-estructura",
+        "decorator-capas-en-ejecucion",
+        "decorator-explosion-de-clases"
+      ],
+      "avisos_rigor": [
+        "Verificado en la documentación de java.io: InputStream (componente abstracto), FilterInputStream (decorador base) y BufferedInputStream (decorador concreto)."
+      ]
+    }
+  ]
+}

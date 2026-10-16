@@ -1,0 +1,230 @@
+{
+  "mecanica": "arboles-vivos",
+  "tipo": "estructura",
+  "parametros": {
+    "bst": {
+      "inicial": [
+        50,
+        30,
+        70
+      ],
+      "reserva": [
+        35,
+        65,
+        10,
+        55,
+        25,
+        15
+      ],
+      "ordenados": [
+        75,
+        80,
+        85,
+        90,
+        95
+      ],
+      "ausente": 62
+    },
+    "heap": {
+      "inicial": [
+        3,
+        5,
+        4,
+        9,
+        8
+      ],
+      "reserva": [
+        6,
+        2,
+        7,
+        1,
+        3,
+        8
+      ]
+    },
+    "trie": {
+      "inicial": [
+        "casa",
+        "caso",
+        "pan"
+      ],
+      "reserva": [
+        "cal",
+        "pato",
+        "cama",
+        "pasta",
+        "cosa",
+        "calma"
+      ],
+      "prefijos": [
+        "ca",
+        "pa",
+        "c",
+        "cal"
+      ]
+    },
+    "guiones": {
+      "bst": [
+        {
+          "accion": "intro"
+        },
+        {
+          "accion": "insertar",
+          "arg": 20
+        },
+        {
+          "accion": "insertar",
+          "arg": 40
+        },
+        {
+          "accion": "insertar",
+          "arg": 60
+        },
+        {
+          "accion": "insertar",
+          "arg": 80
+        },
+        {
+          "accion": "insertar",
+          "arg": 45
+        },
+        {
+          "accion": "buscar",
+          "arg": 45
+        }
+      ],
+      "heap": [
+        {
+          "accion": "intro"
+        },
+        {
+          "accion": "insertar",
+          "arg": 1
+        },
+        {
+          "accion": "extraer"
+        },
+        {
+          "accion": "extraer"
+        }
+      ],
+      "trie": [
+        {
+          "accion": "intro"
+        },
+        {
+          "accion": "insertar",
+          "arg": "cal"
+        },
+        {
+          "accion": "insertar",
+          "arg": "pato"
+        },
+        {
+          "accion": "prefijo",
+          "arg": "ca"
+        },
+        {
+          "accion": "prefijo",
+          "arg": "pa"
+        }
+      ]
+    },
+    "alternativa": "Three structures on the same canvas, chosen with a selector. A binary search tree, with smaller values on the left and larger ones on the right: a token goes down from the root comparing at each node until the new number hangs, and tapping a node looks it up; if numbers arrive already sorted the tree degenerates into a list. A min-heap, drawn as a tree and as an array, where an inserted value moves up by swapping with its parent and, when the root is extracted, the last element moves down with its smaller child. And a letter trie that grows as words are added and, when you tap a node, shows the words hanging from that prefix. In challenge mode the machine stops at every decision and waits for your answer. Below, gauges for nodes, height and comparisons.",
+    "resolucion": "A tree gives unique paths: looking something up means going down. The heap keeps the minimum at the root and costs logarithmic time to insert or extract. The trie shares prefixes, which is why it autocompletes.",
+    "rotulos": {
+      "ar_ctl_estructura": "Structure",
+      "ar_op_bst": "Search tree",
+      "ar_op_heap": "Min-heap",
+      "ar_op_trie": "Trie",
+      "ar_btn_insertar": "Insert the next one",
+      "ar_btn_palabra": "Add the next word",
+      "ar_btn_extraer": "Extract the minimum",
+      "ar_btn_buscar": "Look up one that isn’t there",
+      "ar_btn_ordenados": "Make them arrive sorted",
+      "ar_btn_prefijo": "Try a prefix",
+      "ar_btn_reto": "Challenge: guess what happens",
+      "ar_siguiente": "next",
+      "ar_sin_mas_rotulo": "—",
+      "ar_ninguno": "—",
+      "ar_y": "and",
+      "ar_aria_siguiente_n": "Next number: {v}. Press to insert it",
+      "ar_aria_siguiente_p": "Next word: {v}. Press to add it",
+      "ar_aria_sin_mas": "No elements left to insert",
+      "ar_aria_nodo": "Node {v}. Press to look it up",
+      "ar_aria_raiz": "Trie root, empty prefix. Press to see every word",
+      "ar_aria_letra": "Letter {l}, prefix “{p}”. Press to see the words hanging from here",
+      "ar_aria_letra_reto": "Letter {l}. Press if you think the prefix ends here",
+      "ar_aria_raiz_h": "Heap root, the minimum: {v}. Press to extract it",
+      "ar_m_nodos": "Nodes",
+      "ar_m_altura": "Tree height",
+      "ar_m_comps": "Comparisons (last operation)",
+      "ar_m_cambios": "Swaps",
+      "ar_m_niveles": "Tree levels",
+      "ar_m_palabras": "Words",
+      "ar_m_letras": "Nodes (letters)",
+      "ar_m_ahorro": "Letters saved by sharing prefixes",
+      "ar_lado_i": "left",
+      "ar_lado_d": "right",
+      "ar_cmp_menor": "smaller",
+      "ar_cmp_mayor": "larger",
+      "ar_r_i": "Left",
+      "ar_r_d": "Right",
+      "ar_r_sube": "Moves up",
+      "ar_r_queda": "Stays",
+      "ar_r_izq": "Left child",
+      "ar_r_der": "Right child",
+      "ar_sin_mas": "No elements left to insert. Try something else or restart.",
+      "ar_reto_off": "Challenge mode off.",
+      "ar_intro_bst": "A search tree: smaller values go to the left of each node, larger ones to the right. Tap the number on the left to **insert it** and watch where it goes down; tap a node to **look it up**.",
+      "ar_intro_heap": "A min-heap: every parent is less than or equal to its children, so the minimum is always at the root. Below, the same heap stored in an array. **Insert** a number or **extract** the root by tapping it.",
+      "ar_intro_trie": "A trie stores words letter by letter: words that start the same share a path. Tap a letter to see the words that hang from that **prefix**. The double ring marks where a word ends.",
+      "ar_reto_on_bst": "**Challenge** mode: when inserting, at every node you will have to say whether the number goes left or right.",
+      "ar_reto_on_heap": "**Challenge** mode: on insert you decide whether the number moves up; on extract, which child the root’s replacement swaps with.",
+      "ar_reto_on_trie": "**Challenge** mode: “Try a prefix” will ask you to tap the node where that prefix ends.",
+      "ar_b_raiz": "**{v}** is the first one: it becomes the root.",
+      "ar_b_compara": "Compares **{v}** with {n}: it is {cmp}, so it goes down the **{lado}**.",
+      "ar_b_inserta": "**{v}** hangs as the {lado} child of {p}, where the path ends. That took {c} {c|comparison|comparisons}.",
+      "ar_b_dup": "**{v}** is already in the tree: it is not inserted again.",
+      "ar_b_lleno": "The demo tree tops out at {max} nodes. Restart to begin again.",
+      "ar_b_vacio": "The tree is empty: there is nothing to look up.",
+      "ar_b_busca": "Looks up **{v}**: follows the single path from the root and finds it in {c} {c|comparison|comparisons}, not the {n} of visiting everything.",
+      "ar_b_busca_no": "Looks up **{v}**: follows the path and reaches a gap. It is not there, and it knows after {c} {c|comparison|comparisons}.",
+      "ar_b_degenera": "Careful: the tree is now almost a list (height {h} for {n} nodes). Looking up costs as much as walking it.",
+      "ar_b_ordenados_on": "Numbers now arrive **already sorted**, smallest to largest: each hangs to the right of the previous one. Insert them and watch the height grow.",
+      "ar_b_ordenados_off": "Numbers go back to arriving in mixed order.",
+      "ar_b_reto_pregunta": "**Challenge:** {v} is at node {n}. Does it go left or right?",
+      "ar_b_reto_ok": "**That’s it!**",
+      "ar_b_reto_fallo": "**No:** {v} is {cmp} than {n}, so it goes {lado}.",
+      "ar_h_array": "The same heap, in an array",
+      "ar_h_minimo": "minimum",
+      "ar_h_extraidos": "Extracted:",
+      "ar_h_pone": "Inserts **{v}** in the last free slot, position {i}.",
+      "ar_h_ok": "{v} is not smaller than its parent, {p}: the heap holds and nothing has to move.",
+      "ar_h_sube": "{v} is smaller than its parent {p}: they **swap** and {v} moves up.",
+      "ar_h_fin_ins": "Done: {v} moved up {s} {s|level|levels} and is no longer smaller than its parent.",
+      "ar_h_saca": "Extracts the root, **{v}**: the minimum leaves in a single step. The last element, {u}, takes its place.",
+      "ar_h_baja": "{v} is larger than its smaller child, {h}: they **swap** and {v} moves down.",
+      "ar_h_fin_ext": "Heap restored with {s} {s|swap|swaps}. It walked a single branch.",
+      "ar_h_vacio": "The heap is empty: there is nothing to extract.",
+      "ar_h_lleno": "The demo heap tops out at {max} elements. Extract one or restart.",
+      "ar_h_reto_up": "**Challenge:** {v} is compared with its parent, {p}. Does it move up (swap) or stay?",
+      "ar_h_reto_down": "**Challenge:** {v} sits at the root and its children are {hijos}. Which one does it swap with, or does it stay?",
+      "ar_h_reto_ok": "**That’s it!**",
+      "ar_h_reto_fallo_sube": "**No: {v} does move up**, because it is smaller than its parent {p}.",
+      "ar_h_reto_fallo_queda": "**No.**",
+      "ar_h_reto_fallo_queda_b": "**No: {v} stays**, because it is no longer larger than either child.",
+      "ar_h_reto_fallo_hijo": "**No: {v} swaps with {h}**, the smaller child. That way the one moving up is always the smallest and the rule holds.",
+      "ar_t_inserta": "Inserts “{w}”: reuses {r} {r|letter|letters} of the path that already existed and creates {n} new {n|node|nodes}.",
+      "ar_t_prefijo_marca": "“{w}” was already a path in the trie: only its end gets marked.",
+      "ar_t_ya": "“{w}” was already in the trie.",
+      "ar_t_prefijo": "The prefix “{p}” leads to a node with **{n} {n|word|words}** hanging from it: {lista}.",
+      "ar_t_prefijo_vacio": "With no prefix we are at the root: all **{n} words** of the trie hang from it: {lista}.",
+      "ar_t_nada": "No path starts with “{p}”: no suggestions.",
+      "ar_t_sugerencias": "Suggestions:",
+      "ar_t_reto_pregunta": "**Challenge:** tap the node where the prefix “{p}” ends.",
+      "ar_t_reto_ok": "**That’s it!**",
+      "ar_t_reto_fallo": "**No:** the prefix “{p}” ends at the highlighted node."
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "humano-en-el-bucle",
+  "familia_id": "ia-agentes",
+  "orden": 10,
+  "simbolo": "HIL",
+  "titulo": "Humano en el bucle (y sobre el bucle)",
+  "sinonimos": [
+    "human in the loop",
+    "human on the loop",
+    "humano en el bucle",
+    "aprobación humana",
+    "puntos de control",
+    "revisión humana"
+  ],
+  "resumen": "Con humano en el bucle, una persona interviene en cada paso; con humano sobre el bucle diseña y vigila el flujo e interviene solo en hitos, como aprobar una especificación o revisar los tests. Cuanta más autonomía se da al sistema, más límites y revisión hacen falta.",
+  "idea": "Con humano en el bucle, una persona interviene en cada paso; sobre el bucle, diseña y vigila el flujo y entra solo en hitos como aprobar una especificación.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El piloto automático",
+        "texto": "Si quien pilota tuviera que confirmar cada corrección de rumbo, estaría **en el bucle**. Lo normal es estar **sobre** él: programa la ruta, vigila los instrumentos y toma el control en momentos fijados, como el despegue y el aterrizaje.",
+        "icono": "persona"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "La tarea nace pendiente",
+      "texto": "Pasa a «especificación lista» y el sistema **se detiene** hasta que alguien revise los documentos de requisitos, diseño y tareas."
+    },
+    {
+      "titulo": "Solo entonces, «en progreso»",
+      "texto": "Tras la revisión se lanza al implementador."
+    },
+    {
+      "titulo": "Primer punto de revisión: el diseño",
+      "texto": "Sirve para corregir decisiones **antes** de escribir código."
+    },
+    {
+      "titulo": "Segundo punto: los tests",
+      "texto": "Son la capa que asegura que se construye lo correcto; un test mal planteado da falsa seguridad."
+    },
+    {
+      "titulo": "Los puntos se configuran",
+      "texto": "Por ejemplo, un commit por tarea, una rama por especificación o una pull request al final."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "En el bucle frente a sobre el bucle",
+    "intro": "Son dos grados de autonomía, y ninguno es mejor en general.",
+    "columnas": [
+      "En el bucle",
+      "Sobre el bucle"
+    ],
+    "filas": [
+      {
+        "criterio": "Dónde está la persona",
+        "valores": [
+          "Dentro de cada vuelta: revisa, corrige y da el visto bueno de manera continua",
+          "Un nivel más arriba: define el flujo, fija reglas y puntos de control y observa cómo funciona"
+        ]
+      },
+      {
+        "criterio": "Cuándo interviene",
+        "valores": [
+          "En cada paso",
+          "Solo en momentos concretos"
+        ]
+      },
+      {
+        "criterio": "Ejemplo",
+        "valores": [
+          "Conversar con un asistente",
+          "Aprobar una especificación o revisar los tests"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Delegarlo todo",
+    "texto": "Si se delega todo, se **pierde el conocimiento** del software que se construye, y eso es peligroso a largo plazo. Las decisiones sobre qué debe hacer el sistema siguen siendo responsabilidad humana, aunque la IA haga el trabajo de detalle."
+  },
+  "cuando": {
+    "si": [
+      "Quieres que la IA haga el detalle y **tú conservas las decisiones** sobre qué debe hacer el sistema.",
+      "Quieres corregir el diseño **antes** de que haya código.",
+      "Quieres comprobar los tests, que son la validación del trabajo del agente."
+    ],
+    "no": [
+      "Las tareas triviales pueden saltarse el proceso: aplicarlo a todo sería excesivo.",
+      "Más autonomía exige **más límites**, criterios de parada y revisión."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Etiquetas nuevas para ideas viejas",
+      "texto": "«En el bucle» y «sobre el bucle» son etiquetas nuevas para ideas viejas de la automatización y los sistemas supervisados."
+    },
+    {
+      "titulo": "Una variante con especificación ampliada",
+      "texto": "Parte de una especificación breve escrita a mano que un agente amplía preguntando y debatiendo —«¿esta fecha se valida con un patrón o como fecha real?»— hasta obtener una versión con más casos. Hay puertas de aprobación sobre la ampliada y sobre su traducción a un formato formal."
+    }
+  ],
+  "puntos_clave": [
+    "In the loop: la persona participa en cada paso; on the loop: diseña y vigila el flujo",
+    "La persona entra en hitos concretos, como aprobar la especificación antes de implementar",
+    "Se revisan el diseño y los tests, que son la validación del trabajo del agente",
+    "Más autonomía exige más límites, criterios de parada y revisión",
+    "Delegar por completo hace perder el conocimiento del software que se construye"
+  ],
+  "matices": [
+    "Mantener siempre a una persona en el ciclo es una postura del autor, no una conclusión demostrada.",
+    "El flujo con especificación ampliada se atribuye en el vídeo a Robert C. Martin a partir de una publicación en redes sin enlace; lo mostrado es una reproducción del autor, no el sistema original."
+  ],
+  "video": {
+    "id": "18FeGXyB-sI",
+    "titulo": "¿Qué es esto del Loop Engineering?",
+    "inicio": "07:45",
+    "segundos": 465,
+    "url": "https://www.youtube.com/watch?v=18FeGXyB-sI&t=465s",
+    "que_cuenta": "Explica los términos in the loop y on the loop como nuevas etiquetas de ideas ya conocidas."
+  },
+  "tambien_en": [
+    {
+      "id": "ElGlTv2A_bM",
+      "titulo": "Esto es lo que Aprendí Adaptando Claude Code para SDD"
+    },
+    {
+      "id": "PoXC6XcVa1M",
+      "titulo": "Implemento el sistema de Agentes de Uncle Bob, te lo muestro"
+    }
+  ],
+  "relacionados": [
+    "patrones-agenticos",
+    "spec-driven-development",
+    "prompt-injection",
+    "agentes-y-herramientas"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una línea de estados (pendiente, especificación lista, en progreso, hecha) con compuertas de aprobación entre ellos, y dos versiones del ciclo: con la persona dentro de cada vuelta y con la persona fuera, junto al diseño del flujo. Una especificación de unas pocas líneas crece hasta una lista de casos al pasar por el agente.",
+    "interaccion": "El usuario alterna entre dentro y sobre el bucle, aprueba o rechaza en cada compuerta y ve cuánto se detiene el flujo y qué se cuela cuando se quita una compuerta."
+  }
+}

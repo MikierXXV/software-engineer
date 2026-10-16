@@ -1,0 +1,58 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Un ataque de 10 puntos viaja hacia un enemigo atravesando capas que se le van añadiendo: un casco que resta 2 y una armadura que reduce a la mitad. Cada capa envuelve a la anterior y cumple el mismo contrato, y el orden de las capas cambia el daño final.",
+    "resolucion": "Cada decorador envuelve a otro objeto del mismo tipo y le añade comportamiento. Se pueden apilar y reordenar sin tocar al enemigo, pero el orden importa.",
+    "controles": [
+      {
+        "id": "orden",
+        "etiqueta": "Capa exterior",
+        "opciones": [
+          { "id": "armadura", "etiqueta": "Armadura fuera" },
+          {
+            "id": "casco",
+            "etiqueta": "Casco fuera",
+            "parche": {
+              "pasos": [
+                { "texto": "Sin decoradores, el enemigo recibe todo el daño: 10.", "mensajes": [{ "de": "ataque", "a": "enemigo", "etiqueta": "10" }], "sub": { "enemigo": "recibe 10" } },
+                { "texto": "Se envuelve al enemigo con una armadura: cumple la misma interfaz y el ataque no nota la diferencia.", "muestra": ["armadura", "ataque>armadura", "armadura>enemigo"], "oculta": ["ataque>enemigo"], "activos": ["armadura"] },
+                { "texto": "La armadura reduce el daño a la mitad: 10 pasa a 5.", "mensajes": [{ "de": "ataque", "a": "armadura", "etiqueta": "10" }, { "de": "armadura", "a": "enemigo", "etiqueta": "5" }], "sub": { "enemigo": "recibe 5" } },
+                { "texto": "Se añade un casco por fuera: otra capa, el mismo contrato.", "muestra": ["casco", "ataque>casco", "casco>armadura"], "oculta": ["ataque>armadura"], "activos": ["casco"] },
+                { "texto": "Primero el casco resta 2 (10 → 8) y luego la armadura divide (8 → 4).", "mensajes": [{ "de": "ataque", "a": "casco", "etiqueta": "10" }, { "de": "casco", "a": "armadura", "etiqueta": "8" }, { "de": "armadura", "a": "enemigo", "etiqueta": "4" }], "sub": { "enemigo": "recibe 4" } },
+                { "texto": "El orden importa: con el casco fuera el enemigo recibe 4; con la armadura fuera recibía 3.", "activos": ["casco", "armadura"] }
+              ],
+              "elementos": [
+                { "id": "casco", "x": 32 },
+                { "id": "armadura", "x": 60 }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      { "id": "ataque", "x": 8, "y": 50, "etiqueta": "Ataque", "sub": "daño 10" },
+      { "id": "armadura", "x": 32, "y": 50, "etiqueta": "Armadura", "sub": "mitad", "oculto": true },
+      { "id": "casco", "x": 60, "y": 50, "etiqueta": "Casco", "sub": "resta 2", "oculto": true },
+      { "id": "enemigo", "x": 90, "y": 50, "etiqueta": "Enemigo", "sub": "vida 20", "rol": "acento" }
+    ],
+    "enlaces": [
+      { "de": "ataque", "a": "enemigo" },
+      { "de": "ataque", "a": "casco", "oculto": true },
+      { "de": "casco", "a": "enemigo", "oculto": true },
+      { "de": "ataque", "a": "armadura", "oculto": true },
+      { "de": "armadura", "a": "casco", "oculto": true },
+      { "de": "armadura", "a": "enemigo", "oculto": true },
+      { "de": "casco", "a": "armadura", "oculto": true }
+    ],
+    "pasos": [
+      { "texto": "Sin decoradores, el enemigo recibe todo el daño: 10.", "mensajes": [{ "de": "ataque", "a": "enemigo", "etiqueta": "10" }], "sub": { "enemigo": "recibe 10" } },
+      { "texto": "Se envuelve al enemigo con un casco: cumple la misma interfaz y el ataque no nota la diferencia.", "muestra": ["casco", "ataque>casco", "casco>enemigo"], "oculta": ["ataque>enemigo"], "activos": ["casco"] },
+      { "texto": "El casco resta 2 al daño que pasa: 10 se convierte en 8.", "mensajes": [{ "de": "ataque", "a": "casco", "etiqueta": "10" }, { "de": "casco", "a": "enemigo", "etiqueta": "8" }], "sub": { "enemigo": "recibe 8" } },
+      { "texto": "Se añade una armadura por fuera: otra capa, el mismo contrato.", "muestra": ["armadura", "ataque>armadura", "armadura>casco"], "oculta": ["ataque>casco"], "activos": ["armadura"] },
+      { "texto": "Primero la armadura divide (10 → 5) y luego el casco resta (5 → 3).", "mensajes": [{ "de": "ataque", "a": "armadura", "etiqueta": "10" }, { "de": "armadura", "a": "casco", "etiqueta": "5" }, { "de": "casco", "a": "enemigo", "etiqueta": "3" }], "sub": { "enemigo": "recibe 3" } },
+      { "texto": "Cada capa transforma el valor y lo pasa. Cambia el orden de las capas y mira qué ocurre.", "activos": ["armadura", "casco"] }
+    ]
+  }
+}

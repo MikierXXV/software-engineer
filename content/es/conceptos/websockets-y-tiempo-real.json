@@ -1,0 +1,152 @@
+{
+  "id": "websockets-y-tiempo-real",
+  "familia_id": "backend",
+  "orden": 4,
+  "simbolo": "WS",
+  "titulo": "WebSockets y tiempo real",
+  "sinonimos": [
+    "WebSocket",
+    "websockets",
+    "tiempo real",
+    "real-time",
+    "push",
+    "polling",
+    "sondeo",
+    "Socket.IO",
+    "conexión persistente",
+    "bidireccional",
+    "directorio de conexiones",
+    "chat",
+    "SSE"
+  ],
+  "resumen": "Con HTTP clásico la iniciativa es siempre del cliente, lo que obliga a sondear para simular tiempo real. Un WebSocket mantiene una conexión abierta por la que cliente y servidor envían datos cuando quieran. El coste es que cada conexión consume recursos y, al repartirlas entre máquinas, hace falta saber dónde está cada usuario.",
+  "idea": "Con HTTP el cliente pregunta y el servidor responde; un WebSocket es una conexión persistente por la que cualquiera de los dos envía cuando ocurre algo.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El buzón y la llamada abierta",
+        "texto": "Con **polling** vas al buzón cada pocos minutos: si miras poco, te enteras tarde; si miras mucho, gastas energía para encontrarlo casi siempre vacío. Con un **WebSocket** hay una llamada abierta: quien tiene algo que decir, habla.",
+        "icono": "mensaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "HTTP nace del cliente",
+      "texto": "En una API sobre HTTP, el cliente pregunta y el servidor responde. Sirve para casi todo, pero no para una mensajería, donde hay que enterarse de un mensaje sin tocar el teléfono."
+    },
+    {
+      "titulo": "Polling: repetir la pregunta",
+      "texto": "Con un intervalo largo el aviso llega tarde; con uno corto se gasta batería y el servidor atiende millones de peticiones casi vacías. La alternativa es el modelo **push**: el servidor envía cuando ocurre algo."
+    },
+    {
+      "titulo": "La conexión persistente",
+      "texto": "Un WebSocket empieza como una petición HTTP que se convierte en conexión persistente. Desde entonces no hay ciclo de petición y respuesta: cualquiera de los extremos manda cuando quiere."
+    },
+    {
+      "titulo": "Un chat, socket a socket",
+      "texto": "Lo que escribes viaja por tu socket al servidor y este lo reenvía por el socket abierto de tu contacto."
+    },
+    {
+      "titulo": "Varias máquinas: un directorio",
+      "texto": "Si estoy en el servidor A y mi contacto en el B, mi código no alcanza su socket. Un servicio de **directorio** registra en qué máquina está cada usuario y el emisor lo consulta."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Polling frente a WebSocket",
+    "columnas": [
+      "Polling",
+      "WebSocket"
+    ],
+    "filas": [
+      {
+        "criterio": "Quién empieza",
+        "valores": [
+          "Siempre el cliente, que repite la pregunta",
+          "Cualquiera de los dos extremos, cuando ocurre algo"
+        ]
+      },
+      {
+        "criterio": "Modelo",
+        "valores": [
+          "Petición y respuesta",
+          "Push: el servidor envía cuando ocurre algo"
+        ]
+      },
+      {
+        "criterio": "Si el intervalo es largo / corto",
+        "valores": [
+          "Largo: el aviso llega tarde. Corto: batería y millones de peticiones casi vacías",
+          "No hay intervalo: el aviso llega al ocurrir"
+        ]
+      },
+      {
+        "criterio": "Qué cuesta",
+        "valores": [
+          "Peticiones inútiles de gente cuyos contactos no han dicho nada",
+          "Recursos por cada conexión abierta"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Sondear sin parar para parecer tiempo real",
+    "texto": "Con HTTP clásico es la forma más simple de aparentar tiempo real, y obliga a elegir entre llegar tarde o **gastar batería y servidor** en peticiones vacías. Pruébalo en la máquina: «Cómo se entera el cliente» → «Sondeo (polling)»."
+  },
+  "cuando": {
+    "si": [
+      "Hay mensajería: hay que enterarse de un mensaje **sin tocar** el teléfono.",
+      "Hay flujos continuos, como la posición de un conductor.",
+      "El servidor tiene algo que contar sin que nadie lo pida."
+    ],
+    "no": [
+      "Cada conexión abierta consume recursos: mantener millones gasta memoria y procesador, y es el principal problema de escala.",
+      "Con varias máquinas hace falta un directorio que diga dónde está cada usuario."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Socket.IO",
+      "texto": "Facilita el trabajo: usa WebSocket cuando puede y recurre a otros métodos si el navegador o la red no lo permiten. Con ella, un chat público mínimo se reduce a emitir cada mensaje recibido a los demás clientes."
+    },
+    {
+      "titulo": "El directorio de usuarios",
+      "texto": "Una especie de guía telefónica donde cada usuario registra en qué máquina está. En sistemas reales lo suelen cumplir almacenes en memoria o buses de publicación y suscripción. La idea: separar la conexión, que vive en una máquina concreta, de la localización, que es información compartida."
+    }
+  ],
+  "puntos_clave": [
+    "HTTP clásico nace del cliente; el polling simula tiempo real a costa de batería y peticiones inútiles",
+    "Push invierte el sentido: el servidor avisa cuando hay algo",
+    "Un WebSocket es una conexión persistente y bidireccional que empieza como petición HTTP",
+    "Cada conexión abierta consume recursos; los millones de sockets son el reto de escala",
+    "Con varias máquinas, un directorio registra en cuál está cada usuario",
+    "Socket.IO añade alternativas cuando WebSocket no está disponible"
+  ],
+  "matices": [
+    "El diseño del directorio es simplificado y didáctico: no es la arquitectura interna real de WhatsApp.",
+    "En el chat de ejemplo no se guarda nada en el servidor; es solo para entender el flujo de eventos.",
+    "Los vídeos no comparan con otras opciones sobre HTTP: el sondeo largo (long polling), en el que el servidor retiene la pregunta hasta tener algo, y los eventos enviados por el servidor (SSE), que bastan cuando solo habla el servidor."
+  ],
+  "video": {
+    "id": "Z6xkNTDQwmE",
+    "titulo": "Cómo WHATSAPP sobrevive a MILLONES de USUARIOS",
+    "inicio": "02:02",
+    "segundos": 122,
+    "url": "https://www.youtube.com/watch?v=Z6xkNTDQwmE&t=122s",
+    "que_cuenta": "Presenta el modelo push y los websockets como solución, y anticipa su coste cuando hay millones de usuarios."
+  },
+  "relacionados": [
+    "api-rest-y-metodos-http",
+    "colas-y-eventos",
+    "escalado-horizontal-y-balanceo",
+    "event-loop"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos diagramas cliente-servidor comparados: uno con flechas de petición repetidas y respuestas casi vacías, otro con una única conexión por la que el servidor envía avisos. Debajo, varios servidores con usuarios conectados y un directorio que apunta a cada usuario a su máquina.",
+    "interaccion": "El usuario cambia el intervalo de sondeo y observa el retraso frente al gasto de peticiones, activa el modo push, envía un mensaje entre usuarios de máquinas distintas y ve la consulta al directorio."
+  }
+}

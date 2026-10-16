@@ -1,0 +1,143 @@
+{
+  "id": "strategy",
+  "familia_id": "diseno-software",
+  "orden": 8,
+  "simbolo": "St",
+  "titulo": "Strategy",
+  "sinonimos": [
+    "strategy",
+    "estrategia",
+    "interchangeable algorithms",
+    "algoritmos intercambiables",
+    "interchangeable behavior",
+    "comportamiento intercambiable",
+    "dispatch table",
+    "tabla de despacho",
+    "logger",
+    "plugins",
+    "polymorphism",
+    "polimorfismo"
+  ],
+  "resumen": "Strategy encapsulates each variant of a behavior in a class with the same interface, and the context that uses it depends only on that abstraction and can change it at runtime. It replaces chains of if and switch, lets you add variants without touching existing code and in languages with first-class functions it is enough to pass a function.",
+  "idea": "Strategy encapsulates each variant of a behavior in a class with the same interface; the context delegates to it and can swap it at runtime.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Switching weapons",
+        "texto": "An enemy with an attribute of type **Weapon** attacks with a **Sword** or a **Spear**, which implement `attack()`. To change how it attacks you just reassign the weapon: no conditionals, no enemy subclasses.",
+        "icono": "engranaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Many variants, one huge if",
+      "texto": "In a combat game each attack has a different effect (damage, status, weather, fleeing) and the first solution is a chain of conditionals on the attack type. With hundreds it becomes unreadable."
+    },
+    {
+      "titulo": "Separate the what from the how",
+      "texto": "**Strategy**, a behavioral pattern, separates what is done from how. Three pieces: the context, the interface and the concrete strategies."
+    },
+    {
+      "titulo": "The context delegates",
+      "texto": "The part of the program that needs variable logic holds a reference to a strategy and delegates the work to it. It doesn’t know which one it has."
+    },
+    {
+      "titulo": "The interface is the contract",
+      "texto": "It declares the operation, for example execute attack, which receives the state of the combat. Each concrete strategy implements it its own way."
+    },
+    {
+      "titulo": "One variant, one class",
+      "texto": "Inventing a new attack means writing one more class, without editing the function that runs them. It is composition over inheritance: no duplicated code between similar enemies."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Interchangeable weapons, with classes and with functions",
+    "intro": "The classic version uses an interface and a class per strategy. Where functions are values (JavaScript, TypeScript), the same idea is solved by passing a function or with a **dispatch table**.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "With classes",
+        "codigo": "interface Weapon { attack(target: Enemy): void }\n\nclass Enemy {\n  health = 100\n  constructor(private weapon: Weapon) {}\n  switchWeapon(next: Weapon) { this.weapon = next }   // changed at runtime\n  attackOther(other: Enemy) { this.weapon.attack(other) }   // delegates, doesn't know which\n}\n\nclass Sword implements Weapon {\n  attack(target: Enemy) { target.health -= 10 }\n}\nclass Spear implements Weapon {\n  attack(target: Enemy) { target.health -= 7 }\n}\n\nconst a = new Enemy(new Sword())\nconst b = new Enemy(new Spear())\na.attackOther(b)\na.switchWeapon(new Spear())                           // no conditionals, no subclasses\na.attackOther(b)\nconsole.log(b.health)",
+        "nota": "The enemy switches weapons by **reassigning** it. Each strategy can be tested in isolation."
+      },
+      {
+        "etiqueta": "Dispatch table",
+        "codigo": "type Attack = (target: { health: number }) => void\n\nconst attacks: Record<string, Attack> = {\n  sword: t => { t.health -= 10 },\n  spear: t => { t.health -= 7 },\n}\n\nfunction attack(kind: string, target: { health: number }) {\n  attacks[kind](target)                   // a lookup instead of an if per kind\n}\n\nconst dummy = { health: 100 }\nattack(\"sword\", dummy)\n\n// Keys can even be true and false, pointing at functions:\nconst isSum = true\nconst operation = { true: (a: number, b: number) => a + b, false: (a: number, b: number) => a - b }\nconsole.log(dummy.health, operation[String(isSum) as \"true\" | \"false\"](2, 3))",
+        "nota": "A lookup replaces the conditional and branches are added **without touching** the selection logic."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the source’s examples (an enemy’s weapons, a dispatch table), but the lines are this site’s, not the video’s."
+  },
+  "error_tipico": {
+    "titulo": "Swapping the if for a switch",
+    "texto": "It only **disguises** the problem: every new attack still forces you to edit the same central code, risking breaking what exists. Try it in the machine: switch between “With if” and “With Strategy” and see what gets touched when the axe arrives."
+  },
+  "cuando": {
+    "si": [
+      "An action has **many variants** and the if or switch chains grow out of control.",
+      "You want to **add variants without touching** the function that runs them.",
+      "Examples: logger destinations, interchangeable optimization algorithms, plugins."
+    ],
+    "no": [
+      "The effects **combine** (damage, status, weather): one strategy per combination explodes; better to compose several small ones.",
+      "With first-class functions, **the class hierarchy** is overkill: passing a function is the same pattern, lighter."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "The activity log",
+      "texto": "A logger interface with a write operation and one implementation for the console, another for a file and another for a remote service: the destination is chosen per environment without editing every place that logs."
+    }
+  ],
+  "puntos_clave": [
+    "One class per variant, all with the same interface; the context delegates and doesn't know the concrete one",
+    "It replaces chains of if or switch and lets you add behaviors without touching the central code",
+    "Behavior can be changed at runtime; composition instead of inheritance",
+    "Examples: attacks in a game, logger destinations, optimization algorithms, plugins",
+    "With first-class functions it is enough to pass a function or use a dispatch table"
+  ],
+  "matices": [
+    "That Strategy is falling out of use in modern paradigms is the author's view; it remains common in object-oriented code.",
+    "The figure of more than seven hundred attacks is the author's recollection of the game, illustrative.",
+    "The video suggests a complementary pattern for combined effects without naming it; the work example of optimization is mentioned in passing."
+  ],
+  "video": {
+    "id": "VQ8V0ym2JSo",
+    "titulo": "STRATEGY | PATRONES de DISEÑO",
+    "inicio": "02:05",
+    "segundos": 125,
+    "url": "https://www.youtube.com/watch?v=VQ8V0ym2JSo&t=125s",
+    "que_cuenta": "Shows how to define an attack interface and several polymorphic strategies without modifying the battle logic."
+  },
+  "tambien_en": [
+    {
+      "id": "3qTmBcxGlWk",
+      "titulo": "Las PIEZAS FUNDAMENTALES de la PROGRAMACIÓN ORIENTADA A OBJETOS"
+    },
+    {
+      "id": "rqOaZf4xMlI",
+      "titulo": "7 Patrones de Diseño que todo Programador Debería Conocer"
+    },
+    {
+      "id": "MgMDhF8K3F4",
+      "titulo": "Prueba Técnica de ENTREVISTA para JUNIOR... ¡sin IF's ni BUCLES!"
+    }
+  ],
+  "relacionados": [
+    "decorator",
+    "bridge",
+    "factory-y-abstract-factory",
+    "programacion-funcional",
+    "maquinas-de-estado",
+    "principios-solid"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A “battle” or “application” block connected to an interface and to several interchangeable boxes in a socket —attacks, log destinations—, next to a code block whose branch chain lengthens as variants are added and an indicator of lines to modify.",
+    "interaccion": "The user plugs in a strategy, swaps it live and adds a new one seeing how many lines it touches with if and with Strategy; switches to the version with a function passed as a parameter."
+  }
+}

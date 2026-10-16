@@ -1,0 +1,191 @@
+{
+  "id": "escalado-horizontal-y-balanceo",
+  "familia_id": "arquitectura",
+  "orden": 2,
+  "simbolo": "LB",
+  "titulo": "Horizontal scaling, load balancer and reverse proxy",
+  "sinonimos": [
+    "horizontal scaling",
+    "escalado horizontal",
+    "vertical scaling",
+    "escalado vertical",
+    "load balancer",
+    "balanceador de carga",
+    "round robin",
+    "turno rotatorio",
+    "reverse proxy",
+    "proxy inverso",
+    "nginx",
+    "stateless servers",
+    "servidores sin estado",
+    "stateless",
+    "sticky sessions",
+    "sesiones pegajosas",
+    "auto scaling",
+    "autoescalado",
+    "api gateway"
+  ],
+  "resumen": "When a server falls short there are two ways out: buy a bigger machine or spread the work across several identical ones. The latter requires a front door that distributes requests and servers that keep nothing of their own between one request and the next. A load balancer and a reverse proxy look alike, but they distribute by different criteria.",
+  "video": {
+    "id": "2nEiIG-xca4",
+    "titulo": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+    "inicio": "06:09",
+    "segundos": 369,
+    "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=369s",
+    "que_cuenta": "Raises adding machines, presents the balancer with two algorithms and explains why local state breaks the distribution."
+  },
+  "tambien_en": [
+    {
+      "id": "aQVImBSxxQc",
+      "titulo": "La Tecnología Global de Netflix"
+    },
+    {
+      "id": "l3HJsXA-Fa4",
+      "titulo": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos"
+    },
+    {
+      "id": "8OcPdAbSKMU",
+      "titulo": "La INFRAESTRUCTURA detrás de TikTok"
+    },
+    {
+      "id": "zkSSoEpL7zU",
+      "titulo": "Cloudflare, AWS… ¿Por qué se cae medio Internet?"
+    },
+    {
+      "id": "waHk1grLR5U",
+      "titulo": "¿Cómo funciona la infraestructura de Twitter? Detrás de la red social de Elon Musk"
+    },
+    {
+      "id": "s0zSaM-oeZM",
+      "titulo": "El SECRETO mejor guardado de UBER"
+    }
+  ],
+  "relacionados": [
+    "diseno-de-sistemas",
+    "cache",
+    "cdn",
+    "orquestacion-de-contenedores",
+    "serverless",
+    "monolito-y-microservicios"
+  ],
+  "idea": "A server has a ceiling: to go beyond it you add identical machines and a balancer that is the only visible address and spreads the work among them.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Supermarket checkouts",
+        "texto": "A single checkout has a limit. With several identical ones, someone at the entrance **points you to one**; and if one closes, the others keep ringing people up. But if you left your cart at one specific checkout, the others don't have it.",
+        "icono": "tienda"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Vertical or horizontal",
+      "texto": "A server has a ceiling of processor and memory. You can grow **vertically**, with a more powerful machine, or **horizontally**, with more identical machines working at once. Both can be combined."
+    },
+    {
+      "titulo": "A single visible address",
+      "texto": "With horizontal scaling the client doesn't know which copy to address. The **load balancer** knows the group of replicas and decides the destination of each request."
+    },
+    {
+      "titulo": "How it distributes",
+      "texto": "Round robin sends the first request to the first replica, the second to the second, and starts over. It can't tell a light request from a heavy one, so it is refined by looking at open connections or processor load."
+    },
+    {
+      "titulo": "Stateless servers",
+      "texto": "If a replica keeps a session or a file on its own disk, another one won't have it. The clean way out: servers with no memory between requests and the state in a database, a shared cache or an object store."
+    },
+    {
+      "titulo": "Autoscaling",
+      "texto": "When the service can be duplicated painlessly, an autoscaling group adds or removes replicas based on usage thresholds: capacity follows demand and in the troughs you don't pay for idle machines."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Load balancer and reverse proxy",
+    "intro": "They are often confused. In practice they are combined: an entry layer that routes by feature and, behind each service, another balancer. Tools like Nginx play both roles.",
+    "columnas": [
+      "Load balancer",
+      "Reverse proxy"
+    ],
+    "filas": [
+      {
+        "criterio": "Distributes among",
+        "valores": [
+          "Equivalent replicas that can do the same thing",
+          "Different systems, each with its own function"
+        ]
+      },
+      {
+        "criterio": "What it looks at",
+        "valores": [
+          "The load",
+          "What is being asked for"
+        ]
+      },
+      {
+        "criterio": "Example",
+        "valores": [
+          "Two identical requests go to different replicas",
+          "What starts with /users goes to the users service; /orders, to the orders one"
+        ]
+      },
+      {
+        "criterio": "What it provides",
+        "valores": [
+          "One visible address for many copies",
+          "A single domain for many services, without a DNS record for each"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Leaving state inside the replica",
+    "texto": "If the same user's next request lands on another replica, **their data isn't there**. Sticky sessions, which always send the same client to the same replica, are a patch: they tie the user to one machine and make it hard to retire. Try it in the machine: with Ana's session “In the replica”, request /users several times; then switch it to “Shared”."
+  },
+  "cuando": {
+    "si": [
+      "A server has no more to give and you need to **add identical machines**.",
+      "Demand rises and falls: **autoscaling** avoids paying for idle machines.",
+      "A single domain must serve **many services**: put a reverse proxy in front."
+    ],
+    "no": [
+      "Every single door is also a **single point of failure**: if it goes down or saturates, it drags down everything behind it.",
+      "Round robin ignores the cost of each request.",
+      "Autoscaling requires the service not to depend on local state."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "More distribution criteria",
+      "texto": "There are more rules than round robin or fewest connections: consistent hashing, weights or latency, each with its trade-offs."
+    },
+    {
+      "titulo": "API gateway and a proxy in front",
+      "texto": "An API gateway is the same single-door idea applied to external calls. A proxy in front can also filter denial-of-service attacks or concentrate thousands of client connections into a few toward a delicate cluster."
+    }
+  ],
+  "puntos_clave": [
+    "Vertical is a bigger machine; horizontal is more identical machines, and they can be combined",
+    "The balancer is the only visible address and distributes among equivalent replicas",
+    "Round robin ignores each request's cost; looking at connections or load takes it into account",
+    "Local state is the enemy: move it to a database or an external store",
+    "The balancer distributes by load; the reverse proxy routes by what is requested",
+    "Autoscaling adjusts the number of replicas to demand, if the service doesn't depend on local state",
+    "Every single door is also a single point of failure"
+  ],
+  "matices": [
+    "The video only explains two distribution algorithms; in practice there are more, with other trade-offs.",
+    "The videos don't discuss the drawbacks of the API gateway, such as being a bottleneck or a single point of failure.",
+    "A CDN and a protective reverse proxy share a position in the chain and often the provider, but they pursue different ends: speed versus security.",
+    "How TikTok, Twitter, Uber or Netflix organize their traffic are the authors' reconstructions, not documented architectures.",
+    "The line between load balancer and reverse proxy is the one the video draws. Strictly speaking, a reverse proxy is any intermediary that receives requests on behalf of the servers, and spreading load is one of the things it can do."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A balancer on the left and three servers on the right; requests arrive as dots of different sizes according to their cost and each server shows a usage bar. A daily demand curve shows how many instances are active.",
+    "interaccion": "The user switches between round robin, least connections and routing by path (reverse proxy), turns local state on the server on or off and sees what happens when a replica goes down; with auto scaling, moves the thresholds and watches instances appear and disappear."
+  }
+}

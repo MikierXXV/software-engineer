@@ -1,0 +1,548 @@
+{
+ "tabla-hash": {
+  "rm0": {
+   "cont": "Paso 9 de 9",
+   "est": "Paso 9 de 9Busca «sara»: calcula hash = 1, va directo a esa casilla y recorre su cadena: 2 pasos, no los 7 de la tabla entera.",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 9 de 9",
+   "est": "Paso 9 de 9Busca «sara»: calcula hash = 1, va directo a esa casilla y recorre su cadena: 2 pasos, no los 7 de la tabla entera.",
+   "play": "Reproducir"
+  },
+  "rmTotal": 9,
+  "rmPlay": {
+   "cont": "Paso 1 de 9",
+   "est": "Paso 1 de 9Una tabla de 8 casillas, vacía. Toca la clave de la izquierda para insertarla: la función de hash la convierte en el número de su casilla.",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 9",
+   "der": "Paso 2 de 9",
+   "izq": "Paso 1 de 9",
+   "esp": "Pausa / Paso 1 de 9",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Insertar la siguiente ring=true",
+   "Buscar la última ring=true",
+   "Reto: adivina la casil ring=true",
+   "FUERA Encadenamiento ring=true",
+   "FUERA Copiar ring=true",
+   "FUERA class TablaHash<V> {\n  ring=true",
+   "FUERA Otras formas de resolv ring=true",
+   "FUERA Los diccionarios son t ring=true",
+   "FUERA La función, sin tabla ring=true",
+   "FUERA SHA\n        \n          ring=true",
+   "FUERA Arr\n        \n          ring=true",
+   "FUERA O(n)\n        \n         ring=true"
+  ]
+ },
+ "arrays-y-listas-enlazadas": {
+  "rm0": {
+   "cont": "Paso 5 de 5",
+   "est": "Paso 5 de 5La lista saca el nodo 12 cambiando un puntero: el anterior apunta al siguiente. Array: 7 pasos. Lista: 1 paso.",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 5 de 5",
+   "est": "Paso 5 de 5La lista saca el nodo 12 cambiando un puntero: el anterior apunta al siguiente. Array: 7 pasos. Lista: 1 paso.",
+   "play": "Reproducir"
+  },
+  "rmTotal": 5,
+  "rmPlay": {
+   "cont": "Paso 1 de 5",
+   "est": "Paso 1 de 5Un array de 6 celdas y una lista enlazada con los mismos 5 valores. Elige una operación y toca una posición en cualquiera de las dos: cada una cuenta los pasos que le cuesta.",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 5",
+   "der": "Paso 2 de 5",
+   "izq": "Paso 1 de 5",
+   "esp": "Pausa / Paso 1 de 5",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Reto: ¿quién gana? ring=true",
+   "FUERA Vectores dinámicos: co ring=true",
+   "FUERA El hardware cambia las ring=true",
+   "FUERA P/C\n        \n          ring=true",
+   "FUERA #\n        \n          T ring=true",
+   "FUERA O(n)\n        \n         ring=true",
+   "FUERA BS\n        \n           ring=true",
+   "FUERA La máquina ring=true",
+   "FUERA Qué estás viendo ring=true",
+   "FUERA Piénsalo así ring=true",
+   "FUERA Cómo funciona ring=true",
+   "FUERA Frente a frente ring=true"
+  ]
+ },
+ "arboles-heaps-y-tries": {
+  "rm0": {
+   "cont": "Paso 7 de 7",
+   "est": "Paso 7 de 7Busca el 45: sigue el camino único desde la raíz y lo encuentra en 4 comparaciones, no en las 8 de recorrerlo todo.",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 7 de 7",
+   "est": "Paso 7 de 7Busca el 45: sigue el camino único desde la raíz y lo encuentra en 4 comparaciones, no en las 8 de recorrerlo todo.",
+   "play": "Reproducir"
+  },
+  "rmTotal": 7,
+  "rmPlay": {
+   "cont": "Paso 1 de 7",
+   "est": "Paso 1 de 7Un árbol de búsqueda: a la izquierda de cada nodo van los menores y a la derecha los mayores. Toca el número de la izquierda para insertarlo y mira por dónde baja; toca un nodo para buscarl",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 7",
+   "der": "Paso 2 de 7",
+   "izq": "Paso 1 de 7",
+   "esp": "Pausa / Paso 1 de 7",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Insertar el siguiente ring=true",
+   "Buscar uno que no está ring=true",
+   "Que lleguen ya ordenad ring=true",
+   "Reto: adivina qué pasa ring=true",
+   "FUERA Otros árboles ring=true",
+   "FUERA Árboles en el frontend ring=true",
+   "FUERA Gr\n        \n           ring=true",
+   "FUERA P/C\n        \n          ring=true",
+   "FUERA BS\n        \n           ring=true",
+   "FUERA Idx\n        \n          ring=true",
+   "FUERA DOM\n        \n          ring=true",
+   "FUERA La máquina ring=true"
+  ]
+ },
+ "algoritmos-de-ordenacion": {
+  "rm0": {
+   "cont": "Paso 6 de 6",
+   "est": "Paso 6 de 6Con esta misma fila: quicksort con el último como pivote, 19 comparaciones; con la mediana de tres, 31; merge sort, 24.",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 6 de 6",
+   "est": "Paso 6 de 6Con esta misma fila: quicksort con el último como pivote, 19 comparaciones; con la mediana de tres, 31; merge sort, 24.",
+   "play": "Reproducir"
+  },
+  "rmTotal": 6,
+  "rmPlay": {
+   "cont": "Paso 1 de 6",
+   "est": "Paso 1 de 6Fila sin ordenar de 10 números. Quicksort elige un pivote, deja los menores a su izquierda y los mayores a su derecha, y repite en cada lado. Pulsa «Siguiente paso».",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 6",
+   "der": "Paso 2 de 6",
+   "izq": "Paso 1 de 6",
+   "esp": "Pausa / Paso 1 de 6",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Siguiente paso ring=true",
+   "Comparar los tres ring=true",
+   "Reto: adivina qué pasa ring=true",
+   "FUERA En la práctica casi nu ring=true",
+   "FUERA Cuando los datos no ca ring=true",
+   "FUERA O(n)\n        \n         ring=true",
+   "FUERA BS\n        \n           ring=true",
+   "FUERA f(f)\n        \n         ring=true",
+   "FUERA La máquina ring=true",
+   "FUERA Qué estás viendo ring=true",
+   "FUERA Piénsalo así ring=true",
+   "FUERA Cómo funciona ring=true"
+  ]
+ },
+ "busqueda-binaria": {
+  "rm0": {
+   "cont": "Paso 6 de 6",
+   "est": "Paso 6 de 6Lineal: lo encuentra en la posición 13 tras 13 comparaciones. Resultado: binaria, 4 comparaciones; lineal, 13.",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 6 de 6",
+   "est": "Paso 6 de 6Lineal: lo encuentra en la posición 13 tras 13 comparaciones. Resultado: binaria, 4 comparaciones; lineal, 13.",
+   "play": "Reproducir"
+  },
+  "rmTotal": 6,
+  "rmPlay": {
+   "cont": "Paso 1 de 6",
+   "est": "Paso 1 de 6Quince números ordenados y el objetivo 63. Cada paso hace una comparación de la binaria y otra de la lineal: ¿cuál llega antes? Mueve el deslizador para cambiar el objetivo.",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 6",
+   "der": "Paso 2 de 6",
+   "izq": "Paso 1 de 6",
+   "esp": "Pausa / Paso 1 de 6",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Siguiente paso ring=true",
+   "Reto: ¿hacia dónde sig ring=true",
+   "FUERA Recursiva ring=true",
+   "FUERA Copiar ring=true",
+   "FUERA function buscar(v: num ring=true",
+   "FUERA O(n)\n        \n         ring=true",
+   "FUERA Sort\n        \n         ring=true",
+   "FUERA Arr\n        \n          ring=true",
+   "FUERA f(f)\n        \n         ring=true",
+   "FUERA Idx\n        \n          ring=true",
+   "FUERA La máquina ring=true",
+   "FUERA Qué estás viendo ring=true"
+  ]
+ },
+ "recursividad": {
+  "rm0": {
+   "cont": "Paso 11 de 11",
+   "est": "Paso 11 de 11factorial(4) devuelve 24. La pila queda vacía: ese es el resultado.",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 11 de 11",
+   "est": "Paso 11 de 11factorial(4) devuelve 24. La pila queda vacía: ese es el resultado.",
+   "play": "Reproducir"
+  },
+  "rmTotal": 11,
+  "rmPlay": {
+   "cont": "Paso 1 de 11",
+   "est": "Paso 1 de 11Vamos a calcular factorial(4). Cada llamada se apila y espera a la siguiente hasta llegar al caso base. Toca el hueco libre para llamar, o pulsa Paso.",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 11",
+   "der": "Paso 2 de 11",
+   "izq": "Paso 1 de 11",
+   "esp": "Pausa / Paso 1 de 11",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Llamar ring=true",
+   "Devolver ring=true",
+   "Reto: ¿qué devuelve? ring=true",
+   "FUERA Factorial ring=true",
+   "FUERA Copiar ring=true",
+   "FUERA function factorial(n:  ring=true",
+   "FUERA Tiempo y pila son cost ring=true",
+   "FUERA DP\n        \n           ring=true",
+   "FUERA P/C\n        \n          ring=true",
+   "FUERA λ\n        \n          P ring=true",
+   "FUERA Tree\n        \n         ring=true",
+   "FUERA BS\n        \n           ring=true"
+  ]
+ },
+ "programacion-dinamica": {
+  "rm0": {
+   "cont": "Paso 16 de 16",
+   "est": "Paso 16 de 16fib(1) es un caso base: devuelve 1 directamente. Fin: 15 llamadas para calcular fib(5). Las de borde discontinuo repiten trabajo ya hecho.",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 16 de 16",
+   "est": "Paso 16 de 16fib(1) es un caso base: devuelve 1 directamente. Fin: 15 llamadas para calcular fib(5). Las de borde discontinuo repiten trabajo ya hecho.",
+   "play": "Reproducir"
+  },
+  "rmTotal": 16,
+  "rmPlay": {
+   "cont": "Paso 1 de 16",
+   "est": "Paso 1 de 16Calculamos fib(5) sin memoria: cada llamada se hace como si fuera la primera. Mira cuántas veces se repiten los mismos nodos.",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 16",
+   "der": "Paso 2 de 16",
+   "izq": "Paso 1 de 16",
+   "esp": "Pausa / Paso 1 de 16",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Calcular el siguiente ring=true",
+   "FUERA Recursión simple ring=true",
+   "FUERA Copiar ring=true",
+   "FUERA function fib(n: number ring=true",
+   "FUERA Cuánto crece el coste  ring=true",
+   "FUERA Ver la repetición ring=true",
+   "FUERA f(f)\n        \n         ring=true",
+   "FUERA O(n)\n        \n         ring=true",
+   "FUERA $\n        \n          C ring=true",
+   "FUERA P≟NP\n        \n         ring=true",
+   "FUERA La máquina ring=true",
+   "FUERA Qué estás viendo ring=true"
+  ]
+ },
+ "grafos-bfs-y-dfs": {
+  "rm0": {
+   "cont": "Paso 10 de 10",
+   "est": "Paso 10 de 10Sale I de la cabeza de la cola (el primero en entrar). No tiene vecinos nuevos: no entra nada. Recorrido en anchura terminado: A → B → C → D → E → F → G → H → I. Visitó nivel a nivel, com",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 10 de 10",
+   "est": "Paso 10 de 10Sale I de la cabeza de la cola (el primero en entrar). No tiene vecinos nuevos: no entra nada. Recorrido en anchura terminado: A → B → C → D → E → F → G → H → I. Visitó nivel a nivel, com",
+   "play": "Reproducir"
+  },
+  "rmTotal": 10,
+  "rmPlay": {
+   "cont": "Paso 1 de 10",
+   "est": "Paso 1 de 10Empezamos en A: es lo único en la cola. Una cola saca siempre al que lleva más tiempo esperando. Pulsa «Visitar el siguiente», o toca otro nodo para cambiar el origen.",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 10",
+   "der": "Paso 2 de 10",
+   "izq": "Paso 1 de 10",
+   "esp": "Pausa / Paso 1 de 10",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Visitar el siguiente ring=true",
+   "Reto: ¿qué nodo sale? ring=true",
+   "FUERA BFS (cola) ring=true",
+   "FUERA Copiar ring=true",
+   "FUERA type Grafo = Map<strin ring=true",
+   "FUERA El coste, con lista y  ring=true",
+   "FUERA P/C\n        \n          ring=true",
+   "FUERA Tree\n        \n         ring=true",
+   "FUERA O(n)\n        \n         ring=true",
+   "FUERA f(f)\n        \n         ring=true",
+   "FUERA H3\n        \n           ring=true",
+   "FUERA La máquina ring=true"
+  ]
+ },
+ "circuit-breaker-y-fallos-en-cascada": {
+  "rm0": {
+   "cont": "Paso 14 de 14",
+   "est": "Paso 14 de 14La prueba tuvo éxito: el cortacircuitos se cierra y el tráfico vuelve a pasar.",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 14 de 14",
+   "est": "Paso 14 de 14La prueba tuvo éxito: el cortacircuitos se cierra y el tráfico vuelve a pasar.",
+   "play": "Reproducir"
+  },
+  "rmTotal": 14,
+  "rmPlay": {
+   "cont": "Paso 1 de 14",
+   "est": "Paso 1 de 14Un cliente llama a A y A llama a B. Toca al cliente para enviar una petición, y prueba a tumbar B.",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 14",
+   "der": "Paso 2 de 14",
+   "izq": "Paso 1 de 14",
+   "esp": "Pausa / Paso 1 de 14",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Tumbar B ring=true",
+   "Soltar tráfico ring=true",
+   "FUERA Timeout ring=true",
+   "FUERA Copiar ring=true",
+   "FUERA function conTimeout<T> ring=true",
+   "FUERA La cascada a gran esca ring=true",
+   "FUERA La dependencia de un p ring=true",
+   "FUERA SLO\n        \n          ring=true",
+   "FUERA µS\n        \n           ring=true",
+   "FUERA CDN\n        \n          ring=true",
+   "FUERA Cl\n        \n           ring=true",
+   "FUERA Q\n        \n          C ring=true"
+  ]
+ },
+ "escalado-horizontal-y-balanceo": {
+  "rm0": {
+   "cont": "Paso 12 de 12",
+   "est": "Paso 12 de 12/orders (peso 3) va a S4, que pasa a tener 3 de 6 unidades pendientes.",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 12 de 12",
+   "est": "Paso 12 de 12/orders (peso 3) va a S4, que pasa a tener 3 de 6 unidades pendientes.",
+   "play": "Reproducir"
+  },
+  "rmTotal": 12,
+  "rmPlay": {
+   "cont": "Paso 1 de 12",
+   "est": "Paso 1 de 12Dos tipos de petición llegan a la puerta única, que las reparte entre 3 servidores iguales con turno rotatorio: uno tras otro, sin mirar lo que pesa cada una. /users pesa 1, /orders pesa 3",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 12",
+   "der": "Paso 2 de 12",
+   "izq": "Paso 1 de 12",
+   "esp": "Pausa / Paso 1 de 12",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Soltar tráfico ring=true",
+   "+ Servidor ring=true",
+   "Quitar servidor ring=true",
+   "Tirar un servidor ring=true",
+   "FUERA Más criterios de repar ring=true",
+   "FUERA API gateway y proxy de ring=true",
+   "FUERA Sys\n        \n          ring=true",
+   "FUERA $\n        \n          C ring=true",
+   "FUERA CDN\n        \n          ring=true",
+   "FUERA K8\n        \n           ring=true",
+   "FUERA Fn\n        \n           ring=true",
+   "FUERA µS\n        \n           ring=true"
+  ]
+ },
+ "pilas-y-colas": {
+  "rm0": {
+   "cont": "Paso 8 de 8",
+   "est": "Paso 8 de 8Saca de cada una: la pila devuelve el 3 (el último en entrar) y la cola el 2 (el primero en entrar).",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 8 de 8",
+   "est": "Paso 8 de 8Saca de cada una: la pila devuelve el 3 (el último en entrar) y la cola el 2 (el primero en entrar).",
+   "play": "Reproducir"
+  },
+  "rmTotal": 8,
+  "rmPlay": {
+   "cont": "Paso 1 de 8",
+   "est": "Paso 1 de 8La pila y la cola están vacías. Toca el número de arriba para meterlo en las dos a la vez. Luego saca: ¿en qué orden salen?",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 8",
+   "der": "Paso 2 de 8",
+   "izq": "Paso 1 de 8",
+   "esp": "Pausa / Paso 1 de 8",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Meter el siguiente ring=true",
+   "Sacar uno de cada ring=true",
+   "Reto: adivina qué sale ring=true",
+   "FUERA Arr\n        \n          ring=true",
+   "FUERA Gr\n        \n           ring=true",
+   "FUERA f(f)\n        \n         ring=true",
+   "FUERA Tree\n        \n         ring=true",
+   "FUERA Ev\n        \n           ring=true",
+   "FUERA La máquina ring=true",
+   "FUERA Qué estás viendo ring=true",
+   "FUERA Piénsalo así ring=true",
+   "FUERA Cómo funciona ring=true"
+  ]
+ },
+ "cache": {
+  "rm0": {
+   "cont": "Paso 7 de 7",
+   "est": "Paso 7 de 7K1: fallo → consulta a la base → la caché guarda la v2. La próxima lectura saldrá de aquí.",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 7 de 7",
+   "est": "Paso 7 de 7K1: fallo → consulta a la base → la caché guarda la v2. La próxima lectura saldrá de aquí.",
+   "play": "Reproducir"
+  },
+  "rmTotal": 7,
+  "rmPlay": {
+   "cont": "Paso 1 de 7",
+   "est": "Paso 1 de 7Toca una clave de la izquierda para leerla. Después cambia a «Escribir» y mira cómo se queda la caché.",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 7",
+   "der": "Paso 2 de 7",
+   "izq": "Paso 1 de 7",
+   "esp": "Pausa / Paso 1 de 7",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Soltar tráfico ring=true",
+   "Vaciar la caché ring=true",
+   "FUERA Adelantar el trabajo:  ring=true",
+   "FUERA Una CDN ring=true",
+   "FUERA Cuando la caché no bas ring=true",
+   "FUERA CDN\n        \n          ring=true",
+   "FUERA Rep\n        \n          ring=true",
+   "FUERA DP\n        \n           ring=true",
+   "FUERA Sys\n        \n          ring=true",
+   "FUERA /api\n        \n         ring=true",
+   "FUERA La máquina ring=true",
+   "FUERA Qué estás viendo ring=true"
+  ]
+ },
+ "observer": {
+  "rm0": {
+   "cont": "Paso 8 de 8",
+   "est": "Paso 8 de 8Eva ya no está, pero el canal sigue avisándole: la referencia está viva y no se libera. Con muchos así, la lista crece y la memoria no se recupera. Toca la tarjeta para limpiarla.",
+   "play": "Reproducir"
+  },
+  "rm1": {
+   "cont": "Paso 8 de 8",
+   "est": "Paso 8 de 8Eva ya no está, pero el canal sigue avisándole: la referencia está viva y no se libera. Con muchos así, la lista crece y la memoria no se recupera. Toca la tarjeta para limpiarla.",
+   "play": "Reproducir"
+  },
+  "rmTotal": 8,
+  "rmPlay": {
+   "cont": "Paso 1 de 8",
+   "est": "Paso 1 de 8Tres suscriptores están en la lista del canal. El canal solo conoce su interfaz: no sabe quiénes son. Toca el canal para publicar un vídeo, o a un suscriptor para que se vaya.",
+   "play": "Pausa"
+  },
+  "rmErrs": [],
+  "teclado": {
+   "ini": "Paso 1 de 8",
+   "der": "Paso 2 de 8",
+   "izq": "Paso 1 de 8",
+   "esp": "Pausa / Paso 1 de 8",
+   "focoEn": "vis-lienzo"
+  },
+  "tab": [
+   "Paso ring=true",
+   "Reiniciar ring=true",
+   "Publicar un vídeo ring=true",
+   "FUERA Pull (clásica) ring=true",
+   "FUERA Copiar ring=true",
+   "FUERA interface Observador { ring=true",
+   "FUERA En la práctica: rara v ring=true",
+   "FUERA Q\n        \n          C ring=true",
+   "FUERA St\n        \n           ring=true",
+   "FUERA GoF\n        \n          ring=true",
+   "FUERA DOM\n        \n          ring=true",
+   "FUERA WS\n        \n           ring=true",
+   "FUERA La máquina ring=true",
+   "FUERA Qué estás viendo ring=true"
+  ]
+ }
+}

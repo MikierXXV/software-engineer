@@ -1,0 +1,133 @@
+{
+  "simbolo": "CQ",
+  "sinonimos": [
+    "CQRS",
+    "segregación de responsabilidad entre comandos y consultas",
+    "command query responsibility segregation",
+    "comandos y consultas",
+    "modelo de lectura",
+    "modelo de escritura",
+    "consistencia eventual",
+    "separar lecturas y escrituras",
+    "event sourcing"
+  ],
+  "resumen": "CQRS usa un modelo para escribir los datos y otro, preparado a la medida de cada consulta, para leerlos. Permite escalar y optimizar cada lado por separado, pero obliga a sincronizarlos y a aceptar que la lectura vaya algo por detrás: es una herramienta para mucho tráfico, no un patrón general.",
+  "desarrollo": "Las siglas significan segregación de responsabilidad entre comandos y consultas. En su formulación clásica, que se atribuye a Greg Young a partir de la separación entre comando y consulta de Bertrand Meyer, un comando cambia el estado y no devuelve datos, y una consulta devuelve datos sin cambiar nada. De ahí se pasa a dos modelos: el de escritura, normalizado y centrado en las reglas de negocio, y el de lectura, una copia desnormalizada con la forma exacta que necesita cada pantalla. Un canal de eventos suele propagar los cambios del primero al segundo.\n\nLa ganancia es poder dimensionar cada lado a su manera. Muchas lecturas no obligan a sobredimensionar las escrituras, y la entrada puede absorberse con una cola. Encaja con arquitecturas guiadas por eventos y con sistemas que ingieren mucha información, como el registro de clics y desplazamientos de una web para analizar su uso. Un caso real de esa separación aparece al escalar un buscador: las consultas van por un camino y la creación de contenido por otro, con ingesta, cola y trabajadores, de modo que las búsquedas no dependen de lo rápida que esté la ingesta en ese momento.\n\nEl precio es complejidad. Hay que mantener sincronizados los dos modelos, asumir consistencia eventual —quien lee puede ver un dato ligeramente anterior— y gestionar respuestas que llegan tarde. Una forma habitual de implementarlo es la mensajería asíncrona, donde el cliente envía comandos con un identificador y recibe los resultados por otro canal, pero eso es un modo de ponerlo en práctica y no el patrón en sí. Si un único modelo resuelve bien la aplicación, no hay motivo para aplicarlo; con pocos usuarios una simple consulta a la base basta, y se adopta cuando el sistema empieza a fallar por el volumen.",
+  "idea": "CQRS usa un modelo para escribir los datos y otro, preparado a la medida de cada consulta, para leerlos: se escala cada lado por separado a cambio de complejidad.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El almacén y el escaparate",
+        "texto": "Las entregas se registran en el **almacén**, con todas sus reglas. Lo que ves en el **escaparate** es una copia preparada para mirar de un vistazo; si acaba de llegar un producto, puede tardar un poco en aparecer.",
+        "icono": "tienda"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Qué significan las siglas",
+      "texto": "Segregación de responsabilidad entre **comandos** y **consultas**. Lo popularizó Greg Young hacia 2010, a partir de la separación entre comando y consulta (CQS) que Bertrand Meyer propuso para los métodos de un objeto."
+    },
+    {
+      "titulo": "Comando y consulta",
+      "texto": "Un **comando** cambia el estado y, en la forma estricta, no devuelve datos. Una **consulta** devuelve datos sin cambiar nada."
+    },
+    {
+      "titulo": "De ahí, dos modelos",
+      "texto": "El de **escritura**, normalizado y centrado en las reglas de negocio, y el de **lectura**, una copia desnormalizada con la forma exacta que necesita cada pantalla."
+    },
+    {
+      "titulo": "Un canal los une",
+      "texto": "Un canal de eventos suele propagar los cambios del modelo de escritura al de lectura."
+    },
+    {
+      "titulo": "Cada lado a su medida",
+      "texto": "Muchas lecturas no obligan a sobredimensionar las escrituras, y la entrada puede absorberse con una cola. Cada lado se dimensiona a su manera."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Los dos modelos, frente a frente",
+    "columnas": [
+      "Modelo de escritura",
+      "Modelo de lectura"
+    ],
+    "filas": [
+      {
+        "criterio": "Recibe",
+        "valores": [
+          "Comandos: cambian el estado y no devuelven datos",
+          "Consultas: devuelven datos y no cambian nada"
+        ]
+      },
+      {
+        "criterio": "Su forma",
+        "valores": [
+          "Normalizado y centrado en las reglas de negocio",
+          "Copia desnormalizada con la forma que pide cada pantalla"
+        ]
+      },
+      {
+        "criterio": "Cómo se dimensiona",
+        "valores": [
+          "La entrada puede absorberse con una cola",
+          "Se escala para muchas lecturas sin tocar el otro lado"
+        ]
+      },
+      {
+        "criterio": "Frescura del dato",
+        "valores": [
+          "Es donde se escribe primero",
+          "Puede ir por detrás: consistencia eventual"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Aplicarlo cuando un solo modelo basta",
+    "texto": "Si un único modelo resuelve bien la aplicación, no hay motivo para usar CQRS: con pocos usuarios una simple consulta a la base basta. Se adopta cuando el sistema empieza a fallar por el volumen. Pruébalo en la máquina: «Modelos de datos» → «Uno compartido»."
+  },
+  "cuando": {
+    "si": [
+      "Hay mucho tráfico y conviene **dimensionar cada lado** por separado.",
+      "El sistema ingiere mucha información, como el registro de clics y desplazamientos de una web.",
+      "La arquitectura ya está guiada por **eventos**."
+    ],
+    "no": [
+      "Hay que mantener **sincronizados** los dos modelos.",
+      "Se asume **consistencia eventual**: quien lee puede ver un dato ligeramente anterior.",
+      "Hay que gestionar respuestas que llegan tarde."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Un caso real: escalar un buscador",
+      "texto": "Las consultas van por un camino y la creación de contenido por otro, con ingesta, cola y trabajadores, de modo que las búsquedas no dependen de lo rápida que esté la ingesta en ese momento."
+    },
+    {
+      "titulo": "Mensajería asíncrona",
+      "texto": "Una forma habitual de implementarlo: el cliente envía comandos con un identificador y recibe los resultados por otro canal. Es un modo de ponerlo en práctica, no el patrón en sí."
+    }
+  ],
+  "puntos_clave": [
+    "Un modelo para escribir y otro para leer",
+    "Los comandos cambian el estado y no devuelven datos; las consultas devuelven datos y no cambian nada",
+    "El modelo de lectura es una copia preparada con la forma que pide cada pantalla",
+    "Cada lado se optimiza y se escala por separado",
+    "La lectura puede ir por detrás: consistencia eventual",
+    "Complica el sistema: no merece la pena si un solo modelo basta"
+  ],
+  "matices": [
+    "El vídeo ilustra CQRS con mensajería asíncrona y comandos con identificador; la definición clásica es la separación de modelos, y es la que se explica aquí.",
+    "El ejemplo del buscador separa el camino de lectura del de escritura sin llamarlo CQRS; está emparentado, pero no se nombra así en el vídeo.",
+    "CQRS no exige dos bases de datos ni eventos: en su forma mínima es separar el código que escribe del que lee sobre la misma base. La consistencia eventual aparece cuando el modelo de lectura es una copia aparte."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos modelos de datos separados: un lado de escritura que recibe comandos y un lado de lectura con una copia ya preparada para consultar, unidos por un canal de eventos que muestra el retraso entre ambos.",
+    "interaccion": "El usuario envía comandos y lanza consultas, ajusta el retraso de propagación y ve cuándo la lectura devuelve un dato antiguo; puede escalar cada lado por separado y comparar con un único modelo compartido."
+  },
+  "omitido": []
+}

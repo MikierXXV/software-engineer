@@ -1,0 +1,162 @@
+{
+  "id": "modelado-por-patrones-de-acceso",
+  "familia_id": "bases-de-datos",
+  "orden": 7,
+  "simbolo": "PK",
+  "titulo": "Modelar desde las consultas (DynamoDB)",
+  "sinonimos": [
+    "patrones de acceso",
+    "DynamoDB",
+    "clave de partición",
+    "clave de ordenación",
+    "índices secundarios",
+    "diseño desde las consultas",
+    "access patterns",
+    "single table design"
+  ],
+  "resumen": "En una base de clave-valor como DynamoDB se invierte el orden habitual: primero se listan las preguntas que se harán a los datos y de ellas salen las claves. La búsqueda por clave es muy rápida porque un hash decide la partición, pero filtrar por cualquier otro atributo obliga a recorrer la tabla y olvidar un patrón puede obligar a rediseñar.",
+  "idea": "En DynamoDB se enumeran primero los patrones de acceso —qué preguntas se harán— y con ellos se construyen las claves: lectura por clave inmediata, pero sin consultas libres.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El archivador con pestañas",
+        "texto": "Decides **por qué lo buscarás** —cliente, fecha— antes de colocar cada carpeta. Encontrar lo previsto es inmediato; buscar por algo que no pensaste obliga a reordenar el archivador.",
+        "icono": "lupa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Al revés que en SQL",
+      "texto": "En SQL se modelan entidades y tablas y las consultas se improvisan después. DynamoDB, el servicio gestionado de clave-valor de AWS, **invierte el procedimiento**: primero los patrones de acceso, luego las claves."
+    },
+    {
+      "titulo": "La clave decide la partición",
+      "texto": "Los registros se reparten en particiones internas y la de cada uno se calcula aplicando una **función hash** a su clave. Al pedir una clave, el sistema sabe a qué partición ir sin recorrer nada."
+    },
+    {
+      "titulo": "No se consulta por cualquier columna",
+      "texto": "Ese es el coste de la velocidad: filtrar por otro atributo obliga a recorrer la tabla entera y pagar cada lectura. Para admitir más consultas hay dos recursos, que vienen a continuación."
+    },
+    {
+      "titulo": "Claves compuestas y sufijos",
+      "texto": "La clave puede tener dos partes: la de **partición**, que agrupa (el usuario), y la de **ordenación**, con prefijos o sufijos como «PEDIDO#2026-10». Así, una consulta trae la lista de un grupo, o solo lo que empieza por un prefijo."
+    },
+    {
+      "titulo": "Índices secundarios",
+      "texto": "Se añaden índices secundarios para otras consultas. Como se paga por unidades de lectura y escritura, unas claves bien pensadas abaratan la factura."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Modelar en SQL y en DynamoDB",
+    "columnas": [
+      "Base SQL",
+      "DynamoDB"
+    ],
+    "filas": [
+      {
+        "criterio": "Se empieza por",
+        "valores": [
+          "Las entidades y las tablas",
+          "Los patrones de acceso: qué preguntas se harán"
+        ]
+      },
+      {
+        "criterio": "Las consultas",
+        "valores": [
+          "Se improvisan después con filtros, ordenaciones y uniones",
+          "Solo las que permiten las claves"
+        ]
+      },
+      {
+        "criterio": "Qué ofrece",
+        "valores": [
+          "Flexibilidad, aunque una consulta compleja cuesta tiempo",
+          "Lectura por clave inmediata, gracias al hash de la clave"
+        ]
+      },
+      {
+        "criterio": "Si falta un patrón",
+        "valores": [
+          "Se escribe otra consulta",
+          "Hay que rediseñar la tabla; los índices secundarios solo lo alivian"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Olvidar un patrón de acceso",
+    "texto": "Incorporarlo tarde puede forzar a **rediseñar la tabla entera**, y los índices secundarios solo lo alivian. Lista las preguntas antes de elegir claves. Pruébalo en la máquina: «Cuándo se conoce el patrón por fecha» → «Después de modelar»."
+  },
+  "cuando": {
+    "si": [
+      "El acceso es **predecible**: sesiones siempre consultadas por su identificador.",
+      "Quieres lectura inmediata por clave a cualquier escala."
+    ],
+    "no": [
+      "El negocio cambia de preguntas cada mes: el modelo se queda corto.",
+      "Necesitas filtrar por cualquier atributo como en SQL: se puede, pero recorriendo toda la tabla y pagando cada lectura.",
+      "Unas malas claves disparan la factura, que se paga por lectura y escritura."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "No confundir con MongoDB",
+      "texto": "DynamoDB no tiene relación con MongoDB más allá de que ambas no son relacionales."
+    },
+    {
+      "titulo": "Y si se quiere lo relacional clásico",
+      "texto": "RDS, también de AWS, ofrece bases relacionales clásicas gestionadas, en las que tú eliges el tamaño de la máquina y las réplicas."
+    }
+  ],
+  "puntos_clave": [
+    "Se diseñan primero los patrones de acceso y luego las claves",
+    "La clave decide la partición mediante un hash, y por eso la lectura por clave es inmediata",
+    "Filtrar por cualquier atributo, como en SQL, obliga a recorrer la tabla entera",
+    "Claves compuestas, repetir la clave de partición con sufijos e índices secundarios amplían las consultas posibles",
+    "Olvidar un patrón y añadirlo tarde puede obligar a rediseñar la tabla",
+    "Se paga por lectura y escritura, así que un mal modelado se traduce en gasto"
+  ],
+  "matices": [
+    "El vídeo habla de respuestas por debajo de diez nanosegundos; es una exageración: la latencia típica anunciada está en milisegundos de un dígito y solo la caché opcional baja a microsegundos.",
+    "Que sea más barato que una base SQL depende de la carga y de que las claves estén bien diseñadas.",
+    "La comparación con Redis es una analogía de uso, no una equivalencia técnica."
+  ],
+  "video": {
+    "id": "aU_g_cOia1E",
+    "titulo": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+    "inicio": "2:37:09",
+    "segundos": 9429,
+    "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=9429s",
+    "que_cuenta": "Contrasta SQL con DynamoDB, explica el reparto en particiones por hash y enseña cómo modela las claves de su app de cuestionarios.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Día 1"
+      },
+      {
+        "inicio": 5961,
+        "titulo": "Día 2"
+      },
+      {
+        "inicio": 11083,
+        "titulo": "Día 3"
+      }
+    ]
+  },
+  "relacionados": [
+    "tipos-de-bases-de-datos",
+    "normalizacion",
+    "tabla-hash",
+    "serverless",
+    "replicacion-y-sharding"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una tabla de registros a la izquierda, una función hash en el centro y tres particiones a la derecha donde cae cada registro según su clave.",
+    "interaccion": "El usuario define sus patrones de acceso, el diseño propone la clave y marca qué consultas quedan resueltas y cuáles no; al añadir un patrón nuevo se ve qué parte de la tabla habría que rehacer."
+  }
+}

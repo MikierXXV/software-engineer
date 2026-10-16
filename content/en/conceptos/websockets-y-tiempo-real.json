@@ -1,0 +1,156 @@
+{
+  "id": "websockets-y-tiempo-real",
+  "familia_id": "backend",
+  "orden": 4,
+  "simbolo": "WS",
+  "titulo": "WebSockets and real time",
+  "sinonimos": [
+    "WebSocket",
+    "websockets",
+    "real time",
+    "tiempo real",
+    "real-time",
+    "push",
+    "polling",
+    "sondeo",
+    "Socket.IO",
+    "persistent connection",
+    "conexión persistente",
+    "bidirectional",
+    "bidireccional",
+    "connection directory",
+    "directorio de conexiones",
+    "chat",
+    "SSE"
+  ],
+  "resumen": "With classic HTTP the initiative always lies with the client, which forces polling to simulate real time. A WebSocket keeps a connection open through which client and server send data whenever they want. The cost is that each connection consumes resources and, when spreading them across machines, you need to know where each user is.",
+  "video": {
+    "id": "Z6xkNTDQwmE",
+    "titulo": "Cómo WHATSAPP sobrevive a MILLONES de USUARIOS",
+    "inicio": "02:02",
+    "segundos": 122,
+    "url": "https://www.youtube.com/watch?v=Z6xkNTDQwmE&t=122s",
+    "que_cuenta": "Presents the push model and WebSockets as the solution, and anticipates their cost when there are millions of users."
+  },
+  "relacionados": [
+    "api-rest-y-metodos-http",
+    "colas-y-eventos",
+    "escalado-horizontal-y-balanceo",
+    "event-loop"
+  ],
+  "idea": "With HTTP the client asks and the server answers; a WebSocket is a persistent connection over which either side sends as soon as something happens.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The mailbox and the open call",
+        "texto": "With **polling** you check the mailbox every few minutes: look rarely and you find out late; look often and you burn energy to find it almost always empty. With a **WebSocket** there's an open call: whoever has something to say, speaks.",
+        "icono": "mensaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "HTTP starts from the client",
+      "texto": "In an API over HTTP, the client asks and the server answers. It works for almost everything, but not for messaging, where you must learn of a message without touching the phone."
+    },
+    {
+      "titulo": "Polling: repeating the question",
+      "texto": "With a long interval the notice arrives late; with a short one you burn battery and the server handles millions of almost empty requests. The alternative is the **push** model: the server sends when something happens."
+    },
+    {
+      "titulo": "The persistent connection",
+      "texto": "A WebSocket starts as an HTTP request that turns into a persistent connection. From then on there is no request-and-response cycle: either end sends whenever it wants."
+    },
+    {
+      "titulo": "A chat, socket to socket",
+      "texto": "What you type travels through your socket to the server, which forwards it through your contact's open socket."
+    },
+    {
+      "titulo": "Several machines: a directory",
+      "texto": "If I'm on server A and my contact on B, my code can't reach their socket. A **directory** service records which machine each user is on and the sender looks it up."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Polling versus WebSocket",
+    "columnas": [
+      "Polling",
+      "WebSocket"
+    ],
+    "filas": [
+      {
+        "criterio": "Who starts",
+        "valores": [
+          "Always the client, which repeats the question",
+          "Either end, when something happens"
+        ]
+      },
+      {
+        "criterio": "Model",
+        "valores": [
+          "Request and response",
+          "Push: the server sends when something happens"
+        ]
+      },
+      {
+        "criterio": "If the interval is long / short",
+        "valores": [
+          "Long: the notice arrives late. Short: battery and millions of almost empty requests",
+          "There is no interval: the notice arrives as it happens"
+        ]
+      },
+      {
+        "criterio": "What it costs",
+        "valores": [
+          "Useless requests from people whose contacts haven't said anything",
+          "Resources for every open connection"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Polling nonstop to look real-time",
+    "texto": "With classic HTTP it's the simplest way to fake real time, and it forces a choice between arriving late or **burning battery and server** on empty requests. Try it in the machine: “How the client finds out” → “Polling”."
+  },
+  "cuando": {
+    "si": [
+      "There is messaging: you must learn of a message **without touching** the phone.",
+      "There are continuous streams, like a driver's position.",
+      "The server has something to say without anyone asking."
+    ],
+    "no": [
+      "Every open connection consumes resources: keeping millions uses memory and processor, and is the main scaling problem.",
+      "With several machines you need a directory that says where each user is."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Socket.IO",
+      "texto": "It makes the work easier: it uses WebSocket when it can and falls back to other methods if the browser or network doesn't allow it. With it, a minimal public chat boils down to emitting each received message to the other clients."
+    },
+    {
+      "titulo": "The user directory",
+      "texto": "A kind of phone book where each user records which machine they're on. In real systems it is usually done by in-memory stores or publish-subscribe buses. The idea: separate the connection, which lives on a specific machine, from the location, which is shared information."
+    }
+  ],
+  "puntos_clave": [
+    "Classic HTTP starts from the client; polling simulates real time at the cost of battery and useless requests",
+    "Push reverses the direction: the server notifies when there is something",
+    "A WebSocket is a persistent, bidirectional connection that starts as an HTTP request",
+    "Each open connection consumes resources; millions of sockets are the scaling challenge",
+    "With several machines, a directory records which one each user is on",
+    "Socket.IO adds fallbacks when WebSocket isn't available"
+  ],
+  "matices": [
+    "The directory design is simplified and didactic: it is not WhatsApp's real internal architecture.",
+    "In the example chat nothing is stored on the server; it is only to understand the event flow.",
+    "The videos don't compare it with other options over HTTP: long polling, where the server holds the question until it has something, and server-sent events (SSE), which are enough when only the server talks."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two client-server diagrams compared: one with repeated request arrows and nearly empty responses, another with a single connection over which the server sends notices. Below, several servers with connected users and a directory that points each user to their machine.",
+    "interaccion": "The user changes the polling interval and observes the delay versus the request spending, turns on push mode, sends a message between users on different machines and sees the directory lookup."
+  }
+}

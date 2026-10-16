@@ -1,0 +1,205 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Una lista de datos que pasa por una función que duplica cada valor. Con datos mutables la función sobrescribe la lista original y se pierde. Con datos inmutables produce una lista nueva y conserva la anterior. Al final, una función que depende de una variable externa deja de ser predecible.",
+    "resolucion": "La programación funcional prefiere funciones puras y datos inmutables: la misma entrada da siempre la misma salida y nada cambia por debajo, así que es más fácil razonar sobre el código.",
+    "controles": [
+      {
+        "id": "datos",
+        "etiqueta": "Datos",
+        "opciones": [
+          {
+            "id": "mutable",
+            "etiqueta": "Mutables"
+          },
+          {
+            "id": "inmutable",
+            "etiqueta": "Inmutables",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "orig",
+                  "sub": "[1, 2, 3]"
+                },
+                {
+                  "id": "nueva",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "f",
+                  "a": "nueva",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Los datos son una lista que no se puede modificar.",
+                  "activos": [
+                    "orig"
+                  ]
+                },
+                {
+                  "texto": "La función duplica cada valor, pero no toca la lista: construye otra nueva.",
+                  "mensajes": [
+                    {
+                      "de": "orig",
+                      "a": "f"
+                    },
+                    {
+                      "de": "f",
+                      "a": "nueva"
+                    }
+                  ],
+                  "sub": {
+                    "nueva": "[2, 4, 6]"
+                  }
+                },
+                {
+                  "texto": "La lista original sigue intacta: cualquier otra parte del programa que la use no se entera de nada.",
+                  "estados": {
+                    "orig": "ok",
+                    "nueva": "ok"
+                  }
+                },
+                {
+                  "texto": "Si la función depende de una variable externa (un descuento que cambia), la misma entrada puede dar salidas distintas.",
+                  "muestra": [
+                    "ext",
+                    "ext>f"
+                  ],
+                  "estados": {
+                    "f": "error"
+                  },
+                  "sub": {
+                    "f": "ya no es pura"
+                  }
+                },
+                {
+                  "texto": "Una función pura solo usa sus argumentos: se puede probar, repetir y paralelizar sin sorpresas.",
+                  "activos": [
+                    "f"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "orig",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Lista",
+        "sub": "[1, 2, 3]",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "f",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "duplicar",
+        "sub": "función",
+        "rol": "acento",
+        "movil": [
+          50,
+          34
+        ]
+      },
+      {
+        "id": "nueva",
+        "x": 84,
+        "y": 50,
+        "etiqueta": "Lista nueva",
+        "sub": "sin crear",
+        "oculto": true,
+        "movil": [
+          50,
+          62
+        ]
+      },
+      {
+        "id": "ext",
+        "x": 46,
+        "y": 14,
+        "etiqueta": "Variable externa",
+        "sub": "descuento: 10 %",
+        "oculto": true,
+        "movil": [
+          80,
+          34
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "orig",
+        "a": "f"
+      },
+      {
+        "de": "f",
+        "a": "nueva",
+        "oculto": true
+      },
+      {
+        "de": "ext",
+        "a": "f",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Los datos son una lista que se puede modificar en el sitio.",
+        "activos": [
+          "orig"
+        ]
+      },
+      {
+        "texto": "La función duplica cada valor y escribe el resultado sobre la misma lista.",
+        "mensajes": [
+          {
+            "de": "orig",
+            "a": "f"
+          },
+          {
+            "de": "f",
+            "a": "orig"
+          }
+        ],
+        "sub": {
+          "orig": "[2, 4, 6]"
+        }
+      },
+      {
+        "texto": "El original ya no existe. Otra parte del programa que esperaba [1, 2, 3] recibe de pronto [2, 4, 6].",
+        "estados": {
+          "orig": "error"
+        }
+      },
+      {
+        "texto": "Si dos partes comparten la lista, cada una puede cambiarla sin que la otra lo sepa. Es difícil razonar sobre quién cambió qué.",
+        "activos": [
+          "orig"
+        ],
+        "estados": {
+          "orig": "error"
+        }
+      },
+      {
+        "texto": "Prueba datos inmutables: la función devuelve una lista nueva y conserva la anterior.",
+        "activos": [
+          "f"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "simbolo": "CI/CD",
+  "sinonimos": [
+    "DevOps",
+    "CI/CD",
+    "integración continua",
+    "despliegue continuo",
+    "entrega continua",
+    "continuous integration",
+    "continuous delivery",
+    "continuous deployment",
+    "shift left",
+    "cultura sin culpa",
+    "blameless",
+    "GitHub Actions",
+    "pipeline"
+  ],
+  "resumen": "DevOps es una forma de trabajar en la que quien construye el software también lo despliega y lo mantiene, apoyada en automatización y en una cultura sin culpa. La integración continua incorpora cada cambio a la rama principal de forma automática y comprobada; el despliegue continuo lo lleva además a producción sin pasos manuales. Shift left adelanta la calidad para cazar los errores cuando aún son baratos.",
+  "desarrollo": "DevOps no nació como un puesto, sino como un intento de derribar el muro entre quienes escriben el software y quienes lo operan. Cuando algo se rompe tras una publicación, en equipos separados cada parte intenta probar que la causa está en la otra, y eso genera desconfianza y lentitud. El principio es que quien escribe el código también lo despliega y lo mantiene, y por tanto asume sus consecuencias de principio a fin. Esa responsabilidad tiene un riesgo evidente: señalar a quien se equivocó. La respuesta es la cultura sin culpa, que no elude la responsabilidad sino que cambia la pregunta. En vez de por qué esta persona se saltó una comprobación, se averigua cómo pudo llegar a producción algo sin probar, y se refuerzan las salvaguardas que fallaron: revisiones, pruebas automáticas y controles de calidad.\n\nEse planteamiento explica por qué la automatización es un pilar. Con cientos de pruebas al día, nada puede depender de pasos manuales. También explica un malentendido frecuente: contratar a un especialista o instalar herramientas no equivale a hacer DevOps. Un especialista aislado reproduce el mismo muro, y las herramientas sin cambio de hábitos no mejoran nada.\n\nLas siglas CI/CD agrupan dos prácticas distintas. La integración continua consiste en poder incorporar el trabajo de cada persona a la rama que acabará en producción con garantías. Para ello se necesitan pruebas automáticas y un flujo, por ejemplo con GitHub Actions, que compruebe cada cambio antes de aceptarlo. Integrar no es publicar: significa que hay un camino rápido y fiable para combinar el código de todos. El despliegue continuo es el eslabón siguiente: cada cambio integrado en la rama principal se publica sin intervención humana, con la aspiración de hacerlo muchas veces al día y de que pase casi inadvertido. Es una meta, no un punto de partida, porque exige muchas pruebas y controles previos. La sigla CD también puede significar entrega continua, donde el código siempre queda listo para publicar pero un paso manual decide cuándo. Las prácticas de Extreme Programming llegan a subir a producción varias veces al día: el usuario ve y prueba los cambios casi de inmediato, y cada despliegue es tan pequeño que, si falla, es fácil localizar la causa y revertir.\n\nPara que el despliegue vaya al ritmo del código, también se automatiza la infraestructura, algo que no se puede hacer a mano con la misma rapidez. Y para que la calidad no sea otra fase, se aplica shift left, desplazar a la izquierda la comprobación en la línea que va de la idea a producción. Un equipo de pruebas separado al final crea otro silo y una pregunta incómoda cuando algo falla, la de si fue culpa de quien probó o de quien escribió. Detectar antes un error lo hace más barato, porque se conserva el contexto y aún no se ha propagado. En la práctica significa pruebas automáticas con cada cambio, revisiones entre compañeros y comprobaciones en el flujo de integración; los especialistas en calidad no desaparecen, mejoran esas pruebas y comparten la responsabilidad.",
+  "puntos_clave": [
+    "DevOps busca romper los silos: quien escribe el código responde de desplegarlo y mantenerlo",
+    "Cultura sin culpa: se analiza qué salvaguarda falló, no quién se equivocó",
+    "Integración continua: combinar cambios en la rama principal de forma automática y comprobada",
+    "Despliegue continuo: cada cambio integrado llega a producción sin pasos manuales",
+    "Publicar poco y a menudo es menos arriesgado que publicar mucho de vez en cuando",
+    "Shift left: comprobar la calidad cuanto antes, durante el desarrollo, con pruebas y revisiones tempranas"
+  ],
+  "matices": [
+    "El vídeo usa CD sin precisar que también significa entrega continua, que mantiene un paso manual antes de publicar.",
+    "Que la mayoría de perfiles «DevOps» sean en realidad ingeniería de fiabilidad del sitio es una opinión del autor; los títulos varían mucho según la empresa.",
+    "Que quien escribe el código también lo despliegue se presenta como norma del equipo del autor. La fórmula «you build it, you run it» la popularizó Werner Vogels, de Amazon, en 2006; cómo se reparte en la práctica varía mucho entre empresas.",
+    "La idea de que los errores tempranos salen más baratos es muy aceptada, pero las cifras concretas de esa curva se discuten.",
+    "Entrega continua varias veces al día exige condiciones que el vídeo de XP no detalla, como pruebas automáticas y un despliegue sin fricción; aquí se añaden como contexto."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un flujo con rama de trabajo, comprobaciones automáticas, rama principal y entorno de producción, con una división visible entre integración y despliegue. Debajo, una línea de tiempo de la idea a producción con una curva del coste de arreglar un error que crece hacia la derecha y marcadores de dónde se prueba.",
+    "interaccion": "El usuario hace pasar un cambio por el flujo y rompe una prueba para ver cómo se detiene; activa o desactiva el paso manual y compara entrega frente a despliegue continuo; mueve las pruebas hacia la izquierda y ve cómo baja el coste del error."
+  },
+  "idea": "DevOps derriba el muro entre quien escribe el software y quien lo opera; CI/CD automatiza integrar y publicar, y shift left adelanta la calidad, donde los errores salen baratos.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Derribar el muro",
+        "texto": "Cuando algo se rompe tras publicar, en equipos separados cada parte intenta probar que la causa está en la otra. DevOps **derriba ese muro**: quien escribe el código lo despliega y lo mantiene.",
+        "icono": "puente"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Quien construye, opera",
+      "texto": "Se resume en «you build it, you run it»: quien escribe el código también lo despliega y lo mantiene, y por tanto asume sus consecuencias **de principio a fin**."
+    },
+    {
+      "titulo": "Cultura sin culpa",
+      "texto": "El riesgo es señalar a quien se equivocó. La pregunta cambia: no por qué esta persona se saltó algo, sino **cómo llegó a producción** algo sin probar. Se refuerzan revisiones, pruebas y controles."
+    },
+    {
+      "titulo": "Integración continua",
+      "texto": "Cada cambio se incorpora a la rama que acabará en producción con garantías: pruebas automáticas y un flujo, por ejemplo con GitHub Actions, que comprueba cada cambio antes de aceptarlo."
+    },
+    {
+      "titulo": "Despliegue continuo",
+      "texto": "Cada cambio integrado en la rama principal se publica **sin intervención humana**. Es una meta, no un punto de partida: exige muchas pruebas y controles previos."
+    },
+    {
+      "titulo": "Shift left",
+      "texto": "Se desplaza a la izquierda la comprobación de calidad en la línea que va de la idea a producción: pruebas con cada cambio, revisiones entre compañeros y comprobaciones en el flujo de integración."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Integración, entrega y despliegue continuos",
+    "intro": "La sigla CD puede significar dos cosas. El vídeo no lo precisa, pero la diferencia importa.",
+    "columnas": [
+      "Integración continua",
+      "Entrega continua",
+      "Despliegue continuo"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué hace",
+        "valores": [
+          "Combina el trabajo de cada persona en la rama principal con garantías",
+          "El código siempre queda listo para publicar",
+          "Cada cambio integrado en la rama principal se publica solo"
+        ]
+      },
+      {
+        "criterio": "Paso manual",
+        "valores": [
+          "Integrar no es publicar: es un camino rápido y fiable para combinar el código de todos",
+          "Sí: un paso manual decide cuándo se publica",
+          "Ninguno"
+        ]
+      },
+      {
+        "criterio": "Qué exige",
+        "valores": [
+          "Pruebas automáticas y un flujo que compruebe cada cambio",
+          "Lo anterior y alguien que decida cuándo publicar",
+          "Muchas pruebas y controles previos"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Creer que contratar a un especialista o instalar herramientas es hacer DevOps",
+    "texto": "Un especialista aislado **reproduce el mismo muro**, y las herramientas sin cambio de hábitos no mejoran nada. Pruébalo en la máquina: alterna «A producción» y mira dónde se detiene un cambio que rompe una prueba."
+  },
+  "cuando": {
+    "si": [
+      "Quieres que quien escribe el código **responda de él** hasta producción.",
+      "Integráis muchos cambios al día: nada puede depender de **pasos manuales**.",
+      "Quieres detectar los errores **antes**, cuando aún conservas el contexto y no se han propagado."
+    ],
+    "no": [
+      "El despliegue continuo es una **meta**, no un punto de partida.",
+      "Integrar no es publicar: sin pruebas automáticas, la integración continua no tiene garantías."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "También se automatiza la infraestructura",
+      "texto": "Para que el despliegue vaya al ritmo del código, la infraestructura se automatiza también: no se puede hacer a mano con la misma rapidez."
+    },
+    {
+      "titulo": "Poco y a menudo: Extreme Programming",
+      "texto": "Sus prácticas llegan a subir a producción varias veces al día. El usuario ve y prueba los cambios casi de inmediato, y cada despliegue es tan pequeño que, si falla, es fácil localizar la causa y revertir."
+    },
+    {
+      "titulo": "El equipo de pruebas no desaparece",
+      "texto": "Un equipo de pruebas separado al final crea otro silo y una pregunta incómoda cuando algo falla. Los especialistas en calidad mejoran las pruebas y **comparten la responsabilidad**. Detectar antes un error suele hacerlo más barato."
+    }
+  ],
+  "omitido": []
+}

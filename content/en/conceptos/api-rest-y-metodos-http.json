@@ -1,0 +1,207 @@
+{
+  "id": "api-rest-y-metodos-http",
+  "familia_id": "backend",
+  "orden": 1,
+  "simbolo": "/api",
+  "titulo": "REST APIs and HTTP methods (including QUERY)",
+  "sinonimos": [
+    "API",
+    "REST",
+    "REST API",
+    "API REST",
+    "HTTP",
+    "HTTP methods",
+    "métodos HTTP",
+    "HTTP verbs",
+    "verbos HTTP",
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "QUERY",
+    "RFC 10008",
+    "HATEOAS",
+    "hypermedia",
+    "hipermedia",
+    "discovery endpoint",
+    "endpoint de discovery",
+    "tRPC",
+    "GraphQL",
+    "cursor pagination",
+    "paginación por cursor",
+    "data validation",
+    "validación de datos",
+    "Zod",
+    "CORS"
+  ],
+  "resumen": "An API is the contract that says how to use a system from outside. In REST over HTTP, the URL names a resource and the method says what is done with it; each method carries guarantees of safety, idempotence and cacheability that browsers and intermediaries rely on. QUERY, a new method, allows queries with a body.",
+  "video": {
+    "id": "ZBLYVbG4beg",
+    "titulo": "¡Por fin! El cambio de HTTP que todos necesitamos",
+    "inicio": "02:08",
+    "segundos": 128,
+    "url": "https://www.youtube.com/watch?v=ZBLYVbG4beg&t=128s",
+    "que_cuenta": "Goes over each HTTP method and what it is for, and how they map to resources when designing APIs."
+  },
+  "tambien_en": [
+    {
+      "id": "l3HJsXA-Fa4",
+      "titulo": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos"
+    },
+    {
+      "id": "PYHSDl3Ru54",
+      "titulo": "Construí agentes de IA con mi API en OpenClaw (Aquí está cómo)"
+    },
+    {
+      "id": "QvmjNtrFiuk",
+      "titulo": "Cómo Aprender a Programar Desde Cero | Curso Completo de Introducción a la Programación"
+    }
+  ],
+  "relacionados": [
+    "idempotencia",
+    "autenticacion-y-autorizacion",
+    "cache",
+    "websockets-y-tiempo-real",
+    "escalado-horizontal-y-balanceo"
+  ],
+  "idea": "An API is the contract that says how a system is used from outside: in REST the URL names a resource and the method says what is done with it.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "A restaurant menu",
+        "texto": "It tells you what you can order, how to order it and what will arrive; it doesn't show you the kitchen. What the menu promises is the **contract**: as long as it holds, the kitchen can change without you noticing.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "A contract, not a list of routes",
+      "texto": "It describes what can be asked for, in what shape and what comes back. In the backend it is usually a set of endpoints over **HTTP**; there are alternatives like **WebSockets** or layers like **GraphQL** and **tRPC**."
+    },
+    {
+      "titulo": "A method on a resource",
+      "texto": "In **REST**, each request applies a method to a resource, a URL: **GET** reads, **POST** creates, **PUT** replaces it in full, **PATCH** changes part of it and **DELETE** deletes it. On /users, GET lists the collection, POST adds to it."
+    },
+    {
+      "titulo": "Other, more technical methods",
+      "texto": "**HEAD** returns only headers; **OPTIONS** asks what is allowed and is what the browser sends in **CORS** preflight checks."
+    },
+    {
+      "titulo": "Guarantees others rely on",
+      "texto": "**Safe**: doesn't change state. **Idempotent**: repeating it leaves the same effect as doing it once. **Cacheable**: the response can be reused. Browsers and proxies store responses or retry based on them."
+    },
+    {
+      "titulo": "QUERY fills a gap",
+      "texto": "Standardized in **RFC 10008**: read-only, with GET's guarantees, but with a body that carries the query. It is very recent: many caches, intermediaries and servers don't support it yet."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "GET, POST and QUERY, side by side",
+    "columnas": [
+      "GET",
+      "POST",
+      "QUERY"
+    ],
+    "filas": [
+      {
+        "criterio": "What it does",
+        "valores": [
+          "Reads a resource",
+          "Creates or sends something new",
+          "Read-only query"
+        ]
+      },
+      {
+        "criterio": "Safe",
+        "valores": [
+          "Yes",
+          "Generally, no",
+          "Yes"
+        ]
+      },
+      {
+        "criterio": "Idempotent",
+        "valores": [
+          "Yes",
+          "Generally, no",
+          "Yes"
+        ]
+      },
+      {
+        "criterio": "Cacheable",
+        "valores": [
+          "Yes",
+          "Generally, no",
+          "Yes, with the body as part of the key; few caches support it yet"
+        ]
+      },
+      {
+        "criterio": "Request body",
+        "valores": [
+          "Not defined",
+          "Yes",
+          "Yes: the query travels there"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Picking the wrong verb",
+    "texto": "Exposing an operation that **modifies data** with a cacheable verb can mean the second call **never reaches the server**. And using POST just to send filters gives up caching and retries even though the query is harmless. Try it in the machine: “A search with many filters”."
+  },
+  "cuando": {
+    "si": [
+      "You want a clear contract: the URL identifies the resource and the method expresses the action.",
+      "You want browsers and proxies to **cache or retry** on their own: pick the verb whose guarantee you need.",
+      "There are listings: paginate by page number or by **cursor** and offer filters as parameters."
+    ],
+    "no": [
+      "Filters in the URL run into its practical length limits.",
+      "QUERY still has little support: offer a **POST** alternative. From the browser it requires a CORS preflight.",
+      "Frontend validation is a courtesy: the backend must **always** validate."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Paginating and following conventions",
+      "texto": "Listings are paginated by page number or by cursor —the latter keeps a stable order even when new items arrive—, with filters as parameters and predictable conventions. API design includes the experience of whoever consumes it."
+    },
+    {
+      "titulo": "Hypermedia (HATEOAS) and discovery",
+      "texto": "At the opposite end of the contract, each response includes links to what can be done next and the client discovers routes by navigating. A root discovery endpoint that lists routes, parameters and authentication plays a similar role for AI agents."
+    },
+    {
+      "titulo": "tRPC and backend validation",
+      "texto": "With tRPC the client imports only the server's type and the editor checks names and parameters, as long as both sides share TypeScript. Frontend validation is a courtesy: anyone can copy the request from the network tab; the backend always validates, for example with a declarative schema."
+    }
+  ],
+  "puntos_clave": [
+    "The method expresses the action and the URL identifies the resource",
+    "GET reads, POST creates, PUT replaces, PATCH modifies in part and DELETE removes",
+    "Safe, idempotent and cacheable are guarantees that browsers and caches take advantage of",
+    "QUERY is read-only like GET, but accepts a body; offer a POST alternative while support is incomplete",
+    "An API is a contract: cursor pagination, filters and predictable conventions",
+    "Hypermedia and the discovery endpoint let the client discover the routes",
+    "Frontend validation is a courtesy; backend validation is what protects"
+  ],
+  "matices": [
+    "The description of PUT and POST is simplified: the real difference lies in idempotence and in who decides the URL of the created resource.",
+    "POST's cacheability is debatable: the standard allows it in very specific cases, which are almost never exploited. The roughly 2000-character URL limit is only a guide.",
+    "The video says “100008” and “1008”: the correct identifier is RFC 10008, The HTTP QUERY Method, published as a Proposed Standard in June 2026. Support in frameworks such as .NET 10 may have changed since it was recorded.",
+    "The RFC warns that caching QUERY is more complex than caching GET: the cache key has to include the request body, and normalizing it wrongly returns the wrong responses.",
+    "That fetch can't issue QUERY is a claim from the video: the specification allows arbitrary methods, with caveats. What is missing is support in caches, intermediaries and servers.",
+    "That tRPC will adopt QUERY is the author's conjecture.",
+    "Many APIs called REST don't implement hypermedia.",
+    "tRPC is presented with enthusiasm and without an in-depth comparison with REST or GraphQL, which may suit better if the clients don't use TypeScript."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A table of verbs against a users collection: each row shows the request and how the list changes on the server. Three cards (GET, POST, QUERY) mark body, safe, idempotent and cacheable, and a browser, cache and server row shows which requests stop at the cache.",
+    "interaccion": "The user fires requests with each method, repeats the idempotent ones and sees which ones the cache answers; builds a query with many filters and checks when the URL overflows; follows links in a hypermedia response and tries to bypass the form validation with a manual request."
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "video": {
+    "id": "2B9QTg_-nyc",
+    "titulo": "Construyo mi propio arnés de IA… y te enseño como hacer el tuyo",
+    "url": "https://www.youtube.com/watch?v=2B9QTg_-nyc",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "bucle-del-agente",
+      "titulo": "El bucle del agente: dos bucles anidados",
+      "resumen": "Un arnés de IA es, en el fondo, un programa que repite un ciclo de leer, evaluar, imprimir y volver a empezar. Dentro de la fase de evaluación vive un segundo ciclo que habla con el modelo hasta que este da por cerrada la tarea.",
+      "desarrollo": "Piensa en un videojuego: en cada fotograma se lee la entrada del jugador, se actualiza el estado del mundo y se dibuja el resultado, y luego se repite. Un agente de IA funciona con la misma lógica. El ciclo exterior recoge lo que escribe la persona, decide qué hacer con ello (un comando interno o una consulta al modelo), muestra la respuesta y se queda esperando de nuevo. En la jerga clásica de los intérpretes se le llama REPL.\n\nLo que lo distingue de un simple chat es que la fase de evaluación no es una sola llamada. Si le pides al agente que revise varios ficheros, el modelo responde pidiendo una herramienta, el programa la ejecuta, le devuelve el resultado y el modelo decide si necesita otra o si ya puede contestar. Ese vaivén es el ciclo interior, y solo cuando el modelo indica que no necesita nada más se devuelve el control al ciclo exterior.\n\nPor eso conviene quedarse con la imagen de dos bucles: el grande, que gestiona la conversación con la persona, y el pequeño, que gestiona la conversación entre el programa y el modelo mientras trabaja. Una versión mínima cabe en unas pocas decenas de líneas con un único SDK de un proveedor; todo lo demás (permisos, memoria, interfaz) se enchufa alrededor de este núcleo.",
+      "puntos_clave": [
+        "El ciclo externo lee, evalúa, imprime y repite, igual que el game loop de un juego",
+        "El ciclo interno llama al modelo una y otra vez mientras este pida herramientas",
+        "El modelo señala que ha terminado y entonces se vuelve al ciclo externo",
+        "Un núcleo funcional es muy corto; la complejidad llega con las piezas añadidas",
+        "Las capas del arnés se pueden modificar desde fuera o reescribir desde dentro"
+      ],
+      "cita_video": {
+        "inicio": "02:35",
+        "url": "https://www.youtube.com/watch?v=2B9QTg_-nyc&t=155s",
+        "que_cuenta": "Compara el bucle de un videojuego con el REPL y explica los dos niveles de bucle de un agente."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos anillos concéntricos: el exterior con las cuatro fases del REPL y el interior con las idas y vueltas entre programa y modelo, con una ficha que recorre el camino.",
+        "interaccion": "La persona elige una petición sencilla o una compleja y pulsa avanzar; ve cuántas vueltas da el anillo interior antes de que la ficha salga al exterior."
+      },
+      "relacionados": ["herramientas-del-agente", "subagentes-como-herramienta", "compactacion-de-contexto"],
+      "avisos_rigor": ["Llama arnés a todo el andamiaje alrededor del modelo; es terminología reciente y no hay una frontera acordada entre dónde acaba el arnés y dónde empieza el producto."]
+    },
+    {
+      "id": "herramientas-del-agente",
+      "titulo": "Herramientas: el modelo pide, el arnés ejecuta",
+      "resumen": "El modelo nunca ejecuta nada por sí mismo: solo recibe una lista de herramientas descritas y devuelve peticiones de uso. Es el programa que lo rodea quien las lleva a cabo y devuelve el resultado.",
+      "desarrollo": "Cuando se arranca el agente, junto con el mensaje se envía al proveedor un catálogo: nombre de cada herramienta, qué hace y qué parámetros necesita. Con eso el modelo puede razonar que, para contar los ficheros de una carpeta, le conviene la herramienta de línea de comandos, o que para crear un documento necesita la de escritura. Lo que devuelve no es la acción, sino una petición estructurada, algo así como señalar un martillo sobre la mesa y pedir que alguien lo use.\n\nEl programa recibe esa petición, ejecuta de verdad la acción en la máquina y devuelve el resultado al modelo como un mensaje más. Esa separación es la clave de la seguridad: justo antes de ejecutar es el sitio natural para colocar una puerta de aprobación, de modo que la persona vea qué se quiere hacer y diga sí o no. Si dice no, se informa al modelo de que no se permitió y este puede intentar otra vía.\n\nComo el modelo elige por inferencia a partir del texto, la calidad de la descripción de cada herramienta es decisiva: una descripción vaga hace que no la use cuando debería. Además, no todos los proveedores y SDK soportan herramientas de la misma manera, así que hay que consultar su documentación. Cada herramienta se puede programar de forma independiente con dos partes, la definición que se muestra al modelo y la función que realmente actúa.",
+      "puntos_clave": [
+        "El modelo solo propone el uso de una herramienta; no la ejecuta",
+        "Se le entrega un catálogo con nombre, descripción y parámetros",
+        "La descripción bien escrita determina que el modelo escoja la herramienta correcta",
+        "Antes de ejecutar es el punto ideal para pedir permiso a la persona",
+        "Cada herramienta separa su definición de su ejecución"
+      ],
+      "cita_video": {
+        "inicio": "11:53",
+        "url": "https://www.youtube.com/watch?v=2B9QTg_-nyc&t=713s",
+        "que_cuenta": "Muestra en código cómo se definen las herramientas, se las describe al SDK y el arnés las ejecuta, y añade la salvaguarda de aprobación."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de tres actores, modelo, arnés y máquina, con flechas numeradas: catálogo, petición de uso, ejecución y resultado, con la puerta de aprobación en medio.",
+        "interaccion": "La persona escribe una petición, ve qué herramienta se elige y puede aceptar o rechazar la llamada; el diagrama muestra cómo cambia la siguiente respuesta del modelo."
+      },
+      "relacionados": ["bucle-del-agente", "abstraccion-de-proveedores", "subagentes-como-herramienta"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "abstraccion-de-proveedores",
+      "titulo": "Abstraer el proveedor de modelos con una interfaz",
+      "resumen": "Si el arnés habla con el modelo a través de una interfaz propia, cambiar de Claude a OpenAI, a un modelo local o a uno simulado se reduce a escribir un adaptador nuevo.",
+      "desarrollo": "Cada SDK de IA define sus propios tipos de mensaje, de respuesta y de herramienta. Si esos tipos se esparcen por todo el programa, cambiar de proveedor obliga a reescribirlo casi entero. La solución clásica es el polimorfismo: se define una interfaz de proveedor con operaciones como fijar o leer el modelo y enviar un mensaje con sus herramientas y su contexto, y con tipos genéricos propios que el resto del arnés usa siempre.\n\nCada proveedor concreto vive en un único módulo que traduce hacia fuera, de los tipos genéricos a los del SDK, y hacia dentro, de la respuesta del SDK a los tipos genéricos. Es el único lugar donde se importa la dependencia externa, así que el impacto de un cambio queda acotado. Añadir un modelo local es crear otro adaptador con la misma forma.\n\nUn adaptador simulado que devuelve respuestas aleatorias o fijas también cuesta poco y permite ejecutar los tests sin gastar dinero ni depender de la red. Una elección típica, como el modelo a usar, puede leerse de configuración externa, aunque un arnés didáctico puede dejarla fija en el código para que se vea qué se puede cambiar desde dentro.",
+      "puntos_clave": [
+        "Tipos genéricos propios en vez de los del SDK en todo el código",
+        "Un adaptador por proveedor que traduce en ambos sentidos",
+        "Solo ese módulo importa la dependencia del proveedor",
+        "Un proveedor simulado permite probar sin coste",
+        "La configuración externa permite elegir proveedor sin recompilar"
+      ],
+      "cita_video": {
+        "inicio": "15:31",
+        "url": "https://www.youtube.com/watch?v=2B9QTg_-nyc&t=931s",
+        "que_cuenta": "Explica la interfaz de proveedor y cómo los adaptadores de Anthropic, OpenAI o un simulado traducen sus tipos a los genéricos del arnés."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un enchufe central con la interfaz y varios conectores intercambiables (proveedor en la nube, local, simulado) que traducen formatos distintos al mismo formato común.",
+        "interaccion": "La persona cambia de proveedor con un selector y ve cómo el mismo mensaje se traduce a cada formato mientras el resto del arnés no cambia."
+      },
+      "relacionados": ["bucle-del-agente", "herramientas-del-agente"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "subagentes-como-herramienta",
+      "titulo": "Subagentes: delegar es una herramienta más",
+      "resumen": "Un subagente es otra instancia del bucle interno con su propio proveedor, herramientas e instrucciones, y se lanza desde una herramienta de delegación que el agente principal decide usar.",
+      "desarrollo": "Si el bucle interno se empaqueta en un objeto que reúne proveedor, herramientas, mensajes e instrucciones de sistema, se pueden crear tantos agentes como se quiera, igual que se instancian enemigos en un juego. El primero, que recibe las instrucciones principales, hace de agente raíz. Cada agente puede tener un proveedor distinto y un conjunto de herramientas restringido: uno solo con lectura de ficheros, otro solo con operaciones de git.\n\nPara que el agente raíz delegue no hace falta magia. Se le ofrece una herramienta de delegación cuya descripción explica qué sabe hacer cada subagente disponible, por ejemplo uno de investigación. Cuando el modelo decide usarla, la función de ejecución crea el subagente y lo lanza, lo que abre un bucle interno nuevo, y su respuesta final vuelve como resultado de la herramienta.\n\nQué contexto recibe el subagente es una decisión de diseño. Puede empezar con la memoria vacía y centrarse solo en su encargo, o heredar el historial del agente raíz. Estas decisiones, y otras parecidas, explican por qué dos arneses que parecen similares se comportan de forma distinta y por qué cambiar de uno a otro tiene consecuencias.",
+      "puntos_clave": [
+        "Un agente es una instancia del bucle con proveedor, herramientas e instrucciones propios",
+        "Se puede restringir cada agente a las herramientas que necesita",
+        "La delegación se implementa como una herramienta más",
+        "El contexto inicial del subagente es una decisión de diseño",
+        "El agente raíz es el primero que se crea con las instrucciones principales"
+      ],
+      "cita_video": {
+        "inicio": "29:27",
+        "url": "https://www.youtube.com/watch?v=2B9QTg_-nyc&t=1767s",
+        "que_cuenta": "Enseña la herramienta de delegación que instancia un subagente de investigación con contexto vacío, y las alternativas de diseño."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de agentes: el raíz arriba y los subagentes que nacen al activarse la herramienta de delegación, cada uno con su propio bucle pequeño y su lista de herramientas.",
+        "interaccion": "La persona activa o desactiva si el subagente hereda el historial y ve cómo cambia el contenido del contexto con el que arranca."
+      },
+      "relacionados": ["bucle-del-agente", "herramientas-del-agente", "memoria-del-agente"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "compactacion-de-contexto",
+      "titulo": "Compactación del contexto",
+      "resumen": "Cuando el historial de mensajes crece, se reduce con una estrategia (no hacer nada, quedarse con una ventana reciente o pedir al modelo un resumen) para ahorrar tokens y evitar que la conversación se degrade.",
+      "desarrollo": "En cada llamada se reenvía todo el historial, junto con las instrucciones de sistema, así que los tokens de entrada se acumulan turno tras turno. Con el tiempo el coste sube y, además, una conversación demasiado larga puede empeorar la calidad de las respuestas. La compactación ataca ese problema recortando lo que se reenvía.\n\nSe puede diseñar como una interfaz muy simple: recibe la lista de mensajes y devuelve otra lista, más corta. Hay tres estrategias típicas. La nula deja todo como está. La ventana deslizante conserva solo un trozo reciente y descarta lo antiguo, lo cual es barato pero pierde información. La de resumen pide al propio modelo que condense la conversación en un texto breve y sustituye con él el historial.\n\nEl resumen es el más interesante, pero no es gratis: la compactación misma es una llamada al proveedor y consume tokens. Un buen modo de entender estos efectos es inspeccionar el contenido exacto de cada petición, el antes y el después, y observar cuánto pesan las instrucciones de sistema que se reenvían cada vez, razón por la que conviene mantenerlas cortas.",
+      "puntos_clave": [
+        "El historial completo se reenvía en cada llamada y los tokens se acumulan",
+        "Una estrategia de compactación transforma una lista de mensajes en otra más corta",
+        "La ventana deslizante es barata pero olvida lo antiguo",
+        "El resumen con el modelo conserva el sentido pero cuesta una llamada",
+        "Las instrucciones de sistema largas encarecen cada turno"
+      ],
+      "cita_video": {
+        "inicio": "34:42",
+        "url": "https://www.youtube.com/watch?v=2B9QTg_-nyc&t=2082s",
+        "que_cuenta": "Presenta las estrategias de compactación intercambiables y después usa el modo de depuración para comparar el contexto antes y después de resumir."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una pila de mensajes que crece con una barra de tokens, y tres botones de estrategia que transforman la pila de maneras distintas.",
+        "interaccion": "La persona añade mensajes y aplica cada estrategia; ve cuántos tokens quedan y qué información se ha perdido en cada caso."
+      },
+      "relacionados": ["bucle-del-agente", "memoria-del-agente"],
+      "avisos_rigor": ["El efecto de una conversación larga sobre la calidad de las respuestas se presenta como regla general, pero depende del modelo y de la tarea."]
+    },
+    {
+      "id": "memoria-del-agente",
+      "titulo": "Memoria persistente mediante herramientas de recordar y guardar",
+      "resumen": "Para que un agente recuerde entre sesiones se le dan dos herramientas, una para guardar y otra para buscar recuerdos, y es el propio modelo quien decide cuándo usarlas.",
+      "desarrollo": "Mientras el historial vive solo en una variable del proceso, cerrar la sesión lo borra todo y el agente empieza de cero. La solución sigue el mismo patrón que la delegación: en lugar de integrar la memoria en el bucle, se ofrecen dos herramientas, remember para guardar algo y recall para consultarlo. Según cómo se describan, el modelo valora si merece la pena guardar un dato o buscar uno antiguo.\n\nLo que ocurre dentro de cada herramienta es decisión del que construye el arnés. Puede escribir ficheros JSON en una carpeta, con un índice que apunte a las sesiones y etiquetas para poder buscarlas, o usar una base de datos local o remota. También se decide cómo se busca: por palabra clave, por etiqueta u otro criterio.\n\nPara poder cambiar el almacenamiento sin tocar lo demás, se define una interfaz de almacén con tres operaciones: guardar, recuperar y preparar un preámbulo que se añade al inicio de una sesión. Si se le pregunta al agente por lo que hicieron el día anterior, usará la herramienta de recuperar y, si no hay nada, lo dirá.",
+      "puntos_clave": [
+        "Sin persistencia, cada sesión empieza sin recuerdos",
+        "Guardar y recordar se exponen como herramientas, no como parte del bucle",
+        "El modelo decide cuándo usar la memoria según la descripción",
+        "El almacenamiento puede ser ficheros, una base local o un servicio remoto",
+        "Una interfaz de almacén permite cambiar de backend"
+      ],
+      "cita_video": {
+        "inicio": "36:48",
+        "url": "https://www.youtube.com/watch?v=2B9QTg_-nyc&t=2208s",
+        "que_cuenta": "Implementa la memoria como dos herramientas sobre un almacén de ficheros JSON indexados y lo demuestra consultando lo hecho el día anterior."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un cajón de fichas con etiquetas: al guardar entra una ficha con sus etiquetas y al recordar se filtra el cajón y se traen las fichas que coinciden.",
+        "interaccion": "La persona escribe un recuerdo con etiquetas y luego hace una búsqueda; ve qué fichas se recuperan y cuáles no."
+      },
+      "relacionados": ["herramientas-del-agente", "compactacion-de-contexto", "subagentes-como-herramienta"],
+      "avisos_rigor": []
+    }
+  ]
+}

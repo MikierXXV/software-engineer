@@ -1,0 +1,187 @@
+{
+  "id": "patrones-agenticos",
+  "familia_id": "ia-agentes",
+  "orden": 9,
+  "simbolo": "Ptn",
+  "titulo": "Patrones agénticos: pipeline, router, orquestador, evaluador",
+  "sinonimos": [
+    "patrones agénticos",
+    "agentic patterns",
+    "pipeline",
+    "prompt chaining",
+    "router",
+    "enrutador",
+    "orquestador",
+    "planificador y ejecutores",
+    "evaluador optimizador",
+    "multiagente",
+    "subagentes",
+    "handoff",
+    "traspaso",
+    "loop engineering",
+    "graph engineering"
+  ],
+  "resumen": "Cuatro formas básicas de combinar agentes: pipeline (etapas fijas), router (elegir destino), planificador con ejecutores (reparto en paralelo) y evaluador con optimizador (criticar y corregir). Se completan con un líder que coordina subagentes y traspasos por ficheros; loop y graph engineering son etiquetas recientes sobre ideas previas.",
+  "idea": "Un patrón agéntico no es tecnología nueva: es un flujo que define quién llama a quién. Hay cuatro básicos: pipeline, router, planificador y evaluador.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "El teléfono descompuesto",
+        "texto": "Si el mensaje pasa de boca en boca, se deforma. Por eso cada agente deja su resultado en **ficheros** y el siguiente los lee: el traspaso, o *handoff*.",
+        "icono": "sobre"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Pipeline: etapas en fila",
+      "texto": "Divide la tarea en etapas lineales: un esquema, luego el texto, luego el título. La salida de cada una alimenta a la siguiente; es una secuencia fija, sin decisiones."
+    },
+    {
+      "titulo": "Router: elegir destino",
+      "texto": "Un enrutador analiza la petición y la manda a un agente especializado, o a una persona. Añade una bifurcación."
+    },
+    {
+      "titulo": "Planificador con ejecutores",
+      "texto": "Un agente cerebro, también llamado orquestador, define los pasos sin ejecutarlos; otros, más simples o baratos, los hacen, a menudo en paralelo. Otro integra los resultados."
+    },
+    {
+      "titulo": "Evaluador con optimizador",
+      "texto": "Uno produce; otro, aislado de cómo se hizo, critica contra una rúbrica; el primero corrige solo lo señalado hasta aprobar o agotar un máximo de rondas."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Los cuatro patrones, de un vistazo",
+    "columnas": [
+      "Cómo funciona",
+      "Pieza clave"
+    ],
+    "filas": [
+      {
+        "criterio": "Pipeline",
+        "valores": [
+          "Etapas lineales fijas; la salida de una es la entrada de la siguiente",
+          "Cada etapa con su rol y a veces su propio modelo"
+        ]
+      },
+      {
+        "criterio": "Router",
+        "valores": [
+          "Una bifurcación: cada petición va al agente especializado que toca, o a una persona",
+          "Otro modelo que clasifica con un nivel de confianza, o embeddings; y una ruta de reserva si ninguna opción supera un umbral"
+        ]
+      },
+      {
+        "criterio": "Planificador y ejecutores",
+        "valores": [
+          "Un cerebro define los pasos, otros los hacen en paralelo y otro integra",
+          "Abrir ramas y recogerlas se dibuja como un rombo"
+        ]
+      },
+      {
+        "criterio": "Evaluador y optimizador",
+        "valores": [
+          "Uno produce, otro critica contra una rúbrica y el primero corrige lo señalado",
+          "Un máximo de rondas; cambiar la rúbrica cambia el resultado sin tocar código"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Un bucle sin tope",
+    "texto": "Sin un máximo de rondas, el bucle del evaluador **podría no terminar**. Y el crítico también puede aprobar texto malo o pedir cambios innecesarios: que los agentes adversarios mejoren los resultados no está medido."
+  },
+  "cuando": {
+    "si": [
+      "La tarea se divide en etapas lineales y fijas: **pipeline**.",
+      "Hay que decidir entre especialistas, o una persona: **router**, con ruta de reserva.",
+      "Quieres repartir en paralelo e integrar al final: **planificador y ejecutores**.",
+      "Necesitas criticar y corregir contra una rúbrica: **evaluador y optimizador**."
+    ],
+    "no": [
+      "El valor de confianza que devuelve un modelo **no está calibrado**: un «99 %» no es una probabilidad real.",
+      "Todo esto cuesta tokens: limita iteraciones y presupuesto, y empieza con flujos pequeños."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Un líder y sus subagentes",
+      "texto": "Con muchos agentes aparece el líder: reparte entre subagentes —explorador, implementador, revisor— y los coordina leyendo el estado de cada tarea. Un subagente es otra instancia del bucle, con su proveedor, herramientas e instrucciones, que el agente raíz lanza con una herramienta de delegación. Qué contexto recibe es decisión de diseño, y suele convenir uno limpio."
+    },
+    {
+      "titulo": "Traspasos y roles contrapuestos",
+      "texto": "En los traspasos por ficheros se colocan las validaciones y la aprobación humana. Con roles contrapuestos —el que programa guiado por pruebas y el que reestructura sin romperlas— la calidad puede mejorar a costa de tokens."
+    },
+    {
+      "titulo": "Loop y graph engineering",
+      "texto": "Nombres recientes, sin definición estable. Loop engineering: un ciclo que la IA recorre sola, con un disparador (un error detectado), pasos, verificación con tests y un cierre como una pull request. Graph engineering: los agentes como nodos de un grafo y las aristas como el contexto que pasan. Ambos reempaquetan ideas que ya existían."
+    }
+  ],
+  "puntos_clave": [
+    "Pipeline: etapas lineales fijas, la salida de una es la entrada de la siguiente",
+    "Router: un punto de decisión envía cada petición a un agente especializado, con ruta de reserva",
+    "Planificador y ejecutores: un cerebro define los pasos y otros los realizan en paralelo",
+    "Evaluador y optimizador: crítico con rúbrica y corrector en bucle, con límite de rondas",
+    "Un líder coordina subagentes con contexto limpio y traspasos por ficheros",
+    "Loop y graph engineering son etiquetas nuevas sobre ideas existentes; limita iteraciones y gasto"
+  ],
+  "matices": [
+    "Los patrones son una síntesis sin citar qué fuente define cada nombre, y las denominaciones varían entre autores. La clasificación se parece a la que publicó Anthropic en «Building effective agents» (2024): encadenar, enrutar, paralelizar, orquestador con trabajadores y evaluador con optimizador.",
+    "Loop engineering y graph engineering son términos muy recientes, sin definición estable; la frontera con el arnés es la interpretación del autor.",
+    "El vídeo comenta precios de tokens y suscripciones y describe el sistema multiagente de investigación de Anthropic. Aquí no se recogen: los precios cambian rápido, y lo segundo conviene leerlo en la publicación original."
+  ],
+  "video": {
+    "id": "RBzGXBYa0Lg",
+    "titulo": "4 Patrones Agénticos que deberías conocer",
+    "inicio": "01:02",
+    "segundos": 62,
+    "url": "https://www.youtube.com/watch?v=RBzGXBYa0Lg&t=62s",
+    "que_cuenta": "Presenta el patrón con el desarrollo guiado por especificaciones y con el ejemplo de escribir un post en tres pasos, con un script que lo ejecuta."
+  },
+  "tambien_en": [
+    {
+      "id": "q9Vaoz0hd0U",
+      "titulo": "¿Qué es esto del Harness Engineering?"
+    },
+    {
+      "id": "18FeGXyB-sI",
+      "titulo": "¿Qué es esto del Loop Engineering?"
+    },
+    {
+      "id": "2myd3cgqe2k",
+      "titulo": "¿Qué es esto del Graph Engineering?"
+    },
+    {
+      "id": "2B9QTg_-nyc",
+      "titulo": "Construyo mi propio arnés de IA… y te enseño como hacer el tuyo"
+    },
+    {
+      "id": "ElGlTv2A_bM",
+      "titulo": "Esto es lo que Aprendí Adaptando Claude Code para SDD"
+    },
+    {
+      "id": "PoXC6XcVa1M",
+      "titulo": "Implemento el sistema de Agentes de Uncle Bob, te lo muestro"
+    },
+    {
+      "id": "pBANOHIhmFI",
+      "titulo": "\"No revises más el código\""
+    }
+  ],
+  "relacionados": [
+    "agentes-y-herramientas",
+    "harness-engineering",
+    "humano-en-el-bucle",
+    "maquinas-de-estado",
+    "ventana-de-contexto",
+    "spec-driven-development"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un lienzo con los cuatro patrones como pequeños diagramas conmutables: tres cajas en fila (pipeline), un mensaje que entra en un nodo central y sale a tres especialistas (router), un planificador que se abre en trabajadores y se cierra en una síntesis (rombo) y un ciclo escritor–crítico con la rúbrica tachándose. Un grafo general ilumina los nodos en ejecución.",
+    "interaccion": "El usuario elige un patrón, lanza una petición de ejemplo, ve el recorrido nodo a nodo y mueve el límite de rondas o la confianza mínima del router para ver cuándo se detiene o pasa a una persona; un contador muestra el coste en llamadas."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$comment": "Rutas de aprendizaje: reutilizan las páginas de concepto, no las duplican. Orden de estudio, no orden de la Tabla.",
+  "rutas": [
+    {
+      "id": "cimientos",
+      "nombre": "Programar desde los cimientos",
+      "descripcion": "Del coste de un algoritmo a las estructuras que lo hacen rápido y los paradigmas que organizan el código.",
+      "conceptos": ["notacion-asintotica", "arrays-y-listas-enlazadas", "pilas-y-colas", "tabla-hash", "recursividad", "grafos-bfs-y-dfs", "paradigmas-de-programacion"]
+    },
+    {
+      "id": "patrones",
+      "nombre": "Patrones en una tarde",
+      "descripcion": "Los patrones de diseño más usados, con los principios que los justifican y la refactorización que los aplica.",
+      "conceptos": ["principios-solid", "patrones-de-diseno", "singleton", "factory-y-abstract-factory", "observer", "strategy", "decorator", "refactorizacion-y-code-smells"]
+    },
+    {
+      "id": "entrevista-sistemas",
+      "nombre": "Diseño de sistemas para la entrevista",
+      "descripcion": "Las piezas que aparecen en cualquier diseño de sistemas: escalar, cachear, repartir datos y sobrevivir a los fallos.",
+      "conceptos": ["diseno-de-sistemas", "escalado-horizontal-y-balanceo", "cache", "cdn", "colas-y-eventos", "teorema-cap", "replicacion-y-sharding", "circuit-breaker-y-fallos-en-cascada"]
+    },
+    {
+      "id": "ia-aplicada",
+      "nombre": "IA aplicada: de embeddings a agentes",
+      "descripcion": "Cómo funciona un modelo de lenguaje y cómo se construye un sistema fiable a su alrededor.",
+      "conceptos": ["llm-y-tokens", "embeddings", "rag", "ventana-de-contexto", "agentes-y-herramientas", "patrones-agenticos", "prompt-injection"]
+    },
+    {
+      "id": "codigo-a-produccion",
+      "nombre": "Del código a producción",
+      "descripcion": "El camino de un cambio desde el repositorio hasta un entorno real, con las pruebas y la vigilancia que lo acompañan.",
+      "conceptos": ["git-ramas-y-merge", "piramide-de-testing", "devops-y-ci-cd", "contenedores-docker", "infraestructura-como-codigo", "feature-flags", "observabilidad-y-slo"]
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "A model in the center surrounded by three pieces of the harness —context, tools and memory— and, on the right, a table of verification barriers: structure, tests, browser and reviewer. With barriers, a task declared done goes back to the model when the tests fail and only counts as finished once all pass; then the model is swapped without moving anything else. Without barriers, the fault slips through.",
+    "resolucion": "The harness —context, tools, memory and verification— makes the work reliable and lets the model be swapped; mechanical checks are worth more than asking the model to behave.",
+    "controles": [
+      {
+        "id": "verif",
+        "etiqueta": "Verification",
+        "opciones": [
+          {
+            "id": "con",
+            "etiqueta": "With barriers"
+          },
+          {
+            "id": "sin",
+            "etiqueta": "Without barriers",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "The model is just one piece. The harness is everything around it: context, tools, memory and verification.",
+                  "activos": [
+                    "contexto",
+                    "herr",
+                    "memoria",
+                    "modelo"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "contexto",
+                      "a": "modelo"
+                    },
+                    {
+                      "de": "herr",
+                      "a": "modelo"
+                    },
+                    {
+                      "de": "memoria",
+                      "a": "modelo"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The model gets a few simple, well-described tools instead of an enormous catalog that confuses it.",
+                  "activos": [
+                    "herr"
+                  ],
+                  "sub": {
+                    "herr": "few and simple"
+                  }
+                },
+                {
+                  "texto": "The model declares the task finished and nobody checks it: its word is taken on trust.",
+                  "mensajes": [
+                    {
+                      "de": "modelo",
+                      "a": "barreras",
+                      "etiqueta": "done?"
+                    }
+                  ],
+                  "estados": {
+                    "barreras": "atenuado"
+                  }
+                },
+                {
+                  "texto": "With no barriers, broken tests slip through as though all were well. The fault reaches whoever uses the result.",
+                  "celdas": {
+                    "barreras": {
+                      "0,1": "unchecked",
+                      "1,1": "unchecked",
+                      "2,1": "unchecked",
+                      "3,1": "unchecked"
+                    }
+                  },
+                  "estados": {
+                    "barreras": "error",
+                    "modelo": "error"
+                  }
+                },
+                {
+                  "texto": "Telling the model in its instructions to “check everything” is not a barrier: it may not comply. A mechanical check is.",
+                  "activos": [
+                    "barreras"
+                  ],
+                  "estados": {
+                    "barreras": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "contexto",
+        "x": 12,
+        "y": 16,
+        "etiqueta": "Context",
+        "movil": [
+          24,
+          6
+        ]
+      },
+      {
+        "id": "herr",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Tools",
+        "movil": [
+          76,
+          6
+        ]
+      },
+      {
+        "id": "memoria",
+        "x": 12,
+        "y": 84,
+        "etiqueta": "Memory",
+        "tipo": "cilindro",
+        "movil": [
+          50,
+          22
+        ]
+      },
+      {
+        "id": "modelo",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "Model",
+        "sub": "model A",
+        "rol": "acento",
+        "movil": [
+          50,
+          40
+        ]
+      },
+      {
+        "id": "barreras",
+        "x": 82,
+        "y": 50,
+        "etiqueta": "Verification",
+        "tipo": "tabla",
+        "columnas": [
+          "Barrier",
+          "State"
+        ],
+        "filas": [
+          [
+            "Structure",
+            "—"
+          ],
+          [
+            "Tests",
+            "—"
+          ],
+          [
+            "Browser",
+            "—"
+          ],
+          [
+            "Reviewer",
+            "—"
+          ]
+        ],
+        "movil": [
+          50,
+          82
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "contexto",
+        "a": "modelo"
+      },
+      {
+        "de": "herr",
+        "a": "modelo",
+        "tipo": "doble"
+      },
+      {
+        "de": "memoria",
+        "a": "modelo",
+        "tipo": "doble"
+      },
+      {
+        "de": "modelo",
+        "a": "barreras",
+        "tipo": "doble"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The model is just one piece. The harness is everything around it: context, tools, memory and verification.",
+        "activos": [
+          "contexto",
+          "herr",
+          "memoria",
+          "modelo"
+        ],
+        "mensajes": [
+          {
+            "de": "contexto",
+            "a": "modelo"
+          },
+          {
+            "de": "herr",
+            "a": "modelo"
+          },
+          {
+            "de": "memoria",
+            "a": "modelo"
+          }
+        ]
+      },
+      {
+        "texto": "The model gets a few simple, well-described tools instead of an enormous catalog that confuses it.",
+        "activos": [
+          "herr"
+        ],
+        "sub": {
+          "herr": "few and simple"
+        }
+      },
+      {
+        "texto": "The model declares the task finished. What matters is that verification does not rely on its saying so.",
+        "mensajes": [
+          {
+            "de": "modelo",
+            "a": "barreras",
+            "etiqueta": "done?"
+          }
+        ]
+      },
+      {
+        "texto": "First mechanical barrier: the project structure. It checks itself and passes.",
+        "celdas": {
+          "barreras": {
+            "0,1": "ok"
+          }
+        }
+      },
+      {
+        "texto": "Second barrier: the tests fail. That is a fact, not an opinion: the task goes back to the model with the error.",
+        "celdas": {
+          "barreras": {
+            "1,1": "fails"
+          }
+        },
+        "estados": {
+          "barreras": "error"
+        },
+        "mensajes": [
+          {
+            "de": "barreras",
+            "a": "modelo",
+            "etiqueta": "tests broken"
+          }
+        ]
+      },
+      {
+        "texto": "Once fixed, the tests, the browser check and the reviewer all pass. Only now does the task count as done.",
+        "celdas": {
+          "barreras": {
+            "1,1": "ok",
+            "2,1": "ok",
+            "3,1": "ok"
+          }
+        },
+        "estados": {
+          "barreras": "ok"
+        }
+      },
+      {
+        "texto": "The model is swapped: context, tools, memory and barriers do not move. That is why the model is replaceable.",
+        "activos": [
+          "modelo"
+        ],
+        "sub": {
+          "modelo": "model B"
+        }
+      }
+    ]
+  }
+}

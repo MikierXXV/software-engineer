@@ -1,0 +1,243 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A stack from bottom to top: the host, a hypervisor or container engine, and the applications. With virtual machines, each application carries a complete operating system beneath it and memory runs out quickly. With containers, applications share the host’s kernel, weigh little and start in seconds, but isolation is weaker.",
+    "resolucion": "A container packages the application with its dependencies and shares the host’s kernel; a virtual machine carries a whole system, so it weighs more but isolates better.",
+    "controles": [
+      {
+        "id": "modelo",
+        "etiqueta": "Model",
+        "opciones": [
+          {
+            "id": "vm",
+            "etiqueta": "Virtual machines"
+          },
+          {
+            "id": "contenedor",
+            "etiqueta": "Containers",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "so1",
+                  "x": 30,
+                  "y": 40,
+                  "etiqueta": "",
+                  "quitar": true
+                },
+                {
+                  "id": "so2",
+                  "x": 70,
+                  "y": 40,
+                  "etiqueta": "",
+                  "quitar": true
+                },
+                {
+                  "id": "motor",
+                  "x": 50,
+                  "y": 64,
+                  "etiqueta": "Container engine"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "app1",
+                  "a": "so1",
+                  "quitar": true
+                },
+                {
+                  "de": "app2",
+                  "a": "so2",
+                  "quitar": true
+                },
+                {
+                  "de": "so1",
+                  "a": "motor",
+                  "quitar": true
+                },
+                {
+                  "de": "so2",
+                  "a": "motor",
+                  "quitar": true
+                },
+                {
+                  "de": "app1",
+                  "a": "motor"
+                },
+                {
+                  "de": "app2",
+                  "a": "motor",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A container comes from an image, an immutable template downloaded from a registry, and runs on the container engine.",
+                  "activos": [
+                    "app1",
+                    "motor"
+                  ],
+                  "sub": {
+                    "host": "memory: 10 %"
+                  }
+                },
+                {
+                  "texto": "A second application shares the host’s kernel: it brings no system of its own, only its dependencies.",
+                  "muestra": [
+                    "app2",
+                    "app2>motor"
+                  ],
+                  "activos": [
+                    "app2",
+                    "motor"
+                  ],
+                  "sub": {
+                    "host": "memory: 20 %"
+                  }
+                },
+                {
+                  "texto": "Many more fit and they start in seconds. In return, isolation is weaker, because they all share the same kernel.",
+                  "estados": {
+                    "host": "ok"
+                  },
+                  "sub": {
+                    "host": "memory: 30 %"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "app1",
+        "x": 30,
+        "y": 14,
+        "etiqueta": "Application 1",
+        "movil": [
+          25,
+          8
+        ]
+      },
+      {
+        "id": "app2",
+        "x": 70,
+        "y": 14,
+        "etiqueta": "Application 2",
+        "oculto": true,
+        "movil": [
+          75,
+          8
+        ]
+      },
+      {
+        "id": "so1",
+        "x": 30,
+        "y": 40,
+        "etiqueta": "Guest OS 1",
+        "sub": "full system",
+        "movil": [
+          25,
+          30
+        ]
+      },
+      {
+        "id": "so2",
+        "x": 70,
+        "y": 40,
+        "etiqueta": "Guest OS 2",
+        "sub": "full system",
+        "oculto": true,
+        "movil": [
+          75,
+          30
+        ]
+      },
+      {
+        "id": "motor",
+        "x": 50,
+        "y": 64,
+        "etiqueta": "Hypervisor",
+        "rol": "acento",
+        "movil": [
+          50,
+          56
+        ]
+      },
+      {
+        "id": "host",
+        "x": 50,
+        "y": 88,
+        "etiqueta": "Host",
+        "tipo": "cilindro",
+        "sub": "memory: 0 %",
+        "movil": [
+          50,
+          82
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "app1",
+        "a": "so1"
+      },
+      {
+        "de": "app2",
+        "a": "so2",
+        "oculto": true
+      },
+      {
+        "de": "so1",
+        "a": "motor"
+      },
+      {
+        "de": "so2",
+        "a": "motor",
+        "oculto": true
+      },
+      {
+        "de": "motor",
+        "a": "host"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "With virtual machines, each application brings a whole operating system with it, and all of them rest on a hypervisor.",
+        "activos": [
+          "app1",
+          "so1"
+        ],
+        "sub": {
+          "host": "memory: 35 %"
+        }
+      },
+      {
+        "texto": "A second application brings its own entire system: another copy of the kernel, the libraries, everything.",
+        "muestra": [
+          "app2",
+          "so2",
+          "app2>so2"
+        ],
+        "activos": [
+          "app2",
+          "so2"
+        ],
+        "sub": {
+          "host": "memory: 70 %"
+        }
+      },
+      {
+        "texto": "With one more, the memory runs out: nearly all the cost is repeated operating systems, not applications.",
+        "estados": {
+          "host": "error"
+        },
+        "sub": {
+          "host": "memory: 100 %"
+        }
+      }
+    ]
+  }
+}

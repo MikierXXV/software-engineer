@@ -1,0 +1,223 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "simulador",
+  "parametros": {
+    "alternativa": "A single date marked as fragile and a table with three tasks —interface, importing data and tests— with their optimistic, pessimistic and expected cases in weeks. The sum gives an expected 10 weeks and a range of 5 to 17, dominated by the data-import task. If that uncertainty is resolved, the total drops to 7 weeks with a range of 4 to 10.",
+    "resolucion": "An honest estimate is a range, not a date; and the cheapest way to narrow it is to resolve the uncertainty of the heaviest task.",
+    "controles": [
+      {
+        "id": "incertidumbre",
+        "etiqueta": "The uncertain task",
+        "opciones": [
+          {
+            "id": "sin",
+            "etiqueta": "Left as it is"
+          },
+          {
+            "id": "resuelta",
+            "etiqueta": "Is resolved",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "A single date, “we’ll finish in 10 weeks”, is a fragile point: one surprise is enough to miss it.",
+                  "activos": [
+                    "fecha"
+                  ],
+                  "estados": {
+                    "fecha": "error"
+                  }
+                },
+                {
+                  "texto": "For each task an optimistic and a pessimistic case are worked out, in weeks. The less is known, the further apart.",
+                  "celdas": {
+                    "tabla": {
+                      "0,1": "2",
+                      "0,2": "4",
+                      "1,1": "2",
+                      "1,2": "10",
+                      "2,1": "1",
+                      "2,2": "3"
+                    }
+                  }
+                },
+                {
+                  "texto": "The expected value is pulled toward the pessimistic one, because delays weigh more than gains.",
+                  "celdas": {
+                    "tabla": {
+                      "0,3": "3",
+                      "1,3": "5",
+                      "2,3": "2"
+                    }
+                  },
+                  "resalta": {
+                    "tabla": [
+                      1
+                    ]
+                  }
+                },
+                {
+                  "texto": "They are added up: the expected total is 10 weeks, but the real range runs from 5 to 17. “Import data” is the most uncertain task.",
+                  "activos": [
+                    "total"
+                  ],
+                  "sub": {
+                    "total": "expected 10 · range 5–17"
+                  }
+                },
+                {
+                  "texto": "It is confirmed that the data already exists in the expected format: that task’s uncertainty disappears.",
+                  "celdas": {
+                    "tabla": {
+                      "1,1": "1",
+                      "1,2": "3",
+                      "1,3": "2"
+                    }
+                  },
+                  "resalta": {
+                    "tabla": [
+                      1
+                    ]
+                  }
+                },
+                {
+                  "texto": "The total drops to 7 expected weeks, with a range of 4 to 10. Resolving the biggest uncertainty is worth more than polishing the rest.",
+                  "activos": [
+                    "total"
+                  ],
+                  "estados": {
+                    "total": "ok"
+                  },
+                  "sub": {
+                    "total": "expected 7 · range 4–10"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "fecha",
+        "x": 50,
+        "y": 10,
+        "etiqueta": "Single date: week 10",
+        "tipo": "ficha",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "tabla",
+        "x": 50,
+        "y": 46,
+        "etiqueta": "Weeks",
+        "tipo": "tabla",
+        "columnas": [
+          "Task",
+          "Opt.",
+          "Pess.",
+          "Exp."
+        ],
+        "movil": [
+          50,
+          40
+        ],
+        "filas": [
+          [
+            "Interface",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Import data",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Tests",
+            "—",
+            "—",
+            "—"
+          ]
+        ]
+      },
+      {
+        "id": "total",
+        "x": 50,
+        "y": 88,
+        "etiqueta": "Total",
+        "sub": "not added up",
+        "rol": "acento",
+        "movil": [
+          50,
+          84
+        ]
+      }
+    ],
+    "enlaces": [],
+    "pasos": [
+      {
+        "texto": "A single date, “we’ll finish in 10 weeks”, is a fragile point: one surprise is enough to miss it.",
+        "activos": [
+          "fecha"
+        ],
+        "estados": {
+          "fecha": "error"
+        }
+      },
+      {
+        "texto": "For each task an optimistic and a pessimistic case are worked out, in weeks. The less is known, the further apart.",
+        "celdas": {
+          "tabla": {
+            "0,1": "2",
+            "0,2": "4",
+            "1,1": "2",
+            "1,2": "10",
+            "2,1": "1",
+            "2,2": "3"
+          }
+        }
+      },
+      {
+        "texto": "The expected value is pulled toward the pessimistic one, because delays weigh more than gains.",
+        "celdas": {
+          "tabla": {
+            "0,3": "3",
+            "1,3": "5",
+            "2,3": "2"
+          }
+        },
+        "resalta": {
+          "tabla": [
+            1
+          ]
+        }
+      },
+      {
+        "texto": "They are added up: the expected total is 10 weeks, but the real range runs from 5 to 17. That is what must be communicated.",
+        "activos": [
+          "total"
+        ],
+        "sub": {
+          "total": "expected 10 · range 5–17"
+        }
+      },
+      {
+        "texto": "“Import data” dominates the risk: it is the task with the widest range, and that is where to look first.",
+        "resalta": {
+          "tabla": [
+            1
+          ]
+        },
+        "estados": {
+          "tabla": "error"
+        }
+      }
+    ]
+  }
+}

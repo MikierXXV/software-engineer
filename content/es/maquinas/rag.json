@@ -1,0 +1,200 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Una pregunta, un almacén de documentos troceados, un prompt y un modelo. La pregunta busca los trozos más parecidos, que se pegan en el prompt antes de llegar al modelo. Con pocos trozos recuperados puede faltar el dato; con muchos entra ruido que despista.",
+    "resolucion": "RAG no entrena al modelo: le pone delante, en cada pregunta, los trozos de tus documentos que más se parecen. La calidad depende de recuperar los trozos justos.",
+    "controles": [
+      {
+        "id": "k",
+        "etiqueta": "Trozos recuperados",
+        "opciones": [
+          {
+            "id": "uno",
+            "etiqueta": "Uno (k = 1)"
+          },
+          {
+            "id": "cinco",
+            "etiqueta": "Cinco (k = 5)",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Los documentos se trocean y cada trozo se convierte en un vector que se guarda en el almacén.",
+                  "activos": [
+                    "indice"
+                  ],
+                  "sub": {
+                    "indice": "200 trozos"
+                  }
+                },
+                {
+                  "texto": "Llega la pregunta: «¿Cuántos días de vacaciones tengo?». También se convierte en vector.",
+                  "mensajes": [
+                    {
+                      "de": "pregunta",
+                      "a": "indice",
+                      "etiqueta": "busca"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Se recuperan los cinco trozos más parecidos. Uno tiene el dato; los otros cuatro hablan de bajas y festivos.",
+                  "mensajes": [
+                    {
+                      "de": "indice",
+                      "a": "prompt",
+                      "etiqueta": "5 trozos"
+                    }
+                  ],
+                  "sub": {
+                    "prompt": "pregunta + 5 trozos"
+                  }
+                },
+                {
+                  "texto": "El modelo recibe el dato rodeado de ruido: puede acertar, pero cada trozo extra cuesta tokens y puede despistar.",
+                  "mensajes": [
+                    {
+                      "de": "prompt",
+                      "a": "modelo"
+                    }
+                  ],
+                  "estados": {
+                    "prompt": "atenuado"
+                  },
+                  "sub": {
+                    "modelo": "responde, con ruido"
+                  }
+                },
+                {
+                  "texto": "Más trozos suben la posibilidad de incluir el dato (recall) y bajan la proporción de trozos útiles (precisión).",
+                  "activos": [
+                    "prompt"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "pregunta",
+        "tipo": "ficha",
+        "x": 8,
+        "y": 50,
+        "etiqueta": "Pregunta",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "indice",
+        "tipo": "cilindro",
+        "x": 36,
+        "y": 50,
+        "etiqueta": "Almacén de trozos",
+        "sub": "sin cargar",
+        "movil": [
+          50,
+          28
+        ]
+      },
+      {
+        "id": "prompt",
+        "x": 66,
+        "y": 50,
+        "etiqueta": "Prompt",
+        "sub": "solo la pregunta",
+        "movil": [
+          50,
+          52
+        ]
+      },
+      {
+        "id": "modelo",
+        "x": 92,
+        "y": 50,
+        "etiqueta": "Modelo",
+        "rol": "acento",
+        "movil": [
+          50,
+          78
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "pregunta",
+        "a": "indice"
+      },
+      {
+        "de": "indice",
+        "a": "prompt"
+      },
+      {
+        "de": "prompt",
+        "a": "modelo"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Los documentos se trocean y cada trozo se convierte en un vector que se guarda en el almacén.",
+        "activos": [
+          "indice"
+        ],
+        "sub": {
+          "indice": "200 trozos"
+        }
+      },
+      {
+        "texto": "Llega la pregunta: «¿Cuántos días de vacaciones tengo?». También se convierte en vector.",
+        "mensajes": [
+          {
+            "de": "pregunta",
+            "a": "indice",
+            "etiqueta": "busca"
+          }
+        ]
+      },
+      {
+        "texto": "Se recupera solo el trozo más parecido. Es sobre festivos, no sobre vacaciones: falta el dato.",
+        "mensajes": [
+          {
+            "de": "indice",
+            "a": "prompt",
+            "etiqueta": "1 trozo"
+          }
+        ],
+        "sub": {
+          "prompt": "pregunta + 1 trozo"
+        }
+      },
+      {
+        "texto": "El modelo no tiene el dato y responde con lo que sabe en general, o se lo inventa.",
+        "mensajes": [
+          {
+            "de": "prompt",
+            "a": "modelo"
+          }
+        ],
+        "estados": {
+          "modelo": "error"
+        },
+        "sub": {
+          "modelo": "respuesta dudosa"
+        }
+      },
+      {
+        "texto": "Recuperar poco es barato pero puede dejar fuera lo importante (recall bajo). Prueba k = 5.",
+        "activos": [
+          "prompt"
+        ],
+        "estados": {
+          "modelo": "error"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "video": {
+    "id": "K--Lmy8qUCQ",
+    "titulo": "Si usas TYPESCRIPT, DEBERÍAS tener MENOS TESTS",
+    "url": "https://www.youtube.com/watch?v=K--Lmy8qUCQ",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "tipado-estatico-vs-dinamico",
+      "titulo": "Tipado estático frente a tipado dinámico",
+      "resumen": "Con tipado estático, el compilador verifica los tipos antes de que el programa arranque; con tipado dinámico se resuelven mientras corre, y los errores de tipo solo aparecen al llegar a esa línea.",
+      "desarrollo": "Un sistema de tipos fija qué propiedades y operaciones admite cada clase de valor: los números se suman y se restan, los textos se concatenan. Los lenguajes se agrupan según cuándo se verifica eso. JavaScript y Python son de tipado dinámico: no carecen de tipos, sino que se asignan en tiempo de ejecución. No hay una revisión previa, así que un error aparece solo si se ejecuta la parte del código que lo contiene.\n\nEn los lenguajes de tipado estático, como TypeScript, Rust o Go, existe una etapa previa de compilación o transpilación. En ella se pueden hacer comprobaciones: por ejemplo, avisar de que se está sumando un número con un texto antes de que el programa llegue a correr. TypeScript necesita transpilarse a JavaScript antes de ejecutarse, y ese paso es el que aprovecha.\n\nEl tipado dinámico da flexibilidad para asignar valores, pero nada garantiza que lo que llega por parámetro sea lo esperado hasta que se ejecuta. Por eso mucha gente vuelve a los tipos estáticos, a través de herramientas distintas, buscando robustez. El vídeo propone ir un paso más allá y usar los tipos también para codificar reglas.",
+      "puntos_clave": [
+        "Estático: los tipos se comprueban al compilar",
+        "Dinámico: los tipos se resuelven en ejecución",
+        "JavaScript y Python sí tienen tipos, pero dinámicos",
+        "La etapa de compilación permite detectar errores antes de ejecutar",
+        "La flexibilidad del dinámico cuesta garantías"
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=K--Lmy8qUCQ&t=62s",
+        "que_cuenta": "Aclara que JavaScript y Python no carecen de tipos y contrasta cuándo se comprueban en cada tipo de lenguaje con ejemplos de compilación."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos líneas de tiempo comparadas con los momentos de compilación y ejecución, y un error que se detecta en una antes de ejecutar y en la otra al ejecutar.",
+        "interaccion": "La persona introduce un fallo de tipo en el código y ve en qué momento lo detecta cada lenguaje."
+      },
+      "relacionados": [
+        "diseno-dirigido-por-tipos",
+        "maquina-de-estados-con-tipos"
+      ],
+      "avisos_rigor": [
+        "La clasificación como tipado estático o dinámico simplifica; existen sistemas graduales y distintos niveles de rigor entre lenguajes."
+      ]
+    },
+    {
+      "id": "diseno-dirigido-por-tipos",
+      "titulo": "Diseño dirigido por tipos",
+      "resumen": "Consiste en expresar las reglas del dominio con los propios tipos para que el código que las viola ni siquiera compile, reduciendo comprobaciones en ejecución y pruebas.",
+      "desarrollo": "Si la compilación es el momento en que se pueden hacer comprobaciones, se trata de aprovecharlo al máximo. En lugar de usar los tipos solo para describir la forma de los objetos, se emplean para impedir usos incorrectos. Así, las reglas del dominio quedan escritas dentro de los tipos y el compilador es quien avisa de un mal planteamiento.\n\nHay un cambio de mentalidad: en vez de resolver todo con condicionales dentro de las funciones, se definen tipos como piezas que solo encajan de ciertas maneras. Si un uso incorrecto no se puede escribir, no hace falta código que lo gestione ni pruebas que verifiquen que no ocurre. Es un camino para escribir menos código de manejo de errores.\n\nLa consecuencia práctica es que un lenguaje con tipado estático necesita menos tests que uno dinámico, porque parte del trabajo lo hace el compilador. Si alguien en TypeScript acaba escribiendo las mismas pruebas que en un lenguaje dinámico, quizá no esté aprovechando su sistema de tipos al máximo.",
+      "puntos_clave": [
+        "Las reglas de negocio se expresan en los tipos",
+        "El código incorrecto deja de compilar",
+        "Reduce el manejo de errores en ejecución",
+        "Reduce las pruebas que solo verifican usos prohibidos",
+        "Exige pensar los tipos como piezas que encajan"
+      ],
+      "cita_video": {
+        "inicio": "03:37",
+        "url": "https://www.youtube.com/watch?v=K--Lmy8qUCQ&t=217s",
+        "que_cuenta": "Plantea usar la comprobación en compilación para incluir reglas de negocio en el sistema de tipos y presenta el diseño dirigido por tipos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un rompecabezas de piezas tipadas donde las combinaciones inválidas no encajan y el compilador muestra un aviso.",
+        "interaccion": "La persona intenta unir piezas en un orden que viola la regla y ve cómo el sistema lo impide, frente a una versión con comprobaciones en ejecución."
+      },
+      "relacionados": [
+        "tipado-estatico-vs-dinamico",
+        "maquina-de-estados-con-tipos"
+      ],
+      "avisos_rigor": [
+        "La afirmación de que hace imposible cometer errores es una exageración del título; solo evita los que se hayan expresado en los tipos."
+      ]
+    },
+    {
+      "id": "maquina-de-estados-con-tipos",
+      "titulo": "Estados modelados como tipos: el socket conectado y desconectado",
+      "resumen": "Se representa un objeto con ciclo de vida como una máquina de estados donde cada estado es un tipo distinto y las transiciones devuelven el tipo siguiente, de modo que las operaciones no válidas no existen.",
+      "desarrollo": "Imagina una conexión por websocket, que se queda abierta y permite enviar mensajes en ambos sentidos. Una clase con los métodos conectar y emitir obliga a comprobar al principio de emitir si ya está conectada, y a lanzar error si no. Funciona, pero solo se descubre el fallo al ejecutar, y la única forma de vigilarlo es escribir pruebas y manejo de errores para un caso que nunca debería darse.\n\nLa alternativa es pensar en una máquina de estados: un grafo donde los nodos son los estados, el socket desconectado y el conectado, y las aristas son los eventos que cambian de uno a otro. Cada estado se convierte en un tipo. El socket desconectado solo ofrece conectar, que devuelve una instancia del conectado. El conectado ofrece emitir y desconectar.\n\nSi el constructor del tipo conectado está oculto, la única manera de obtenerlo es conectar un desconectado, que funciona como una factoría. Emitir sin conectar deja de ser posible, así que se eliminan el manejo de ese error y las pruebas asociadas. A cambio, se crean más objetos, algo que puede pesar si hay muchos estados.",
+      "puntos_clave": [
+        "Un objeto con ciclo de vida se puede ver como máquina de estados",
+        "Cada estado es un tipo con solo las operaciones válidas",
+        "Las transiciones devuelven el tipo del estado siguiente",
+        "El constructor oculto fuerza el único camino válido",
+        "Cuesta más objetos y crece con más estados"
+      ],
+      "cita_video": {
+        "inicio": "07:44",
+        "url": "https://www.youtube.com/watch?v=K--Lmy8qUCQ&t=464s",
+        "que_cuenta": "Rediseña el socket como máquina de estados con tipos desconectado y conectado, para que emitir sin conexión no compile."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un grafo con dos nodos, desconectado y conectado, y una flecha de conectar entre ellos; solo el nodo conectado muestra el botón de emitir.",
+        "interaccion": "La persona recorre las transiciones y ve qué operaciones están disponibles en cada estado; al intentar emitir desde el desconectado aparece el error de compilación."
+      },
+      "relacionados": [
+        "diseno-dirigido-por-tipos",
+        "patron-state-y-sus-limites"
+      ],
+      "avisos_rigor": [
+        "El ejemplo está simplificado a propósito: no incluye estados de error ni reconexión, que complicarían el diseño."
+      ]
+    },
+    {
+      "id": "patron-state-y-sus-limites",
+      "titulo": "Patrón State frente a estados como tipos",
+      "resumen": "El patrón State mete el estado dentro del objeto como un campo, lo que obliga a consultarlo en ejecución; modelar cada estado como un tipo permite detectarlo en compilación.",
+      "desarrollo": "El patrón State es una forma clásica de manejar máquinas de estados. Consiste en guardar el estado dentro del objeto como un campo más: habría un único websocket que contiene dentro un objeto de estado que indica si está conectado o no. Quien usa el objeto interactúa siempre con el contenedor, no con el estado.\n\nEl inconveniente en este caso es que el contenedor tiene que exponer los métodos de todos los estados. Para saber si una operación se puede hacer, sus métodos deben consultar el estado interno, y se vuelve al problema inicial: el fallo se descubre al ejecutar. Por eso el autor no lo usó como ejemplo, aunque sí lo menciona como solución para mitigar el exceso de objetos nuevos.\n\nOtra alternativa sencilla es impedir que exista un socket sin conectar, haciendo que el constructor conecte. Con dos estados funciona, pero solo hay construido o no construido, y no se puede operar con el objeto antes de crearlo. Son tres maneras de bloquear los estados, con ventajas y límites.",
+      "puntos_clave": [
+        "State guarda el estado como atributo del objeto",
+        "El contenedor expone los métodos de todos los estados",
+        "Las operaciones deben comprobar el estado al ejecutar",
+        "Un constructor que conecta evita el estado desconectado pero limita",
+        "Cada alternativa tiene ventajas y límites"
+      ],
+      "cita_video": {
+        "inicio": "11:23",
+        "url": "https://www.youtube.com/watch?v=K--Lmy8qUCQ&t=683s",
+        "que_cuenta": "Compara su diseño con el patrón State y con un constructor que conecta, explicando por qué el primero no detecta errores en compilación."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos diseños en paralelo: un objeto con un estado interno consultado al llamar y dos tipos separados con métodos distintos.",
+        "interaccion": "La persona llama a una operación inválida en ambos diseños y ve en qué momento aparece el error."
+      },
+      "relacionados": [
+        "maquina-de-estados-con-tipos",
+        "diseno-dirigido-por-tipos"
+      ],
+      "avisos_rigor": [
+        "La crítica al patrón State es específica del uso para detectar errores con el sistema de tipos; el patrón sigue siendo válido para otros fines."
+      ]
+    }
+  ]
+}

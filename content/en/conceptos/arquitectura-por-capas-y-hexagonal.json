@@ -1,0 +1,140 @@
+{
+  "id": "arquitectura-por-capas-y-hexagonal",
+  "familia_id": "arquitectura",
+  "orden": 8,
+  "simbolo": "Hex",
+  "titulo": "Layered, clean and hexagonal architecture",
+  "sinonimos": [
+    "layered architecture",
+    "arquitectura por capas",
+    "hexagonal architecture",
+    "arquitectura hexagonal",
+    "hexagonal",
+    "ports and adapters",
+    "puertos y adaptadores",
+    "clean architecture",
+    "arquitectura limpia",
+    "controller",
+    "controlador",
+    "repository",
+    "repositorio",
+    "domain layer",
+    "capa de dominio",
+    "dependency inversion",
+    "inversión de dependencias"
+  ],
+  "resumen": "Splitting the backend into layers —what talks to the outside, the business logic and data access— isolates responsibilities and lets you change one piece without breaking others. Clean and hexagonal take the idea further, making everything depend on the domain, at the price of more structure.",
+  "idea": "Splitting the backend into layers —transport, domain and data— isolates responsibilities; clean and hexagonal make everything depend on the domain.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "A restaurant",
+        "texto": "The dining room takes orders, the kitchen applies the recipes and the pantry stores the ingredients. The kitchen doesn’t know whether the order came through the dining room or by phone, and switching pantries doesn’t force you to change recipes.",
+        "icono": "capas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Transport layer",
+      "texto": "It deals with the outside: the HTTP protocol and the definition of the API."
+    },
+    {
+      "titulo": "Domain layer",
+      "texto": "It holds the rules and calculations. It doesn’t know whether the request came through the web, another protocol or a terminal."
+    },
+    {
+      "titulo": "Data layer",
+      "texto": "Or repositories: it gathers access to databases and third-party services. It applies the same inside a monolith as inside each microservice."
+    },
+    {
+      "titulo": "One module per area",
+      "texto": "Each domain area —users, ratings, matches— is a module with the same structure: controller, business, repository and model."
+    },
+    {
+      "titulo": "The response goes up",
+      "texto": "The controller receives and does only that; the business layer applies the rules; the repository is the only one touching the database. The response goes back up the same path."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "The same query, layered and hexagonal",
+    "intro": "Layers point in a single direction. In hexagonal, the domain sits in the center and defines the interfaces; technology plugs in through **adapters**.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Layered",
+        "codigo": "interface User { id: number; name: string }\n\nclass UserRepository {                             // data: the only one touching the database\n  private rows: User[] = [{ id: 1, name: \"Ana\" }]\n  find(id: number): User | undefined { return this.rows.find(u => u.id === id) }\n}\n\nclass UserBusiness {                               // domain: rules and calculations\n  constructor(private repo: UserRepository) {}\n  profile(id: number) {\n    const user = this.repo.find(id)\n    if (!user) throw new Error(\"not found\")\n    return { name: user.name.toUpperCase() }\n  }\n}\n\nclass UserController {                             // transport: receives and does only that\n  constructor(private business: UserBusiness) {}\n  get(request: { id: number }) {\n    try { return { status: 200, body: this.business.profile(request.id) } }\n    catch { return { status: 404, body: null } }\n  }\n}\n\nconst api = new UserController(new UserBusiness(new UserRepository()))\nconsole.log(api.get({ id: 1 }))                    // the response goes back up the same path",
+        "nota": "If the repository keeps its methods, swapping storage **only touches it**. But the business layer depends on that concrete class: if its shape changes, the change travels up."
+      },
+      {
+        "etiqueta": "Hexagonal",
+        "codigo": "interface User { id: number; name: string }\n\ninterface UserPort {                               // defined by the domain, not by the database\n  find(id: number): User | undefined\n}\n\nclass Profiles {                                   // domain: imports nothing from outside\n  constructor(private users: UserPort) {}\n  profile(id: number) {\n    const user = this.users.find(id)\n    if (!user) throw new Error(\"not found\")\n    return { name: user.name.toUpperCase() }\n  }\n}\n\nclass InMemoryUsers implements UserPort {          // data adapter\n  private rows: User[] = [{ id: 1, name: \"Ana\" }]\n  find(id: number) { return this.rows.find(u => u.id === id) }\n}\n\nconst domain = new Profiles(new InMemoryUsers())   // switching database = another adapter\n\n// Two input adapters for the same domain:\nconst api = (request: { id: number }) => ({ status: 200, body: domain.profile(request.id) })\nconst terminal = (argument: string) => console.log(domain.profile(Number(argument)))\nconsole.log(api({ id: 1 }))\nterminal(\"1\")",
+        "nota": "The domain defines the port and everything else connects through interfaces: an adapter (the API, the command line, the database) is replaced **without touching the logic**."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the structure the source shows (controller, business, repository and model) and the idea of adapters, but the lines are this site’s, not the video’s."
+  },
+  "error_tipico": {
+    "titulo": "Building the whole structure too early",
+    "texto": "According to the criticisms the video cites, clean and hexagonal require knowing the business features in advance, which clashes with rapid prototyping, and they produce a lot of boilerplate. They pay off more in stable maintenance phases. Try it in the machine: switch between “Layered” and “Hexagonal”."
+  },
+  "cuando": {
+    "si": [
+      "You have **more databases, more external APIs and more entry points**: clean and hexagonal help govern dependencies.",
+      "You want to change one piece **without breaking the others**.",
+      "You want a **predictable** project: you know where to look and copy the skeleton for a new module.",
+      "You are preparing a step before **extracting a module as a service**."
+    ],
+    "no": [
+      "You are **prototyping fast** and don’t know the features yet.",
+      "The team **can’t sustain** the structure: they are not better by default."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Clean and hexagonal: dependencies point to the domain",
+      "texto": "The domain sits in the center and everything else connects through interfaces, so an adapter can be replaced without touching the logic. These ideas link to the dependency inversion principle."
+    }
+  ],
+  "puntos_clave": [
+    "Three basic layers: transport, domain and data",
+    "The domain doesn't depend on how the request arrives or where the data is stored",
+    "Controller receives, business decides, repository accesses data; the response goes back up the same path",
+    "Clean and hexagonal point dependencies toward the domain through interfaces",
+    "An adapter can be swapped without touching the logic",
+    "They cost more structure and requirements known in advance; they pay off more with several entry points and several data sources"
+  ],
+  "matices": [
+    "The criticisms of hexagonal architecture come from a blog post: it is an open debate, not a conclusion.",
+    "The split into controller, business, repository and model is one option among several, shown in a narrated demo without going into the detail of each layer.",
+    "Hexagonal architecture, or ports and adapters, was proposed by Alistair Cockburn in 2005; clean architecture, by Robert C. Martin in 2012."
+  ],
+  "video": {
+    "id": "q3YQy1lJutw",
+    "titulo": "Cada Patrón de Arquitectura Explicado en 18 Minutos",
+    "inicio": "04:10",
+    "segundos": 250,
+    "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=250s",
+    "que_cuenta": "Describes its split into three layers and then places clean and hexagonal with their criticisms."
+  },
+  "tambien_en": [
+    {
+      "id": "8d4YarXk-ws",
+      "titulo": "Replicando el ALGORITMO de TINDER 🔥| Fullstack Development"
+    }
+  ],
+  "relacionados": [
+    "monolito-y-microservicios",
+    "principios-solid",
+    "diseno-de-sistemas",
+    "api-rest-y-metodos-http"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Three stacked layers with a request that descends from the controller to the repository and climbs back up; when hexagonal mode is activated, the domain sits in the center and interchangeable adapters (API, command line, database) appear around it.",
+    "interaccion": "The user replaces the database or adds a new entry point and sees which layers have to be touched in each architecture, with a counter of affected files."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "id": "arrays-y-listas-enlazadas",
+  "familia_id": "fundamentos-cs",
+  "orden": 2,
+  "simbolo": "Arr",
+  "titulo": "Arrays y listas enlazadas",
+  "sinonimos": [
+    "array",
+    "vector",
+    "lista enlazada",
+    "linked list",
+    "lista doblemente enlazada",
+    "puntero",
+    "acceso por índice",
+    "contigüidad"
+  ],
+  "resumen": "Dos maneras de guardar una secuencia con costes opuestos: el array la coloca contigua en memoria, con acceso instantáneo por posición pero inserciones caras en medio; la lista enlazada dispersa los nodos unidos por punteros, con inserciones baratas pero acceso por recorrido.",
+  "idea": "El array guarda los elementos seguidos y accede al instante por posición; la lista enlazada los dispersa y pierde ese acceso a cambio de insertar barato.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Casilleros numerados",
+        "texto": "Un array es una pared de casilleros contiguos: sabiendo dónde está el primero, el décimo se calcula con una cuenta, sin abrir los demás.",
+        "icono": "caja"
+      },
+      {
+        "titulo": "Una cadena de pistas",
+        "texto": "Una lista enlazada es una búsqueda del tesoro: cada pista dice dónde está la siguiente y solo sabes dónde empieza. Para llegar a la décima, pasas por las nueve anteriores.",
+        "icono": "red"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Array: celdas seguidas",
+      "texto": "Se conoce la dirección del primero, así que la del elemento k sale de una cuenta directa: llegar al segundo cuesta lo mismo que llegar al diez mil (**tiempo constante**)."
+    },
+    {
+      "titulo": "Array: la contigüidad se paga",
+      "texto": "Insertar o borrar en medio obliga a desplazar todo lo que viene detrás. Para crecer hace falta un bloque libre mayor; si el vecino está ocupado, se copia todo a otra zona (coste **lineal**)."
+    },
+    {
+      "titulo": "Lista: nodos con puntero",
+      "texto": "Cada nodo guarda su dato y un puntero al siguiente (y al anterior, en las dobles). Puede estar en cualquier sitio: la estructura solo recuerda dónde está el primero."
+    },
+    {
+      "titulo": "Lista: insertar es reasignar",
+      "texto": "Insertar es crear el nodo y reasignar un par de punteros; eliminar es hacer que el anterior apunte al posterior."
+    },
+    {
+      "titulo": "Lista: acceder es recorrer",
+      "texto": "No hay fórmula que lleve al elemento k: hay que partir de la cabeza y avanzar nodo a nodo, con coste **lineal**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Array frente a lista enlazada",
+    "columnas": [
+      "Array",
+      "Lista enlazada"
+    ],
+    "filas": [
+      {
+        "criterio": "Dónde viven los elementos",
+        "valores": [
+          "Seguidos en memoria",
+          "Nodos en cualquier sitio, unidos por punteros"
+        ]
+      },
+      {
+        "criterio": "Acceder a la posición k",
+        "valores": [
+          "Tiempo constante",
+          "Lineal: hay que partir de la cabeza"
+        ]
+      },
+      {
+        "criterio": "Insertar o borrar en medio",
+        "valores": [
+          "Desplazar todo lo que viene detrás",
+          "Reasignar un par de punteros"
+        ]
+      },
+      {
+        "criterio": "Crecer",
+        "valores": [
+          "Bloque libre mayor o copiar todo a otra zona",
+          "Crear un nodo más"
+        ]
+      },
+      {
+        "criterio": "Gana cuando",
+        "valores": [
+          "Dominan las lecturas por posición",
+          "Dominan las inserciones y los borrados en un punto ya localizado"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Creer que insertar en una lista es gratis",
+    "texto": "Las inserciones de la lista son baratas **una vez localizada la posición**, y localizarla cuesta recorrerla: tiempo lineal. El «constante» de la lista olvida esa búsqueda previa."
+  },
+  "cuando": {
+    "si": [
+      "Dominan las **lecturas por posición**: array.",
+      "Dominan las **inserciones y borrados** en posiciones que ya tienes a mano (la cabeza, un nodo localizado): lista enlazada.",
+      "Eliges según **qué operación domina** el trabajo, no según la estructura «mejor»."
+    ],
+    "no": [
+      "**Array**, si insertas o borras mucho en medio: hay que desplazar.",
+      "**Lista**, si necesitas saltar a posiciones concretas: hay que recorrerla."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Vectores dinámicos: coste amortizado",
+      "texto": "Los vectores dinámicos de los lenguajes modernos, al llenarse, multiplican su capacidad (la duplican, o la aumentan en un 50 %, según el lenguaje), de modo que añadir al final es constante en coste amortizado, aunque el peor caso sea lineal."
+    },
+    {
+      "titulo": "El hardware cambia las cuentas",
+      "texto": "En el hardware actual los arrays aprovechan mejor la caché del procesador, y la mala localidad de las listas las penaliza más de lo que sugiere el análisis simple."
+    }
+  ],
+  "puntos_clave": [
+    "Array: elementos contiguos y acceso directo por índice en tiempo constante",
+    "Insertar en medio o crecer un array obliga a desplazar o copiar elementos",
+    "Lista enlazada: nodos dispersos conectados por punteros (simple o doble)",
+    "Insertar o borrar en una lista solo reasigna punteros, pero acceder exige recorrerla",
+    "Se elige según qué operación domina; la caché favorece a los arrays"
+  ],
+  "matices": [
+    "La comparación es asintótica: con pocos elementos, o cuando importa la caché, un array suele ganar incluso insertando en medio, y en la práctica las listas enlazadas se usan bastante menos de lo que sugieren los libros.",
+    "En los lenguajes modernos los vectores dinámicos tienen coste amortizado constante al añadir; el vídeo describe el peor caso."
+  ],
+  "video": {
+    "id": "iDHzQO2r3xo",
+    "titulo": "8 Estructuras de Datos que todo Programador Debería Conocer",
+    "inicio": "00:31",
+    "segundos": 31,
+    "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=31s",
+    "que_cuenta": "Contrasta arrays y listas enlazadas con dibujos de la memoria y de los punteros."
+  },
+  "tambien_en": [
+    {
+      "id": "5k2DWMRTXMM",
+      "titulo": "6 ESTRUCTURAS de DATOS que todo INGENIERO debería CONOCER"
+    }
+  ],
+  "relacionados": [
+    "pilas-y-colas",
+    "tabla-hash",
+    "notacion-asintotica",
+    "busqueda-binaria"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una tira de celdas de memoria numeradas con un array y, debajo, nodos dispersos unidos con flechas. Al insertar en medio, las celdas del array se desplazan una a una mientras en la lista solo cambian dos punteros; un contador cuenta pasos.",
+    "interaccion": "El usuario inserta, borra y accede a una posición en ambas estructuras y compara el número de pasos; ve cómo un array que se queda sin hueco copia todo a otra zona."
+  }
+}

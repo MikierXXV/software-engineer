@@ -1,0 +1,310 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A grid of classes with content types (text, image, video) in rows and drawing modes (screen, printer, PDF) in columns, with a class counter. With inheritance there is one class per combination; with Bridge, two separate hierarchies are joined by composition and classes grow only by addition.",
+    "resolucion": "Inheritance multiplies classes when two dimensions of variation are combined; Bridge separates them and joins them by composition, so adding a variant to one dimension doesn't touch the other.",
+    "controles": [
+      {
+        "id": "estructura",
+        "etiqueta": "Structure",
+        "opciones": [
+          {
+            "id": "herencia",
+            "etiqueta": "Inheritance"
+          },
+          {
+            "id": "bridge",
+            "etiqueta": "Bridge",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "tp",
+                  "oculto": true
+                },
+                {
+                  "id": "ti",
+                  "oculto": true
+                },
+                {
+                  "id": "tf",
+                  "oculto": true
+                },
+                {
+                  "id": "ip",
+                  "oculto": true
+                },
+                {
+                  "id": "ii",
+                  "oculto": true
+                },
+                {
+                  "id": "if",
+                  "oculto": true
+                },
+                {
+                  "id": "vp",
+                  "oculto": true
+                },
+                {
+                  "id": "vi",
+                  "oculto": true
+                },
+                {
+                  "id": "vf",
+                  "oculto": true
+                },
+                {
+                  "id": "aT",
+                  "tipo": "caja",
+                  "x": 22,
+                  "y": 18,
+                  "etiqueta": "Text"
+                },
+                {
+                  "id": "aI",
+                  "tipo": "caja",
+                  "x": 22,
+                  "y": 50,
+                  "etiqueta": "Image"
+                },
+                {
+                  "id": "aV",
+                  "tipo": "caja",
+                  "x": 22,
+                  "y": 82,
+                  "etiqueta": "Video",
+                  "oculto": true
+                },
+                {
+                  "id": "mP",
+                  "tipo": "caja",
+                  "x": 76,
+                  "y": 18,
+                  "etiqueta": "Screen"
+                },
+                {
+                  "id": "mI",
+                  "tipo": "caja",
+                  "x": 76,
+                  "y": 50,
+                  "etiqueta": "Printer"
+                },
+                {
+                  "id": "mF",
+                  "tipo": "caja",
+                  "x": 76,
+                  "y": 82,
+                  "etiqueta": "PDF",
+                  "oculto": true
+                },
+                {
+                  "id": "total",
+                  "x": 50,
+                  "y": 94
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "aT",
+                  "a": "mP",
+                  "etiqueta": "uses",
+                  "tipo": "linea"
+                },
+                {
+                  "de": "aI",
+                  "a": "mP",
+                  "tipo": "linea"
+                },
+                {
+                  "de": "aV",
+                  "a": "mP",
+                  "tipo": "linea",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Two separate hierarchies: what is shown (left) and how it is drawn (right).",
+                  "activos": [
+                    "aT",
+                    "aI",
+                    "mP",
+                    "mI"
+                  ],
+                  "sub": {
+                    "total": "4 classes"
+                  }
+                },
+                {
+                  "texto": "Each content type gets a drawing mode by composition: any of them will do.",
+                  "mensajes": [
+                    {
+                      "de": "aT",
+                      "a": "mI",
+                      "etiqueta": "draws with"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Video arrives: one new class in its hierarchy, and it already works with every mode.",
+                  "muestra": [
+                    "aV"
+                  ],
+                  "activos": [
+                    "aV"
+                  ],
+                  "sub": {
+                    "total": "5 classes"
+                  }
+                },
+                {
+                  "texto": "PDF arrives: one more class in the other hierarchy, and every content type uses it.",
+                  "muestra": [
+                    "mF"
+                  ],
+                  "activos": [
+                    "mF"
+                  ],
+                  "sub": {
+                    "total": "6 · with inheritance, 9"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "total",
+        "tipo": "caja",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Classes",
+        "sub": "4 classes",
+        "rol": "acento"
+      },
+      {
+        "id": "tp",
+        "tipo": "ficha",
+        "x": 40,
+        "y": 18,
+        "etiqueta": "Text + Screen"
+      },
+      {
+        "id": "ti",
+        "tipo": "ficha",
+        "x": 64,
+        "y": 18,
+        "etiqueta": "Text + Printer"
+      },
+      {
+        "id": "tf",
+        "tipo": "ficha",
+        "x": 88,
+        "y": 18,
+        "etiqueta": "Text + PDF",
+        "oculto": true
+      },
+      {
+        "id": "ip",
+        "tipo": "ficha",
+        "x": 40,
+        "y": 50,
+        "etiqueta": "Image + Screen"
+      },
+      {
+        "id": "ii",
+        "tipo": "ficha",
+        "x": 64,
+        "y": 50,
+        "etiqueta": "Image + Printer"
+      },
+      {
+        "id": "if",
+        "tipo": "ficha",
+        "x": 88,
+        "y": 50,
+        "etiqueta": "Image + PDF",
+        "oculto": true
+      },
+      {
+        "id": "vp",
+        "tipo": "ficha",
+        "x": 40,
+        "y": 82,
+        "etiqueta": "Video + Screen",
+        "oculto": true
+      },
+      {
+        "id": "vi",
+        "tipo": "ficha",
+        "x": 64,
+        "y": 82,
+        "etiqueta": "Video + Printer",
+        "oculto": true
+      },
+      {
+        "id": "vf",
+        "tipo": "ficha",
+        "x": 88,
+        "y": 82,
+        "etiqueta": "Video + PDF",
+        "oculto": true
+      }
+    ],
+    "enlaces": [],
+    "pasos": [
+      {
+        "texto": "With inheritance, each combination of content and drawing mode is a class: 2 × 2 = 4.",
+        "activos": [
+          "tp",
+          "ti",
+          "ip",
+          "ii"
+        ],
+        "sub": {
+          "total": "4 classes"
+        }
+      },
+      {
+        "texto": "Video arrives: one class must be written for each existing drawing mode (2 more).",
+        "muestra": [
+          "vp",
+          "vi"
+        ],
+        "activos": [
+          "vp",
+          "vi"
+        ],
+        "sub": {
+          "total": "6 classes"
+        }
+      },
+      {
+        "texto": "PDF arrives: one class for each content type (3 more). Classes grow by multiplication.",
+        "muestra": [
+          "tf",
+          "if",
+          "vf"
+        ],
+        "activos": [
+          "tf",
+          "if",
+          "vf"
+        ],
+        "sub": {
+          "total": "9 classes"
+        }
+      },
+      {
+        "texto": "Every new variant forces you to touch both dimensions. Try the Bridge structure.",
+        "activos": [
+          "total"
+        ]
+      }
+    ]
+  }
+}

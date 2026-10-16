@@ -1,0 +1,135 @@
+{
+  "simbolo": "Dk",
+  "sinonimos": [
+    "contenedor",
+    "container",
+    "Docker",
+    "imagen",
+    "image",
+    "Docker Hub",
+    "registro",
+    "Dockerfile",
+    "Docker Compose",
+    "máquina virtual",
+    "VM",
+    "virtualización",
+    "contenerización",
+    "volumen",
+    "mapeo de puertos"
+  ],
+  "resumen": "Un contenedor empaqueta una aplicación con sus dependencias para que se ejecute igual en cualquier máquina que tenga un motor de contenedores. A diferencia de una máquina virtual, comparte el núcleo del sistema anfitrión, por lo que arranca en segundos y pesa mucho menos, a cambio de un aislamiento más débil. Una imagen es la plantilla inmutable de la que salen los contenedores, y se publica en un registro.",
+  "desarrollo": "Todo programa necesita software de apoyo: una aplicación Python pide su intérprete, una de Java su máquina virtual y sus bibliotecas. Si el equipo de destino no tiene lo esperado, falla, y de ahí el clásico «en mi máquina funciona». Una aplicación autocontenida lleva consigo el intérprete, las librerías y la configuración, y se puede mover a otro equipo sin instalar nada a mano. La contenerización consigue eso y se ha vuelto estándar porque hace repetibles los despliegues entre desarrollo, pruebas y producción. Docker es el motor más conocido.\n\nLa diferencia con una máquina virtual está en lo que se empaqueta. Una VM incluye un sistema operativo completo, con sus controladores y utilidades, sobre un hipervisor, y alojar varias aplicaciones obliga a tener varios sistemas operativos encendidos a la vez. Un contenedor virtualiza a nivel de sistema operativo: comparte el núcleo del anfitrión y solo añade lo propio de la aplicación. Sigue aislado de los demás, pero arranca en segundos y se pueden ejecutar muchos más por máquina. No es mejor en todo. La VM da un aislamiento más fuerte y permite correr un sistema operativo distinto del anfitrión; el contenedor depende del núcleo que comparte.\n\nLa imagen es la plantilla inmutable que contiene la aplicación y lo necesario para ejecutarla, y de ella se crean contenedores, como de una clase se crean objetos. Las imágenes viven en registros, siendo Docker Hub el público más conocido. Conviene preferir las oficiales o verificadas, porque cualquiera puede subir imágenes, y fijar una etiqueta de versión en lugar de depender de la más reciente. Con `docker pull mongo` se descarga y con `docker images` se listan las locales.\n\nPara ejecutar uno se usa `docker run` con la imagen y sus ajustes. El contenedor tiene su propia red aislada, así que el servicio que escucha dentro no se ve desde fuera hasta que se publica un puerto: con `-p 27017:27017` el puerto del anfitrión se une al del contenedor, y no tienen por qué coincidir, de modo que se pueden levantar varias instancias a la vez, por ejemplo `-p 27018:27017`. En primer plano, cerrar la terminal mata el proceso; con `-d` el contenedor queda en segundo plano. `docker ps` muestra los activos, `docker stop` los detiene dejando que cierren ordenadamente y `docker kill` los termina de golpe. Al borrar un contenedor se pierde lo que escribió, y si los datos importan hay que montar un volumen.\n\nEl paso siguiente es describir cómo se construye la propia imagen en un Dockerfile y declarar varios servicios que arrancan juntos, la API y su base de datos, en un fichero de Compose; `docker compose up -d` levanta el conjunto. El entorno queda definido en ficheros y se recrea en otra máquina igual. Lo transferible es el flujo de empaquetar, copiar y levantar; el proveedor concreto es lo de menos.",
+  "puntos_clave": [
+    "Autocontenida significa llevar consigo las dependencias para ejecutarse igual en cualquier sitio",
+    "La VM lleva un sistema operativo completo; el contenedor comparte el núcleo del anfitrión",
+    "Los contenedores arrancan antes y consumen menos, pero aíslan menos que una VM",
+    "La imagen es la plantilla inmutable; el contenedor es una instancia en ejecución",
+    "Publicar un puerto conecta el contenedor con el anfitrión; los datos persistentes necesitan volúmenes",
+    "Un Dockerfile construye la imagen y un fichero Compose describe varios servicios que arrancan juntos"
+  ],
+  "matices": [
+    "La comparación entre contenedor y máquina virtual está simplificada en el vídeo: en seguridad y aislamiento la VM suele quedar por encima.",
+    "El vídeo es de una versión antigua de Docker y usa la consola mongo, que hoy es mongosh; aquí se dan los comandos actuales y la idea no ha cambiado."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos pilas lado a lado: aplicaciones sobre sistemas operativos completos sobre un hipervisor, frente a aplicaciones sobre un motor de contenedores que comparte el sistema anfitrión. Debajo, un contenedor con su puerto interno unido por un puente a un puerto del anfitrión, y una terminal junto a una lista de contenedores que cambian de estado con cada comando.",
+    "interaccion": "El usuario añade aplicaciones a ambas pilas y ve cuánta memoria consume cada modelo hasta agotarla; publica puertos distintos para varias instancias y teclea run, ps, stop para ver cómo cambia la lista."
+  },
+  "idea": "Un contenedor empaqueta una aplicación con sus dependencias y comparte el núcleo del anfitrión: arranca en segundos y pesa poco, a cambio de aislar menos que una máquina virtual.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "La imagen es la clase; el contenedor, el objeto",
+        "texto": "La imagen es la **plantilla inmutable** con la aplicación y lo necesario para ejecutarla. De ella se crean contenedores, como de una clase se crean objetos.",
+        "icono": "caja"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "El problema: «en mi máquina funciona»",
+      "texto": "Un programa Python pide su intérprete; uno Java, su máquina virtual y sus bibliotecas. Si el equipo de destino no tiene lo esperado, falla."
+    },
+    {
+      "titulo": "Se empaqueta todo junto",
+      "texto": "Una aplicación **autocontenida** lleva intérprete, librerías y configuración, y se mueve a otro equipo sin instalar nada a mano. Eso es contenerizar; Docker es el motor más conocido."
+    },
+    {
+      "titulo": "La imagen sale de un registro",
+      "texto": "Las imágenes viven en registros; Docker Hub es el público más conocido. `docker pull mongo` descarga una y `docker images` lista las locales."
+    },
+    {
+      "titulo": "Ejecutar y publicar un puerto",
+      "texto": "`docker run` con la imagen y sus ajustes. Su red es aislada: con `-p 27017:27017` unes el puerto del anfitrión con el del contenedor. Con `-d` queda en segundo plano."
+    },
+    {
+      "titulo": "Vigilar y detener",
+      "texto": "`docker ps` muestra los activos; `docker stop` los detiene dejando que cierren ordenadamente y `docker kill` los termina de golpe."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Máquina virtual frente a contenedor",
+    "intro": "Se diferencian en lo que empaquetan. **No es mejor en todo**: cada uno compra una cosa y sacrifica otra.",
+    "columnas": [
+      "Máquina virtual",
+      "Contenedor"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué empaqueta",
+        "valores": [
+          "Un sistema operativo completo, con sus controladores y utilidades, sobre un hipervisor",
+          "Solo lo propio de la aplicación: virtualiza a nivel de sistema operativo y comparte el núcleo del anfitrión"
+        ]
+      },
+      {
+        "criterio": "Arranque y cantidad",
+        "valores": [
+          "Cada aplicación obliga a tener otro sistema operativo encendido",
+          "Arranca en segundos y caben muchos más por máquina"
+        ]
+      },
+      {
+        "criterio": "Aislamiento",
+        "valores": [
+          "Más fuerte; puede correr un sistema operativo distinto del anfitrión",
+          "Más débil: sigue aislado de los demás, pero depende del núcleo que comparte"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Guardar datos solo dentro del contenedor",
+    "texto": "Al borrar un contenedor se pierde lo que escribió. Si los datos importan, monta un **volumen**. Y en primer plano la terminal queda ocupada y Ctrl+C detiene el contenedor: para eso está `-d`."
+  },
+  "cuando": {
+    "si": [
+      "Quieres despliegues **repetibles** entre desarrollo, pruebas y producción.",
+      "Necesitas muchas aplicaciones por máquina, con **arranque en segundos**.",
+      "Quieres definir el entorno en ficheros y recrearlo igual en otra máquina."
+    ],
+    "no": [
+      "Necesitas un **aislamiento fuerte** entre aplicaciones.",
+      "Necesitas correr un **sistema operativo distinto** del anfitrión."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Varias instancias a la vez",
+      "texto": "El puerto del anfitrión y el del contenedor no tienen por qué coincidir: con `-p 27018:27017` levantas otra instancia mientras la primera sigue en marcha."
+    },
+    {
+      "titulo": "Elegir bien la imagen",
+      "texto": "Cualquiera puede subir imágenes a un registro: prefiere las oficiales o verificadas y fija una etiqueta de versión en lugar de depender de la más reciente."
+    },
+    {
+      "titulo": "Del contenedor suelto a varios servicios",
+      "texto": "Un Dockerfile describe cómo se construye tu propia imagen; un fichero de Compose declara varios servicios que arrancan juntos, como la API y su base de datos, y `docker compose up -d` levanta el conjunto. Lo transferible es empaquetar, copiar y levantar; el proveedor es lo de menos."
+    }
+  ],
+  "omitido": []
+}

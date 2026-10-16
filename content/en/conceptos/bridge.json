@@ -1,0 +1,124 @@
+{
+  "id": "bridge",
+  "familia_id": "diseno-software",
+  "orden": 7,
+  "simbolo": "Br",
+  "titulo": "Bridge (and the class explosion from inheritance)",
+  "sinonimos": [
+    "bridge",
+    "puente",
+    "abstraction and implementation",
+    "abstracción e implementación",
+    "two hierarchies",
+    "dos jerarquías",
+    "Cartesian product of classes",
+    "producto cartesiano de clases",
+    "coupling",
+    "acoplamiento",
+    "composition over inheritance",
+    "composición sobre herencia"
+  ],
+  "resumen": "When a design varies along two axes and is solved with inheritance, the number of classes is the product of both. Bridge separates the abstraction from its implementation into two hierarchies joined by composition, so the classes become the sum of the axes and each one evolves without touching the other.",
+  "idea": "Bridge splits two axes of variation into two hierarchies joined by composition, so the number of classes grows as a sum, not a product.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "The bridge between two hierarchies",
+        "texto": "The view does not inherit from the model: it keeps a **reference to its interface** and asks it for what it needs. That reference is the **bridge** joining the hierarchy of *what is shown* with the one of *how it is drawn*.",
+        "icono": "puente"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Two axes that multiply",
+      "texto": "A list varies by the **type** of item (video, live stream) and by the **drawing mode** (with thumbnail, title only). With pure inheritance there is one class per combination."
+    },
+    {
+      "titulo": "The problem: a product",
+      "texto": "A third type, such as a community post, needs one class per mode; a new mode needs one per type. And the “with thumbnail” logic is repeated in every type."
+    },
+    {
+      "titulo": "Two hierarchies",
+      "texto": "The **abstraction** is the views, with their draw method. The **implementation** is a view-model interface (title, image) with one class per type, returning its own data."
+    },
+    {
+      "titulo": "The view holds the bridge",
+      "texto": "It does not inherit from the model: it keeps a reference to the interface and asks for what it needs. It only knows the interface, never a concrete class: that is **polymorphism**."
+    },
+    {
+      "titulo": "Combined at build time",
+      "texto": "For each item you decide at runtime which view to build and pass its model through the constructor. Classes go from **product to sum**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "The class explosion and its fix",
+    "intro": "Two versions of the same design. With **inheritance** there is one class per combination of type and drawing mode. With **Bridge** the view receives the model through its constructor and only knows its interface.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "With inheritance",
+        "codigo": "abstract class Item { abstract draw(): string }\n\nclass VideoWithThumbnail extends Item {\n  draw() { return \"[thumbnail] Video: Design Patterns\" }\n}\nclass VideoTitleOnly extends Item {\n  draw() { return \"Video: Design Patterns\" }\n}\nclass LiveWithThumbnail extends Item {\n  draw() { return \"[thumbnail] Live: 120 viewers\" }\n}\nclass LiveTitleOnly extends Item {\n  draw() { return \"Live: 120 viewers\" }\n}\n\n// A new type (community post): 2 more classes.\n// A new drawing mode: 1 more class for every type.\nconsole.log(new VideoWithThumbnail().draw())",
+        "nota": "Four classes for 2 × 2. The “with thumbnail” logic is **repeated** in every type."
+      },
+      {
+        "etiqueta": "With Bridge",
+        "codigo": "interface ViewModel {                // the implementation\n  title(): string\n  image(): string\n}\nclass VideoModel implements ViewModel {\n  title() { return \"Design Patterns\" }\n  image() { return \"video.jpg\" }\n}\nclass LiveModel implements ViewModel {\n  constructor(private viewers: number) {}\n  title() { return \"Live: \" + this.viewers + \" viewers\" }\n  image() { return \"live.jpg\" }\n}\n\nabstract class View {                // the abstraction\n  constructor(protected model: ViewModel) {}   // the bridge\n  abstract draw(): string\n}\nclass ThumbnailView extends View {\n  draw() { return \"[\" + this.model.image() + \"] \" + this.model.title() }\n}\nclass TitleOnlyView extends View {\n  draw() { return this.model.title() }\n}\n\nconst list: View[] = [\n  new ThumbnailView(new VideoModel()),\n  new TitleOnlyView(new LiveModel(120)),\n]\nlist.forEach(v => console.log(v.draw()))",
+        "nota": "Now it **adds up**: two models plus two views. A new content type means implementing `ViewModel`; a dark mode, a subclass of `View`."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the source’s example (a view that holds the view-model interface), but the lines are this site’s, not the video’s."
+  },
+  "error_tipico": {
+    "titulo": "Keep inheriting for every combination",
+    "texto": "Solving two axes with pure inheritance is **coupling**: to change one thing you must change the other, and content type and drawing mode cannot evolve separately. Try it in the machine: step through with “Inheritance” and then with “Bridge” and watch the class counter."
+  },
+  "cuando": {
+    "si": [
+      "Your design varies along **two axes** at once, like item type and drawing mode.",
+      "You want **each axis to evolve without touching the other**.",
+      "Inheritance is asking for **one class per combination**."
+    ],
+    "no": [
+      "There is only **one axis** of variation: an interface or inheritance is enough, and Bridge adds a layer for nothing."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Bridge versus Decorator",
+      "texto": "They are alike in that both prefer composing over inheriting, but Bridge **splits two dimensions from the design** while Decorator **stacks extras** on the same object."
+    }
+  ],
+  "puntos_clave": [
+    "Two axes of variation with pure inheritance give a product of classes and duplicated logic",
+    "Bridge creates two hierarchies, abstraction and implementation, joined by composition",
+    "The abstraction holds a reference to the implementation's interface: that is the bridge",
+    "The number of classes goes from product to sum",
+    "Each axis can grow without touching the other, and the combination is decided when the objects are built"
+  ],
+  "matices": [
+    "The reading of the name “bridge” is the video author's own, not an official definition.",
+    "In the Gang of Four book, the “implementation” is usually the low-level layer (for example, each platform's drawing API). Putting each type's models there, as the video does, is a loose application of the pattern: the essence, two hierarchies joined by composition, still holds."
+  ],
+  "video": {
+    "id": "6bIHhzqMdgg",
+    "titulo": "BRIDGE | Patrones de Diseño",
+    "inicio": "03:06",
+    "segundos": 186,
+    "url": "https://www.youtube.com/watch?v=6bIHhzqMdgg&t=186s",
+    "que_cuenta": "Presents the solution: separating abstraction and implementation through composition, and explains why the pattern is called bridge."
+  },
+  "relacionados": [
+    "decorator",
+    "strategy",
+    "principios-solid",
+    "programacion-orientada-a-objetos"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A grid whose rows are content types and whose columns are drawing modes, each cell a class, set against two columns of classes joined by a composition arrow that forms the bridge; a list where each row combines a chosen view and model.",
+    "interaccion": "The user adds a content type or a drawing mode and sees how many classes are needed with inheritance and with Bridge; combines view and model for each item in the list."
+  }
+}

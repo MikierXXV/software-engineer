@@ -1,0 +1,234 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Una fila de cuatro estados —pendiente, especificación lista, en progreso y hecha— con una persona arriba y una ficha de tarea que avanza por ellos. Dentro del bucle, la persona aprueba cada paso y se convierte en el cuello de botella. Sobre el bucle, solo aprueba dos hitos, la especificación y los tests, y el agente trabaja solo entre ellos; quitar una compuerta acelera pero deja pasar fallos.",
+    "resolucion": "Cuanta más autonomía se da al agente, más importa dónde están las compuertas: una persona sobre el bucle vigila los hitos, no cada paso, y cada compuerta que se quita deja pasar algo.",
+    "controles": [
+      {
+        "id": "humano",
+        "etiqueta": "La persona está",
+        "opciones": [
+          {
+            "id": "dentro",
+            "etiqueta": "Dentro del bucle"
+          },
+          {
+            "id": "sobre",
+            "etiqueta": "Sobre el bucle",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Una persona «sobre el bucle» no se mete en cada paso: diseña el flujo, fija los límites y solo aprueba en hitos.",
+                  "activos": [
+                    "persona"
+                  ]
+                },
+                {
+                  "texto": "El agente amplía una especificación de unas pocas líneas en una lista de casos. La persona la aprueba: primer hito.",
+                  "mueve": {
+                    "tarea": [
+                      36,
+                      76
+                    ]
+                  },
+                  "mensajes": [
+                    {
+                      "de": "persona",
+                      "a": "spec",
+                      "etiqueta": "aprueba"
+                    }
+                  ],
+                  "sub": {
+                    "spec": "12 casos"
+                  }
+                },
+                {
+                  "texto": "El agente trabaja solo, ejecuta sus propios tests y avanza sin esperar. La persona no está en esta vuelta.",
+                  "mueve": {
+                    "tarea": [
+                      62,
+                      76
+                    ]
+                  },
+                  "estados": {
+                    "persona": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Segundo hito: la persona revisa los tests, no cada línea de código, y da el visto bueno.",
+                  "mensajes": [
+                    {
+                      "de": "persona",
+                      "a": "progreso",
+                      "etiqueta": "revisa tests"
+                    }
+                  ],
+                  "estados": {
+                    "persona": "ok"
+                  }
+                },
+                {
+                  "texto": "Hecha, sin haberse detenido. Quitar una compuerta, como la de la especificación, acelera, pero lo que falle ya no se detecta.",
+                  "mueve": {
+                    "tarea": [
+                      88,
+                      76
+                    ]
+                  },
+                  "estados": {
+                    "spec": "error"
+                  },
+                  "sub": {
+                    "spec": "sin compuerta ✗"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "persona",
+        "x": 50,
+        "y": 10,
+        "etiqueta": "Persona",
+        "tipo": "ficha",
+        "rol": "acento",
+        "movil": [
+          80,
+          8
+        ]
+      },
+      {
+        "id": "pendiente",
+        "x": 10,
+        "y": 44,
+        "etiqueta": "Pendiente",
+        "movil": [
+          30,
+          12
+        ]
+      },
+      {
+        "id": "spec",
+        "x": 36,
+        "y": 44,
+        "etiqueta": "Especificación lista",
+        "sub": "3 líneas",
+        "movil": [
+          30,
+          34
+        ]
+      },
+      {
+        "id": "progreso",
+        "x": 62,
+        "y": 44,
+        "etiqueta": "En progreso",
+        "movil": [
+          30,
+          56
+        ]
+      },
+      {
+        "id": "hecha",
+        "x": 88,
+        "y": 44,
+        "etiqueta": "Hecha",
+        "movil": [
+          30,
+          78
+        ]
+      },
+      {
+        "id": "tarea",
+        "x": 10,
+        "y": 76,
+        "etiqueta": "Tarea",
+        "tipo": "ficha",
+        "movil": [
+          72,
+          40
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "pendiente",
+        "a": "spec"
+      },
+      {
+        "de": "spec",
+        "a": "progreso"
+      },
+      {
+        "de": "progreso",
+        "a": "hecha"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Una tarea espera en pendientes. «Dentro del bucle» significa que una persona interviene en cada paso.",
+        "activos": [
+          "tarea",
+          "persona"
+        ]
+      },
+      {
+        "texto": "El agente redacta una especificación corta y la persona la revisa y la aprueba antes de seguir.",
+        "mueve": {
+          "tarea": [
+            36,
+            76
+          ]
+        },
+        "mensajes": [
+          {
+            "de": "persona",
+            "a": "spec",
+            "etiqueta": "aprueba"
+          }
+        ]
+      },
+      {
+        "texto": "El agente da un paso de implementación. La persona lo mira y lo aprueba antes del siguiente.",
+        "mueve": {
+          "tarea": [
+            62,
+            76
+          ]
+        },
+        "mensajes": [
+          {
+            "de": "persona",
+            "a": "progreso"
+          }
+        ]
+      },
+      {
+        "texto": "Otro paso, otra revisión. Nada se cuela, pero el flujo se detiene cada vez que espera a la persona: ella es el cuello de botella.",
+        "estados": {
+          "persona": "error"
+        },
+        "sub": {
+          "persona": "esperando…"
+        }
+      },
+      {
+        "texto": "Tras la última revisión la tarea queda hecha, con la persona atada al ritmo de cada vuelta.",
+        "mueve": {
+          "tarea": [
+            88,
+            76
+          ]
+        },
+        "estados": {
+          "persona": "atenuado"
+        }
+      }
+    ]
+  }
+}

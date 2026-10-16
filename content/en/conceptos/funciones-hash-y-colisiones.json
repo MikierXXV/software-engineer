@@ -1,0 +1,137 @@
+{
+  "id": "funciones-hash-y-colisiones",
+  "familia_id": "fundamentos-cs",
+  "orden": 5,
+  "simbolo": "SHA",
+  "titulo": "Hash functions, collisions and the birthday paradox",
+  "sinonimos": [
+    "hash function",
+    "función hash",
+    "hash",
+    "collision",
+    "colisión",
+    "birthday paradox",
+    "paradoja del cumpleaños",
+    "SHA-1",
+    "SHA-256",
+    "proof of work",
+    "prueba de trabajo",
+    "mining",
+    "minería",
+    "SHAttered",
+    "checksum"
+  ],
+  "resumen": "A hash function compresses inputs of any size into a finite output, so collisions are inevitable and arrive sooner than expected, as the birthday paradox shows. That is why SHA-1 was abandoned and why proof of work exploits a hash that is hard to search for and trivial to check.",
+  "idea": "A hash squeezes unlimited inputs into finite outputs, so collisions are unavoidable and arrive sooner than they seem to.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A birthday as a hash function",
+        "texto": "It turns something very varied (a person) into one of **365 values**. With 23 people there is already a 50% chance that two share a birthday.",
+        "icono": "fila"
+      },
+      {
+        "titulo": "The stamp against spam",
+        "texto": "The sender solved a small puzzle and attached the stamp; the receiver checked it instantly. It's Hashcash, the **proof of work** Bitcoin drew on.",
+        "icono": "sobre"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Unlimited inputs, finite output",
+      "texto": "SHA-1 produces 160 bits; SHA-256 and SHA-512, 256 and 512. Since there are more possible inputs than outputs, different inputs with the same result must exist: it's the **pigeonhole principle**."
+    },
+    {
+      "titulo": "What changes is the difficulty",
+      "texto": "Causing a collision is more or less hard depending on the design and the size of the output."
+    },
+    {
+      "titulo": "They arrive sooner than expected",
+      "texto": "With 23 people there is a 50% chance of a match and with 50 it exceeds 90%: you don't compare each person with a fixed date, but **everyone with everyone**."
+    },
+    {
+      "titulo": "In security, a collision matters",
+      "texto": "In a hash table it is just a dispute over a slot. If someone can craft two pieces of data with the same hash, they can pass one off as the other."
+    },
+    {
+      "titulo": "The asymmetry is exploited",
+      "texto": "Computing a hash is trivial and inverting it is hard. **Proof of work** asks for a value with a certain hash: there is no shortcut, so you try again and again, but checking costs a single hash."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "The paradox and proof of work, in code",
+    "lenguaje": "ts",
+    "intro": "Two snippets: the probability that at least two of `n` items land in the same slot, and a minimal proof of work. Note the asymmetry: mining tries many times; verifying, once.",
+    "variantes": [
+      {
+        "etiqueta": "Birthday",
+        "codigo": "// Probability that at least two of n items land in one of N slots\nfunction collisionProbability(n: number, N: number): number {\n  let noCollision = 1\n  for (let i = 0; i < n; i++) {\n    noCollision *= (N - i) / N     // the i-th one avoids the i before it\n  }\n  return 1 - noCollision\n}\n\nconsole.log(collisionProbability(23, 365))   // ≈ 0.51: 50% with only 23\nconsole.log(collisionProbability(50, 365))   // ≈ 0.97: over 90% with 50",
+        "nota": "Every new item pairs up with **all** the previous ones: comparisons grow much faster than the group."
+      },
+      {
+        "etiqueta": "Proof of work",
+        "codigo": "async function sha256(text: string): Promise<string> {\n  const bytes = new TextEncoder().encode(text)\n  const hash = await crypto.subtle.digest(\"SHA-256\", bytes)\n  return Array.from(new Uint8Array(hash))\n    .map(b => b.toString(16).padStart(2, \"0\"))\n    .join(\"\")\n}\n\n// Look for a value whose hash, together with the data, starts with zeros: no shortcut, just try and try\nasync function mine(data: string, zeros: number): Promise<number> {\n  let value = 0\n  while (!(await sha256(data + value)).startsWith(\"0\".repeat(zeros))) value++\n  return value\n}\n\n// Checking a solution already found takes a single hash\nasync function verify(data: string, value: number, zeros: number): Promise<boolean> {\n  return (await sha256(data + value)).startsWith(\"0\".repeat(zeros))\n}",
+        "nota": "The more zeros required, the more attempts on average to mine; verifying still costs **a single hash**."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: the lines are this site's, not the video's. They follow the ideas the source explains (the birthday probability and proof of work)."
+  },
+  "error_tipico": {
+    "titulo": "Confusing a collision with a preimage",
+    "texto": "In 2017 a team from Google and an Amsterdam institute produced two different files with the same SHA-1, over twenty years after 1995. It is a **collision**: both are crafted together. Finding a file that matches an existing hash is still not practical."
+  },
+  "cuando": {
+    "si": [
+      "**Hash table**: the collision gets resolved and is just a dispute over a slot.",
+      "**Security**: migrate to SHA-256 if you were using SHA-1.",
+      "**Proof of work**: something hard to find and trivial to check."
+    ],
+    "no": [
+      "**SHA-1** in security: it has had practical collisions since 2017, and it was used in signatures, version control and integrity."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "From toll to mining",
+      "texto": "Proof of work began as a toll against spam and Bitcoin turned it into a race between miners, whose electricity cost protects the chain."
+    }
+  ],
+  "puntos_clave": [
+    "Unlimited inputs and finite outputs: collisions are inevitable",
+    "Birthday paradox: with 23 people there is a 50% chance of a match because all pairs are compared",
+    "A collision in a hash table is resolved; in security it lets one piece of data impersonate another",
+    "SHA-1 (160 bits) has had practical collisions since 2017; SHA-256 is recommended",
+    "Proof of work: hard to find by brute force, instant to verify"
+  ],
+  "matices": [
+    "The video's example of logging in with another password that gives the same hash is a simplification: that would be a preimage, harder than the demonstrated collision.",
+    "The video, from 2021, gives electricity figures for mining and counts Ethereum among proof-of-work chains; Ethereum moved to proof of stake in September 2022.",
+    "Since 2020 there are even chosen-prefix collisions for SHA-1 (two documents with different beginnings chosen by the attacker), more dangerous than the 2017 one; even so, inverting an existing hash remains out of reach."
+  ],
+  "video": {
+    "id": "J1_UIf17p7I",
+    "titulo": "Algoritmos y Estructuras de Datos en el Mundo Real: La Paradoja del Cumpleaños",
+    "inicio": "03:35",
+    "segundos": 215,
+    "url": "https://www.youtube.com/watch?v=J1_UIf17p7I&t=215s",
+    "que_cuenta": "Raises the paradox with the figures of 23 and 50 people and explains it with the comparison of all pairs."
+  },
+  "tambien_en": [
+    {
+      "id": "Rdcv7tJGAtU",
+      "titulo": "¿Por qué BITCOIN consume tanta ENERGÍA? ¡Veamos la alternativa!"
+    }
+  ],
+  "relacionados": [
+    "tabla-hash",
+    "notacion-asintotica"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A grid of 365 slots that gets marked with dates and a probability curve that rises with the number of people; a funnel with many inputs spread over few outputs where some receive two; and a race of miners trying values until they find a hash that starts with zeros.",
+    "interaccion": "The user adds people and sees the probability of a match; reduces the output bits to cause collisions and launches mining adjusting the difficulty."
+  }
+}

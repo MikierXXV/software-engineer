@@ -1,0 +1,297 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A tree of game entities: a boss with a squad of minions and a weapon, and a subgroup with two archers. A command, move or draw, enters through the root and is passed on to every piece, whether a leaf or a composite that in turn passes it to its children. Adding a new piece doesn't change the code that gives the command.",
+    "resolucion": "Composite treats a single piece and a group of pieces the same way: whoever gives the command doesn't distinguish and doesn't need to walk the tree, because each composite passes it on to its children.",
+    "controles": [
+      {
+        "id": "orden",
+        "etiqueta": "Command",
+        "opciones": [
+          {
+            "id": "mover",
+            "etiqueta": "move()"
+          },
+          {
+            "id": "dibujar",
+            "etiqueta": "draw()",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "The squad has leaves (minions, weapon) and a composite (subgroup).",
+                  "activos": [
+                    "jefe",
+                    "sub"
+                  ]
+                },
+                {
+                  "texto": "The engine asks the boss to draw(): it doesn't know what's inside.",
+                  "mensajes": [
+                    {
+                      "de": "motor",
+                      "a": "jefe",
+                      "etiqueta": "draw()"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The boss draws itself and forwards the command to each child.",
+                  "mensajes": [
+                    {
+                      "de": "jefe",
+                      "a": "e1",
+                      "etiqueta": "draw()"
+                    },
+                    {
+                      "de": "jefe",
+                      "a": "arma",
+                      "etiqueta": "draw()"
+                    },
+                    {
+                      "de": "jefe",
+                      "a": "sub",
+                      "etiqueta": "draw()"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The subgroup, which is another composite, forwards it to its own.",
+                  "mensajes": [
+                    {
+                      "de": "sub",
+                      "a": "a1",
+                      "etiqueta": "draw()"
+                    },
+                    {
+                      "de": "sub",
+                      "a": "a2",
+                      "etiqueta": "draw()"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The whole scene is drawn with a single call from outside.",
+                  "activos": [
+                    "jefe",
+                    "e1",
+                    "arma",
+                    "sub",
+                    "a1",
+                    "a2"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "motor",
+        "x": 8,
+        "y": 50,
+        "etiqueta": "Engine",
+        "sub": "gives the command",
+        "rol": "acento",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "jefe",
+        "x": 32,
+        "y": 50,
+        "etiqueta": "Boss",
+        "sub": "composite",
+        "movil": [
+          50,
+          26
+        ]
+      },
+      {
+        "id": "e1",
+        "x": 62,
+        "y": 16,
+        "etiqueta": "Minion",
+        "sub": "leaf",
+        "movil": [
+          17,
+          48
+        ]
+      },
+      {
+        "id": "arma",
+        "x": 62,
+        "y": 40,
+        "etiqueta": "Weapon",
+        "sub": "leaf",
+        "movil": [
+          50,
+          48
+        ]
+      },
+      {
+        "id": "sub",
+        "x": 62,
+        "y": 66,
+        "etiqueta": "Subgroup",
+        "sub": "composite",
+        "movil": [
+          83,
+          48
+        ]
+      },
+      {
+        "id": "a1",
+        "x": 90,
+        "y": 56,
+        "etiqueta": "Archer 1",
+        "sub": "leaf",
+        "movil": [
+          60,
+          76
+        ]
+      },
+      {
+        "id": "a2",
+        "x": 90,
+        "y": 80,
+        "etiqueta": "Archer 2",
+        "sub": "leaf",
+        "movil": [
+          87,
+          76
+        ]
+      },
+      {
+        "id": "nuevo",
+        "x": 90,
+        "y": 22,
+        "etiqueta": "Shield",
+        "sub": "new piece",
+        "oculto": true,
+        "movil": [
+          17,
+          76
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "motor",
+        "a": "jefe"
+      },
+      {
+        "de": "jefe",
+        "a": "e1"
+      },
+      {
+        "de": "jefe",
+        "a": "arma"
+      },
+      {
+        "de": "jefe",
+        "a": "sub"
+      },
+      {
+        "de": "sub",
+        "a": "a1"
+      },
+      {
+        "de": "sub",
+        "a": "a2"
+      },
+      {
+        "de": "jefe",
+        "a": "nuevo",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The boss is a composite: it has leaves (minion, weapon) and another composite (subgroup).",
+        "activos": [
+          "jefe",
+          "sub"
+        ]
+      },
+      {
+        "texto": "The engine asks the boss to move(). It doesn't know what's inside or how many pieces there are.",
+        "mensajes": [
+          {
+            "de": "motor",
+            "a": "jefe",
+            "etiqueta": "move()"
+          }
+        ]
+      },
+      {
+        "texto": "The boss moves and forwards the command to each child, leaf or composite.",
+        "mensajes": [
+          {
+            "de": "jefe",
+            "a": "e1",
+            "etiqueta": "move()"
+          },
+          {
+            "de": "jefe",
+            "a": "arma",
+            "etiqueta": "move()"
+          },
+          {
+            "de": "jefe",
+            "a": "sub",
+            "etiqueta": "move()"
+          }
+        ]
+      },
+      {
+        "texto": "The subgroup, another composite, hands the same command to its archers.",
+        "mensajes": [
+          {
+            "de": "sub",
+            "a": "a1",
+            "etiqueta": "move()"
+          },
+          {
+            "de": "sub",
+            "a": "a2",
+            "etiqueta": "move()"
+          }
+        ]
+      },
+      {
+        "texto": "A shield is added to the boss: the engine keeps giving the same command and nothing changes.",
+        "muestra": [
+          "nuevo",
+          "jefe>nuevo"
+        ],
+        "activos": [
+          "nuevo"
+        ]
+      },
+      {
+        "texto": "The next command already reaches the shield, without touching the code of whoever gives it.",
+        "mensajes": [
+          {
+            "de": "motor",
+            "a": "jefe",
+            "etiqueta": "move()"
+          },
+          {
+            "de": "jefe",
+            "a": "nuevo",
+            "etiqueta": "move()"
+          }
+        ]
+      }
+    ],
+    "proporcion": [
+      2.3333333333333335,
+      0.62
+    ]
+  }
+}

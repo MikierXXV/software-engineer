@@ -1,0 +1,148 @@
+{
+  "id": "decorator",
+  "familia_id": "diseno-software",
+  "orden": 6,
+  "simbolo": "Dc",
+  "titulo": "Decorator",
+  "sinonimos": [
+    "decorator",
+    "decorador",
+    "wrapper",
+    "envoltorio",
+    "composition",
+    "composición",
+    "FilterInputStream",
+    "BufferedInputStream",
+    "class explosion",
+    "explosión de clases",
+    "annotations",
+    "anotaciones",
+    "@decorator"
+  ],
+  "resumen": "Decorator adds behavior to an object by wrapping it in another that fulfills its same interface and delegates to it, without touching its code or creating a subclass for each combination of extras. The layers stack like those of an onion, order matters and Java's stream library uses it daily.",
+  "idea": "Decorator adds behavior by wrapping an object in another with the same interface that delegates to it, with no subclass for every combination of extras.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "The layers of an onion",
+        "texto": "A base enemy and, on top, layers: the helmet holds the armor, which holds the enemy. From outside nobody tells an enemy from a decorated one; inside, each layer wraps the next.",
+        "icono": "capas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The problem: a class per combination",
+      "texto": "If enemies can wear a helmet, armor or both, inheritance needs a class per combination, and each new item, like gloves, doubles the list. **Strategy** doesn’t fit either: it would need one strategy per combination."
+    },
+    {
+      "titulo": "Compose instead of inherit",
+      "texto": "**Decorator**, a structural pattern, changes the approach: a basic enemy and small pieces placed on top that alter one specific operation, such as the damage calculation."
+    },
+    {
+      "titulo": "Same interface, another inside",
+      "texto": "A decorator meets the same interface as the decorated object and keeps a reference to another of that type. A decorator wraps the base or another decorator."
+    },
+    {
+      "titulo": "The base decorator delegates",
+      "texto": "Concrete ones receive the component in the constructor and override only what they change. Adding an extra is creating **a single class**."
+    },
+    {
+      "titulo": "The message goes down",
+      "texto": "The request travels layer by layer and each can **complete** the inner layer’s answer or **replace** it. That is why layer order matters."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Layers that add up and a layer that logs",
+    "intro": "Two uses of the same mold: a decorator implements the component’s interface and also contains another component.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Damage layers",
+        "codigo": "interface Enemy {\n  takeDamage(damage: number): number\n}\n\nclass BaseEnemy implements Enemy {\n  takeDamage(damage: number) { return damage }\n}\n\nabstract class Decorator implements Enemy {        // base decorator: only delegates\n  constructor(protected inner: Enemy) {}\n  takeDamage(damage: number) { return this.inner.takeDamage(damage) }\n}\n\nclass Helmet extends Decorator {                   // halves the damage\n  takeDamage(damage: number) { return super.takeDamage(damage) / 2 }\n}\nclass Armor extends Decorator {                    // divides by one and a half\n  takeDamage(damage: number) { return super.takeDamage(damage) / 1.5 }\n}\n\n// the helmet holds the armor, which holds the enemy\nconst enemy: Enemy = new Helmet(new Armor(new BaseEnemy()))\nconsole.log(enemy.takeDamage(30))                  // 10: the layers add up",
+        "nota": "A helmet that halves and armor that divides by one and a half **stack** their effects: of 30 damage, 10 gets through."
+      },
+      {
+        "etiqueta": "Logging queries",
+        "codigo": "interface Query {\n  run(text: string): string\n}\n\nclass RealQuery implements Query {\n  run(text: string) { return \"rows of \" + text }\n}\n\nclass WithLog implements Query {                   // the real class is not edited\n  constructor(private inner: Query) {}\n  run(text: string) {\n    console.log(\"before:\", text)\n    const result = this.inner.run(text)\n    console.log(\"after:\", result)\n    return result\n  }\n}\n\nconst query: Query = new WithLog(new RealQuery())\nquery.run(\"users\")",
+        "nota": "To log every query you **don’t edit the class**: the decorator writes, calls the real query and writes again."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the source’s examples (enemies with helmet and armor, query logging), but the lines are this site’s, not the video’s."
+  },
+  "error_tipico": {
+    "titulo": "Forgetting that layer order matters",
+    "texto": "If every layer divides, order doesn't matter; if one **subtracts** and another **divides**, it does: from a 10-point attack, a helmet that removes 2 and armor that halves leave 4 or 3, depending on which is outside. Document and test the order, and rule out combinations that make no sense. Try it in the machine: switch “Armor outside” and “Helmet outside”."
+  },
+  "cuando": {
+    "si": [
+      "You want to add extras to an object **without touching its code** or making a subclass per combination.",
+      "The extras must be **combinable** and work on any base, even a new one.",
+      "Typical cases: logs, permissions, cache, metrics, timings or retries."
+    ],
+    "no": [
+      "Layer **order** changes the result: document it and test it.",
+      "Some combinations **make no sense** and are worth ruling out up front.",
+      "It looks like **Proxy** and **Adapter**, but the intent differs: Decorator adds capabilities and keeps the interface."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Order is set at build time, but can change",
+      "texto": "It is set when building and can change at runtime, taking off the helmet after a hit or adding a temporary boost. A helmet that, on a head hit, answers zero without asking what is underneath **cuts the chain**."
+    },
+    {
+      "titulo": "It is in Java’s standard library",
+      "texto": "In Java, `InputStream` acts as the abstract component, `FilterInputStream` as the base decorator and `BufferedInputStream` as a concrete decorator that adds a read buffer."
+    },
+    {
+      "titulo": "The at-sign decorators",
+      "texto": "The at-sign decorators of Python (like Flask's routes) or TypeScript apply the same idea of wrapping, though they are not exactly the catalog’s pattern."
+    }
+  ],
+  "puntos_clave": [
+    "The decorator implements the same interface as the component and also contains another component",
+    "Avoids a subclass for every combination of extras: dynamic composition instead of inheritance",
+    "Layers stack; each can complete, replace or cut the chain",
+    "The order of the layers changes the result: document it and test it",
+    "Real examples: logs, permissions, cache and metrics, and java.io's input streams"
+  ],
+  "matices": [
+    "The onion metaphor simplifies: depending on the implementation, a decorator can't always be removed from the chain once created.",
+    "The video quickly dismisses Strategy for this case; in other contexts the two are combined.",
+    "The damage example is illustrative and there are no general rules for choosing the order."
+  ],
+  "video": {
+    "id": "nLy4x_LPPWU",
+    "titulo": "DECORATOR | Patrones de diseño",
+    "inicio": "03:05",
+    "segundos": 185,
+    "url": "https://www.youtube.com/watch?v=nLy4x_LPPWU&t=185s",
+    "que_cuenta": "Defines component and decorator and explains the layered structure with an enemy wearing armor and a helmet."
+  },
+  "tambien_en": [
+    {
+      "id": "Ab9HxiPLryg",
+      "titulo": "Patrón DECORATOR con CÓDIGO | Ejemplo REAL"
+    },
+    {
+      "id": "rqOaZf4xMlI",
+      "titulo": "7 Patrones de Diseño que todo Programador Debería Conocer"
+    }
+  ],
+  "relacionados": [
+    "bridge",
+    "composite",
+    "strategy",
+    "patrones-de-diseno",
+    "principios-solid"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "An enemy surrounded by concentric layers of helmet and armor with a damage arrow that passes through each and changes value after every layer; beside it, a table of combinations that grows with each extra versus a linear stack of decorators, and the class tree of Java's streams with each role colored.",
+    "interaccion": "The user adds, removes and reorders decorators and sees how the final damage changes; activates a helmet that cuts the chain and checks which layers stop executing."
+  }
+}

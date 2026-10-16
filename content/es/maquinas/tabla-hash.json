@@ -1,0 +1,94 @@
+{
+  "mecanica": "tabla-hash-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Una caja «hash» entre la clave que toca insertar y una columna de casillas numeradas. Al insertar, la clave pasa por la caja, recibe el número de su casilla y se coloca al final de la cadena de esa casilla; si la casilla ya tenía claves hay una colisión y la cadena crece. Tocar una clave guardada la busca: recorre su cadena y cuenta los pasos. Se puede elegir una función que reparte bien o una mala que concentra las claves, y el número de casillas; en modo reto hay que adivinar en qué casilla cae cada clave. Debajo, medidores de casillas ocupadas, colisiones, cadena más larga y pasos de la última búsqueda.",
+    "resolucion": "Buscar en una tabla hash es calcular la casilla e ir directo: tiempo constante de media. Con una función mala o con pocas casillas las cadenas crecen y la búsqueda degenera en recorrer una lista.",
+    "casillas": [
+      8,
+      5
+    ],
+    "claves": [
+      "ana",
+      "luis",
+      "eva",
+      "pablo",
+      "marta",
+      "jorge",
+      "sara",
+      "juan",
+      "rosa",
+      "pedro",
+      "nora",
+      "diego"
+    ],
+    "guion": [
+      {
+        "accion": "intro"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "insertar"
+      },
+      {
+        "accion": "buscar",
+        "arg": "sara"
+      }
+    ],
+    "rotulos": {
+      "th_ctl_funcion": "Función de hash",
+      "th_f_buena": "Reparte bien",
+      "th_f_mala": "Mala (longitud de la clave)",
+      "th_ctl_casillas": "Casillas",
+      "th_btn_insertar": "Insertar la siguiente",
+      "th_btn_buscar": "Buscar la última",
+      "th_btn_reto": "Reto: adivina la casilla",
+      "th_t_clave": "Siguiente",
+      "th_t_hash": "Función",
+      "th_t_casillas": "Casillas",
+      "th_hash": "hash",
+      "th_sin_claves_rotulo": "—",
+      "th_aria_clave": "Siguiente clave: {k}. Pulsa para insertarla",
+      "th_aria_sin_claves": "No quedan claves por insertar",
+      "th_aria_nodo": "Clave {k}. Pulsa para buscarla",
+      "th_aria_casilla": "Casilla {i}. Pulsa si crees que la clave cae aquí",
+      "th_m_ocupadas": "Casillas ocupadas",
+      "th_m_ocupadas_v": "{o} de {m}",
+      "th_m_colisiones": "Colisiones",
+      "th_m_cadena": "Cadena más larga",
+      "th_m_busqueda": "Última búsqueda",
+      "th_m_busqueda_v": "{p} {p|paso|pasos} de {n}",
+      "th_intro": "Una tabla de {m} casillas, vacía. Toca la clave de la izquierda para **insertarla**: la función de hash la convierte en el número de su casilla.",
+      "th_inserta": "hash(«{k}») = **{i}**: la casilla {i} estaba libre y la clave se guarda ahí.",
+      "th_colision": "hash(«{k}») = **{i}**, pero la casilla {i} ya tenía {n} {n|clave|claves}: es una **colisión**. La clave se encadena detrás de las que ya había.",
+      "th_degenera": "Una cadena de {n}: buscar aquí ya cuesta {n} pasos, casi como recorrer una lista.",
+      "th_sin_claves": "No quedan claves por insertar. Busca alguna tocándola, o reinicia.",
+      "th_busca": "Busca «{k}»: calcula hash = **{i}**, va directo a esa casilla y recorre su cadena: **{p} {p|paso|pasos}**, no los {n} de la tabla entera.",
+      "th_busca_no": "Busca «{k}»: va a la casilla **{i}**, recorre {p} {p|clave|claves} sin encontrarla y concluye que no está.",
+      "th_busca_vacia": "Todavía no hay nada que buscar. Inserta alguna clave.",
+      "th_reto_on": "Modo **reto**: antes de insertar, tendrás que tocar el número de la casilla donde crees que caerá la clave.",
+      "th_reto_off": "Modo reto desactivado.",
+      "th_reto_pregunta": "**Reto:** ¿en qué casilla cae «{k}»? Toca su número.",
+      "th_reto_ok": "**¡Eso es!** Era la casilla {i}.",
+      "th_reto_fallo": "**No: «{k}» cae en la {i}, no en la {r}.** La función es la misma para la misma clave, pero no se puede adivinar sin calcularla.",
+      "th_reto_marcador": "Llevas {a} de {t}."
+    }
+  }
+}

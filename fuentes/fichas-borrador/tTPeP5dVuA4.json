@@ -1,0 +1,140 @@
+{
+  "video": {
+    "id": "tTPeP5dVuA4",
+    "titulo": "4 PRINCIPIOS de la PROGRAMACIÓN ORIENTADA A OBJETOS",
+    "url": "https://www.youtube.com/watch?v=tTPeP5dVuA4",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "objetos-y-clases",
+      "titulo": "Objetos, clases e instancias",
+      "resumen": "La programación orientada a objetos modela el sistema como objetos que agrupan datos (atributos) y lógica (métodos). La clase es el molde y cada instancia tiene su propio estado.",
+      "desarrollo": "En el paradigma procedural el código se organiza como una secuencia de pasos con funciones por un lado y datos por otro. La orientación a objetos cambia el foco: en lugar de pensar en funciones sueltas, se piensa en componentes que interactúan. Cada componente es un objeto, es decir, un grupo de variables (atributos) y funciones (métodos) que van juntas. Es una abstracción adicional que ayuda en sistemas grandes.\n\nDecidir qué objetos hay y cómo son depende del problema, y esa fase se llama modelado. Por ejemplo, un animal puede tener una edad como atributo y un método que lo hace envejecer. Esa descripción general es la clase. A partir de ella se crean instancias, cada una con su propio estado: un gato de veintidós años y un perro de tres comparten la misma lógica, pero la edad de cada uno es independiente, así que llamar al mismo método sobre uno u otro da resultados distintos.\n\nSobre esta base se asientan los cuatro principios: encapsulación, abstracción, herencia y polimorfismo, herramientas para escribir código más reutilizable y limpio.",
+      "puntos_clave": [
+        "Un paradigma es un estilo de programar con sus guías",
+        "Un objeto agrupa atributos y métodos",
+        "La clase define el molde y las instancias son los ejemplares",
+        "Cada instancia tiene su propio estado y comparte la lógica",
+        "El modelado decide qué objetos hay en cada problema"
+      ],
+      "cita_video": {
+        "inicio": "01:03",
+        "url": "https://www.youtube.com/watch?v=tTPeP5dVuA4&t=63s",
+        "que_cuenta": "Define objeto, atributo, método y clase con el ejemplo del animal y sus instancias gato y perro."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un molde (clase Animal) que genera varias tarjetas con edades y nombres distintos, cada una con su botón de envejecer.",
+        "interaccion": "El usuario crea instancias y pulsa envejecer en una de ellas; solo cambia la edad de esa, mientras la lógica es la misma."
+      },
+      "relacionados": ["encapsulacion", "abstraccion", "herencia", "polimorfismo"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "encapsulacion",
+      "titulo": "Encapsulación",
+      "resumen": "Cada objeto protege su estado interno y solo permite cambiarlo a través de sus propios métodos, evitando usos indebidos desde fuera.",
+      "desarrollo": "La encapsulación busca que cada objeto sea responsable de su información. Los atributos internos no deberían ser accesibles desde fuera, y la única forma de modificarlos es llamar a las funciones que el propio objeto ofrece. Eso permite mantener el estado a salvo de modificaciones que lo dejen inconsistente.\n\nImagina un objeto cuenta bancaria con un saldo. Si cualquiera pudiera escribir directamente en el saldo, sería posible dejarlo en un valor absurdo. Si solo se puede cambiar mediante un método de ingreso o retirada, ese método puede validar las reglas, como no permitir retiradas por encima del límite.\n\nDe ahí nacen los getters y los setters, métodos clásicos de lenguajes como Java o C++ para leer y modificar atributos de forma controlada. La idea de fondo es más importante que la fórmula: restringir el acceso para poder cambiar la implementación interna sin romper a quien usa el objeto.",
+      "puntos_clave": [
+        "Los atributos internos no son accesibles desde fuera",
+        "El estado solo cambia mediante los métodos del objeto",
+        "Protege de resultados inesperados por usos indebidos",
+        "Los getters y setters son la forma clásica de acceso controlado",
+        "Permite validar los cambios en un único lugar"
+      ],
+      "cita_video": {
+        "inicio": "02:47",
+        "url": "https://www.youtube.com/watch?v=tTPeP5dVuA4&t=167s",
+        "que_cuenta": "Presenta la encapsulación como responsabilidad del objeto sobre su estado y menciona los getters y setters."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un objeto representado como una cápsula con el atributo en el centro y puertas (métodos) como única entrada.",
+        "interaccion": "El usuario intenta modificar el atributo directamente y falla; luego usa un método con validación y comprueba que acepta o rechaza el valor."
+      },
+      "relacionados": ["objetos-y-clases", "abstraccion"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "abstraccion",
+      "titulo": "Abstracción",
+      "resumen": "Los objetos se usan como cajas negras: se conoce cómo interactuar con ellos, no cómo funcionan por dentro, lo que permite cambiar la implementación sin afectar a quien los usa.",
+      "desarrollo": "La abstracción consiste en pensar en cada objeto por lo que ofrece y no por la manera en que lo logra. Un teléfono móvil es el ejemplo físico: usamos sus botones y pantallas para llamar o abrir una aplicación, mientras que su electrónica interna nos es ajena y tampoco la necesitamos.\n\nEn código, el beneficio es la libertad de cambiar la implementación. Supón una clase que entrega datos: quien la usa no debería enterarse de si los saca de SQL, de un archivo plano o de una API remota. Una fuente se sustituye por otra sin tocar el resto del sistema.\n\nEso da flexibilidad y abre la puerta a técnicas posteriores, como los tests con implementaciones falsas o la intercambiabilidad de componentes. Se consigue definiendo bien la interfaz pública del objeto, es decir, el conjunto de operaciones que ofrece, y ocultando el resto.",
+      "puntos_clave": [
+        "Pensar en objetos como cajas negras",
+        "Se conoce la forma de interactuar, no la implementación",
+        "Permite cambiar la implementación sin romper a los usuarios",
+        "Una buena interfaz pública oculta los detalles",
+        "Facilita pruebas y sustitución de componentes"
+      ],
+      "cita_video": {
+        "inicio": "03:36",
+        "url": "https://www.youtube.com/watch?v=tTPeP5dVuA4&t=216s",
+        "que_cuenta": "Usa el teléfono móvil como analogía y un repositorio de datos como ejemplo de implementación intercambiable."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una caja negra con una interfaz de botones y, debajo, tres implementaciones intercambiables (SQL, fichero, web).",
+        "interaccion": "El usuario cambia la implementación subyacente y comprueba que las llamadas externas siguen funcionando igual."
+      },
+      "relacionados": ["encapsulacion", "polimorfismo"],
+      "avisos_rigor": [
+        "El vídeo no distingue entre abstracción y ocultación de información: en la práctica se solapan con la encapsulación"
+      ]
+    },
+    {
+      "id": "herencia",
+      "titulo": "Herencia",
+      "resumen": "Permite definir clases hijas que reutilizan atributos y métodos de una clase padre y añaden los suyos, formando jerarquías.",
+      "desarrollo": "La herencia busca la reutilización. Se define una clase general, como Animal con edad y el método envejecer, y a partir de ella se crean clases especializadas. Un animal acuático hereda todo lo anterior y suma un atributo, el número de aletas, y un método, nadar. Un animal terrestre hereda lo mismo y añade piernas y andar.\n\nAsí la lógica de envejecer se escribe una sola vez y sirve para ambas. Las clases hijas se centran en lo que las distingue. Esa relación se interpreta como «es un»: un animal acuático es un animal.\n\nEs el principio más conocido, pero conviene usarla con criterio: las jerarquías profundas se vuelven rígidas y difíciles de cambiar, y muchas veces conviene preferir la composición. En el ejemplo del vídeo, donde la jerarquía es corta y la relación natural, funciona bien.",
+      "puntos_clave": [
+        "Las clases hijas reutilizan lo de la clase padre",
+        "Cada hija añade atributos y métodos propios",
+        "Evita repetir la lógica común",
+        "La relación es de tipo «es un»",
+        "Jerarquías demasiado profundas pueden ser un problema"
+      ],
+      "cita_video": {
+        "inicio": "04:48",
+        "url": "https://www.youtube.com/watch?v=tTPeP5dVuA4&t=288s",
+        "que_cuenta": "Explica la herencia con animales acuáticos y terrestres que comparten la lógica de envejecer."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de clases con Animal en la raíz y Acuático y Terrestre como hijas; los miembros heredados se muestran en un color y los propios en otro.",
+        "interaccion": "El usuario añade un método a la clase padre y ve cómo aparece automáticamente en las hijas, o lo añade solo a una hija."
+      },
+      "relacionados": ["objetos-y-clases", "polimorfismo"],
+      "avisos_rigor": [
+        "La advertencia sobre jerarquías profundas y la preferencia por composición no figuran en el vídeo: es un matiz añadido"
+      ]
+    },
+    {
+      "id": "polimorfismo",
+      "titulo": "Polimorfismo",
+      "resumen": "Permite tratar objetos de distintas clases a través de un tipo común, de modo que la misma llamada ejecuta el comportamiento propio de cada clase concreta.",
+      "desarrollo": "El polimorfismo es la capacidad de procesar objetos de distintas maneras con una misma interfaz. Siguiendo con los animales, imagina dos clases hijas de animal terrestre: cuadrúpedo y bípedo. Ambos andan, pero de forma distinta, así que cada uno redefine el método andar.\n\nLo valioso es lo que se gana al declarar andar en el padre. Una función de moverse, típica en un videojuego, que lleva una entidad de un punto a otro, solo necesita recibir un animal terrestre y llamar a andar. No le importa qué tipo concreto sea. Al ejecutarse, se invoca la versión correspondiente: la de cuatro patas o la de dos.\n\nAsí el código general no se llena de condicionales que comprueban el tipo y se pueden añadir nuevos tipos sin tocar lo ya escrito. Sobre estos cuatro pilares se levantan ideas posteriores como los principios SOLID o los patrones de diseño.",
+      "puntos_clave": [
+        "Misma llamada, distinto comportamiento según el tipo real",
+        "Las clases hijas redefinen el método del padre",
+        "El código que usa el tipo común no necesita saber cuál es",
+        "Evita cadenas de condicionales por tipo",
+        "Base de SOLID y de muchos patrones de diseño"
+      ],
+      "cita_video": {
+        "inicio": "06:03",
+        "url": "https://www.youtube.com/watch?v=tTPeP5dVuA4&t=363s",
+        "que_cuenta": "Muestra cómo una función que recibe un animal terrestre usa el método andar de cuadrúpedos y bípedos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una función moverse que recibe un animal y varios tipos que llegan (cuadrúpedo, bípedo); la animación de andar cambia según el tipo.",
+        "interaccion": "El usuario elige el animal que se pasa a la función y ve cómo el mismo botón produce una marcha diferente."
+      },
+      "relacionados": ["herencia", "abstraccion"],
+      "avisos_rigor": []
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "compiladores-e-interpretes",
+  "familia_id": "fundamentos-cs",
+  "orden": 15,
+  "simbolo": "cc",
+  "titulo": "Compilers and interpreters",
+  "sinonimos": [
+    "compiler",
+    "compilador",
+    "interpreter",
+    "intérprete",
+    "JIT",
+    "bytecode",
+    "JVM",
+    "AST",
+    "syntax tree",
+    "árbol de sintaxis",
+    "lexical analysis",
+    "análisis léxico",
+    "tokens",
+    "grammar",
+    "gramática",
+    "parser",
+    "symbol table",
+    "tabla de símbolos",
+    "transpile",
+    "transpilar",
+    "Tree-sitter"
+  ],
+  "resumen": "A compiler translates the whole program into machine code before running it and an interpreter runs it on the fly; the JVM and the JIT mix both ideas. Both go through the same phases: tokens, a syntax tree according to a grammar, a symbol table and code generation.",
+  "idea": "A compiler translates the whole program before running it and an interpreter runs it as it goes; the JVM and JIT mix both ideas.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Translating a whole book",
+        "texto": "The compiler hands over the book already translated: it takes longer first, but then it reads straight through, and a typo shows up **before printing**.",
+        "icono": "libro"
+      },
+      {
+        "titulo": "An interpreter at the conference",
+        "texto": "The interpreter translates sentence by sentence while the speaker talks: it works in any room, and a slip is only noticed **when that sentence arrives**.",
+        "icono": "mensaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Tokens",
+      "texto": "Lexical analysis groups characters into tokens (numbers, parentheses, keywords, identifiers) and discards comments and whitespace."
+    },
+    {
+      "titulo": "The syntax tree",
+      "texto": "Syntax analysis checks that they combine properly and builds the abstract syntax tree: `1 + 2 * 3` is a sum with children 1 and a multiplication."
+    },
+    {
+      "titulo": "A recursive grammar",
+      "texto": "The grammar looks like a regular expression, but it allows recursion —a sum is a sum, a plus and another sum, or a number—: it nests parentheses, something a regular expression can't count."
+    },
+    {
+      "titulo": "The symbol table",
+      "texto": "Walking the tree fills the symbol table, with names, types and functions, to detect a type error and calculate the memory needed."
+    },
+    {
+      "titulo": "Generate code, or run",
+      "texto": "The compiler translates each node into instructions for the architecture; an interpreter, instead of translating it, runs each node on the spot. Almost everything comes down to walking trees."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Compiled, interpreted and in between",
+    "columnas": [
+      "Compiler",
+      "Interpreter",
+      "JVM and JIT"
+    ],
+    "filas": [
+      {
+        "criterio": "What it does",
+        "valores": [
+          "Translates the whole program to native instructions and produces a binary",
+          "Reads the code while it runs",
+          "Compiles to bytecode, instructions for an imaginary machine"
+        ]
+      },
+      {
+        "criterio": "Examples",
+        "valores": [
+          "C++, Go, Rust",
+          "JavaScript, Python (in their classic form)",
+          "Java, Kotlin"
+        ]
+      },
+      {
+        "criterio": "Portability",
+        "valores": [
+          "Tied to an architecture: one binary per platform",
+          "One implementation of the interpreter per platform is enough",
+          "The JVM is native, one version per architecture; the same bytecode runs on a phone and on a server"
+        ]
+      },
+      {
+        "criterio": "Errors",
+        "valores": [
+          "It usually stops them before generating the binary",
+          "They only show up when that line is reached",
+          "Interpreting bytecode cost performance: the JIT translates the most-used blocks to native"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Expecting the error at the same moment",
+    "texto": "With an interpreter, using a variable that doesn't exist only fails when that line is reached, with the earlier ones already run; a compiler usually stops it before. Try it in the machine: switch “How it runs” to “Interpreted”."
+  },
+  "cuando": {
+    "si": [
+      "**Compile**: you want a fast, compact binary.",
+      "**Interpret**: you want portability with one implementation per platform.",
+      "**JVM and JIT**: the same bytecode on a phone and a server, with intermediate performance."
+    ],
+    "no": [
+      "**Compiled**, if you don't want a binary per architecture.",
+      "**Interpreted**, if you don't want to discover errors at runtime."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "The cost of changing architecture",
+      "texto": "It was seen in the move from Intel Macs to M1: the Rosetta 2 translation layer was needed for programs compiled for Intel, and translating costs performance."
+    },
+    {
+      "titulo": "TypeScript, an in-between case",
+      "texto": "It is transpiled to JavaScript and checks types before running, but what finally runs is JavaScript."
+    },
+    {
+      "titulo": "The tree feeds editors",
+      "texto": "Editors use the syntax tree to color, fold and refactor, and tools such as Tree-sitter do it more reliably than regular expressions."
+    }
+  ],
+  "puntos_clave": [
+    "Compiling is translating everything into native code before running; interpreting is running as it is read",
+    "A native binary is tied to an architecture; the interpreter gives portability but errors appear at runtime",
+    "The JVM runs bytecode and the JIT compiles hot fragments to native",
+    "Phases: tokens, a syntax tree according to a recursive grammar, a symbol table and code generation",
+    "The AST also feeds editors and refactoring tools"
+  ],
+  "matices": [
+    "The split between compiled and interpreted is a simplification: Python compiles to bytecode before running it and JavaScript engines use JIT, so the boundary is blurry.",
+    "That compiled languages are “safer” refers only to errors detectable at compile time, not to security in general.",
+    "The JVM's “intermediate” performance is a qualitative claim: once the JIT has warmed up it can approach that of a native binary; it depends on the load."
+  ],
+  "video": {
+    "id": "bz_z3NMKC24",
+    "titulo": "La MAGIA de los COMPILADORES",
+    "inicio": "01:00",
+    "segundos": 60,
+    "url": "https://www.youtube.com/watch?v=bz_z3NMKC24&t=60s",
+    "que_cuenta": "Distinguishes what a compiler is and what an interpreter is and raises how they understand code."
+  },
+  "tambien_en": [
+    {
+      "id": "2FE-cKIZFUQ",
+      "titulo": "¿Qué diferencias hay entre LENGUAJES de PROGRAMACIÓN?"
+    }
+  ],
+  "relacionados": [
+    "tipado-estatico-y-dinamico",
+    "paradigmas-de-programacion",
+    "arboles-heaps-y-tries",
+    "calidad-automatica-del-codigo"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two parallel pipelines: source code goes through a compiler and a binary comes out, or through an interpreter that reads line by line, with an indicator of when each error appears. Below, a line of code that splits into colored tokens, turns into the tree and feeds a symbol table with the output of instructions.",
+    "interaccion": "The user writes an expression and sees its tokens, the tree and the generated instructions, introduces an error and checks at which phase it is detected in compiled and in interpreted."
+  }
+}

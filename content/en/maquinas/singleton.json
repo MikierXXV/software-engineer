@@ -1,0 +1,254 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Three modules ask for a configuration. With Singleton, they all receive the same single object because the constructor is private. In the alternative version, each module receives its dependency from outside, and in tests it is replaced by a double without touching the code.",
+    "resolucion": "Singleton guarantees a single instance and global access, but that global access is a hidden coupling. Passing the dependency in from outside lets you replace it in tests.",
+    "controles": [
+      {
+        "id": "version",
+        "etiqueta": "How it is obtained",
+        "opciones": [
+          {
+            "id": "global",
+            "etiqueta": "Global Singleton"
+          },
+          {
+            "id": "inyectada",
+            "etiqueta": "Injected dependency",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "instancia",
+                  "etiqueta": "Real Config",
+                  "sub": "created once"
+                },
+                {
+                  "id": "doble",
+                  "tipo": "caja",
+                  "x": 78,
+                  "y": 84,
+                  "etiqueta": "Fake Config",
+                  "sub": "tests only",
+                  "oculto": true
+                },
+                {
+                  "id": "montaje",
+                  "tipo": "ficha",
+                  "x": 42,
+                  "y": 50,
+                  "etiqueta": "main"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "modA",
+                  "a": "instancia",
+                  "quitar": true
+                },
+                {
+                  "de": "modB",
+                  "a": "instancia",
+                  "quitar": true
+                },
+                {
+                  "de": "modC",
+                  "a": "instancia",
+                  "quitar": true
+                },
+                {
+                  "de": "montaje",
+                  "a": "instancia"
+                },
+                {
+                  "de": "montaje",
+                  "a": "modA"
+                },
+                {
+                  "de": "montaje",
+                  "a": "modB"
+                },
+                {
+                  "de": "montaje",
+                  "a": "modC"
+                },
+                {
+                  "de": "montaje",
+                  "a": "doble",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The modules don't look up the configuration: they receive it ready-made through the constructor.",
+                  "activos": [
+                    "modA",
+                    "modB",
+                    "modC"
+                  ]
+                },
+                {
+                  "texto": "Whoever assembles the application creates the configuration just once.",
+                  "mensajes": [
+                    {
+                      "de": "montaje",
+                      "a": "instancia",
+                      "etiqueta": "creates"
+                    }
+                  ]
+                },
+                {
+                  "texto": "And hands it to each module: they all use the same one, with no global access.",
+                  "mensajes": [
+                    {
+                      "de": "montaje",
+                      "a": "modA"
+                    },
+                    {
+                      "de": "montaje",
+                      "a": "modB"
+                    },
+                    {
+                      "de": "montaje",
+                      "a": "modC"
+                    }
+                  ]
+                },
+                {
+                  "texto": "In tests, a fake configuration is handed over instead: the module doesn't even notice.",
+                  "muestra": [
+                    "doble"
+                  ],
+                  "oculta": [
+                    "instancia"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "montaje",
+                      "a": "modA",
+                      "etiqueta": "double"
+                    }
+                  ],
+                  "estados": {
+                    "modB": "atenuado",
+                    "modC": "atenuado"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "modA",
+        "x": 12,
+        "y": 14,
+        "etiqueta": "Module A"
+      },
+      {
+        "id": "modB",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Module B"
+      },
+      {
+        "id": "modC",
+        "x": 12,
+        "y": 86,
+        "etiqueta": "Module C"
+      },
+      {
+        "id": "instancia",
+        "x": 74,
+        "y": 50,
+        "etiqueta": "Config",
+        "sub": "doesn't exist yet",
+        "rol": "acento"
+      },
+      {
+        "id": "privado",
+        "tipo": "ficha",
+        "x": 74,
+        "y": 14,
+        "etiqueta": "private constructor",
+        "sub": "new Config() doesn't compile",
+        "oculto": true
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "modA",
+        "a": "instancia"
+      },
+      {
+        "de": "modB",
+        "a": "instancia"
+      },
+      {
+        "de": "modC",
+        "a": "instancia"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Three modules need the same configuration and shouldn't each create their own.",
+        "activos": [
+          "modA",
+          "modB",
+          "modC"
+        ]
+      },
+      {
+        "texto": "The first asks for the instance with getInstance(): the class creates it at that moment.",
+        "mensajes": [
+          {
+            "de": "modA",
+            "a": "instancia",
+            "etiqueta": "getInstance()"
+          }
+        ],
+        "sub": {
+          "instancia": "created"
+        }
+      },
+      {
+        "texto": "The others receive the same object: no other is created.",
+        "mensajes": [
+          {
+            "de": "modB",
+            "a": "instancia",
+            "etiqueta": "getInstance()"
+          },
+          {
+            "de": "modC",
+            "a": "instancia",
+            "etiqueta": "getInstance()"
+          }
+        ],
+        "sub": {
+          "instancia": "the same for everyone"
+        }
+      },
+      {
+        "texto": "A private constructor prevents anyone from creating a second one on their own.",
+        "muestra": [
+          "privado"
+        ],
+        "activos": [
+          "privado"
+        ]
+      },
+      {
+        "texto": "The price: any module can reach the instance from anywhere, and that is a hidden coupling.",
+        "activos": [
+          "modA",
+          "modB",
+          "modC",
+          "instancia"
+        ]
+      }
+    ]
+  }
+}

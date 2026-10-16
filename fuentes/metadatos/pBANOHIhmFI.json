@@ -1,0 +1,35 @@
+{
+  "id": "pBANOHIhmFI",
+  "title": "\"No revises más el código\"",
+  "description": "► Mi Academia de Ciencias de la Computación: https://link.bettatech.net/academia\nSígueme en https://www.instagram.com/betta_tech/\n\nRepositorios y herramientas:\nhttps://github.com/unclebob/swarm-forge\nhttps://github.com/tmux/tmux/wiki\n\n✉️  CONTACTO PROFESIONAL:\n► Respuesta no garantizada: \nbettatechyt@gmail.com\n\n📚 LIBROS 📚 \nDesign Patterns \n► https://amzn.to/39XuQlq\nHead First Design Patterns \n► https://amzn.to/2uq6XUq\nRefactoring \n► https://amzn.to/2SQnf2c\nClean Architecture \n►  https://amzn.to/3bZVonJ\nClean Code \n► https://amzn.to/32WVKq3\nIntroduction to Algorithms \n► https://amzn.to/34SyVFP\nCracking the Coding Interview \n► https://amzn.to/2QkdwC6\n\n0:00 El revuelo tras las palabras de Robert C. Martin\n1:04 Desglosando el flujo de trabajo\n2:54 Validaciones deterministas\n4:15 Los cuatro pilares de la calidad del código\n7:31 Métrica Crap y complejidad\n13:54 Poniendo a prueba el sistema con una kata real",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "El revuelo tras las palabras de Robert C. Martin"
+    },
+    {
+      "start": 64,
+      "title": "Desglosando el flujo de trabajo"
+    },
+    {
+      "start": 174,
+      "title": "Validaciones deterministas"
+    },
+    {
+      "start": 255,
+      "title": "Los cuatro pilares de la calidad del código"
+    },
+    {
+      "start": 451,
+      "title": "Métrica Crap y complejidad"
+    },
+    {
+      "start": 834,
+      "title": "Poniendo a prueba el sistema con una kata real"
+    }
+  ],
+  "duration": 1476,
+  "upload_date": "2026-08-05",
+  "url": "https://www.youtube.com/watch?v=pBANOHIhmFI",
+  "type": "video"
+}

@@ -1,0 +1,161 @@
+{
+  "video": {
+    "id": "WP2yXIEDJ9c",
+    "titulo": "¿Deploy directo a Producción? Así lo hacen Sin Miedo",
+    "url": "https://www.youtube.com/watch?v=WP2yXIEDJ9c",
+    "canal": "BettaTech"
+  },
+  "familia": "cloud-devops",
+  "conceptos": [
+    {
+      "id": "feature-flags",
+      "titulo": "Feature flags: banderas que activan funcionalidades por usuario",
+      "resumen": "Un feature flag es un interruptor configurable que decide qué versión de una funcionalidad ve cada usuario, de forma que el código nuevo puede estar en producción sin que todo el mundo lo vea.",
+      "desarrollo": "Muchas veces, sin darnos cuenta, hemos participado en un experimento de este tipo: una gran plataforma de vídeo prueba un nuevo diseño de página y solo algunos usuarios lo ven. Detrás hay una bandera de característica que, para cada persona, está activada o desactivada. Esa configuración la controla el equipo de desarrollo desde un panel, no desde el código.\n\nEl caso de uso básico es limitar el impacto de un cambio incierto. Si se lanza a millones de usuarios un rediseño del que no se sabe si gustará, la reacción sería masiva y caótica. Con una bandera se puede activar para un diez por ciento, observar cómo les afecta y recoger opiniones antes de extenderlo.\n\nEn el código, la bandera se materializa como una condición: si el usuario tiene la bandera activa se configura el producto de una forma, y si no, de la forma clásica. Como todos los dispositivos de una persona deben ver lo mismo y el estado debe mantenerse entre sesiones, la configuración se guarda en un servicio remoto, normalmente asociada a un identificador de usuario.",
+      "puntos_clave": [
+        "Una bandera está activa o inactiva para cada usuario",
+        "La configuración se controla desde un panel, no desde el código",
+        "Permite limitar el impacto de un cambio incierto",
+        "En el código es una condición que elige entre dos comportamientos",
+        "Se guarda de forma remota para ser coherente entre sesiones"
+      ],
+      "cita_video": {
+        "inicio": "01:01",
+        "url": "https://www.youtube.com/watch?v=WP2yXIEDJ9c&t=61s",
+        "que_cuenta": "Explica con el ejemplo de un rediseño qué es una bandera de característica y cómo se aplica a un porcentaje de usuarios."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una población de usuarios representada como puntos, con un panel de control que colorea los que ven la versión nueva.",
+        "interaccion": "La persona mueve un deslizador de porcentaje y ve qué usuarios pasan a ver la versión nueva y cuántos siguen en la anterior."
+      },
+      "relacionados": ["separar-despliegue-de-lanzamiento", "rollout-gradual-y-canary", "ab-testing-con-flags"],
+      "avisos_rigor": ["El vídeo está patrocinado por un proveedor de feature flags; las ventajas que describe son generales, pero la valoración de su producto no es neutral."]
+    },
+    {
+      "id": "separar-despliegue-de-lanzamiento",
+      "titulo": "Separar el despliegue del código del lanzamiento a los usuarios",
+      "resumen": "Con flags, subir código a producción deja de significar exponerlo: la activación para los usuarios es una decisión aparte y reversible al instante.",
+      "desarrollo": "En la mayoría de productos, desplegar el código y hacerlo visible son una sola acción. Los flags rompen ese acoplamiento: el código llega a producción apagado y la característica se enciende después, cuando se decide. Si algo falla, por ejemplo la aplicación se cae con el nuevo diseño o los usuarios interactúan menos, no hace falta revertir un cambio ni volver a desplegar; basta con poner el porcentaje de exposición a cero.\n\nEs distinto de lo que se hace con un entorno de preproducción. En ese caso solo el equipo interno tiene acceso al entorno de pruebas, mientras que los usuarios están en producción. Con flags se despliega directamente a producción, donde se pueden activar las pruebas solo para ciertas cuentas.\n\nEste cambio de mentalidad es importante: la pregunta ya no es cuándo se despliega, sino quién lo ve y desde cuándo. El despliegue se vuelve rutinario y el riesgo se concentra en el momento de encender la bandera, que es fácil de deshacer.",
+      "puntos_clave": [
+        "Desplegar y lanzar son decisiones distintas",
+        "El código llega apagado a producción",
+        "Desactivar es poner la exposición a cero, sin redespliegue",
+        "A diferencia de un entorno de pruebas, se prueba en producción real",
+        "El riesgo se concentra en encender la bandera, que es reversible"
+      ],
+      "cita_video": {
+        "inicio": "03:05",
+        "url": "https://www.youtube.com/watch?v=WP2yXIEDJ9c&t=185s",
+        "que_cuenta": "Plantea la separación entre despliegue de código y de característica y la contrasta con tener un entorno de pruebas aparte."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de tiempo con dos eventos independientes, subir código y encender la bandera, y una opción de apagarla sin volver a subir nada.",
+        "interaccion": "La persona sube una versión, la enciende, simula un fallo y la apaga con un clic, comparando con tener que redesplegar."
+      },
+      "relacionados": ["feature-flags", "trunk-based-development-y-flags", "rollout-gradual-y-canary"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "rollout-gradual-y-canary",
+      "titulo": "Despliegue gradual y canary con segmentación",
+      "resumen": "Las banderas permiten activar una funcionalidad para un porcentaje creciente de usuarios o para segmentos concretos, y así detectar problemas antes de que lleguen a todos.",
+      "desarrollo": "Un flag puede segmentarse por distintos criterios: un identificador de usuario, un correo, o un porcentaje de la población. Se empieza con un cinco o diez por ciento, se observa y se sube a veinte, a cincuenta y finalmente a cien. Esa técnica se conoce como despliegue canary: el nombre alude al canario que servía de aviso en las minas, porque un grupo pequeño detecta el peligro antes que el conjunto.\n\nSi aparecen errores, el área afectada es pequeña y la retirada inmediata. Otra posibilidad es activar el código solo para la gente de la propia empresa, que prueba en el entorno real sin riesgo para el resto, lo cual evita mantener entornos de preproducción duplicados.\n\nLas plataformas que gestionan flags ofrecen esta segmentación desde su panel, a veces autoalojadas en la propia infraestructura. Para que el despliegue progresivo funcione, la elección de qué usuarios entran en el porcentaje debe ser estable, de modo que una persona no vea la versión nueva un día y la vieja al siguiente.",
+      "puntos_clave": [
+        "Se segmenta por identificador, correo o porcentaje",
+        "Se aumenta el porcentaje en etapas",
+        "Un grupo pequeño detecta problemas antes que todos",
+        "Se puede activar solo para el personal interno",
+        "La asignación de usuarios debe ser estable"
+      ],
+      "cita_video": {
+        "inicio": "06:12",
+        "url": "https://www.youtube.com/watch?v=WP2yXIEDJ9c&t=372s",
+        "que_cuenta": "Describe la segmentación por identificador o porcentaje y cómo permite despliegues canary a subconjuntos de usuarios."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una barra de exposición que crece por etapas y un panel de errores que reacciona en cada paso.",
+        "interaccion": "La persona avanza etapas y activa un fallo en la versión nueva; ve cuántos usuarios resultan afectados según el porcentaje en el que se encuentre."
+      },
+      "relacionados": ["feature-flags", "separar-despliegue-de-lanzamiento", "ab-testing-con-flags"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "ab-testing-con-flags",
+      "titulo": "A/B testing apoyado en feature flags",
+      "resumen": "Se reparte a los usuarios entre dos variantes con una bandera y se compara una métrica elegida de antemano para decidir cuál adoptar.",
+      "desarrollo": "Imagina que un equipo quiere saber si los vídeos recomendados funcionan mejor debajo o encima del reproductor. Lo primero es elegir qué medir: por ejemplo, cuánta gente hace clic en una recomendación después de ver un vídeo. Sin una métrica clara el experimento no tiene sentido.\n\nSe desarrollan ambas versiones y se lanzan a producción a la vez. La bandera asigna a cada usuario una variante y el código muestra la A o la B según le haya tocado. Una plataforma de experimentación puede calcular la métrica por separado para cada grupo. Si con la versión A los clics bajaron un dos por ciento y con la B subieron un cinco, la decisión es obvia.\n\nAdoptar la ganadora no requiere tocar el código: se activa la bandera para todos y se observa cómo evoluciona la métrica global. También se pueden hacer pruebas multivariantes con más de dos alternativas. Las cifras del vídeo son un ejemplo inventado.",
+      "puntos_clave": [
+        "Primero se define la métrica que se va a comparar",
+        "La bandera asigna cada usuario a una variante",
+        "Se miden los resultados por separado en cada grupo",
+        "Adoptar la ganadora es cambiar la configuración, no el código",
+        "Se admiten más de dos variantes"
+      ],
+      "cita_video": {
+        "inicio": "07:45",
+        "url": "https://www.youtube.com/watch?v=WP2yXIEDJ9c&t=465s",
+        "que_cuenta": "Monta un experimento A/B sobre la posición de los recomendados con una métrica de clics, apoyado en las banderas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos grupos de usuarios con versiones distintas de una pantalla y un contador de clics por grupo que se actualiza en vivo.",
+        "interaccion": "La persona simula tráfico, ve cómo se comparan las métricas y decide a cuál variante dar el cien por cien."
+      },
+      "relacionados": ["feature-flags", "rollout-gradual-y-canary", "limpieza-de-flags"],
+      "avisos_rigor": ["Los porcentajes de mejora citados son inventados a modo de ejemplo; un experimento real necesita un tamaño de muestra y un criterio estadístico que el vídeo no detalla."]
+    },
+    {
+      "id": "trunk-based-development-y-flags",
+      "titulo": "Integración continua y desarrollo sobre la rama principal con flags",
+      "resumen": "Con banderas se puede integrar código inacabado en la rama principal y desplegarlo continuamente, sin ramas largas ni varios entornos, porque nadie lo verá hasta encenderlo.",
+      "desarrollo": "La integración y el despliegue continuos buscan llevar cambios pequeños y frecuentes a producción. El obstáculo es el miedo a exponer algo a medio hacer. Si el código está detrás de una bandera apagada, se puede integrar y desplegar con seguridad, porque ningún usuario lo ve hasta que se active.\n\nEso encaja con el desarrollo sobre la rama principal, donde todos integran en una línea común en lugar de mantener muchas ramas de larga duración. No hace falta una rama por funcionalidad, porque lo que separa lo terminado de lo no terminado es el estado de la bandera.\n\nTambién reduce la necesidad de entornos: sin tener que mantener un entorno de pruebas y otro de control de calidad además de producción, una funcionalidad se activa solo para las cuentas del equipo y se prueba en el entorno real. Menos entornos significan menos coste de infraestructura y de mantenimiento, además de un área de impacto más controlada por cada cambio.",
+      "puntos_clave": [
+        "Código inacabado puede integrarse si está tras una bandera apagada",
+        "Encaja con trabajar sobre la rama principal",
+        "Evita ramas de larga vida por funcionalidad",
+        "Reduce la cantidad de entornos a mantener",
+        "Menos entornos supone menos coste"
+      ],
+      "cita_video": {
+        "inicio": "10:20",
+        "url": "https://www.youtube.com/watch?v=WP2yXIEDJ9c&t=620s",
+        "que_cuenta": "Conecta las banderas con CI/CD y con el trabajo sobre la rama principal, y su efecto sobre entornos y costes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea principal de commits con varias ramas largas en un lado y, al otro, la misma línea con banderas apagadas junto a cada cambio.",
+        "interaccion": "La persona activa una bandera para el equipo interno y ve la funcionalidad aparecer solo para esas cuentas, sin rama ni entorno extra."
+      },
+      "relacionados": ["separar-despliegue-de-lanzamiento", "feature-flags", "limpieza-de-flags"],
+      "avisos_rigor": ["Se presenta la eliminación de entornos de preproducción como ventaja general; en muchos equipos sigue habiendo razones para conservarlos, como pruebas de integración o requisitos de cumplimiento."]
+    },
+    {
+      "id": "limpieza-de-flags",
+      "titulo": "El coste de los flags: ruido en el código y limpieza periódica",
+      "resumen": "Cada bandera es un condicional más; si no se retiran los experimentos terminados, el código se llena de ramas y se vuelve difícil de seguir.",
+      "desarrollo": "Una bandera no deja de ser un si-entonces-si no dentro del código. Con un par de ellas no hay problema, pero con varios experimentos a la vez en distintas páginas el número de caminos posibles se dispara y el código se ensucia con rapidez.\n\nPor eso es necesario revisar de forma periódica y consistente qué experimentos han acabado y qué banderas ya no sirven porque la funcionalidad está activada para todos. Cuando es así, hay que ir al código, quitar la condición y conservar solo la versión ganadora. Parte del trabajo de quien usa flags es, literalmente, esa higiene.\n\nSi se olvida, las banderas se convierten en deuda técnica: nadie recuerda qué hacen ni si se pueden borrar, y se multiplican las combinaciones que habría que probar. La regla práctica es dar a cada bandera una fecha prevista de retirada y tratar su eliminación como una tarea más.",
+      "puntos_clave": [
+        "Cada bandera añade un condicional al código",
+        "Varios experimentos a la vez multiplican los caminos",
+        "Hay que retirar las banderas de lo ya completado",
+        "Se conserva solo la versión ganadora",
+        "Las banderas olvidadas se convierten en deuda técnica"
+      ],
+      "cita_video": {
+        "inicio": "11:23",
+        "url": "https://www.youtube.com/watch?v=WP2yXIEDJ9c&t=683s",
+        "que_cuenta": "Explica el precio de usar banderas, el ruido de condicionales, y la necesidad de limpiarlas cuando un experimento termina."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un fragmento de código que se llena de condicionales a medida que se añaden banderas, y que se simplifica al retirar las terminadas.",
+        "interaccion": "La persona añade experimentos y ve crecer el número de combinaciones; luego retira los terminados y observa cómo baja."
+      },
+      "relacionados": ["feature-flags", "ab-testing-con-flags", "trunk-based-development-y-flags"],
+      "avisos_rigor": []
+    }
+  ]
+}

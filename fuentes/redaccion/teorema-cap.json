@@ -1,0 +1,131 @@
+{
+  "simbolo": "CAP",
+  "sinonimos": [
+    "CAP",
+    "CAP theorem",
+    "consistencia",
+    "disponibilidad",
+    "tolerancia a particiones",
+    "BASE",
+    "consistencia eventual",
+    "estado blando",
+    "ACID frente a BASE",
+    "sistema distribuido"
+  ],
+  "resumen": "Cuando los datos viven en varias máquinas y la comunicación entre ellas puede fallar, el teorema CAP dice que hay que ceder algo: consistencia o disponibilidad. Las bases relacionales suelen priorizar la consistencia (ACID) y muchas no relacionales la disponibilidad (BASE), con consistencia eventual.",
+  "desarrollo": "En cuanto un dato se reparte entre varios nodos, aparece un problema nuevo: los nodos pueden quedar incomunicados. El teorema CAP trata de qué se puede prometer entonces. Consistencia significa que cualquier lectura devuelve el dato más reciente. Disponibilidad, que cada petición recibe respuesta aunque algún nodo haya caído. Tolerancia a particiones, que el sistema sigue funcionando cuando se corta la comunicación entre sus partes.\n\nSe suele resumir como elegir dos de tres, pero es una simplificación. En una red real las particiones ocurren, así que la tolerancia a ellas no es opcional, y la decisión efectiva es qué sacrificar cuando algo falla: responder con lo que se tiene, aunque pueda estar desfasado, o negarse a responder para no dar un dato incorrecto. Solo hay que elegir mientras existe la partición; el resto del tiempo se puede tener ambas cosas.\n\nUn ejemplo cotidiano: cambias tu foto de perfil y un amigo sigue viendo la vieja durante un rato. La red social prefirió contestar siempre. Un banco puede preferir lo contrario: rechazar una operación antes que mostrar un saldo desfasado. Esa postura se refleja en los modelos de las bases. Las relacionales se rigen por ACID y priorizan la consistencia, lo que encaja mal con repartirlas por muchos servidores. Muchas no relacionales, pensadas para distribuirse, adoptan BASE: básicamente disponibles, de estado blando (los datos pueden cambiar mientras las modificaciones se propagan) y con consistencia eventual, que garantiza que con el tiempo todos verán el valor correcto, aunque durante un rato alguien lea uno antiguo.\n\nNo es una regla de producto sino una herramienta de diseño: obliga a decidir qué experiencia se quiere y qué degradación se acepta. Colas y reintentos amortiguan los efectos, pero el compromiso no desaparece, y casi todos los sistemas reales se sitúan en matices intermedios.",
+  "idea": "Si un dato se reparte entre nodos que pueden quedar incomunicados, durante el corte hay que elegir: responder con lo que se tiene o negarse para no dar un dato incorrecto.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Bueno, bonito y barato",
+        "texto": "Parece que hay que **elegir dos de tres**. Es una simplificación didáctica: aquí la elección solo se impone cuando algo falla, y el resto del tiempo se puede tener todo.",
+        "icono": "balanza"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "El problema nuevo",
+      "texto": "En cuanto un dato se reparte entre varios nodos, estos pueden quedar **incomunicados**. El teorema CAP trata de qué se puede prometer entonces."
+    },
+    {
+      "titulo": "Las tres propiedades",
+      "texto": "**Consistencia**: toda lectura devuelve el último dato escrito, o un error. **Disponibilidad**: todo nodo que funciona responde, aunque otros hayan caído. **Tolerancia a particiones**: sigue en pie aunque se corte la red entre nodos."
+    },
+    {
+      "titulo": "«Dos de tres» simplifica",
+      "texto": "En una red real las particiones ocurren, así que tolerarlas no es opcional. La decisión efectiva es qué sacrificar cuando algo falla."
+    },
+    {
+      "titulo": "Responder o negarse",
+      "texto": "O se responde con lo que se tiene, aunque pueda estar desfasado, o se niega a responder para no dar un dato incorrecto. Solo hay que elegir **mientras existe la partición**."
+    },
+    {
+      "titulo": "Cada modelo tira hacia un lado",
+      "texto": "Las relacionales, con **ACID**, tienden a priorizar la consistencia. Muchas no relacionales adoptan **BASE** y priorizan la disponibilidad, con consistencia eventual."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Qué elige cada sistema durante la partición",
+    "columnas": [
+      "Disponibilidad (AP)",
+      "Consistencia (CP)"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué hace",
+        "valores": [
+          "Responde siempre, con lo que tiene",
+          "Se niega a responder antes que dar un dato dudoso"
+        ]
+      },
+      {
+        "criterio": "Ejemplo cotidiano",
+        "valores": [
+          "Cambias tu foto de perfil y un amigo sigue viendo la vieja un rato: la red social prefirió contestar",
+          "Un banco rechaza una operación antes que mostrar un saldo desfasado"
+        ]
+      },
+      {
+        "criterio": "Modelo de base",
+        "valores": [
+          "BASE: básicamente disponible, de estado blando y con consistencia eventual",
+          "ACID: prioriza la consistencia"
+        ]
+      },
+      {
+        "criterio": "Lo que se acepta",
+        "valores": [
+          "Alguien puede leer un dato antiguo durante un rato",
+          "Alguien se queda sin respuesta"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Leer «elige dos de tres» al pie de la letra",
+    "texto": "La tolerancia a particiones **no es opcional** en un sistema distribuido, y el compromiso solo se impone cuando hay una partición. Pruébalo en la máquina: «Durante la partición, el sistema elige» → «Disponibilidad (AP)» y «Consistencia (CP)»."
+  },
+  "cuando": {
+    "si": [
+      "Necesitas decidir **qué experiencia** quieres dar cuando el sistema falla.",
+      "Debes decidir **qué degradación** aceptas: un dato antiguo o una operación rechazada."
+    ],
+    "no": [
+      "No es una regla de producto: es una herramienta de diseño.",
+      "Colas y reintentos amortiguan los efectos, pero el compromiso no desaparece.",
+      "Casi todos los sistemas reales se sitúan en matices intermedios."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "ACID y BASE",
+      "texto": "Las relacionales se rigen por ACID, lo que encaja mal con repartirlas por muchos servidores. BASE: básicamente disponibles, de estado blando (los datos pueden cambiar mientras las modificaciones se propagan) y con consistencia eventual: con el tiempo todos verán el valor correcto, aunque durante un rato alguien lea uno antiguo."
+    },
+    {
+      "titulo": "La C de ACID no es la C de CAP",
+      "texto": "En ACID, consistencia significa respetar las reglas de integridad de la base. En CAP, que todos los nodos devuelvan el último valor escrito. Comparten letra, no significado."
+    }
+  ],
+  "puntos_clave": [
+    "Tres propiedades: consistencia, disponibilidad y tolerancia a particiones",
+    "En un sistema distribuido las particiones ocurren, así que la elección real es entre consistencia y disponibilidad durante el fallo",
+    "ACID prioriza la consistencia; BASE prioriza la disponibilidad con consistencia eventual",
+    "Consistencia eventual: con el tiempo todos ven el dato correcto, pero durante un rato alguien puede leer uno antiguo",
+    "Es una herramienta para decidir qué degradación se acepta, no un menú rígido"
+  ],
+  "matices": [
+    "Asignar ACID a las relacionales y BASE a las no relacionales es una tendencia, no una regla: casi todos los sistemas reales se mueven en matices, y muchas bases permiten elegir el nivel de consistencia por consulta.",
+    "Ampliación de este sitio: el modelo PACELC añade que, incluso sin partición, se elige entre latencia y consistencia, porque esperar a que todas las copias confirmen lleva tiempo."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Tres nodos con una copia del mismo dato y un enlace que se puede cortar, más un triángulo con las tres propiedades en los vértices.",
+    "interaccion": "El usuario corta el enlace, escribe en un nodo y lee desde otro; elige entre responder con el dato viejo o rechazar la lectura, y ve cómo se sitúa su sistema en el triángulo."
+  },
+  "omitido": []
+}

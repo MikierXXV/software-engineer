@@ -1,0 +1,164 @@
+{
+  "id": "diseno-de-sistemas",
+  "familia_id": "arquitectura",
+  "orden": 1,
+  "simbolo": "Sys",
+  "titulo": "Diseño de sistemas: de tres capas a la escala",
+  "sinonimos": [
+    "system design",
+    "diseño de sistemas",
+    "tres capas",
+    "three-tier",
+    "cliente servidor",
+    "entrevista de diseño de sistemas",
+    "patrón de acceso",
+    "fan-out",
+    "estimación de capacidad",
+    "back-of-the-envelope",
+    "frontend backend base de datos",
+    "escala"
+  ],
+  "resumen": "Diseñar un sistema es partir de lo sencillo —cliente, servidor y base de datos— y razonar en voz alta qué pasa al crecer: acotar el alcance, saber si dominan las lecturas o las escrituras, estimar el tamaño de los datos y refinar ante cada cuello de botella. Es también el formato de una entrevista donde se evalúa el razonamiento.",
+  "idea": "Casi todo producto parte de tres capas —cliente, servidor y base de datos— y se refina ante cada cuello de botella; antes de añadir nada hay que acotar qué se diseña y qué crece.",
+  "pasos": [
+    {
+      "titulo": "Tres capas",
+      "texto": "Según dónde se ejecuta cada parte: el **cliente** corre en el equipo del usuario (navegador, app móvil, línea de comandos); el **servidor** recibe las peticiones de todos; detrás, la **base de datos** guarda el estado."
+    },
+    {
+      "titulo": "Qué hace cada una",
+      "texto": "El servidor se ocupa de lo común y fiable: autenticar, aplicar las reglas del dominio y decidir qué datos devolver, para no filtrar lo que alguien no debe ver. Un inicio de sesión lo ilustra de punta a punta."
+    },
+    {
+      "titulo": "Cómo hablan",
+      "texto": "No hace falta nube: una aplicación de escritorio puede llevar interfaz, proceso servidor y base local en la misma máquina. Lo que cambia es el medio: **HTTP** por internet, **WebSockets**, **FTP** para ficheros, o sockets del sistema."
+    },
+    {
+      "titulo": "Acotar antes de añadir",
+      "texto": "Un producto como Uber tiene millones de piezas: se fija qué se diseña —conductores que envían su posición y encontrar al libre más cercano— y se deja fuera lo demás, como pagos o puntuaciones."
+    },
+    {
+      "titulo": "Saber qué crece",
+      "texto": "Pedir un sistema escalable no dice casi nada hasta saber si crecen las lecturas o las escrituras. Ese comportamiento es el **patrón de acceso**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Las tres capas, una a una",
+    "intro": "Un inicio de sesión recorre las tres: el formulario, la comprobación y el resultado.",
+    "columnas": [
+      "Cliente",
+      "Servidor",
+      "Base de datos"
+    ],
+    "filas": [
+      {
+        "criterio": "Dónde corre",
+        "valores": [
+          "En el equipo del usuario: navegador, app móvil, línea de comandos",
+          "Recibe las peticiones de todos",
+          "Detrás del servidor"
+        ]
+      },
+      {
+        "criterio": "Qué hace",
+        "valores": [
+          "Muestra la interfaz y envía la petición",
+          "Autentica, aplica las reglas del dominio y decide qué datos devolver",
+          "Guarda el estado"
+        ]
+      },
+      {
+        "criterio": "En el inicio de sesión",
+        "valores": [
+          "El formulario es el frontend; muestra el resultado",
+          "Comprueba las credenciales con lo que guarda la base y decide",
+          "Devuelve el usuario, si existe"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Pedir «escalable» sin saber qué crece",
+    "texto": "En pruebas con poca gente todo funciona; con carga real aparecen **problemas de recursos y de concurrencia**. Sin saber si crecen las lecturas o las escrituras no se puede diseñar la respuesta. Pruébalo en la máquina: «Escala» → «Millones»."
+  },
+  "cuando": {
+    "si": [
+      "Empiezas un producto: parte de lo **sencillo** y refina ante cada cuello de botella, sin receta universal.",
+      "Un mismo producto mezcla patrones de acceso: **analiza cada funcionalidad por separado**.",
+      "Hay entrevista de diseño: razona con cajas y estima con órdenes de magnitud."
+    ],
+    "no": [
+      "En el esquema clásico el frontend nunca habla directo con la base, aunque Supabase o Firebase difuminan la frontera.",
+      "Lo que se evalúa es el razonamiento justificado, no una solución única.",
+      "Las soluciones para patrones de acceso distintos pueden ser opuestas."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "La entrevista de diseño de sistemas",
+      "texto": "Es una conversación abierta frente a una pizarra, sin código: se dibujan cajas —API, base de datos, cola— y se razona sobre dónde se satura y cómo escalar. Orden típico: aclarar requisitos, esbozar, detectar problemas y estimar tamaño. Ejemplo: contar cuántas veces se consultan vuelos entre cada pareja de aeropuertos, con una API que incrementa un contador en un almacén clave-valor como una tabla hash."
+    },
+    {
+      "titulo": "Estimar con órdenes de magnitud",
+      "texto": "Unos 40.000 aeropuertos dan 40.000² ≈ 1.600 millones de parejas posibles. Con 4 bytes de valor y 6 de clave, unos 10 bytes por entrada, salen unos 16 GB de datos en bruto: cabe en una sola máquina. Y el diseño inicial esconde un fallo de concurrencia: dos peticiones simultáneas sobre el mismo contador pueden **perder un incremento**."
+    },
+    {
+      "titulo": "El patrón de acceso tiene matices",
+      "texto": "No es lo mismo un usuario que sube un volumen enorme que millones que suben un poco, ni el mismo vídeo para todos que una página personalizada. Un mismo producto mezcla patrones según la funcionalidad."
+    }
+  ],
+  "puntos_clave": [
+    "Tres capas: cliente, servidor (lógica, autenticación, filtrado) y base de datos; en una máquina o repartidas",
+    "Empezar sencillo y refinar ante cada cuello de botella, sin una receta universal",
+    "Acotar el alcance y prever la escala: aparecen límites de recursos y de concurrencia",
+    "Patrón de acceso: ¿dominan las lecturas o las escrituras? Cada funcionalidad puede tener uno distinto",
+    "En la entrevista se razona con cajas y se estima con órdenes de magnitud"
+  ],
+  "matices": [
+    "Que la arquitectura de tres capas valga para casi todas las situaciones es una opinión práctica del autor, no un dato medido.",
+    "El vídeo pasa de 16.000 MB a 16 TB; la conversión correcta son unos 16 GB. Además trata cada pareja ordenada como entrada distinta e ignora la sobrecarga de índices y del motor.",
+    "«Fan out» para lecturas y «fan in» para escrituras es uso propio del vídeo: en diseño de sistemas, fan-out suele significar repartir una escritura entre muchos destinatarios, como en una línea de tiempo.",
+    "No se aportan cifras reales de tráfico; el caso de Uber es una ilustración conceptual y no su arquitectura."
+  ],
+  "video": {
+    "id": "2nEiIG-xca4",
+    "titulo": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+    "inicio": "01:33",
+    "segundos": 93,
+    "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=93s",
+    "que_cuenta": "Define las tres capas con ejemplos de web y escritorio y menciona los protocolos con los que se comunican."
+  },
+  "tambien_en": [
+    {
+      "id": "QvmjNtrFiuk",
+      "titulo": "Cómo Aprender a Programar Desde Cero | Curso Completo de Introducción a la Programación"
+    },
+    {
+      "id": "Sc-rjCODBDY",
+      "titulo": "Problema REAL de DISEÑO de SISTEMAS (Visto en entrevista para posición de ingeniero de SOFTWARE)"
+    },
+    {
+      "id": "dbLQ_0Ivg4U",
+      "titulo": "El Diseño de Sistemas era Difícil hasta que Aprendí Esto"
+    },
+    {
+      "id": "s0zSaM-oeZM",
+      "titulo": "El SECRETO mejor guardado de UBER"
+    }
+  ],
+  "relacionados": [
+    "escalado-horizontal-y-balanceo",
+    "cache",
+    "cdn",
+    "colas-y-eventos",
+    "replicacion-y-sharding",
+    "indexacion-geoespacial"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Tres bloques en fila (cliente, servidor, base de datos) con flechas de petición y respuesta y un conmutador que los coloca en la nube o en un único ordenador; una pizarra con cajas arrastrables (usuario, API, base de datos) y una fórmula visual de cajas que se multiplican —aeropuertos², bytes de clave y de valor— hasta el total.",
+    "interaccion": "El usuario arrastra cajas, conecta lecturas y escrituras, cambia el número de aeropuertos y el tamaño de la entrada y ve cómo cambia la estimación; sube la carga hasta que el sistema se satura."
+  }
+}

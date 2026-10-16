@@ -1,0 +1,198 @@
+{
+  "id": "monolito-y-microservicios",
+  "familia_id": "arquitectura",
+  "orden": 7,
+  "simbolo": "µS",
+  "titulo": "Monolith and microservices",
+  "sinonimos": [
+    "monolith",
+    "monolito",
+    "microservices",
+    "microservicios",
+    "modular monolith",
+    "monolito modular",
+    "big ball of mud",
+    "bola de barro",
+    "strangler fig",
+    "higuera estranguladora",
+    "migration",
+    "migración",
+    "service contracts",
+    "contratos entre servicios",
+    "orchestrator",
+    "orquestador",
+    "kubernetes",
+    "prime video",
+    "distributed architecture",
+    "arquitectura distribuida"
+  ],
+  "resumen": "A monolith is deployed whole; microservices split it into services that are released and scaled separately. The latter give autonomy in exchange for moving the complexity to the network, the data and coordination between teams, so the decision depends on context and not on fashion.",
+  "idea": "A monolith is deployed whole; microservices split it into independent services and shift the complexity to the network, the data and coordination.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "A department store or a market",
+        "texto": "In a department store, a renovation or a change of hours affects the whole store. In a market, each stall changes, expands or closes on its own, but you have to coordinate aisles, supplies and who sells what: the complexity **shifts**.",
+        "icono": "tienda"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "What defines a monolith",
+      "texto": "It isn’t the language or having the code in one folder: it is published as one unit. You change something and deploy everything."
+    },
+    {
+      "titulo": "Where its bad name comes from",
+      "texto": "From what happens without discipline: mixed responsibilities and parts coupled until they form a big ball of mud. That is a design failure, not a deployment shape one."
+    },
+    {
+      "titulo": "When the team grows",
+      "texto": "Many people step on each other in the same repository and any change forces compiling and publishing everything: slow, infrequent deployments."
+    },
+    {
+      "titulo": "Microservices",
+      "texto": "Modules with few dependencies, each with its own team, deployment pace and, if it makes sense, language. Only the part under load is scaled."
+    },
+    {
+      "titulo": "The complexity shifts",
+      "texto": "What was a function call now travels over the network, with latency and partial failures. You must decide where each service runs, how many replicas and how to version them: that is what orchestrators are for."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Monolith versus microservices",
+    "intro": "There is no better form by default: the decision depends on context, not fashion.",
+    "columnas": [
+      "Monolith",
+      "Microservices"
+    ],
+    "filas": [
+      {
+        "criterio": "Deployment",
+        "valores": [
+          "One unit: you change something and deploy everything",
+          "Each service is published separately, at its own pace"
+        ]
+      },
+      {
+        "criterio": "Scaling",
+        "valores": [
+          "Published and scaled as one unit",
+          "Only the part under load is scaled"
+        ]
+      },
+      {
+        "criterio": "Communication",
+        "valores": [
+          "Function calls inside the same program",
+          "Network calls, with latency and partial failures"
+        ]
+      },
+      {
+        "criterio": "Teams",
+        "valores": [
+          "Many people step on each other in the same repository",
+          "Each service with its own team; changes between services require human coordination"
+        ]
+      },
+      {
+        "criterio": "Typical risk",
+        "valores": [
+          "The ball of mud when discipline is missing",
+          "A change in one service’s response breaks others without any editor warning you"
+        ]
+      },
+      {
+        "criterio": "Fits when",
+        "valores": [
+          "The team is small; better still, a modular monolith with clear boundaries",
+          "A module needs to scale separately and there are teams to sustain it"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Splitting the code without splitting the data",
+    "texto": "If all services use the **same database with the same permissions**, a hidden coupling remains: you still have to decide whose data is whose. Views, an intermediate service or synchronization help control it. Try it in the machine: switch between “Monolith” and “Microservices”."
+  },
+  "cuando": {
+    "si": [
+      "A module needs to **scale separately** from the rest.",
+      "People **step on each other** in the same repository and deployments get slow.",
+      "There are parts with **few dependencies** between them."
+    ],
+    "no": [
+      "The team is **small**: the technical cost rarely pays off.",
+      "Stages are dependent and **pass heavy data**: every hop costs.",
+      "Just for **fashion**: the decision depends on context."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "The modular monolith",
+      "texto": "It deploys together but is organized into modules with crisp responsibilities, relying on layers, hexagonal architecture or your own criterion. It is a stable stage and the best preparation for extracting something later, only when a module needs to scale apart."
+    },
+    {
+      "titulo": "Migrating without a big leap",
+      "texto": "The strangler fig pattern: the new system grows around the old one, an entry layer redirects traffic piece by piece and the old one is switched off when it no longer receives anything."
+    },
+    {
+      "titulo": "Prime Video and the way back",
+      "texto": "The Prime Video monitoring team merged into a single process one service that passed large volumes of data between distributed pieces, because each hop cost money, without touching the rest of the platform."
+    }
+  ],
+  "puntos_clave": [
+    "Monolith is a single deployment; its definition doesn't depend on technology",
+    "The big ball of mud is a design problem, not a deployment one",
+    "Microservices give autonomy and selective scaling, but turn calls into network calls and bring coordination",
+    "You have to decide boundaries, location, replicas, versions and data ownership",
+    "Typed contracts and staged changes avoid silent breakage",
+    "The modular monolith is a stable stage that prepares a future extraction",
+    "Strangler fig: migrate by redirecting traffic gradually toward the new",
+    "Passing heavy data between dependent stages can get expensive: distributing only pays off if the parts are independent"
+  ],
+  "matices": [
+    "That each microservice must have its own database is called a myth in one of the sources; it is a nuanced stance, and many teams still require it.",
+    "Prime Video's roughly 90% savings comes from the company's own article (2023) and applies to that monitoring service, not the platform.",
+    "Among orchestrators, Kubernetes now dominates by far and Docker Swarm has much less adoption than when the video was recorded.",
+    "The video's decision diagram and its reading of studies on migrations reflect the author's experience, not a general rule."
+  ],
+  "video": {
+    "id": "q3YQy1lJutw",
+    "titulo": "Cada Patrón de Arquitectura Explicado en 18 Minutos",
+    "inicio": "09:20",
+    "segundos": 560,
+    "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=560s",
+    "que_cuenta": "Criticizes adoption by fashion, brings in the positions of Fowler and Newman and closes with its decision diagram."
+  },
+  "tambien_en": [
+    {
+      "id": "dS8o50otIfo",
+      "titulo": "CONSTRUYE tu PROPIO MICROSERVICIO"
+    },
+    {
+      "id": "aVL3AObcb9M",
+      "titulo": "Pues un Monolito no es tan malo... ¿O Sí?"
+    },
+    {
+      "id": "RPEM2Kx5-JE",
+      "titulo": "¿Amazon deja los MICROSERVICIOS?"
+    }
+  ],
+  "relacionados": [
+    "arquitectura-por-capas-y-hexagonal",
+    "orquestacion-de-contenedores",
+    "serverless",
+    "colas-y-eventos",
+    "circuit-breaker-y-fallos-en-cascada",
+    "diseno-de-sistemas"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A decision diagram with yes-or-no questions (coupling, stage, team size, uneven load) that ends in monolith, modular monolith or microservice, next to a block that splits into boxes connected by network lines that can fail and a router that migrates routes one by one.",
+    "interaccion": "The user answers the questions and gets a recommendation; then splits the monolith, sees how the number of connections and points of failure grows compared with the function call, and diverts routes to the new services with the strangler fig technique."
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Un cliente que hace peticiones sólo a mediodía. Con un servidor siempre encendido se paga las 24 horas aunque casi nadie lo use. Con funciones, una función arranca solo cuando llega una petición, ejecuta y se apaga, y se paga por ejecución: de noche el coste es cero.",
+    "resolucion": "Serverless no significa sin servidores, sino que no los gestionas ni los pagas encendidos. Compensa con tráfico irregular; con carga constante, un servidor suele salir más barato.",
+    "controles": [
+      {
+        "id": "modelo",
+        "etiqueta": "Cómo se despliega",
+        "opciones": [
+          {
+            "id": "servidor",
+            "etiqueta": "Servidor siempre encendido"
+          },
+          {
+            "id": "funcion",
+            "etiqueta": "Funciones",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "servidor",
+                  "oculto": true
+                },
+                {
+                  "id": "f1",
+                  "oculto": false
+                },
+                {
+                  "id": "evento",
+                  "oculto": false
+                },
+                {
+                  "id": "coste",
+                  "sub": "sin peticiones: 0"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cliente",
+                  "a": "servidor",
+                  "oculto": true
+                },
+                {
+                  "de": "cliente",
+                  "a": "evento",
+                  "oculto": false
+                },
+                {
+                  "de": "evento",
+                  "a": "f1",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "De noche no llega ninguna petición. No hay ninguna función en marcha ni nada que pagar.",
+                  "activos": [
+                    "coste"
+                  ],
+                  "estados": {
+                    "coste": "ok",
+                    "f1": "atenuado"
+                  },
+                  "sub": {
+                    "f1": "apagada",
+                    "coste": "0"
+                  }
+                },
+                {
+                  "texto": "A mediodía llega una petición. La plataforma recibe el evento.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "evento",
+                      "etiqueta": "petición"
+                    }
+                  ],
+                  "sub": {
+                    "f1": "apagada"
+                  },
+                  "estados": {
+                    "f1": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Arranca una función justo para esa petición. El primer arranque en frío tarda algo más.",
+                  "mensajes": [
+                    {
+                      "de": "evento",
+                      "a": "f1",
+                      "etiqueta": "arranca"
+                    }
+                  ],
+                  "sub": {
+                    "f1": "arranque en frío"
+                  }
+                },
+                {
+                  "texto": "La función ejecuta y responde. Si llegan cien peticiones a la vez, arrancan cien copias.",
+                  "mensajes": [
+                    {
+                      "de": "f1",
+                      "a": "cliente",
+                      "etiqueta": "respuesta"
+                    }
+                  ],
+                  "sub": {
+                    "f1": "ejecutando"
+                  },
+                  "estados": {
+                    "f1": "ok"
+                  }
+                },
+                {
+                  "texto": "Se apaga al terminar y se factura solo el tiempo que ha ejecutado.",
+                  "sub": {
+                    "f1": "apagada",
+                    "coste": "solo lo usado"
+                  },
+                  "estados": {
+                    "f1": "atenuado",
+                    "coste": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Cliente",
+        "sub": "solo a mediodía",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "servidor",
+        "x": 52,
+        "y": 50,
+        "etiqueta": "Servidor",
+        "sub": "encendido 24 h",
+        "rol": "acento",
+        "movil": [
+          50,
+          36
+        ]
+      },
+      {
+        "id": "evento",
+        "x": 40,
+        "y": 50,
+        "etiqueta": "Plataforma",
+        "sub": "recibe eventos",
+        "oculto": true,
+        "movil": [
+          50,
+          30
+        ]
+      },
+      {
+        "id": "f1",
+        "x": 80,
+        "y": 50,
+        "etiqueta": "Función",
+        "sub": "apagada",
+        "rol": "acento",
+        "oculto": true,
+        "movil": [
+          50,
+          56
+        ]
+      },
+      {
+        "id": "coste",
+        "tipo": "texto",
+        "x": 52,
+        "y": 90,
+        "etiqueta": "Coste",
+        "sub": "fijo, siempre",
+        "movil": [
+          50,
+          90
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "servidor"
+      },
+      {
+        "de": "cliente",
+        "a": "evento",
+        "oculto": true
+      },
+      {
+        "de": "evento",
+        "a": "f1",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "De noche casi nadie usa la aplicación, pero el servidor sigue encendido.",
+        "activos": [
+          "servidor"
+        ],
+        "estados": {
+          "servidor": "atenuado"
+        },
+        "sub": {
+          "servidor": "sin uso"
+        }
+      },
+      {
+        "texto": "A mediodía llegan las peticiones y el servidor las atiende.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "servidor",
+            "etiqueta": "petición"
+          },
+          {
+            "de": "servidor",
+            "a": "cliente"
+          }
+        ],
+        "sub": {
+          "servidor": "trabajando"
+        }
+      },
+      {
+        "texto": "Si el pico supera su capacidad, se cae o hay que dimensionarlo para el peor momento.",
+        "estados": {
+          "servidor": "error"
+        },
+        "sub": {
+          "servidor": "saturado"
+        }
+      },
+      {
+        "texto": "Se paga por tenerlo encendido las 24 horas, lo use alguien o no.",
+        "activos": [
+          "coste"
+        ],
+        "estados": {
+          "coste": "error"
+        },
+        "sub": {
+          "coste": "24 h pagadas"
+        }
+      },
+      {
+        "texto": "Con tráfico irregular es dinero perdido. Prueba la opción de funciones.",
+        "activos": [
+          "coste"
+        ],
+        "estados": {
+          "coste": "error"
+        }
+      }
+    ]
+  }
+}

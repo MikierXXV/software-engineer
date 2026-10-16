@@ -1,0 +1,309 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Una lista de patrones de acceso, una función hash y tres particiones. La clave elegida a partir de las consultas decide dónde cae cada pedido. Cuando llega un patrón nuevo, «pedidos de un día de todos los usuarios», una consulta tiene que visitar las tres particiones; si el patrón se conocía antes, se diseña un índice por fecha y se resuelve en una sola.",
+    "resolucion": "En bases distribuidas, la clave se diseña desde las preguntas que habrá que responder. Un patrón de acceso que no se previó obliga a recorrer todas las particiones o a rehacer el modelo.",
+    "controles": [
+      {
+        "id": "cuando",
+        "etiqueta": "Cuándo se conoce el patrón por fecha",
+        "opciones": [
+          {
+            "id": "despues",
+            "etiqueta": "Después de modelar"
+          },
+          {
+            "id": "antes",
+            "etiqueta": "Antes de modelar",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "patrones",
+                  "lineas": [
+                    "1. pedidos de un usuario",
+                    "2. pedidos de un día"
+                  ]
+                },
+                {
+                  "id": "indice",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "hash",
+                  "a": "indice",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Se listan los dos accesos desde el principio: pedidos de un usuario y pedidos de un día.",
+                  "activos": [
+                    "patrones"
+                  ]
+                },
+                {
+                  "texto": "Cada acceso tendrá su propia clave: usuario para el primero y un índice por fecha para el segundo.",
+                  "mensajes": [
+                    {
+                      "de": "reg",
+                      "a": "hash",
+                      "etiqueta": "user = Ana"
+                    },
+                    {
+                      "de": "hash",
+                      "a": "indice",
+                      "etiqueta": "fecha"
+                    }
+                  ],
+                  "activos": [
+                    "indice"
+                  ]
+                },
+                {
+                  "texto": "«Pedidos de un usuario» va a una sola partición.",
+                  "mensajes": [
+                    {
+                      "de": "hash",
+                      "a": "p2",
+                      "etiqueta": "consulta 1"
+                    }
+                  ],
+                  "estados": {
+                    "p2": "ok"
+                  }
+                },
+                {
+                  "texto": "«Pedidos de un día» consulta el índice por fecha, que ya los tiene agrupados: no hay que visitar todas.",
+                  "mensajes": [
+                    {
+                      "de": "indice",
+                      "a": "p1",
+                      "etiqueta": "consulta 2"
+                    }
+                  ],
+                  "estados": {
+                    "indice": "ok",
+                    "p1": "ok"
+                  }
+                },
+                {
+                  "texto": "Ambos patrones resueltos porque se previeron. El coste: guardar el dato dos veces y mantenerlo al día.",
+                  "activos": [
+                    "indice",
+                    "p2"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "patrones",
+        "tipo": "codigo",
+        "x": 18,
+        "y": 22,
+        "etiqueta": "Accesos",
+        "lineas": [
+          "1. pedidos de un usuario"
+        ],
+        "movil": [
+          50,
+          8
+        ]
+      },
+      {
+        "id": "reg",
+        "tipo": "ficha",
+        "x": 10,
+        "y": 80,
+        "etiqueta": "Pedido de Ana",
+        "movil": [
+          28,
+          22
+        ]
+      },
+      {
+        "id": "hash",
+        "tipo": "circulo",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "hash",
+        "movil": [
+          50,
+          40
+        ]
+      },
+      {
+        "id": "p1",
+        "tipo": "cilindro",
+        "x": 88,
+        "y": 14,
+        "etiqueta": "Partición 1",
+        "movil": [
+          20,
+          66
+        ]
+      },
+      {
+        "id": "p2",
+        "tipo": "cilindro",
+        "x": 88,
+        "y": 50,
+        "etiqueta": "Partición 2",
+        "movil": [
+          50,
+          66
+        ]
+      },
+      {
+        "id": "p3",
+        "tipo": "cilindro",
+        "x": 88,
+        "y": 86,
+        "etiqueta": "Partición 3",
+        "movil": [
+          80,
+          66
+        ]
+      },
+      {
+        "id": "indice",
+        "tipo": "caja",
+        "x": 66,
+        "y": 86,
+        "etiqueta": "Índice por fecha",
+        "oculto": true,
+        "rol": "acento",
+        "movil": [
+          50,
+          90
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "reg",
+        "a": "hash"
+      },
+      {
+        "de": "hash",
+        "a": "p1",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "hash",
+        "a": "p2",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "hash",
+        "a": "p3",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "hash",
+        "a": "indice",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Se empieza por las preguntas, no por las tablas: estos son los accesos que la aplicación necesita.",
+        "activos": [
+          "patrones"
+        ]
+      },
+      {
+        "texto": "De ahí sale la clave de partición: usuario. Con ella, el hash decide en qué partición cae cada registro.",
+        "mensajes": [
+          {
+            "de": "reg",
+            "a": "hash",
+            "etiqueta": "user = Ana"
+          }
+        ],
+        "activos": [
+          "hash"
+        ]
+      },
+      {
+        "texto": "Los pedidos de Ana caen juntos en la partición 2.",
+        "mensajes": [
+          {
+            "de": "hash",
+            "a": "p2",
+            "etiqueta": "→ 2"
+          }
+        ],
+        "sub": {
+          "p2": "pedidos de Ana"
+        }
+      },
+      {
+        "texto": "Primer acceso, «pedidos de un usuario»: va a una sola partición. Rápido y barato.",
+        "mensajes": [
+          {
+            "de": "hash",
+            "a": "p2",
+            "etiqueta": "consulta 1"
+          }
+        ],
+        "estados": {
+          "p2": "ok"
+        }
+      },
+      {
+        "texto": "Llega un patrón nuevo: «pedidos de un día de todos los usuarios». Los pedidos de un día están repartidos por usuario.",
+        "activos": [
+          "patrones"
+        ]
+      },
+      {
+        "texto": "No hay forma de saber dónde están: la consulta debe visitar las tres particiones.",
+        "mensajes": [
+          {
+            "de": "hash",
+            "a": "p1"
+          },
+          {
+            "de": "hash",
+            "a": "p2"
+          },
+          {
+            "de": "hash",
+            "a": "p3"
+          }
+        ],
+        "estados": {
+          "p1": "error",
+          "p2": "error",
+          "p3": "error"
+        }
+      },
+      {
+        "texto": "Hay que rehacer parte del modelo para este acceso. Por eso las consultas se piensan antes que las tablas.",
+        "activos": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "estados": {
+          "p1": "error",
+          "p2": "error",
+          "p3": "error"
+        }
+      }
+    ]
+  }
+}

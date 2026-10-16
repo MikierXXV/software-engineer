@@ -1,0 +1,143 @@
+{
+  "simbolo": "Sort",
+  "sinonimos": [
+    "quicksort",
+    "merge sort",
+    "ordenación por mezcla",
+    "ordenación externa",
+    "external sort",
+    "pivote",
+    "divide y vencerás",
+    "Timsort",
+    "introsort",
+    "ordenar"
+  ],
+  "resumen": "Quicksort ordena con un pivote que reparte menores y mayores, n·log n de media y n² en el peor caso; merge sort divide y fusiona listas ordenadas, n·log n siempre pero con memoria auxiliar. Cuando los datos no caben en RAM, una base de datos usa la misma idea de mezcla en el disco.",
+  "desarrollo": "Quicksort elige un elemento de referencia, el pivote, y reorganiza la lista para que todo lo menor quede a su izquierda y todo lo mayor a su derecha. Tras ese paso el pivote ya está en su sitio definitivo, y se aplica la misma idea, de forma recursiva, a cada lado, hasta que los trozos son tan pequeños que ya están ordenados. La calidad del pivote lo es todo: si divide la lista en partes parecidas, los niveles son logarítmicos y el coste medio es n·log n; si siempre es un extremo, como el mínimo en una lista ya ordenada, cada paso descarta un único elemento y el coste cae a n². Por eso las implementaciones reales eligen con más cuidado, con la mediana de unos pocos valores o al azar.\n\nMerge sort sigue el esquema divide y vencerás desde el otro lado: parte la lista en mitades, cada mitad en otras dos, hasta tener trozos de uno o dos elementos, que son triviales, y ahí empieza el trabajo real, que es fusionar. Fusionar dos listas ordenadas es barato: se comparan las cabezas, se toma la menor y se avanza, de modo que cada fusión recorre los elementos una sola vez. Con del orden de log n niveles de fusión, el coste total es n·log n también en el peor caso, sin depender de la suerte con un pivote. A cambio necesita memoria auxiliar para mezclar, y es una buena opción cuando importa un tiempo predecible.\n\nEn la práctica casi nunca se escribe a mano: C++ usa introsort, una variante de quicksort; Java lo emplea para tipos primitivos, y Python y el motor V8 de JavaScript usan Timsort, derivado de merge sort. Conocerlos sirve para razonar sobre el rendimiento. Una consecuencia de merge sort es la ordenación externa: una base de datos puede guardar terabytes y devolver un resultado ordenado con un servidor de dieciséis o sesenta y cuatro gigas, porque no carga todo. Ordena por partes en memoria, las escribe ya ordenadas en el disco y las combina en pasadas sucesivas, con solo lo necesario en RAM; cuántas páginas se mezclan a la vez cambia el número de pasadas.",
+  "idea": "Quicksort reparte alrededor de un pivote y merge sort divide y fusiona: el primero brilla de media, el segundo garantiza el peor caso.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Quicksort: alguien de referencia",
+        "texto": "Eliges a una persona de la fila como referencia, pones a los más bajos a su izquierda y a los más altos a su derecha, y repites con cada lado.",
+        "icono": "balanza"
+      },
+      {
+        "titulo": "Merge sort: dos montones ordenados",
+        "texto": "Con dos montones de cartas ya ordenados, comparas las de arriba, te llevas la menor y avanzas: cada carta se mira **una sola vez**.",
+        "icono": "ramas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Quicksort elige un pivote",
+      "texto": "Reorganiza la lista para que todo lo **menor** quede a su izquierda y todo lo **mayor** a su derecha. Tras ese paso el pivote ya está en su sitio definitivo."
+    },
+    {
+      "titulo": "Se repite en cada lado",
+      "texto": "La misma idea, de forma recursiva, a cada lado, hasta que los trozos son tan pequeños que ya están ordenados."
+    },
+    {
+      "titulo": "Merge sort parte en mitades",
+      "texto": "Divide y vencerás desde el otro lado: la lista en mitades, cada mitad en otras dos, hasta trozos de uno o dos elementos, que son triviales."
+    },
+    {
+      "titulo": "Fusionar es barato",
+      "texto": "Se comparan las cabezas de dos listas ordenadas, se toma la menor y se avanza: cada fusión recorre los elementos una sola vez."
+    },
+    {
+      "titulo": "Pocos niveles de fusión",
+      "texto": "Hay del orden de log n niveles, así que el coste total es **n·log n** también en el peor caso, sin depender de la suerte con un pivote."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Quicksort frente a merge sort",
+    "columnas": [
+      "Quicksort",
+      "Merge sort"
+    ],
+    "filas": [
+      {
+        "criterio": "Idea",
+        "valores": [
+          "Un pivote reparte menores y mayores; recursión en cada lado",
+          "Dividir hasta lo trivial y fusionar listas ordenadas"
+        ]
+      },
+      {
+        "criterio": "Coste medio",
+        "valores": [
+          "n·log n",
+          "n·log n"
+        ]
+      },
+      {
+        "criterio": "Peor caso",
+        "valores": [
+          "n²: el pivote siempre es un extremo",
+          "n·log n: no depende de ningún pivote"
+        ]
+      },
+      {
+        "criterio": "Qué lo decide",
+        "valores": [
+          "La calidad del pivote",
+          "Nada: el tiempo es predecible"
+        ]
+      },
+      {
+        "criterio": "Su precio",
+        "valores": [
+          "Un mal pivote lo hunde",
+          "Memoria auxiliar para mezclar"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Un pivote que siempre es un extremo",
+    "texto": "Si el pivote es siempre un extremo —el último de una lista ya ordenada, por ejemplo—, cada paso descarta **un único elemento** y el coste cae a **n²**. Por eso las implementaciones reales eligen con más cuidado: la mediana de unos pocos valores o al azar. Pruébalo en la máquina: «Quicksort (pivote: el último)» con la entrada «Ya ordenada»."
+  },
+  "cuando": {
+    "si": [
+      "**Quicksort**: te basta el coste medio n·log n y eliges bien el pivote.",
+      "**Merge sort**: importa un **tiempo predecible**.",
+      "Los datos **no caben en RAM**: se ordenan por trozos y se mezclan."
+    ],
+    "no": [
+      "**Quicksort**, si necesitas una garantía: su peor caso es n².",
+      "**Merge sort**, si la memoria auxiliar es un problema."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "En la práctica casi nunca se escribe a mano",
+      "texto": "Las implementaciones habituales de C++ usan introsort, un quicksort que cambia a heapsort si la recursión se hunde demasiado; Java usa un quicksort de doble pivote para tipos primitivos, y Python y el motor V8 de JavaScript usan Timsort, un híbrido de merge sort e inserción. Conocerlos sirve para razonar sobre el rendimiento."
+    },
+    {
+      "titulo": "Cuando los datos no caben en RAM",
+      "texto": "Una base de datos puede guardar terabytes y devolver un resultado ordenado con un servidor de dieciséis o sesenta y cuatro gigas, porque no carga todo: ordena por partes en memoria, las escribe ya ordenadas en el disco y las combina en pasadas sucesivas. Cuántas páginas se mezclan a la vez cambia el número de pasadas."
+    }
+  ],
+  "puntos_clave": [
+    "Quicksort: pivote, menores a un lado y mayores al otro, recursivo; n·log n de media y n² en el peor caso",
+    "El peor caso de quicksort depende de lo mal elegido que esté el pivote",
+    "Merge sort: dividir hasta lo mínimo y fusionar listas ordenadas; n·log n incluso en el peor caso",
+    "Merge sort necesita memoria auxiliar, pero da un tiempo predecible",
+    "Con datos mayores que la RAM se ordena por trozos en disco y se mezclan: ordenación externa"
+  ],
+  "matices": [
+    "Elegir el pivote al azar o con la mediana de tres hace muy improbable el peor caso, pero no lo elimina: la garantía de n·log n solo la dan merge sort o un híbrido como introsort.",
+    "La memoria auxiliar de merge sort es del tamaño de la lista cuando se ordena un array; quicksort ordena en el sitio, con poco más que la pila de la recursión.",
+    "La ordenación externa se resume sin detalle: los motores reales combinan varias técnicas."
+  ],
+  "maquina": {
+    "tecnica": "canvas",
+    "idea": "Barras de distinta altura que se reordenan animadas: el pivote de quicksort se resalta y los elementos pasan a izquierda o derecha; en merge sort se ve el árbol de divisiones bajando y subiendo con las fusiones coloreadas; un disco con bloques y una memoria pequeña muestra la mezcla externa.",
+    "interaccion": "El usuario elige el algoritmo, el tipo de entrada (aleatoria, ordenada, inversa) y la estrategia de pivote y compara comparaciones y memoria usadas."
+  },
+  "omitido": []
+}

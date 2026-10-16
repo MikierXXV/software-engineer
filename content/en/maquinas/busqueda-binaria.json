@@ -1,0 +1,114 @@
+{
+  "mecanica": "busqueda-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Two rows with the same fifteen sorted numbers. On top, binary search looks at the middle position, compares it with the target and discards the half that cannot contain it: the discarded half fades and the lo, mid and hi markers close in. Below, linear search walks the same row one item at a time. Each “Next round” is a round with one comparison from each, and the counters show that binary search finishes in four or fewer while linear search may need fifteen. The target changes with a slider; with “Unsorted” binary search discards the wrong half and fails. In challenge mode you have to say which way binary search goes next.",
+    "resolucion": "Each comparison of binary search discards half of what is left, so the cost grows with the logarithm of the size: a million items, about twenty steps. But it only works if the row is sorted and you can jump by index.",
+    "ordenada": [
+      3,
+      8,
+      12,
+      17,
+      21,
+      26,
+      30,
+      35,
+      41,
+      47,
+      52,
+      58,
+      63,
+      70,
+      77
+    ],
+    "desordenada": [
+      41,
+      8,
+      63,
+      17,
+      52,
+      3,
+      35,
+      70,
+      26,
+      12,
+      77,
+      21,
+      58,
+      30,
+      47
+    ],
+    "objetivo": {
+      "min": 1,
+      "max": 80,
+      "inicial": 63
+    },
+    "guion": [
+      {
+        "accion": "intro"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "terminar"
+      }
+    ],
+    "rotulos": {
+      "bs_ctl_objetivo": "Target",
+      "bs_ctl_fila": "Row",
+      "bs_fila_ordenada": "Sorted",
+      "bs_fila_desordenada": "Unsorted",
+      "bs_btn_avanzar": "Next round",
+      "bs_btn_reto": "Challenge: which way next?",
+      "bs_m_bin": "Comparisons, binary",
+      "bs_m_lin": "Comparisons, linear",
+      "bs_m_cand": "Candidate positions (binary)",
+      "bs_fila_bin": "Binary search · {n} {n|comparison|comparisons}",
+      "bs_fila_lin": "Linear search · {n} {n|comparison|comparisons}",
+      "bs_fila_bin_c": "Binary · {n} {n|comparison|comparisons}",
+      "bs_fila_lin_c": "Linear · {n} {n|comparison|comparisons}",
+      "bs_marca_medio": "mid",
+      "bs_marca_izq": "lo",
+      "bs_marca_der": "hi",
+      "bs_marca_izq_der": "lo=hi",
+      "bs_rastro": "Candidates:",
+      "bs_op_izq": "◀ Left",
+      "bs_op_aqui": "Right here",
+      "bs_op_der": "Right ▶",
+      "bs_aria_izq": "Continue in the left half",
+      "bs_aria_aqui": "It is exactly at the middle position",
+      "bs_aria_der": "Continue in the right half",
+      "bs_dir_izq": "it continues on the left",
+      "bs_dir_aqui": "it is right there",
+      "bs_dir_der": "it continues on the right",
+      "bs_intro": "Fifteen sorted numbers and the target {x}. Each step makes one binary comparison and one linear one: which arrives first? Move the slider to change the target.",
+      "bs_intro_ausente": "Fifteen sorted numbers and the target {x}, which is not there. Each step makes one binary comparison and one linear one: which notices first?",
+      "bs_bin_menor": "Binary: position {mid} holds a {v}, smaller than {x}: it discards the left half.",
+      "bs_bin_mayor": "Binary: position {mid} holds a {v}, larger than {x}: it discards the right half.",
+      "bs_bin_hallado": "Binary: the {x} is at position {mid}. Found in {n} {n|comparison|comparisons}.",
+      "bs_bin_ausente": "The bounds cross, so binary search concludes the {x} is not there ({n} {n|comparison|comparisons}).",
+      "bs_bin_falla": "But it is there, at position {pos}: without order, discarding a half leaves the item out.",
+      "bs_quedan": "{k} {k|position|positions} left: at most {p} more {p|comparison|comparisons}.",
+      "bs_lin_mira": "Linear: looks at position {i} ({v}).",
+      "bs_lin_hallado": "Linear: finds it at position {i} after {n} {n|comparison|comparisons}.",
+      "bs_lin_ausente": "Linear: it checked all {n} positions and it is not there.",
+      "bs_fin": "Result: binary, {b} {b|comparison|comparisons}; linear, {l}.",
+      "bs_ya": "Both have finished. Change the target or the row, or press Restart.",
+      "bs_reto_on": "**Challenge** mode: before each binary comparison you say which way it goes next. The script does not ask.",
+      "bs_reto_off": "Challenge mode off.",
+      "bs_reto_pregunta": "**Challenge:** binary search looks at position {mid}, which holds a {v}. The target is {x}. Which way does it go?",
+      "bs_reto_ok": "**That’s it!** Position {mid} holds a {v} and the target is {x}: {d}.",
+      "bs_reto_fallo": "**No:** position {mid} holds a {v} and the target is {x}, so {d}."
+    }
+  }
+}

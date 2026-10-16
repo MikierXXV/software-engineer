@@ -1,0 +1,160 @@
+{
+  "id": "teorema-cap",
+  "familia_id": "bases-de-datos",
+  "orden": 5,
+  "simbolo": "CAP",
+  "titulo": "The CAP theorem (and ACID vs. BASE)",
+  "sinonimos": [
+    "CAP",
+    "CAP theorem",
+    "consistency",
+    "consistencia",
+    "availability",
+    "disponibilidad",
+    "partition tolerance",
+    "tolerancia a particiones",
+    "BASE",
+    "eventual consistency",
+    "consistencia eventual",
+    "soft state",
+    "estado blando",
+    "ACID vs BASE",
+    "ACID frente a BASE",
+    "distributed system",
+    "sistema distribuido"
+  ],
+  "resumen": "When data lives on several machines and communication between them can fail, the CAP theorem says something has to give: consistency or availability. Relational databases usually prioritize consistency (ACID) and many non-relational ones availability (BASE), with eventual consistency.",
+  "video": {
+    "id": "l3HJsXA-Fa4",
+    "titulo": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos",
+    "inicio": "20:08",
+    "segundos": 1208,
+    "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=1208s",
+    "que_cuenta": "States the theorem, defines each property and illustrates it with a case of stale data on a social network."
+  },
+  "tambien_en": [
+    {
+      "id": "xz1fJ7M2g-o",
+      "titulo": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos"
+    }
+  ],
+  "relacionados": [
+    "transacciones-acid",
+    "replicacion-y-sharding",
+    "tipos-de-bases-de-datos",
+    "observabilidad-y-slo"
+  ],
+  "idea": "If data is spread across nodes that can lose contact, during the cut you must choose: answer with what you have or refuse so as not to give an incorrect value.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Good, fast and cheap",
+        "texto": "It seems you have to **pick two of three**. It's a didactic simplification: here the choice is only forced when something fails, and the rest of the time you can have everything.",
+        "icono": "balanza"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The new problem",
+      "texto": "As soon as data is spread across several nodes, they can **lose contact**. The CAP theorem is about what can be promised then."
+    },
+    {
+      "titulo": "The three properties",
+      "texto": "**Consistency**: every read returns the latest write, or an error. **Availability**: every working node answers, even if others are down. **Partition tolerance**: the system keeps going even if communication between nodes is cut."
+    },
+    {
+      "titulo": "“Two out of three” simplifies",
+      "texto": "In a real network partitions happen, so tolerating them isn't optional. The effective decision is what to sacrifice when something fails."
+    },
+    {
+      "titulo": "Answer or refuse",
+      "texto": "Either you answer with what you have, even if it may be stale, or you refuse to answer so as not to give an incorrect value. You only have to choose **while the partition lasts**."
+    },
+    {
+      "titulo": "Each model leans one way",
+      "texto": "Relational databases, with **ACID**, tend to prioritize consistency. Many non-relational ones adopt **BASE** and prioritize availability, with eventual consistency."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "What each system chooses during the partition",
+    "columnas": [
+      "Availability (AP)",
+      "Consistency (CP)"
+    ],
+    "filas": [
+      {
+        "criterio": "What it does",
+        "valores": [
+          "Always answers, with what it has",
+          "Refuses to answer rather than give a doubtful value"
+        ]
+      },
+      {
+        "criterio": "Everyday example",
+        "valores": [
+          "You change your profile photo and a friend keeps seeing the old one for a while: the social network preferred to answer",
+          "A bank rejects an operation rather than show a stale balance"
+        ]
+      },
+      {
+        "criterio": "Database model",
+        "valores": [
+          "BASE: basically available, soft state and eventual consistency",
+          "ACID: prioritizes consistency"
+        ]
+      },
+      {
+        "criterio": "What is accepted",
+        "valores": [
+          "Someone may read an old value for a while",
+          "Someone is left without an answer"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Reading “pick two of three” literally",
+    "texto": "Partition tolerance **isn't optional** in a distributed system, and the trade-off is only forced when there is a partition. Try it in the machine: “During the partition the system chooses” → “Availability (AP)” and “Consistency (CP)”."
+  },
+  "cuando": {
+    "si": [
+      "You need to decide **what experience** to give when the system fails.",
+      "You must decide **what degradation** you accept: an old value or a rejected operation."
+    ],
+    "no": [
+      "It isn't a product rule: it's a design tool.",
+      "Queues and retries cushion the effects, but the trade-off doesn't go away.",
+      "Almost all real systems sit somewhere in between."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "ACID and BASE",
+      "texto": "Relational ones follow ACID, which fits poorly with spreading them over many servers. BASE: basically available, soft state (data may change while modifications propagate) and eventual consistency: over time everyone will see the right value, although for a while someone may read an old one."
+    },
+    {
+      "titulo": "The C in ACID is not the C in CAP",
+      "texto": "In ACID, consistency means respecting the database's integrity rules. In CAP, it means every node returns the latest written value. They share a letter, not a meaning."
+    }
+  ],
+  "puntos_clave": [
+    "Three properties: consistency, availability and partition tolerance",
+    "In a distributed system partitions happen, so the real choice is between consistency and availability during the failure",
+    "ACID prioritizes consistency; BASE prioritizes availability with eventual consistency",
+    "Eventual consistency: over time everyone sees the correct data, but for a while someone may read an old one",
+    "It is a tool for deciding what degradation is accepted, not a rigid menu"
+  ],
+  "matices": [
+    "Assigning ACID to relational and BASE to non-relational databases is a tendency, not a rule: almost all real systems sit somewhere in between, and many databases let you choose the consistency level per query.",
+    "This site's addition: the PACELC model adds that, even without a partition, you choose between latency and consistency, because waiting for every copy to confirm takes time."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Three nodes with a copy of the same data and a link that can be cut, plus a triangle with the three properties at the vertices.",
+    "interaccion": "The user cuts the link, writes on one node and reads from another; chooses between answering with the old data or rejecting the read, and sees where their system sits in the triangle."
+  }
+}

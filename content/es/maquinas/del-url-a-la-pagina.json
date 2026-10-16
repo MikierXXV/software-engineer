@@ -1,0 +1,254 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "El navegador a la izquierda, un servidor DNS arriba, el servidor web a la derecha y la pantalla debajo. Escribir la dirección lleva al DNS, que devuelve la IP; el navegador pide el HTML al servidor y luego el CSS y el JavaScript que ese HTML menciona, y la pantalla pasa de la estructura a la página completa. Si falla el DNS no llega nada; si falta el CSS, la página sale sin estilo.",
+    "resolucion": "Entre la URL y la imagen hay una cadena de fases —nombre, descarga, recursos, dibujo—, y HTML, CSS y JavaScript se reparten estructura, aspecto y comportamiento.",
+    "controles": [
+      {
+        "id": "fallo",
+        "etiqueta": "Qué falla",
+        "opciones": [
+          {
+            "id": "nada",
+            "etiqueta": "Nada"
+          },
+          {
+            "id": "dns",
+            "etiqueta": "DNS",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Escribes ejemplo.com. El navegador solo entiende direcciones IP, así que primero pregunta al DNS por el servidor.",
+                  "mensajes": [
+                    {
+                      "de": "navegador",
+                      "a": "dns",
+                      "etiqueta": "¿IP de ejemplo?"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El nombre no se resuelve: el DNS no encuentra ninguna dirección para él.",
+                  "estados": {
+                    "dns": "error"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "dns",
+                      "a": "navegador",
+                      "etiqueta": "no existe"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Sin dirección no hay a quién pedir nada: no se descarga ni un byte y la pantalla se queda en blanco con un error.",
+                  "estados": {
+                    "dns": "error",
+                    "pantalla": "error"
+                  },
+                  "sub": {
+                    "pantalla": "error de red"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "css",
+            "etiqueta": "CSS",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Escribes ejemplo.com. El navegador solo entiende direcciones IP, así que primero pregunta al DNS por el servidor.",
+                  "mensajes": [
+                    {
+                      "de": "navegador",
+                      "a": "dns",
+                      "etiqueta": "¿IP de ejemplo?"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El DNS responde con la dirección y el navegador pide el documento al servidor.",
+                  "mensajes": [
+                    {
+                      "de": "dns",
+                      "a": "navegador",
+                      "etiqueta": "es esta IP"
+                    },
+                    {
+                      "de": "navegador",
+                      "a": "servidor",
+                      "etiqueta": "GET /"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Llega el HTML: la estructura de la página. Ya se puede empezar a dibujar algo.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "navegador",
+                      "etiqueta": "HTML"
+                    }
+                  ],
+                  "sub": {
+                    "pantalla": "estructura"
+                  }
+                },
+                {
+                  "texto": "Al leer el HTML, el navegador descubre que necesita un CSS y un JavaScript y los pide también.",
+                  "mensajes": [
+                    {
+                      "de": "navegador",
+                      "a": "servidor",
+                      "etiqueta": "CSS + JS"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El servidor no encuentra el CSS: la petición falla, pero el JavaScript sí llega.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "navegador",
+                      "etiqueta": "JS · CSS falta"
+                    }
+                  ],
+                  "estados": {
+                    "servidor": "error"
+                  }
+                },
+                {
+                  "texto": "La página aparece sin estilo: el contenido está y funciona, pero sin aspecto. Cada lenguaje tiene su parte.",
+                  "sub": {
+                    "pantalla": "estructura + vida, sin aspecto"
+                  },
+                  "estados": {
+                    "pantalla": "error",
+                    "servidor": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "navegador",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Navegador",
+        "rol": "acento"
+      },
+      {
+        "id": "dns",
+        "x": 46,
+        "y": 14,
+        "etiqueta": "DNS"
+      },
+      {
+        "id": "servidor",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Servidor",
+        "tipo": "cilindro",
+        "sub": "HTML · CSS · JS"
+      },
+      {
+        "id": "pantalla",
+        "x": 46,
+        "y": 86,
+        "etiqueta": "Pantalla",
+        "sub": "en blanco"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "navegador",
+        "a": "dns",
+        "tipo": "doble"
+      },
+      {
+        "de": "navegador",
+        "a": "servidor",
+        "tipo": "doble"
+      },
+      {
+        "de": "navegador",
+        "a": "pantalla",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Escribes ejemplo.com. El navegador solo entiende direcciones IP, así que primero pregunta al DNS por el servidor.",
+        "mensajes": [
+          {
+            "de": "navegador",
+            "a": "dns",
+            "etiqueta": "¿IP de ejemplo?"
+          }
+        ]
+      },
+      {
+        "texto": "El DNS responde con la dirección y el navegador pide el documento al servidor.",
+        "mensajes": [
+          {
+            "de": "dns",
+            "a": "navegador",
+            "etiqueta": "es esta IP"
+          },
+          {
+            "de": "navegador",
+            "a": "servidor",
+            "etiqueta": "GET /"
+          }
+        ]
+      },
+      {
+        "texto": "Llega el HTML: la estructura de la página. Ya se puede empezar a dibujar algo.",
+        "mensajes": [
+          {
+            "de": "servidor",
+            "a": "navegador",
+            "etiqueta": "HTML"
+          }
+        ],
+        "sub": {
+          "pantalla": "estructura"
+        }
+      },
+      {
+        "texto": "Al leer el HTML, el navegador descubre que necesita un CSS y un JavaScript y los pide también.",
+        "mensajes": [
+          {
+            "de": "navegador",
+            "a": "servidor",
+            "etiqueta": "CSS + JS"
+          }
+        ]
+      },
+      {
+        "texto": "Con el CSS aplica el aspecto y con el JavaScript añade el comportamiento: la página ya se ve y responde.",
+        "mensajes": [
+          {
+            "de": "servidor",
+            "a": "navegador",
+            "etiqueta": "CSS + JS"
+          }
+        ],
+        "sub": {
+          "pantalla": "estructura + aspecto + vida"
+        },
+        "estados": {
+          "pantalla": "ok"
+        }
+      }
+    ]
+  }
+}

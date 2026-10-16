@@ -1,0 +1,149 @@
+{
+  "id": "grafos-bfs-y-dfs",
+  "familia_id": "fundamentos-cs",
+  "orden": 7,
+  "simbolo": "Gr",
+  "titulo": "Graphs: representation, BFS, DFS and Dijkstra",
+  "sinonimos": [
+    "graph",
+    "grafo",
+    "BFS",
+    "DFS",
+    "breadth-first search",
+    "búsqueda en anchura",
+    "depth-first search",
+    "búsqueda en profundidad",
+    "Dijkstra",
+    "shortest path",
+    "camino mínimo",
+    "adjacency list",
+    "lista de adyacencia",
+    "adjacency matrix",
+    "matriz de adyacencia",
+    "nodes and edges",
+    "nodos y aristas"
+  ],
+  "resumen": "A graph models entities and their relationships, and is stored as an adjacency list or matrix depending on its density. It is traversed breadth-first (with a queue) or depth-first (with a stack) at cost O(V + E); BFS gives the path with the fewest hops and Dijkstra generalizes to edges with non-negative weights using a priority queue.",
+  "idea": "A graph models relationships; it is traversed depth-first with a stack or breadth-first with a queue, and with weights Dijkstra finds the cheapest path.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "The streets of a map",
+        "texto": "Junctions are **nodes** and the streets joining them are **edges**: that is how a GPS navigates. The same holds for friendships in a social network or dependencies between modules.",
+        "icono": "mapa"
+      },
+      {
+        "titulo": "A spreading wave",
+        "texto": "Breadth-first traversal moves **level by level**: first the neighbors of the origin, then theirs, like a wave.",
+        "icono": "red"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Nodes joined by edges",
+      "texto": "It works for anything with connections: friendships, the streets of a map, dependencies between modules."
+    },
+    {
+      "titulo": "Storing it: matrix or list",
+      "texto": "The adjacency matrix (a V by V table) tells you instantly whether an edge exists, but with few edges it is mostly zeros. The list keeps only each node's neighbors: small in sparse graphs."
+    },
+    {
+      "titulo": "Traverse without repeating",
+      "texto": "You visit the nodes reachable from a starting one, with a set of visited nodes; only its connected component is reached. With a list it costs O(V + E)."
+    },
+    {
+      "titulo": "Depth and breadth",
+      "texto": "DFS follows one path to the bottom before backtracking (stack or recursion). BFS moves level by level with a queue, marking each node when it is enqueued."
+    },
+    {
+      "titulo": "Dijkstra: with weights",
+      "texto": "It starts at the origin with cost zero, keeps the best known cost of each node and finalizes the cheapest pending one. It uses a priority queue and non-negative weights."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Same graph, another structure, another order",
+    "lenguaje": "ts",
+    "intro": "The logic is almost the same: swapping the queue for a stack changes the order of exploration. The graph is an adjacency list.",
+    "variantes": [
+      {
+        "etiqueta": "BFS (queue)",
+        "codigo": "type Graph = Map<string, string[]>   // adjacency list\n\nfunction bfs(g: Graph, start: string): string[] {\n  const visited = new Set<string>([start])\n  const queue: string[] = [start]\n  const order: string[] = []\n  while (queue.length > 0) {\n    const v = queue.shift()!           // the one waiting longest comes out\n    order.push(v)\n    for (const neighbor of g.get(v) ?? []) {\n      if (!visited.has(neighbor)) {\n        visited.add(neighbor)          // marked when enqueued\n        queue.push(neighbor)\n      }\n    }\n  }\n  return order\n}",
+        "nota": "It visits by increasing distance in edges: in a graph **without weights**, it gives the path with the fewest hops. `shift()` reads well, but on an array it's linear: with large graphs, use a real queue."
+      },
+      {
+        "etiqueta": "DFS (stack)",
+        "codigo": "type Graph = Map<string, string[]>   // adjacency list\n\nfunction dfs(g: Graph, start: string): string[] {\n  const visited = new Set<string>()\n  const stack: string[] = [start]\n  const order: string[] = []\n  while (stack.length > 0) {\n    const v = stack.pop()!             // the last one in comes out\n    if (visited.has(v)) continue\n    visited.add(v)\n    order.push(v)\n    for (const neighbor of g.get(v) ?? []) {\n      if (!visited.has(neighbor)) stack.push(neighbor)\n    }\n  }\n  return order\n}",
+        "nota": "It follows one path to the bottom before turning back. It fits detecting cycles, ordering dependencies or exploring every possibility."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: the lines are this site's, not the video's. They follow the scheme the source describes (a set of visited nodes and a stack or queue)."
+  },
+  "error_tipico": {
+    "titulo": "Counting hops when there are weights",
+    "texto": "BFS gives the path with the fewest hops **only in graphs without weights**. If crossing a river costs far more than walking across a plain, counting hops is not enough: you need Dijkstra."
+  },
+  "cuando": {
+    "si": [
+      "**BFS**: the path with the fewest hops in a graph without weights.",
+      "**DFS**: detect cycles, order dependencies or explore every possibility.",
+      "**Dijkstra**: GPS routes or unit movement in video games."
+    ],
+    "no": [
+      "**Dijkstra** with negative weights: it requires non-negative weights.",
+      "**Adjacency matrix** on a sparse graph: it is mostly zeros."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "The cost, with a list and with a matrix",
+      "texto": "There is one iteration per reachable node (V) and each edge is examined a constant number of times (E): O(V + E) with an adjacency list. With a matrix you must read a whole row per node and it becomes O(V²); the same happens in a complete graph, where E is on the order of V²."
+    }
+  ],
+  "puntos_clave": [
+    "A graph models relationships; adjacency list for sparse graphs and matrix for dense ones or edge queries",
+    "DFS uses a stack and goes down to the bottom; BFS uses a queue and advances by levels",
+    "Both cost O(V + E) with an adjacency list and O(V²) with a matrix",
+    "BFS gives minimum distances in hops only in unweighted graphs",
+    "Dijkstra finds the lowest-cost path with non-negative edge weights, expanding the cheapest pending node"
+  ],
+  "matices": [
+    "One video says Dijkstra “uses BFS as a base”: it is true in spirit —it's a BFS where the plain queue becomes a priority queue—, but that change is exactly what makes it correct with weights.",
+    "The video says BFS and DFS “tell the distance”: only BFS does, and only in unweighted graphs.",
+    "The non-negative weights restriction is the condition for Dijkstra's validity and doesn't appear in the original video.",
+    "The cost analysis is worst-case and assumes constant access to the visited set.",
+    "Real GPS navigation doesn't use plain Dijkstra: it relies on variants such as A-star or precomputed hierarchies built on the same idea, because the map is too large."
+  ],
+  "video": {
+    "id": "_Yf8tneauJ8",
+    "titulo": "Algoritmos BFS y DFS (Recorridos en Grafos)",
+    "inicio": "00:30",
+    "segundos": 30,
+    "url": "https://www.youtube.com/watch?v=_Yf8tneauJ8&t=30s",
+    "que_cuenta": "Defines what a graph is and contrasts depth-first with breadth-first traversal, and then goes over their code."
+  },
+  "tambien_en": [
+    {
+      "id": "eOow74IMTpc",
+      "titulo": "5 ALGORITMOS que DEBERÍAS (al menos) conocer"
+    },
+    {
+      "id": "iDHzQO2r3xo",
+      "titulo": "8 Estructuras de Datos que todo Programador Debería Conocer"
+    }
+  ],
+  "relacionados": [
+    "pilas-y-colas",
+    "arboles-heaps-y-tries",
+    "notacion-asintotica",
+    "recursividad",
+    "indexacion-geoespacial"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A graph with nodes that are colored by visit order, with the stack or queue drawn beside it and waves from the origin; next to it its adjacency list and matrix in sync, an operation counter and a map with terrains of different cost where Dijkstra expands a wave and traces the best path.",
+    "interaccion": "The user chooses the origin node and switches between stack, queue and priority queue to see how the order changes, edits edges and weights and compares the number of operations with a list and with a matrix."
+  }
+}

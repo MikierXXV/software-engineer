@@ -1,0 +1,139 @@
+{
+  "video": {
+    "id": "_Yf8tneauJ8",
+    "titulo": "Algoritmos BFS y DFS (Recorridos en Grafos)",
+    "url": "https://www.youtube.com/watch?v=_Yf8tneauJ8",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "recorrido-en-profundidad-dfs",
+      "titulo": "Recorrido en profundidad (DFS)",
+      "resumen": "Explora un grafo siguiendo un camino hasta el fondo antes de volver y probar el siguiente. Se apoya en una pila y en un registro de nodos visitados.",
+      "desarrollo": "Un grafo es un conjunto de nodos unidos por aristas; un mapa de carreteras es un ejemplo enorme. Un recorrido sirve para visitar todos los nodos alcanzables desde uno de partida. El recorrido en profundidad, DFS, elige un vecino, luego un vecino de ese vecino, y así sucesivamente hasta que no hay más por explorar. Solo entonces retrocede y toma la siguiente rama pendiente.\n\nPara ello se mantiene un conjunto de nodos visitados y una pila. Se parte del nodo inicial y, cada vez que se apila un nodo, se marca como visitado para no volver a meterlo. La pila entrega siempre el último elemento añadido, lo que produce ese comportamiento de ir hacia el fondo.\n\nComo cada nodo se marca la primera vez que se ve, nunca se procesa dos veces, así que el algoritmo termina cuando ya no quedan nodos accesibles sin visitar. Los nodos de otra componente conexa, a los que no se puede llegar desde el origen, simplemente no se visitan.",
+      "puntos_clave": [
+        "Avanza por una rama hasta el final antes de retroceder",
+        "Usa una pila (último en entrar, primero en salir)",
+        "Un conjunto de visitados evita repetir nodos",
+        "Termina cuando no quedan nodos accesibles sin visitar",
+        "Solo alcanza la componente conexa del nodo de origen"
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=_Yf8tneauJ8&t=30s",
+        "que_cuenta": "Define qué es un grafo y contrapone el recorrido en profundidad al de anchura, y después repasa su código."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un grafo de nodos y aristas con el recorrido coloreado en orden de visita y la pila mostrada al lado.",
+        "interaccion": "El usuario avanza paso a paso el algoritmo y ve cómo se apilan, se marcan y se desapilan los nodos; puede cambiar el nodo de partida.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "recorrido-en-anchura-bfs",
+        "coste-de-bfs-y-dfs",
+        "lista-o-matriz-de-adyacencia"
+      ],
+      "avisos_rigor": [
+        "El vídeo describe la versión con pila de forma resumida; una versión recursiva visita los vecinos en un orden que puede diferir."
+      ]
+    },
+    {
+      "id": "recorrido-en-anchura-bfs",
+      "titulo": "Recorrido en anchura (BFS)",
+      "resumen": "Visita primero todos los vecinos del nodo de partida, luego los vecinos de estos, y así por niveles. Se implementa con una cola.",
+      "desarrollo": "El recorrido en anchura, BFS, expande el conjunto de nodos descubiertos como una onda circular. Si el grafo fuera un árbol, iría nivel a nivel: primero la raíz, luego todos sus hijos, luego los nietos.\n\nEl cambio frente a DFS es la estructura de datos. Aquí se emplea una cola, que atiende los elementos por orden de llegada. Se coloca el nodo de origen, y mientras la cola no esté vacía se saca el siguiente nodo, se examinan sus vecinos y se encolan los que aún no se han visitado, marcándolos de inmediato como visitados. Los nodos se procesan exactamente en el orden en que fueron descubiertos.\n\nLa lógica es casi idéntica a la de DFS y basta con intercambiar la pila por una cola para cambiar el orden de exploración. Eso tiene consecuencias prácticas: como BFS visita por distancia creciente en número de aristas, es la base de la búsqueda del camino con menos saltos. También sirve de cimiento a algoritmos más complejos, como Dijkstra o los de flujo en redes.",
+      "puntos_clave": [
+        "Visita todos los vecinos antes de bajar un nivel",
+        "Usa una cola (primero en entrar, primero en salir)",
+        "Marca como visitado al encolar para no repetir",
+        "Cambiar la pila por una cola convierte DFS en BFS",
+        "Es la base de otros algoritmos como Dijkstra"
+      ],
+      "cita_video": {
+        "inicio": "04:38",
+        "url": "https://www.youtube.com/watch?v=_Yf8tneauJ8&t=278s",
+        "que_cuenta": "Explica el recorrido en anchura con una cola y lo compara con la pila que usa el de profundidad."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "El mismo grafo del DFS recorrido por niveles, con una cola dibujada a un lado y ondas concéntricas desde el origen.",
+        "interaccion": "El usuario alterna entre pila y cola con un interruptor y ve cómo cambia el orden de visita sobre el mismo grafo.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "recorrido-en-profundidad-dfs",
+        "coste-de-bfs-y-dfs"
+      ],
+      "avisos_rigor": [
+        "Se dice que Dijkstra utiliza BFS como base; es cierto en espíritu (recorrido guiado por una estructura de frontera) pero Dijkstra emplea una cola de prioridad, no una cola simple.",
+        "El vídeo no señala que BFS da caminos mínimos solo en grafos sin pesos."
+      ]
+    },
+    {
+      "id": "coste-de-bfs-y-dfs",
+      "titulo": "Coste de los recorridos: O(V + E)",
+      "resumen": "Cada nodo se procesa una vez y cada arista se examina un número acotado de veces, de modo que el coste es proporcional al tamaño del grafo.",
+      "desarrollo": "Para analizar un algoritmo se cuenta cuántas veces se ejecutan sus pasos. En el recorrido hay un bucle principal que hace una iteración por cada nodo accesible, porque los visitados nunca se vuelven a procesar. Eso aporta un término proporcional al número de vértices V.\n\nAdemás, al procesar un nodo hay que consultar sus vecinos. Con una lista de adyacencia, en la que cada nodo guarda la lista de sus vecinos, esa consulta cuesta lo que mide la lista. Sumadas sobre todos los nodos, esas consultas recorren cada arista un número constante de veces. Esto aporta un término proporcional al número de aristas E. El coste total es O(V + E) para BFS y DFS, es decir, lineal en el tamaño del grafo.\n\nSe añade una aclaración sobre el caso de un grafo completo, donde cada nodo se conecta con todos los demás. Entonces E crece como V al cuadrado y el coste, aun con listas, se comporta como O(V²). No contradice la fórmula: la fórmula ya contiene E, que en ese grafo es muy grande.",
+      "puntos_clave": [
+        "Una iteración por cada nodo accesible: término V",
+        "Cada arista se revisa un número constante de veces: término E",
+        "Total O(V + E), lineal en el tamaño del grafo",
+        "BFS y DFS tienen el mismo coste temporal",
+        "En un grafo completo, E es del orden de V²"
+      ],
+      "cita_video": {
+        "inicio": "02:35",
+        "url": "https://www.youtube.com/watch?v=_Yf8tneauJ8&t=155s",
+        "que_cuenta": "Deduce el coste del recorrido como vértices más aristas y, más adelante, aclara el caso del grafo completo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un grafo con un contador de operaciones que suma nodos visitados y aristas revisadas mientras avanza el recorrido.",
+        "interaccion": "El usuario añade aristas hasta convertir el grafo en completo y ve cómo el total de operaciones pasa de lineal a cuadrático.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "recorrido-en-profundidad-dfs",
+        "recorrido-en-anchura-bfs",
+        "lista-o-matriz-de-adyacencia"
+      ],
+      "avisos_rigor": [
+        "La explicación oral mezcla en un primer momento la cota con lista y con matriz; el propio autor añade una aclaración al editar el vídeo.",
+        "El análisis es en el peor caso y supone acceso constante al conjunto de visitados."
+      ]
+    },
+    {
+      "id": "lista-o-matriz-de-adyacencia",
+      "titulo": "Lista o matriz de adyacencia: cómo afecta al recorrido",
+      "resumen": "La forma de almacenar el grafo cambia el coste de hallar los vecinos: con matriz hay que leer una fila entera por nodo, lo que lleva el recorrido a O(V²).",
+      "desarrollo": "Un grafo se puede guardar de dos maneras habituales. En una lista de adyacencia, cada nodo tiene una lista con sus vecinos. En una matriz de adyacencia hay una tabla de V por V donde cada celda indica si existe arista entre dos nodos.\n\nPara el recorrido hace falta, en cada nodo, conocer sus vecinos. Con la lista, basta con recorrer la lista de ese nodo, que contiene solo los vecinos reales. Con la matriz, hay que examinar la fila completa, de longitud V, para saber cuáles de las celdas están marcadas, aunque el nodo tenga solo uno o dos vecinos. Repetido para los V nodos, el coste se convierte en V por V, o sea O(V²).\n\nPor eso la matriz resulta cara en grafos dispersos, donde hay pocas aristas, y la lista sale ganando. La matriz compensa cuando el grafo es denso o cuando se necesita saber de inmediato si dos nodos concretos están conectados.",
+      "puntos_clave": [
+        "Lista: cada nodo guarda solo sus vecinos",
+        "Matriz: tabla V por V con una celda por pareja de nodos",
+        "En la matriz hay que leer una fila entera por nodo",
+        "El recorrido con matriz cuesta O(V²)",
+        "La lista es preferible en grafos con pocas aristas"
+      ],
+      "cita_video": {
+        "inicio": "03:06",
+        "url": "https://www.youtube.com/watch?v=_Yf8tneauJ8&t=186s",
+        "que_cuenta": "Compara el coste de recorrer con una matriz de adyacencia frente a una lista, y cuando la matriz lo dispara a V cuadrado."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "El mismo grafo dibujado junto a su lista de adyacencia y a su matriz, con las celdas leídas resaltadas al visitar un nodo.",
+        "interaccion": "El usuario visita un nodo y ve cuántas celdas se leen en cada representación; añade nodos y compara cómo crece el trabajo.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "coste-de-bfs-y-dfs",
+        "recorrido-en-profundidad-dfs"
+      ],
+      "avisos_rigor": [
+        "El vídeo no menciona que la matriz permite comprobar una arista concreta en tiempo constante, que es su gran ventaja, ni sus costes de memoria."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "mecanica": "ordenacion-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Ten bars of different heights that rearrange step by step. In quicksort you see the marked pivot, the stretch it is working on (a bracket under the bars), the border between the smaller items and the rest, and how the pivot lands in its final spot; in merge sort you see two runs that are already sorted being copied to a row of auxiliary memory and coming back to the row by always taking the smaller of the two front items. Below, one scoreboard per algorithm counts comparisons and swaps (or copies) on the same row, and the trail lists the pivots or merges in order. You can press “Next stretch”, “Compare all three”, pick the pivot yourself by touching a bar, or play the challenge: guess where the pivot lands or which front item comes out first.",
+    "resolucion": "Quicksort is fast on average, but with a bad pivot (the last item of an already sorted row) every partition leaves one side empty and makes n² comparisons. Merge sort does not depend on the data, at the price of auxiliary memory.",
+    "algoritmos": [
+      {
+        "id": "q-ultimo",
+        "etiqueta": "Quicksort (pivot: last item)",
+        "tipo": "quick",
+        "pivote": "ultimo"
+      },
+      {
+        "id": "q-mediana",
+        "etiqueta": "Quicksort (median of three)",
+        "tipo": "quick",
+        "pivote": "mediana"
+      },
+      {
+        "id": "merge",
+        "etiqueta": "Merge sort",
+        "tipo": "merge"
+      },
+      {
+        "id": "q-tu",
+        "etiqueta": "Quicksort (you pick the pivot)",
+        "tipo": "quick",
+        "pivote": "tu"
+      }
+    ],
+    "entradas": [
+      {
+        "id": "aleatoria",
+        "etiqueta": "Random",
+        "valores": [
+          7,
+          3,
+          9,
+          1,
+          10,
+          5,
+          2,
+          8,
+          4,
+          6
+        ]
+      },
+      {
+        "id": "ordenada",
+        "etiqueta": "Already sorted",
+        "valores": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "id": "inversa",
+        "etiqueta": "Reversed",
+        "valores": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      }
+    ],
+    "guion": [
+      {
+        "accion": "intro"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "terminar"
+      },
+      {
+        "accion": "comparar"
+      }
+    ],
+    "rotulos": {
+      "os_ctl_algoritmo": "Algorithm",
+      "os_ctl_entrada": "Input",
+      "os_btn_avanzar": "Next stretch",
+      "os_btn_comparar": "Compare all three",
+      "os_btn_reto": "Challenge: guess what happens",
+      "os_marca_pivote": "pivot",
+      "os_aux": "Auxiliary memory: {n}",
+      "os_rastro_quick": "Pivots:",
+      "os_rastro_merge": "Merges:",
+      "os_aria_pivote": "Position {pos}: the {v}. Press to make it the pivot",
+      "os_aria_reto": "Position {pos}: the {v}. Press to answer",
+      "os_valor_quick": "{c} comp. · {m} swaps",
+      "os_valor_merge": "{c} comp. · {m} copies",
+      "os_q_inicio": "An unsorted row of {n} numbers. Quicksort picks a pivot, puts the smaller items on its left and the larger on its right, and repeats on each side. Press “Next stretch”.",
+      "os_q_inicio_tu": "An unsorted row of {n} numbers. Here **you pick** the pivot of each stretch: press “Next stretch” and touch the bar you want.",
+      "os_m_inicio": "A row of {n} numbers. Merge sort splits it in half until the items are alone, then merges them two by two. Press “Next stretch”.",
+      "os_q_elige": "Working on positions {lo} to {hi}. Pivot chosen: **{p}**.",
+      "os_q_mediana": "Median of three: compares positions {a}, {b} and {c} (values {va}, {vb} and {vc}) and picks the **{p}** as pivot. It costs three comparisons.",
+      "os_q_pide": "**Pick the pivot:** touch a bar from positions {lo} to {hi}.",
+      "os_q_parte": "The pivot **{p}** lands in its final spot: {menores} smaller on the left and {mayores} larger on the right. Comparisons so far: {c}.",
+      "os_q_solo": "A single item at position {pos} ({v}): it is already in place.",
+      "os_q_fin": "Sorted. Quicksort made **{c}** comparisons and {m} swaps.",
+      "os_peor": "This is its worst case: the pivot was always an extreme, so each step discarded a single item (cost n²).",
+      "os_m_une": "Merges two runs that are already sorted, of {a} and {b} items (positions {lo} to {hi}): it copies them to auxiliary memory and always takes the smaller of the two front items. Comparisons so far: {c}.",
+      "os_m_fin": "Sorted. Merge sort made **{c}** comparisons and {m} copies, and needed auxiliary memory for {aux} items.",
+      "os_ya": "It is already sorted. Change the algorithm or the input, or press Restart to watch it again.",
+      "os_comparar": "With this same row: quicksort with the last item as pivot, **{a}** comparisons; with the median of three, **{b}**; merge sort, **{c}**.",
+      "os_comparar_peor": "With the last item as pivot this is the worst case: n² comparisons.",
+      "os_reto_on": "**Challenge** mode: in quicksort you say where the pivot will land; in merge sort, which front item comes out first. The script does not ask.",
+      "os_reto_off": "Challenge mode off.",
+      "os_reto_pos": "**Challenge:** the pivot is the **{p}**. Which position will it end up in once the partition is done? Touch that bar.",
+      "os_reto_pos_ok": "**That’s it!** {menores} {menores|item is|items are} smaller than the {p}, so it lands in position {pos}.",
+      "os_reto_pos_fallo": "**No: it lands in position {pos}.** {menores} {menores|item is|items are} smaller than the {p}, and the pivot goes right after them.",
+      "os_reto_cab": "**Challenge:** two sorted runs are merging. Which front item comes out first: the one at position {a} (a {va}) or the one at {b} (a {vb})? Touch it.",
+      "os_reto_cab_ok": "**That’s it!** The smaller of the two front items goes first: the {v}.",
+      "os_reto_cab_fallo": "**No: the {v} comes out.** The smaller of the two front items is always taken."
+    }
+  }
+}

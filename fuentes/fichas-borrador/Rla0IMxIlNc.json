@@ -1,0 +1,190 @@
+{
+  "video": {
+    "id": "Rla0IMxIlNc",
+    "titulo": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+    "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc",
+    "canal": "BettaTech"
+  },
+  "familia": "frontend",
+  "conceptos": [
+    {
+      "id": "del-url-a-la-pagina",
+      "titulo": "Qué hace el navegador desde la URL hasta la página: DNS, HTML, CSS y JavaScript",
+      "resumen": "Entre escribir una dirección y ver la página, el navegador resuelve el servidor, descarga recursos, los interpreta y pinta, repartiendo estructura, estilo y comportamiento en tres lenguajes.",
+      "desarrollo": "Al escribir una URL, lo primero es averiguar a qué máquina hay que pedir la página. De eso se encarga la resolución DNS, que traduce el nombre en una dirección IP. Con ella, el navegador descarga el documento HTML, lo interpreta, pide los recursos que referencia (hojas de estilo, scripts, imágenes) y el motor de renderizado dibuja el resultado.\n\nLa tarea no acaba ahí: la página debe seguir respondiendo a clics, escritura y animaciones. Tres piezas se reparten el trabajo. HTML es el plano: define la estructura, por ejemplo un menú arriba y un contenido en el centro. CSS describe cómo se ve esa estructura, qué colores, tamaños y posiciones. Separar ambos permite reutilizar el mismo HTML con aspectos distintos.\n\nJavaScript es el comportamiento: detecta que alguien pulsó un botón y decide qué hacer, como abrir un formulario, o ejecutar lógica con temporizadores. Quien desarrolla frontend sin entender este recorrido aprende herramientas, pero ante un fallo no sabe en qué fase ocurre.",
+      "puntos_clave": [
+        "DNS traduce el nombre del sitio en la IP del servidor.",
+        "El navegador descarga HTML, recursos adicionales y renderiza.",
+        "HTML define la estructura.",
+        "CSS define la presentación y se separa para poder reutilizar el HTML.",
+        "JavaScript aporta interactividad y lógica."
+      ],
+      "cita_video": {
+        "inicio": "00:31",
+        "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=31s",
+        "que_cuenta": "Recorre lo que ocurre al escribir una URL y presenta HTML, CSS y JavaScript como las tres piezas del frontend."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea temporal de fases: DNS, descarga del HTML, carga de recursos, renderizado e interacción.",
+        "interaccion": "El usuario avanza fase a fase y ve qué artefacto aparece en cada una; puede retrasar una fase y ver el efecto en lo que se pinta.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "dom",
+        "metodos-de-renderizado"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "dom",
+      "titulo": "El DOM",
+      "resumen": "Representación en memoria de la página sobre la que el código actúa; no es el fichero HTML, sino su versión viva.",
+      "desarrollo": "El HTML es un archivo de texto con la descripción de la estructura. Cuando el navegador lo interpreta, construye una estructura en memoria con nodos que representan cada elemento: el DOM. Es la versión construida y manipulable de lo que el HTML solo describe.\n\nDesde JavaScript se pueden seleccionar partes de la página, ocultarlas, mostrarlas, cambiar un texto o un color. Estas acciones no modifican el archivo original que está en el servidor, sino el DOM del navegador. Por eso al recargar la página se pierden los cambios hechos así.\n\nConfundir ambos conceptos es muy común porque a nivel conceptual son parecidos. La diferencia práctica aparece cuando la página deja de ser estática: con usuarios que navegan y pulsan, el DOM cambia constantemente, y esos cambios son la causa de gran parte de la complejidad y del coste de rendimiento del frontend moderno.",
+      "puntos_clave": [
+        "El HTML es un archivo; el DOM es su representación en memoria.",
+        "El código manipula el DOM, no el fichero.",
+        "Los cambios se pierden al recargar.",
+        "Un DOM grande o con muchos cambios resulta caro de actualizar."
+      ],
+      "cita_video": {
+        "inicio": "03:37",
+        "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=217s",
+        "que_cuenta": "Distingue el HTML como plano del DOM como estructura ya construida con la que se interactúa."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "A la izquierda el texto HTML y a la derecha un árbol de nodos que se construye a partir de él.",
+        "interaccion": "El usuario oculta o cambia un nodo del árbol y ve actualizarse la página, mientras el texto original del HTML permanece igual.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "dom-virtual",
+        "del-url-a-la-pagina"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "event-loop",
+      "titulo": "El bucle de eventos de JavaScript",
+      "resumen": "JavaScript en el navegador ejecuta un solo hilo y simula concurrencia troceando el trabajo en tareas con prioridades.",
+      "desarrollo": "Aunque una página parece hacer muchas cosas a la vez, el motor de JavaScript del navegador no es multihilo: ejecuta una cosa cada vez. El bucle de eventos (event loop) organiza esas tareas en una cola y crea la ilusión de paralelismo alternando trozos de trabajo, algo así como ordenar a un personaje de un juego de simulación que haga la cama, abra la nevera y vuelva, en pasos intercalados muy rápidos.\n\nHay dos clases de tareas. Las microtareas, como la resolución de promesas, tienen prioridad: al terminar la tarea actual se vacían todas antes de continuar. Las macrotareas incluyen temporizadores como setTimeout y eventos de entrada y salida, y se atienden después. El repintado de la interfaz no es una tarea más: el navegador lo intercala entre tareas cuando le toca.\n\nEste modelo explica comportamientos que parecen raros: por qué un setTimeout de cero milisegundos retrasa una función hasta después de lo pendiente (un truco muy usado) o por qué una tarea larga congela la página, ya que nada puede interrumpirla.",
+      "puntos_clave": [
+        "Un solo hilo; la concurrencia es aparente.",
+        "El event loop encola y alterna tareas.",
+        "Las microtareas (promesas) se ejecutan antes que las macrotareas.",
+        "setTimeout y renderizado son macrotareas.",
+        "Una tarea larga bloquea la interfaz."
+      ],
+      "cita_video": {
+        "inicio": "04:40",
+        "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=280s",
+        "que_cuenta": "Usa la analogía de los Sims para explicar el bucle de eventos y distingue microtareas de macrotareas."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Una pila de llamadas, una cola de microtareas y otra de macrotareas con tareas que se mueven entre ellas.",
+        "interaccion": "El usuario añade promesas, setTimeout o un bucle largo y observa en qué orden se ejecutan y cuándo se congela el pintado.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "estado-en-frontend",
+        "dom"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "estado-en-frontend",
+      "titulo": "Estado de la interfaz y condiciones de carrera",
+      "resumen": "El estado es la foto de la información actual de la aplicación; si no se coordina con el backend aparecen errores como mostrar resultados de una búsqueda antigua.",
+      "desarrollo": "El estado reúne todo lo que determina qué se muestra: si un modal está abierto, si el menú está desplegado, qué casilla está marcada. Existe además el estado del backend, y algunos datos son una combinación de ambos: que alguien haya iniciado sesión lo sabe el servidor, pero la interfaz lo refleja.\n\nUn fallo típico es una condición de carrera. En una tienda, alguien busca «zapatos» y se lanza una petición; antes de que responda, cambia a «camisetas» y se lanza otra. Si la primera respuesta llega más tarde que la segunda, la pantalla muestra zapatos para una búsqueda de camisetas. Ni el frontend ni el backend fallan por separado: falla la coordinación entre sus estados.\n\nLa solución es controlar las peticiones en vuelo: identificar cada búsqueda, ignorar las respuestas que ya no corresponden o, mejor, cancelar la petición anterior. Cada framework (React, Vue y otros) ofrece sus propias recomendaciones y herramientas para gestionar el estado.",
+      "puntos_clave": [
+        "El estado es la información que determina lo que se ve.",
+        "Hay estado local de la interfaz y estado del backend.",
+        "Las respuestas pueden llegar en distinto orden al de las peticiones.",
+        "Conviene cancelar o ignorar las peticiones obsoletas.",
+        "Cada framework propone su gestión del estado."
+      ],
+      "cita_video": {
+        "inicio": "10:21",
+        "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=621s",
+        "que_cuenta": "Define el estado y lo ilustra con el error de una búsqueda de zapatos que responde después de la de camisetas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de tiempo con dos peticiones solapadas y sus respuestas, y debajo lo que muestra la pantalla.",
+        "interaccion": "El usuario cambia el retardo de cada respuesta y activa o no la cancelación; ve cuándo la interfaz muestra datos obsoletos.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "event-loop",
+        "dom-virtual"
+      ],
+      "avisos_rigor": [
+        "Propone una «clave de idempotencia» para ignorar búsquedas anteriores; en rigor ese término designa otra cosa (repetir una operación sin efectos extra), y aquí lo apropiado sería un identificador de petición o un AbortController."
+      ]
+    },
+    {
+      "id": "dom-virtual",
+      "titulo": "DOM virtual y reconciliación",
+      "resumen": "Los frameworks calculan los cambios en una copia ligera del DOM y aplican al real solo las diferencias.",
+      "desarrollo": "Modificar el DOM real es costoso, y más cuanto mayor sea la aplicación: cada ocultar, mostrar o cambiar un texto puede forzar recálculos y repintados. Escribir directamente cada microcambio sería muy lento.\n\nEl DOM virtual es la respuesta de bibliotecas como React o Vue (Angular sigue otro camino: detecta cambios y actualiza el DOM de forma incremental, sin DOM virtual). El código modifica una representación en memoria, un DOM falso muy ligero. Cuando esa copia llega a un estado estable, el framework la compara con la anterior y calcula qué ha cambiado. Ese proceso de comparar y decidir se llama reconciliación. Solo las diferencias se aplican al DOM real.\n\nEl resultado es que se agrupan muchos cambios en pocas escrituras y se evitan las intermedias sin sentido. Es una optimización razonable, aunque no mágica: sigue habiendo un coste de la comparación, y algunos frameworks modernos prefieren otros enfoques para evitarlo.",
+      "puntos_clave": [
+        "Tocar el DOM real es caro.",
+        "Se trabaja sobre una copia ligera en memoria.",
+        "Se comparan versiones para encontrar diferencias.",
+        "Solo se aplican al DOM real los cambios necesarios.",
+        "Lo usan React, Vue y otros frameworks."
+      ],
+      "cita_video": {
+        "inicio": "12:24",
+        "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=744s",
+        "que_cuenta": "Explica por qué modificar el DOM directamente es caro y cómo lo resuelve el DOM virtual con la reconciliación."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos árboles, virtual y real, con los nodos distintos resaltados y un recuento de operaciones realizadas.",
+        "interaccion": "El usuario modifica varios nodos y alterna entre aplicar cada cambio al instante o agruparlos; ve cuántas operaciones se hacen sobre el DOM real.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "dom",
+        "estado-en-frontend"
+      ],
+      "avisos_rigor": [
+        "Presenta el DOM virtual como la solución general; hay frameworks que logran buen rendimiento sin él y su ventaja respecto a otras estrategias depende del caso."
+      ]
+    },
+    {
+      "id": "metodos-de-renderizado",
+      "titulo": "CSR, SSR y SSG, y métricas de rendimiento",
+      "resumen": "Tres formas de producir el HTML (en el cliente, en el servidor o al construir el sitio) con distinto equilibrio entre tiempo de carga e interactividad.",
+      "desarrollo": "Para medir una página hay métricas objetivas: el tiempo hasta ver algo, los fotogramas por segundo y el tiempo hasta poder interactuar. Una página puede mostrar algo pronto y aun así tardar en responder, o al revés.\n\nCon renderizado en cliente (CSR) el servidor envía un HTML mínimo y el JavaScript del navegador construye la vista. Se ve algo enseguida, como un indicador de carga, pero el tiempo hasta poder interactuar crece porque el cliente aún calcula.\n\nCon renderizado en servidor (SSR) el servidor entrega el HTML ya compuesto. Tarda algo más en responder, pero la página aparece completa, y con caché puede ser muy rápida. La generación estática (SSG) lleva esto al límite: el HTML se produce al construir el sitio y el servidor solo sirve ficheros, ideal para blogs o páginas de aterrizaje cuyo contenido no depende de cada usuario.\n\nNo hay una opción universal. Herramientas como Astro permiten combinar estrategias en un mismo proyecto, según lo dinámica que sea cada página.",
+      "puntos_clave": [
+        "Métricas: tiempo de carga, fotogramas por segundo, tiempo hasta interactuar.",
+        "CSR: el navegador construye la vista.",
+        "SSR: el servidor entrega HTML ya compuesto.",
+        "SSG: HTML generado al construir el sitio.",
+        "La elección depende de cuán dinámico sea el contenido."
+      ],
+      "cita_video": {
+        "inicio": "13:56",
+        "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=836s",
+        "que_cuenta": "Compara CSR, SSR y SSG según los tiempos de carga e interactividad y recomienda explorar Astro."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres cronogramas paralelos que muestran quién trabaja (servidor o cliente) y cuándo aparece y se vuelve interactiva la página.",
+        "interaccion": "El usuario cambia la velocidad del servidor y del dispositivo y ve qué estrategia ofrece mejores tiempos en cada caso.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "del-url-a-la-pagina",
+        "dom"
+      ],
+      "avisos_rigor": [
+        "Las ventajas comparativas dependen de la red, el dispositivo y el volumen de JavaScript; el vídeo da una visión cualitativa sin medidas."
+      ]
+    }
+  ]
+}

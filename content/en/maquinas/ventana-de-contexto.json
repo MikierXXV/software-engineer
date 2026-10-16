@@ -1,0 +1,224 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "A stack of messages, files and outputs filling a 16,000-token window. When it overflows, either the oldest part is cut —losing a key fact— or the old part is summarized in a few lines and important notes are saved in an external file from which they can be recovered.",
+    "resolucion": "Everything the model knows in a conversation must fit in the window. Compacting frees space, but decides what is lost: what matters should be saved outside.",
+    "controles": [
+      {
+        "id": "estrategia",
+        "etiqueta": "When it fills up",
+        "opciones": [
+          {
+            "id": "cortar",
+            "etiqueta": "Cut the oldest"
+          },
+          {
+            "id": "resumir",
+            "etiqueta": "Summarize and save notes",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "archivo",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "pila",
+                  "a": "archivo",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The context window is what the model sees at once. Here 16,000 tokens fit and 13,400 are already used.",
+                  "activos": [
+                    "pila",
+                    "uso"
+                  ],
+                  "sub": {
+                    "uso": "13 400 / 16 000"
+                  }
+                },
+                {
+                  "texto": "A new 4,000-token message arrives. It does not fit: the total would exceed 16,000.",
+                  "estados": {
+                    "uso": "error"
+                  },
+                  "sub": {
+                    "uso": "17 400 / 16 000"
+                  }
+                },
+                {
+                  "texto": "Before compacting, the key fact (“the variable is called total_net”) is noted in an external file.",
+                  "mensajes": [
+                    {
+                      "de": "pila",
+                      "a": "archivo"
+                    }
+                  ],
+                  "sub": {
+                    "archivo": "total_neto"
+                  }
+                },
+                {
+                  "texto": "The old messages are summarized in a single 500-token line.",
+                  "celdas": {
+                    "pila": {
+                      "1,0": "Summary",
+                      "1,1": "500",
+                      "2,1": "—",
+                      "3,1": "—"
+                    }
+                  },
+                  "sub": {
+                    "uso": "2 300 / 16 000"
+                  },
+                  "estados": {
+                    "uso": "ok"
+                  }
+                },
+                {
+                  "texto": "Now the new message fits, and if the key fact is needed it is recovered from the file.",
+                  "mensajes": [
+                    {
+                      "de": "archivo",
+                      "a": "pila"
+                    }
+                  ],
+                  "sub": {
+                    "uso": "6 300 / 16 000"
+                  },
+                  "estados": {
+                    "uso": "ok",
+                    "archivo": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "proporcion": [
+      2,
+      0.8333333333333334
+    ],
+    "elementos": [
+      {
+        "id": "pila",
+        "tipo": "tabla",
+        "x": 28,
+        "y": 46,
+        "etiqueta": "Context",
+        "columnas": [
+          "Item",
+          "Tokens"
+        ],
+        "filas": [
+          [
+            "Instructions",
+            "800"
+          ],
+          [
+            "Message 1",
+            "1 200"
+          ],
+          [
+            "File",
+            "6 000"
+          ],
+          [
+            "Test output",
+            "4 500"
+          ],
+          [
+            "Message 2",
+            "900"
+          ]
+        ],
+        "movil": [
+          50,
+          30
+        ]
+      },
+      {
+        "id": "uso",
+        "x": 78,
+        "y": 28,
+        "etiqueta": "Usage",
+        "sub": "0 / 16 000",
+        "rol": "acento",
+        "movil": [
+          22,
+          68
+        ]
+      },
+      {
+        "id": "archivo",
+        "x": 78,
+        "y": 74,
+        "etiqueta": "External file",
+        "sub": "empty",
+        "oculto": true,
+        "movil": [
+          78,
+          68
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "pila",
+        "a": "archivo",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The context window is what the model sees at once. Here 16,000 tokens fit and 13,400 are already used.",
+        "activos": [
+          "pila",
+          "uso"
+        ],
+        "sub": {
+          "uso": "13 400 / 16 000"
+        }
+      },
+      {
+        "texto": "A new 4,000-token message arrives. It does not fit: the total would exceed 16,000.",
+        "estados": {
+          "uso": "error"
+        },
+        "sub": {
+          "uso": "17 400 / 16 000"
+        }
+      },
+      {
+        "texto": "The oldest part is cut: the instructions, message 1 and the file disappear.",
+        "celdas": {
+          "pila": {
+            "0,1": "—",
+            "1,1": "—",
+            "2,1": "—"
+          }
+        },
+        "sub": {
+          "uso": "8 400 / 16 000"
+        },
+        "estados": {
+          "uso": "ok"
+        }
+      },
+      {
+        "texto": "The new message fits, but the file took with it the variable name the model needed. It no longer knows it and may make it up.",
+        "estados": {
+          "pila": "error"
+        }
+      }
+    ]
+  }
+}

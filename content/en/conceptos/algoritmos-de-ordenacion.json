@@ -1,0 +1,197 @@
+{
+  "id": "algoritmos-de-ordenacion",
+  "familia_id": "fundamentos-cs",
+  "orden": 9,
+  "simbolo": "Sort",
+  "titulo": "Quicksort and merge sort",
+  "sinonimos": [
+    "quicksort",
+    "merge sort",
+    "ordenación por mezcla",
+    "external sort",
+    "ordenación externa",
+    "pivot",
+    "pivote",
+    "divide and conquer",
+    "divide y vencerás",
+    "Timsort",
+    "introsort",
+    "sorting",
+    "ordenar"
+  ],
+  "resumen": "Quicksort sorts with a pivot that splits smaller and larger elements, n·log n on average and n² in the worst case; merge sort splits and merges sorted lists, always n·log n but with auxiliary memory. When the data doesn't fit in RAM, a database uses the same merging idea on disk.",
+  "idea": "Quicksort splits around a pivot and merge sort splits and merges: the first shines on average, the second guarantees the worst case.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Quicksort: someone to compare against",
+        "texto": "You pick one person in a line as a reference, put the shorter ones on their left and the taller ones on their right, and repeat on each side.",
+        "icono": "balanza"
+      },
+      {
+        "titulo": "Merge sort: two sorted piles",
+        "texto": "With two piles of cards already sorted, you compare the top ones, take the smaller and move on: each card is looked at **only once**.",
+        "icono": "ramas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Quicksort picks a pivot",
+      "texto": "It rearranges the list so everything **smaller** ends up on its left and everything **larger** on its right. After that step the pivot is already in its final place."
+    },
+    {
+      "titulo": "Repeat on each side",
+      "texto": "The same idea, recursively, on each side, until the pieces are so small they are already sorted."
+    },
+    {
+      "titulo": "Merge sort cuts in halves",
+      "texto": "Divide and conquer from the other end: the list in halves, each half in two more, down to pieces of one or two elements, which are trivial."
+    },
+    {
+      "titulo": "Merging is cheap",
+      "texto": "Compare the heads of two sorted lists, take the smaller and move on: each merge goes over the elements just once."
+    },
+    {
+      "titulo": "Few merge levels",
+      "texto": "There are on the order of log n levels, so the total cost is **n·log n** even in the worst case, without relying on luck with the pivot."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Quicksort versus merge sort",
+    "columnas": [
+      "Quicksort",
+      "Merge sort"
+    ],
+    "filas": [
+      {
+        "criterio": "Idea",
+        "valores": [
+          "A pivot splits smaller and larger; recursion on each side",
+          "Divide down to the trivial and merge sorted lists"
+        ]
+      },
+      {
+        "criterio": "Average cost",
+        "valores": [
+          "n·log n",
+          "n·log n"
+        ]
+      },
+      {
+        "criterio": "Worst case",
+        "valores": [
+          "n²: the pivot is always an extreme",
+          "n·log n: there is no pivot to get wrong"
+        ]
+      },
+      {
+        "criterio": "What decides it",
+        "valores": [
+          "The quality of the pivot",
+          "Nothing: the time is predictable"
+        ]
+      },
+      {
+        "criterio": "Its price",
+        "valores": [
+          "A bad pivot sinks it",
+          "Auxiliary memory to merge"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "A pivot that is always an extreme",
+    "texto": "If the pivot is always an extreme —the last element of an already sorted list, for example—, each step discards **a single element** and the cost climbs to **n²**. That is why real implementations choose more carefully: the median of a few values, or at random. Try it in the machine: “Quicksort (pivot: last item)” with the “Already sorted” input."
+  },
+  "cuando": {
+    "si": [
+      "**Quicksort**: the average cost n·log n is enough and you choose the pivot well.",
+      "**Merge sort**: a **predictable time** matters.",
+      "The data **does not fit in RAM**: sort it in pieces and merge them."
+    ],
+    "no": [
+      "**Quicksort**, if you need a guarantee: its worst case is n².",
+      "**Merge sort**, if the auxiliary memory is a problem."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "In practice you almost never write it by hand",
+      "texto": "The usual C++ implementations use introsort, a quicksort that switches to heapsort if the recursion gets too deep; Java uses a dual-pivot quicksort for primitive types, and Python and JavaScript's V8 engine use Timsort, a hybrid of merge sort and insertion sort. Knowing them helps you reason about performance."
+    },
+    {
+      "titulo": "When the data does not fit in RAM",
+      "texto": "A database can store terabytes and return a sorted result with a sixteen- or sixty-four-gigabyte server, because it does not load everything: it sorts pieces in memory, writes them sorted to disk and combines them in successive passes. How many pages are merged at once changes the number of passes."
+    }
+  ],
+  "puntos_clave": [
+    "Quicksort: pivot, smaller to one side and larger to the other, recursive; n·log n on average and n² in the worst case",
+    "Quicksort's worst case depends on how badly the pivot is chosen",
+    "Merge sort: divide down to the minimum and merge sorted lists; n·log n even in the worst case",
+    "Merge sort needs auxiliary memory, but gives predictable time",
+    "With data larger than RAM, pieces are sorted on disk and merged: external sorting"
+  ],
+  "matices": [
+    "Choosing the pivot at random or as the median of three makes the worst case very unlikely, but doesn't rule it out: only merge sort or a hybrid like introsort guarantees n·log n.",
+    "Merge sort's auxiliary memory is as large as the list when sorting an array; quicksort sorts in place, with little more than the recursion stack.",
+    "External sorting is summarized without detail: real engines combine several techniques."
+  ],
+  "video": {
+    "id": "eOow74IMTpc",
+    "titulo": "5 ALGORITMOS que DEBERÍAS (al menos) conocer",
+    "inicio": "02:30",
+    "segundos": 150,
+    "url": "https://www.youtube.com/watch?v=eOow74IMTpc&t=150s",
+    "que_cuenta": "Describes the pivot and partition mechanism, and mentions the average cost and the worst case depending on the quality of the cut point.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Intro"
+      },
+      {
+        "inicio": 105,
+        "titulo": "ALGORITMOS DE ORDENACIÓN"
+      },
+      {
+        "inicio": 150,
+        "titulo": "QUICKSORT"
+      },
+      {
+        "inicio": 202,
+        "titulo": "MERGE SORT"
+      },
+      {
+        "inicio": 242,
+        "titulo": "BÚSQUEDA BINARIA"
+      },
+      {
+        "inicio": 277,
+        "titulo": "ALGORITMOS DE GRAFOS"
+      },
+      {
+        "inicio": 372,
+        "titulo": "ALGORITMOS DE OPTIMIZACIÓN"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "J1_UIf17p7I",
+      "titulo": "Algoritmos y Estructuras de Datos en el Mundo Real: La Paradoja del Cumpleaños"
+    }
+  ],
+  "relacionados": [
+    "notacion-asintotica",
+    "busqueda-binaria",
+    "recursividad"
+  ],
+  "maquina": {
+    "tecnica": "canvas",
+    "idea": "Bars of different heights that reorder in animation: quicksort's pivot is highlighted and elements move left or right; in merge sort you see the tree of splits going down and up with the colored merges; a disk with blocks and a small memory shows the external merge.",
+    "interaccion": "The user chooses the algorithm, the type of input (random, sorted, reversed) and the pivot strategy, and compares the comparisons and memory used."
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "simbolo": "TDD",
+  "sinonimos": [
+    "TDD",
+    "desarrollo guiado por pruebas",
+    "test-driven development",
+    "rojo verde refactor",
+    "red green refactor",
+    "test first",
+    "red de seguridad",
+    "tres reglas del TDD"
+  ],
+  "resumen": "TDD invierte el orden habitual: primero se escribe una prueba que falla (rojo), luego el código mínimo para que pase (verde) y después se reorganiza con las pruebas en verde (refactor). Los pasos son muy pequeños, las pruebas ayudan a diseñar la interfaz y forman la red de seguridad que permite cambiar la estructura sin romper el comportamiento. Es una disciplina que se aprende, y su versión estricta es discutida.",
+  "desarrollo": "En el desarrollo guiado por pruebas, antes de escribir código de producción se escribe una prueba que describe lo que se quiere. Esa prueba falla porque la funcionalidad aún no existe. Se escribe lo imprescindible para que pase, y se repite el ciclo en pasos muy pequeños. Suele resumirse en tres fases, que se pueden imaginar como tres sombreros. Con el de quien prueba, se escriben las pruebas de lo que el programa debe hacer y, claro, fallan: es el rojo. Con el de quien construye, se escribe el código mínimo para que todas pasen, sin preocuparse de que quede elegante: es el verde. Solo entonces llega el refactor, que se hace sobre un conjunto de pruebas en verde, y si una se pone en rojo tras reorganizar, el cambio ha roto algo y se detecta al instante.\n\nLas reglas clásicas lo formulan de forma más estricta: no escribir código de producción salvo para hacer pasar una prueba que falla, no escribir más prueba de la necesaria para que falle y no escribir más código del necesario para que pase. Tener que describir primero cómo se usará una pieza obliga a pensar en su interfaz antes que en su implementación, y cada prueba cubre una porción pequeña, de modo que el código nace cubierto. Una batería sólida hace que el software resista los cambios de estructura durante toda su vida, y por eso TDD es la forma natural de refactorizar sin miedo, como recoge el libro de Fowler sobre refactorización.\n\nLa dificultad es de hábito. Quien llega con la mentalidad de ir directo a la implementación se ve tentado a saltarse los pasitos, y contenerse cuesta. No hace falta ser purista: adoptar el espíritu, es decir, no cambiar la estructura sin pruebas que la respalden, ya aporta mucha tranquilidad.\n\nEl mismo ciclo se puede encargar a un agente de IA. Parte de escenarios formales y crea las pruebas desde ellos, que empiezan en rojo; implementa lo justo para ponerlas en verde y, con todo pasando, mejora la estructura. En el ejemplo trabaja una prueba cada vez, lo que facilita revisar qué hace, y anota en un fichero cada ciclo con su estado para que otros agentes reconstruyan el proceso. Otro agente hace de juez y comprueba que cada escenario tenga al menos una prueba y que se hayan seguido los ciclos de refactor, para evitar que se dé por terminado tras unas pocas. Todo ese flujo puede costar muchos tokens, porque reduce el contexto de cada agente pero multiplica las llamadas.",
+  "idea": "TDD invierte el orden: primero una prueba que falla (rojo), luego el código mínimo para que pase (verde) y solo después se reorganiza (refactor), en pasos muy pequeños.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Tres sombreros",
+        "texto": "Con el de quien **prueba** escribes lo que el programa debe hacer, y falla. Con el de quien **construye** escribes el código mínimo para que pase, sin preocuparte de que quede elegante. Solo entonces te pones el del **refactor**.",
+        "icono": "sombrero"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Rojo: una prueba que falla",
+      "texto": "Antes de escribir código de producción, escribes una prueba que describe lo que quieres. Falla porque la funcionalidad aún no existe."
+    },
+    {
+      "titulo": "Verde: lo justo para pasar",
+      "texto": "Escribes lo imprescindible para que todas las pruebas pasen, sin preocuparte de que quede elegante."
+    },
+    {
+      "titulo": "Refactor con las pruebas en verde",
+      "texto": "Reorganizas el código. Si una prueba se pone en rojo, el cambio ha roto algo y lo detectas **al instante**."
+    },
+    {
+      "titulo": "Pasos muy pequeños",
+      "texto": "Repites el ciclo en pasos diminutos. Cada prueba cubre una porción pequeña, así que el código **nace cubierto**."
+    },
+    {
+      "titulo": "Primero cómo se usa",
+      "texto": "Describir antes cómo se usará una pieza te obliga a pensar en su **interfaz** antes que en su implementación."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Un ciclo, en tres fotos",
+    "lenguaje": "ts",
+    "intro": "Una función de sumar, la más pequeña posible, para ver qué cambia en cada fase. Cada foto es un programa completo.",
+    "variantes": [
+      {
+        "etiqueta": "Rojo",
+        "codigo": "function prueba(nombre: string, cuerpo: () => void): void {\n  try { cuerpo(); console.log(\"✓\", nombre) }\n  catch { console.log(\"✗\", nombre) }\n}\n\nfunction sumar(a: number, b: number): number {\n  throw new Error(\"pendiente\")             // aún no existe\n}\n\nprueba(\"suma dos números\", () => {\n  if (sumar(2, 3) !== 5) throw new Error(\"esperaba 5\")\n})                                         // ✗ rojo",
+        "nota": "La prueba se escribió **antes** que el código y falla, como debe."
+      },
+      {
+        "etiqueta": "Verde",
+        "codigo": "function prueba(nombre: string, cuerpo: () => void): void {\n  try { cuerpo(); console.log(\"✓\", nombre) }\n  catch { console.log(\"✗\", nombre) }\n}\n\nfunction sumar(a: number, b: number): number {\n  return a + b                             // lo mínimo para pasar\n}\n\nprueba(\"suma dos números\", () => {\n  if (sumar(2, 3) !== 5) throw new Error(\"esperaba 5\")\n})                                         // ✓ verde",
+        "nota": "El código justo para que pase. Nada más."
+      },
+      {
+        "etiqueta": "Refactor",
+        "codigo": "function prueba(nombre: string, cuerpo: () => void): void {\n  try { cuerpo(); console.log(\"✓\", nombre) }\n  catch { console.log(\"✗\", nombre) }\n}\n\nfunction esperar(real: number, esperado: number): void {\n  if (real !== esperado) throw new Error(`esperaba ${esperado} y salió ${real}`)\n}\n\nfunction sumar(a: number, b: number): number {\n  return a + b\n}\n\nprueba(\"suma dos números\", () => esperar(sumar(2, 3), 5))   // sigue en ✓",
+        "nota": "Se limpia con la prueba vigilando. Si se pusiera en rojo, el cambio habría roto algo."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: es un mini-ejemplo de este sitio, no del vídeo; la fuente describe el ciclo, no este código."
+  },
+  "error_tipico": {
+    "titulo": "Saltarse los pasitos",
+    "texto": "Quien llega con la mentalidad de ir directo a la implementación se ve tentado a **saltarse los pasos pequeños**, y contenerse cuesta: la dificultad es de hábito. No hace falta ser purista: no cambiar la estructura sin pruebas que la respalden ya aporta mucha tranquilidad."
+  },
+  "cuando": {
+    "si": [
+      "Quieres **refactorizar sin miedo**: las pruebas en verde delatan un cambio de comportamiento (Fowler, libro de refactorización).",
+      "Quieres pensar la **interfaz** de una pieza antes que su implementación.",
+      "Quieres que el software **resista los cambios de estructura** durante toda su vida."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Las tres reglas clásicas",
+      "texto": "La versión estricta: no escribir código de producción salvo para hacer pasar una prueba que falla, no escribir más prueba de la necesaria para que falle y no escribir más código del necesario para que pase."
+    },
+    {
+      "titulo": "El mismo ciclo con un agente de IA",
+      "texto": "Parte de escenarios formales y crea las pruebas desde ellos, que empiezan en rojo; implementa lo justo para ponerlas en verde y, con todo pasando, mejora la estructura. Trabaja una prueba cada vez, lo que facilita revisar qué hace, y anota cada ciclo con su estado en un fichero para que otros agentes reconstruyan el proceso."
+    },
+    {
+      "titulo": "El juez y el coste",
+      "texto": "Otro agente hace de juez: comprueba que cada escenario tenga al menos una prueba y que se hayan seguido los ciclos de refactor, para evitar que se dé por terminado tras unos pocos. Todo ese flujo puede costar muchos tokens, porque reduce el contexto de cada agente pero multiplica las llamadas."
+    }
+  ],
+  "puntos_clave": [
+    "Rojo: escribir una prueba que falla; verde: el código justo para que pase; refactor: reorganizar con las pruebas en verde",
+    "Se avanza en pasos muy pequeños, una prueba por cada avance",
+    "Escribir primero la prueba ayuda a diseñar la interfaz antes que la implementación",
+    "Las pruebas en verde son la red de seguridad del refactor: una que se rompe delata un cambio de comportamiento",
+    "Cuesta como hábito: hay que resistir la tentación de ir directo a la implementación",
+    "Con agentes, el ciclo se deja registrado y un juez comprueba que cada escenario tenga prueba"
+  ],
+  "matices": [
+    "El autor del vídeo de refactorización reconoce que el TDD estricto es discutible: no todos comparten la regla de no escribir código sin una prueba en rojo.",
+    "Que TDD mejore el diseño es la experiencia de la persona entrevistada; los estudios sobre TDD dan resultados mixtos, y el vídeo no los menciona.",
+    "Preferir una prueba cada vez frente a generarlas todas de golpe es una preferencia del autor, no un resultado demostrado."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un ciclo de tres estados (rojo, verde, refactor) con un semáforo de pruebas que cambia de color, un contador de ciclos y una lista de escenarios que se marcan al completarse sus ciclos.",
+    "interaccion": "El usuario escribe una prueba y ve el semáforo en rojo, añade el código mínimo y lo ve pasar a verde, y entonces reorganiza; rompe a propósito algo durante el refactor y comprueba cómo lo delata una prueba."
+  },
+  "omitido": []
+}

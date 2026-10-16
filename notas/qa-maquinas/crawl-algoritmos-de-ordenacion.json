@@ -1,0 +1,298 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 6Fila sin ordenar de 10 números. Quicksort elige un pivote, deja los menores a su izquierda y los mayores a su derecha, y repite en cada lado. Pulsa «Siguiente paso».",
+    "med": "Quicksort (pivote: el último)— | Quicksort (mediana de tres)— | Merge sort— | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 6Trabaja con las posiciones 1 a 10. Pivote elegido: 6.",
+    "med": "Quicksort (pivote: el último)2 comp. · 1 interc. | Quicksort (mediana de tres)— | Merge sort— | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 6Trabaja con las posiciones 1 a 5. Pivote elegido: 4.",
+    "med": "Quicksort (pivote: el último)12 comp. · 6 interc. | Quicksort (mediana de tres)— | Merge sort— | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 6Trabaja con las posiciones 1 a 3. Pivote elegido: 2.",
+    "med": "Quicksort (pivote: el último)15 comp. · 9 interc. | Quicksort (mediana de tres)— | Merge sort— | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 6El pivote 8 queda en su sitio definitivo: 1 menor a la izquierda y 0 mayores a la derecha. Comparaciones hasta ahora: 19.",
+    "med": "Quicksort (pivote: el último)19 comp. · 11 interc. | Quicksort (mediana de tres)— | Merge sort— | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 6Con esta misma fila: quicksort con el último como pivote, 19 comparaciones; con la mediana de tres, 31; merge sort, 24.",
+    "med": "Quicksort (pivote: el último)19 comp. · 11 interc. | Quicksort (mediana de tres)31 comp. · 15 interc. | Merge sort24 comp. · 34 copias | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Quicksort (pivote: el último)",
+    "Quicksort (mediana de tres)",
+    "Merge sort",
+    "Quicksort (tú eliges el pivote)",
+    "Aleatoria",
+    "Ya ordenada",
+    "Inversa",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Siguiente paso",
+    "Comparar los tres",
+    "Reto: adivina qué pasa"
+   ],
+   "medidores": [
+    "Quicksort (pivote: el último)—",
+    "Quicksort (mediana de tres)—",
+    "Merge sort—",
+    "Quicksort (tú eliges el pivote)—"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Diez barras de distinta altura que se reordenan paso a paso. En quicksort se ve el pivote marcado, el tramo en el que trabaja (un corchete bajo las barras), la frontera entre los menores y el resto, y cómo el pivote queda en su sitio definitivo; en merge sort se ven dos tandas ya ordenadas que se co",
+   "total": 6
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 6An unsorted row of 10 numbers. Quicksort picks a pivot, puts the smaller items on its left and the larger on its right, and repeats on each side. Press “Next step”.",
+    "med": "Quicksort (pivot: last item)— | Quicksort (median of three)— | Merge sort— | Quicksort (you pick the pivot)—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 6Working on positions 1 to 10. Pivot chosen: 6.",
+    "med": "Quicksort (pivot: last item)2 comp. · 1 swaps | Quicksort (median of three)— | Merge sort— | Quicksort (you pick the pivot)—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 6Working on positions 1 to 5. Pivot chosen: 4.",
+    "med": "Quicksort (pivot: last item)12 comp. · 6 swaps | Quicksort (median of three)— | Merge sort— | Quicksort (you pick the pivot)—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 6Working on positions 1 to 3. Pivot chosen: 2.",
+    "med": "Quicksort (pivot: last item)15 comp. · 9 swaps | Quicksort (median of three)— | Merge sort— | Quicksort (you pick the pivot)—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 6The pivot 8 lands in its final spot: 1 smaller on the left and 0 larger on the right. Comparisons so far: 19.",
+    "med": "Quicksort (pivot: last item)19 comp. · 11 swaps | Quicksort (median of three)— | Merge sort— | Quicksort (you pick the pivot)—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 6With this same row: quicksort with the last item as pivot, 19 comparisons; with the median of three, 31; merge sort, 24.",
+    "med": "Quicksort (pivot: last item)19 comp. · 11 swaps | Quicksort (median of three)31 comp. · 15 swaps | Merge sort24 comp. · 34 copies | Quicksort (you pick the pivot)—",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Quicksort (pivot: last item)",
+    "Quicksort (median of three)",
+    "Merge sort",
+    "Quicksort (you pick the pivot)",
+    "Random",
+    "Already sorted",
+    "Reversed",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Next step",
+    "Compare all three",
+    "Challenge: guess what happens"
+   ],
+   "medidores": [
+    "Quicksort (pivot: last item)—",
+    "Quicksort (median of three)—",
+    "Merge sort—",
+    "Quicksort (you pick the pivot)—"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Ten bars of different heights that rearrange step by step. In quicksort you see the marked pivot, the stretch it is working on (a bracket under the bars), the border between the smaller items and the rest, and how the pivot lands in its final spot; in merge sort you see two runs that are already sor",
+   "total": 6
+  },
+  "medInicial": []
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 6Fila sin ordenar de 10 números. Quicksort elige un pivote, deja los menores a su izquierda y los mayores a su derecha, y repite en cada lado. Pulsa «Siguiente paso».",
+    "med": "Quicksort (pivote: el último)— | Quicksort (mediana de tres)— | Merge sort— | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 6Trabaja con las posiciones 1 a 10. Pivote elegido: 6.",
+    "med": "Quicksort (pivote: el último)2 comp. · 1 interc. | Quicksort (mediana de tres)— | Merge sort— | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 6Trabaja con las posiciones 1 a 5. Pivote elegido: 4.",
+    "med": "Quicksort (pivote: el último)12 comp. · 6 interc. | Quicksort (mediana de tres)— | Merge sort— | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 6Trabaja con las posiciones 1 a 3. Pivote elegido: 2.",
+    "med": "Quicksort (pivote: el último)15 comp. · 9 interc. | Quicksort (mediana de tres)— | Merge sort— | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 6El pivote 8 queda en su sitio definitivo: 1 menor a la izquierda y 0 mayores a la derecha. Comparaciones hasta ahora: 19.",
+    "med": "Quicksort (pivote: el último)19 comp. · 11 interc. | Quicksort (mediana de tres)— | Merge sort— | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 6Con esta misma fila: quicksort con el último como pivote, 19 comparaciones; con la mediana de tres, 31; merge sort, 24.",
+    "med": "Quicksort (pivote: el último)19 comp. · 11 interc. | Quicksort (mediana de tres)31 comp. · 15 interc. | Merge sort24 comp. · 34 copias | Quicksort (tú eliges el pivote)—",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Quicksort (pivote: el último)",
+    "Quicksort (mediana de tres)",
+    "Merge sort",
+    "Quicksort (tú eliges el pivote)",
+    "Aleatoria",
+    "Ya ordenada",
+    "Inversa",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Siguiente paso",
+    "Comparar los tres",
+    "Reto: adivina qué pasa"
+   ],
+   "medidores": [
+    "Quicksort (pivote: el último)—",
+    "Quicksort (mediana de tres)—",
+    "Merge sort—",
+    "Quicksort (tú eliges el pivote)—"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Diez barras de distinta altura que se reordenan paso a paso. En quicksort se ve el pivote marcado, el tramo en el que trabaja (un corchete bajo las barras), la frontera entre los menores y el resto, y cómo el pivote queda en su sitio definitivo; en merge sort se ven dos tandas ya ordenadas que se co",
+   "total": 6
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 6An unsorted row of 10 numbers. Quicksort picks a pivot, puts the smaller items on its left and the larger on its right, and repeats on each side. Press “Next step”.",
+    "med": "Quicksort (pivot: last item)— | Quicksort (median of three)— | Merge sort— | Quicksort (you pick the pivot)—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 6Working on positions 1 to 10. Pivot chosen: 6.",
+    "med": "Quicksort (pivot: last item)2 comp. · 1 swaps | Quicksort (median of three)— | Merge sort— | Quicksort (you pick the pivot)—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 6Working on positions 1 to 5. Pivot chosen: 4.",
+    "med": "Quicksort (pivot: last item)12 comp. · 6 swaps | Quicksort (median of three)— | Merge sort— | Quicksort (you pick the pivot)—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 6Working on positions 1 to 3. Pivot chosen: 2.",
+    "med": "Quicksort (pivot: last item)15 comp. · 9 swaps | Quicksort (median of three)— | Merge sort— | Quicksort (you pick the pivot)—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 6The pivot 8 lands in its final spot: 1 smaller on the left and 0 larger on the right. Comparisons so far: 19.",
+    "med": "Quicksort (pivot: last item)19 comp. · 11 swaps | Quicksort (median of three)— | Merge sort— | Quicksort (you pick the pivot)—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 6With this same row: quicksort with the last item as pivot, 19 comparisons; with the median of three, 31; merge sort, 24.",
+    "med": "Quicksort (pivot: last item)19 comp. · 11 swaps | Quicksort (median of three)31 comp. · 15 swaps | Merge sort24 comp. · 34 copies | Quicksort (you pick the pivot)—",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Quicksort (pivot: last item)",
+    "Quicksort (median of three)",
+    "Merge sort",
+    "Quicksort (you pick the pivot)",
+    "Random",
+    "Already sorted",
+    "Reversed",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Next step",
+    "Compare all three",
+    "Challenge: guess what happens"
+   ],
+   "medidores": [
+    "Quicksort (pivot: last item)—",
+    "Quicksort (median of three)—",
+    "Merge sort—",
+    "Quicksort (you pick the pivot)—"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Ten bars of different heights that rearrange step by step. In quicksort you see the marked pivot, the stretch it is working on (a bracket under the bars), the border between the smaller items and the rest, and how the pivot lands in its final spot; in merge sort you see two runs that are already sor",
+   "total": 6
+  },
+  "medInicial": []
+ }
+}

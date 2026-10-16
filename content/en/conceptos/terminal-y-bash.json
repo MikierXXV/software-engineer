@@ -1,0 +1,189 @@
+{
+  "id": "terminal-y-bash",
+  "familia_id": "herramientas",
+  "orden": 2,
+  "simbolo": "sh",
+  "titulo": "The terminal and Bash scripts",
+  "sinonimos": [
+    "terminal",
+    "console",
+    "consola",
+    "shell",
+    "Bash",
+    "command line",
+    "línea de comandos",
+    "CLI",
+    "shebang",
+    "chmod",
+    "script",
+    "ls",
+    "cd",
+    "rm"
+  ],
+  "resumen": "The terminal is the program with which you give orders to the operating system by typing text: moving between folders, creating and deleting files, or saving a list of commands in a Bash script. Everything is interpreted relative to the current directory, and rm has no recycle bin.",
+  "puntos_clave": [
+    "Each command is interpreted relative to the current directory; . is the current one and .. its parent",
+    "ls lists, mkdir creates folders, touch creates empty files, cd changes directory, cat shows a file",
+    "Tab autocompletes and the up arrow recovers earlier commands",
+    "A Bash script is a file of commands with a shebang on the first line",
+    "Without execute permission the system rejects it; chmod +x grants it and it is launched with ./",
+    "rm doesn't send to the recycle bin: deletion is permanent"
+  ],
+  "matices": [
+    "rm having no trash is standard on Linux and macOS; there are utilities that move files to the trash, but they have to be installed.",
+    "Bash is one of several shells: macOS has used zsh by default since 2019, and almost everything here works the same in it."
+  ],
+  "video": {
+    "id": "yra-6WrYA_Y",
+    "titulo": "Cómo utilizar la TERMINAL | Comandos básicos de BASH",
+    "inicio": "02:02",
+    "segundos": 122,
+    "url": "https://www.youtube.com/watch?v=yra-6WrYA_Y&t=122s",
+    "que_cuenta": "Goes through the first commands (ls, mkdir, cd, touch), the special directories and autocompletion.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "<Untitled Chapter 1>"
+      },
+      {
+        "inicio": 172,
+        "titulo": "mkdir"
+      },
+      {
+        "inicio": 216,
+        "titulo": "touch"
+      },
+      {
+        "inicio": 437,
+        "titulo": "cat"
+      },
+      {
+        "inicio": 563,
+        "titulo": "chmod"
+      },
+      {
+        "inicio": 669,
+        "titulo": "clear"
+      }
+    ]
+  },
+  "relacionados": [
+    "git-ramas-y-merge",
+    "contenedores-docker",
+    "infraestructura-como-codigo"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A folder tree next to a simulated terminal, with the current directory's node highlighted; each command moves the focus or adds and removes nodes.",
+    "interaccion": "The user types basic commands in the simulated terminal and sees the tree change; adds a shebang to a script, tries to run it, gets permission denied and fixes it with chmod +x."
+  },
+  "idea": "The terminal is how you give the system orders by typing text: you're always in a directory, each command acts from there, and a script is a saved list of orders.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "A written conversation",
+        "texto": "Instead of opening folders with the mouse, you write to the system what you want and it answers. As in any conversation **where you are** matters: “bring me that” means something different in the kitchen and in the garage.",
+        "icono": "mensaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "You're always in a directory",
+      "texto": "The first thing is the current directory, usually shown in the command-line prompt. Every command is interpreted relative to that place."
+    },
+    {
+      "titulo": "Move and create",
+      "texto": "`ls` lists, `mkdir` creates a folder, `touch` an empty file and `cd` enters a directory. The dot is the current directory and the double dot is its parent."
+    },
+    {
+      "titulo": "A script is a list of orders",
+      "texto": "Commands are written in a language, Bash, and can be saved in a file. The first line is usually the shebang: a hash and an exclamation mark followed by the interpreter's path."
+    },
+    {
+      "titulo": "No permission, no execution",
+      "texto": "A newly created file is just text: the system refuses with “permission denied”. `chmod +x` grants it the execute permission."
+    },
+    {
+      "titulo": "Launch it with ./",
+      "texto": "You run it with `./name`, where dot-slash says it's in the current folder. It's the basis for automating repeated tasks."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Everyday commands",
+    "intro": "Each one acts from the current directory. Try it in the machine with “What is tested”.",
+    "columnas": [
+      "What it does",
+      "Watch out"
+    ],
+    "filas": [
+      {
+        "criterio": "`ls`",
+        "valores": [
+          "Lists files and folders",
+          "With an option, hidden ones show too"
+        ]
+      },
+      {
+        "criterio": "`mkdir` and `touch`",
+        "valores": [
+          "Create a folder and an empty file",
+          "They do it in the current directory"
+        ]
+      },
+      {
+        "criterio": "`cd`",
+        "valores": [
+          "Enters a directory",
+          "`cd ..` goes up a level and `cd /` goes to the root"
+        ]
+      },
+      {
+        "criterio": "`cat`",
+        "valores": [
+          "Prints a file's contents",
+          "To edit it there's vim, powerful but rough at first, and nano, friendlier because it shows its shortcuts"
+        ]
+      },
+      {
+        "criterio": "`rm`",
+        "valores": [
+          "Deletes files and, with the recursive option, whole folders",
+          "There's no trash: reread the command, especially if it has wildcards"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Assuming rm has a trash can",
+    "texto": "`rm` sends nothing to the trash: what you delete is gone **for good**. Reread the command before running it, especially if it has wildcards."
+  },
+  "cuando": {
+    "si": [
+      "You want to **repeat** a list of orders: a program is exactly that.",
+      "You want to **automate** a repeated task with a script of a few lines."
+    ],
+    "no": [
+      "`rm` **has no trash**: deletion is final.",
+      "The video's examples are from **macOS**; on Windows the equivalent commands and paths differ.",
+      "Only the **owner's** execute permission is explained: the permission system has more detail."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "To work comfortably",
+      "texto": "Tab autocompletes paths and shows the options if there are several. The up arrow recalls earlier commands. `clear` clears the view; in many terminals what came before is still reachable by scrolling. `man` opens a command's manual, which you leave with q."
+    },
+    {
+      "titulo": "An example script",
+      "texto": "A script of a few lines that creates a folder, goes into it and generates a file shows that a program is a list of orders."
+    },
+    {
+      "titulo": "If you already deleted something",
+      "texto": "On some systems there are tools to recover deleted files, but it isn't something to count on."
+    }
+  ]
+}

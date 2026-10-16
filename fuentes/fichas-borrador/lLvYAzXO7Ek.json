@@ -1,0 +1,135 @@
+{
+  "video": {
+    "id": "lLvYAzXO7Ek",
+    "titulo": "FACTORY | PATRONES de DISEÑO",
+    "url": "https://www.youtube.com/watch?v=lLvYAzXO7Ek",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "problema-de-crear-objetos-con-logica-variable",
+      "titulo": "El problema: decidir qué objeto crear con una lógica que cambia",
+      "resumen": "Cuando hay que instanciar uno de varios tipos según un criterio, esa decisión se mezcla con el resto del código y es difícil de cambiar o reutilizar.",
+      "desarrollo": "Imagina un videojuego con distintos tipos de enemigos, cada uno una clase. Todos heredan de una clase abstracta Entidad, lo que permite tratarlos de forma polimórfica al actualizar el juego. Para que el jugador no memorice dónde aparece cada uno, se decide generarlos de forma aleatoria.\n\nEso obliga a escribir una función que, con números aleatorios, elige qué constructor invocar. Como Entidad es abstracta no se puede instanciar directamente, así que alguien tiene que decidir la clase concreta. De momento, funciona y a los jugadores les gusta.\n\nEl conflicto aparece cuando algunos piden más dificultad. Se podría modificar la función para favorecer a los enemigos fuertes, pero eso cambiaría la experiencia de todos, incluidos quienes están contentos. Lo que hace falta es poder tener varias estrategias de creación y elegir cuál usar en cada caso, es decir, encapsular y reutilizar la lógica de fabricación. Ese es el hueco que cubre el patrón Factory.",
+      "puntos_clave": [
+        "Una clase abstracta no se puede instanciar directamente",
+        "Alguien debe elegir qué clase concreta se crea",
+        "Meter esa lógica en el código general la hace rígida",
+        "Cambiarla afecta a todos los usuarios por igual",
+        "Se necesitan estrategias de creación intercambiables"
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=lLvYAzXO7Ek&t=62s",
+        "que_cuenta": "Plantea el caso de los enemigos aleatorios de un juego y la necesidad de más dificultad que lo vuelve inflexible."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una función de generación con varias ramas hacia clases de enemigos y un jugador pidiendo cambiar la dificultad.",
+        "interaccion": "El usuario ajusta las probabilidades y comprueba que todos los jugadores simulados reciben el mismo cambio.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-factory",
+        "factory-polimorfica-y-parametrizada"
+      ],
+      "avisos_rigor": [
+        "Los nombres de los enemigos se transcriben mal en el subtitulado automático; no afectan a la explicación."
+      ]
+    },
+    {
+      "id": "patron-factory",
+      "titulo": "Patrón Factory (método de fabricación)",
+      "resumen": "Una clase factoría concentra la lógica de crear objetos de una familia común; hay varias factorías con la misma interfaz y se usan de forma polimórfica.",
+      "desarrollo": "La factoría es la responsable de construir los objetos. Para el juego se pueden tener varias: una que devuelve enemigos totalmente aleatorios, otra que solo elige los más difíciles, incluso una que siempre produce el mismo tipo de enemigo. Todas heredan de una abstracción que declara un único método de creación, por ejemplo crear enemigo.\n\nPara incorporar un nuevo mecanismo se escribe una nueva clase factoría que implementa ese método. El resto del código nunca invoca constructores concretos: pide un enemigo a la factoría que tenga en ese momento, tratada a través de su interfaz. Si se quieren solo bombas, se le entrega la factoría de bombas; si se quiere aleatorio, la aleatoria.\n\nEl diagrama formal tiene un producto abstracto, los productos concretos, un creador abstracto y creadores concretos. Aplicado al ejemplo, producto es la entidad, los concretos son los enemigos y los creadores son las factorías. La lógica de creación queda aislada, reutilizable y sustituible sin tocar el resto.",
+      "puntos_clave": [
+        "La factoría encapsula la lógica de creación",
+        "Varias factorías comparten una interfaz con un método de creación",
+        "El código cliente no invoca constructores concretos",
+        "Cambiar de estrategia es cambiar de factoría",
+        "Estructura: producto, productos concretos, creador, creadores concretos"
+      ],
+      "cita_video": {
+        "inicio": "03:35",
+        "url": "https://www.youtube.com/watch?v=lLvYAzXO7Ek&t=215s",
+        "que_cuenta": "Introduce las factorías de enemigos con distintas estrategias y su interfaz común, y enlaza con el diagrama del patrón."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres factorías con el mismo enchufe y una pila de enemigos de distinto tipo que producen cada una.",
+        "interaccion": "El usuario cambia la factoría activa y ve cómo cambia la distribución de enemigos generados sin que el motor del juego se modifique.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "problema-de-crear-objetos-con-logica-variable",
+        "factory-polimorfica-y-parametrizada",
+        "factory-frente-a-abstract-factory"
+      ],
+      "avisos_rigor": [
+        "El vídeo llama patrón Factory a lo que en el catálogo clásico se parece más a un Factory Method; la distinción es sutil y el autor no la discute."
+      ]
+    },
+    {
+      "id": "factory-polimorfica-y-parametrizada",
+      "titulo": "Factorías polimórficas y parametrizables",
+      "resumen": "Como el cliente depende solo de la interfaz de la factoría, se pueden intercambiar implementaciones o configurarlas con parámetros como porcentajes o un nivel mínimo.",
+      "desarrollo": "Gracias al polimorfismo, el código que genera enemigos solo conoce la clase padre de las factorías. Si mañana se quiere que todos los enemigos sean de un tipo, se pasa la factoría correspondiente; si se quiere variedad aleatoria, se pasa esa otra. El mecanismo de aparición queda generalizado en una interfaz.\n\nAdemás las factorías pueden recibir parámetros en su construcción. Se podría crear una que reparta enemigos con porcentajes dados por el diseñador, o una que reciba un nivel mínimo y solo devuelva enemigos de ese nivel hacia arriba. Con eso se obtienen muchas variantes de creación sin escribir lógica nueva en el resto del juego.\n\nLo más valioso es que el cambio no afecta a otras partes del programa, porque todas las dependencias van a través de interfaces. Quien quiere más dificultad puede recibir una factoría distinta, y quien está contento conserva la anterior. Se obtiene así una herramienta general y barata de ampliar.",
+      "puntos_clave": [
+        "El cliente solo conoce la interfaz de la factoría",
+        "Se sustituye la implementación sin tocar el resto",
+        "Parámetros: porcentajes, nivel mínimo, etc.",
+        "Las dependencias entre interfaces aíslan los cambios",
+        "Cada grupo de jugadores puede tener su factoría"
+      ],
+      "cita_video": {
+        "inicio": "04:39",
+        "url": "https://www.youtube.com/watch?v=lLvYAzXO7Ek&t=279s",
+        "que_cuenta": "Muestra cómo cambiar de factoría según la necesidad y cómo parametrizarlas con porcentajes o niveles."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un generador de enemigos con una ranura donde se enchufa una factoría, y deslizadores para sus parámetros.",
+        "interaccion": "El usuario cambia la factoría y mueve los parámetros, y observa el histograma de enemigos que aparecen.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-factory",
+        "problema-de-crear-objetos-con-logica-variable"
+      ],
+      "avisos_rigor": [
+        "No se discute el riesgo de crear demasiadas clases de factoría cuando la lógica de creación es simple."
+      ]
+    },
+    {
+      "id": "factory-frente-a-abstract-factory",
+      "titulo": "No confundir Factory con Abstract Factory",
+      "resumen": "Factory crea un tipo de objeto con un método; Abstract Factory ofrece varios métodos para crear familias de objetos relacionados.",
+      "desarrollo": "Los nombres se parecen y es fácil mezclarlos, pero resuelven problemas distintos. Con Factory se encapsula la manera de crear objetos de una jerarquía, normalmente con un solo método, y se elige entre factorías para cambiar el modo de crearlos.\n\nAbstract Factory, en cambio, tiene varios métodos de creación, uno por cada tipo de objeto de una familia, y garantiza que los objetos producidos por una misma factoría son coherentes entre sí. Se usa cuando existen conjuntos de piezas que deben cambiar a la vez, como los elementos gráficos de un mismo estilo.\n\nUna regla práctica: si solo hay una cosa que construir y varias maneras de decidir cuál, basta Factory. Si hay varias cosas relacionadas que han de ir juntas, conviene Abstract Factory. El vídeo deja el segundo patrón para otro episodio de la serie.",
+      "puntos_clave": [
+        "Factory: un método de creación para una jerarquía",
+        "Abstract Factory: varios métodos para una familia",
+        "La segunda garantiza coherencia entre productos",
+        "Elegir según haya uno o varios tipos relacionados",
+        "Se desarrolla en otro vídeo de la serie"
+      ],
+      "cita_video": {
+        "inicio": "06:11",
+        "url": "https://www.youtube.com/watch?v=lLvYAzXO7Ek&t=371s",
+        "que_cuenta": "Aclara la diferencia entre Factory y Abstract Factory antes de cerrar."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos diagramas lado a lado: una factoría con un método y otra con varios métodos que producen un conjunto.",
+        "interaccion": "El usuario añade un tipo de producto y ve en cuál de los dos diseños hay que añadir métodos nuevos.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-factory"
+      ],
+      "avisos_rigor": [
+        "La explicación del vídeo es breve; la regla práctica final es una síntesis del contenido y no una cita."
+      ]
+    }
+  ]
+}

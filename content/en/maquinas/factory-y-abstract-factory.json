@@ -1,0 +1,337 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "An enemy spawner that doesn't know what type they are: it asks a factory plugged in through an interface for each one, and when the factory changes the enemies change without touching the spawner. In the Abstract Factory version, a screen asks a style factory for a coin and a block that always come out in the same style, classic or modern.",
+    "resolucion": "Factory sets apart the decision of which class to create from the code that uses it. Abstract Factory adds a guarantee: all the pieces of a family share the same style and can't be mixed.",
+    "controles": [
+      {
+        "id": "patron",
+        "etiqueta": "Pattern",
+        "opciones": [
+          {
+            "id": "factory",
+            "etiqueta": "Factory"
+          },
+          {
+            "id": "abstracta",
+            "etiqueta": "Abstract Factory",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "generador",
+                  "etiqueta": "Screen",
+                  "sub": "asks for pieces"
+                },
+                {
+                  "id": "fabrica",
+                  "etiqueta": "StyleFactory",
+                  "sub": "interface"
+                },
+                {
+                  "id": "f1",
+                  "etiqueta": "Classic",
+                  "y": 28
+                },
+                {
+                  "id": "f2",
+                  "etiqueta": "Modern",
+                  "y": 72
+                },
+                {
+                  "id": "f3",
+                  "oculto": true
+                },
+                {
+                  "id": "o1",
+                  "etiqueta": "Classic coin and block",
+                  "y": 28
+                },
+                {
+                  "id": "o2",
+                  "etiqueta": "Modern coin and block",
+                  "y": 72
+                },
+                {
+                  "id": "o3",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "fabrica",
+                  "a": "f3",
+                  "quitar": true
+                },
+                {
+                  "de": "f3",
+                  "a": "o3",
+                  "quitar": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The screen needs a coin and a block, and asks a style factory for them.",
+                  "activos": [
+                    "generador",
+                    "fabrica"
+                  ]
+                },
+                {
+                  "texto": "With the classic factory, both pieces come out in classic style.",
+                  "mensajes": [
+                    {
+                      "de": "generador",
+                      "a": "fabrica",
+                      "etiqueta": "create"
+                    },
+                    {
+                      "de": "fabrica",
+                      "a": "f1",
+                      "etiqueta": "classic"
+                    }
+                  ],
+                  "muestra": [
+                    "o1"
+                  ],
+                  "estados": {
+                    "f2": "atenuado"
+                  },
+                  "sub": {
+                    "generador": "classic style"
+                  }
+                },
+                {
+                  "texto": "The factory is swapped: coin and block change together, without touching the screen.",
+                  "mensajes": [
+                    {
+                      "de": "generador",
+                      "a": "fabrica",
+                      "etiqueta": "create"
+                    },
+                    {
+                      "de": "fabrica",
+                      "a": "f2",
+                      "etiqueta": "modern"
+                    }
+                  ],
+                  "muestra": [
+                    "o2"
+                  ],
+                  "oculta": [
+                    "o1"
+                  ],
+                  "estados": {
+                    "f1": "atenuado"
+                  },
+                  "sub": {
+                    "generador": "modern style"
+                  }
+                },
+                {
+                  "texto": "The screen only sees abstract boxes (Coin, Block): it can't mix styles even if it wanted to.",
+                  "activos": [
+                    "generador",
+                    "fabrica"
+                  ],
+                  "sub": {
+                    "generador": "without knowing the style"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "generador",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Spawner",
+        "sub": "asks for enemies",
+        "rol": "acento"
+      },
+      {
+        "id": "fabrica",
+        "x": 38,
+        "y": 50,
+        "etiqueta": "Factory",
+        "sub": "interface"
+      },
+      {
+        "id": "f1",
+        "x": 66,
+        "y": 14,
+        "etiqueta": "Easy"
+      },
+      {
+        "id": "f2",
+        "x": 66,
+        "y": 50,
+        "etiqueta": "Hard"
+      },
+      {
+        "id": "f3",
+        "x": 66,
+        "y": 86,
+        "etiqueta": "Bosses",
+        "sub": "new",
+        "oculto": true
+      },
+      {
+        "id": "o1",
+        "tipo": "ficha",
+        "x": 91,
+        "y": 14,
+        "etiqueta": "Goblin",
+        "oculto": true
+      },
+      {
+        "id": "o2",
+        "tipo": "ficha",
+        "x": 91,
+        "y": 50,
+        "etiqueta": "Orc",
+        "oculto": true
+      },
+      {
+        "id": "o3",
+        "tipo": "ficha",
+        "x": 91,
+        "y": 86,
+        "etiqueta": "Dragon",
+        "oculto": true
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "generador",
+        "a": "fabrica"
+      },
+      {
+        "de": "fabrica",
+        "a": "f1",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "fabrica",
+        "a": "f2",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "fabrica",
+        "a": "f3",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      },
+      {
+        "de": "f1",
+        "a": "o1"
+      },
+      {
+        "de": "f2",
+        "a": "o2"
+      },
+      {
+        "de": "f3",
+        "a": "o3",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The spawner asks a factory for the enemies, without knowing which one it is.",
+        "activos": [
+          "generador",
+          "fabrica"
+        ]
+      },
+      {
+        "texto": "The easy factory is plugged in: it produces goblins.",
+        "mensajes": [
+          {
+            "de": "generador",
+            "a": "fabrica",
+            "etiqueta": "create()"
+          },
+          {
+            "de": "fabrica",
+            "a": "f1",
+            "etiqueta": "easy"
+          }
+        ],
+        "muestra": [
+          "o1"
+        ],
+        "estados": {
+          "f2": "atenuado"
+        }
+      },
+      {
+        "texto": "The switch is made to the hard one: the spawner stays the same and now orcs come out.",
+        "mensajes": [
+          {
+            "de": "generador",
+            "a": "fabrica",
+            "etiqueta": "create()"
+          },
+          {
+            "de": "fabrica",
+            "a": "f2",
+            "etiqueta": "hard"
+          }
+        ],
+        "muestra": [
+          "o2"
+        ],
+        "oculta": [
+          "o1"
+        ],
+        "estados": {
+          "f1": "atenuado"
+        }
+      },
+      {
+        "texto": "A boss factory is added without modifying the spawner or the other factories.",
+        "muestra": [
+          "f3",
+          "fabrica>f3"
+        ],
+        "activos": [
+          "f3"
+        ]
+      },
+      {
+        "texto": "The spawner uses it just like the rest: now dragons appear.",
+        "mensajes": [
+          {
+            "de": "generador",
+            "a": "fabrica",
+            "etiqueta": "create()"
+          },
+          {
+            "de": "fabrica",
+            "a": "f3",
+            "etiqueta": "bosses"
+          }
+        ],
+        "muestra": [
+          "o3",
+          "f3>o3"
+        ],
+        "oculta": [
+          "o2"
+        ],
+        "estados": {
+          "f1": "atenuado",
+          "f2": "atenuado"
+        }
+      }
+    ]
+  }
+}

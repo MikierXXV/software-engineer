@@ -1,0 +1,163 @@
+{
+  "video": {
+    "id": "IZgOEC0NIbw",
+    "titulo": "Cómo ANALIZAR tus ALGORITMOS (en Ingeniería Informática) 👨‍💻📈",
+    "url": "https://www.youtube.com/watch?v=IZgOEC0NIbw",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "analisis-empirico-vs-asintotico",
+      "titulo": "Por qué no basta con cronometrar un algoritmo",
+      "resumen": "Medir el tiempo de ejecución depende del hardware; para comparar algoritmos hace falta una medida del crecimiento del coste que no dependa de la máquina.",
+      "desarrollo": "La primera idea para saber si un algoritmo es rápido es cronometrarlo: se toma el tiempo antes y después, se repite varias veces y se calcula la media. Es un análisis empírico y sirve para una prueba rápida, pero tiene un fallo de fondo: el resultado depende del procesador, de la arquitectura y de lo que haga el sistema en ese momento. Un mismo código dará cifras muy distintas en un portátil actual y en uno de hace diez años.\n\nLo que interesa de verdad es el comportamiento general del algoritmo, y en concreto cómo se degrada cuando el problema crece. Una función puede ir de maravilla con diez elementos y volverse inusable con diez millones; eso no se ve cronometrando casos de juguete en local.\n\nPor eso se define el coste como una función del tamaño de la entrada, contando operaciones en lugar de segundos. A partir de ahí se pueden comparar opciones bajo las mismas reglas, sirviendo igual al estudiar un algoritmo o una estructura de datos, y es lo que formaliza la notación asintótica.",
+      "puntos_clave": [
+        "Cronometrar da cifras que dependen de la máquina.",
+        "Interesa cómo crece el coste con el tamaño de la entrada.",
+        "El coste se mide contando operaciones, no segundos.",
+        "Permite comparar algoritmos y estructuras de datos.",
+        "Un algoritmo bueno en local puede fallar con datos reales."
+      ],
+      "cita_video": {
+        "inicio": "01:01",
+        "url": "https://www.youtube.com/watch?v=IZgOEC0NIbw&t=61s",
+        "que_cuenta": "Contrapone medir tiempos reales, que dependen del hardware, con la necesidad de una medida general del coste."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos máquinas con distinto tiempo real para el mismo algoritmo, junto a una única curva de coste que ambas comparten.",
+        "interaccion": "El usuario cambia la velocidad del equipo y ve que los tiempos varían pero la forma de la curva no."
+      },
+      "relacionados": ["costes-lineal-y-polinomial", "notacion-o-grande"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "costes-lineal-y-polinomial",
+      "titulo": "Costes lineal, cuadrático y polinomial",
+      "resumen": "El número de bucles anidados determina la forma de la curva de coste: uno da una recta, dos una parábola y más dan polinomios de mayor grado.",
+      "desarrollo": "Supón que recorrer un vector cuesta una unidad por elemento. Con 1 elemento el coste es 1, con 2 es 2, con 3 es 3: una línea recta. A eso se le llama coste lineal. Si cada operación cuesta una constante `c`, esa constante solo inclina la recta, pero no cambia su carácter.\n\nAhora añade un segundo bucle dentro del primero, de modo que cada elemento se compare con todos los demás. Con 2 elementos se hacen 4 operaciones, con 3 se hacen 9, y así sucesivamente: el coste crece con el cuadrado de n. Un tercer bucle da una curva cúbica, un cuarto una cuártica.\n\nDibujar curvas cada vez es impráctico, y además los detalles pesan poco. Que cada paso cueste 1 o cueste 3 unidades no altera que el crecimiento sea lineal, así que esa constante se ignora. Lo que importa es la familia de crecimiento, y eso permite agrupar funciones de coste en conjuntos que se nombran con la notación asintótica.",
+      "puntos_clave": [
+        "Un recorrido simple de n elementos tiene coste lineal.",
+        "Dos bucles anidados dan coste cuadrático.",
+        "Cada bucle anidado más sube el grado del polinomio.",
+        "La constante por operación solo cambia la pendiente.",
+        "Se ignoran constantes para agrupar algoritmos en familias."
+      ],
+      "cita_video": {
+        "inicio": "02:03",
+        "url": "https://www.youtube.com/watch?v=IZgOEC0NIbw&t=123s",
+        "que_cuenta": "Va construyendo las gráficas de coste lineal y cuadrático a partir de uno y dos bucles."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Un gráfico de líneas donde se dibuja el coste para uno, dos y tres bucles anidados al aumentar n.",
+        "interaccion": "El usuario añade bucles y mueve n con un deslizador, viendo cómo las curvas se separan."
+      },
+      "relacionados": ["notacion-o-grande", "analisis-empirico-vs-asintotico"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "notacion-o-grande",
+      "titulo": "Notación O grande (cota superior)",
+      "resumen": "O(g) agrupa las funciones que, a partir de cierto tamaño, nunca superan a un múltiplo constante de g: es una cota superior del crecimiento.",
+      "desarrollo": "Formalmente, f pertenece a O(g) si existen constantes positivas `c` y `x₀` tales que, para todo x mayor o igual que x₀, se cumple f(x) ≤ c·g(x). Dicho en palabras: pasado cierto punto, f queda siempre por debajo de alguna versión escalada de g.\n\nPor ejemplo, 3x pertenece a O(n) porque queda por debajo de 4x. En cambio x² no pertenece a O(n): por grande que sea la constante que se multiplique por x, la parábola acaba superándola. Basta con que exista alguna constante que funcione.\n\nEl punto de partida x₀ es esencial. La notación asintótica estudia lo que pasa cuando el tamaño tiende a infinito, así que no importa que con entradas pequeñas la función fluctúe o quede por encima. Lo relevante es que el comportamiento termine asentándose en una familia concreta. Por eso decir O(n²) significa que el coste, como mucho, crece cuadráticamente.",
+      "puntos_clave": [
+        "f ∈ O(g) si f ≤ c·g a partir de algún x₀.",
+        "Es una cota superior del crecimiento.",
+        "Basta con que exista alguna constante c que lo cumpla.",
+        "Solo importa el comportamiento cuando n tiende a infinito.",
+        "3x está en O(n); x² no lo está."
+      ],
+      "cita_video": {
+        "inicio": "05:10",
+        "url": "https://www.youtube.com/watch?v=IZgOEC0NIbw&t=310s",
+        "que_cuenta": "Define la O grande formalmente y la traduce a palabras con ejemplos de funciones que sí y que no pertenecen."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Una función f y una curva c·g; una línea vertical marca x₀ desde donde f queda siempre por debajo.",
+        "interaccion": "El usuario ajusta c y x₀ y comprueba si f permanece bajo la curva para valores grandes."
+      },
+      "relacionados": ["omega-y-theta", "o-pequena-y-omega-pequena", "mejor-medio-y-peor-caso"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "omega-y-theta",
+      "titulo": "Omega grande y Theta grande",
+      "resumen": "Omega acota por debajo, y Theta acota por arriba y por abajo a la vez, describiendo el crecimiento exacto de una función.",
+      "desarrollo": "Omega grande es el espejo de la O grande: f pertenece a Ω(g) si, a partir de cierto punto, f queda siempre por encima de un múltiplo constante de g. Es, por tanto, una cota inferior.\n\nTheta grande combina las dos. Una función está en Θ(g) cuando existen dos constantes c₁ y c₂ tales que, desde cierto punto, c₁·g(x) ≤ f(x) ≤ c₂·g(x). Visualmente, f se mueve dentro de un canal formado por dos curvas que crecen igual pero escaladas de manera distinta. Eso es una cota ajustada: la función crece exactamente al mismo ritmo que g.\n\nEn análisis de algoritmos se suele decir O por costumbre cuando en realidad se quiere decir Θ. Conviene distinguirlos: decir que un algoritmo es O(n²) solo promete un techo, mientras que Θ(n²) garantiza que su comportamiento está pegado a ese ritmo, ni mejor ni peor.",
+      "puntos_clave": [
+        "Ω(g) es una cota inferior: f queda por encima de c·g.",
+        "Θ(g) es una cota ajustada: f queda entre c₁·g y c₂·g.",
+        "Theta indica el mismo ritmo de crecimiento que g.",
+        "O por sí sola solo garantiza un techo.",
+        "Todas se evalúan para n suficientemente grande."
+      ],
+      "cita_video": {
+        "inicio": "07:17",
+        "url": "https://www.youtube.com/watch?v=IZgOEC0NIbw&t=437s",
+        "que_cuenta": "Presenta Omega como cota inferior y Theta como la combinación de ambas, con la imagen del canal."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Una función dentro de un canal entre dos curvas c₁·g y c₂·g, con marcas de O y Ω.",
+        "interaccion": "El usuario cambia la función f y ve en qué conjuntos (O, Ω, Θ) cae para la g elegida."
+      },
+      "relacionados": ["notacion-o-grande", "o-pequena-y-omega-pequena"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "o-pequena-y-omega-pequena",
+      "titulo": "O pequeña y omega pequeña",
+      "resumen": "Versiones estrictas de O y Ω: la condición debe cumplirse para toda constante positiva, de modo que f crece estrictamente más lento o más rápido que g.",
+      "desarrollo": "En las notaciones grandes basta con encontrar alguna constante c que sirva. En las pequeñas la desigualdad debe valer para todas las constantes positivas, por minúscula que sea. Así, f estará en o(n²) solo si queda por debajo de 4n², de n², de n²/2, de n²/8 y de cualquier fracción que se quiera, siempre desde algún punto en adelante.\n\nPor eso o pequeña equivale a un menor estricto, mientras que O grande es un menor o igual. Con ω ocurre igual hacia arriba: ω pequeña es un mayor estricto y Ω grande es mayor o igual.\n\nUna manera práctica de entenderlas es con límites. Si f(n)/g(n) tiende a 0 cuando n crece, f es insignificante frente a g y está en o(g). Si ese cociente tiende a infinito, f supera con holgura a g y está en ω(g). Por ejemplo, n está en o(n²) pero n² no está en o(n²).",
+      "puntos_clave": [
+        "Las notaciones pequeñas exigen cumplir la desigualdad para cualquier c > 0.",
+        "o es un menor estricto; O es un menor o igual.",
+        "ω es un mayor estricto; Ω es un mayor o igual.",
+        "El cociente f/g tendiendo a 0 indica o pequeña.",
+        "El cociente tendiendo a infinito indica ω pequeña."
+      ],
+      "cita_video": {
+        "inicio": "08:49",
+        "url": "https://www.youtube.com/watch?v=IZgOEC0NIbw&t=529s",
+        "que_cuenta": "Distingue las notaciones pequeñas de las grandes por el cuantificador sobre la constante y las relaciona con límites."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Un gráfico del cociente f(n)/g(n) con una línea que tiende a cero, a una constante o a infinito.",
+        "interaccion": "El usuario elige parejas de funciones y la herramienta indica si caen en O, o, Θ, ω u Ω."
+      },
+      "relacionados": ["notacion-o-grande", "omega-y-theta"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "mejor-medio-y-peor-caso",
+      "titulo": "Mejor, medio y peor caso",
+      "resumen": "El coste de un algoritmo puede variar según los datos de entrada, así que se analiza por separado el mejor, el caso medio y el peor.",
+      "desarrollo": "Los análisis de coste no siempre se refieren a una situación única. Ordenar un vector que ya está ordenado no cuesta lo mismo que ordenar uno colocado al revés. Por eso se estudian tres escenarios: el mejor caso, el caso medio (que promedia sobre entradas habituales o aleatorias) y el peor caso.\n\nEl ejemplo clásico es quicksort. En el peor de los casos su coste es cuadrático, aunque normalmente se enseña que ordenar cuesta n·log n. Esa cifra corresponde al caso medio. Se sigue usando de manera masiva porque las situaciones que dan el peor caso son raras y, en la práctica, tarda poco.\n\nElegir qué caso importa depende del contexto. Si hay garantías de tiempo estrictas, interesa el peor caso; si prima el rendimiento típico, el medio. Y estas mismas herramientas valen para estudiar otros recursos, como la memoria ocupada o el coste de estructuras de datos, no solo el tiempo.",
+      "puntos_clave": [
+        "El coste depende de cómo lleguen los datos.",
+        "Se distinguen mejor caso, caso medio y peor caso.",
+        "Quicksort es n·log n de media y cuadrático en el peor caso.",
+        "La elección del caso depende de las garantías que se necesiten.",
+        "También se aplica a memoria y a estructuras de datos."
+      ],
+      "cita_video": {
+        "inicio": "12:25",
+        "url": "https://www.youtube.com/watch?v=IZgOEC0NIbw&t=745s",
+        "que_cuenta": "Matiza que el análisis depende del caso y usa quicksort para mostrar la diferencia entre caso medio y peor."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Un ordenador de barras que corre quicksort con entradas ordenadas, aleatorias o inversas y cuenta comparaciones.",
+        "interaccion": "El usuario elige la disposición inicial y el tamaño, y compara el número de operaciones realizadas."
+      },
+      "relacionados": ["notacion-o-grande", "omega-y-theta"],
+      "avisos_rigor": [
+        "El detalle del peor caso de quicksort depende de la elección del pivote; con pivotes bien escogidos o aleatorios es muy improbable."
+      ]
+    }
+  ]
+}

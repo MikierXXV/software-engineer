@@ -1,0 +1,114 @@
+{
+  "video": {
+    "id": "Sc-rjCODBDY",
+    "titulo": "Problema REAL de DISEÑO de SISTEMAS (Visto en entrevista para posición de ingeniero de SOFTWARE)",
+    "url": "https://www.youtube.com/watch?v=Sc-rjCODBDY",
+    "canal": "BettaTech"
+  },
+  "familia": "arquitectura",
+  "conceptos": [
+    {
+      "id": "entrevista-de-diseno-de-sistemas",
+      "titulo": "La entrevista de diseño de sistemas",
+      "resumen": "Formato de entrevista donde, en lugar de resolver un algoritmo, se esboza de principio a fin la arquitectura de un sistema y se discuten sus cuellos de botella.",
+      "desarrollo": "Frente a las pruebas de programación, que se evalúan casi como correcto o incorrecto, la entrevista de diseño de sistemas es una conversación abierta delante de una pizarra. Se dibujan cajas: una API, una base de datos, una cola. Y se razona en voz alta sobre qué pasa cuando llegan muchas peticiones por segundo, dónde se satura el sistema, cuánta memoria o disco hace falta y cómo escalar.\n\nEl enunciado del vídeo es concreto: construir algo que cuente cuántas veces se han consultado vuelos entre cada pareja de aeropuertos, para que el negocio detecte intereses de usuarios y proponga rutas nuevas. No se pide código, sino pensar de extremo a extremo el flujo completo.\n\nUna buena respuesta sigue un orden: aclarar requisitos, esbozar una primera arquitectura, detectar problemas como la concurrencia y, al final, hacer una estimación de tamaño. Lo que se evalúa es el razonamiento y las decisiones justificadas más que una solución única.",
+      "puntos_clave": [
+        "Se evalúa el razonamiento, no una respuesta única.",
+        "Se trabaja con cajas en una pizarra, sin escribir código.",
+        "Se discuten escalado, cuellos de botella y almacenamiento.",
+        "Se diseña de extremo a extremo, desde el usuario hasta los datos.",
+        "Orden típico: requisitos, diseño, problemas, estimación."
+      ],
+      "cita_video": {
+        "inicio": "01:52",
+        "url": "https://www.youtube.com/watch?v=Sc-rjCODBDY&t=112s",
+        "que_cuenta": "Plantea el problema real de la entrevista: contar consultas de vuelos entre pares de aeropuertos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una pizarra con cajas arrastrables (usuario, API, base de datos) conectadas por flechas de lectura y escritura.",
+        "interaccion": "El usuario coloca componentes y el diagrama señala qué requisitos cubre y cuáles quedan abiertos."
+      },
+      "relacionados": ["contador-con-tabla-hash", "concurrencia-y-operaciones-atomicas", "estimacion-de-almacenamiento"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "contador-con-tabla-hash",
+      "titulo": "Diseño inicial: API y contador por clave",
+      "resumen": "Una API recibe cada búsqueda y actualiza en una base de datos un contador asociado a la pareja de aeropuertos, como una tabla hash de clave y valor.",
+      "desarrollo": "El primer diseño es sencillo. Los usuarios que buscan vuelos envían a una API la pareja de aeropuertos, por ejemplo en JSON. La API escribe en un almacén de datos: si la clave BCN-MAD no existe, se crea con valor 1; si ya existe, se incrementa. Cada pareja es una clave y el número de consultas es su valor, igual que en una tabla hash.\n\nOtro tipo de usuario, el analista, consulta ese número. Para ello la misma API ofrece lectura, de modo que es bidireccional: escribe al recibir búsquedas y lee al responder a las consultas de estadísticas. Todo el conjunto se puede entender como un pequeño microservicio de informes.\n\nLa elección de estructura clave-valor encaja porque el acceso siempre es por la pareja exacta. Pero este diseño inocente esconde un problema que solo aparece con tráfico real: varias peticiones que actualizan el mismo contador a la vez.",
+      "puntos_clave": [
+        "La API recibe cada búsqueda con la pareja de aeropuertos.",
+        "La clave es la pareja y el valor es el contador.",
+        "La misma API sirve las consultas de lectura.",
+        "Funciona como un pequeño microservicio de reporting.",
+        "Con peticiones simultáneas aparece un fallo de concurrencia."
+      ],
+      "cita_video": {
+        "inicio": "02:58",
+        "url": "https://www.youtube.com/watch?v=Sc-rjCODBDY&t=178s",
+        "que_cuenta": "Dibuja la primera arquitectura con la API y la base de datos y la relaciona con una tabla hash."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un flujo usuario → API → tabla de claves y contadores, con animación de incrementos.",
+        "interaccion": "El usuario lanza búsquedas entre distintos pares y ve cómo se actualizan los contadores."
+      },
+      "relacionados": ["entrevista-de-diseno-de-sistemas", "concurrencia-y-operaciones-atomicas", "tabla-hash"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "concurrencia-y-operaciones-atomicas",
+      "titulo": "Condición de carrera y operaciones atómicas",
+      "resumen": "Incrementar leyendo y escribiendo en dos pasos pierde datos cuando hay peticiones simultáneas; se resuelve haciendo atómico el par lectura-escritura.",
+      "desarrollo": "Para sumar uno a un contador hay que leer el valor actual y luego escribir ese valor más uno. Si dos procesos hacen el primer paso a la vez, ambos leen, por ejemplo, 9, y ambos escriben 10. Se ha producido dos incrementos pero el contador solo avanza uno: es una condición de carrera, y se pierden datos justo cuando el volumen de tráfico es mayor.\n\nLa solución es que cada lectura-escritura sea atómica, es decir, que se ejecute como una unidad indivisible. Mientras un proceso la realiza, ningún otro puede leer ni escribir ese dato, y las operaciones se ordenan una tras otra.\n\nCómo se logra depende de la base de datos. En SQL se recurre a transacciones u operaciones de incremento atómico. En MongoDB, las actualizaciones sobre un único documento ya son atómicas, de manera que un incremento sobre el documento de la pareja BCN-MAD siempre da el valor correcto, porque el motor gestiona la cola de operaciones y mantiene los datos consistentes.",
+      "puntos_clave": [
+        "Incrementar implica leer y luego escribir.",
+        "Dos procesos que leen a la vez producen una actualización perdida.",
+        "La solución: operaciones atómicas e indivisibles.",
+        "En SQL, mediante transacciones o incrementos atómicos.",
+        "En MongoDB, las actualizaciones de un documento son atómicas."
+      ],
+      "cita_video": {
+        "inicio": "05:47",
+        "url": "https://www.youtube.com/watch?v=Sc-rjCODBDY&t=347s",
+        "que_cuenta": "Explica con una línea de tiempo cómo se pierden incrementos y cómo la atomicidad lo evita."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos líneas de tiempo de procesos que leen el mismo valor y escriben el mismo resultado, frente a otra versión secuencial.",
+        "interaccion": "El usuario desliza el momento de lectura de cada proceso y comprueba cuándo se pierde un incremento."
+      },
+      "relacionados": ["contador-con-tabla-hash", "estimacion-de-almacenamiento"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "estimacion-de-almacenamiento",
+      "titulo": "Estimación del tamaño de los datos",
+      "resumen": "Calcular en el peor caso cuánto ocupará el conjunto de datos multiplicando el número de entradas posibles por el tamaño de cada una.",
+      "desarrollo": "Una pregunta habitual es cuánto espacio necesitará la base de datos. Se razona con órdenes de magnitud. Si hay unos 40.000 aeropuertos y cada pareja ordenada es una entrada posible, el máximo es 40.000², unos 1.600 millones de entradas.\n\nLuego se estima el tamaño de cada una. El valor es un entero de 32 bits, 4 bytes. La clave son dos códigos de tres letras, 6 bytes si cada carácter ocupa uno. En total unos 10 bytes por entrada, sin contar la sobrecarga del motor.\n\nMultiplicando, 1.600 millones por 10 bytes son 16.000 millones de bytes, es decir, 16.000 MB, unos 16 GB. Es una cota superior que supone que todas las parejas existen; en realidad muchas nunca se consultan. El ejercicio demuestra si sabes manejar cifras y detectar si el diseño cabe en una máquina o exige repartir datos.",
+      "puntos_clave": [
+        "Se estima el peor caso: todas las combinaciones posibles.",
+        "Parejas posibles = número de aeropuertos al cuadrado.",
+        "Tamaño de entrada = clave + valor.",
+        "Resultado = entradas × bytes por entrada.",
+        "Es una cota superior; en la práctica será menor."
+      ],
+      "cita_video": {
+        "inicio": "09:41",
+        "url": "https://www.youtube.com/watch?v=Sc-rjCODBDY&t=581s",
+        "que_cuenta": "Calcula el tamaño máximo de la tabla a partir del número de aeropuertos y el tamaño de clave y valor."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fórmula visual con cajas que se multiplican: aeropuertos², bytes de clave, bytes de valor y total.",
+        "interaccion": "El usuario cambia el número de aeropuertos o el tipo de dato y el total se recalcula."
+      },
+      "relacionados": ["entrevista-de-diseno-de-sistemas", "contador-con-tabla-hash"],
+      "avisos_rigor": [
+        "En el vídeo se pasa de 16.000 MB a 16 TB; la conversión correcta son unos 16 GB.",
+        "Se trata cada pareja ordenada como entrada distinta y se ignora la sobrecarga de índices y del motor de base de datos."
+      ]
+    }
+  ]
+}

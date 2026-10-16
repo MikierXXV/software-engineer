@@ -1,0 +1,146 @@
+{
+  "id": "del-url-a-la-pagina",
+  "familia_id": "frontend",
+  "orden": 1,
+  "simbolo": "URL",
+  "titulo": "From URL to page",
+  "sinonimos": [
+    "DNS",
+    "name resolution",
+    "resolución de nombres",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "rendering engine",
+    "motor de renderizado",
+    "critical rendering path",
+    "ruta crítica de renderizado",
+    "browser",
+    "navegador"
+  ],
+  "resumen": "From the moment an address is typed until the page appears, the browser works out which server answers, downloads the document and its resources and turns them into an image. Three languages share the work: HTML for structure, CSS for appearance and JavaScript for behavior.",
+  "video": {
+    "id": "Rla0IMxIlNc",
+    "titulo": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+    "inicio": "00:31",
+    "segundos": 31,
+    "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=31s",
+    "que_cuenta": "Walks through what happens when typing a URL and presents HTML, CSS and JavaScript as the three pieces of the frontend."
+  },
+  "relacionados": [
+    "dom-y-dom-virtual",
+    "event-loop",
+    "renderizado-csr-ssr-ssg",
+    "cdn",
+    "api-rest-y-metodos-http"
+  ],
+  "idea": "When you type an address, the browser resolves the name with DNS, downloads the HTML and its resources and draws the page; knowing the sequence shows where it fails.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Blueprint, finish and machinery",
+        "texto": "**HTML** is the building's blueprint: a header, a menu, a central area. **CSS** is the finish: colors, sizes and positions. **JavaScript** is what moves: it detects that someone presses a button and decides what happens.",
+        "icono": "fabrica"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "First, the name",
+      "texto": "The browser doesn't yet know which machine to ask. It queries the domain name system (**DNS**), which works like an address book: it translates a readable name into the server's **IP address**."
+    },
+    {
+      "titulo": "It asks for the HTML and what it cites",
+      "texto": "With that address it requests the HTML document, reads it top to bottom and, as it finds stylesheets, scripts and images, requests those too."
+    },
+    {
+      "titulo": "It is computed and drawn",
+      "texto": "When it has what it needs, the rendering engine works out where everything goes and draws it on screen."
+    },
+    {
+      "titulo": "The page stays alive",
+      "texto": "The work doesn't end at painting: it must react to clicks, key presses and animations. Three languages share the roles for that."
+    },
+    {
+      "titulo": "Each phase can fail",
+      "texto": "A page that doesn't load can fail when resolving the name, downloading a resource, interpreting the styles or running the code."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Three languages, three roles",
+    "columnas": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "filas": [
+      {
+        "criterio": "It is like",
+        "valores": [
+          "The building's blueprint",
+          "The finish",
+          "What moves"
+        ]
+      },
+      {
+        "criterio": "It says",
+        "valores": [
+          "That there is a header, a menu and a central area",
+          "Colors, sizes, spacing and positions",
+          "What happens when someone presses a button or a timer expires"
+        ]
+      },
+      {
+        "criterio": "Example",
+        "valores": [
+          "The page's structure",
+          "A dark mode: the same HTML with different color rules",
+          "Opening a form or launching something when a timer expires"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Knowing tools, not the sequence",
+    "texto": "Someone who only knows tools and not the journey **doesn't know which phase to look at** when something fails: name, download, styles or code. Try it in the machine: “What fails” → “DNS”."
+  },
+  "cuando": {
+    "si": [
+      "A page doesn't load and you want to know **which phase** to look at.",
+      "You want the same HTML dressed in another look: separate style and structure."
+    ],
+    "no": [
+      "It's a simplified view: between the IP and the painting there are more steps, such as the connection, encryption and caches.",
+      "The real order isn't strictly linear: the browser requests resources while still parsing the document."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Why separate style and structure",
+      "texto": "Keeping HTML and CSS apart lets you dress the same blueprint in very different looks without touching its content."
+    },
+    {
+      "titulo": "What comes next",
+      "texto": "The next pieces in the family —the DOM, the event loop and rendering strategies— detail what appears here as a single line."
+    }
+  ],
+  "puntos_clave": [
+    "DNS turns the site's name into the IP of the server being asked",
+    "The browser downloads the HTML, requests the resources it cites and renders them",
+    "HTML describes structure; CSS, appearance; JavaScript, behavior",
+    "Separating style and structure allows reusing the same HTML with another look",
+    "Knowing at which phase of the journey something fails is what separates understanding from just using tools"
+  ],
+  "matices": [
+    "DNS is rarely queried from scratch: the system and the browser keep answers for a while, which is why a DNS change takes time to show.",
+    "“It is computed and drawn” groups several phases —building the DOM and the styles, computing the layout and painting— that the video doesn't separate."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A timeline with the phases DNS, HTML download, resource loading, rendering and interaction, each with its duration on a bar.",
+    "interaccion": "The user makes a phase fail (unresolved name, missing stylesheet, script with an error) and sees which part of the page breaks and at what point on the timeline everything stops."
+  }
+}

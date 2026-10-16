@@ -1,0 +1,178 @@
+{
+  "id": "programacion-funcional",
+  "familia_id": "fundamentos-cs",
+  "orden": 14,
+  "simbolo": "λ",
+  "titulo": "Programación funcional y su origen en el cálculo lambda",
+  "sinonimos": [
+    "programación funcional",
+    "functional programming",
+    "función pura",
+    "pure function",
+    "inmutabilidad",
+    "cálculo lambda",
+    "lambda calculus",
+    "map filter reduce",
+    "Church",
+    "Turing",
+    "Haskell",
+    "Lisp",
+    "tesis de Church-Turing",
+    "pattern matching"
+  ],
+  "resumen": "La programación funcional compone funciones puras sobre datos inmutables: misma entrada, misma salida y sin efectos externos, lo que facilita probar y razonar. Hereda del cálculo lambda de Church, equivalente en poder a la máquina de Turing de la que desciende el estilo imperativo.",
+  "idea": "La programación funcional compone funciones puras sobre datos inmutables: misma entrada, misma salida y sin efectos colaterales.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Una cadena de montaje",
+        "texto": "Cada puesto recibe una pieza y entrega otra nueva; no cambia las piezas de los demás ni la fábrica. Con las mismas piezas de entrada, sale siempre lo mismo: el resultado es **reproducible**.",
+        "icono": "fabrica"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Funciones puras",
+      "texto": "Dos condiciones: no tiene efectos colaterales y su salida depende solo de sus entradas. Sumar dos números es puro; generar un número aleatorio no, porque la misma llamada da valores distintos."
+    },
+    {
+      "titulo": "Valores inmutables",
+      "texto": "Lo habitual es que, una vez definido, un valor no cambie: para obtener otro distinto se crea uno nuevo a partir del anterior."
+    },
+    {
+      "titulo": "Una cadena de transformaciones",
+      "texto": "El programa se entiende como una cadena de transformaciones: cualquier cálculo es reproducible y las pruebas se reducen a dar entradas y comparar salidas, sin preparar un estado oculto."
+    },
+    {
+      "titulo": "Sin bucles: recursión",
+      "texto": "Sin variables mutables, un bucle se hace con recursión: una función que se invoca a sí misma. Un combinador de punto fijo, atribuido a Haskell Curry, generaliza el patrón."
+    },
+    {
+      "titulo": "El cálculo lambda",
+      "texto": "Church lo resolvió con un sistema mínimo: variables, abstracciones (definir una función) y aplicaciones (usarla con un argumento) bastan para expresar cualquier cómputo que sepamos describir."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Pura frente a impura, y una cadena de transformaciones",
+    "intro": "La influencia se ve en lenguajes cotidianos con `map`, `filter` y `reduce`. La primera variante muestra la diferencia entre una función pura y una que no lo es.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Pura frente a impura",
+        "codigo": "let total = 0\n\nfunction sumarImpura(n: number): number {      // depende de fuera y lo modifica\n  total += n\n  return total\n}\nfunction sumarPura(a: number, b: number): number {   // misma entrada, misma salida\n  return a + b\n}\n\nconsole.log(sumarImpura(2), sumarImpura(2))    // 2 y 4: la misma llamada, valores distintos\nconsole.log(sumarPura(2, 2), sumarPura(2, 2))  // 4 y 4",
+        "nota": "La impura da **dos valores distintos** con la misma llamada: no es repetible. La pura, siempre el mismo."
+      },
+      {
+        "etiqueta": "Transformar y recursión",
+        "codigo": "const precios = [10, 25, 40]\n\n// Una cadena de transformaciones: cada paso devuelve un valor nuevo\nconst total = precios\n  .filter(p => p > 15)\n  .map(p => p * 2)\n  .reduce((suma, p) => suma + p, 0)\n\nconsole.log(precios, total)                    // precios sigue igual; total vale 130\n\n// Sin bucle mutable: la recursión repite el trabajo\nfunction sumar(lista: number[]): number {\n  return lista.length === 0 ? 0 : lista[0] + sumar(lista.slice(1))\n}\nconsole.log(sumar(precios))                    // 75",
+        "nota": "Los datos originales **no cambian**; cada paso devuelve un valor nuevo, y la recursión sustituye al bucle."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue las ideas de la fuente (funciones puras, map/filter/reduce, recursión), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Una «pura» con estado oculto",
+    "texto": "Si la salida depende de algo más que de sus entradas —un número aleatorio, un contador—, la función **ya no es pura**, el resultado no es reproducible y las pruebas tienen que preparar ese estado. Pruébalo en la máquina: alterna «Datos» entre mutables e inmutables."
+  },
+  "cuando": {
+    "si": [
+      "Quieres cálculos **reproducibles** y pruebas que solo comparen entradas y salidas.",
+      "Transformas datos en cadena con **map, filter y reduce**.",
+      "Quieres tipos que **obliguen a cubrir todas las variantes**, como en Haskell u OCaml."
+    ],
+    "no": [
+      "La inmutabilidad **cuesta copias**: crear valores nuevos sin parar gasta memoria y tiempo; las estructuras persistentes lo reducen.",
+      "El cálculo lambda es un modelo teórico: dice **qué se puede calcular**, no que programar así sea cómodo o eficiente."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Haskell y OCaml: estados imposibles",
+      "texto": "Lenguajes como Haskell u OCaml añaden tipos algebraicos y emparejamiento de patrones que obligan a cubrir todas las variantes y permiten diseñar de modo que los estados imposibles ni se puedan escribir."
+    },
+    {
+      "titulo": "El origen: el problema de decisión",
+      "texto": "Hilbert y Ackermann lo plantearon en 1928: ¿puede una máquina decidir si una proposición lógica es un teorema? Church lo respondió con el cálculo lambda, publicado hacia 1932-33 y aplicado a la indecidibilidad en 1936. De ahí salen Lisp, a finales de los cincuenta, y luego ML, Miranda y Haskell."
+    },
+    {
+      "titulo": "Church y Turing, dos modelos equivalentes",
+      "texto": "En 1936 Alan Turing atacó el mismo problema con su máquina: una cinta y estados, apoyándose en el problema de la parada. Los dos modelos resultaron equivalentes, de ahí «completo en Turing». La máquina tiene estado mutable, como lo imperativo; el cálculo lambda no, como lo funcional. Church dirigió después la tesis de Turing en Princeton."
+    }
+  ],
+  "puntos_clave": [
+    "Función pura: sin efectos colaterales y misma entrada, misma salida; con valores inmutables, las pruebas son más simples",
+    "Un programa es una composición de funciones; map, filter y reduce vienen de aquí",
+    "Sin estado no hay bucles tradicionales: se usa recursión, generalizada por un combinador de punto fijo",
+    "Cálculo lambda de Church: variables, abstracciones y aplicaciones bastan para cualquier cómputo",
+    "Church y Turing dieron modelos equivalentes: de uno desciende lo funcional y del otro lo imperativo"
+  ],
+  "matices": [
+    "Parte de las ideas sobre OCaml son opinión de un invitado del vídeo, no un resultado medido.",
+    "Los lenguajes actuales incluyen tipos, clases y efectos que no existen en el cálculo lambda clásico.",
+    "Que el cálculo lambda y la máquina de Turing calculan exactamente lo mismo está demostrado (Turing, 1937). Lo que es una tesis, y no se puede demostrar, es que esos modelos recogen todo lo que es calculable: la tesis de Church-Turing.",
+    "Un vídeo liga este resultado con el origen de P versus NP; la relación es lejana, porque P vs NP trata de eficiencia y no de decidibilidad."
+  ],
+  "video": {
+    "id": "bQITKm7-63w",
+    "titulo": "¿Qué son los PARADIGMAS de PROGRAMACIÓN?  (Ingeniería Informática)",
+    "inicio": "05:38",
+    "segundos": 338,
+    "url": "https://www.youtube.com/watch?v=bQITKm7-63w&t=338s",
+    "que_cuenta": "Explica la premisa de las funciones puras, su facilidad para probar y su presencia en lenguajes modernos.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "<Untitled Chapter 1>"
+      },
+      {
+        "inicio": 142,
+        "titulo": "Imperativo"
+      },
+      {
+        "inicio": 175,
+        "titulo": "Procedural"
+      },
+      {
+        "inicio": 215,
+        "titulo": "Programacion Orientada a Objetos"
+      },
+      {
+        "inicio": 294,
+        "titulo": "Declarativos"
+      },
+      {
+        "inicio": 338,
+        "titulo": "5. Funcional"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "t1fif2x-Dmk",
+      "titulo": "Todas las Ventajas Ocultas de Cada Lenguaje de Programación, Explicadas"
+    },
+    {
+      "id": "o-RE0qBGRRA",
+      "titulo": "¿Fue la PROGRAMACIÓN FUNCIONAL la primera en aparecer?"
+    },
+    {
+      "id": "GehWsIr6oFo",
+      "titulo": "Todos los Paradigmas de Programación, explicados en 14 minutos"
+    }
+  ],
+  "relacionados": [
+    "paradigmas-de-programacion",
+    "recursividad",
+    "strategy",
+    "tipado-estatico-y-dinamico"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una tubería de datos: en modo mutable cada etapa sobrescribe la misma caja y en el inmutable produce una nueva y conserva las anteriores; funciones encadenadas con las dependientes de estado externo marcadas en rojo. Dos paneles paralelos resuelven la misma suma: un evaluador de reducciones lambda y una máquina con cinta y cabezal.",
+    "interaccion": "El usuario alterna mutable e inmutable y activa un efecto externo para ver qué función deja de ser pura; avanza paso a paso la reducción lambda y la cinta de Turing para comprobar que llegan al mismo resultado."
+  }
+}

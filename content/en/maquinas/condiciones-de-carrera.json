@@ -1,0 +1,168 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Two processes, A and B, and a shared counter that is 5. If they read and write separately, both read 5 and both write 6, and the counter ends at 6 instead of 7. With an atomic operation, A goes from 5 to 6 and B from 6 to 7 without being able to interleave.",
+    "resolucion": "When the result depends on the order in which simultaneous operations cross, data gets lost. The way out is making reading and writing a single indivisible operation.",
+    "controles": [
+      {
+        "id": "incremento",
+        "etiqueta": "The increment is",
+        "opciones": [
+          {
+            "id": "suelto",
+            "etiqueta": "Separate read and write"
+          },
+          {
+            "id": "atomico",
+            "etiqueta": "Atomic",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "The counter is 5. Two processes each want to add 1 at the same time, and should leave it at 7.",
+                  "activos": [
+                    "contador"
+                  ]
+                },
+                {
+                  "texto": "Now the increment is one atomic operation: reading, adding and writing cannot be pulled apart.",
+                  "activos": [
+                    "contador"
+                  ],
+                  "sub": {
+                    "contador": "value: 5 · atomic"
+                  }
+                },
+                {
+                  "texto": "A goes first: the counter moves from 5 to 6 with nobody able to slip in. B waits its turn.",
+                  "mensajes": [
+                    {
+                      "de": "a",
+                      "a": "contador",
+                      "etiqueta": "+1"
+                    }
+                  ],
+                  "sub": {
+                    "contador": "valor: 6"
+                  },
+                  "estados": {
+                    "b": "atenuado"
+                  }
+                },
+                {
+                  "texto": "B goes in next and starts from 6, the real value.",
+                  "mensajes": [
+                    {
+                      "de": "b",
+                      "a": "contador",
+                      "etiqueta": "+1"
+                    }
+                  ],
+                  "sub": {
+                    "contador": "valor: 7"
+                  },
+                  "estados": {
+                    "a": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Result: 7, the right one, whatever happens with the ordering. The fix is to make the read-write pair atomic.",
+                  "estados": {
+                    "contador": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "a",
+        "x": 14,
+        "y": 18,
+        "etiqueta": "Process A"
+      },
+      {
+        "id": "b",
+        "x": 14,
+        "y": 82,
+        "etiqueta": "Process B"
+      },
+      {
+        "id": "contador",
+        "x": 78,
+        "y": 50,
+        "etiqueta": "Counter",
+        "tipo": "cilindro",
+        "sub": "valor: 5",
+        "rol": "acento"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "a",
+        "a": "contador",
+        "tipo": "doble"
+      },
+      {
+        "de": "b",
+        "a": "contador",
+        "tipo": "doble"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The counter is 5. Two processes each want to add 1 at the same time, and should leave it at 7.",
+        "activos": [
+          "contador"
+        ]
+      },
+      {
+        "texto": "Both read the value before either writes: both see 5.",
+        "mensajes": [
+          {
+            "de": "contador",
+            "a": "a",
+            "etiqueta": "reads 5"
+          },
+          {
+            "de": "contador",
+            "a": "b",
+            "etiqueta": "reads 5"
+          }
+        ]
+      },
+      {
+        "texto": "A computes 5 + 1 and writes 6.",
+        "mensajes": [
+          {
+            "de": "a",
+            "a": "contador",
+            "etiqueta": "writes 6"
+          }
+        ],
+        "sub": {
+          "contador": "valor: 6"
+        }
+      },
+      {
+        "texto": "B also computes from its stale 5 and writes 6, overwriting A’s work.",
+        "mensajes": [
+          {
+            "de": "b",
+            "a": "contador",
+            "etiqueta": "writes 6"
+          }
+        ]
+      },
+      {
+        "texto": "Result: 6 instead of 7. An increment was lost, with no error at all. It only happens under concurrent traffic, which is why it is hard to reproduce.",
+        "estados": {
+          "contador": "error"
+        }
+      }
+    ]
+  }
+}

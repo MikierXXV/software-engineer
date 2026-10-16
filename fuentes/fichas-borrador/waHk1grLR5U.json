@@ -1,0 +1,136 @@
+{
+  "video": {
+    "id": "waHk1grLR5U",
+    "titulo": "¿Cómo funciona la infraestructura de Twitter? Detrás de la red social de Elon Musk",
+    "url": "https://www.youtube.com/watch?v=waHk1grLR5U",
+    "canal": "BettaTech"
+  },
+  "familia": "arquitectura",
+  "conceptos": [
+    {
+      "id": "motor-de-busqueda-elasticsearch",
+      "titulo": "Motores de búsqueda: Elasticsearch y el índice invertido de Lucene",
+      "resumen": "Un motor de búsqueda indexa el texto al recibirlo para poder localizar rápido en qué documentos aparece una frase; Elasticsearch es una base documental especializada que se apoya en Lucene.",
+      "desarrollo": "Buscar una frase recorriendo todos los textos uno a uno sería lentísimo. Lucene, un proyecto de Apache, resuelve esto indexando el contenido de antemano: libros, artículos o publicaciones se procesan y se organizan para que, al escribir una frase, se encuentren enseguida los documentos que la contienen.\n\nElasticsearch es un servicio construido sobre Lucene que se despliega en servidores propios. Se le va enviando el contenido, por ejemplo cada mensaje nuevo de una red social, y él lo indexa a medida que lo recibe. Es un tipo de base de datos documental especializada en búsquedas, distinta de las relacionales.\n\nEste es el motor que, según el blog de ingeniería que se cita, usa el equipo de búsqueda de Twitter para encontrar tuits y usuarios. Su rendimiento al leer es muy bueno, pero escribir en él en gran volumen es el punto delicado, lo que lleva a las siguientes decisiones de arquitectura.",
+      "puntos_clave": [
+        "Indexar de antemano hace rápida la búsqueda de texto",
+        "Lucene es la biblioteca de indexado de Apache",
+        "Elasticsearch es una base documental construida sobre Lucene",
+        "Se le envía el contenido y lo indexa al recibirlo",
+        "Leer es barato; ingerir mucho volumen es lo difícil"
+      ],
+      "cita_video": {
+        "inicio": "02:37",
+        "url": "https://www.youtube.com/watch?v=waHk1grLR5U&t=157s",
+        "que_cuenta": "Presenta Elasticsearch y Lucene como motor de búsqueda de Twitter y cómo se alimenta con el contenido nuevo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un montón de documentos que pasan por un indexador y producen una tabla de palabras con la lista de documentos donde aparecen.",
+        "interaccion": "La persona escribe una palabra y ve qué documentos se encuentran con índice y cuántos habría que revisar sin él."
+      },
+      "relacionados": ["proxy-para-reducir-conexiones", "ingesta-por-lotes", "separacion-de-lecturas-y-escrituras"],
+      "avisos_rigor": ["Se basa en un artículo del blog de ingeniería de la empresa en 2022; la infraestructura actual puede ser muy distinta."]
+    },
+    {
+      "id": "proxy-para-reducir-conexiones",
+      "titulo": "Un proxy para concentrar conexiones",
+      "resumen": "Si cada usuario se conecta directamente al clúster de búsqueda, este se ahoga con las conexiones; un proxy intermedio multiplexa miles de clientes sobre pocas conexiones al clúster.",
+      "desarrollo": "Cuando cada usuario abre su propia conexión con el motor de búsqueda, el número de conexiones crece con el número de usuarios. Con muchísimos, el clúster dedica sus recursos a mantenerlas y se vuelve inestable. Además, cada tuit nuevo suma tráfico de escritura, de modo que el clúster recibe presión por ambos lados y puede caerse con facilidad.\n\nLa solución habitual es añadir una pieza entre medias: un proxy. Los usuarios hablan con él y es él quien mantiene la conexión con Elasticsearch. Miles de clientes llegan al proxy, pero este solo abre unas pocas conexiones hacia atrás, de modo que se hace una reducción de muchos a uno.\n\nAl crecer el número de usuarios hay que escalar el proxy, pero se necesitan muchas menos réplicas de proxy que clientes, y el clúster de búsqueda queda más ligero. Es una idea general: muchos problemas de escala se resuelven añadiendo un servicio intermedio, siempre que se sepa qué responsabilidad le toca.",
+      "puntos_clave": [
+        "Las conexiones directas crecen con los usuarios",
+        "Demasiadas conexiones desestabilizan el clúster",
+        "El proxy concentra miles de clientes en pocas conexiones",
+        "El proxy se escala por separado",
+        "Añadir un intermediario es una táctica común de escalado"
+      ],
+      "cita_video": {
+        "inicio": "06:02",
+        "url": "https://www.youtube.com/watch?v=waHk1grLR5U&t=362s",
+        "que_cuenta": "Dibuja la solución del proxy que reduce las conexiones del clúster de búsqueda frente a conectar cada usuario directamente."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos diagramas comparados: muchos usuarios con una flecha cada uno hacia el clúster y, abajo, los mismos usuarios hacia un proxy con una sola flecha al clúster.",
+        "interaccion": "La persona sube el número de usuarios y ve cómo crece el número de conexiones al clúster en cada diseño."
+      },
+      "relacionados": ["motor-de-busqueda-elasticsearch", "ingesta-por-lotes", "separacion-de-lecturas-y-escrituras"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "ingesta-por-lotes",
+      "titulo": "Servicio de ingesta con cola y lotes",
+      "resumen": "En lugar de enviar cada tuit al motor de búsqueda en cuanto se crea, un servicio de ingesta los acumula y los envía en grupos, con lógica para frenar cuando el destino no da abasto.",
+      "desarrollo": "Si la propia API de creación de tuits escribe directamente en Elasticsearch, cada alta añade carga inmediata y la lógica de gestión queda mezclada. La solución es un servicio de ingesta que sea el único autorizado a escribir en el motor. Allí vive la cola, la capacidad de ralentizar y retener en memoria las peticiones hasta que el motor indique que puede seguir, y el agrupamiento.\n\nEl trabajo en tiempo real es peligroso porque un servicio puede ahogarse. Agrupar significa mandar los datos en paquetes, por ejemplo de cincuenta tuits por petición, en vez de uno a uno. Así, un motor que recibiría cientos de peticiones pequeñas por segundo recibe unas pocas más grandes, lo cual el vídeo cuenta que le sienta mejor a Elasticsearch.\n\nCada servicio tiene su perfil: algunos prefieren muchos envíos con pocos datos y otros pocos envíos con mucho volumen. Conocer ese perfil guía el diseño. Esta técnica es muy recurrente en sistemas que manejan flujos continuos de datos.",
+      "puntos_clave": [
+        "Un único servicio escribe en el motor de búsqueda",
+        "Incluye cola y capacidad de frenar según la respuesta del destino",
+        "Agrupar en lotes reduce el número de peticiones",
+        "El tiempo real puro puede ahogar un servicio",
+        "Cada servicio rinde mejor con un patrón de envío distinto"
+      ],
+      "cita_video": {
+        "inicio": "08:04",
+        "url": "https://www.youtube.com/watch?v=waHk1grLR5U&t=484s",
+        "que_cuenta": "Introduce el servicio de ingesta con encolado, regulación del ritmo y envío por lotes frente al envío tuit a tuit."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un flujo de mensajes que llegan por la izquierda, se agrupan en cubos y salen hacia el motor en paquetes.",
+        "interaccion": "La persona cambia el tamaño del lote y ve cuántas peticiones por segundo recibe el motor y cuánto se retrasa cada mensaje."
+      },
+      "relacionados": ["kafka-y-workers", "proxy-para-reducir-conexiones", "separacion-de-lecturas-y-escrituras"],
+      "avisos_rigor": ["Los números de peticiones por segundo son ilustrativos; el vídeo dice no saber cómo son exactamente los eventos internos de la empresa."]
+    },
+    {
+      "id": "kafka-y-workers",
+      "titulo": "Kafka y workers: eventos en cola consumidos por trabajadores escalables",
+      "resumen": "Cada tuit creado se publica como evento en un topic de Kafka; un conjunto de workers consume la cola, procesa por grupos y escribe en el motor de búsqueda, y se pueden añadir más según el atraso.",
+      "desarrollo": "Kafka es una plataforma de código abierto para flujos de eventos en tiempo real, muy usada en analítica, comportamiento de usuarios y datos masivos. Se organiza en topics, a modo de colas. Al crearse un tuit se emite un evento, por ejemplo uno de tipo tuit creado con el usuario y el contenido, normalmente en JSON, y Kafka lo va guardando en la cola.\n\nAlguien debe vaciar esa cola. Ahí intervienen los workers, un ejército de servicios réplica que leen de Kafka, toman un grupo de eventos, los convierten al formato que necesita el motor y los envían. Si en un momento hay siete tuits esperando, cogen los siete a la vez.\n\nLa arquitectura es escalable en ambos extremos: Kafka está pensado para grandes volúmenes y los workers se multiplican en función del atraso en la cola, siempre respetando la capacidad de ingesta del motor. Si se quiere que cada tuit tarde como mucho unos minutos en ser buscable, se ajusta el número de workers.",
+      "puntos_clave": [
+        "Los eventos se publican en topics de Kafka",
+        "Un evento describe qué ocurrió, con sus datos",
+        "Los workers consumen la cola y procesan por grupos",
+        "Se añaden workers según el tamaño del atraso",
+        "El límite final es lo que el motor de búsqueda puede ingerir"
+      ],
+      "cita_video": {
+        "inicio": "10:10",
+        "url": "https://www.youtube.com/watch?v=waHk1grLR5U&t=610s",
+        "que_cuenta": "Explica Kafka como cola de eventos, el formato de un evento de tuit y los workers que consumen y escriben en el motor."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una cola que se llena de eventos y varios trabajadores que los cogen en grupos hacia el motor de búsqueda.",
+        "interaccion": "La persona sube la tasa de tuits y añade workers; ve cómo cambia el atraso de la cola."
+      },
+      "relacionados": ["ingesta-por-lotes", "motor-de-busqueda-elasticsearch", "separacion-de-lecturas-y-escrituras"],
+      "avisos_rigor": ["El autor presenta el evento de ejemplo como una suposición, sin conocer el formato real que usa la empresa."]
+    },
+    {
+      "id": "separacion-de-lecturas-y-escrituras",
+      "titulo": "Separar lecturas y escrituras para escalar cada una",
+      "resumen": "Al dividir el camino de lectura (consultas de búsqueda) del camino de escritura (ingesta), cada uno se dimensiona y se protege por separado, y las búsquedas no dependen de la velocidad de ingesta.",
+      "desarrollo": "En la arquitectura resultante, las búsquedas de los usuarios pasan por el proxy y consultan el motor, mientras que la creación de contenido pasa por el servicio de ingesta, Kafka y los workers. Son dos caminos distintos. Pedir todos los tuits que coincidan con una condición es una lectura; meter los nuevos en el índice es una escritura.\n\nEse patrón, separar la responsabilidad de leer de la de escribir, es habitual cuando hay muchos datos. Permite atender gran cantidad de búsquedas sin que importe si la ingesta va más lenta en un momento dado, y controlar ambas cosas a la vez. Normalmente leer es más barato y no exige tanta infraestructura; escribir pide colas y trabajadores.\n\nEl vídeo cierra con una advertencia práctica: no hace falta empezar con todo esto. Con cien usuarios, una consulta a la base de datos suele bastar. Solo cuando el sistema de búsqueda empiece a fallar compensa el tiempo y el dinero de una solución así; la evolución llega con el crecimiento.",
+      "puntos_clave": [
+        "Dos caminos: uno para consultar y otro para ingerir",
+        "Cada camino se escala por separado",
+        "Las búsquedas no dependen del ritmo de la ingesta",
+        "Escribir suele costar más que leer",
+        "Escalar de forma prematura es innecesario"
+      ],
+      "cita_video": {
+        "inicio": "13:16",
+        "url": "https://www.youtube.com/watch?v=waHk1grLR5U&t=796s",
+        "que_cuenta": "Resume la arquitectura final como separación de lecturas y escrituras y avisa de que no hay que escalar antes de que haga falta."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama con dos caminos que confluyen en el motor: arriba el de lectura con el proxy y abajo el de escritura con ingesta, cola y workers.",
+        "interaccion": "La persona satura el camino de escritura y comprueba que las lecturas siguen funcionando, y al revés."
+      },
+      "relacionados": ["proxy-para-reducir-conexiones", "ingesta-por-lotes", "kafka-y-workers", "motor-de-busqueda-elasticsearch"],
+      "avisos_rigor": ["El vídeo describe el patrón como habitual sin dar ese nombre formal; está relacionado con CQRS, que no se menciona."]
+    }
+  ]
+}

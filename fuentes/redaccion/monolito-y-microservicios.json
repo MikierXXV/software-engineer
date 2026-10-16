@@ -1,0 +1,161 @@
+{
+  "simbolo": "µS",
+  "sinonimos": [
+    "monolito",
+    "monolith",
+    "microservicios",
+    "microservices",
+    "monolito modular",
+    "bola de barro",
+    "big ball of mud",
+    "strangler fig",
+    "higuera estranguladora",
+    "migración",
+    "contratos entre servicios",
+    "orquestador",
+    "kubernetes",
+    "prime video",
+    "arquitectura distribuida"
+  ],
+  "resumen": "Un monolito se despliega entero; los microservicios lo trocean en servicios que se publican y escalan por separado. Los segundos dan autonomía a cambio de trasladar la complejidad a la red, a los datos y a la coordinación entre equipos, así que la decisión depende del contexto y no de la moda.",
+  "desarrollo": "Lo que define a un monolito no es el lenguaje ni que el código esté en una sola carpeta, sino que se publica como una unidad: cambias algo y despliegas todo. Su mala fama viene de lo que ocurre sin disciplina, cuando las responsabilidades se mezclan y las partes se acoplan hasta formar una bola de barro. Eso es un fallo de diseño, no de la forma de despliegue; un monolito con fronteras claras puede mantenerse años. Cuando el equipo crece aparecen dos fricciones: muchas personas se pisan en el mismo repositorio y cualquier cambio, por pequeño que sea, obliga a compilar y publicar todo, de modo que los despliegues se vuelven lentos y espaciados.\n\nLos microservicios responden separando módulos con pocas dependencias entre sí. Subir fotos y publicar comentarios pueden ser servicios distintos, cada uno con su equipo, su ritmo de despliegue y, si conviene, su lenguaje, y se escala solo la parte que recibe carga. Pero la complejidad no desaparece, se desplaza. Lo que era una llamada a función ahora viaja por red, con latencias y fallos parciales; hay que decidir dónde corre cada servicio, cuántas réplicas mantener y cómo versionarlos, tarea para la que existen los orquestadores. Un cambio en la respuesta de un servicio puede romper a otros sin que ningún editor lo avise, y se mitiga con contratos tipados y cambios por etapas, que además exigen coordinación humana. Separar el código sin separar los datos deja un acoplamiento oculto: si todos los servicios usan la misma base con los mismos permisos, falta decidir de quién es cada dato; las vistas, un servicio intermedio o la sincronización ayudan a controlarlo.\n\nPor eso varios autores sugieren partir de un monolito, modularizarlo y extraer un servicio solo cuando un módulo necesite escalar aparte. El monolito modular se despliega junto pero se organiza en módulos con responsabilidades nítidas, apoyándose en capas, arquitectura hexagonal o un criterio propio; es una etapa estable y la mejor preparación para extraer algo más tarde. El tamaño del equipo pesa mucho: con pocas personas, el coste técnico rara vez compensa. Y si hay que migrar, el patrón de la higuera estranguladora (strangler fig) evita el salto de golpe: el sistema nuevo crece alrededor del viejo, una capa de entrada desvía el tráfico pieza a pieza y el antiguo se apaga cuando ya no recibe nada. Tampoco es un dogma en sentido contrario: el equipo de monitorización de Prime Video unió en un solo proceso un servicio concreto que pasaba grandes volúmenes de datos entre piezas distribuidas, porque cada salto costaba dinero, sin tocar el resto de la plataforma.",
+  "idea": "Un monolito se despliega entero; los microservicios lo trocean en servicios independientes y trasladan la complejidad a la red, los datos y la coordinación.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Unos grandes almacenes o un mercado",
+        "texto": "En unos grandes almacenes, una reforma o un cambio de horario afecta a toda la tienda. En un mercado, cada puesto cambia, amplía o cierra por su cuenta, pero hay que coordinar pasillos, suministros y quién vende qué: la complejidad **se desplaza**.",
+        "icono": "tienda"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Qué define a un monolito",
+      "texto": "No es el lenguaje ni que el código esté en una sola carpeta: se publica como una unidad. Cambias algo y despliegas todo."
+    },
+    {
+      "titulo": "De dónde viene su mala fama",
+      "texto": "De lo que ocurre sin disciplina: responsabilidades mezcladas y partes acopladas hasta formar una bola de barro. Es un fallo de diseño, no de la forma de despliegue."
+    },
+    {
+      "titulo": "Cuando el equipo crece",
+      "texto": "Muchas personas se pisan en el mismo repositorio y cualquier cambio obliga a compilar y publicar todo: despliegues lentos y espaciados."
+    },
+    {
+      "titulo": "Microservicios",
+      "texto": "Módulos con pocas dependencias, cada uno con su equipo, su ritmo de despliegue y, si conviene, su lenguaje. Se escala solo la parte que recibe carga."
+    },
+    {
+      "titulo": "La complejidad se desplaza",
+      "texto": "Lo que era una llamada a función viaja ahora por red, con latencias y fallos parciales. Hay que decidir dónde corre cada servicio, cuántas réplicas y cómo versionarlos: para eso están los orquestadores."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Monolito frente a microservicios",
+    "intro": "No hay una forma mejor por defecto: la decisión depende del contexto y no de la moda.",
+    "columnas": [
+      "Monolito",
+      "Microservicios"
+    ],
+    "filas": [
+      {
+        "criterio": "Despliegue",
+        "valores": [
+          "Una unidad: cambias algo y despliegas todo",
+          "Cada servicio se publica por separado, con su propio ritmo"
+        ]
+      },
+      {
+        "criterio": "Escalado",
+        "valores": [
+          "Se publica y escala como una unidad",
+          "Se escala solo la parte que recibe carga"
+        ]
+      },
+      {
+        "criterio": "Comunicación",
+        "valores": [
+          "Llamadas a función dentro del mismo programa",
+          "Llamadas por red, con latencias y fallos parciales"
+        ]
+      },
+      {
+        "criterio": "Equipos",
+        "valores": [
+          "Muchas personas se pisan en el mismo repositorio",
+          "Cada servicio con su equipo; los cambios entre servicios exigen coordinación humana"
+        ]
+      },
+      {
+        "criterio": "Riesgo típico",
+        "valores": [
+          "La bola de barro cuando falta disciplina",
+          "Un cambio en la respuesta de un servicio rompe a otros sin que ningún editor lo avise"
+        ]
+      },
+      {
+        "criterio": "Encaja cuando",
+        "valores": [
+          "El equipo es pequeño; mejor aún, un monolito modular con fronteras claras",
+          "Un módulo necesita escalar aparte y hay equipos que lo sostienen"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Separar el código sin separar los datos",
+    "texto": "Si todos los servicios usan la **misma base con los mismos permisos**, queda un acoplamiento oculto: falta decidir de quién es cada dato. Las vistas, un servicio intermedio o la sincronización ayudan a controlarlo. Pruébalo en la máquina: alterna «Monolito» y «Microservicios»."
+  },
+  "cuando": {
+    "si": [
+      "Un módulo necesita **escalar aparte** del resto.",
+      "Las personas **se pisan** en el mismo repositorio y los despliegues se vuelven lentos.",
+      "Hay partes con **pocas dependencias** entre sí."
+    ],
+    "no": [
+      "El equipo es **pequeño**: el coste técnico rara vez compensa.",
+      "Las etapas son dependientes y **pasan datos pesados**: cada salto cuesta.",
+      "Solo por **moda**: la decisión depende del contexto."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "El monolito modular",
+      "texto": "Se despliega junto pero se organiza en módulos con responsabilidades nítidas, apoyándose en capas, arquitectura hexagonal o un criterio propio. Es una etapa estable y la mejor preparación para extraer algo más tarde, solo cuando un módulo necesite escalar aparte."
+    },
+    {
+      "titulo": "Migrar sin saltar de golpe",
+      "texto": "El patrón de la higuera estranguladora (strangler fig): el sistema nuevo crece alrededor del viejo, una capa de entrada desvía el tráfico pieza a pieza y el antiguo se apaga cuando ya no recibe nada."
+    },
+    {
+      "titulo": "Prime Video y el camino de vuelta",
+      "texto": "El equipo de monitorización de Prime Video unió en un solo proceso un servicio concreto que pasaba grandes volúmenes de datos entre piezas distribuidas, porque cada salto costaba dinero, sin tocar el resto de la plataforma."
+    }
+  ],
+  "puntos_clave": [
+    "Monolito es un único despliegue; su definición no depende de la tecnología",
+    "La bola de barro es un problema de diseño, no de despliegue",
+    "Los microservicios dan autonomía y escalado selectivo, pero convierten llamadas en red y traen coordinación",
+    "Hay que decidir fronteras, ubicación, réplicas, versiones y propiedad de los datos",
+    "Contratos tipados y cambios por etapas evitan roturas silenciosas",
+    "El monolito modular es una etapa estable que prepara una extracción futura",
+    "Strangler fig: migrar redirigiendo el tráfico poco a poco hacia lo nuevo",
+    "Pasar datos pesados entre etapas dependientes puede salir caro: distribuir solo compensa si las partes son independientes"
+  ],
+  "matices": [
+    "Que cada microservicio deba tener su propia base de datos se llama mito en una de las fuentes; es una postura matizada, y muchos equipos siguen exigiéndolo.",
+    "El ahorro de en torno al 90 % de Prime Video procede del artículo de la propia empresa (2023) y afecta a ese servicio de monitorización, no a la plataforma.",
+    "De los orquestadores, hoy Kubernetes domina con diferencia y Docker Swarm tiene mucha menos adopción que cuando se grabó el vídeo.",
+    "El diagrama de decisión y la lectura de los estudios sobre migraciones que da el vídeo reflejan la experiencia del autor, no una regla general."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un diagrama de decisión con preguntas de sí o no (acoplamiento, fase, tamaño del equipo, carga desigual) que desemboca en monolito, monolito modular o microservicio, junto a un bloque que se parte en cajas conectadas por líneas de red que pueden fallar y un enrutador que migra rutas una a una.",
+    "interaccion": "El usuario responde a las preguntas y obtiene una recomendación; después trocea el monolito, ve cómo crece el número de conexiones y de puntos de fallo frente a la llamada a función, y desvía rutas hacia los servicios nuevos con la técnica de la higuera estranguladora."
+  },
+  "omitido": []
+}

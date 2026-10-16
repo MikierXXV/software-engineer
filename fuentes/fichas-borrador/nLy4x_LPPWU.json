@@ -1,0 +1,136 @@
+{
+  "video": {
+    "id": "nLy4x_LPPWU",
+    "titulo": "DECORATOR | Patrones de diseño",
+    "url": "https://www.youtube.com/watch?v=nLy4x_LPPWU",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "explosion-de-clases-por-combinaciones",
+      "titulo": "El problema: explosión de clases al combinar variantes por herencia",
+      "resumen": "Si cada combinación posible de extras exige su propia subclase, el número de clases crece sin freno. El patrón Decorator permite componer extras en tiempo de ejecución.",
+      "desarrollo": "El patrón Decorator es de tipo estructural y permite ampliar el comportamiento de un objeto sin recurrir a la herencia. Para entender la necesidad, se parte de un juego en el que los enemigos pueden llevar objetos que modifican su comportamiento. La armadura cambia cómo se mueven y se defienden, y el casco los protege de los golpes en la cabeza.\n\nSi se organiza todo con herencia, hace falta una clase para el enemigo corriente, otra para el que lleva casco, otra para el de armadura, otra para el que lleva ambos, y así con cada enemigo distinto. Al añadir una prenda nueva, como guantes, el número de combinaciones se duplica. Es una explosión de clases imposible de mantener.\n\nEl autor señala que tampoco el patrón Strategy resuelve bien este caso, porque obligaría a crear una estrategia por cada combinación. La alternativa es la composición: en lugar de definir de antemano todas las variantes, se forman dinámicamente apilando extras sobre un objeto base, que es lo que consigue Decorator.",
+      "puntos_clave": [
+        "Decorator es un patrón estructural",
+        "Extiende funcionalidad sin recurrir a la herencia",
+        "Herencia por combinaciones genera una explosión de clases",
+        "Cada prenda nueva multiplica las clases necesarias",
+        "Se prefiere composición dinámica frente a herencia estática"
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=nLy4x_LPPWU&t=30s",
+        "que_cuenta": "Plantea el problema de los enemigos con armadura y casco y la explosión de clases que provoca la herencia."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una tabla de combinaciones de extras que crece al añadir ítems, comparada con una pila lineal de decoradores.",
+        "interaccion": "El usuario añade un ítem nuevo y ve cuántas clases hacen falta con herencia y cuántas con decoradores.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "decorador-como-capas-de-cebolla",
+        "estructura-de-clases-del-decorator"
+      ],
+      "avisos_rigor": [
+        "El vídeo descarta Strategy para este caso de forma rápida; en otros contextos, ambos patrones se pueden combinar."
+      ]
+    },
+    {
+      "id": "decorador-como-capas-de-cebolla",
+      "titulo": "Decorador: un componente que envuelve a otro componente",
+      "resumen": "Un decorador es a la vez un componente y contiene un componente. Así se apilan capas, como en una cebolla, y el exterior las trata todas igual.",
+      "desarrollo": "La idea que parece magia es sencilla: un decorador cumple la misma interfaz que el objeto que decora, pero además guarda dentro una referencia a otro objeto de ese mismo tipo. Hacia fuera, nadie distingue entre un enemigo sin decorar y uno decorado, ambos son componentes y se tratan igual gracias al polimorfismo.\n\nHacia dentro, el decorador conserva un componente interno que puede ser el objeto base o, a su vez, otro decorador. Para un enemigo con armadura y casco, se crea el decorador de casco, que contiene un decorador de armadura, que contiene al enemigo base. Mirando la cebolla completa, el resultado se comporta como un enemigo que viste ambas cosas.\n\nCada capa puede añadir comportamiento o transformar el que recibe de la capa interior, y esa estructura puede crecer con tantas capas como se desee, sin que quien las usa necesite saber cuántas hay. Los componentes de base se llaman a veces componente concreto y los envolventes, decoradores concretos.",
+      "puntos_clave": [
+        "El decorador implementa la misma interfaz que el componente",
+        "Además contiene otro componente en su interior",
+        "El exterior trata igual a lo decorado y a lo no decorado",
+        "Se pueden apilar capas sin límite",
+        "Cada capa modifica o completa el comportamiento"
+      ],
+      "cita_video": {
+        "inicio": "03:05",
+        "url": "https://www.youtube.com/watch?v=nLy4x_LPPWU&t=185s",
+        "que_cuenta": "Define componente y decorador y explica la estructura por capas con un enemigo con armadura y casco."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Círculos concéntricos que representan un enemigo base rodeado por capas de armadura y casco.",
+        "interaccion": "El usuario añade o quita capas y envía un ataque que atraviesa las capas de fuera hacia dentro, viendo cómo se modifica el daño.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "explosion-de-clases-por-combinaciones",
+        "estructura-de-clases-del-decorator",
+        "orden-y-cortocircuito-de-los-decoradores"
+      ],
+      "avisos_rigor": [
+        "La metáfora de la cebolla simplifica: los decoradores no siempre se pueden quitar de la cadena una vez creada, según la implementación."
+      ]
+    },
+    {
+      "id": "estructura-de-clases-del-decorator",
+      "titulo": "Estructura de clases del Decorator y cómo se montan las capas",
+      "resumen": "Una abstracción de componente, enemigos concretos, un decorador base con un componente interno y decoradores concretos que reciben el componente por constructor.",
+      "desarrollo": "En el diagrama hay una abstracción de componente, el enemigo, de la que heredan los enemigos concretos. Aparte hay una abstracción de decorador que hereda de esa misma abstracción y tiene un atributo de tipo componente. Es una estructura recursiva: un componente puede contener componentes.\n\nCuando algo del exterior envía un mensaje, el decorador lo reenvía al componente interno usando la misma interfaz, y así va descendiendo capa por capa hasta el enemigo base. En el camino cada capa puede alterar el comportamiento. Los decoradores concretos, casco y armadura, heredan del decorador base.\n\nPara construir un objeto decorado desde fuera se pasa por constructor a cada decorador el componente que debe envolver. Así se configura la pila: se crea el enemigo base, se envuelve con armadura y el resultado se envuelve con casco. Añadir un nuevo extra supone crear una única clase decoradora, lo que facilita ampliar el sistema sin modificar las existentes.",
+      "puntos_clave": [
+        "Abstracción de componente con enemigos concretos",
+        "Decorador base que hereda del componente y lo contiene",
+        "Los mensajes descienden de capa en capa",
+        "Cada decorador concreto recibe el componente por constructor",
+        "Un extra nuevo solo requiere una clase nueva"
+      ],
+      "cita_video": {
+        "inicio": "05:42",
+        "url": "https://www.youtube.com/watch?v=nLy4x_LPPWU&t=342s",
+        "que_cuenta": "Detalla el diagrama de clases con componente, decorador y decoradores concretos y cómo se encadenan por constructor."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de clases con flechas de herencia y de contención, y debajo la cadena de objetos creada en ejecución.",
+        "interaccion": "El usuario construye un enemigo eligiendo decoradores en orden y ve el diagrama de objetos resultante.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "decorador-como-capas-de-cebolla",
+        "orden-y-cortocircuito-de-los-decoradores"
+      ],
+      "avisos_rigor": [
+        "El segmento previo del vídeo incluye un patrocinio de un proveedor de hosting que no forma parte del contenido técnico."
+      ]
+    },
+    {
+      "id": "orden-y-cortocircuito-de-los-decoradores",
+      "titulo": "Decoradores que anulan capas internas y la importancia del orden",
+      "resumen": "Un decorador puede resolver una petición por sí mismo sin pasarla hacia dentro, y el orden de las capas puede cambiar el resultado final.",
+      "desarrollo": "Dentro de los métodos de un decorador se puede decidir qué hacer con el mensaje recibido. Una opción es completar el comportamiento de la capa interna. Otra es sustituirlo por completo. Por ejemplo, el decorador del casco puede declarar que si el ataque va dirigido a la cabeza el daño es cero y ni siquiera transmitirlo a las capas inferiores, pues ya ha dado la respuesta.\n\nEse poder tiene una consecuencia: el orden en el que se apilan los decoradores importa. Imagina un decorador que duplica el daño recibido. Si está en una capa exterior, el doble se aplica sobre el total; si está más dentro, solo sobre una parte, porque otras capas ya habrán modificado o consumido el resultado antes.\n\nPor eso, cuando se usa este patrón hay que documentar y probar el orden de composición, y pensar si ciertas combinaciones no tienen sentido. Con esas precauciones, la solución permite definir todos los tipos de enemigo con sus mejoras sin caer en la explosión de clases.",
+      "puntos_clave": [
+        "Un decorador puede reenviar, completar o sustituir el comportamiento",
+        "Puede cortar la cadena si ya tiene la respuesta",
+        "El orden de las capas afecta al resultado",
+        "Conviene documentar y probar las combinaciones",
+        "Evita la explosión de clases del enfoque con herencia"
+      ],
+      "cita_video": {
+        "inicio": "06:43",
+        "url": "https://www.youtube.com/watch?v=nLy4x_LPPWU&t=403s",
+        "que_cuenta": "Explica cómo un decorador puede sobrescribir lo que hay debajo, como el casco anulando el daño a la cabeza, y advierte del efecto del orden."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una pila de decoradores por la que baja un mensaje de daño, con el valor mostrado tras cada capa.",
+        "interaccion": "El usuario reordena las capas, por ejemplo casco y duplicador de daño, y ve cómo cambia el total final.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "decorador-como-capas-de-cebolla",
+        "estructura-de-clases-del-decorator"
+      ],
+      "avisos_rigor": [
+        "El ejemplo del daño es ilustrativo; el vídeo no ofrece reglas generales para elegir el orden."
+      ]
+    }
+  ]
+}

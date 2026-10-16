@@ -1,0 +1,35 @@
+{
+  "$comment": "Learning paths: they reuse the concept pages, they don't duplicate them. Study order, not Table order.",
+  "rutas": [
+    {
+      "id": "cimientos",
+      "nombre": "Programming from the ground up",
+      "descripcion": "From the cost of an algorithm to the structures that make it fast and the paradigms that organize code.",
+      "conceptos": ["notacion-asintotica", "arrays-y-listas-enlazadas", "pilas-y-colas", "tabla-hash", "recursividad", "grafos-bfs-y-dfs", "paradigmas-de-programacion"]
+    },
+    {
+      "id": "patrones",
+      "nombre": "Patterns in one afternoon",
+      "descripcion": "The most widely used design patterns, with the principles that justify them and the refactoring that applies them.",
+      "conceptos": ["principios-solid", "patrones-de-diseno", "singleton", "factory-y-abstract-factory", "observer", "strategy", "decorator", "refactorizacion-y-code-smells"]
+    },
+    {
+      "id": "entrevista-sistemas",
+      "nombre": "System design for the interview",
+      "descripcion": "The pieces that show up in any system design: scaling, caching, distributing data and surviving failures.",
+      "conceptos": ["diseno-de-sistemas", "escalado-horizontal-y-balanceo", "cache", "cdn", "colas-y-eventos", "teorema-cap", "replicacion-y-sharding", "circuit-breaker-y-fallos-en-cascada"]
+    },
+    {
+      "id": "ia-aplicada",
+      "nombre": "Applied AI: from embeddings to agents",
+      "descripcion": "How a language model works and how to build a reliable system around it.",
+      "conceptos": ["llm-y-tokens", "embeddings", "rag", "ventana-de-contexto", "agentes-y-herramientas", "patrones-agenticos", "prompt-injection"]
+    },
+    {
+      "id": "codigo-a-produccion",
+      "nombre": "From code to production",
+      "descripcion": "The path of a change from the repository to a real environment, with the testing and monitoring that go with it.",
+      "conceptos": ["git-ramas-y-merge", "piramide-de-testing", "devops-y-ci-cd", "contenedores-docker", "infraestructura-como-codigo", "feature-flags", "observabilidad-y-slo"]
+    }
+  ]
+}

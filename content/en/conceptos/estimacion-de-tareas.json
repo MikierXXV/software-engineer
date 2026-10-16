@@ -1,0 +1,164 @@
+{
+  "id": "estimacion-de-tareas",
+  "familia_id": "proceso",
+  "orden": 6,
+  "simbolo": "Est",
+  "titulo": "Estimating software tasks",
+  "sinonimos": [
+    "estimation",
+    "estimación",
+    "estimating tasks",
+    "estimar tareas",
+    "software estimation",
+    "estimación de software",
+    "estimate range",
+    "rango de estimación",
+    "best and worst case",
+    "caso optimista y pesimista",
+    "PERT",
+    "uncertainty",
+    "incertidumbre",
+    "deadlines",
+    "plazos",
+    "three-point estimation",
+    "estimación de tres puntos"
+  ],
+  "resumen": "Estimating software is hard because it is done with incomplete information, so an honest estimate is a range and not a date. You locate where the greatest uncertainty lies, think up an optimistic and a pessimistic case for each task, take an expected value shifted toward the pessimistic and add them up. The result is an expectation, not a guarantee.",
+  "puntos_clave": [
+    "You estimate with limited information, so an honest estimate is a range",
+    "The zones of greatest uncertainty must be identified and declared, not hidden",
+    "For each task, a pessimistic and an optimistic case are thought up",
+    "A very wide range signals high uncertainty; experienced teams and clear tasks narrow it",
+    "Each task's expected value is shifted toward the pessimistic and the total is their sum",
+    "The result is an expectation, not a guarantee, and it helps to see which task concentrates the risk"
+  ],
+  "matices": [
+    "The quote attributed to Robert Martin about fixed dates appears paraphrased in the video and hasn't been verified in a primary source.",
+    "Shifting the expected value toward the pessimistic reflects a known bias, the planning fallacy (Kahneman and Tversky, 1979): the tendency to underestimate one's own deadlines."
+  ],
+  "video": {
+    "id": "Wu-54tO-njc",
+    "titulo": "Cómo ESTIMAR tareas de Software",
+    "inicio": "00:32",
+    "segundos": 32,
+    "url": "https://www.youtube.com/watch?v=Wu-54tO-njc&t=32s",
+    "que_cuenta": "Explains why estimates fail because of uncertainty and argues for giving ranges instead of firm dates."
+  },
+  "relacionados": [
+    "scrum",
+    "cascada-y-agil"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Horizontal bars per task with an optimistic end and a pessimistic end and a mark at the expected value, next to a timeline where a single date appears as a fragile point and a range as a band with risk zones. Below, the chained tasks with a running total and its margin.",
+    "interaccion": "The user drags each task's ends and sees how the total changes and which task dominates the risk; resolves an uncertainty, for example by confirming the data already exist, and checks how many months the whole drops."
+  },
+  "idea": "Estimating software means giving a range, not a date: optimistic and pessimistic cases per task, expected value skewed pessimistic, then a sum. An expectation, not a guarantee.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "How long to get to the airport",
+        "texto": "With no traffic, about 40 minutes; with an accident, two hours. Saying “I'll arrive at 9:12” is a disguised commitment; “between 40 and 120 minutes” is an **estimate**. And since something almost always happens, you lean toward the pessimistic side.",
+        "icono": "reloj"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "You estimate what you can't see yet",
+      "texto": "When someone asks for a deadline, you usually know only the general goal, not the details that will complicate the work. A single date is a **disguised commitment**; only an interval conveys the margin of error."
+    },
+    {
+      "titulo": "Locate the biggest uncertainty",
+      "texto": "Those dark corners can blow up the schedule. Don't hide them, because they are the main risk, but there's no need to analyze them down to the last detail either."
+    },
+    {
+      "titulo": "Two exercises per task",
+      "texto": "Imagine everything goes wrong and the simple gets as complicated as it can: the **pessimistic** case. And that there are no distractions and all turns out easier: the **optimistic** one. The real date should fall between them."
+    },
+    {
+      "titulo": "The expected value, toward pessimistic",
+      "texto": "Start from the midpoint of each range, but projects almost always take longer than planned and almost never less: shift that value a bit toward the pessimistic side."
+    },
+    {
+      "titulo": "Add up the tasks",
+      "texto": "Add up each task's expected time. The result is an expected date, not a guaranteed one, and the breakdown shows where to cut risk."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "A dashboard of deployments per day",
+    "intro": "Four tasks with their ranges. Weighted, they come to about **four and a half months** in total.",
+    "columnas": [
+      "Optimistic",
+      "Pessimistic",
+      "Expected"
+    ],
+    "filas": [
+      {
+        "criterio": "Getting the data",
+        "valores": [
+          "1 week",
+          "3 months: nobody knows what state it's in",
+          "About 2 months"
+        ]
+      },
+      {
+        "criterio": "Query endpoint",
+        "valores": [
+          "2 weeks",
+          "4 weeks",
+          "About 3 weeks"
+        ]
+      },
+      {
+        "criterio": "Drawing the chart",
+        "valores": [
+          "2 weeks",
+          "2 months, depending on available libraries",
+          "One month"
+        ]
+      },
+      {
+        "criterio": "Date filter",
+        "valores": [
+          "1 week",
+          "1 month",
+          "About 3 weeks"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Giving a single date, or hiding the risk",
+    "texto": "A single date isn't an estimate, it's a **disguised commitment**. And hiding a risk doesn't reduce it, it only postpones it. Try it in the machine: switch “The uncertain task” to Is resolved and watch the range narrow."
+  },
+  "cuando": {
+    "si": [
+      "You're asked for a deadline and know only the **general goal**.",
+      "Big projects, with new parts or unfamiliar legacy code: the range will be wide and **must show**.",
+      "You want to know **where to cut risk**: if the data already exists, the total drops by several months."
+    ],
+    "no": [
+      "Adding expected values is a **simplification**: it doesn't model dependencies, nor that delays tend to be correlated.",
+      "If an exact figure is demanded: refining means **moving on in the development**, and nailing it costs as much as doing the task.",
+      "The example's durations are the author's **illustration**, not measured data."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "How wide the range is",
+      "texto": "A very wide range signals high uncertainty; small, well-defined tasks, or experienced teams, narrow it. The exercise also reveals which tasks are uncertain."
+    },
+    {
+      "titulo": "Why deadlines fail",
+      "texto": "So many projects planned in months end up taking years, from underestimating some tasks as much as overestimating others. Often the only way to know what something costs is to do it, and by then the estimate no longer helps decide."
+    },
+    {
+      "titulo": "PERT",
+      "texto": "It's compatible with techniques like PERT, which combines three scenarios —optimistic (O), most likely (M) and pessimistic (P)— with the formula (O + 4M + P) / 6."
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "video": {
+    "id": "l3HJsXA-Fa4",
+    "titulo": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos",
+    "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4",
+    "canal": "BettaTech"
+  },
+  "familia": "backend",
+  "conceptos": [
+    {
+      "id": "diseno-de-apis",
+      "titulo": "Diseño de APIs como contrato",
+      "resumen": "Una API es el contrato que explica cómo se usa un sistema desde fuera; diseñarla bien evita sorpresas con cachés y facilita la vida a quien la consume.",
+      "desarrollo": "Una API es, antes que nada, la descripción de cómo se interactúa con un sistema: qué se puede pedir, con qué forma y qué se recibe a cambio. Puede ser el conjunto de funciones públicas de una biblioteca o, en backend, un conjunto de endpoints sobre HTTP, aunque también existen alternativas como los websockets, que permiten conversación bidireccional, o capas más abstractas como GraphQL o tRPC.\n\nComo el protocolo deja mucha libertad, es posible construir una API de formas muy distintas, y de ahí vienen los problemas. Si una operación que modifica datos se expone con un verbo que los navegadores y proxies consideran cacheable, la segunda llamada puede no llegar nunca al servidor: el cliente reutiliza la respuesta guardada. Conocer la semántica de los verbos HTTP no es purismo, es evitar fallos difíciles de rastrear.\n\nEl diseño también incluye la experiencia de quien programa contra ella: devolver listas paginadas (por número de página o por cursor), permitir filtros mediante parámetros y mantener convenciones predecibles. Un ejemplo propio: un listado de mil pedidos que se devuelve entero obliga al cliente a descargar todo para mostrar diez; con paginación por cursor, cada petición trae el siguiente trozo y el orden es estable aunque lleguen pedidos nuevos.",
+      "puntos_clave": [
+        "Una API es un contrato de uso, no solo una lista de rutas",
+        "HTTP es el caso habitual, pero hay websockets, GraphQL y otros estilos",
+        "Los verbos HTTP condicionan la caché del navegador y de intermediarios",
+        "Paginación (por páginas o por cursor) y filtros mejoran la experiencia del consumidor",
+        "Las decisiones de diseño tienen consecuencias que luego cuesta corregir"
+      ],
+      "cita_video": {
+        "inicio": "01:03",
+        "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=63s",
+        "que_cuenta": "Define qué es una API en términos cotidianos y avanza por las implicaciones de diseñar endpoints, verbos y paginación."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un cliente y un servidor con un cajón de caché en medio: se ve cómo una petición con verbo cacheable se responde desde la copia local y nunca alcanza al servidor.",
+        "interaccion": "El usuario elige el verbo de la petición y la envía varias veces; al cambiar de verbo se ilumina el camino que sigue (caché o servidor) y el contador de peticiones recibidas por el servidor cambia.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "idempotencia",
+        "balanceador-de-carga-y-reverse-proxy"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "balanceador-de-carga-y-reverse-proxy",
+      "titulo": "Balanceador de carga y reverse proxy",
+      "resumen": "Ambos son puertas de entrada que reparten el tráfico hacia varios servidores, pero el balanceador reparte por carga y el reverse proxy por funcionalidad.",
+      "desarrollo": "Cuando un producto crece, un único servidor deja de bastar. Se coloca delante un componente que recibe todas las peticiones y las redirige. El balanceador de carga conoce el conjunto de servidores equivalentes, es decir, réplicas que saben hacer lo mismo, y decide a cuál enviar cada petición para que ninguno se sature. Puede hacerlo por turnos rotatorios (round robin) o de forma más inteligente, mirando cuánta CPU o cuántas peticiones en curso tiene cada uno.\n\nEl reverse proxy también reparte tráfico, pero con otro criterio: mira qué se está pidiendo y lo envía al sistema que sabe atenderlo. Por ejemplo, todo lo que empiece por /users va al servicio de usuarios y lo que empiece por /orders, al de pedidos. Aquí los destinos no son intercambiables, cada uno hace una cosa distinta.\n\nEn la práctica ambos roles se combinan, y herramientas como Nginx sirven para los dos. Es habitual encontrar una capa de entrada que enruta por funcionalidad y, detrás de cada servicio, otro balanceador que reparte entre sus réplicas. Entender la diferencia ayuda a decidir qué pieza necesitas y por qué.",
+      "puntos_clave": [
+        "El balanceador reparte entre réplicas equivalentes según la carga",
+        "Round robin es el algoritmo más simple; otros miran CPU o conexiones activas",
+        "El reverse proxy enruta según lo que se pide (ruta, servicio, funcionalidad)",
+        "Suelen combinarse, y Nginx puede hacer ambos papeles",
+        "Permiten escalar y separar la aplicación en servicios"
+      ],
+      "cita_video": {
+        "inicio": "07:16",
+        "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=436s",
+        "que_cuenta": "Compara ambos componentes con las cocinas de un restaurante y explica cuándo conviene cada uno."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Peticiones de dos colores llegan a una puerta y se reparten hacia tres servidores; en un modo reparten por carga y en otro por tipo de petición hacia servicios distintos.",
+        "interaccion": "El usuario alterna entre modo balanceador y modo proxy, cambia el algoritmo y lanza ráfagas de peticiones; ve cómo se llenan o equilibran las colas de cada servidor.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "diseno-de-apis",
+        "teorema-cap"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "autenticacion-vs-autorizacion",
+      "titulo": "Autenticación frente a autorización",
+      "resumen": "La autenticación averigua quién eres; la autorización decide qué te está permitido hacer una vez identificado.",
+      "desarrollo": "Son dos preguntas distintas que se suelen mezclar. La primera es de identidad: dado lo que presenta quien llama (credenciales, token), ¿a qué usuario corresponde? Si no se puede establecer, no entra. La segunda depende de la primera: conocido el usuario y el contexto, ¿puede ejecutar esta acción sobre este recurso?\n\nUn ejemplo propio: en una plataforma de blogs, todos los usuarios identificados pueden crear entradas, pero solo el autor puede borrar la suya. Que el sistema sepa que eres Ana (autenticación) no implica que te deje borrar el texto de Luis (autorización). Confundirlas es una fuente clásica de agujeros de seguridad.\n\nEn la práctica, casi todos los endpoints exigen autenticación, con excepciones evidentes como el inicio de sesión y el registro, que son públicos por definición. La autorización, en cambio, se aplica endpoint por endpoint y depende de roles, propiedad de los datos o permisos concretos, por lo que debe revisarse en cada operación y no solo en la puerta de entrada.",
+      "puntos_clave": [
+        "Autenticar es identificar al usuario; autorizar es comprobar sus permisos",
+        "La autorización necesita antes la identidad",
+        "Login y registro son los endpoints que no exigen autenticación",
+        "Los permisos dependen de rol, recurso y contexto",
+        "Una comprobación débil permite que unos usuarios actúen sobre datos de otros"
+      ],
+      "cita_video": {
+        "inicio": "11:23",
+        "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=683s",
+        "que_cuenta": "Separa ambos conceptos con la analogía de dos porteros en la puerta de un restaurante."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un flujo de dos barreras en serie: primero un control de identidad y luego una tabla de permisos; la petición se detiene en una u otra con un motivo distinto (401 o 403).",
+        "interaccion": "El usuario elige quién es y qué quiere hacer sobre qué recurso; el diagrama resalta en qué barrera se queda o si pasa.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "diseno-de-apis"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "transacciones-y-acid",
+      "titulo": "Transacciones y propiedades ACID",
+      "resumen": "Una transacción agrupa operaciones como una unidad indivisible, y ACID describe las garantías que una base de datos relacional debe dar sobre ella.",
+      "desarrollo": "Cuando una acción de negocio exige varias escrituras, por ejemplo crear una publicación y marcarla como pública, no queremos que un fallo a mitad deje el sistema en un estado absurdo. La transacción envuelve esos pasos: o se aplican todos o ninguno. Esa es la atomicidad. La consistencia exige que los datos terminen siempre en un estado válido según las reglas y vínculos del modelo.\n\nEl aislamiento protege de la interferencia entre transacciones concurrentes. Imagina dos ingresos simultáneos sobre una cuenta con 10.000: ambas leen 10.000, cada una suma 1.000 y escribe 11.000. Se han ingresado 2.000 pero el saldo solo refleja 1.000. Es la anomalía llamada actualización perdida; existen otras, como la lectura sucia (leer datos aún no confirmados), la lectura no repetible y la lectura fantasma. Los motores las previenen con niveles de aislamiento y bloqueos, a costa de rendimiento cuando hay mucha escritura.\n\nLa durabilidad garantiza que, una vez confirmada, la transacción sobrevive aunque el sistema falle. Las bases relacionales como PostgreSQL o MySQL cumplen ACID por diseño, y de ahí su fiabilidad, aunque cada garantía tiene un coste que conviene conocer.",
+      "puntos_clave": [
+        "Transacción: conjunto de operaciones tratado como una sola unidad",
+        "Atomicidad: todo o nada",
+        "Consistencia: los datos nunca quedan en un estado inválido",
+        "Aislamiento: las transacciones concurrentes no se pisan; su ausencia produce lecturas sucias y pérdidas de actualización",
+        "Durabilidad: lo confirmado persiste ante fallos",
+        "Más aislamiento implica bloqueos y menos velocidad"
+      ],
+      "cita_video": {
+        "inicio": "16:02",
+        "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=962s",
+        "que_cuenta": "Introduce las transacciones y recorre las cuatro letras de ACID con el ejemplo de dos ingresos simultáneos en una cuenta."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos líneas de tiempo paralelas de transacciones que leen y escriben un saldo, mostrando cómo se pierde un ingreso cuando se solapan.",
+        "interaccion": "El usuario activa o desactiva el aislamiento y desplaza el momento de la lectura de cada transacción; el saldo final cambia entre correcto y erróneo.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "teorema-cap",
+        "idempotencia"
+      ],
+      "avisos_rigor": [
+        "El vídeo resume los niveles de aislamiento de forma muy general; los comportamientos concretos varían según el motor de base de datos."
+      ]
+    },
+    {
+      "id": "teorema-cap",
+      "titulo": "Teorema CAP",
+      "resumen": "En un sistema distribuido solo se pueden garantizar a la vez dos de tres propiedades: consistencia, disponibilidad y tolerancia a particiones.",
+      "desarrollo": "En cuanto los datos viven en varios nodos, aparecen fallos de comunicación entre ellos. El teorema CAP dice que ante esa situación hay que renunciar a algo. La consistencia significa que todos los clientes ven el dato más reciente; la disponibilidad, que cada petición recibe respuesta aunque algún nodo haya caído; la tolerancia a particiones, que el sistema sigue funcionando aunque se pierda la comunicación entre partes.\n\nComo en una red real las particiones ocurren, la elección práctica suele ser entre consistencia y disponibilidad cuando algo falla. Un ejemplo cotidiano: cambias tu foto de perfil y un amigo todavía ve la antigua durante un rato. La red social prefirió responder siempre con lo que tenía, sacrificando que todos vean lo último al instante. Un sistema bancario, en cambio, puede preferir negar una operación antes que mostrar un saldo desfasado.\n\nNo es una regla de producto sino una herramienta de diseño: obliga a decidir qué experiencia queremos y qué degradación aceptamos cuando una parte del sistema falla. Se pueden mitigar los efectos con colas y reintentos, pero no eliminar el compromiso.",
+      "puntos_clave": [
+        "Tres propiedades: consistencia, disponibilidad y tolerancia a particiones",
+        "Solo se pueden asegurar dos al mismo tiempo",
+        "Las particiones de red son inevitables, así que se elige entre consistencia y disponibilidad",
+        "Muchas aplicaciones sociales aceptan datos algo desfasados",
+        "Las colas y los reintentos ayudan a absorber caídas parciales"
+      ],
+      "cita_video": {
+        "inicio": "20:08",
+        "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=1208s",
+        "que_cuenta": "Enuncia el teorema, define cada propiedad y lo ilustra con un caso de datos desactualizados en una red social."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres nodos con una réplica del mismo dato y un enlace que se puede cortar; se ve qué respuesta recibe un cliente según la política elegida.",
+        "interaccion": "El usuario corta el enlace entre nodos y elige entre responder con el dato local o rechazar la lectura; el diagrama señala qué propiedad se pierde.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "transacciones-y-acid",
+        "balanceador-de-carga-y-reverse-proxy"
+      ],
+      "avisos_rigor": [
+        "La presentación de 'elige dos de tres' es una simplificación habitual: la tolerancia a particiones no es opcional en sistemas distribuidos reales."
+      ]
+    },
+    {
+      "id": "idempotencia",
+      "titulo": "Idempotencia y claves de idempotencia",
+      "resumen": "Una operación es idempotente si repetirla produce el mismo resultado que hacerla una vez; es la defensa contra cobros o creaciones duplicadas.",
+      "desarrollo": "En un sistema real las peticiones se repiten: el usuario pulsa varias veces, la red falla y el cliente reintenta, un proxy reenvía. Si la operación crea algo o mueve dinero y no es idempotente, cada repetición tiene efecto propio. Un botón de pagar pulsado diez veces puede acabar cobrando diez veces.\n\nLa solución habitual es una clave de idempotencia: el cliente genera un identificador único para la acción concreta, por ejemplo cuando se abre la pantalla de pago, y lo envía en cada intento. El servidor guarda las claves que ya está procesando o ha procesado; si llega otra con la misma, no repite el trabajo y devuelve el resultado ya obtenido.\n\nHTTP ya incorpora esta idea en su semántica: GET se define como seguro e idempotente (y se puede cachear por ser seguro: PUT también es idempotente y no se cachea), mientras que POST no lo es por defecto, y por eso crear recursos con POST puede duplicarlos si no añadimos protección propia. Cuando veas elementos duplicados en un sistema, sospecha de una acción que debió ser idempotente y no lo fue.",
+      "puntos_clave": [
+        "Repetir una operación idempotente no cambia el resultado final",
+        "Los reintentos y los dobles clics son la causa típica de duplicados",
+        "La clave de idempotencia la genera el cliente por cada acción",
+        "El servidor detecta la clave repetida y no vuelve a ejecutar",
+        "GET es idempotente; POST no lo es por defecto"
+      ],
+      "cita_video": {
+        "inicio": "25:16",
+        "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=1516s",
+        "que_cuenta": "Explica la idempotencia con el ejemplo de un pago pulsado varias veces y la conecta con los verbos HTTP."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un botón de pago que lanza peticiones a un servidor con un registro de claves; se ve cómo se acumulan cobros o cómo se descartan los repetidos.",
+        "interaccion": "El usuario pulsa el botón varias veces y alterna la clave de idempotencia entre activada y desactivada; el total cobrado cambia en consecuencia.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "diseno-de-apis",
+        "transacciones-y-acid"
+      ],
+      "avisos_rigor": []
+    }
+  ]
+}

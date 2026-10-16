@@ -1,0 +1,142 @@
+{
+  "simbolo": "Est",
+  "sinonimos": [
+    "estimación",
+    "estimar tareas",
+    "estimación de software",
+    "rango de estimación",
+    "caso optimista y pesimista",
+    "PERT",
+    "incertidumbre",
+    "plazos",
+    "estimación de tres puntos"
+  ],
+  "resumen": "Estimar software es difícil porque se hace con información incompleta, por lo que una estimación honesta es un rango y no una fecha. Se localiza dónde está la mayor incertidumbre, se piensan para cada tarea un caso optimista y otro pesimista, se toma un valor esperado desplazado hacia el pesimista y se suman. El resultado es una expectativa, no una garantía.",
+  "desarrollo": "Cuando alguien pide un plazo, normalmente solo se conoce el objetivo general y no los detalles que complicarán el trabajo. Se intenta cuantificar algo que aún no se ve bien, y de ahí que tantos proyectos previstos en meses acaben durando años, tanto por subestimar unas tareas como por sobrestimar otras. Con frecuencia la única forma de saber cuánto cuesta algo es hacerlo, y para entonces la estimación ya no sirve para decidir. La consecuencia es que una fecha única no es una estimación sino un compromiso disfrazado, y solo un intervalo comunica el margen de error real.\n\nEl primer paso es localizar dónde está la mayor incertidumbre, esas zonas oscuras que pueden disparar el plazo. No se esconden, porque son el principal riesgo, pero tampoco hace falta analizarlas hasta el último detalle. Ocultar un riesgo no lo reduce, solo lo aplaza.\n\nPara cada tarea se hacen dos ejercicios mentales. En el primero se imagina que todo sale mal y lo que parecía sencillo se complica al máximo: es el caso pesimista. En el segundo se supone que no hay distracciones y que todo resulta más fácil de lo esperado: es el optimista. La fecha real debería caer entre ambos. Un efecto secundario muy útil es que el ejercicio revela qué tareas son inciertas. En proyectos grandes, con partes nuevas o con código antiguo desconocido, la distancia entre los dos casos es enorme; en tareas pequeñas y bien definidas, o con equipos experimentados, se estrecha. Es compatible con técnicas como PERT, que combinan escenarios optimista, probable y pesimista. Si quien dirige exige una cifra exacta, conviene explicarle que afinar más obliga a avanzar en el desarrollo y que, llevado al límite, acertar del todo cuesta tanto como hacer la tarea.\n\nPara planificar hace falta un número. Se parte del punto medio de cada rango, pero la experiencia indica que los proyectos casi siempre tardan más de lo previsto y casi nunca menos, así que se desplaza ese valor un poco hacia el lado pesimista. Luego se suman los tiempos esperados de cada tarea. Para un panel que muestre despliegues por día, por ejemplo, el desglose puede ser conseguir los datos, crear el endpoint de consulta, dibujar la gráfica y añadir un filtro por fechas. Los datos pueden ir de una semana a tres meses porque no se sabe en qué estado están; el endpoint, de dos a cuatro semanas; el dibujo, de dos semanas a dos meses según haya librerías; el filtro, de una semana a un mes. Ponderando salen del orden de dos meses, tres semanas, un mes y tres semanas, unos cuatro meses y medio en total. Es una fecha esperada, no garantizada, y el desglose enseña dónde recortar riesgo: si los datos ya existen, el total baja varios meses.",
+  "puntos_clave": [
+    "Se estima con información limitada, así que una estimación honesta es un rango",
+    "Hay que identificar y declarar las zonas de mayor incertidumbre, no esconderlas",
+    "Para cada tarea se piensan un caso pesimista y otro optimista",
+    "Un rango muy ancho señala incertidumbre alta; los equipos con experiencia y las tareas claras lo estrechan",
+    "El valor esperado de cada tarea se desplaza hacia el pesimista y el total es su suma",
+    "El resultado es una expectativa, no una garantía, y sirve para ver qué tarea concentra el riesgo"
+  ],
+  "matices": [
+    "La cita atribuida a Robert Martin sobre las fechas fijas aparece parafraseada en el vídeo y no se ha verificado en una fuente primaria.",
+    "Desplazar el esperado hacia el pesimista recoge un sesgo conocido, la falacia de la planificación (Kahneman y Tversky, 1979): la tendencia a subestimar los plazos propios."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Barras horizontales por tarea con un extremo optimista y otro pesimista y una marca en el valor esperado, junto a una línea de tiempo en la que una fecha única aparece como un punto frágil y un rango como una franja con zonas de riesgo. Debajo, las tareas encadenadas con un total acumulado y su margen.",
+    "interaccion": "El usuario arrastra los extremos de cada tarea y ve cómo cambia el total y qué tarea domina el riesgo; resuelve una incertidumbre, por ejemplo confirmando que los datos ya existen, y comprueba cuántos meses baja el conjunto."
+  },
+  "idea": "Estimar software es dar un rango, no una fecha: caso optimista y pesimista por tarea, esperado desplazado hacia el pesimista, y suma. Es una expectativa, no una garantía.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Cuánto tardas en llegar al aeropuerto",
+        "texto": "Sin tráfico, unos 40 minutos; con un accidente, dos horas. Decir «llegaré a las 9:12» es un compromiso disfrazado; «entre 40 y 120 minutos» es una **estimación**. Y como casi siempre pasa algo, apuntas hacia el lado pesimista.",
+        "icono": "reloj"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Estimas con lo que aún no ves",
+      "texto": "Cuando te piden un plazo, normalmente solo conoces el objetivo general y no los detalles que complicarán el trabajo. Una fecha única es un **compromiso disfrazado**; solo un intervalo comunica el margen de error."
+    },
+    {
+      "titulo": "Localiza la mayor incertidumbre",
+      "texto": "Esas zonas oscuras pueden disparar el plazo. No las escondas, porque son el principal riesgo, pero tampoco hace falta analizarlas hasta el último detalle."
+    },
+    {
+      "titulo": "Dos ejercicios por tarea",
+      "texto": "Imagina que todo sale mal y lo sencillo se complica al máximo: el caso **pesimista**. Y que no hay distracciones y todo resulta más fácil: el **optimista**. La fecha real debería caer entre ambos."
+    },
+    {
+      "titulo": "El esperado, hacia el pesimista",
+      "texto": "Parte del punto medio de cada rango, pero los proyectos casi siempre tardan más de lo previsto y casi nunca menos: desplaza ese valor un poco hacia el lado pesimista."
+    },
+    {
+      "titulo": "Suma las tareas",
+      "texto": "Suma los tiempos esperados de cada tarea. El resultado es una fecha esperada, no garantizada, y el desglose enseña dónde recortar riesgo."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Un panel de despliegues por día",
+    "intro": "Cuatro tareas con su rango. Ponderando, salen unos **cuatro meses y medio** en total.",
+    "columnas": [
+      "Optimista",
+      "Pesimista",
+      "Esperado"
+    ],
+    "filas": [
+      {
+        "criterio": "Conseguir los datos",
+        "valores": [
+          "1 semana",
+          "3 meses: no se sabe en qué estado están",
+          "Unos 2 meses"
+        ]
+      },
+      {
+        "criterio": "Endpoint de consulta",
+        "valores": [
+          "2 semanas",
+          "4 semanas",
+          "Unas 3 semanas"
+        ]
+      },
+      {
+        "criterio": "Dibujar la gráfica",
+        "valores": [
+          "2 semanas",
+          "2 meses, según haya librerías",
+          "Un mes"
+        ]
+      },
+      {
+        "criterio": "Filtro por fechas",
+        "valores": [
+          "1 semana",
+          "1 mes",
+          "Unas 3 semanas"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Dar una fecha única, u ocultar el riesgo",
+    "texto": "Una fecha única no es una estimación, es un **compromiso disfrazado**. Y ocultar un riesgo no lo reduce, solo lo aplaza. Pruébalo en la máquina: cambia «La tarea incierta» a Se resuelve y mira cómo se estrecha el rango."
+  },
+  "cuando": {
+    "si": [
+      "Te piden un plazo y solo conoces el **objetivo general**.",
+      "Proyectos grandes, con partes nuevas o código antiguo desconocido: el rango será ancho y **tiene que verse**.",
+      "Quieres saber **dónde recortar riesgo**: si los datos ya existen, el total baja varios meses."
+    ],
+    "no": [
+      "Sumar valores esperados es una **simplificación**: no modela dependencias ni que los retrasos suelen estar correlacionados.",
+      "Si exigen una cifra exacta: afinar obliga a **avanzar en el desarrollo**, y acertar del todo cuesta tanto como hacer la tarea.",
+      "Las duraciones del ejemplo son **ilustrativas** del autor, no datos medidos."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "El ancho del rango",
+      "texto": "Un rango muy ancho señala incertidumbre alta; las tareas pequeñas y bien definidas, o los equipos con experiencia, lo estrechan. El ejercicio revela además qué tareas son inciertas."
+    },
+    {
+      "titulo": "Por qué los plazos fallan",
+      "texto": "Tantos proyectos previstos en meses acaban durando años, tanto por subestimar unas tareas como por sobrestimar otras. Con frecuencia la única forma de saber cuánto cuesta algo es hacerlo, y para entonces la estimación ya no sirve para decidir."
+    },
+    {
+      "titulo": "PERT",
+      "texto": "Es compatible con técnicas como PERT, que combina tres escenarios —optimista (O), más probable (M) y pesimista (P)— con la fórmula (O + 4M + P) / 6."
+    }
+  ],
+  "omitido": []
+}

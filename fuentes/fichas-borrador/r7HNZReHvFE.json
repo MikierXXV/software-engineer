@@ -1,0 +1,136 @@
+{
+  "video": {
+    "id": "r7HNZReHvFE",
+    "titulo": "Contando Árboles | Advent of Code 2020 #3",
+    "url": "https://www.youtube.com/watch?v=r7HNZReHvFE",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "modelar-un-mapa-como-matriz",
+      "titulo": "Modelar un mapa como una matriz de caracteres y una trayectoria",
+      "resumen": "Un mapa de celdas libres y árboles se guarda como una lista de filas de texto, y recorrerlo con una pendiente fija consiste en avanzar columnas y filas a la vez.",
+      "desarrollo": "El tercer reto de un calendario de problemas de programación diciembrino describe un terreno nevado: cada celda es libre o contiene un árbol. Se entrega como una lista de líneas de texto, donde cada carácter es una celda. Una lista de cadenas es, en el fondo, una matriz: la fila es el índice de la línea y la columna es la posición dentro de ella.\n\nSe empieza en la esquina superior izquierda y se desciende con una pendiente fija, por ejemplo tres columnas a la derecha y una fila hacia abajo en cada paso. El objetivo es contar cuántos árboles se pisan hasta llegar a la última fila. Modelarlo así convierte el enunciado narrativo en un ejercicio de aritmética de índices: la posición siguiente se obtiene sumando el desplazamiento horizontal a la columna y el vertical a la fila.\n\nAntes de programar, conviene dibujar a mano un par de pasos del ejemplo y comprobar que se obtiene el resultado esperado, siete árboles. Esa verificación en pequeño evita errores sutiles cuando se pasa a la entrada real, que es mucho más grande.",
+      "puntos_clave": [
+        "Cada línea de texto es una fila; cada carácter, una celda",
+        "Una lista de cadenas funciona como una matriz",
+        "Se avanza sumando un desplazamiento a columna y fila",
+        "Se cuentan las celdas con árbol durante el recorrido",
+        "Probar primero con el ejemplo pequeño"
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=r7HNZReHvFE&t=30s",
+        "que_cuenta": "Explica el enunciado del mapa con árboles y la trayectoria de tres a la derecha y una hacia abajo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una cuadrícula de puntos y asteriscos con un trineo que baja marcando las casillas visitadas y un contador de árboles.",
+        "interaccion": "El usuario cambia la pendiente y ve la nueva ruta y el recuento de árboles pisados.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "indice-circular-con-modulo",
+        "condicion-de-parada-del-recorrido",
+        "parametrizar-la-pendiente"
+      ],
+      "avisos_rigor": [
+        "La solución se desarrolla en directo con tropiezos; la transcripción automática confunde algunos nombres de variables, así que el código descrito es la lógica deducible."
+      ]
+    },
+    {
+      "id": "indice-circular-con-modulo",
+      "titulo": "Mapa que se repite: índice circular con el operador módulo",
+      "resumen": "Cuando el patrón se repite hacia un lado indefinidamente, basta con tomar la columna módulo el ancho de la fila para no salirse del mapa.",
+      "desarrollo": "El mapa del problema solo se da en una franja estrecha, pero se explica que se repite hacia la derecha sin fin, como un mosaico. Guardar cientos de copias del mapa sería un desperdicio. Lo habitual es observar que cualquier columna fuera de rango equivale a una dentro del rango.\n\nEl operador módulo, que devuelve el resto de una división, expresa exactamente esa equivalencia. Si el ancho de cada fila fuera de treinta y una celdas, la columna treinta y una vuelve a la cero, la treinta y dos a la uno, y así sucesivamente. Por eso, en lugar de la columna calculada se usa su módulo con el ancho. El ancho se obtiene una sola vez midiendo la longitud de la primera fila, suponiendo que todas son iguales.\n\nLa técnica se llama indexación circular o cíclica y es útil mucho más allá de este ejercicio: buffers circulares, calendarios, rotaciones de listas o mapas que se envuelven como los de un videojuego. Siempre es la misma idea: guardar los datos una vez y acceder a ellos con el índice envuelto.",
+      "puntos_clave": [
+        "El mapa se repite horizontalmente de forma indefinida",
+        "No hace falta duplicar los datos",
+        "Columna módulo ancho devuelve el índice equivalente dentro del mapa",
+        "El ancho sale de la longitud de una fila",
+        "Se usa también en buffers circulares y rotaciones"
+      ],
+      "cita_video": {
+        "inicio": "03:05",
+        "url": "https://www.youtube.com/watch?v=r7HNZReHvFE&t=185s",
+        "que_cuenta": "Implementa el movimiento y usa el módulo del ancho para volver a empezar el mapa por la izquierda."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila del mapa dibujada varias veces seguidas con una cinta que la envuelve sobre sí misma y marca la columna equivalente.",
+        "interaccion": "El usuario arrastra la columna más allá del borde y ve cómo el módulo la devuelve al principio.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "modelar-un-mapa-como-matriz",
+        "condicion-de-parada-del-recorrido"
+      ],
+      "avisos_rigor": [
+        "Se asume que todas las filas tienen la misma longitud; si no fuera así, habría que calcular el módulo con el ancho de cada fila."
+      ]
+    },
+    {
+      "id": "condicion-de-parada-del-recorrido",
+      "titulo": "Condición de parada correcta al recorrer filas",
+      "resumen": "El bucle debe terminar cuando no quedan filas por debajo, no cuando la celda calculada es indefinida; un error aquí rompe el programa al final del mapa.",
+      "desarrollo": "En la primera versión el recorrido iteraba un número fijo de veces y bajaba una fila por iteración, de modo que el desplazamiento vertical no se respetaba si era mayor que uno. El autor lo corrige y cambia a un bucle que continúa mientras queden filas por recorrer.\n\nSe prueba una condición basada en comprobar si la siguiente fila es indefinida, y al ejecutarlo se ve que el programa falla al llegar abajo porque se accede a una posición inexistente. La causa es que se comprueba un valor derivado en lugar de la propia pregunta correcta: si todavía hay líneas en la entrada por debajo de la posición actual. Una vez corregida la condición, el programa da el resultado esperado de 198 árboles y la primera estrella queda resuelta.\n\nLa lección es doble. Primero, definir el bucle por la condición natural del problema, llegar al final, y no por un efecto secundario. Segundo, imprimir los valores intermedios, como las posiciones sucesivas, para ver dónde se sale de los límites en lugar de adivinarlo.",
+      "puntos_clave": [
+        "Un contador fijo de pasos no respeta pendientes verticales mayores que uno",
+        "El bucle debe depender de si quedan filas por recorrer",
+        "Comprobar un valor indefinido produce accesos fuera de rango",
+        "Imprimir posiciones intermedias ayuda a depurar",
+        "Primero resolver el caso del enunciado, luego generalizar"
+      ],
+      "cita_video": {
+        "inicio": "06:48",
+        "url": "https://www.youtube.com/watch?v=r7HNZReHvFE&t=408s",
+        "que_cuenta": "Repasa el bucle, descubre que la condición de parada es errónea y la corrige hasta obtener la solución de la primera parte."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "El recorrido sobre el mapa con una tabla de posiciones y una zona roja bajo la última fila que representa el acceso inválido.",
+        "interaccion": "El usuario alterna entre condiciones de parada y ve cuál se detiene en la última fila y cuál se sale del mapa.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "modelar-un-mapa-como-matriz",
+        "indice-circular-con-modulo"
+      ],
+      "avisos_rigor": [
+        "La depuración en directo es confusa en la transcripción; se resume la lógica del arreglo sin seguir cada paso."
+      ]
+    },
+    {
+      "id": "parametrizar-la-pendiente",
+      "titulo": "Generalizar una solución parametrizando la pendiente",
+      "resumen": "Al pedir varias pendientes, se extrae el recorrido a una función con los desplazamientos como parámetros y se multiplican los resultados.",
+      "desarrollo": "La segunda parte del problema cambia las reglas: hay que probar varias pendientes, como uno a la derecha y uno abajo, o uno a la derecha y dos abajo, contar los árboles de cada una y multiplicar los totales. Casi todo el código existente sirve; lo único que cambia son los dos números del desplazamiento.\n\nLa respuesta limpia es convertir el recorrido en una función que reciba como parámetros el desplazamiento horizontal y el vertical y devuelva el número de árboles. Se verifica que con la pendiente original da el mismo resultado que antes, lo que protege contra regresiones. Luego se llama con cada pendiente y se multiplican los resultados.\n\nEste paso ilustra un hábito útil: cuando una variante del problema solo mueve constantes, esas constantes deben pasar a ser argumentos. Además, antes de reescribir se comprueba que el caso base sigue funcionando, y solo después se aprovecha la función para el caso nuevo. Una consideración es que el producto de varios recuentos puede ser grande, por lo que conviene un tipo numérico con rango suficiente.",
+      "puntos_clave": [
+        "La parte dos solo cambia el desplazamiento",
+        "Extraer una función con dos parámetros",
+        "Verificar que el caso original sigue dando lo mismo",
+        "Multiplicar los recuentos de todas las pendientes",
+        "El producto puede ser un número grande"
+      ],
+      "cita_video": {
+        "inicio": "09:58",
+        "url": "https://www.youtube.com/watch?v=r7HNZReHvFE&t=598s",
+        "que_cuenta": "Plantea la parte dos y refactoriza el recorrido en una función con la pendiente como parámetros."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "El mismo mapa con cinco trayectorias de colores distintas y una tabla con el número de árboles de cada una y su producto.",
+        "interaccion": "El usuario edita los dos números de cada pendiente y ve actualizarse el recuento por trayectoria y el resultado multiplicado.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "modelar-un-mapa-como-matriz",
+        "condicion-de-parada-del-recorrido"
+      ],
+      "avisos_rigor": [
+        "No se menciona el posible desbordamiento numérico del producto en otros lenguajes; en JavaScript el resultado cabe, pero no siempre sería así."
+      ]
+    }
+  ]
+}

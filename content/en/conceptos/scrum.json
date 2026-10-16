@@ -1,0 +1,182 @@
+{
+  "id": "scrum",
+  "familia_id": "proceso",
+  "orden": 1,
+  "simbolo": "Scr",
+  "titulo": "Scrum",
+  "sinonimos": [
+    "Scrum",
+    "sprint",
+    "daily",
+    "retrospective",
+    "retrospectiva",
+    "Product Owner",
+    "Scrum Master",
+    "backlog",
+    "lista de pendientes",
+    "agile framework",
+    "marco ágil",
+    "sprint review",
+    "revisión del sprint",
+    "sprint planning",
+    "planificación del sprint"
+  ],
+  "resumen": "Scrum is an agile framework that starts from the fact that requirements change and organizes work in fixed-length sprints, with a usable version at the end of each. It defines meetings (planning, daily, review and retrospective) and three roles: the Product Owner decides what gets built, the Scrum Master facilitates the process and the development team carries it out.",
+  "idea": "Scrum is an agile framework that starts from the fact that requirements change: it works in fixed-length sprints and delivers a usable version at the end of each.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "A scrum, not a relay race",
+        "texto": "The name comes from rugby. In a relay race each runner waits for the previous one to hand over the baton, like the phases of a waterfall; in a **scrum** the whole team pushes at once and adjusts as it goes.",
+        "icono": "fila"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Requirements change",
+      "texto": "Whoever commissions the project changes their mind on seeing progress. Scrum starts from that reality instead of seeking a complete specification up front."
+    },
+    {
+      "titulo": "A sprint: a fixed-length cycle",
+      "texto": "No longer than a month and usually two weeks. The team commits to achievable goals."
+    },
+    {
+      "titulo": "At the end, a usable version",
+      "texto": "The result it seeks is a usable version of the product at the end of each cycle, not one big delivery at the end."
+    },
+    {
+      "titulo": "Four meetings structure it",
+      "texto": "Planning, daily, review and retrospective."
+    },
+    {
+      "titulo": "Three roles with different interests",
+      "texto": "Product Owner, Scrum Master and development team. The interests can clash, and that tension is deliberate."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "The four meetings of a sprint",
+    "intro": "For a two-week sprint, these durations are recommended, as a guide.",
+    "columnas": [
+      "What happens",
+      "Duration"
+    ],
+    "filas": [
+      {
+        "criterio": "Planning",
+        "valores": [
+          "Tasks are chosen from the product backlog and an estimate is made of how many fit; being realistic is what matters",
+          "About four hours"
+        ]
+      },
+      {
+        "criterio": "Daily",
+        "valores": [
+          "Each person says what they worked on, what they will work on and whether anything blocks them: it gives visibility and speeds up unblocking",
+          "About fifteen minutes, every day"
+        ]
+      },
+      {
+        "criterio": "Review",
+        "valores": [
+          "Analyzes what was completed and what wasn't; usually includes a demo for customers and stakeholders",
+          "Two hours"
+        ]
+      },
+      {
+        "criterio": "Retrospective",
+        "valores": [
+          "Looks inward: how the team worked, what problems arose and which actions, preferably small, will be applied in the next sprint",
+          "An hour and a half"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Mistaking the Scrum Master for a boss",
+    "texto": "The Scrum Master is **not a project manager**: they don't dictate how the work is done. They facilitate, make sure the framework is applied well, moderate much of the meetings and shield the team from interference."
+  },
+  "cuando": {
+    "si": [
+      "Requirements will change and you want to **adapt** instead of defining everything up front.",
+      "You want a **usable** version at the end of each cycle.",
+      "You want daily visibility and to resolve blockers early, with the daily."
+    ],
+    "no": [
+      "It is a framework, not a rigid recipe: teams adapt, and many companies say they use it without holding all the meetings.",
+      "Meeting times are guidelines, and some teams find the time spent in meetings excessive."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "The three roles",
+      "texto": "The Product Owner is the voice of the customer and responsible for the business result: maintains and orders the backlog, decides what goes in and explains why. The Scrum Master facilitates. The development team is self-managing and builds the product."
+    },
+    {
+      "titulo": "Where it comes from",
+      "texto": "The name comes from a 1986 article by Takeuchi and Nonaka in Harvard Business Review about product development. Schwaber and Sutherland adapted it to software in 1995."
+    },
+    {
+      "titulo": "The strict reading",
+      "texto": "The strict reading of the guide says that without the three profiles you aren't doing Scrum, although in practice teams adapt."
+    }
+  ],
+  "puntos_clave": [
+    "Requirements change, and Scrum accepts that uncertainty instead of trying to eliminate it",
+    "It is a framework with rules and roles, not a rigid recipe",
+    "Sprint: a fixed-length period, normally two weeks, that delivers a usable version",
+    "Four meetings: planning, daily, review and retrospective",
+    "Product Owner decides what and in what order; Scrum Master facilitates and protects the team",
+    "The Scrum Master is not a project manager and the team is self-managing"
+  ],
+  "matices": [
+    "The video presents Scrum as a response to changing requirements, but the evidence on its effectiveness varies by context.",
+    "The 2020 Scrum Guide replaces “development team” with “Developers” and speaks of a single self-managing team.",
+    "The correct role names are Product Owner and Scrum Master.",
+    "The three daily questions are the classic form; the 2020 guide no longer prescribes them and only asks for a review of progress toward the sprint goal.",
+    "The rugby comparison comes from Takeuchi and Nonaka's article, which set the sequential “relay race” against a team that moves forward together."
+  ],
+  "video": {
+    "id": "DT2NEBCAPHw",
+    "titulo": "Scrum y Metodologías Ágiles en INGENIERÍA INFORMÁTICA",
+    "inicio": "00:30",
+    "segundos": 30,
+    "url": "https://www.youtube.com/watch?v=DT2NEBCAPHw&t=30s",
+    "que_cuenta": "Presents Scrum as a framework that accepts requirement changes and reviews its origin in 1986.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "<Untitled Chapter 1>"
+      },
+      {
+        "inicio": 155,
+        "titulo": "Sprints"
+      },
+      {
+        "inicio": 205,
+        "titulo": "Planificación"
+      },
+      {
+        "inicio": 386,
+        "titulo": "Product Owner"
+      },
+      {
+        "inicio": 420,
+        "titulo": "Scrum Master"
+      }
+    ]
+  },
+  "relacionados": [
+    "cascada-y-agil",
+    "estimacion-de-tareas",
+    "tdd"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two timelines: a waterfall with one big final delivery and requirements that change midway, and another with short sprints that incorporate each change. Below, a ten-day sprint with the four meetings marked and their duration as proportional blocks, and a triangle with the three roles and arrows of priorities, facilitation and deliveries.",
+    "interaccion": "The user introduces a requirements change midway through the project and sees how much is redone in each approach; reorders the backlog as Product Owner and checks what fits in the sprint."
+  }
+}

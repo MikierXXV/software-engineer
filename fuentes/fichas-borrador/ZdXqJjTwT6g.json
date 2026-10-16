@@ -1,0 +1,143 @@
+{
+  "video": {
+    "id": "ZdXqJjTwT6g",
+    "titulo": "Curso de n8n Desde Cero PARA PRINCIPIANTES",
+    "url": "https://www.youtube.com/watch?v=ZdXqJjTwT6g",
+    "canal": "BettaTech"
+  },
+  "familia": "herramientas",
+  "conceptos": [
+    {
+      "id": "automatizacion-de-flujos-low-code",
+      "titulo": "Automatización de flujos de trabajo con n8n",
+      "resumen": "Plataforma visual y de código abierto para encadenar servicios y APIs en flujos que se ejecutan sin intervención humana.",
+      "desarrollo": "Muchas empresas tienen tareas repetitivas entre sistemas: avisar en un chat cuando ocurre algo, mandar un correo al lanzarse un proceso, consultar una API cada día para hacer un informe. Programarlas a medida cuesta tiempo y mantenimiento, sobre todo si los procesos cambian o van a durar poco. Las herramientas de automatización low-code, de las que Zapier fue la más conocida, resuelven esto conectando piezas arrastrables en lugar de escribir integraciones.\n\nn8n pertenece a esa familia, con dos rasgos distintivos. Es de código abierto y se puede desplegar donde se quiera, por ejemplo con imágenes de Docker en tu propio servidor. Y está pensado para que quien sabe programar le saque más partido: entender qué es un JSON, cómo funciona una API o cómo se manejan las credenciales ayuda a depurar los flujos y a diseñarlos mejor.\n\nUn flujo se representa como un diagrama de nodos conectados, parecido a un diagrama de flujo. Cada nodo realiza un paso y pasa sus datos al siguiente. Se puede incluir lógica como condiciones y bucles, de modo que el diagrama equivale a un pseudocódigo visual, fácil de leer por personas no técnicas y simple de modificar o desechar.",
+      "puntos_clave": [
+        "Automatiza tareas repetitivas entre servicios sin escribir cada integración",
+        "Es de código abierto y se puede alojar en un servidor propio",
+        "Un flujo es un diagrama de nodos conectados",
+        "Admite condiciones y bucles como un diagrama de flujo",
+        "Saber programar ayuda a depurar y a diseñar mejores flujos"
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=ZdXqJjTwT6g&t=30s",
+        "que_cuenta": "Presenta qué es n8n, por qué importa que sea de código abierto y qué tipo de procesos conviene automatizar."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un lienzo con nodos conectados por líneas por donde viajan pequeños paquetes de datos, mostrando el recorrido de una ejecución paso a paso.",
+        "interaccion": "El usuario ejecuta el flujo nodo a nodo, inspecciona los datos que salen de cada uno y activa o desactiva una condición para ver el camino alternativo.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["triggers-de-flujo", "nodos-de-accion-e-integraciones", "ia-en-flujos-de-automatizacion"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "triggers-de-flujo",
+      "titulo": "Triggers: qué dispara un flujo",
+      "resumen": "El trigger es el nodo inicial que decide cuándo se ejecuta el flujo: a mano, por horario, por un evento externo o por una llamada HTTP.",
+      "desarrollo": "Todo flujo necesita un disparador. El más simple es el manual, útil para probar. Los programados (tipo cron) lanzan la ejecución con una periodicidad, por ejemplo cada día a las nueve de la mañana. Los basados en eventos reaccionan a algo que ocurre en otra aplicación, como que se mueva una tarea en un gestor de proyectos o que llegue un mensaje a un tema de notificaciones en la nube.\n\nTambién existen disparadores por llamada HTTP (webhook), por formulario, por mensaje de chat, por correo recibido o por otro flujo que invoca a este. Un caso muy práctico: un buzón de soporte recibe un correo, el trigger arranca el flujo y un paso posterior clasifica el ticket.\n\nEl botón de ejecución de un nodo permite depurar: muestra los datos que ha producido en formato JSON, tabla o esquema. En un disparo programado se ve, por ejemplo, la marca de tiempo, el día de la semana y la zona horaria, que luego se pueden usar en condiciones o mensajes.",
+      "puntos_clave": [
+        "Todo flujo empieza en un trigger",
+        "Tipos: manual, programado, por evento, webhook, formulario, chat y correo",
+        "Los eventos permiten reaccionar a cambios en otras aplicaciones",
+        "Cada nodo puede ejecutarse aislado para ver su salida",
+        "La salida del trigger se reutiliza en los pasos siguientes"
+      ],
+      "cita_video": {
+        "inicio": "03:38",
+        "url": "https://www.youtube.com/watch?v=ZdXqJjTwT6g&t=218s",
+        "que_cuenta": "Repasa los tipos de trigger disponibles y configura uno programado diario para el ejemplo del curso."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una galería de disparadores como iconos que apuntan al inicio de un mismo flujo, con un reloj, un buzón y un enlace web.",
+        "interaccion": "El usuario elige un tipo de trigger, lo dispara y ve qué datos de salida produce cada uno.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["automatizacion-de-flujos-low-code", "nodos-de-accion-e-integraciones"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "nodos-de-accion-e-integraciones",
+      "titulo": "Nodos de acción, integraciones y credenciales",
+      "resumen": "Los nodos de acción llaman a aplicaciones externas y transforman datos; las credenciales (tokens u OAuth2) autorizan cada conexión.",
+      "desarrollo": "Después del disparador, cada nodo hace una tarea: consultar una aplicación, enviar un mensaje, tomar una decisión o pedir confirmación a una persona. La plataforma ofrece acciones ya preparadas por servicio. En un servicio de código se pueden crear ficheros o incidencias, o recuperar las peticiones de cambio de un repositorio; en uno de mensajería, enviar un texto a un canal.\n\nLos datos viajan de un nodo a otro y se pueden arrastrar como variables a los campos del siguiente. Así, el número de una petición de cambio obtenida del repositorio se inserta en el texto del mensaje de chat. Con esto, un bot de aviso diario de peticiones pendientes se monta sin código propio.\n\nCada integración necesita autenticarse, normalmente con un token de API o con OAuth2, según el servicio. La documentación enlazada en cada nodo explica cómo obtener las credenciales. Los mensajes de chat pueden ser texto simple o estructuras más ricas, como los bloques de Slack, con botones e imágenes. Es sencillo, pero conviene recordar que unos cuantos pasos visuales también ocultan detalles de las APIs que seguirán importando al depurar.",
+      "puntos_clave": [
+        "Hay acciones preconstruidas para muchos servicios",
+        "Los datos de un nodo se arrastran como variables al siguiente",
+        "Las integraciones se autentican con tokens de API u OAuth2",
+        "Se puede introducir un paso de aprobación humana",
+        "Los mensajes pueden ser simples o con bloques estructurados"
+      ],
+      "cita_video": {
+        "inicio": "10:22",
+        "url": "https://www.youtube.com/watch?v=ZdXqJjTwT6g&t=622s",
+        "que_cuenta": "Añade acciones de GitHub y Slack a un flujo, enlaza sus datos y prueba que el mensaje llega al canal."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres nodos encadenados (disparador, repositorio, chat) con los campos de datos resaltados mientras se mapean de uno a otro.",
+        "interaccion": "El usuario arrastra un campo de la salida de un nodo a la plantilla del mensaje y ve cómo cambia el texto resultante.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["triggers-de-flujo", "ia-en-flujos-de-automatizacion"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "flujos-como-json-versionable",
+      "titulo": "Flujos exportables a JSON y control de versiones",
+      "resumen": "Un flujo visual se puede descargar como JSON y guardar en un repositorio, recuperando historial y revisión de cambios.",
+      "desarrollo": "Una crítica habitual a las herramientas visuales es que sus automatizaciones no viven en un repositorio, y por tanto no hay historial, revisión ni forma sencilla de volver atrás. En n8n cada flujo se puede descargar como un fichero JSON que describe sus nodos y conexiones. Ese fichero sí puede guardarse en Git y tratarse como cualquier otro artefacto de código.\n\nSe puede incluso automatizar la propia copia de seguridad con un flujo de n8n: uno programado que obtiene los flujos del sistema, recorre la lista y los guarda como ficheros en un repositorio, avisando por chat al terminar. La herramienta se usa a sí misma para cubrir sus limitaciones.\n\nLo que no se consigue de forma automática es la comodidad de revisar un diff de código: leer cambios en un JSON generado por una interfaz gráfica es menos agradable. Aun así, tener la definición en un fichero reduce el riesgo de perder trabajo y facilita reproducir un entorno.",
+      "puntos_clave": [
+        "Cada flujo se exporta como un fichero JSON",
+        "El JSON se puede versionar en un repositorio",
+        "Un flujo programado puede respaldar los demás",
+        "Los diffs de JSON generado son menos legibles que los de código",
+        "Evita depender solo del estado interno de la plataforma"
+      ],
+      "cita_video": {
+        "inicio": "16:06",
+        "url": "https://www.youtube.com/watch?v=ZdXqJjTwT6g&t=966s",
+        "que_cuenta": "Descarga el flujo como JSON y muestra otro flujo que respalda automáticamente los workflows en GitHub."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "El lienzo visual a la izquierda y su JSON a la derecha, con los nodos y sus entradas correspondientes resaltándose mutuamente.",
+        "interaccion": "El usuario mueve o modifica un nodo y observa qué líneas del JSON cambian, como lo haría un diff.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["automatizacion-de-flujos-low-code"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "ia-en-flujos-de-automatizacion",
+      "titulo": "Integrar modelos de IA en un flujo",
+      "resumen": "Un nodo de modelo de lenguaje recibe datos del flujo, aplica un prompt y devuelve texto que otros nodos pueden usar, por ejemplo para resumir o clasificar.",
+      "desarrollo": "El valor añadido de estas plataformas está en insertar un modelo de lenguaje como un paso más. El nodo recibe datos de los anteriores, se le da un prompt que los incorpora y devuelve un texto. En el ejemplo, se pasan el título y el autor de las peticiones de cambio pendientes y se pide un resumen breve en español con una recomendación de qué revisar. La salida, en markdown, se envía a un canal de chat, que ya interpreta el formato básico.\n\nLa calidad depende de la información que se entregue: con solo el título, el resumen es superficial. Habría que aportar también los cambios o los commits y ajustar el prompt probando. Es un proceso iterativo.\n\nUn uso especialmente atractivo es la clasificación. Un correo de soporte entra en el flujo, el modelo decide si trata de una cuenta, una caída o una contraseña, y el ticket se etiqueta solo. Así el usuario describe su problema libremente en lugar de escoger una categoría en un desplegable. Como siempre con modelos, conviene revisar los resultados antes de dejarlo desatendido.",
+      "puntos_clave": [
+        "El modelo es un nodo más con entradas y salidas",
+        "El prompt se construye con campos de pasos anteriores",
+        "Cuanto más contexto reciba, más útil será la respuesta",
+        "Sirve para resumir y también para clasificar tickets",
+        "La salida en markdown encaja con los canales de chat"
+      ],
+      "cita_video": {
+        "inicio": "17:09",
+        "url": "https://www.youtube.com/watch?v=ZdXqJjTwT6g&t=1029s",
+        "que_cuenta": "Añade un modelo de IA al flujo para resumir peticiones de cambio y propone usarlo en la clasificación de tickets."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un flujo con un nodo de modelo en medio que transforma una lista de datos en bruto en un resumen o una etiqueta.",
+        "interaccion": "El usuario edita el prompt y la cantidad de datos de entrada; el texto de salida cambia, mostrando el efecto del contexto.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["automatizacion-de-flujos-low-code", "nodos-de-accion-e-integraciones"],
+      "avisos_rigor": [
+        "El modelo concreto usado en el ejemplo es una elección del momento y puede estar desactualizado."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "video": {
+    "id": "8OcPdAbSKMU",
+    "titulo": "La INFRAESTRUCTURA detrás de TikTok",
+    "url": "https://www.youtube.com/watch?v=8OcPdAbSKMU",
+    "canal": "BettaTech"
+  },
+  "familia": "arquitectura",
+  "conceptos": [
+    {
+      "id": "almacenamiento-de-objetos-y-metadatos",
+      "titulo": "Vídeos en almacenamiento de objetos y metadatos en una base aparte",
+      "resumen": "Los archivos pesados se guardan en un servicio de objetos escalable como S3, y en una base de datos ligera se anotan los enlaces y las etiquetas que permiten buscarlos y recomendarlos.",
+      "desarrollo": "Un vídeo ocupa mucho espacio, así que no tiene sentido guardarlo en el disco del servidor de la aplicación ni en memoria. Hace falta una plataforma de ficheros robusta y escalable que admita terabytes sin problemas, y un servicio de almacenamiento de objetos como S3 de Amazon cumple ese papel: ofrece un disco enorme cuya gestión y disponibilidad corren a cargo del proveedor. El servicio que recibe las subidas se limita a transferir el fichero allí.\n\nPero un almacén de ficheros no sirve para consultar por contenido. Para recomendar algo parecido a lo que le gustó a una persona, por ejemplo vídeos con la etiqueta de gatitos, hace falta información estructurada. Por eso se añade una base de datos de metadatos, de las que son fáciles de consultar, como un almacén clave-valor o una base NoSQL. Cada subida guarda ahí los enlaces a las distintas versiones del vídeo y sus etiquetas.\n\nEl registro de metadatos actúa como un puntero: el vídeo está en el almacén de objetos y la base solo apunta a él. Así cada herramienta se usa para lo que mejor hace y el sistema puede crecer en cada parte por separado.",
+      "puntos_clave": [
+        "Los vídeos no se guardan en el servidor de aplicación",
+        "Un almacén de objetos ofrece espacio escalable gestionado",
+        "Los metadatos se guardan en una base consultable aparte",
+        "El registro de metadatos apunta al fichero en el almacén",
+        "Cada parte puede escalar de forma independiente"
+      ],
+      "cita_video": {
+        "inicio": "02:34",
+        "url": "https://www.youtube.com/watch?v=8OcPdAbSKMU&t=154s",
+        "que_cuenta": "Propone guardar los vídeos en un almacén tipo S3 y registrar enlaces y etiquetas en una base de metadatos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un servicio que recibe un vídeo y lo envía a un almacén de ficheros, mientras una ficha con enlaces y etiquetas se guarda en una base separada.",
+        "interaccion": "La persona sube un vídeo con etiquetas y busca por una etiqueta; ve cómo se localiza la ficha y de ahí el fichero."
+      },
+      "relacionados": ["pipeline-de-procesado-de-video", "feed-precalculado", "cdn-y-latencia"],
+      "avisos_rigor": ["Es un diseño propuesto por el autor y no la arquitectura real de la plataforma; el título del vídeo puede dar a entender lo contrario."]
+    },
+    {
+      "id": "pipeline-de-procesado-de-video",
+      "titulo": "Pipeline de procesado: varias calidades de cada vídeo",
+      "resumen": "Cada vídeo subido dispara una cadena de procesado que genera versiones en distintas resoluciones y las guarda de nuevo, para servir a cada dispositivo la calidad adecuada.",
+      "desarrollo": "No todo el mundo ve el vídeo en las mismas condiciones. Quien está en un tren con una conexión lenta no quiere la versión de máxima resolución, mientras que alguien con un ordenador y cable querrá la mejor. Para poder elegir, el sistema necesita varias versiones del mismo contenido.\n\nPor eso cada subida inicia una pipeline de procesado. Recibe el original en alta calidad y genera, por ejemplo, copias a 720, a 1080 y a 4K, que vuelve a guardar en el almacén. Para esto se pueden usar servicios gestionados de transcodificación de vídeo en la nube, y el autor no entra en el detalle de la tecnología.\n\nEl resultado en el almacén es un conjunto de ficheros por vídeo, uno por calidad, más la información asociada en la base de metadatos. El proceso es asíncrono respecto de la subida: el usuario sube el original y las versiones aparecen cuando la cadena termina de trabajar.",
+      "puntos_clave": [
+        "Distintas conexiones y pantallas necesitan distintas calidades",
+        "Cada subida lanza una cadena de procesado",
+        "Se generan versiones a varias resoluciones",
+        "Las versiones se guardan en el mismo almacén",
+        "Se pueden usar servicios gestionados de transcodificación"
+      ],
+      "cita_video": {
+        "inicio": "04:07",
+        "url": "https://www.youtube.com/watch?v=8OcPdAbSKMU&t=247s",
+        "que_cuenta": "Explica la pipeline que, a partir de un vídeo en alta calidad, crea versiones a 720, 1080 y 4K y las devuelve al almacén."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un vídeo original que entra en una cadena y sale convertido en tres copias con distintas resoluciones, que se guardan en el almacén.",
+        "interaccion": "La persona elige la calidad de la conexión y ve qué versión recibe cada dispositivo."
+      },
+      "relacionados": ["almacenamiento-de-objetos-y-metadatos", "cdn-y-latencia"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "feed-precalculado",
+      "titulo": "Feed de recomendaciones precalculado",
+      "resumen": "En lugar de calcular el siguiente vídeo en cada desplazamiento, un proceso recalcula periódicamente la lista de cada usuario y la deja guardada para entregarla al instante.",
+      "desarrollo": "Cuando alguien hace scroll en una pantalla de recomendaciones espera que cada vídeo aparezca de inmediato. Si cada vez hubiera que consultar los metadatos y razonar qué mostrar, la experiencia sería lenta. La idea es mover ese cálculo fuera del camino de la petición.\n\nEl servicio de recomendación mantiene una base de datos de feeds. A medida que la persona consume contenido, un proceso en segundo plano usa los metadatos y recalcula sus preferencias, y deja una lista preparada, o varias versiones, para ella. Al abrir la aplicación, el servicio solo tiene que leer la lista ya hecha y devolverla.\n\nLas preferencias se guardan en una base de datos tradicional, con los vídeos vistos y las etiquetas que gustan. Si alguien da me gusta a un vídeo con la etiqueta de perritos, esa etiqueta se suma a las preferidas y el siguiente recálculo mezcla gatitos y perritos. Es un ejemplo del intercambio entre frescura y velocidad: el feed puede estar ligeramente desfasado, pero responde muy rápido.",
+      "puntos_clave": [
+        "El cálculo se hace antes, no en cada desplazamiento",
+        "Un proceso en segundo plano recalcula la lista del usuario",
+        "Al abrir la app solo se lee la lista ya preparada",
+        "Las preferencias se guardan por etiquetas",
+        "Se gana velocidad a costa de algo de desfase"
+      ],
+      "cita_video": {
+        "inicio": "06:14",
+        "url": "https://www.youtube.com/watch?v=8OcPdAbSKMU&t=374s",
+        "que_cuenta": "Plantea el problema de calcular cada vídeo al hacer scroll y propone una base de feeds precalculados y otra de preferencias."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un usuario que consulta una lista preparada mientras un proceso en segundo plano la va actualizando según sus likes.",
+        "interaccion": "La persona da me gusta a vídeos con ciertas etiquetas y ve cómo cambia la siguiente lista que recibe tras el recálculo."
+      },
+      "relacionados": ["almacenamiento-de-objetos-y-metadatos", "cdn-y-latencia"],
+      "avisos_rigor": ["Es una simplificación del autor; los sistemas reales de recomendación son bastante más complejos."]
+    },
+    {
+      "id": "cdn-y-latencia",
+      "titulo": "CDN: acercar el contenido al usuario",
+      "resumen": "Una red de entrega de contenido guarda copias de los vídeos populares en centros de datos repartidos por el mundo, de modo que se sirven desde uno cercano y baja mucho la latencia.",
+      "desarrollo": "Si los vídeos viven físicamente en un centro de datos de Europa y alguien en Estados Unidos o en Asia los pide, tendrá que descargarlos desde el otro lado del océano. Con ficheros pesados, esa distancia se nota en lo que tarda en empezar el vídeo.\n\nUna CDN, siglas de red de entrega de contenido, es un conjunto de servidores en distintas regiones que almacenan temporalmente lo que consume la población cercana. Se puede conectar al servicio de almacenamiento. La primera persona de una región que pide un vídeo lo recibe desde el origen y tarda más, pero esa copia queda en el nodo local.\n\nA partir de ahí, cualquier usuario cercano lo recibe desde la copia, no solo la primera persona. La latencia se reduce muchísimo y el origen recibe menos tráfico. Es una pieza clave en plataformas que reparten contenido por todo el mundo, sobre todo cuando es multimedia.",
+      "puntos_clave": [
+        "La distancia física aumenta la latencia",
+        "La CDN tiene nodos repartidos por regiones",
+        "Guarda copias de lo que consume la zona",
+        "La primera petición es lenta y las siguientes rápidas",
+        "Reduce también la carga del origen"
+      ],
+      "cita_video": {
+        "inicio": "08:18",
+        "url": "https://www.youtube.com/watch?v=8OcPdAbSKMU&t=498s",
+        "que_cuenta": "Explica con el ejemplo de vídeos alojados en Irlanda y usuarios en Estados Unidos cómo una CDN reduce la latencia."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mapa con un servidor de origen y nodos en varias regiones, con usuarios que reciben el vídeo desde su nodo más cercano.",
+        "interaccion": "La persona elige la región de un usuario y activa o desactiva la CDN; ve el recorrido del vídeo y el tiempo estimado de espera."
+      },
+      "relacionados": ["almacenamiento-de-objetos-y-metadatos", "balanceador-y-proxy-inverso", "pipeline-de-procesado-de-video"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "balanceador-y-proxy-inverso",
+      "titulo": "Balanceador de carga y proxy inverso",
+      "resumen": "Un balanceador reparte el tráfico entre varias réplicas de un servicio, y un proxy inverso dirige cada petición al microservicio adecuado según su ruta, bajo un único dominio.",
+      "desarrollo": "Con millones de usuarios pidiendo recomendaciones o subiendo vídeos, una sola instancia de cada servicio sería un cuello de botella. Se ejecutan varias réplicas y un balanceador de carga se coloca delante para repartir las peticiones entre ellas.\n\nJunto a él suele ir un proxy inverso, que usa información de la propia petición, como su ruta, para decidir a qué servicio enviarla. Si llega una llamada a la ruta de autenticación va al servicio de usuarios, si llega a la de vídeos va al de subida, y si es la petición de recomendaciones va al servicio correspondiente. Servidores web conocidos ofrecen esta función ya hecha.\n\nLa ventaja es que se mantiene un único dominio para la aplicación, con rutas distintas por servicio, sin necesidad de un subdominio o un registro DNS por cada microservicio. El cliente ve una sola dirección y por detrás el tráfico se reparte donde corresponde.",
+      "puntos_clave": [
+        "Varias réplicas evitan cuellos de botella",
+        "El balanceador reparte la carga entre ellas",
+        "El proxy inverso enruta según la ruta de la petición",
+        "Un solo dominio sirve a todos los microservicios",
+        "Hay herramientas que ya lo ofrecen"
+      ],
+      "cita_video": {
+        "inicio": "09:51",
+        "url": "https://www.youtube.com/watch?v=8OcPdAbSKMU&t=591s",
+        "que_cuenta": "Añade balanceador y proxy inverso al diseño y muestra cómo se enrutan las rutas de registro, subida y recomendaciones."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Peticiones que entran por un único punto, se enrutan por ruta a distintos servicios y se reparten entre réplicas de cada uno.",
+        "interaccion": "La persona sube el tráfico y añade réplicas; ve cómo se distribuye la carga y a qué servicio va cada ruta."
+      },
+      "relacionados": ["cdn-y-latencia", "feed-precalculado"],
+      "avisos_rigor": []
+    }
+  ]
+}

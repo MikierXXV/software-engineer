@@ -1,0 +1,266 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 5Un array de 6 celdas y una lista enlazada con los mismos 5 valores. Elige una operación y toca una posición en cualquiera de las dos: cada una cuenta los pasos que le cuesta.",
+    "med": "Array · última operación— | Lista · última operación— | Array · en total0 pasos | Lista · en total0 pasos",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 5La lista no tiene fórmula que lleve a la posición 3: parte de la cabeza y avanza nodo a nodo.",
+    "med": "Array · última operación— | Lista · última operación— | Array · en total0 pasos | Lista · en total0 pasos",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 5Para hacer hueco en la posición 2, el array desplaza 3 elementos una celda a la derecha, empezando por el último.",
+    "med": "Array · última operación1 paso | Lista · última operación4 pasos | Array · en total1 paso | Lista · en total4 pasos",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 5El array está lleno: reserva una zona del doble de tamaño y copia sus 6 elementos, uno a uno (6 pasos).",
+    "med": "Array · última operación4 pasos | Lista · última operación4 pasos | Array · en total5 pasos | Lista · en total8 pasos",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 5El array borra la posición 0 y desplaza 6 elementos una celda a la izquierda para cerrar el hueco.",
+    "med": "Array · última operación12 pasos | Lista · última operación3 pasos | Array · en total17 pasos | Lista · en total11 pasos",
+    "problemas": [
+     "pisan \"12\"/\"8\""
+    ]
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Insertar",
+    "Borrar",
+    "Acceder",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Reto: ¿quién gana?"
+   ],
+   "medidores": [
+    "Array · última operación—",
+    "Lista · última operación—",
+    "Array · en total0 pasos",
+    "Lista · en total0 pasos"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Dos estructuras con los mismos valores. Arriba, un array: una tira de celdas contiguas numeradas, con huecos libres al final. Abajo, una lista enlazada: nodos sueltos en sitios distintos unidos por flechas, con la cabeza marcada. Se elige una operación (insertar, borrar o acceder) y se toca una posi",
+   "total": 5
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 5An array of 6 cells and a linked list with the same 5 values. Pick an operation and tap a position in either one: each counts the steps it costs.",
+    "med": "Array · last operation— | List · last operation— | Array · total0 steps | List · total0 steps",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 5The list has no formula that leads to position 3: it starts at the head and moves node by node.",
+    "med": "Array · last operation— | List · last operation— | Array · total0 steps | List · total0 steps",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 5To open a gap at position 2, the array shifts 3 elements one cell to the right, starting with the last.",
+    "med": "Array · last operation1 step | List · last operation4 steps | Array · total1 step | List · total4 steps",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 5The array is full: it reserves a zone twice as big and copies its 6 elements one by one (6 steps).",
+    "med": "Array · last operation4 steps | List · last operation4 steps | Array · total5 steps | List · total8 steps",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 5The array deletes position 0 and shifts 6 elements one cell to the left to close the gap.",
+    "med": "Array · last operation12 steps | List · last operation3 steps | Array · total17 steps | List · total11 steps",
+    "problemas": [
+     "pisan \"12\"/\"8\""
+    ]
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "Insert",
+    "Delete",
+    "Access",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Challenge: who wins?"
+   ],
+   "medidores": [
+    "Array · last operation—",
+    "List · last operation—",
+    "Array · total0 steps",
+    "List · total0 steps"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Two structures holding the same values. On top, an array: a strip of numbered, contiguous cells with free slots at the end. Below, a linked list: loose nodes in different places joined by arrows, with the head marked. You pick an operation (insert, delete or access) and tap a position: in the array ",
+   "total": 5
+  },
+  "medInicial": []
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 5Un array de 6 celdas y una lista enlazada con los mismos 5 valores. Elige una operación y toca una posición en cualquiera de las dos: cada una cuenta los pasos que le cuesta.",
+    "med": "Array · última operación— | Lista · última operación— | Array · en total0 pasos | Lista · en total0 pasos",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 5La lista no tiene fórmula que lleve a la posición 3: parte de la cabeza y avanza nodo a nodo.",
+    "med": "Array · última operación— | Lista · última operación— | Array · en total0 pasos | Lista · en total0 pasos",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 5Para hacer hueco en la posición 2, el array desplaza 3 elementos una celda a la derecha, empezando por el último.",
+    "med": "Array · última operación1 paso | Lista · última operación4 pasos | Array · en total1 paso | Lista · en total4 pasos",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 5El array está lleno: reserva una zona del doble de tamaño y copia sus 6 elementos, uno a uno (6 pasos).",
+    "med": "Array · última operación4 pasos | Lista · última operación4 pasos | Array · en total5 pasos | Lista · en total8 pasos",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 5El array borra la posición 0 y desplaza 6 elementos una celda a la izquierda para cerrar el hueco.",
+    "med": "Array · última operación12 pasos | Lista · última operación3 pasos | Array · en total17 pasos | Lista · en total11 pasos",
+    "problemas": [
+     "pisan \"12\"/\"8\""
+    ]
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Insertar",
+    "Borrar",
+    "Acceder",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Reto: ¿quién gana?"
+   ],
+   "medidores": [
+    "Array · última operación—",
+    "Lista · última operación—",
+    "Array · en total0 pasos",
+    "Lista · en total0 pasos"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Dos estructuras con los mismos valores. Arriba, un array: una tira de celdas contiguas numeradas, con huecos libres al final. Abajo, una lista enlazada: nodos sueltos en sitios distintos unidos por flechas, con la cabeza marcada. Se elige una operación (insertar, borrar o acceder) y se toca una posi",
+   "total": 5
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 5An array of 6 cells and a linked list with the same 5 values. Pick an operation and tap a position in either one: each counts the steps it costs.",
+    "med": "Array · last operation— | List · last operation— | Array · total0 steps | List · total0 steps",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 5The list has no formula that leads to position 3: it starts at the head and moves node by node.",
+    "med": "Array · last operation— | List · last operation— | Array · total0 steps | List · total0 steps",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 5To open a gap at position 2, the array shifts 3 elements one cell to the right, starting with the last.",
+    "med": "Array · last operation1 step | List · last operation4 steps | Array · total1 step | List · total4 steps",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 5The array is full: it reserves a zone twice as big and copies its 6 elements one by one (6 steps).",
+    "med": "Array · last operation4 steps | List · last operation4 steps | Array · total5 steps | List · total8 steps",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 5The array deletes position 0 and shifts 6 elements one cell to the left to close the gap.",
+    "med": "Array · last operation12 steps | List · last operation3 steps | Array · total17 steps | List · total11 steps",
+    "problemas": [
+     "pisan \"12\"/\"8\""
+    ]
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "Insert",
+    "Delete",
+    "Access",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Challenge: who wins?"
+   ],
+   "medidores": [
+    "Array · last operation—",
+    "List · last operation—",
+    "Array · total0 steps",
+    "List · total0 steps"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Two structures holding the same values. On top, an array: a strip of numbered, contiguous cells with free slots at the end. Below, a linked list: loose nodes in different places joined by arrows, with the head marked. You pick an operation (insert, delete or access) and tap a position: in the array ",
+   "total": 5
+  },
+  "medInicial": []
+ }
+}

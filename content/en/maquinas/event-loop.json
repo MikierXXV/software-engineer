@@ -1,0 +1,366 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "proporcion": [
+      2.3333333333333335,
+      0.7
+    ],
+    "alternativa": "A four-line program on one side and, around it, a call stack, a microtask queue, a macrotask queue, the output and the screen. The stack writes A, leaves a timer in the macrotasks and a then in the microtasks, and writes D. When the stack empties, microtasks (C) run first and then macrotasks (B), so the output is A D C B. With a long task the screen freezes.",
+    "resolucion": "JavaScript does one thing at a time: after the synchronous code come all the microtasks and only then one macrotask, and a long task blocks everything else, repainting included.",
+    "controles": [
+      {
+        "id": "larga",
+        "etiqueta": "Long task",
+        "opciones": [
+          {
+            "id": "no",
+            "etiqueta": "No"
+          },
+          {
+            "id": "si",
+            "etiqueta": "Yes",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "The program has four lines. The call stack runs the first: it writes “A” to the output.",
+                  "resalta": {
+                    "codigo": [
+                      0
+                    ]
+                  },
+                  "activos": [
+                    "pila"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "pila",
+                      "a": "salida",
+                      "etiqueta": "A"
+                    }
+                  ],
+                  "sub": {
+                    "salida": "A"
+                  }
+                },
+                {
+                  "texto": "setTimeout does not wait: it hands the callback to the browser, which leaves it in the macrotasks even when the delay is 0.",
+                  "resalta": {
+                    "codigo": [
+                      1
+                    ]
+                  },
+                  "mensajes": [
+                    {
+                      "de": "pila",
+                      "a": "macro",
+                      "etiqueta": "timer 0 ms"
+                    }
+                  ],
+                  "sub": {
+                    "macro": "callback B"
+                  }
+                },
+                {
+                  "texto": "The already-resolved promise queues its .then in the microtasks.",
+                  "resalta": {
+                    "codigo": [
+                      2
+                    ]
+                  },
+                  "mensajes": [
+                    {
+                      "de": "pila",
+                      "a": "micro",
+                      "etiqueta": ".then"
+                    }
+                  ],
+                  "sub": {
+                    "micro": "then C"
+                  }
+                },
+                {
+                  "texto": "The fourth line is synchronous: it runs right away and writes “D”.",
+                  "resalta": {
+                    "codigo": [
+                      3
+                    ]
+                  },
+                  "mensajes": [
+                    {
+                      "de": "pila",
+                      "a": "salida",
+                      "etiqueta": "D"
+                    }
+                  ],
+                  "sub": {
+                    "salida": "A D"
+                  }
+                },
+                {
+                  "texto": "Before going on, a long task —a three-second calculation— occupies the stack. Nothing can interrupt it.",
+                  "activos": [
+                    "pila"
+                  ],
+                  "sub": {
+                    "pila": "long calculation"
+                  },
+                  "estados": {
+                    "pila": "error"
+                  }
+                },
+                {
+                  "texto": "While it lasts, neither repainting nor clicks are handled: the page is frozen.",
+                  "estados": {
+                    "pila": "error",
+                    "pantalla": "error",
+                    "micro": "atenuado",
+                    "macro": "atenuado"
+                  },
+                  "sub": {
+                    "pantalla": "frozen"
+                  }
+                },
+                {
+                  "texto": "When it ends, the stack empties and the loop resumes its usual order: “C” and then “B”. The fix is to break heavy work into pieces.",
+                  "mensajes": [
+                    {
+                      "de": "micro",
+                      "a": "pila",
+                      "etiqueta": "then C"
+                    },
+                    {
+                      "de": "macro",
+                      "a": "pila",
+                      "etiqueta": "callback B"
+                    }
+                  ],
+                  "sub": {
+                    "salida": "A D C B",
+                    "pila": "of calls",
+                    "pantalla": "repaints"
+                  },
+                  "estados": {
+                    "pantalla": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "codigo",
+        "x": 18,
+        "y": 18,
+        "etiqueta": "main.js",
+        "tipo": "codigo",
+        "lineas": [
+          "log('A')",
+          "setTimeout(() => log('B'), 0)",
+          "Promise.resolve().then(() => log('C'))",
+          "log('D')"
+        ],
+        "movil": [
+          50,
+          12
+        ]
+      },
+      {
+        "id": "pila",
+        "x": 18,
+        "y": 80,
+        "etiqueta": "Stack",
+        "sub": "of calls",
+        "rol": "acento",
+        "movil": [
+          25,
+          32
+        ]
+      },
+      {
+        "id": "micro",
+        "x": 56,
+        "y": 22,
+        "etiqueta": "Microtasks",
+        "tipo": "cilindro",
+        "movil": [
+          25,
+          66
+        ]
+      },
+      {
+        "id": "macro",
+        "x": 56,
+        "y": 80,
+        "etiqueta": "Macrotasks",
+        "tipo": "cilindro",
+        "movil": [
+          75,
+          66
+        ]
+      },
+      {
+        "id": "salida",
+        "x": 90,
+        "y": 22,
+        "etiqueta": "Output",
+        "sub": "—",
+        "movil": [
+          75,
+          36
+        ]
+      },
+      {
+        "id": "pantalla",
+        "x": 90,
+        "y": 80,
+        "etiqueta": "Screen",
+        "sub": "repaints",
+        "movil": [
+          50,
+          90
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "pila",
+        "a": "salida"
+      },
+      {
+        "de": "pila",
+        "a": "macro",
+        "estilo": "punteado"
+      },
+      {
+        "de": "pila",
+        "a": "micro",
+        "estilo": "punteado"
+      },
+      {
+        "de": "micro",
+        "a": "pila"
+      },
+      {
+        "de": "macro",
+        "a": "pila"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The program has four lines. The call stack runs the first: it writes “A” to the output.",
+        "resalta": {
+          "codigo": [
+            0
+          ]
+        },
+        "activos": [
+          "pila"
+        ],
+        "mensajes": [
+          {
+            "de": "pila",
+            "a": "salida",
+            "etiqueta": "A"
+          }
+        ],
+        "sub": {
+          "salida": "A"
+        }
+      },
+      {
+        "texto": "setTimeout does not wait: it hands the callback to the browser, which leaves it in the macrotasks even when the delay is 0.",
+        "resalta": {
+          "codigo": [
+            1
+          ]
+        },
+        "mensajes": [
+          {
+            "de": "pila",
+            "a": "macro",
+            "etiqueta": "timer 0 ms"
+          }
+        ],
+        "sub": {
+          "macro": "callback B"
+        }
+      },
+      {
+        "texto": "The already-resolved promise queues its .then in the microtasks.",
+        "resalta": {
+          "codigo": [
+            2
+          ]
+        },
+        "mensajes": [
+          {
+            "de": "pila",
+            "a": "micro",
+            "etiqueta": ".then"
+          }
+        ],
+        "sub": {
+          "micro": "then C"
+        }
+      },
+      {
+        "texto": "The fourth line is synchronous: it runs right away and writes “D”.",
+        "resalta": {
+          "codigo": [
+            3
+          ]
+        },
+        "mensajes": [
+          {
+            "de": "pila",
+            "a": "salida",
+            "etiqueta": "D"
+          }
+        ],
+        "sub": {
+          "salida": "A D"
+        }
+      },
+      {
+        "texto": "The stack is empty. The loop looks at the microtasks first: it runs the then and writes “C”.",
+        "mensajes": [
+          {
+            "de": "micro",
+            "a": "pila",
+            "etiqueta": "then C"
+          },
+          {
+            "de": "pila",
+            "a": "salida",
+            "etiqueta": "C"
+          }
+        ],
+        "sub": {
+          "salida": "A D C",
+          "micro": "—"
+        }
+      },
+      {
+        "texto": "Only when no microtask is left does a macrotask get its turn: the setTimeout writes “B”. Between tasks the browser may repaint.",
+        "mensajes": [
+          {
+            "de": "macro",
+            "a": "pila",
+            "etiqueta": "callback B"
+          }
+        ],
+        "sub": {
+          "salida": "A D C B",
+          "macro": "—"
+        },
+        "estados": {
+          "pantalla": "ok"
+        }
+      }
+    ]
+  }
+}

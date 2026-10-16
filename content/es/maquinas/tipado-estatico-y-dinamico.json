@@ -1,0 +1,208 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Un fragmento de código que pasa un texto donde se espera un número, el compilador y la ejecución. En un lenguaje dinámico el compilador no mira los tipos y el error aparece al ejecutar, quizá ante un cliente. En uno estático el error se marca antes de ejecutar, al escribir el código.",
+    "resolucion": "El tipado estático adelanta una clase de errores del momento de ejecución al de escritura. El dinámico es más flexible, pero los errores de tipo esperan a que el código se ejecute.",
+    "controles": [
+      {
+        "id": "modelo",
+        "etiqueta": "Modelo de tipos",
+        "opciones": [
+          {
+            "id": "dinamico",
+            "etiqueta": "Dinámico"
+          },
+          {
+            "id": "estatico",
+            "etiqueta": "Estático",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "codigo",
+                  "lineas": [
+                    "función celebrar(edad: número)",
+                    "celebrar(\"treinta\")"
+                  ]
+                },
+                {
+                  "id": "compilador",
+                  "sub": "comprueba los tipos"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Aquí cada variable declara su tipo: «edad» solo puede ser un número.",
+                  "resalta": {
+                    "codigo": [
+                      0
+                    ]
+                  },
+                  "activos": [
+                    "codigo"
+                  ]
+                },
+                {
+                  "texto": "El compilador revisa el código antes de ejecutarlo y ve un texto donde se esperaba un número.",
+                  "mensajes": [
+                    {
+                      "de": "codigo",
+                      "a": "compilador"
+                    }
+                  ],
+                  "estados": {
+                    "compilador": "error"
+                  },
+                  "sub": {
+                    "compilador": "error de tipo"
+                  }
+                },
+                {
+                  "texto": "El programa no llega a ejecutarse: el fallo se ve mientras se escribe.",
+                  "estados": {
+                    "compilador": "error",
+                    "ejecucion": "atenuado"
+                  },
+                  "sub": {
+                    "ejecucion": "no se ejecuta"
+                  }
+                },
+                {
+                  "texto": "Se corrige el valor y el compilador deja pasar el programa.",
+                  "mensajes": [
+                    {
+                      "de": "compilador",
+                      "a": "ejecucion"
+                    }
+                  ],
+                  "estados": {
+                    "compilador": "ok",
+                    "ejecucion": "ok"
+                  },
+                  "sub": {
+                    "compilador": "sin errores",
+                    "ejecucion": "funciona"
+                  }
+                },
+                {
+                  "texto": "El error se descubrió pronto y barato. A cambio, hay que escribir los tipos.",
+                  "activos": [
+                    "compilador"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "codigo",
+        "tipo": "codigo",
+        "x": 18,
+        "y": 50,
+        "etiqueta": "Código",
+        "lineas": [
+          "función celebrar(edad)",
+          "celebrar(\"treinta\")"
+        ],
+        "movil": [
+          50,
+          14
+        ]
+      },
+      {
+        "id": "compilador",
+        "x": 56,
+        "y": 50,
+        "etiqueta": "Antes de ejecutar",
+        "sub": "no mira los tipos",
+        "movil": [
+          50,
+          44
+        ]
+      },
+      {
+        "id": "ejecucion",
+        "x": 90,
+        "y": 50,
+        "etiqueta": "Ejecución",
+        "movil": [
+          50,
+          76
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "codigo",
+        "a": "compilador"
+      },
+      {
+        "de": "compilador",
+        "a": "ejecucion"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Aquí las variables no declaran su tipo: «edad» acepta lo que se le dé.",
+        "resalta": {
+          "codigo": [
+            0
+          ]
+        },
+        "activos": [
+          "codigo"
+        ]
+      },
+      {
+        "texto": "Antes de ejecutar nadie revisa los tipos: el código pasa tal cual.",
+        "mensajes": [
+          {
+            "de": "codigo",
+            "a": "compilador"
+          }
+        ],
+        "estados": {
+          "compilador": "ok"
+        },
+        "sub": {
+          "compilador": "sin errores"
+        }
+      },
+      {
+        "texto": "El programa se ejecuta en producción y llega a la segunda línea.",
+        "mensajes": [
+          {
+            "de": "compilador",
+            "a": "ejecucion"
+          }
+        ],
+        "resalta": {
+          "codigo": [
+            1
+          ]
+        }
+      },
+      {
+        "texto": "Usar el texto «treinta» como número falla en ese momento, quizá ante un cliente.",
+        "estados": {
+          "ejecucion": "error"
+        },
+        "sub": {
+          "ejecucion": "error al ejecutar"
+        }
+      },
+      {
+        "texto": "El error existía desde que se escribió, pero no se vio hasta ejecutarlo. Prueba la opción estática.",
+        "activos": [
+          "ejecucion"
+        ],
+        "estados": {
+          "ejecucion": "error"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "mecanica": "grafo-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Un grafo de nueve nodos, de la A a la I, recorrido desde un nodo de origen que se cambia tocándolo. A la derecha (debajo, en pantallas estrechas) se ve la frontera: la estructura que guarda lo pendiente, que es una cola en el recorrido en anchura, una pila en el de profundidad y una cola de prioridad en Dijkstra; la ficha que sale es la de la cabeza de la cola, la de la cima de la pila o la de menor coste. Las aristas gruesas marcan por dónde se ha descubierto cada nodo: se abren en abanico con la cola y se hunden por un camino con la pila. Tres filas guardan el orden de visita de cada recorrido sobre el mismo grafo para poder compararlos. Se avanza con el botón y, en modo reto, hay que señalar qué nodo sale ahora.",
+    "resolucion": "El grafo no cambia: cambia la estructura que guarda lo pendiente. Una cola explora por niveles, una pila se hunde por un camino hasta el fondo, y una cola de prioridad con costes encuentra el camino más barato.",
+    "grafo": {
+      "origen": "A",
+      "nodos": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "aristas": [
+        [
+          "A",
+          "B",
+          4
+        ],
+        [
+          "A",
+          "C",
+          2
+        ],
+        [
+          "A",
+          "D",
+          7
+        ],
+        [
+          "B",
+          "E",
+          3
+        ],
+        [
+          "C",
+          "F",
+          5
+        ],
+        [
+          "C",
+          "D",
+          3
+        ],
+        [
+          "D",
+          "G",
+          4
+        ],
+        [
+          "E",
+          "F",
+          6
+        ],
+        [
+          "F",
+          "G",
+          2
+        ],
+        [
+          "E",
+          "H",
+          5
+        ],
+        [
+          "F",
+          "H",
+          4
+        ],
+        [
+          "F",
+          "I",
+          3
+        ],
+        [
+          "G",
+          "I",
+          5
+        ],
+        [
+          "H",
+          "I",
+          2
+        ]
+      ],
+      "posiciones": {
+        "ancha": {
+          "A": [
+            40,
+            150
+          ],
+          "B": [
+            120,
+            60
+          ],
+          "C": [
+            120,
+            150
+          ],
+          "D": [
+            120,
+            240
+          ],
+          "E": [
+            230,
+            60
+          ],
+          "F": [
+            230,
+            150
+          ],
+          "G": [
+            230,
+            240
+          ],
+          "H": [
+            340,
+            95
+          ],
+          "I": [
+            340,
+            205
+          ]
+        },
+        "estrecha": {
+          "A": [
+            40,
+            112
+          ],
+          "B": [
+            108,
+            36
+          ],
+          "C": [
+            108,
+            112
+          ],
+          "D": [
+            108,
+            188
+          ],
+          "E": [
+            196,
+            36
+          ],
+          "F": [
+            196,
+            112
+          ],
+          "G": [
+            196,
+            188
+          ],
+          "H": [
+            292,
+            74
+          ],
+          "I": [
+            292,
+            150
+          ]
+        }
+      }
+    },
+    "rotulos": {
+      "gv_ctl_algo": "Recorrido",
+      "gv_op_bfs": "En anchura (cola)",
+      "gv_op_dfs": "En profundidad (pila)",
+      "gv_op_dij": "Dijkstra (prioridad)",
+      "gv_btn_visitar": "Visitar el siguiente",
+      "gv_btn_reto": "Reto: ¿qué nodo sale?",
+      "gv_m_visitados": "Visitados",
+      "gv_m_frontera": "En la frontera",
+      "gv_de": "{k} de {max}",
+      "gv_aria_nodo": "Nodo {id}: pulsa para empezar el recorrido desde aquí",
+      "gv_aria_reto_nodo": "Nodo {id}: pulsa para responder",
+      "gv_aria_reto_ficha": "Ficha {id}: pulsa para responder",
+      "gv_aria_ficha": "Ficha {id} de la frontera",
+      "gv_aria_rancia": "Ficha {id} repetida: ya estaba visitado",
+      "gv_front_cola": "Frontera: cola",
+      "gv_front_pila": "Frontera: pila",
+      "gv_front_prio": "Frontera: cola de prioridad",
+      "gv_regla_cola": "sale el primero que entró",
+      "gv_regla_pila": "sale el último que entró",
+      "gv_regla_prio": "sale el de menor coste",
+      "gv_vacia": "vacía",
+      "gv_sin_empezar": "vacía",
+      "gv_sale_der": "sale ▸",
+      "gv_sale_izq": "◂ sale",
+      "gv_entra": "entra",
+      "gv_orden": "Orden de visita",
+      "gv_fila_cola": "Cola",
+      "gv_fila_pila": "Pila",
+      "gv_fila_prio": "Prioridad",
+      "gv_ninguna": "—",
+      "gv_y": " y ",
+      "gv_y_ultimo": " y ",
+      "gv_intro_cola": "Empezamos en **{id}**: es lo único en la cola. Una cola saca siempre al que lleva más tiempo esperando. Pulsa «Visitar el siguiente», o toca otro nodo para cambiar el origen.",
+      "gv_intro_pila": "Empezamos en **{id}**: es lo único en la pila. Una pila saca siempre al último que entró. Pulsa «Visitar el siguiente», o toca otro nodo para cambiar el origen.",
+      "gv_intro_prio": "Empezamos en **{id}** con distancia 0. La cola de prioridad saca siempre al pendiente más barato; los números junto a los nodos son sus distancias.",
+      "gv_ya": "El recorrido ha terminado. Reinicia, cambia de recorrido o toca otro nodo para empezar de nuevo.",
+      "gv_sale_cola": "Sale **{id}** de la cabeza de la cola (el primero en entrar).",
+      "gv_entran_cola": "Entran al final sus vecinos aún no descubiertos: {lista}.",
+      "gv_sin_vecinos": "No tiene vecinos nuevos: no entra nada.",
+      "gv_fin_cola": "Recorrido **en anchura** terminado: {orden}. Visitó nivel a nivel, como una onda.",
+      "gv_descarta": "Antes salieron {n} {n|repetido|repetidos} que ya estaban visitados: se descartan.",
+      "gv_sale_pila": "Sale **{id}** de la cima de la pila (el último en entrar).",
+      "gv_entran_pila": "Entran sus vecinos sin visitar: {lista}. Saldrá primero el último en entrar, **{ultimo}**.",
+      "gv_fin_pila": "Recorrido **en profundidad** terminado: {orden}. Siguió un camino hasta el fondo antes de volver.",
+      "gv_sobran": "En la pila quedaban {n} {n|repetido|repetidos} ya visitados: se descartan y la pila se vacía.",
+      "gv_sale_prio": "Sale **{id}** (distancia {d}), el pendiente más barato: ya es definitiva.",
+      "gv_dij_nuevo": "{x} = {d}",
+      "gv_dij_mejora": "{x} baja de {a} a {b}",
+      "gv_dij_cambios": "Mejora a sus vecinos: {lista}.",
+      "gv_dij_sin": "Ningún vecino mejora.",
+      "gv_fin_prio": "Todo calculado: {orden}. Las aristas gruesas son los caminos más baratos desde el origen, aunque no sean los de menos saltos.",
+      "gv_ficha_cola": "La ficha {id} espera su turno: en la cola sale primero la que lleva más tiempo.",
+      "gv_ficha_pila": "La ficha {id} espera su turno: en la pila sale primero la última que entró.",
+      "gv_ficha_prio": "La ficha {id} espera su turno: en la cola de prioridad sale primero la más barata.",
+      "gv_reto_on": "Reto activado: antes de cada visita, señala tú el nodo que sale.",
+      "gv_reto_off": "Reto desactivado.",
+      "gv_reto_cola": "En la cola, ¿qué nodo sale ahora? Toca el nodo en el grafo o su ficha.",
+      "gv_reto_pila": "En la pila, ¿qué nodo sale ahora? Toca el nodo en el grafo o su ficha.",
+      "gv_reto_prio": "En la cola de prioridad, ¿qué nodo sale ahora? Toca el nodo en el grafo o su ficha.",
+      "gv_reto_ok": "¡Eso es!",
+      "gv_reto_fallo": "No: sale **{id}**, porque {regla}."
+    }
+  }
+}

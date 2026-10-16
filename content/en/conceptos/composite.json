@@ -1,0 +1,162 @@
+{
+  "id": "composite",
+  "familia_id": "diseno-software",
+  "orden": 5,
+  "simbolo": "Cp",
+  "titulo": "Composite",
+  "sinonimos": [
+    "composite",
+    "compuesto",
+    "object tree",
+    "árbol de objetos",
+    "entity hierarchy",
+    "jerarquía de entidades",
+    "leaf and composite",
+    "hoja y compuesto",
+    "recursive structure",
+    "estructura recursiva",
+    "structural pattern",
+    "patrón estructural",
+    "Unity"
+  ],
+  "resumen": "Composite organizes objects into a tree where leaves and composites share the same interface, so client code treats a simple piece and a group the same way. The composite forwards each command to its children, as in a game engine's hierarchies, folders or menus.",
+  "idea": "Composite arranges objects in a tree where leaves and composites share one interface, so the client treats a single piece and a group the same way.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Russian nesting dolls",
+        "texto": "Open one and another appears, until you reach one that holds nothing. The composite works the same way: it holds pieces that are **leaves** or **other composites**, and from outside they are all treated alike. The difference: each doll holds just one; a composite, as many as it likes.",
+        "icono": "arbol"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Entities that nest",
+      "texto": "In an engine like **Unity**, every scene element is an entity and can have children: a character has its weapons as children, and moving or rotating the parent drags the children along."
+    },
+    {
+      "titulo": "A common type",
+      "texto": "You declare an abstraction, the entity, with the shared operations. Any instance can contain others of the same type, each able to hold more: a **recursive** tree structure."
+    },
+    {
+      "titulo": "Leaf and composite",
+      "texto": "The **leaf** is a simple element with no children, like a sphere. The **composite**, an octopus whose tentacles are made of spheres, also holds a collection of entities."
+    },
+    {
+      "titulo": "The composite forwards",
+      "texto": "When you run any operation, the composite applies it to its children, which may be leaves or other composites. It makes no difference whether the octopus has five, twenty or thirty spheres."
+    },
+    {
+      "titulo": "The client can’t tell",
+      "texto": "From outside, a simple entity and a composite one are the same: the system asks to draw and the composite asks its parts, without the calling code changing."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "A sphere and an octopus with the same interface",
+    "intro": "Everything inherits from the same type, so moving or drawing works the same on a leaf as on a whole tree.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Leaf and composite",
+        "codigo": "abstract class Entity {\n  abstract move(dx: number, dy: number): void\n  abstract draw(): void\n}\n\nclass Sphere extends Entity {             // leaf: no children\n  constructor(private x: number, private y: number) { super() }\n  move(dx: number, dy: number) { this.x += dx; this.y += dy }\n  draw() { console.log(\"sphere at\", this.x, this.y) }\n}\n\nclass Composite extends Entity {          // holds other entities\n  private children: Entity[] = []\n  add(e: Entity) { this.children.push(e) }\n  move(dx: number, dy: number) { this.children.forEach(c => c.move(dx, dy)) }\n  draw() { this.children.forEach(c => c.draw()) }\n}\n\nconst octopus = new Composite()\nfor (let i = 0; i < 5; i++) octopus.add(new Sphere(i, 0))\nconst scene = new Composite()\nscene.add(octopus)\nscene.add(new Sphere(9, 9))\n\nscene.move(1, 0)      // drags the octopus and its spheres\nscene.draw()          // the caller doesn't know how many pieces there are",
+        "nota": "Moving the scene **drags** the octopus and its spheres; the caller can’t tell a piece from a group."
+      },
+      {
+        "etiqueta": "Boss and minions",
+        "codigo": "abstract class Entity { abstract update(): void }\n\nclass Minion extends Entity {\n  update() { console.log(\"the minion moves\") }\n}\n\nclass Boss extends Entity {\n  private minions: Entity[] = []\n  spawn() { this.minions.push(new Minion()) }\n  update() {\n    console.log(\"the boss acts\")\n    this.minions.forEach(m => m.update())   // each one handles its own\n  }\n}\n\nconst boss = new Boss()\nboss.spawn()\nconst level: Entity[] = [boss, new Minion()]\nfor (const e of level) e.update()           // top-level entities only",
+        "nota": "The loop only calls `update` on **top-level** entities; the boss takes care of its own."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the source’s examples (the sphere octopus and the boss with minions), but the lines are this site’s, not the video’s."
+  },
+  "error_tipico": {
+    "titulo": "Operations that only suit one side",
+    "texto": "The price is some generality: the common interface must serve leaves and composites, and operations like **adding a child** only make sense on one of them. In TypeScript it's usually solved by keeping `add` on the composite only, at the price of the client having to know which is which to build the tree."
+  },
+  "cuando": {
+    "si": [
+      "You have a **recursive structure**: game scenes, interfaces, folders, menus.",
+      "You want the client to **treat alike** a single piece and a group.",
+      "The number and shape of the parts **must not change** the code that uses them."
+    ],
+    "no": [
+      "The hierarchy is **flat** or the pieces share no operations: forcing a common interface fills the leaves with empty methods."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "The parent coordinates",
+      "texto": "The parent encapsulates the coordination logic and can change how its children behave depending on its state, for example speeding up the spheres that remain."
+    },
+    {
+      "titulo": "Where it shows up",
+      "texto": "In graphics environments, video games, interfaces, file systems and menu trees."
+    }
+  ],
+  "puntos_clave": [
+    "Recursive structure: a node can contain nodes of the same type, forming a tree",
+    "Leaves and composites share an interface, so the client doesn't distinguish between one and a group",
+    "The composite forwards operations to its children; the parent's transformations are passed on",
+    "The number and shape of the parts doesn't change the code that uses it",
+    "Typical in game engines, interfaces, folders and menus"
+  ],
+  "matices": [
+    "In the video's game, the boss's minions die when it dies: that's a decision of that game, not a property of the pattern.",
+    "The connection with Unity's internals is a simplification: the idea is discussed, not its real implementation.",
+    "The octopus example comes from the author's academic exercise and is illustrative."
+  ],
+  "video": {
+    "id": "ES3DnAPted0",
+    "titulo": "COMPOSITE (Así Es Como Funciona Unity) | PATRONES de DISEÑO",
+    "inicio": "00:32",
+    "segundos": 32,
+    "url": "https://www.youtube.com/watch?v=ES3DnAPted0&t=32s",
+    "que_cuenta": "Presents the pattern with the example of Unity's object hierarchy and the recursive tree structure.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Introducción"
+      },
+      {
+        "inicio": 32,
+        "titulo": "Explicación del Composite"
+      },
+      {
+        "inicio": 110,
+        "titulo": "Patrocinador"
+      },
+      {
+        "inicio": 161,
+        "titulo": "Ejemplo"
+      },
+      {
+        "inicio": 320,
+        "titulo": "Diagrama ML"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "3qTmBcxGlWk",
+      "titulo": "Las PIEZAS FUNDAMENTALES de la PROGRAMACIÓN ORIENTADA A OBJETOS"
+    },
+    {
+      "id": "xtaqMX0OvH0",
+      "titulo": "Ya usas estos 5 Patrones de Diseño (aunque no sepas cómo se llaman)"
+    }
+  ],
+  "relacionados": [
+    "decorator",
+    "arboles-heaps-y-tries",
+    "patrones-de-diseno",
+    "dom-y-dom-virtual"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A tree of entities with a boss at the root and minions, weapons and accessories as children, next to a scene view with their positions; a command —move, draw— enters through the parent and is distributed to each piece, and a class diagram shows component, leaf and composite.",
+    "interaccion": "The user drags the parent node and sees the children move, adds or removes pieces from the composite and checks that the command propagates without changing the client code."
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A mistake in a requirement is discovered while testing the product, and we see how much it costs to fix in each approach. In waterfall, five staggered phases force you to go back through all of them to the requirement. In agile, short iterations with the customer testing each version find the flaw sooner and the fix fits in a single iteration.",
+    "resolucion": "Waterfall is predictable if requirements don't change, but a mistake found late forces you to go back through everything. Iterations shorten the feedback loop, which is why the mistake costs little.",
+    "controles": [
+      {
+        "id": "enfoque",
+        "etiqueta": "Approach",
+        "opciones": [
+          {
+            "id": "cascada",
+            "etiqueta": "Waterfall"
+          },
+          {
+            "id": "agil",
+            "etiqueta": "Iterative (agile)",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "req",
+                  "oculto": true
+                },
+                {
+                  "id": "dis",
+                  "oculto": true
+                },
+                {
+                  "id": "cod",
+                  "oculto": true
+                },
+                {
+                  "id": "pru",
+                  "oculto": true
+                },
+                {
+                  "id": "ent",
+                  "oculto": true
+                },
+                {
+                  "id": "i1",
+                  "x": 14,
+                  "y": 50,
+                  "etiqueta": "Iteration 1",
+                  "sub": "basic version"
+                },
+                {
+                  "id": "i2",
+                  "x": 40,
+                  "y": 50,
+                  "etiqueta": "Iteration 2",
+                  "sub": "+ more features"
+                },
+                {
+                  "id": "i3",
+                  "x": 66,
+                  "y": 50,
+                  "etiqueta": "Iteration 3",
+                  "sub": "+ more features"
+                },
+                {
+                  "id": "cli",
+                  "tipo": "ficha",
+                  "x": 40,
+                  "y": 14,
+                  "etiqueta": "Customer tests",
+                  "rol": "acento"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "i1",
+                  "a": "i2"
+                },
+                {
+                  "de": "i2",
+                  "a": "i3"
+                },
+                {
+                  "de": "cli",
+                  "a": "i1",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                },
+                {
+                  "de": "cli",
+                  "a": "i2",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                },
+                {
+                  "de": "cli",
+                  "a": "i3",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The product is built in short iterations, and each one delivers something that can be tested.",
+                  "activos": [
+                    "i1"
+                  ]
+                },
+                {
+                  "texto": "The customer tries the first version and gives feedback right away.",
+                  "mensajes": [
+                    {
+                      "de": "cli",
+                      "a": "i1"
+                    }
+                  ]
+                },
+                {
+                  "texto": "In the second iteration the customer notices a requirement was misunderstood.",
+                  "mensajes": [
+                    {
+                      "de": "cli",
+                      "a": "i2"
+                    }
+                  ],
+                  "estados": {
+                    "i2": "error"
+                  }
+                },
+                {
+                  "texto": "It is fixed in the next iteration: the mistake cost one iteration, not a whole project.",
+                  "mensajes": [
+                    {
+                      "de": "i2",
+                      "a": "i3"
+                    }
+                  ],
+                  "estados": {
+                    "i3": "ok"
+                  },
+                  "sub": {
+                    "i3": "requirement fixed"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "req",
+        "x": 12,
+        "y": 12,
+        "etiqueta": "Requirements"
+      },
+      {
+        "id": "dis",
+        "x": 31,
+        "y": 32,
+        "etiqueta": "Design"
+      },
+      {
+        "id": "cod",
+        "x": 50,
+        "y": 52,
+        "etiqueta": "Code"
+      },
+      {
+        "id": "pru",
+        "x": 69,
+        "y": 72,
+        "etiqueta": "Testing"
+      },
+      {
+        "id": "ent",
+        "x": 88,
+        "y": 90,
+        "etiqueta": "Delivery"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "req",
+        "a": "dis"
+      },
+      {
+        "de": "dis",
+        "a": "cod"
+      },
+      {
+        "de": "cod",
+        "a": "pru"
+      },
+      {
+        "de": "pru",
+        "a": "ent"
+      },
+      {
+        "de": "pru",
+        "a": "cod",
+        "oculto": true,
+        "estilo": "punteado"
+      },
+      {
+        "de": "cod",
+        "a": "dis",
+        "oculto": true,
+        "estilo": "punteado"
+      },
+      {
+        "de": "dis",
+        "a": "req",
+        "oculto": true,
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "In waterfall, each phase starts when the previous one ends and there is no going back.",
+        "activos": [
+          "req",
+          "dis",
+          "cod",
+          "pru",
+          "ent"
+        ]
+      },
+      {
+        "texto": "Requirements, design and code go by without anything working to look at.",
+        "mensajes": [
+          {
+            "de": "req",
+            "a": "dis"
+          },
+          {
+            "de": "dis",
+            "a": "cod"
+          }
+        ]
+      },
+      {
+        "texto": "On reaching testing, it turns out a requirement was misunderstood.",
+        "activos": [
+          "pru"
+        ],
+        "estados": {
+          "pru": "error",
+          "req": "error"
+        }
+      },
+      {
+        "texto": "You have to go back: code, design and requirements, and come down through every phase again.",
+        "muestra": [
+          "pru>cod",
+          "cod>dis",
+          "dis>req"
+        ],
+        "mensajes": [
+          {
+            "de": "pru",
+            "a": "cod"
+          },
+          {
+            "de": "cod",
+            "a": "dis"
+          },
+          {
+            "de": "dis",
+            "a": "req"
+          }
+        ],
+        "estados": {
+          "req": "error"
+        }
+      },
+      {
+        "texto": "The cost: almost the whole project is redone, and the customer saw nothing until the end.",
+        "activos": [
+          "req",
+          "dis",
+          "cod",
+          "pru"
+        ],
+        "estados": {
+          "req": "error",
+          "dis": "error",
+          "cod": "error",
+          "pru": "error"
+        }
+      }
+    ]
+  }
+}

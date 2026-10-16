@@ -1,0 +1,155 @@
+{
+  "id": "spec-driven-development",
+  "familia_id": "ia-agentes",
+  "orden": 8,
+  "simbolo": "SDD",
+  "titulo": "Spec-driven development (SDD)",
+  "sinonimos": [
+    "spec-driven development",
+    "desarrollo guiado por especificaciones",
+    "spec-first",
+    "spec-anchored",
+    "spec-as-source",
+    "EARS",
+    "Gherkin",
+    "specification",
+    "especificación",
+    "requirements",
+    "requisitos"
+  ],
+  "resumen": "In spec-driven development the main artifact is the specification and the AI generates and validates the code from it. There are three degrees of commitment (spec-first, spec-anchored, spec-as-source) and formats like EARS and Gherkin that turn each requirement into a test.",
+  "idea": "In spec-driven development the main artifact is the specification: AI generates and validates the code from it.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "AI as a compiler",
+        "texto": "Taken to the extreme, nobody would touch the code, **only the specification**, as if the AI were a compiler. The comparison has limits: a model is not deterministic.",
+        "icono": "fabrica"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The specification is the center",
+      "texto": "It describes what the software must do: user stories, requirements or a more formal notation."
+    },
+    {
+      "titulo": "The AI translates it into code",
+      "texto": "And checks that the result meets it."
+    },
+    {
+      "titulo": "Specify, implement, validate",
+      "texto": "And repeat. The quality of the first decides the quality of the last."
+    },
+    {
+      "titulo": "Every requirement, verifiable",
+      "texto": "With formats like EARS or Gherkin, each requirement maps almost one-to-one to a test."
+    },
+    {
+      "titulo": "One fixed format per project",
+      "texto": "None is mandatory: what matters is to fix one and require the agents to follow it."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Three degrees of commitment",
+    "intro": "How much the specification rules over the code.",
+    "columnas": [
+      "Spec-first",
+      "Spec-anchored",
+      "Spec-as-source"
+    ],
+    "filas": [
+      {
+        "criterio": "The specification",
+        "valores": [
+          "Written in detail, implementation is delegated and then the document is forgotten",
+          "Kept and updated together with the code, so the product can evolve",
+          "The only thing the person edits"
+        ]
+      },
+      {
+        "criterio": "The code",
+        "valores": [
+          "Implemented by the AI from it",
+          "Evolves along with the specification",
+          "Always regenerated from the specification, never touched by hand"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Handing over a vague specification",
+    "texto": "The vague requirements of a client brief have to be **sharpened before** giving them to a model: the quality of the specification decides the quality of the code."
+  },
+  "cuando": {
+    "si": [
+      "You can write **verifiable** requirements and want each one to have its test.",
+      "You want a reviewer to check that **no requirement was left without a test**.",
+      "You want people to review the scenarios before anything is implemented."
+    ],
+    "no": [
+      "A model is not deterministic: two runs can differ, and the compiler comparison **wobbles**.",
+      "Tools claim levels they don't always meet in practice: look at how they really work."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "EARS",
+      "texto": "A short template in the style of “when X happens, the system shall do Y”. Each requirement describes a behavior and maps almost one-to-one to a test."
+    },
+    {
+      "titulo": "Gherkin",
+      "texto": "It writes scenarios with a starting situation, an event and an expected result, with an identifier. A test is derived from each, and people can review them before implementing. User stories with acceptance criteria work too."
+    },
+    {
+      "titulo": "SDD is not the same as a harness",
+      "texto": "SDD is a specific flow, not a synonym for a harness: you can build a harness that implements it, just as you can build one for TDD."
+    }
+  ],
+  "puntos_clave": [
+    "The specification, not the code, is the source of truth",
+    "Cycle: specify, implement, validate and repeat; a vague specification gives incorrect code",
+    "Three degrees: spec-first (used and forgotten), spec-anchored (maintained) and spec-as-source (code regenerated)",
+    "The model isn't deterministic: the compiler analogy has limits",
+    "EARS and Gherkin make each requirement verifiable and translatable into a test"
+  ],
+  "matices": [
+    "SDD is a young approach and is presented as a promise; its effectiveness against other flows isn't demonstrated in the videos.",
+    "Definitions change by source, as the video itself acknowledges, and the description of specific tools depends on versions that may have evolved.",
+    "EARS and Gherkin are options among several, not requirements of the method.",
+    "The three levels follow Birgitta Böckeler's classification (martinfowler.com, October 2025). In it, spec-first includes having an AI assistant generate the code; the same author notes that several tools that claim to go further stay at spec-first."
+  ],
+  "video": {
+    "id": "ElGlTv2A_bM",
+    "titulo": "Esto es lo que Aprendí Adaptando Claude Code para SDD",
+    "inicio": "02:03",
+    "segundos": 123,
+    "url": "https://www.youtube.com/watch?v=ElGlTv2A_bM&t=123s",
+    "que_cuenta": "Defines SDD as a specific flow and explains the idea of using the specification as the origin of the code."
+  },
+  "tambien_en": [
+    {
+      "id": "XSFxZ5cf5xo",
+      "titulo": "La Nueva Forma de Programar (sin VibeCoding)"
+    },
+    {
+      "id": "PoXC6XcVa1M",
+      "titulo": "Implemento el sistema de Agentes de Uncle Bob, te lo muestro"
+    }
+  ],
+  "relacionados": [
+    "harness-engineering",
+    "humano-en-el-bucle",
+    "tdd",
+    "patrones-agenticos",
+    "cascada-y-agil"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Three lanes (spec-first, anchored, as-source) with the spec and code pieces, marking what is edited by hand and what is generated in each. Below, a list of EARS requirements with an arrow from each to its test, and Gherkin scenarios that produce tests.",
+    "interaccion": "The user edits a requirement and sees what is regenerated depending on the chosen lane; removes a test and checks that the requirement is marked as uncovered."
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "devops-y-ci-cd",
+  "familia_id": "cloud-devops",
+  "orden": 8,
+  "simbolo": "CI/CD",
+  "titulo": "DevOps and continuous integration and deployment",
+  "sinonimos": [
+    "DevOps",
+    "CI/CD",
+    "continuous integration",
+    "integración continua",
+    "continuous deployment",
+    "despliegue continuo",
+    "continuous delivery",
+    "entrega continua",
+    "shift left",
+    "blameless culture",
+    "cultura sin culpa",
+    "blameless",
+    "GitHub Actions",
+    "pipeline"
+  ],
+  "resumen": "DevOps is a way of working in which whoever builds the software also deploys and maintains it, supported by automation and a blameless culture. Continuous integration brings each change into the main branch automatically and with checks; continuous deployment also takes it to production with no manual steps. Moving quality to the start, shift left, aims to catch errors while they are still cheap to fix.",
+  "puntos_clave": [
+    "DevOps aims to break silos: whoever writes the code is responsible for deploying and maintaining it",
+    "Blameless culture: you analyze which safeguard failed, not who made a mistake",
+    "Continuous integration: combining changes into the main branch automatically and with checks",
+    "Continuous deployment: every integrated change reaches production with no manual steps",
+    "Releasing little and often is less risky than releasing a lot every so often",
+    "Shift left: check quality as early as possible, during development, with early tests and reviews"
+  ],
+  "matices": [
+    "The video uses CD without specifying that it also means continuous delivery, which keeps a manual step before releasing.",
+    "That most “DevOps” profiles are actually site reliability engineering is the author's opinion; job titles vary a lot by company.",
+    "That whoever writes the code also deploys it is presented as the norm for the author's team. The phrase “you build it, you run it” was popularized by Werner Vogels, of Amazon, in 2006; how it is split in practice varies a lot between companies.",
+    "The idea that early errors are cheaper is widely accepted, but the specific figures of that curve are debated.",
+    "Continuous delivery several times a day demands conditions the XP video doesn't detail, such as automated tests and frictionless deployment; they are added here as context."
+  ],
+  "video": {
+    "id": "UTNbLoZCOgM",
+    "titulo": "Todo lo que necesitas saber de DevOps en 20 minutos",
+    "inicio": "05:11",
+    "segundos": 311,
+    "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM&t=311s",
+    "que_cuenta": "Separates the two practices, which are often explained together, and describes what each one requires."
+  },
+  "tambien_en": [
+    {
+      "id": "7bjrpHF2D9M",
+      "titulo": "Así se Aplica Extreme Programming En Un Equipo Real"
+    },
+    {
+      "id": "WP2yXIEDJ9c",
+      "titulo": "¿Deploy directo a Producción? Así lo hacen Sin Miedo"
+    }
+  ],
+  "relacionados": [
+    "feature-flags",
+    "infraestructura-como-codigo",
+    "piramide-de-testing",
+    "calidad-automatica-del-codigo",
+    "observabilidad-y-slo",
+    "git-ramas-y-merge"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A flow with working branch, automated checks, main branch and production environment, with a visible split between integration and deployment. Below, a timeline from idea to production with a curve of the cost of fixing an error that grows to the right and markers of where testing happens.",
+    "interaccion": "The user passes a change through the flow and breaks a test to see it stop; turns the manual step on or off and compares delivery with continuous deployment; moves the tests to the left and sees the cost of the error drop."
+  },
+  "idea": "DevOps tears down the wall between writing software and running it; CI/CD automates integrating and releasing, and shift left moves quality earlier, where errors tend to be cheap.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Tearing down the wall",
+        "texto": "When something breaks after a release, in separate teams each side tries to prove the cause lies with the other. DevOps **tears down that wall**: whoever writes the code deploys it and maintains it.",
+        "icono": "puente"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Whoever builds, runs",
+      "texto": "It's summed up as “you build it, you run it”: whoever writes the code also deploys it and maintains it, and so takes on its consequences **from start to finish**."
+    },
+    {
+      "titulo": "Blameless culture",
+      "texto": "The risk is pointing at whoever made the mistake. The question changes: not why this person skipped something, but **how something untested** reached production. Reviews, tests and controls get strengthened."
+    },
+    {
+      "titulo": "Continuous integration",
+      "texto": "Each change is brought into the branch that will end up in production with guarantees: automated tests and a workflow, for example with GitHub Actions, that checks every change before accepting it."
+    },
+    {
+      "titulo": "Continuous deployment",
+      "texto": "Every change integrated into the main branch is released **with no human intervention**. It's a goal, not a starting point: it demands many tests and controls beforehand."
+    },
+    {
+      "titulo": "Shift left",
+      "texto": "Quality checking moves to the left on the line from idea to production: tests with every change, peer reviews and checks in the integration workflow."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Continuous integration, delivery and deployment",
+    "intro": "The acronym CD can mean two things. The video doesn't spell it out, but the difference matters.",
+    "columnas": [
+      "Continuous integration",
+      "Continuous delivery",
+      "Continuous deployment"
+    ],
+    "filas": [
+      {
+        "criterio": "What it does",
+        "valores": [
+          "Merges everyone's work into the main branch with guarantees",
+          "The code is always ready to release",
+          "Every change integrated into the main branch is released on its own"
+        ]
+      },
+      {
+        "criterio": "Manual step",
+        "valores": [
+          "Integrating is not releasing: it's a fast, reliable path to combine everyone's code",
+          "Yes: a manual step decides when to release",
+          "None"
+        ]
+      },
+      {
+        "criterio": "What it demands",
+        "valores": [
+          "Automated tests and a workflow that checks every change",
+          "The previous one plus someone who decides when to release",
+          "Many tests and controls beforehand"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Thinking that hiring a specialist or installing tools is doing DevOps",
+    "texto": "An isolated specialist **recreates the same wall**, and tools without a change of habits improve nothing. Try it in the machine: toggle “To production” and see where a change that breaks a test gets stopped."
+  },
+  "cuando": {
+    "si": [
+      "You want whoever writes the code to **answer for it** all the way to production.",
+      "You merge many changes a day: nothing can depend on **manual steps**.",
+      "You want to catch errors **earlier**, while you still have the context and they haven't spread."
+    ],
+    "no": [
+      "Continuous deployment is a **goal**, not a starting point.",
+      "Integrating is not releasing: without automated tests, continuous integration has no guarantees."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Infrastructure gets automated too",
+      "texto": "For deployment to keep pace with the code, infrastructure is automated as well: it can't be done by hand at the same speed."
+    },
+    {
+      "titulo": "Little and often: Extreme Programming",
+      "texto": "Its practices go as far as shipping to production several times a day. Users see and try changes almost immediately, and each deployment is so small that, if it fails, the cause is easy to find and to revert."
+    },
+    {
+      "titulo": "The testing team doesn't disappear",
+      "texto": "A separate testing team at the end creates another silo and an awkward question when something fails. Quality specialists improve the tests and **share the responsibility**. Catching an error earlier usually makes it cheaper."
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A row with the caller, an authentication barrier, an authorization barrier and the resource, an order. Authentication works out who the caller is; authorization checks what they may do. An anonymous visitor stops at the first with a 401; Ana gets to her order; and if Ana asks for Luis’s order she clears the first but stops at the second with a 403.",
+    "resolucion": "Authentication and authorization are different questions, asked in that order: knowing who you are (401) does not mean you may touch a piece of data (403).",
+    "controles": [
+      {
+        "id": "caso",
+        "etiqueta": "Who calls and what for",
+        "opciones": [
+          {
+            "id": "ana",
+            "etiqueta": "Ana, her order"
+          },
+          {
+            "id": "ajeno",
+            "etiqueta": "Ana, Luis’s order",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Ana asks for her own order and sends her credentials with the request.",
+                  "mensajes": [
+                    {
+                      "de": "quien",
+                      "a": "authn",
+                      "etiqueta": "request + key"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Authentication: it checks who she is. The credentials are valid, so the identity is Ana. What she may do is still unknown.",
+                  "activos": [
+                    "authn"
+                  ],
+                  "estados": {
+                    "authn": "ok"
+                  },
+                  "sub": {
+                    "authn": "identity: Ana"
+                  }
+                },
+                {
+                  "texto": "Ana now asks for Luis’s order. Authentication does not change: she is still Ana, and that is not enough.",
+                  "mensajes": [
+                    {
+                      "de": "authn",
+                      "a": "authz",
+                      "etiqueta": "Ana → order 2"
+                    }
+                  ],
+                  "activos": [
+                    "authz"
+                  ],
+                  "estados": {
+                    "authn": "ok"
+                  }
+                },
+                {
+                  "texto": "Authorization: order 2 is Luis’s and Ana has no permission. It stops with a 403: we know who you are, but you may not.",
+                  "estados": {
+                    "authn": "ok",
+                    "authz": "error"
+                  },
+                  "sub": {
+                    "authz": "Ana: order 2 ✗"
+                  }
+                },
+                {
+                  "texto": "Without this ownership check any identified user could read someone else’s data: the classic hole.",
+                  "activos": [
+                    "authz",
+                    "pedido"
+                  ],
+                  "estados": {
+                    "authn": "ok",
+                    "authz": "error"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "anonimo",
+            "etiqueta": "An anonymous visitor",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "An anonymous visitor asks for order 1 without sending credentials.",
+                  "mensajes": [
+                    {
+                      "de": "quien",
+                      "a": "authn",
+                      "etiqueta": "request"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Authentication: there is no identity to check. It stops with a 401: I do not know who you are.",
+                  "activos": [
+                    "authn"
+                  ],
+                  "estados": {
+                    "authn": "error",
+                    "authz": "atenuado",
+                    "pedido": "atenuado"
+                  },
+                  "sub": {
+                    "authn": "no identity"
+                  }
+                },
+                {
+                  "texto": "Authorization is never consulted: with no idea who is asking, there is nothing to allow.",
+                  "estados": {
+                    "authn": "error",
+                    "authz": "atenuado",
+                    "pedido": "atenuado"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "quien",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Caller",
+        "tipo": "ficha"
+      },
+      {
+        "id": "authn",
+        "x": 36,
+        "y": 50,
+        "etiqueta": "Authentication",
+        "sub": "who are you?",
+        "rol": "acento"
+      },
+      {
+        "id": "authz",
+        "x": 63,
+        "y": 50,
+        "etiqueta": "Authorization",
+        "sub": "what may you do?",
+        "rol": "acento"
+      },
+      {
+        "id": "pedido",
+        "x": 90,
+        "y": 50,
+        "etiqueta": "Order",
+        "tipo": "cilindro",
+        "sub": "data"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "quien",
+        "a": "authn"
+      },
+      {
+        "de": "authn",
+        "a": "authz"
+      },
+      {
+        "de": "authz",
+        "a": "pedido"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Ana asks for her own order and sends her credentials with the request.",
+        "mensajes": [
+          {
+            "de": "quien",
+            "a": "authn",
+            "etiqueta": "request + key"
+          }
+        ]
+      },
+      {
+        "texto": "Authentication: it checks who she is. The credentials are valid, so the identity is Ana. What she may do is still unknown.",
+        "activos": [
+          "authn"
+        ],
+        "estados": {
+          "authn": "ok"
+        },
+        "sub": {
+          "authn": "identity: Ana"
+        }
+      },
+      {
+        "texto": "Authorization: it consults the permissions. Order 1 belongs to Ana, so she may read it.",
+        "mensajes": [
+          {
+            "de": "authn",
+            "a": "authz",
+            "etiqueta": "Ana → order 1"
+          }
+        ],
+        "activos": [
+          "authz"
+        ],
+        "estados": {
+          "authn": "ok",
+          "authz": "ok"
+        },
+        "sub": {
+          "authz": "Ana: order 1 ✓"
+        }
+      },
+      {
+        "texto": "She clears both barriers and reaches the resource: a 200 response with Ana’s order.",
+        "mensajes": [
+          {
+            "de": "authz",
+            "a": "pedido",
+            "etiqueta": "reads order 1"
+          }
+        ],
+        "estados": {
+          "authn": "ok",
+          "authz": "ok"
+        }
+      }
+    ]
+  }
+}

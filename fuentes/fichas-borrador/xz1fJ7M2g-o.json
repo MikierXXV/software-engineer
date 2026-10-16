@@ -1,0 +1,167 @@
+{
+  "video": {
+    "id": "xz1fJ7M2g-o",
+    "titulo": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos",
+    "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o",
+    "canal": "BettaTech"
+  },
+  "familia": "bases-de-datos",
+  "conceptos": [
+    {
+      "id": "modelo-relacional",
+      "titulo": "Bases de datos relacionales",
+      "resumen": "Organizan la información en tablas de filas y columnas enlazadas entre sí, y su rasgo definitorio es modelar relaciones entre entidades.",
+      "desarrollo": "En el modelo relacional, cada tabla describe un tipo de entidad: las columnas son sus atributos y cada fila es una instancia concreta. Una tabla de usuarios puede tener nombre y correo, y cada fila es una persona.\n\nLo que da nombre al modelo es la capacidad de enlazar tablas. Si cada usuario vive en una dirección, se crea una tabla de direcciones y se conecta con la de usuarios mediante una referencia. Así se garantiza que no existan direcciones huérfanas y se pueden responder preguntas que cruzan varias tablas.\n\nHay una confusión extendida: relacional no significa «que usa SQL». SQL es un lenguaje de consulta que también pueden ofrecer bases de otro tipo; lo relacional es el modelo basado en tablas y relaciones, propuesto por Edgar Codd en los años setenta. Por eso conviene hablar de «relacional» y de «no relacional» antes que de «SQL y NoSQL», aunque la literatura use esa pareja.\n\nEl punto fuerte es la consistencia y la estructura rígida; el coste es que cambiar el esquema o repartir la base entre muchas máquinas resulta más difícil.",
+      "puntos_clave": [
+        "Tablas con columnas fijas y una fila por entidad.",
+        "Las relaciones entre tablas son el núcleo del modelo.",
+        "Relacional no equivale a usar SQL.",
+        "Fue formulado por Edgar Codd en los años setenta.",
+        "Prioriza consistencia y estructura sobre flexibilidad."
+      ],
+      "cita_video": {
+        "inicio": "02:04",
+        "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=124s",
+        "que_cuenta": "Presenta el modelo relacional, sus tablas y su capacidad de relacionar entidades, y aclara la confusión con SQL."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos tablas (usuarios y direcciones) con una línea entre la clave de una y la referencia de la otra.",
+        "interaccion": "El usuario pulsa una fila de usuarios y se resaltan sus direcciones relacionadas; al borrar un usuario, ve qué filas quedarían huérfanas.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["normalizacion", "teorema-cap"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "tipos-no-relacionales",
+      "titulo": "Bases de datos no relacionales: documentales, clave-valor y grafos",
+      "resumen": "Familias de bases que renuncian al modelo de tablas para ganar flexibilidad, velocidad o un tratamiento nativo de ciertos problemas.",
+      "desarrollo": "Bajo la etiqueta NoSQL («no solo SQL») caben varios diseños. Las documentales guardan objetos parecidos a JSON, sin esquema cerrado: en la misma colección puede haber usuarios con edad y otros sin ella. Resultan cómodas cuando el producto aún cambia, porque no hace falta alterar la estructura para guardar un campo nuevo. MongoDB es el ejemplo típico.\n\nLas de clave-valor funcionan como un diccionario gigante: dada una clave se obtiene el valor casi al instante. Son rapidísimas, pero solo si las claves se diseñan pensando en las consultas que se harán; con un mal diseño las consultas posibles quedan muy limitadas. Redis y DynamoDB son ejemplos.\n\nLas de grafos modelan nodos y aristas, como una red de amistades. Una base relacional podría representarlo, pero una de grafos ofrece de forma nativa algoritmos como encontrar el camino entre dos nodos. Neo4j es la referencia.\n\nNo existe «la mejor». Una misma empresa puede combinar varias: una base relacional para pagos y relaciones y otra distinta para actividad de usuarios o caché.",
+      "puntos_clave": [
+        "Documental: objetos tipo JSON y esquema flexible.",
+        "Clave-valor: acceso rapidísimo por clave, exige diseñarlas bien.",
+        "Grafo: nodos y aristas con algoritmos de caminos incorporados.",
+        "No hay base óptima para todo; se elige por problema.",
+        "Es normal usar varias bases en un mismo producto."
+      ],
+      "cita_video": {
+        "inicio": "04:05",
+        "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=245s",
+        "que_cuenta": "Recorre las bases documentales, clave-valor y de grafos con un ejemplo de cada tipo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Cuatro paneles con el mismo dato (un usuario y sus amigos) representado como tabla, documento, par clave-valor y grafo.",
+        "interaccion": "El usuario lanza una consulta (por clave, por relación, por campo nuevo) y ve en qué modelos es sencilla y en cuáles resulta costosa.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["modelo-relacional", "escalado-y-sharding"],
+      "avisos_rigor": ["Los ejemplos de empresas concretas (qué base usa cada una) son datos del momento del vídeo y pueden haber cambiado."]
+    },
+    {
+      "id": "escalado-y-sharding",
+      "titulo": "Escalado vertical, horizontal y sharding",
+      "resumen": "Hay dos formas de aguantar más carga: potenciar una máquina o repartir los datos entre varias, lo que exige decidir cómo se reparten.",
+      "desarrollo": "Cuando una tabla pasa de mil a mil millones de registros, las lecturas se ralentizan y aparecen límites que antes no se notaban. Hay dos estrategias. El escalado vertical da más CPU y memoria a la máquina que aloja la base. Es sencillo y suele ser la vía de las bases relacionales, que se reparten peor.\n\nEl escalado horizontal añade más servidores y reparte la información entre ellos. Se logra más fácilmente en bases con estructura menos rígida, como las documentales o las de clave-valor. La técnica clave es el sharding: una regla decide a qué servidor va cada dato. Un ejemplo simple es separar a los usuarios por región, uno para España, otro para Latinoamérica, otro para Estados Unidos.\n\nEn la práctica se buscan reglas que repartan la carga de forma equilibrada; si una región concentra casi todo el tráfico, un servidor sufre mientras otros se aburren. De ahí que el motor escogido condicione no solo qué consultas se pueden hacer, sino también de qué manera podrá crecer el sistema.",
+      "puntos_clave": [
+        "Vertical: más recursos para una máquina.",
+        "Horizontal: más máquinas con los datos repartidos.",
+        "Sharding: regla que asigna cada dato a un servidor.",
+        "Un reparto desequilibrado crea cuellos de botella.",
+        "La base elegida condiciona la forma de escalar."
+      ],
+      "cita_video": {
+        "inicio": "08:44",
+        "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=524s",
+        "que_cuenta": "Explica qué pasa al crecer los datos y contrapone escalar en vertical y en horizontal, con el ejemplo del sharding por región."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Servidores como cajas que se llenan de registros, con una máquina que crece o varias que se añaden.",
+        "interaccion": "El usuario cambia la regla de sharding (por región, por hash) y ve la carga de cada servidor y los puntos calientes.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["teorema-cap", "tipos-no-relacionales"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "teorema-cap",
+      "titulo": "Teorema CAP y principios ACID frente a BASE",
+      "resumen": "En un sistema distribuido no se pueden garantizar a la vez consistencia, disponibilidad y tolerancia a particiones; cada base de datos sacrifica algo.",
+      "desarrollo": "El teorema CAP afirma que, repartida la información entre varias máquinas, solo se pueden asegurar dos de tres propiedades. Consistencia: cada lectura devuelve el dato más reciente. Disponibilidad: la base siempre responde. Tolerancia a particiones: sigue funcionando aunque partes del sistema queden incomunicadas.\n\nLas bases relacionales priorizan la consistencia y se rigen por los principios ACID (atomicidad, consistencia, aislamiento y durabilidad), que garantizan que las transacciones dejan los datos coherentes. Eso encaja mal con repartirlas por muchos servidores.\n\nMuchas bases NoSQL se orientan a la distribución y optan por disponibilidad y tolerancia a particiones, con los principios BASE: básicamente disponible, estado blando y consistencia eventual. Estado blando significa que los datos pueden cambiar mientras las modificaciones se propagan. Consistencia eventual significa que, pasado un tiempo, todos verán el dato correcto, pero durante un rato alguien puede leer uno antiguo, como cuando una foto de perfil tarda en actualizarse en otro móvil.\n\nEl modelo es una simplificación útil, no un menú rígido: casi todos los sistemas reales se mueven en matices.",
+      "puntos_clave": [
+        "CAP: consistencia, disponibilidad y tolerancia a particiones; solo dos a la vez.",
+        "Relacionales: ACID, priorizan consistencia.",
+        "Muchas NoSQL: BASE, priorizan disponibilidad.",
+        "Consistencia eventual: el dato correcto llega, pero con retraso.",
+        "Elegir implica asumir qué se sacrifica."
+      ],
+      "cita_video": {
+        "inicio": "11:19",
+        "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=679s",
+        "que_cuenta": "Presenta el teorema CAP con una analogía y lo contrasta con los principios ACID y BASE."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un triángulo con las tres propiedades en los vértices y un selector que sitúa cada base en una arista.",
+        "interaccion": "El usuario simula un corte de red entre dos nodos, elige priorizar consistencia o disponibilidad y ve cómo responden las lecturas.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["escalado-y-sharding", "modelo-relacional"],
+      "avisos_rigor": ["La analogía de «bueno, bonito y barato» simplifica el teorema: en la práctica solo se ve obligado a elegir cuando hay una partición."]
+    },
+    {
+      "id": "indices-de-base-de-datos",
+      "titulo": "Índices en bases de datos",
+      "resumen": "Estructuras auxiliares, normalmente árboles, que evitan recorrer toda la tabla al buscar, a cambio de escrituras más lentas.",
+      "desarrollo": "Sin índice, buscar un usuario por su identificador obliga a revisar todas las filas hasta dar con él; con un millón de registros cada consulta es una lectura completa, y empeora al crecer los datos. Un índice resuelve esto de la misma forma que el de un libro: permite saltar directamente a la página en vez de leerlas todas.\n\nPor dentro suele ser un árbol, como el B-tree, guardado aparte de la tabla y ordenado por la columna indexada. La base lo recorre de forma estructurada, descartando mitades en cada paso, y llega al dato en pocos accesos.\n\nTiene un precio. Cada vez que se inserta o modifica un dato hay que escribir en la tabla y además actualizar el árbol, así que las escrituras se encarecen. La regla práctica es indexar columnas que se consultan con frecuencia en tablas con muchas lecturas y ser prudente en las que reciben muchísimas escrituras. No se debe indexar todo por si acaso.",
+      "puntos_clave": [
+        "Sin índice, la búsqueda recorre toda la tabla.",
+        "El índice funciona como el de un libro.",
+        "Suele implementarse como árbol ordenado, p. ej. B-tree.",
+        "Cada escritura debe actualizar también el índice.",
+        "Útil en tablas de muchas lecturas, con cautela en las de muchas escrituras."
+      ],
+      "cita_video": {
+        "inicio": "14:27",
+        "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=867s",
+        "que_cuenta": "Explica por qué se vuelven lentas las consultas, cómo lo evita un índice en árbol y qué coste tiene en las escrituras."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una tabla larga de filas y, al lado, un árbol de búsqueda que se recorre hasta una fila concreta.",
+        "interaccion": "El usuario busca un identificador con y sin índice y compara los pasos dados; luego inserta filas y ve cómo se actualiza el árbol.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["normalizacion", "modelo-relacional"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "normalizacion",
+      "titulo": "Normalización y desnormalización",
+      "resumen": "Reorganizar las tablas siguiendo formas normales elimina repeticiones y facilita mantener la consistencia; en algunas bases NoSQL se hace justo lo contrario.",
+      "desarrollo": "Imagina una tabla de pedidos con el cliente, su correo y una lista de productos en una sola celda. Falla de dos maneras: la lista no es atómica y los datos del cliente se repiten, de modo que cambiar un correo exige editar muchas filas y es fácil que alguna quede sin tocar.\n\nLa primera forma normal pide valores atómicos: una fila por producto de cada pedido. La segunda exige que cada columna dependa de toda la clave y no de una parte; como el cliente depende del pedido y no del producto, se separan tres tablas (pedidos, productos y líneas de pedido). La tercera elimina dependencias transitivas: el correo depende del cliente, no del pedido, así que se crea una tabla de clientes y el pedido solo guarda la referencia.\n\nSe aplican en orden y el resultado es que cada dato vive en un solo sitio. En cambio, en bases como DynamoDB, sin relaciones ni joins, suele convenir desnormalizar y duplicar información para que las consultas sean rápidas. El criterio es diseñar según las consultas que se necesitarán.",
+      "puntos_clave": [
+        "Objetivo: que cada dato exista en un solo lugar.",
+        "1FN: valores atómicos, sin listas en una celda.",
+        "2FN: las columnas dependen de toda la clave.",
+        "3FN: se eliminan dependencias transitivas.",
+        "En NoSQL a veces se desnormaliza a propósito para consultar más rápido."
+      ],
+      "cita_video": {
+        "inicio": "16:31",
+        "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=991s",
+        "que_cuenta": "Recorre las tres formas normales con un ejemplo de pedidos, hasta llegar a una estructura sin repeticiones."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una tabla de pedidos que se divide animadamente en varias tablas al pasar de la 1FN a la 3FN.",
+        "interaccion": "El usuario avanza paso a paso por las formas normales y cambia el correo de un cliente, viendo cuántas filas hay que modificar en cada versión.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["modelo-relacional", "indices-de-base-de-datos"],
+      "avisos_rigor": ["Solo cubre las tres primeras formas normales; existen formas superiores que no se mencionan."]
+    }
+  ]
+}

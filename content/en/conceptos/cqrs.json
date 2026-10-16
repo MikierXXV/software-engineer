@@ -1,0 +1,160 @@
+{
+  "id": "cqrs",
+  "familia_id": "arquitectura",
+  "orden": 9,
+  "simbolo": "CQ",
+  "titulo": "CQRS: separating reads and writes",
+  "sinonimos": [
+    "CQRS",
+    "command query responsibility segregation",
+    "segregación de responsabilidad entre comandos y consultas",
+    "commands and queries",
+    "comandos y consultas",
+    "read model",
+    "modelo de lectura",
+    "write model",
+    "modelo de escritura",
+    "eventual consistency",
+    "consistencia eventual",
+    "separate reads and writes",
+    "separar lecturas y escrituras",
+    "event sourcing"
+  ],
+  "resumen": "CQRS uses one model to write the data and another, tailored to each query, to read it. It lets you scale and optimize each side separately, but forces you to keep them in sync and accept that reads run somewhat behind: it is a tool for heavy traffic, not a general pattern.",
+  "video": {
+    "id": "q3YQy1lJutw",
+    "titulo": "Cada Patrón de Arquitectura Explicado en 18 Minutos",
+    "inicio": "10:53",
+    "segundos": 653,
+    "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=653s",
+    "que_cuenta": "Explains the pattern with an example of commands over WebSocket and limits it to high-traffic scenarios."
+  },
+  "tambien_en": [
+    {
+      "id": "waHk1grLR5U",
+      "titulo": "¿Cómo funciona la infraestructura de Twitter? Detrás de la red social de Elon Musk"
+    }
+  ],
+  "relacionados": [
+    "replicacion-y-sharding",
+    "colas-y-eventos",
+    "monolito-y-microservicios",
+    "diseno-de-sistemas"
+  ],
+  "idea": "CQRS uses one model to write data and another, tailored to each query, to read it: each side scales separately, in exchange for complexity.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The warehouse and the shop window",
+        "texto": "Deliveries are recorded in the **warehouse**, with all its rules. What you see in the **window** is a copy prepared to be read at a glance; if a product has just arrived, it may take a moment to show up.",
+        "icono": "tienda"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "What the letters stand for",
+      "texto": "Command Query Responsibility Segregation: separating **commands** from **queries**. Greg Young popularized it around 2010, building on the command–query separation (CQS) that Bertrand Meyer proposed for an object's methods."
+    },
+    {
+      "titulo": "Command and query",
+      "texto": "A **command** changes state and, in the strict form, returns no data. A **query** returns data without changing anything."
+    },
+    {
+      "titulo": "From there, two models",
+      "texto": "The **write** model, normalized and centered on business rules, and the **read** model, a denormalized copy with the exact shape each screen needs."
+    },
+    {
+      "titulo": "A channel joins them",
+      "texto": "An event channel usually propagates changes from the write model to the read model."
+    },
+    {
+      "titulo": "Each side sized for its job",
+      "texto": "Many reads don't force you to oversize the writes, and the input can be absorbed with a queue. Each side is sized its own way."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "The two models, side by side",
+    "columnas": [
+      "Write model",
+      "Read model"
+    ],
+    "filas": [
+      {
+        "criterio": "Receives",
+        "valores": [
+          "Commands: they change state and return no data",
+          "Queries: they return data and change nothing"
+        ]
+      },
+      {
+        "criterio": "Its shape",
+        "valores": [
+          "Normalized and centered on business rules",
+          "Denormalized copy shaped as each screen asks"
+        ]
+      },
+      {
+        "criterio": "How it is sized",
+        "valores": [
+          "The input can be absorbed with a queue",
+          "Scaled for many reads without touching the other side"
+        ]
+      },
+      {
+        "criterio": "Data freshness",
+        "valores": [
+          "It is where writes land first",
+          "It may lag behind: eventual consistency"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Using it when a single model is enough",
+    "texto": "If one model solves the application well, there is no reason to use CQRS: with few users a plain database query is enough. You adopt it when the system starts failing under volume. Try it in the machine: “Data models” → “One shared”."
+  },
+  "cuando": {
+    "si": [
+      "There is heavy traffic and it pays to **size each side** separately.",
+      "The system ingests a lot of information, like the log of a website's clicks and scrolls.",
+      "The architecture is already driven by **events**."
+    ],
+    "no": [
+      "The two models must be kept **in sync**.",
+      "You accept **eventual consistency**: a reader may see slightly older data.",
+      "You have to handle responses that arrive late."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "A real case: scaling a search engine",
+      "texto": "Queries go one way and content creation another, with ingestion, a queue and workers, so searches don't depend on how fast ingestion is at that moment."
+    },
+    {
+      "titulo": "Asynchronous messaging",
+      "texto": "A common way to implement it: the client sends commands with an identifier and receives the results through another channel. It is one way to put it into practice, not the pattern itself."
+    }
+  ],
+  "puntos_clave": [
+    "One model to write and another to read",
+    "Commands change state and return no data; queries return data and change nothing",
+    "The read model is a copy prepared in the shape each screen asks for",
+    "Each side is optimized and scaled separately",
+    "Reads can run behind: eventual consistency",
+    "It complicates the system: not worth it if a single model is enough"
+  ],
+  "matices": [
+    "The video illustrates CQRS with asynchronous messaging and commands with an identifier; the classic definition is the separation of models, and that is the one explained here.",
+    "The search engine example separates the read path from the write path without calling it CQRS; it is related, but isn't named that way in the video.",
+    "CQRS doesn't require two databases or events: in its minimal form it means separating the code that writes from the code that reads over the same database. Eventual consistency appears when the read model is a separate copy."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two separate data models: a write side that receives commands and a read side with a copy already prepared for querying, joined by an event channel that shows the delay between them.",
+    "interaccion": "The user sends commands and fires queries, adjusts the propagation delay and sees when a read returns old data; can scale each side separately and compare with a single shared model."
+  }
+}

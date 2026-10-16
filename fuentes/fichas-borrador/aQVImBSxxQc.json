@@ -1,0 +1,148 @@
+{
+  "video": {
+    "id": "aQVImBSxxQc",
+    "titulo": "La Tecnología Global de Netflix",
+    "url": "https://www.youtube.com/watch?v=aQVImBSxxQc",
+    "canal": "BettaTech"
+  },
+  "familia": "arquitectura",
+  "conceptos": [
+    {
+      "id": "escalado-horizontal-con-balanceador",
+      "titulo": "Escalado horizontal con balanceador de carga",
+      "resumen": "Cuando un servidor no aguanta, se replica y se pone delante un balanceador que reparte las peticiones entre las copias.",
+      "desarrollo": "Un servidor tiene CPU y memoria limitadas. Si millones de clientes le llaman a la vez, acaba saturado. La salida más directa es el escalado horizontal: en lugar de uno más potente, tener muchas copias idénticas del servicio. El problema es que un cliente no sabe a cuál de ellas dirigirse.\n\nEse es el papel del balanceador de carga. Es el único punto de entrada, conoce las instancias del grupo, sus direcciones y cuántas peticiones lleva cada una, y decide el destino. El algoritmo más simple es el round robin: rotar en orden entre las instancias, de modo que la quinta petición con cuatro servidores vuelve al primero. Su límite es que ignora que unas peticiones cuestan más que otras.\n\nUna mejora es repartir según el estado real: si una instancia está al 90 % de CPU y otra al 10 %, la petición va a la más libre. Existen también variantes por menor número de conexiones activas. Con esto, añadir capacidad se reduce a clonar máquinas detrás del balanceador, y el cliente sigue hablando con una única dirección.",
+      "puntos_clave": [
+        "Escalar horizontalmente es añadir copias del servidor",
+        "El balanceador es el punto de entrada y conoce las instancias",
+        "Round robin rota en orden entre ellas",
+        "El reparto según CPU o carga evita sobrecargar a una sola",
+        "El cliente no necesita saber cuántas instancias hay"
+      ],
+      "cita_video": {
+        "inicio": "03:37",
+        "url": "https://www.youtube.com/watch?v=aQVImBSxxQc&t=217s",
+        "que_cuenta": "Explica con servidores de EC2 por qué hace falta un balanceador y compara round robin con el reparto por carga."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una flota de clientes que envían peticiones a un balanceador y de ahí a varias instancias, cuyas barras de uso de CPU suben y bajan.",
+        "interaccion": "El usuario cambia el número de instancias y el algoritmo (rotatorio o por carga) y observa qué instancias se saturan.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["autoescalado-de-instancias", "cdn-open-connect"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "autoescalado-de-instancias",
+      "titulo": "Autoescalado de grupos de instancias",
+      "resumen": "Un grupo de autoescalado añade o retira servidores automáticamente según reglas, normalmente el consumo de CPU.",
+      "desarrollo": "Un grupo fijo de ocho servidores es un gasto constante, aunque la demanda cambie a lo largo del día. La demanda tiene estacionalidad, con horas punta y valles, y en los valles sobran máquinas. Un grupo de autoescalado (en AWS, el Auto Scaling Group sobre instancias EC2) hace que el tamaño del grupo sea dinámico.\n\nSe definen reglas con umbrales. Por ejemplo, si todas las instancias superan cierto porcentaje de CPU, se añaden más; si el uso baja por debajo de otro umbral, se retiran. El balanceador incorpora las nuevas instancias a su registro y reparte entre ellas.\n\nLo que se gana es doble: la capacidad sigue a la demanda, de modo que el servicio no cae en las horas punta, y se paga solo lo que hace falta en los valles. No es exclusivo de una plataforma de vídeo: cualquier servicio con carga variable se beneficia, siempre que el servicio esté diseñado para poder duplicarse sin estado local que impida replicarlo.",
+      "puntos_clave": [
+        "La demanda varía por horas, así que un tamaño fijo desperdicia o falta",
+        "Reglas por umbral de CPU añaden o retiran instancias",
+        "El balanceador integra automáticamente las nuevas máquinas",
+        "Reduce el coste en los valles de demanda",
+        "Requiere servicios que se puedan replicar sin problema"
+      ],
+      "cita_video": {
+        "inicio": "07:49",
+        "url": "https://www.youtube.com/watch?v=aQVImBSxxQc&t=469s",
+        "que_cuenta": "Presenta los grupos de autoescalado de EC2 y cómo reglas por CPU ajustan el número de servidores."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una curva de demanda a lo largo del día sobre la que se dibujan las instancias activas, que aparecen y desaparecen al cruzar los umbrales.",
+        "interaccion": "El usuario ajusta los umbrales de subida y bajada y ve el efecto en la capacidad, las peticiones rechazadas y el coste.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["escalado-horizontal-con-balanceador"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "cdn-open-connect",
+      "titulo": "CDN propia para vídeo: el caso de Open Connect",
+      "resumen": "Una red de distribución de contenido sirve los ficheros pesados desde servidores cercanos al usuario; el backend solo indica en cuál está cada vídeo.",
+      "desarrollo": "Servir vídeo desde los servidores de la aplicación sería inviable. Una CDN es una red de máquinas repartidas por el mundo que guardan contenido estático y lo entregan desde el punto más cercano al espectador. En vez de usar la CDN que ofrece el proveedor de nube, el caso estudiado usa una propia, Open Connect, diseñada para su uso concreto.\n\nEl flujo de reproducción separa dos mundos. Al pulsar play, la petición llega al balanceador y a los servicios de la nube, que consultan una base de datos para saber en qué servidor de la CDN está ese título y devuelven su dirección. Entonces es el cliente quien va directamente a ese servidor a pedir el vídeo. El control (catálogo, permisos, ubicación) queda en la nube y el transporte masivo en la CDN.\n\nTambién existe un almacén de origen, que es lento pero guarda todo el catálogo en todas sus versiones de calidad (4K, HD, móvil). La CDN actúa como capa rápida de caché sobre ese origen, y por eso no todos los ficheros caben en todos sus nodos.",
+      "puntos_clave": [
+        "Una CDN entrega contenido estático desde nodos cercanos",
+        "El backend responde con la dirección del nodo, no con el vídeo",
+        "El cliente descarga el vídeo directamente de la CDN",
+        "El almacén de origen guarda todo pero es lento",
+        "Cada vídeo existe en varias calidades, lo que ocupa mucho espacio"
+      ],
+      "cita_video": {
+        "inicio": "09:21",
+        "url": "https://www.youtube.com/watch?v=aQVImBSxxQc&t=561s",
+        "que_cuenta": "Describe cómo una petición de reproducción acaba apuntando a un servidor de Open Connect en lugar de al backend."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mapa con nodos de la CDN, el origen y el backend; dos tipos de flechas distinguen la consulta de ubicación y la descarga del vídeo.",
+        "interaccion": "El usuario elige la región del espectador y qué nodos tienen el título; ve qué ruta sigue y qué latencia obtiene.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["precarga-predictiva-de-cache", "escalado-horizontal-con-balanceador"],
+      "avisos_rigor": [
+        "El autor deduce parte de la arquitectura (por ejemplo, qué base de datos guarda las ubicaciones) y lo dice expresamente, así que son suposiciones y no datos confirmados.",
+        "El vídeo es de hace años; la infraestructura real de la plataforma puede haber cambiado."
+      ]
+    },
+    {
+      "id": "precarga-predictiva-de-cache",
+      "titulo": "Precarga predictiva de la caché",
+      "resumen": "En vez de esperar a que alguien pida un vídeo para guardarlo en la CDN, se rellenan los nodos antes, según una predicción de qué se verá, dónde y cuándo.",
+      "desarrollo": "Una caché normal es reactiva: el primer usuario que pide un recurso sufre la lentitud de ir al origen, y los siguientes lo reciben rápido. Para una plataforma de películas esa primera espera no es aceptable. La alternativa es una caché proactiva.\n\nSe emplean modelos que prevén qué contenido se consumirá en cada región y a qué hora. Si en una zona suele verse cierto tipo de película a la hora de cenar, antes de que llegue esa hora un sistema de distribución de contenido ordena a los nodos locales que descarguen los ficheros necesarios del almacén de origen. Los nodos informan de su estado de salud y de qué ficheros tienen, y así el sistema decide qué falta y dónde.\n\nEl resultado es que cuando el usuario pulsa play el vídeo ya está cerca. El coste es el espacio y el ancho de banda que se gastan en copiar contenido que quizá nadie vea, y la dificultad de acertar con las predicciones.",
+      "puntos_clave": [
+        "Una caché reactiva penaliza al primer usuario",
+        "Se predice demanda por región y franja horaria",
+        "Un sistema de distribución ordena qué copiar a cada nodo",
+        "Los nodos informan de su salud y de lo que almacenan",
+        "Hay un coste por copiar contenido que no llega a verse"
+      ],
+      "cita_video": {
+        "inicio": "12:25",
+        "url": "https://www.youtube.com/watch?v=aQVImBSxxQc&t=745s",
+        "que_cuenta": "Cuenta cómo se rellena la CDN antes de que haya peticiones usando predicciones por zona y hora."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un reloj por región con una curva de demanda prevista y nodos de CDN que se van llenando de títulos unas horas antes de la punta.",
+        "interaccion": "El usuario cambia la hora y el acierto de la predicción; ve cuántas reproducciones empiezan desde caché y cuántas deben ir al origen.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["cdn-open-connect"],
+      "avisos_rigor": [
+        "Se presenta como práctica de la empresa, pero los detalles de los algoritmos de predicción no se explican en el vídeo."
+      ]
+    },
+    {
+      "id": "ingesta-de-contenido-por-eventos",
+      "titulo": "Ingesta y procesado de vídeo dirigido por eventos",
+      "resumen": "Cuando se sube un vídeo nuevo, un evento dispara un servicio que genera sus versiones, registra metadatos y programa su disponibilidad.",
+      "desarrollo": "La publicación de contenido se puede ver como un flujo separado de la reproducción. Un productor sube un fichero a un almacenamiento de objetos. La subida emite un evento, y un microservicio de procesado lo recibe, sin necesidad de que nadie lo llame a mano.\n\nEse servicio hace varias cosas: genera las versiones del vídeo en distintas calidades, guarda los metadatos en una base de datos y deja guardados los ficheros resultantes de nuevo en el almacén. También puede registrar cuándo debe estar disponible, ya que el estreno puede ser dentro de un mes y en países concretos. Finalmente, avisa al sistema de distribución para que los ficheros terminen en la CDN y se anote su ubicación.\n\nEs un patrón general: microservicios con responsabilidades separadas (ingesta, procesado, distribución) que se comunican mediante eventos, lo que permite escalar o cambiar cada pieza sin tocar las demás. Una plataforma de creadores de vídeo funciona de modo parecido con su pipeline de transcodificación.",
+      "puntos_clave": [
+        "Subir un fichero genera un evento",
+        "Un microservicio produce las versiones en varias calidades",
+        "Los metadatos y la fecha de disponibilidad se guardan aparte",
+        "Los resultados vuelven al almacenamiento y pasan a la CDN",
+        "Los eventos desacoplan ingesta, procesado y distribución"
+      ],
+      "cita_video": {
+        "inicio": "15:31",
+        "url": "https://www.youtube.com/watch?v=aQVImBSxxQc&t=931s",
+        "que_cuenta": "Dibuja el flujo de subida de un vídeo nuevo, desde el almacenamiento hasta la CDN, pasando por un microservicio de procesado."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una canalización de izquierda a derecha: subida, evento, procesador, versiones en distintas calidades, base de metadatos y CDN.",
+        "interaccion": "El usuario sube un vídeo ficticio y activa o desactiva cada paso para ver qué queda sin completar si falla uno.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["cdn-open-connect", "autoescalado-de-instancias"],
+      "avisos_rigor": [
+        "Es una reconstrucción plausible hecha por el autor, no la arquitectura documentada oficialmente."
+      ]
+    }
+  ]
+}

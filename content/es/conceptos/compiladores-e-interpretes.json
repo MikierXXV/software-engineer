@@ -1,0 +1,173 @@
+{
+  "id": "compiladores-e-interpretes",
+  "familia_id": "fundamentos-cs",
+  "orden": 15,
+  "simbolo": "cc",
+  "titulo": "Compiladores e intérpretes",
+  "sinonimos": [
+    "compilador",
+    "intérprete",
+    "compiler",
+    "interpreter",
+    "JIT",
+    "bytecode",
+    "JVM",
+    "AST",
+    "árbol de sintaxis",
+    "análisis léxico",
+    "tokens",
+    "gramática",
+    "parser",
+    "tabla de símbolos",
+    "transpilar",
+    "Tree-sitter"
+  ],
+  "resumen": "Un compilador traduce todo el programa a código máquina antes de ejecutarlo y un intérprete lo ejecuta sobre la marcha; la JVM y el JIT mezclan ambas ideas. Los dos pasan por las mismas fases: tokens, árbol de sintaxis según una gramática, tabla de símbolos y generación de código.",
+  "idea": "Un compilador traduce todo el programa antes de ejecutarlo y un intérprete lo ejecuta sobre la marcha; la JVM y el JIT mezclan ambas ideas.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Traducir un libro entero",
+        "texto": "El compilador entrega el libro ya traducido: tarda antes, pero después se lee de corrido, y si hay una errata la ves **antes de imprimir**.",
+        "icono": "libro"
+      },
+      {
+        "titulo": "Un intérprete en la conferencia",
+        "texto": "El intérprete traduce frase a frase mientras el orador habla: sirve en cualquier sala, y un tropiezo solo se nota **al llegar a esa frase**.",
+        "icono": "mensaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Tokens",
+      "texto": "El análisis léxico agrupa los caracteres en tokens (números, paréntesis, palabras clave, identificadores) y descarta comentarios y espacios."
+    },
+    {
+      "titulo": "El árbol de sintaxis",
+      "texto": "El análisis sintáctico comprueba que se combinan bien y construye el árbol de sintaxis abstracta: `1 + 2 * 3` es una suma con hijos 1 y una multiplicación."
+    },
+    {
+      "titulo": "Una gramática recursiva",
+      "texto": "La gramática se parece a una expresión regular, pero admite recursividad —una suma es una suma, un más y otra suma, o un número—: anida paréntesis, algo que una expresión regular no puede contar."
+    },
+    {
+      "titulo": "La tabla de símbolos",
+      "texto": "Recorriendo el árbol se llena la tabla de símbolos, con nombres, tipos y funciones, para detectar un error de tipo y calcular la memoria necesaria."
+    },
+    {
+      "titulo": "Generar código, o ejecutar",
+      "texto": "El compilador traduce cada nodo a instrucciones de la arquitectura; un intérprete, en vez de traducirlo, ejecuta cada nodo en el momento. Casi todo se reduce a recorrer árboles."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Compilado, interpretado y a medio camino",
+    "columnas": [
+      "Compilador",
+      "Intérprete",
+      "JVM y JIT"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué hace",
+        "valores": [
+          "Traduce todo el programa a instrucciones nativas y se obtiene un binario",
+          "Lee el código mientras se ejecuta",
+          "Compila a bytecode, instrucciones de una máquina imaginaria"
+        ]
+      },
+      {
+        "criterio": "Ejemplos",
+        "valores": [
+          "C++, Go, Rust",
+          "JavaScript, Python (en su forma clásica)",
+          "Java, Kotlin"
+        ]
+      },
+      {
+        "criterio": "Portabilidad",
+        "valores": [
+          "Atado a una arquitectura: un binario por plataforma",
+          "Basta una implementación del intérprete por plataforma",
+          "La JVM es nativa, una versión por arquitectura; el mismo bytecode corre en un móvil y en un servidor"
+        ]
+      },
+      {
+        "criterio": "Errores",
+        "valores": [
+          "Suele detenerlos antes de generar el binario",
+          "Solo saltan al llegar a esa línea",
+          "Interpretar el bytecode costaba rendimiento: el JIT traduce a nativo los bloques más usados"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Esperar el error en el mismo momento",
+    "texto": "Con un intérprete, usar una variable que no existe solo falla al llegar a esa línea, con las anteriores ya ejecutadas; el compilador suele detenerlo antes. Pruébalo en la máquina: cambia «Cómo se ejecuta» a «Interpretado»."
+  },
+  "cuando": {
+    "si": [
+      "**Compilar**: quieres un binario rápido y compacto.",
+      "**Interpretar**: quieres portabilidad con una implementación por plataforma.",
+      "**JVM y JIT**: el mismo bytecode en un móvil y en un servidor, con rendimiento intermedio."
+    ],
+    "no": [
+      "**Compilado**, si no quieres un binario por arquitectura.",
+      "**Interpretado**, si no quieres descubrir los errores en ejecución."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "El coste de cambiar de arquitectura",
+      "texto": "Se vio en el paso de los Mac de Intel a M1: hizo falta la capa de traducción Rosetta 2 para los programas compilados para Intel, y traducir cuesta rendimiento."
+    },
+    {
+      "titulo": "TypeScript, un caso intermedio",
+      "texto": "Se transpila a JavaScript y comprueba tipos antes de ejecutar, pero lo que corre al final es JavaScript."
+    },
+    {
+      "titulo": "El árbol alimenta los editores",
+      "texto": "Los editores usan el árbol de sintaxis para colorear, plegar y refactorizar, y herramientas como Tree-sitter lo hacen con más fiabilidad que las expresiones regulares."
+    }
+  ],
+  "puntos_clave": [
+    "Compilar es traducir todo a código nativo antes de ejecutar; interpretar es ejecutar a medida que se lee",
+    "Un binario nativo está atado a una arquitectura; el intérprete da portabilidad pero los errores salen en ejecución",
+    "La JVM ejecuta bytecode y el JIT compila a nativo los fragmentos calientes",
+    "Fases: tokens, árbol de sintaxis según una gramática recursiva, tabla de símbolos y generación de código",
+    "El AST también alimenta editores y herramientas de refactorización"
+  ],
+  "matices": [
+    "La separación entre compilado e interpretado es una simplificación: Python compila a bytecode antes de ejecutarlo y los motores de JavaScript usan JIT, así que la frontera es difusa.",
+    "Que los lenguajes compilados sean «más seguros» se refiere solo a errores detectables al compilar, no a seguridad en general.",
+    "Lo del rendimiento «intermedio» de la JVM es cualitativo: con el JIT ya caliente puede acercarse al de un binario nativo; depende de la carga."
+  ],
+  "video": {
+    "id": "bz_z3NMKC24",
+    "titulo": "La MAGIA de los COMPILADORES",
+    "inicio": "01:00",
+    "segundos": 60,
+    "url": "https://www.youtube.com/watch?v=bz_z3NMKC24&t=60s",
+    "que_cuenta": "Distingue qué es un compilador y qué es un intérprete y plantea cómo entienden el código."
+  },
+  "tambien_en": [
+    {
+      "id": "2FE-cKIZFUQ",
+      "titulo": "¿Qué diferencias hay entre LENGUAJES de PROGRAMACIÓN?"
+    }
+  ],
+  "relacionados": [
+    "tipado-estatico-y-dinamico",
+    "paradigmas-de-programacion",
+    "arboles-heaps-y-tries",
+    "calidad-automatica-del-codigo"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos tuberías paralelas: el código fuente pasa por un compilador y sale un binario, o por un intérprete que lee línea a línea, con un indicador de cuándo aparece cada error. Debajo, una línea de código que se parte en tokens coloreados, se convierte en el árbol y alimenta una tabla de símbolos con la salida de instrucciones.",
+    "interaccion": "El usuario escribe una expresión y ve sus tokens, el árbol y las instrucciones generadas, introduce un error y comprueba en qué fase se detecta en compilado y en interpretado."
+  }
+}

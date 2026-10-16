@@ -1,0 +1,170 @@
+{
+  "video": {
+    "id": "8d4YarXk-ws",
+    "titulo": "Replicando el ALGORITMO de TINDER 🔥| Fullstack Development",
+    "url": "https://www.youtube.com/watch?v=8d4YarXk-ws",
+    "canal": "BettaTech"
+  },
+  "familia": "backend",
+  "conceptos": [
+    {
+      "id": "backend-modular-en-capas",
+      "titulo": "Backend organizado en módulos y capas (controlador, negocio, repositorio)",
+      "resumen": "Cada funcionalidad se encapsula en un módulo con sus capas: controlador que recibe peticiones, lógica de negocio, repositorio de datos y modelo. Así el código crece ordenado.",
+      "desarrollo": "Al empezar una aplicación completa conviene pensar primero en la arquitectura y después rellenarla. La propuesta del vídeo es un servidor en el que cada área del dominio, como usuarios, likes o matches, es un módulo con la misma estructura de carpetas: controladores, controladores de negocio, repositorios y modelos.\n\nEl flujo es una cadena descendente. Una petición HTTP entra por el controlador, que se limita a recibirla. Este llama a la capa de negocio, donde viven las reglas de la aplicación. La capa de negocio pide o guarda datos a través del repositorio, la única que habla con la base de datos. La respuesta sube de nuevo por el mismo camino.\n\nRepetir la estructura en cada módulo hace que el proyecto sea predecible: se sabe dónde buscar cada cosa y se puede copiar el esqueleto al añadir un módulo nuevo. Además, cada capa tiene una responsabilidad y puede cambiarse sin romper las demás, por ejemplo sustituir el almacenamiento tocando solo el repositorio.",
+      "puntos_clave": [
+        "Pensar la arquitectura antes de llenarla de código",
+        "Un módulo por área del dominio con la misma estructura",
+        "Controlador, negocio, repositorio y modelo, cada uno con su función",
+        "La petición baja por las capas y la respuesta sube",
+        "Solo el repositorio accede a los datos"
+      ],
+      "cita_video": {
+        "inicio": "02:48",
+        "url": "https://www.youtube.com/watch?v=8d4YarXk-ws&t=168s",
+        "que_cuenta": "Explica la organización del servidor en módulos con controladores, lógica de negocio, repositorios y modelos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres módulos en columna (usuarios, likes, matches), cada uno con sus cuatro capas, y una petición que desciende por una de ellas.",
+        "interaccion": "El usuario envía una petición a un módulo y sigue su paso por las capas; puede intercambiar el repositorio por otro y ver que el resto no cambia.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "like-mutuo-y-match",
+        "contenerizar-el-servidor-con-docker",
+        "carencias-de-un-prototipo"
+      ],
+      "avisos_rigor": [
+        "La explicación es parte de una demostración narrada y no entra en los detalles de cada capa; la separación elegida es una opción entre varias."
+      ]
+    },
+    {
+      "id": "like-mutuo-y-match",
+      "titulo": "Lógica de like mutuo y creación de un match",
+      "resumen": "Al registrar un like se comprueba si el receptor ya había dado like al emisor; si es así, se delega en el módulo de matches para guardar la pareja.",
+      "desarrollo": "La regla central de una aplicación de citas es el match: surge solo cuando dos personas se gustan mutuamente. En el servidor se implementa como una función que añade un like, recibiendo quién lo da y quién lo recibe.\n\nPrimero se consultan los likes del usuario receptor y se filtra esa lista buscando uno cuyo destinatario sea el emisor del nuevo like. Si se encuentra ese like inverso, hay reciprocidad. Entonces la capa de negocio de likes llama a la capa de negocio de matches, y esta usa su repositorio para guardar la pareja de usuarios.\n\nLo interesante es el reparto de responsabilidades: el módulo de likes detecta la condición pero no sabe cómo se almacena un match; eso queda en el módulo de matches. Así cada módulo conserva un propósito. Es una lógica sencilla que además muestra cómo una funcionalidad compleja se construye componiendo piezas pequeñas.",
+      "puntos_clave": [
+        "Un match exige likes en ambos sentidos",
+        "Se busca un like inverso en los likes del receptor",
+        "Si existe, se llama a la capa de negocio de matches",
+        "Los matches se guardan mediante su propio repositorio",
+        "Cada módulo mantiene su responsabilidad"
+      ],
+      "cita_video": {
+        "inicio": "04:23",
+        "url": "https://www.youtube.com/watch?v=8d4YarXk-ws&t=263s",
+        "que_cuenta": "Detalla la función que añade un like y comprueba si existe el like inverso para disparar el match."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos perfiles con flechas de like entre ellos y una tabla de likes registrados, con un icono de match cuando se cierra el ciclo.",
+        "interaccion": "El usuario da like desde un perfil a otro y viceversa; el match solo aparece cuando ambas flechas existen.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "backend-modular-en-capas",
+        "carencias-de-un-prototipo"
+      ],
+      "avisos_rigor": [
+        "La transcripción automática del fragmento es confusa; la lógica descrita es la deducible, no un código mostrado de forma literal."
+      ]
+    },
+    {
+      "id": "contenerizar-el-servidor-con-docker",
+      "titulo": "Desplegar el servidor con Docker y Docker Compose",
+      "resumen": "Un Dockerfile describe cómo construir la imagen de la API y un fichero Compose levanta junto a ella la base de datos, de modo que el backend completo se arranca con un comando.",
+      "desarrollo": "Para que la aplicación sea accesible desde cualquier lugar, se sube el código a un servidor en la nube. El método mostrado emplea contenedores. Se preparan un Dockerfile, que indica cómo se construye la imagen de la API, y un archivo de Docker Compose, que define todos los servicios que deben funcionar juntos.\n\nEn la máquina remota se copian los ficheros del proyecto y se instalan las dependencias de Node. Después se lanza Compose, que descarga lo necesario, construye la imagen de la API y arranca los contenedores. El resultado es el servidor funcionando junto a su base de datos, listos para recibir peticiones.\n\nLa ventaja es la reproducibilidad: el entorno queda descrito en ficheros y se puede recrear en otra máquina igual. En el vídeo este tramo coincide con un patrocinio de un proveedor de nube, que conviene separar del contenido técnico; lo transferible es el flujo de empaquetar, copiar y levantar con Compose.",
+      "puntos_clave": [
+        "Dockerfile: receta para construir la imagen de la API",
+        "Docker Compose: describe varios servicios que arrancan juntos",
+        "La API y la base de datos se levantan con un comando",
+        "El entorno queda definido en ficheros reproducibles",
+        "El proveedor concreto es un patrocinio, no un requisito"
+      ],
+      "cita_video": {
+        "inicio": "07:00",
+        "url": "https://www.youtube.com/watch?v=8d4YarXk-ws&t=420s",
+        "que_cuenta": "Muestra cómo se copia el proyecto a un servidor remoto y se arranca con Docker Compose junto con la base de datos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una máquina remota con dos contenedores, API y base de datos, y un archivo Compose que los enlaza.",
+        "interaccion": "El usuario ejecuta «levantar» y ve cómo se construye la imagen y arrancan los contenedores; al parar uno, el otro sigue.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "backend-modular-en-capas",
+        "carencias-de-un-prototipo"
+      ],
+      "avisos_rigor": [
+        "Contiene un patrocinio de un proveedor de nube con un código promocional; no debe leerse como recomendación técnica.",
+        "No se explica el contenido de los ficheros; es una demostración y no un tutorial de Docker."
+      ]
+    },
+    {
+      "id": "cliente-flutter-con-estado",
+      "titulo": "Cliente multiplataforma con Flutter y un widget con estado",
+      "resumen": "El frontend se construye con Flutter, que permite un único código para Android e iOS. Un widget con estado guarda la lista de usuarios descargada y repinta la interfaz al recibirla.",
+      "desarrollo": "Terminado el backend, el vídeo construye la aplicación cliente con Flutter, un framework de Google para desarrollar una vez y publicar en Android e iOS. La pantalla principal es un widget con estado, porque su aspecto depende de datos que cambian: si ya se descargó la lista de usuarios y en qué posición va el usuario que desliza.\n\nAl iniciarse, la lista está vacía y se muestra un indicador de carga. Un servicio HTTP pide al servidor los usuarios que no son el propio, y cuando llegan se guardan en el estado, lo que hace que se dibuje una pila de tarjetas deslizables. Cada tarjeta, por simplicidad, muestra solo un texto.\n\nAl deslizar se activan funciones que reciben la dirección y el índice. Deslizar a la derecha no avisa al servidor; deslizar a la izquierda registra un like. El autor sospecha que en el producto real se envían ambas acciones, pero aquí se simplifica. El patrón general es útil: estado local, petición al servidor y reconstrucción de la interfaz cuando cambia el estado.",
+      "puntos_clave": [
+        "Flutter permite un código para varias plataformas móviles",
+        "El widget con estado depende de datos que cambian",
+        "Lista vacía e indicador de carga hasta que llega la respuesta",
+        "Un servicio HTTP obtiene los usuarios del servidor",
+        "Los gestos de deslizar invocan funciones de callback"
+      ],
+      "cita_video": {
+        "inicio": "10:11",
+        "url": "https://www.youtube.com/watch?v=8d4YarXk-ws&t=611s",
+        "que_cuenta": "Recorre el código del cliente: widget con estado, descarga de usuarios y callbacks del deslizamiento."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un móvil con una pila de tarjetas y, al lado, el estado interno del widget con la lista y el índice.",
+        "interaccion": "El usuario desliza una tarjeta a izquierda o derecha y ve cambiar el índice en el estado y qué llamada se enviaría al servidor.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "like-mutuo-y-match",
+        "carencias-de-un-prototipo"
+      ],
+      "avisos_rigor": [
+        "El autor especula sobre cómo funciona realmente Tinder, incluida una ordenación por likes; es una suposición, no un dato.",
+        "El título promete replicar el algoritmo de Tinder, pero el vídeo solo implementa likes y matches básicos."
+      ]
+    },
+    {
+      "id": "carencias-de-un-prototipo",
+      "titulo": "Qué falta para pasar de prototipo a producción",
+      "resumen": "El prototipo carece de autenticación, de validaciones de likes y de geolocalización. Reconocer esas lagunas es parte de diseñar un backend seguro.",
+      "desarrollo": "El autor termina avisando de que el resultado no está listo para salir a producción. La primera carencia es la autenticación y autorización: ahora mismo cualquiera puede dar like o crear un match en nombre de cualquier usuario, así que haría falta un sistema de identidad, por ejemplo con tokens firmados o con OAuth.\n\nLa segunda es la lógica de likes: no se impide que alguien se dé like a sí mismo mediante llamadas directas a la API, ni que dé varios likes a la misma persona. Son reglas de integridad que el servidor debe imponer aunque la interfaz no las ofrezca, porque un cliente puede saltarse la interfaz.\n\nPor último, falta la geolocalización, que da sentido a este tipo de aplicación: filtrar perfiles dentro de un radio de distancia. Queda como tema de otro vídeo. La lección general es no confiar en la interfaz como barrera y validar siempre en el servidor.",
+      "puntos_clave": [
+        "Sin autenticación, cualquiera actúa en nombre de cualquiera",
+        "Hace falta autorización además de identidad",
+        "Hay que impedir likes a uno mismo y duplicados",
+        "Validar en el servidor, nunca solo en la interfaz",
+        "La geolocalización queda pendiente"
+      ],
+      "cita_video": {
+        "inicio": "12:50",
+        "url": "https://www.youtube.com/watch?v=8d4YarXk-ws&t=770s",
+        "que_cuenta": "Enumera las mejoras necesarias para llevar el código a producción: autenticación, validación de likes y geolocalización."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una API con tres puertas abiertas señaladas con candados que faltan: identidad, reglas de likes y filtro de distancia.",
+        "interaccion": "El usuario hace llamadas manuales a la API como un atacante; sin las protecciones se aceptan, y al activarlas se rechazan con su motivo.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "like-mutuo-y-match",
+        "backend-modular-en-capas",
+        "contenerizar-el-servidor-con-docker"
+      ],
+      "avisos_rigor": [
+        "El autor cita JWT y OAuth solo como ejemplos de pasada; no explica su funcionamiento ni cuál elegir."
+      ]
+    }
+  ]
+}

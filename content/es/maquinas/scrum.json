@@ -1,0 +1,55 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "ciclo",
+  "parametros": {
+    "alternativa": "El ciclo de Scrum: una lista de pendientes priorizada por el Product Owner alimenta la planificación del sprint; durante el sprint hay una reunión diaria; al final llegan la revisión del incremento y la retrospectiva, y se vuelve a empezar. Si llega un cambio a mitad del sprint, no entra en él: se anota en la lista y se atiende en el siguiente.",
+    "resolucion": "Scrum trocea el trabajo en ciclos cortos con una meta fija. Cambiar de rumbo es posible, pero entre sprints: así el equipo puede concentrarse mientras el negocio sigue mandando sobre las prioridades.",
+    "controles": [
+      {
+        "id": "caso",
+        "etiqueta": "Qué ocurre",
+        "opciones": [
+          { "id": "normal", "etiqueta": "Un sprint normal" },
+          {
+            "id": "cambio",
+            "etiqueta": "Llega un cambio a mitad",
+            "parche": {
+              "pasos": [
+                { "texto": "El sprint está en marcha con su meta cerrada. El equipo trabaja sobre el pendiente elegido.", "activos": ["sprint"] },
+                { "texto": "Llega una petición urgente del negocio a mitad del sprint.", "muestra": ["cambio"], "activos": ["cambio"] },
+                { "texto": "No entra en el sprint actual: el Product Owner la añade a la lista de pendientes y decide su prioridad.", "mensajes": [{ "de": "cambio", "a": "backlog", "etiqueta": "nueva" }], "activos": ["po"] },
+                { "texto": "El sprint termina con la meta intacta, y se revisa lo que se ha hecho.", "mensajes": [{ "de": "sprint", "a": "revision" }], "activos": ["revision"] },
+                { "texto": "En la siguiente planificación, la petición compite con el resto por entrar.", "mensajes": [{ "de": "backlog", "a": "plan", "etiqueta": "elige" }], "activos": ["plan"] }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      { "id": "po", "tipo": "ficha", "x": 14, "y": 12, "etiqueta": "Product Owner", "rol": "acento" },
+      { "id": "backlog", "tipo": "cilindro", "x": 14, "y": 50, "etiqueta": "Pendientes", "sub": "priorizados" },
+      { "id": "plan", "x": 40, "y": 18, "etiqueta": "Planificación" },
+      { "id": "sprint", "x": 66, "y": 50, "etiqueta": "Sprint", "sub": "reunión diaria" },
+      { "id": "revision", "x": 40, "y": 82, "etiqueta": "Revisión" },
+      { "id": "retro", "x": 86, "y": 84, "etiqueta": "Retrospectiva" },
+      { "id": "cambio", "tipo": "ficha", "x": 86, "y": 16, "etiqueta": "Cambio urgente", "oculto": true }
+    ],
+    "enlaces": [
+      { "de": "po", "a": "backlog", "tipo": "linea", "estilo": "punteado" },
+      { "de": "backlog", "a": "plan" },
+      { "de": "plan", "a": "sprint" },
+      { "de": "sprint", "a": "revision" },
+      { "de": "revision", "a": "retro" },
+      { "de": "retro", "a": "backlog", "estilo": "punteado" },
+      { "de": "cambio", "a": "backlog", "estilo": "punteado", "oculto": true }
+    ],
+    "pasos": [
+      { "texto": "El Product Owner mantiene la lista de pendientes ordenada por valor.", "activos": ["po", "backlog"] },
+      { "texto": "En la planificación, el equipo elige lo que cabe en el sprint y fija su meta.", "mensajes": [{ "de": "backlog", "a": "plan", "etiqueta": "elige" }], "activos": ["plan"] },
+      { "texto": "Durante el sprint, el equipo trabaja y se sincroniza cada día en una reunión corta.", "mensajes": [{ "de": "plan", "a": "sprint" }], "activos": ["sprint"] },
+      { "texto": "Al final, la revisión enseña el incremento terminado al negocio y recoge su opinión.", "mensajes": [{ "de": "sprint", "a": "revision" }], "activos": ["revision"] },
+      { "texto": "La retrospectiva mira cómo se ha trabajado y decide qué mejorar. Y vuelta a empezar.", "mensajes": [{ "de": "revision", "a": "retro" }, { "de": "retro", "a": "backlog" }], "activos": ["retro"] }
+    ]
+  }
+}

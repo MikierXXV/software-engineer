@@ -1,0 +1,148 @@
+{
+  "id": "transacciones-acid",
+  "familia_id": "bases-de-datos",
+  "orden": 4,
+  "simbolo": "ACID",
+  "titulo": "Transactions and ACID",
+  "sinonimos": [
+    "ACID",
+    "transaction",
+    "transacción",
+    "atomicity",
+    "atomicidad",
+    "consistency",
+    "consistencia",
+    "isolation",
+    "aislamiento",
+    "durability",
+    "durabilidad",
+    "lost update",
+    "actualización perdida",
+    "dirty read",
+    "lectura sucia",
+    "isolation levels",
+    "niveles de aislamiento",
+    "commit",
+    "rollback"
+  ],
+  "resumen": "A transaction groups several operations so they are treated as one: either all are applied or none. ACID sums up the four guarantees a relational database offers over it: atomicity, consistency, isolation and durability. Each guarantee has a performance cost.",
+  "idea": "A transaction groups several operations so they are treated as one, and ACID sums up the four guarantees of the database: atomicity, consistency, isolation and durability.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A transfer between accounts",
+        "texto": "Subtracting from one account and adding to another are two writes. If something fails halfway, the money would have vanished and the system would be left in an **absurd state**. The transaction wraps them: both happen or neither does.",
+        "icono": "trueque"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Atomicity",
+      "texto": "The transaction wraps several writes and the database guarantees that **all or none** are applied."
+    },
+    {
+      "titulo": "Consistency",
+      "texto": "The data always ends in a **valid** state according to the rules and links of the model."
+    },
+    {
+      "titulo": "Isolation",
+      "texto": "It protects against other transactions running at the same time. Engines achieve it with isolation levels and with locks or versions of the data."
+    },
+    {
+      "titulo": "Durability",
+      "texto": "Once confirmed, the transaction **survives** even if the system goes down right afterwards."
+    },
+    {
+      "titulo": "The guarantees are not free",
+      "texto": "PostgreSQL and MySQL (with InnoDB, its default engine) meet ACID by design. Distributed databases often relax one of them to gain scale, as the CAP theorem shows."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Two deposits of 1,000 at once",
+    "intro": "An account with 10,000 receives two simultaneous deposits of 1,000. In the machine the figures differ (balance 100, deposits of 50 and 30), but the pattern is the same.",
+    "columnas": [
+      "No isolation",
+      "With isolation"
+    ],
+    "filas": [
+      {
+        "criterio": "What they read",
+        "valores": [
+          "Both read 10,000",
+          "The second waits for the first to commit and then reads 11,000"
+        ]
+      },
+      {
+        "criterio": "What they write",
+        "valores": [
+          "Each computes 11,000 and writes that value",
+          "The second computes 12,000 and writes it"
+        ]
+      },
+      {
+        "criterio": "Final balance",
+        "valores": [
+          "11,000: 2,000 were deposited, but the balance reflects only 1,000",
+          "12,000: both deposits count"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Confusing a lost update with a dirty read",
+    "texto": "The two deposits that overwrite each other are a **lost update**: both read the same balance and the last to write erases the other. A **dirty read** is a different anomaly: it sees data not yet confirmed. Try it in the machine: “What is tested” → “No isolation”."
+  },
+  "cuando": {
+    "si": [
+      "Money or inventory: data where a half-done result is **unacceptable**.",
+      "A business action needs **several writes** that must all be applied or none.",
+      "Several transactions write to the same data **at the same time**."
+    ],
+    "no": [
+      "Each guarantee **costs performance**: more isolation usually means locks or waiting, and less speed.",
+      "With heavy concurrent writing, that loss of speed is more noticeable.",
+      "Distributed databases often **relax one** guarantee to gain scale."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Other isolation anomalies",
+      "texto": "**Dirty read**: sees data not yet confirmed. **Non-repeatable read**: re-reading a row gives another value. **Phantom read**: new rows appear between two queries. Engines avoid them with isolation levels and locks; the exact behavior varies by engine."
+    }
+  ],
+  "puntos_clave": [
+    "A transaction is a set of operations treated as a unit",
+    "Atomicity: all the operations are applied or none",
+    "Consistency: the data never ends up in a state that violates the model's rules",
+    "Isolation: concurrent transactions don't step on each other; its absence produces lost updates and dirty reads",
+    "Durability: what is committed persists even if the system fails",
+    "More isolation usually implies locks or waiting, and less performance"
+  ],
+  "matices": [
+    "The example of the two deposits is a lost update, not a dirty read: they are different anomalies.",
+    "Isolation levels are presented very generally; the specific behavior varies by engine."
+  ],
+  "video": {
+    "id": "l3HJsXA-Fa4",
+    "titulo": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos",
+    "inicio": "16:02",
+    "segundos": 962,
+    "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=962s",
+    "que_cuenta": "Introduces transactions and goes through the four letters of ACID with the example of two simultaneous deposits into an account."
+  },
+  "relacionados": [
+    "condiciones-de-carrera",
+    "teorema-cap",
+    "idempotencia",
+    "tipos-de-bases-de-datos"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two parallel timelines of transactions that read and write a balance, showing how a deposit is lost when they overlap.",
+    "interaccion": "The user turns isolation on or off and forces a failure midway through a transfer, and sees in each case the final balance and whether the operation is undone entirely."
+  }
+}

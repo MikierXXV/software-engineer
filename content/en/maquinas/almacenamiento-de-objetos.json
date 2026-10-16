@@ -1,0 +1,274 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A visitor, a CDN and a storage bucket in a row, with a database below. The first request reaches the bucket and the CDN keeps a copy; later ones come from the copy. A direct request to the bucket is refused when it is private and bypasses the CDN when it is public. The database stores each object’s record and path, because the store cannot search by content.",
+    "resolucion": "A private bucket with the CDN as its only door gives speed, savings and control; opening it to the public throws all three away at once.",
+    "controles": [
+      {
+        "id": "acceso",
+        "etiqueta": "Bucket access",
+        "opciones": [
+          {
+            "id": "privado",
+            "etiqueta": "Private"
+          },
+          {
+            "id": "publico",
+            "etiqueta": "Public",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "A visitor asks for index.html. It goes through the CDN, which alone may read the private bucket.",
+                  "mensajes": [
+                    {
+                      "de": "visitante",
+                      "a": "cdn",
+                      "etiqueta": "GET /index.html"
+                    }
+                  ],
+                  "sub": {
+                    "cdn": "copies: none"
+                  }
+                },
+                {
+                  "texto": "The CDN has no copy: it goes to the bucket, the origin, for the file.",
+                  "mensajes": [
+                    {
+                      "de": "cdn",
+                      "a": "bucket",
+                      "etiqueta": "asks for file"
+                    }
+                  ],
+                  "activos": [
+                    "bucket"
+                  ]
+                },
+                {
+                  "texto": "The bucket hands over the object and the CDN keeps a copy near the visitor before answering.",
+                  "mensajes": [
+                    {
+                      "de": "bucket",
+                      "a": "cdn",
+                      "etiqueta": "object"
+                    },
+                    {
+                      "de": "cdn",
+                      "a": "visitante",
+                      "etiqueta": "index.html"
+                    }
+                  ],
+                  "sub": {
+                    "cdn": "copies: index.html"
+                  }
+                },
+                {
+                  "texto": "Second request: the CDN answers from its copy and the bucket never hears of it. Faster and cheaper.",
+                  "mensajes": [
+                    {
+                      "de": "visitante",
+                      "a": "cdn",
+                      "etiqueta": "GET /index.html"
+                    },
+                    {
+                      "de": "cdn",
+                      "a": "visitante",
+                      "etiqueta": "from copy"
+                    }
+                  ],
+                  "estados": {
+                    "bucket": "atenuado"
+                  }
+                },
+                {
+                  "texto": "With the bucket open to the public, anyone reads it directly: the CDN, its cache and its protection are bypassed.",
+                  "mensajes": [
+                    {
+                      "de": "visitante",
+                      "a": "bucket",
+                      "etiqueta": "direct GET"
+                    },
+                    {
+                      "de": "bucket",
+                      "a": "visitante",
+                      "etiqueta": "object"
+                    }
+                  ],
+                  "estados": {
+                    "bucket": "error"
+                  },
+                  "sub": {
+                    "bucket": "public ✗"
+                  }
+                },
+                {
+                  "texto": "The store cannot search by content: the database keeps each object’s record and points to its path.",
+                  "activos": [
+                    "bd"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "bd",
+                      "a": "bucket",
+                      "etiqueta": "points to"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "visitante",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Visitor"
+      },
+      {
+        "id": "cdn",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "CDN",
+        "sub": "copies: none",
+        "rol": "acento"
+      },
+      {
+        "id": "bucket",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Bucket",
+        "tipo": "cilindro",
+        "sub": "private"
+      },
+      {
+        "id": "bd",
+        "x": 86,
+        "y": 88,
+        "etiqueta": "Database",
+        "tipo": "cilindro",
+        "sub": "path of each object"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "visitante",
+        "a": "cdn",
+        "tipo": "doble"
+      },
+      {
+        "de": "cdn",
+        "a": "bucket",
+        "tipo": "doble"
+      },
+      {
+        "de": "bd",
+        "a": "bucket",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "visitante",
+        "a": "bucket",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "A visitor asks for index.html. It goes through the CDN, which alone may read the private bucket.",
+        "mensajes": [
+          {
+            "de": "visitante",
+            "a": "cdn",
+            "etiqueta": "GET /index.html"
+          }
+        ],
+        "sub": {
+          "cdn": "copies: none"
+        }
+      },
+      {
+        "texto": "The CDN has no copy: it goes to the bucket, the origin, for the file.",
+        "mensajes": [
+          {
+            "de": "cdn",
+            "a": "bucket",
+            "etiqueta": "asks for file"
+          }
+        ],
+        "activos": [
+          "bucket"
+        ]
+      },
+      {
+        "texto": "The bucket hands over the object and the CDN keeps a copy near the visitor before answering.",
+        "mensajes": [
+          {
+            "de": "bucket",
+            "a": "cdn",
+            "etiqueta": "object"
+          },
+          {
+            "de": "cdn",
+            "a": "visitante",
+            "etiqueta": "index.html"
+          }
+        ],
+        "sub": {
+          "cdn": "copies: index.html"
+        }
+      },
+      {
+        "texto": "Second request: the CDN answers from its copy and the bucket never hears of it. Faster and cheaper.",
+        "mensajes": [
+          {
+            "de": "visitante",
+            "a": "cdn",
+            "etiqueta": "GET /index.html"
+          },
+          {
+            "de": "cdn",
+            "a": "visitante",
+            "etiqueta": "from copy"
+          }
+        ],
+        "estados": {
+          "bucket": "atenuado"
+        }
+      },
+      {
+        "texto": "A direct request to the bucket is refused: only the CDN has permission, so everything goes through it.",
+        "mensajes": [
+          {
+            "de": "visitante",
+            "a": "bucket",
+            "etiqueta": "direct GET"
+          }
+        ],
+        "estados": {
+          "bucket": "ok"
+        },
+        "sub": {
+          "bucket": "403 denied"
+        }
+      },
+      {
+        "texto": "The store cannot search by content: the database keeps each object’s record and points to its path.",
+        "activos": [
+          "bd"
+        ],
+        "mensajes": [
+          {
+            "de": "bd",
+            "a": "bucket",
+            "etiqueta": "points to"
+          }
+        ]
+      }
+    ]
+  }
+}

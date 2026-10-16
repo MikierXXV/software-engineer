@@ -1,0 +1,41 @@
+{
+  "mecanica": "curva-de-coste",
+  "tipo": "comparar",
+  "parametros": {
+    "modo": "exponencial",
+    "alternativa": "A chart on a logarithmic scale with problem size horizontally and operations vertically. The polynomial curves, n squared and n cubed, climb slowly; the exponential 2 to the n and the factorial shoot off the chart. A slider picks n and you read how long each would take on a computer or a supercomputer.",
+    "resolucion": "A polynomial algorithm stays practical as the problem grows; an exponential one stops being so at modest sizes, even on a machine a billion times faster. NP-complete problems have no known polynomial algorithm: hence the P versus NP question.",
+    "ritmos": [
+      {
+        "id": "pc",
+        "etiqueta": "A computer (10⁹ op/s)",
+        "valor": 1000000000
+      },
+      {
+        "id": "super",
+        "etiqueta": "A supercomputer (10¹⁸ op/s)",
+        "valor": 1000000000000000000
+      }
+    ],
+    "rotulos": {
+      "ctl_n": "Size n",
+      "ctl_ritmo": "Speed",
+      "eje_x": "Problem size (n)",
+      "eje_y": "Operations (log scale)",
+      "s_cuad": "n²",
+      "s_cub": "n³",
+      "s_exp": "2ⁿ",
+      "s_fact": "n!",
+      "lec_item": "{ops} operations ({t})",
+      "lec_exp": "With n = {n}: n² → {cuad}; n³ → {cub}; 2ⁿ → {exp}; n! → {fact}.",
+      "t_instante": "under a millisecond",
+      "t_ms": "{v} ms",
+      "t_s": "{v} s",
+      "t_min": "{v} min",
+      "t_h": "{v} h",
+      "t_d": "{v} days",
+      "t_a": "{v} years",
+      "t_universo": "{v} times the age of the universe"
+    }
+  }
+}

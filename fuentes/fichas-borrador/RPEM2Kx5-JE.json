@@ -1,0 +1,165 @@
+{
+  "video": {
+    "id": "RPEM2Kx5-JE",
+    "titulo": "¿Amazon deja los MICROSERVICIOS?",
+    "url": "https://www.youtube.com/watch?v=RPEM2Kx5-JE",
+    "canal": "BettaTech"
+  },
+  "familia": "arquitectura",
+  "conceptos": [
+    {
+      "id": "monolito-vs-microservicios-prime-video",
+      "titulo": "Monolito frente a microservicios: el caso del monitor de Prime Video",
+      "resumen": "Un equipo reorganizó un único servicio de análisis de vídeo, no toda la plataforma, pasando de piezas distribuidas a un solo proceso por una razón de coste y escala.",
+      "desarrollo": "El titular sobre que Amazon abandona los microservicios es engañoso. Lo que se cambió fue la implementación de un servicio concreto, el que monitoriza la calidad de audio y vídeo comprobando si faltan fotogramas o si el sonido se corta. El resto de la plataforma (APIs, recomendaciones, procesado) no se tocó.\n\nEse servicio había nacido pensado para una carga modesta y se construyó con piezas serverless distribuidas, porque era la forma más rápida de montarlo. Al crecer el número de comprobaciones, el diseño se volvió caro y con límites de escala. La solución fue reunir toda la lógica en un único proceso desplegado como contenedor.\n\nLa lección técnica es que descomponer en servicios es una herramienta y no un dogma. Un análisis de ficheros grandes y largos, que necesita compartir datos intermedios constantemente, gana poco al repartirse en muchas partes y paga por cada salto entre ellas. Dentro de esa pieza concreta es razonable un monolito; el sistema global sigue siendo distribuido. Conviene leer el artículo original antes de sacar conclusiones de un titular.",
+      "puntos_clave": [
+        "Se reescribió un servicio concreto, no toda la plataforma",
+        "El diseño distribuido inicial resultó caro al crecer la carga",
+        "Un proceso único evita pasar datos grandes entre componentes",
+        "Microservicios y monolito son decisiones por caso de uso",
+        "Hay que leer la fuente primaria y no fiarse del titular"
+      ],
+      "cita_video": {
+        "inicio": "02:48",
+        "url": "https://www.youtube.com/watch?v=RPEM2Kx5-JE&t=168s",
+        "que_cuenta": "Aclara que el cambio afectó solo al servicio de monitorización de audio y vídeo, y por qué nació con un diseño distribuido."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos diagramas lado a lado del mismo servicio, uno con componentes separados que se pasan datos y otro con todo dentro de un proceso, con flechas de coste en cada salto.",
+        "interaccion": "El usuario aumenta el tamaño de los datos intermedios y el número de análisis; el coste de cada arquitectura se actualiza y se ve dónde se cruzan.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "step-functions-y-coste-por-transicion",
+        "coste-de-mover-datos-entre-servicios",
+        "contenedores-ecs-y-escalado"
+      ],
+      "avisos_rigor": [
+        "Las cifras de ahorro (alrededor del 90 %) proceden del artículo de la propia empresa y se refieren a ese servicio, no a toda la plataforma.",
+        "El vídeo es de 2023; la arquitectura actual puede ser distinta."
+      ]
+    },
+    {
+      "id": "step-functions-y-coste-por-transicion",
+      "titulo": "AWS Step Functions y coste por cambio de estado",
+      "resumen": "Step Functions permite definir un flujo como máquina de estados que coordina funciones serverless, pero se cobra por cada transición.",
+      "desarrollo": "Cuando varias funciones serverless deben ejecutarse en cierto orden, la opción artesanal es que cada una emita eventos que invoquen a las siguientes. El resultado es un enredo en el que cuesta saber por qué camino pasó una ejecución concreta. Step Functions ofrece una alternativa visual: se declara un grafo de estados, y el servicio decide qué paso se lanza según la salida del anterior, dejando un registro claro de cada ejecución.\n\nEl equipo lo eligió porque era rápido de implementar. El inconveniente está en el modelo de precios: se paga por transiciones entre estados, unos 2,5 céntimos de dólar por cada mil transiciones en los flujos estándar. Con un volumen pequeño no se nota, pero si la carga crece y cada unidad de trabajo genera muchas transiciones, la factura se dispara sin aviso.\n\nLa regla práctica: antes de adoptar un servicio gestionado, averiguar cómo cobra (por llamada, por transición, por hora encendido) y estimar el volumen futuro. Para un uso intensivo, una máquina siempre encendida puede resultar más barata que pagar por cada evento.",
+      "puntos_clave": [
+        "Modela un flujo de funciones como una máquina de estados",
+        "Da visibilidad del camino seguido por cada ejecución",
+        "Se cobra por transición entre estados",
+        "Con carga alta el coste puede crecer de forma inesperada",
+        "Hay que comparar modelo de precio y volumen esperado"
+      ],
+      "cita_video": {
+        "inicio": "04:20",
+        "url": "https://www.youtube.com/watch?v=RPEM2Kx5-JE&t=260s",
+        "que_cuenta": "Explica qué hace Step Functions, por qué lo usó el equipo y cómo su precio por transición se vuelve un problema."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de estados con contador de transiciones y un medidor de coste que va subiendo con cada paso.",
+        "interaccion": "El usuario ajusta el número de ejecuciones y de pasos por ejecución, y compara el coste mensual con una instancia fija.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "monolito-vs-microservicios-prime-video",
+        "coste-de-mover-datos-entre-servicios"
+      ],
+      "avisos_rigor": [
+        "El precio citado (unos céntimos por cada mil transiciones) es de la fecha del vídeo y puede haber cambiado."
+      ]
+    },
+    {
+      "id": "coste-de-mover-datos-entre-servicios",
+      "titulo": "Coste de mover datos intermedios entre servicios",
+      "resumen": "Pasar datos grandes entre componentes mediante almacenamiento compartido genera transferencias que cuestan dinero y tiempo.",
+      "desarrollo": "En el diseño original, un componente convertía el vídeo en fotogramas, los guardaba en almacenamiento de objetos (S3) y otras funciones los leían para detectar defectos. Cada fotograma implicaba una escritura y varias lecturas. S3 cobra por esas operaciones y transferencias, así que a escala de películas y series completas el gasto era enorme.\n\nEn un solo proceso, los fotogramas se pasan por memoria o por el disco local de la máquina, sin salir de ella. Solo se sube al almacenamiento el resultado final del análisis, una vez por vídeo. El número de operaciones de almacenamiento pasa de ser proporcional al número de fotogramas a ser proporcional al número de vídeos.\n\nEl principio es general: cuando los datos son pesados y las etapas son secuenciales y dependen mucho unas de otras, conviene mantenerlos cerca. Distribuir el cómputo tiene sentido si las partes son independientes, no si cada paso necesita lo que produjo el anterior en grandes cantidades. El almacenamiento de objetos es muy duradero y barato por gigabyte, pero no está pensado para ser un bus de datos de alta frecuencia.",
+      "puntos_clave": [
+        "Escribir y leer cada fotograma en S3 multiplicaba las operaciones",
+        "Un proceso único usa memoria o disco local",
+        "Solo el resultado final se sube al almacenamiento",
+        "Los datos pesados conviene procesarlos cerca de donde están",
+        "Distribuir compensa cuando las partes son independientes"
+      ],
+      "cita_video": {
+        "inicio": "09:56",
+        "url": "https://www.youtube.com/watch?v=RPEM2Kx5-JE&t=596s",
+        "que_cuenta": "Muestra cómo almacenar y recuperar cada fotograma en S3 encarecía el sistema y por qué un solo proceso lo evita."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos canalizaciones: una pasa cada fotograma por un almacén remoto y otra por memoria local, con un contador de operaciones de transferencia.",
+        "interaccion": "El usuario cambia la duración del vídeo y ve cómo crece el número de operaciones y el coste en cada diseño.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "monolito-vs-microservicios-prime-video",
+        "contenedores-ecs-y-escalado"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "contenedores-ecs-y-escalado",
+      "titulo": "Contenedores en ECS con escalado y distribución de tareas",
+      "resumen": "Un proceso empaquetado en contenedor se despliega en una máquina gestionada y se replica según carga, con una función que reparte el trabajo entre réplicas.",
+      "desarrollo": "Amazon ECS ejecuta contenedores Docker como tareas en máquinas virtuales. Es una forma sencilla de tener un servidor normal: un proceso que se ejecuta de continuo. Se pueden fijar un mínimo y un máximo de copias y reglas por consumo de CPU o memoria, de modo que cuando una réplica se satura se lanza otra automáticamente. Es parecido en concepto a lo que se haría con Kubernetes, aunque con menos piezas.\n\nUna idea importante es que el análisis se paraleliza por réplicas, no dentro de una misma ejecución. Si una máquina está ocupada procesando un vídeo y llega otra petición, se levanta una réplica que la trate. Quien decide a qué réplica va cada tarea sigue siendo una función serverless ligera, lo que muestra que ambos mundos se combinan.\n\nAsí se conserva la capacidad de crecer y de reducirse, pero con el trabajo pesado dentro de un proceso que mantiene los datos en memoria. Es la misma estrategia de escalado horizontal que con un balanceador, aplicada a unidades de trabajo largas.",
+      "puntos_clave": [
+        "ECS ejecuta contenedores como tareas en máquinas gestionadas",
+        "Escala con mínimo, máximo y reglas de uso de recursos",
+        "Cada réplica procesa una tarea completa",
+        "Una función serverless puede repartir las tareas entre réplicas",
+        "Se combinan ambos enfoques según lo que cada pieza necesita"
+      ],
+      "cita_video": {
+        "inicio": "10:57",
+        "url": "https://www.youtube.com/watch?v=RPEM2Kx5-JE&t=657s",
+        "que_cuenta": "Detalla cómo el servicio se empaquetó en una tarea de ECS y cómo escala con una función que distribuye las peticiones."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un distribuidor que recibe tareas de análisis y las asigna a contenedores, con nuevos contenedores apareciendo cuando todos están ocupados.",
+        "interaccion": "El usuario envía ráfagas de tareas y ajusta el máximo de réplicas; ve cómo se forma cola o se escala.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "monolito-vs-microservicios-prime-video",
+        "coste-de-mover-datos-entre-servicios"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "elegir-tecnologia-segun-caso-de-uso",
+      "titulo": "Elegir la tecnología según el caso de uso",
+      "resumen": "No existe una herramienta universal: hay que analizar concurrencia, duración, consumo de recursos y modelo de coste antes de decidir entre serverless, contenedores u otras opciones.",
+      "desarrollo": "El caso se presta a conclusiones simplistas en ambos sentidos: que serverless no vale o que lo bueno es siempre el monolito. Ninguna es correcta. Las funciones serverless encajan bien con tareas breves, de picos irregulares y con poco estado compartido. Un contenedor continuo se adapta mejor a procesos largos, con mucho uso de CPU y datos pesados.\n\nPara decidir hay preguntas útiles: ¿cuánta concurrencia necesito?, ¿cuánto dura cada tarea?, ¿qué tamaño tienen los datos?, ¿cuánta CPU consume?, ¿me cobran por petición, por transición o por hora de máquina? Calcular con números realistas y con la carga prevista a medio plazo evita sorpresas.\n\nTambién conviene aprender el porqué de cada decisión y no solo el resultado. Entender por qué una pieza resultaba cara, y por qué otra resolvió el problema, permite aplicar el razonamiento a un sistema propio en vez de copiar una arquitectura ajena que respondía a otras condiciones.",
+      "puntos_clave": [
+        "Ninguna tecnología es la solución para todo",
+        "Serverless encaja con tareas cortas y cargas irregulares",
+        "Contenedores continuos encajan con procesos largos y pesados",
+        "Hay que estimar coste con la carga futura y el modelo de precios",
+        "Importa entender el motivo de la decisión, no copiar el resultado"
+      ],
+      "cita_video": {
+        "inicio": "15:04",
+        "url": "https://www.youtube.com/watch?v=RPEM2Kx5-JE&t=904s",
+        "que_cuenta": "Cierra con los criterios para escoger entre serverless, contenedores y otras opciones, y advierte contra los titulares simplistas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de decisión con las preguntas de concurrencia, duración, tamaño de datos y modelo de coste que desemboca en una recomendación.",
+        "interaccion": "El usuario responde cada pregunta con los valores de su caso y el árbol señala qué opción encaja mejor y por qué.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "monolito-vs-microservicios-prime-video",
+        "step-functions-y-coste-por-transicion",
+        "contenedores-ecs-y-escalado"
+      ],
+      "avisos_rigor": [
+        "Los criterios son generales y orientativos; la decisión real exige medir con la carga propia."
+      ]
+    }
+  ]
+}

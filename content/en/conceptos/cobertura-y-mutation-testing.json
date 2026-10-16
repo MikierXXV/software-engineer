@@ -1,0 +1,150 @@
+{
+  "id": "cobertura-y-mutation-testing",
+  "familia_id": "proceso",
+  "orden": 5,
+  "simbolo": "Cov",
+  "titulo": "Code coverage and mutation testing",
+  "sinonimos": [
+    "code coverage",
+    "cobertura de código",
+    "mutation testing",
+    "pruebas de mutación",
+    "mutant",
+    "mutante",
+    "surviving mutant",
+    "mutante superviviente",
+    "cyclomatic complexity",
+    "complejidad ciclomática",
+    "CRAP",
+    "happy path",
+    "camino feliz",
+    "test quality",
+    "calidad de las pruebas"
+  ],
+  "resumen": "Coverage measures which lines the tests execute, not whether they check anything useful: a hundred percent can coexist with faulty code. Mutation testing completes it by deliberately altering the code and seeing whether any test detects it; the mutants that survive point to gaps. CRAP combines coverage and cyclomatic complexity to estimate the risk of changing a function.",
+  "idea": "Coverage measures which lines the tests execute, not whether they check anything. Mutation testing alters the code on purpose and sees whether any test catches it.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "An airbag",
+        "texto": "Tests are not there to confirm that something works, but to ensure it **doesn't break**: they reduce uncertainty about future changes, like an airbag.",
+        "icono": "escudo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Coverage records where it passes",
+      "texto": "The tests are run and the lines the execution goes through are noted."
+    },
+    {
+      "titulo": "Running is not verifying",
+      "texto": "An addition that always returns three is 100% covered by a test that passes one and two and expects three."
+    },
+    {
+      "titulo": "Think about what can fail",
+      "texto": "In an online shop, checking that buying works isn't enough: another product added, a wrong quantity, a price different from the one shown."
+    },
+    {
+      "titulo": "Mutation testing: alter the code",
+      "texto": "A tool generates copies with small changes, the mutants: a ≥ becomes >, a + a −, a true a false. After each one, the suite runs."
+    },
+    {
+      "titulo": "Mutant killed or surviving",
+      "texto": "If a test fails, the mutant dies. If all pass, it survives: there is unverified behavior and a test must be added to catch it."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Full coverage, and still wrong",
+    "lenguaje": "ts",
+    "intro": "Two mini-programs: a wrong function with maximum coverage, and a mutant that survives until the missing test is added.",
+    "variantes": [
+      {
+        "etiqueta": "100% coverage",
+        "codigo": "// It should add, but it is badly written: it always returns 3.\nfunction add(_a: number, _b: number): number {\n  return 3\n}\n\n// This test walks every line of the function: 100% coverage…\nif (add(1, 2) !== 3) throw new Error(\"fails\")\nconsole.log(\"✓ passes, and the function is still wrong\")",
+        "nota": "The test passes and checks nothing useful: running is not verifying."
+      },
+      {
+        "etiqueta": "A mutant",
+        "codigo": "type Predicate = (age: number) => boolean\n\nconst original: Predicate = (age) => age >= 18\nconst mutant: Predicate = (age) => age > 18      // mutation: >= becomes >\n\nfunction suite(f: Predicate): boolean {\n  return f(30) === true && f(5) === false         // the tests we already have\n}\n\nfunction suiteWithBoundary(f: Predicate): boolean {\n  return suite(f) && f(18) === true             // the new test, right on the boundary\n}\n\nconsole.log(\"mutant against the current tests:\", suite(mutant) ? \"survives\" : \"dies\")\nconsole.log(\"mutant against the new test:\", suiteWithBoundary(mutant) ? \"survives\" : \"dies\")\nconsole.log(\"the original still passes:\", suiteWithBoundary(original))",
+        "nota": "The mutant survives until there is a boundary test; then it dies."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: a mini-example from this site, not from the video; real mutation tools are specific to each language."
+  },
+  "error_tipico": {
+    "titulo": "Chasing 100%",
+    "texto": "Coverage is a hint, not a goal: seventy or eighty percent with well-thought tests beats a hundred with empty ones. AI makes it worse: it makes hundreds of tests cheap to generate that raise the number without checking anything relevant."
+  },
+  "cuando": {
+    "si": [
+      "You want to know whether your tests **check anything**, not just whether they execute lines.",
+      "You use coding assistants: tests are the **contract** that verifies what the AI generates.",
+      "You want to estimate the risk of changing a function with the **CRAP** metric."
+    ],
+    "no": [
+      "Line coverage is only one metric; there are others, such as branch and mutation coverage.",
+      "Mutation tools are specific to each language; the agent launches them and interprets the surviving mutants."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "First, what can fail",
+      "texto": "The happy path —pick a product, add it to the cart and pay— is the minimum; what's valuable is verifying everything that could go wrong. A person must design and review those tests."
+    },
+    {
+      "titulo": "Mutants measure the tests",
+      "texto": "It is the intuitive check of changing a condition or deleting a line while everything is green, automated. The share of killed mutants measures test quality more honestly than coverage alone."
+    },
+    {
+      "titulo": "Cyclomatic complexity and CRAP",
+      "texto": "Cyclomatic complexity counts independent paths: every condition and every loop adds a branch. CRAP (change risk anti-patterns) combines it with coverage and heavily penalizes complex code without tests. Improve it by testing more or simplifying."
+    }
+  ],
+  "puntos_clave": [
+    "Coverage measures which lines run, not whether the result is checked",
+    "A faulty function can have full coverage and a green test",
+    "Think first about what can fail: the happy path is only the minimum",
+    "Mutation testing: conditions and values are altered and you check whether any test fails",
+    "Dead mutant: a test caught it; surviving mutant: there is unverified behavior",
+    "CRAP combines coverage and cyclomatic complexity to estimate the risk of modifying a function"
+  ],
+  "matices": [
+    "The seventy and eighty percent figures are an example, not a recommended threshold; complexity thresholds are conventions too, not universal rules.",
+    "CRAP is computed as complexity² × (1 − coverage)³ + complexity: with full coverage it equals the complexity, and with no tests it grows with its square.",
+    "That writing the code first and the tests afterwards is bad practice is the author's criticism, not a study.",
+    "The demo's mutation script is made for a Python project; in another language you have to use equivalent tools."
+  ],
+  "video": {
+    "id": "PQYeWODU8Lo",
+    "titulo": "¿Estamos haciendo MAL los tests de software?",
+    "inicio": "11:52",
+    "segundos": 712,
+    "url": "https://www.youtube.com/watch?v=PQYeWODU8Lo&t=712s",
+    "que_cuenta": "Explains what coverage measures and takes it apart with the example of a sum that always returns three."
+  },
+  "tambien_en": [
+    {
+      "id": "PoXC6XcVa1M",
+      "titulo": "Implemento el sistema de Agentes de Uncle Bob, te lo muestro"
+    },
+    {
+      "id": "pBANOHIhmFI",
+      "titulo": "\"No revises más el código\""
+    }
+  ],
+  "relacionados": [
+    "piramide-de-testing",
+    "tdd",
+    "refactorizacion-y-code-smells",
+    "harness-engineering"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A code snippet with its lines colored according to whether they run, next to the test and a coverage gauge; below, the same snippet with a highlighted operator that changes in each mutant and a row of tests that turn green or red. A flow diagram with a function's branches and a CRAP risk value completes the panel.",
+    "interaccion": "The user writes a test with no assertion and sees coverage at a hundred percent while the mutant survives; adds a real check and sees the mutant die; adds nested conditions and watches complexity and risk climb."
+  }
+}

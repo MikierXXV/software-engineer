@@ -1,0 +1,90 @@
+{
+  "video": {
+    "id": "Wu-54tO-njc",
+    "titulo": "Cómo ESTIMAR tareas de Software",
+    "url": "https://www.youtube.com/watch?v=Wu-54tO-njc",
+    "canal": "BettaTech"
+  },
+  "familia": "proceso",
+  "conceptos": [
+    {
+      "id": "incertidumbre-en-estimaciones",
+      "titulo": "Incertidumbre y rangos en las estimaciones",
+      "resumen": "Estimar software es difícil porque se hace con información incompleta; por eso una estimación honesta es un rango, no una fecha fija.",
+      "desarrollo": "Cuando se pide un plazo, normalmente solo se conoce el objetivo general y no los detalles que complicarán el trabajo. Se intenta cuantificar algo que aún no se ve bien, y de ahí viene que tantos proyectos previstos en unos meses acaben durando años, tanto por subestimar tareas como por sobrestimar otras.\n\nLa primera recomendación es localizar dónde está la mayor incertidumbre: las zonas oscuras que pueden disparar el plazo. No se esconden, porque son el principal riesgo, pero tampoco hace falta analizarlas hasta el último detalle. A menudo la única forma de saber cuánto cuesta algo es hacerlo, y para entonces la estimación ya no sirve para decidir.\n\nPor eso conviene ser sincero sobre lo que se sabe y lo que no, y entregar siempre un intervalo. Una fecha única no es una estimación, es un compromiso de entrega disfrazado; solo un rango comunica el margen de error real y evita que la cifra se convierta en una trampa más adelante.",
+      "puntos_clave": [
+        "Se estima con información limitada sobre requisitos y detalles.",
+        "Hay que identificar las zonas de mayor incertidumbre y declararlas.",
+        "Conocer el coste exacto suele exigir ya haber hecho el trabajo.",
+        "Una estimación debe ser un rango, no una fecha fija.",
+        "Ocultar el riesgo no lo reduce, solo lo retrasa."
+      ],
+      "cita_video": {
+        "inicio": "00:32",
+        "url": "https://www.youtube.com/watch?v=Wu-54tO-njc&t=32s",
+        "que_cuenta": "Explica por qué las estimaciones fallan por la incertidumbre y defiende dar rangos en lugar de fechas cerradas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de tiempo donde una fecha única aparece como un punto frágil y un rango como una franja con zonas de riesgo.",
+        "interaccion": "El usuario añade incertidumbre a una tarea y ve ensancharse la franja de fechas posibles."
+      },
+      "relacionados": ["estimacion-optimista-pesimista", "planificacion-de-proyectos"],
+      "avisos_rigor": [
+        "La cita atribuida a Robert Martin sobre las fechas fijas aparece parafraseada en el vídeo y no se ha verificado en una fuente primaria."
+      ]
+    },
+    {
+      "id": "estimacion-optimista-pesimista",
+      "titulo": "Estimación con casos optimista y pesimista",
+      "resumen": "Para cada tarea se piensan dos escenarios extremos, uno en que todo sale bien y otro en que todo se tuerce, y con ellos se obtiene un intervalo de fechas.",
+      "desarrollo": "El método consiste en hacer dos ejercicios mentales por tarea. En el primero se imagina que todo sale mal: lo que parecía sencillo se complica al máximo. Eso da el valor pesimista. En el segundo se supone que no hay distracciones y que todo es aún más fácil de lo esperado, y se obtiene el optimista. La fecha real debería caer entre ambos.\n\nHay un efecto secundario muy útil. El ejercicio revela qué tareas son inciertas: en proyectos grandes, con partes nuevas o con código antiguo desconocido, la distancia entre ambos casos es enorme. En tareas pequeñas, bien definidas o con equipos con experiencia, el rango se estrecha.\n\nEs una práctica compatible con técnicas como PERT, que combinan escenarios optimista, probable y pesimista. Si el responsable de proyecto exige una cifra exacta, conviene explicarle que afinar más obliga a avanzar en el desarrollo y que, en el límite, acertar del todo cuesta tanto como hacer la tarea.",
+      "puntos_clave": [
+        "Dos escenarios por tarea: pesimista y optimista.",
+        "El resultado es un intervalo, no un punto.",
+        "Un rango muy ancho señala incertidumbre alta.",
+        "Equipos con experiencia y tareas claras reducen el rango.",
+        "Precisión mayor exige investigar o desarrollar más."
+      ],
+      "cita_video": {
+        "inicio": "04:13",
+        "url": "https://www.youtube.com/watch?v=Wu-54tO-njc&t=253s",
+        "que_cuenta": "Describe los dos ejercicios del peor y mejor caso y cómo el rango resultante refleja la incertidumbre."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Barras horizontales por tarea con un extremo optimista y otro pesimista, y una marca en el punto medio.",
+        "interaccion": "El usuario arrastra los extremos de cada tarea y observa cómo cambia la anchura del rango."
+      },
+      "relacionados": ["incertidumbre-en-estimaciones", "estimacion-total-del-proyecto"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "estimacion-total-del-proyecto",
+      "titulo": "Combinar estimaciones en el total del proyecto",
+      "resumen": "Se toma el punto medio de cada rango, desplazado hacia el caso pesimista, y se suman los tiempos esperados de todas las tareas.",
+      "desarrollo": "Con un rango por tarea hace falta un número para planificar. El punto medio entre optimista y pesimista es un buen comienzo. Pero la experiencia indica que los proyectos casi siempre tardan más de lo previsto y casi nunca menos, así que conviene mover ese valor un poco hacia el lado pesimista.\n\nLuego se suman los tiempos esperados de cada tarea. Para un panel que muestra despliegues por día, el desglose podría ser cuatro tareas: conseguir los datos, crear el endpoint de consulta, dibujar la gráfica y añadir un filtro por fechas. La obtención de datos va de una semana a tres meses porque se ignora el estado de la información; el endpoint, de dos a cuatro semanas; el renderizado, de dos semanas a dos meses según existan librerías; el filtro, de una semana a un mes.\n\nTras ponderar, salen más o menos dos meses, tres semanas, un mes y tres semanas, que suman unos cuatro meses y medio. Es una fecha esperada, no garantizada: puede ser antes o después. Y el desglose enseña dónde recortar riesgo: si ya existen los datos, el total baja varios meses.",
+      "puntos_clave": [
+        "Punto medio del rango como base de cada tarea.",
+        "Se desplaza hacia el pesimista porque los retrasos son más comunes.",
+        "El total es la suma de los valores esperados por tarea.",
+        "Sirve para descubrir qué tarea concentra el riesgo.",
+        "El resultado es una expectativa, no una garantía."
+      ],
+      "cita_video": {
+        "inicio": "06:16",
+        "url": "https://www.youtube.com/watch?v=Wu-54tO-njc&t=376s",
+        "que_cuenta": "Muestra cómo combinar rangos en un total y lo aplica a un panel de métricas dividido en cuatro tareas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de cascada con las cuatro tareas encadenadas y un total acumulado con su margen.",
+        "interaccion": "El usuario cambia el valor optimista o pesimista de una tarea y ve el efecto en la fecha total."
+      },
+      "relacionados": ["estimacion-optimista-pesimista", "incertidumbre-en-estimaciones"],
+      "avisos_rigor": [
+        "Sumar valores esperados simplifica: no modela dependencias entre tareas ni la correlación de los retrasos."
+      ]
+    }
+  ]
+}

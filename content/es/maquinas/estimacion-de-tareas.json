@@ -1,0 +1,223 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "simulador",
+  "parametros": {
+    "alternativa": "Una fecha única marcada como frágil y una tabla con tres tareas —interfaz, importar datos y pruebas— con su caso optimista, pesimista y esperado en semanas. La suma da un esperado de 10 semanas y un rango de 5 a 17, dominado por la tarea de importar datos. Si se resuelve esa incertidumbre, el total baja a 7 semanas con un rango de 4 a 10.",
+    "resolucion": "Una estimación honesta es un rango, no una fecha; y la forma más barata de estrecharlo es resolver la incertidumbre de la tarea que más pesa.",
+    "controles": [
+      {
+        "id": "incertidumbre",
+        "etiqueta": "La tarea incierta",
+        "opciones": [
+          {
+            "id": "sin",
+            "etiqueta": "Se deja como está"
+          },
+          {
+            "id": "resuelta",
+            "etiqueta": "Se resuelve",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Una fecha única, «terminamos en 10 semanas», es un punto frágil: basta una sorpresa para fallarla.",
+                  "activos": [
+                    "fecha"
+                  ],
+                  "estados": {
+                    "fecha": "error"
+                  }
+                },
+                {
+                  "texto": "Para cada tarea se piensa un caso optimista y otro pesimista, en semanas. Cuanto más se desconoce, más separados.",
+                  "celdas": {
+                    "tabla": {
+                      "0,1": "2",
+                      "0,2": "4",
+                      "1,1": "2",
+                      "1,2": "10",
+                      "2,1": "1",
+                      "2,2": "3"
+                    }
+                  }
+                },
+                {
+                  "texto": "El valor esperado se desplaza hacia el pesimista, porque los retrasos pesan más que los adelantos.",
+                  "celdas": {
+                    "tabla": {
+                      "0,3": "3",
+                      "1,3": "5",
+                      "2,3": "2"
+                    }
+                  },
+                  "resalta": {
+                    "tabla": [
+                      1
+                    ]
+                  }
+                },
+                {
+                  "texto": "Se suman: el total esperado es de 10 semanas, pero el rango real va de 5 a 17. «Importar datos» es la tarea más incierta.",
+                  "activos": [
+                    "total"
+                  ],
+                  "sub": {
+                    "total": "esperado 10 · rango 5–17"
+                  }
+                },
+                {
+                  "texto": "Se comprueba que los datos ya existen en el formato esperado: la incertidumbre de esa tarea desaparece.",
+                  "celdas": {
+                    "tabla": {
+                      "1,1": "1",
+                      "1,2": "3",
+                      "1,3": "2"
+                    }
+                  },
+                  "resalta": {
+                    "tabla": [
+                      1
+                    ]
+                  }
+                },
+                {
+                  "texto": "El total baja a 7 semanas esperadas, con un rango de 4 a 10. Resolver la mayor incertidumbre vale más que afinar las demás.",
+                  "activos": [
+                    "total"
+                  ],
+                  "estados": {
+                    "total": "ok"
+                  },
+                  "sub": {
+                    "total": "esperado 7 · rango 4–10"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "fecha",
+        "x": 50,
+        "y": 10,
+        "etiqueta": "Fecha única: semana 10",
+        "tipo": "ficha",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "tabla",
+        "x": 50,
+        "y": 46,
+        "etiqueta": "Semanas",
+        "tipo": "tabla",
+        "columnas": [
+          "Tarea",
+          "Opt.",
+          "Pes.",
+          "Esp."
+        ],
+        "movil": [
+          50,
+          40
+        ],
+        "filas": [
+          [
+            "Interfaz",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Importar datos",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Pruebas",
+            "—",
+            "—",
+            "—"
+          ]
+        ]
+      },
+      {
+        "id": "total",
+        "x": 50,
+        "y": 88,
+        "etiqueta": "Total",
+        "sub": "sin sumar",
+        "rol": "acento",
+        "movil": [
+          50,
+          84
+        ]
+      }
+    ],
+    "enlaces": [],
+    "pasos": [
+      {
+        "texto": "Una fecha única, «terminamos en 10 semanas», es un punto frágil: basta una sorpresa para fallarla.",
+        "activos": [
+          "fecha"
+        ],
+        "estados": {
+          "fecha": "error"
+        }
+      },
+      {
+        "texto": "Para cada tarea se piensa un caso optimista y otro pesimista, en semanas. Cuanto más se desconoce, más separados.",
+        "celdas": {
+          "tabla": {
+            "0,1": "2",
+            "0,2": "4",
+            "1,1": "2",
+            "1,2": "10",
+            "2,1": "1",
+            "2,2": "3"
+          }
+        }
+      },
+      {
+        "texto": "El valor esperado se desplaza hacia el pesimista, porque los retrasos pesan más que los adelantos.",
+        "celdas": {
+          "tabla": {
+            "0,3": "3",
+            "1,3": "5",
+            "2,3": "2"
+          }
+        },
+        "resalta": {
+          "tabla": [
+            1
+          ]
+        }
+      },
+      {
+        "texto": "Se suman: el total esperado es de 10 semanas, pero el rango real va de 5 a 17. Eso es lo que hay que comunicar.",
+        "activos": [
+          "total"
+        ],
+        "sub": {
+          "total": "esperado 10 · rango 5–17"
+        }
+      },
+      {
+        "texto": "«Importar datos» domina el riesgo: es la tarea con el rango más ancho, y ahí hay que mirar primero.",
+        "resalta": {
+          "tabla": [
+            1
+          ]
+        },
+        "estados": {
+          "tabla": "error"
+        }
+      }
+    ]
+  }
+}

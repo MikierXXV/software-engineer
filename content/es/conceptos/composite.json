@@ -1,0 +1,157 @@
+{
+  "id": "composite",
+  "familia_id": "diseno-software",
+  "orden": 5,
+  "simbolo": "Cp",
+  "titulo": "Composite",
+  "sinonimos": [
+    "composite",
+    "compuesto",
+    "árbol de objetos",
+    "jerarquía de entidades",
+    "hoja y compuesto",
+    "estructura recursiva",
+    "patrón estructural",
+    "Unity"
+  ],
+  "resumen": "Composite organiza objetos en un árbol donde hojas y compuestos comparten la misma interfaz, de modo que el código cliente trata igual a una pieza simple y a un conjunto. El compuesto reenvía cada orden a sus hijos, como en las jerarquías de un motor de juegos, carpetas o menús.",
+  "idea": "Composite organiza objetos en un árbol donde hojas y compuestos comparten interfaz, así que el cliente trata igual a una pieza simple y a un conjunto.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Muñecas rusas",
+        "texto": "Al abrir una aparece otra, hasta llegar a una que ya no contiene nada. Igual el compuesto: guarda piezas que son **hojas** u **otros compuestos**, y desde fuera se tratan todas igual. La diferencia: cada muñeca guarda una sola; un compuesto, tantas como quiera.",
+        "icono": "arbol"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Entidades que se anidan",
+      "texto": "En un motor como **Unity**, cada elemento de la escena es una entidad y puede tener hijas: un personaje tiene como hijas sus armas, y mover o girar al padre arrastra a los hijos."
+    },
+    {
+      "titulo": "Un tipo común",
+      "texto": "Se declara una abstracción, la entidad, con las operaciones comunes. Cualquier instancia puede contener otras de su mismo tipo, cada una con la posibilidad de albergar más: una estructura **recursiva** en árbol."
+    },
+    {
+      "titulo": "Hoja y compuesto",
+      "texto": "La **hoja** es un elemento simple sin hijos, como una esfera. El **compuesto**, un pulpo con tentáculos hechos de esferas, además guarda una colección de entidades."
+    },
+    {
+      "titulo": "El compuesto reenvía",
+      "texto": "Al ejecutar cualquier operación, el compuesto la aplica a sus hijos, que pueden ser hojas u otros compuestos. Da igual que el pulpo tenga cinco, veinte o treinta esferas."
+    },
+    {
+      "titulo": "El cliente no distingue",
+      "texto": "Desde fuera, una entidad simple y una compuesta son lo mismo: el sistema pide dibujar y el compuesto se lo pide a sus partes, sin que cambie el código que lo usa."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Una esfera y un pulpo con la misma interfaz",
+    "intro": "Todo hereda del mismo tipo, así que mover o dibujar funciona igual sobre una hoja que sobre un árbol entero.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Hoja y compuesto",
+        "codigo": "abstract class Entidad {\n  abstract mover(dx: number, dy: number): void\n  abstract dibujar(): void\n}\n\nclass Esfera extends Entidad {            // hoja: sin hijos\n  constructor(private x: number, private y: number) { super() }\n  mover(dx: number, dy: number) { this.x += dx; this.y += dy }\n  dibujar() { console.log(\"esfera en\", this.x, this.y) }\n}\n\nclass Compuesto extends Entidad {         // guarda otras entidades\n  private hijos: Entidad[] = []\n  anadir(e: Entidad) { this.hijos.push(e) }\n  mover(dx: number, dy: number) { this.hijos.forEach(h => h.mover(dx, dy)) }\n  dibujar() { this.hijos.forEach(h => h.dibujar()) }\n}\n\nconst pulpo = new Compuesto()\nfor (let i = 0; i < 5; i++) pulpo.anadir(new Esfera(i, 0))\nconst escena = new Compuesto()\nescena.anadir(pulpo)\nescena.anadir(new Esfera(9, 9))\n\nescena.mover(1, 0)    // arrastra al pulpo y a sus esferas\nescena.dibujar()      // quien llama no sabe cuántas piezas hay",
+        "nota": "Mover la escena **arrastra** al pulpo y a sus esferas; quien llama no distingue entre una pieza y un grupo."
+      },
+      {
+        "etiqueta": "Jefe y esbirros",
+        "codigo": "abstract class Entidad { abstract actualizar(): void }\n\nclass Esbirro extends Entidad {\n  actualizar() { console.log(\"el esbirro se mueve\") }\n}\n\nclass Jefe extends Entidad {\n  private esbirros: Entidad[] = []\n  generar() { this.esbirros.push(new Esbirro()) }\n  actualizar() {\n    console.log(\"el jefe actúa\")\n    this.esbirros.forEach(e => e.actualizar())   // cada uno se ocupa de los suyos\n  }\n}\n\nconst jefe = new Jefe()\njefe.generar()\nconst nivel: Entidad[] = [jefe, new Esbirro()]\nfor (const e of nivel) e.actualizar()            // solo las de nivel superior",
+        "nota": "El bucle solo llama a `actualizar` en las entidades de **nivel superior**; el jefe se ocupa de los suyos."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue los ejemplos de la fuente (el pulpo de esferas y el jefe con esbirros), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Operaciones que solo sirven a uno",
+    "texto": "El precio es algo de generalidad: la interfaz común debe servir a hojas y compuestos, y operaciones como **añadir un hijo** solo tienen sentido en uno de ellos. En TypeScript suele resolverse dejando `anadir` solo en el compuesto, a cambio de que el cliente tenga que saber cuál es cuál para montar el árbol."
+  },
+  "cuando": {
+    "si": [
+      "Tienes una **estructura recursiva**: escenas de juegos, interfaces, carpetas, menús.",
+      "Quieres que el cliente **trate igual** a una pieza simple y a un conjunto.",
+      "El número y la forma de las partes **no debe cambiar** el código que las usa."
+    ],
+    "no": [
+      "La jerarquía es **plana** o las piezas no comparten operaciones: forzar una interfaz común llena las hojas de métodos vacíos."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "El padre coordina",
+      "texto": "El padre encapsula la lógica de coordinación y puede cambiar el comportamiento de sus hijos según su estado, por ejemplo acelerando las esferas que quedan."
+    },
+    {
+      "titulo": "Dónde aparece",
+      "texto": "En entornos gráficos, videojuegos, interfaces, sistemas de ficheros y árboles de menús."
+    }
+  ],
+  "puntos_clave": [
+    "Estructura recursiva: un nodo puede contener nodos del mismo tipo, formando un árbol",
+    "Hojas y compuestos comparten una interfaz, así el cliente no distingue entre uno y un grupo",
+    "El compuesto reenvía las operaciones a sus hijos; las transformaciones del padre se transmiten",
+    "El número y la forma de las partes no cambia el código que lo usa",
+    "Típico en motores de juegos, interfaces, carpetas y menús"
+  ],
+  "matices": [
+    "En el juego del vídeo, al morir el jefe mueren sus esbirros: es una decisión de ese juego, no una propiedad del patrón.",
+    "La conexión con el funcionamiento interno de Unity es una simplificación: se habla de la idea, no de su implementación real.",
+    "El ejemplo del pulpo procede de una práctica académica del autor y es ilustrativo."
+  ],
+  "video": {
+    "id": "ES3DnAPted0",
+    "titulo": "COMPOSITE (Así Es Como Funciona Unity) | PATRONES de DISEÑO",
+    "inicio": "00:32",
+    "segundos": 32,
+    "url": "https://www.youtube.com/watch?v=ES3DnAPted0&t=32s",
+    "que_cuenta": "Presenta el patrón con el ejemplo de la jerarquía de objetos de Unity y la estructura recursiva en árbol.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Introducción"
+      },
+      {
+        "inicio": 32,
+        "titulo": "Explicación del Composite"
+      },
+      {
+        "inicio": 110,
+        "titulo": "Patrocinador"
+      },
+      {
+        "inicio": 161,
+        "titulo": "Ejemplo"
+      },
+      {
+        "inicio": 320,
+        "titulo": "Diagrama ML"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "3qTmBcxGlWk",
+      "titulo": "Las PIEZAS FUNDAMENTALES de la PROGRAMACIÓN ORIENTADA A OBJETOS"
+    },
+    {
+      "id": "xtaqMX0OvH0",
+      "titulo": "Ya usas estos 5 Patrones de Diseño (aunque no sepas cómo se llaman)"
+    }
+  ],
+  "relacionados": [
+    "decorator",
+    "arboles-heaps-y-tries",
+    "patrones-de-diseno",
+    "dom-y-dom-virtual"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un árbol de entidades con un jefe en la raíz y esbirros, armas y accesorios como hijos, junto a una vista de la escena con sus posiciones; una orden —mover, dibujar— entra por el padre y se reparte a cada pieza, y un diagrama de clases muestra componente, hoja y compuesto.",
+    "interaccion": "El usuario arrastra el nodo padre y ve cómo se mueven los hijos, añade o quita piezas del compuesto y comprueba que la orden se propaga sin cambiar el código cliente."
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "simbolo": "/api",
+  "sinonimos": [
+    "API",
+    "REST",
+    "API REST",
+    "HTTP",
+    "métodos HTTP",
+    "verbos HTTP",
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "QUERY",
+    "RFC 10008",
+    "HATEOAS",
+    "hipermedia",
+    "endpoint de discovery",
+    "tRPC",
+    "GraphQL",
+    "paginación por cursor",
+    "validación de datos",
+    "Zod",
+    "CORS"
+  ],
+  "resumen": "Una API es el contrato que dice cómo se usa un sistema desde fuera. En REST sobre HTTP, la URL nombra un recurso y el método dice qué se hace con él; cada método trae garantías de seguridad, idempotencia y cacheabilidad en las que se apoyan navegadores e intermediarios. QUERY, un método nuevo, permite consultas con cuerpo.",
+  "desarrollo": "Antes que una lista de rutas, una API es una descripción de cómo interactuar con un sistema: qué se puede pedir, con qué forma y qué se recibe. En backend suele ser un conjunto de endpoints sobre HTTP, aunque existen alternativas como los WebSockets o capas como GraphQL y tRPC. En el estilo REST, cada petición lleva un método que expresa la intención sobre un recurso que normalmente es una URL: GET lee, POST crea o envía algo nuevo, PUT coloca el contenido completo, PATCH modifica una parte y DELETE borra. Sobre la misma ruta de la colección de usuarios, un GET la lista y un POST añade un elemento. Hay otros métodos más técnicos: HEAD devuelve solo cabeceras, OPTIONS pregunta qué se admite y es el que suele aparecer en las comprobaciones previas de CORS.\n\nLos métodos tienen propiedades formales. Seguro significa que no cambia el estado del servidor; idempotente, que repetirlo deja el mismo efecto que hacerlo una vez; cacheable, que la respuesta puede reutilizarse. GET reúne las tres y no define cuerpo en la petición; POST, en general, ninguna. No es purismo: navegadores y proxies actúan según estas garantías, guardando respuestas o reintentando solas. Exponer una operación que modifica datos con un verbo cacheable puede hacer que la segunda llamada ni llegue al servidor. Y usar POST solo para poder enviar un cuerpo con filtros renuncia a la caché y a los reintentos aunque la consulta sea inofensiva, mientras que meter los filtros en la URL choca con sus límites prácticos de longitud.\n\nEse hueco es el que cubre QUERY, estandarizado en el RFC 10008: solo lectura, con las garantías de GET, pero con un cuerpo donde viaja la consulta. Es muy reciente y todavía falta soporte en cachés, intermediarios y muchos servidores, así que una API pública debe mantener una alternativa con POST; desde el navegador, además, QUERY exige comprobación previa de CORS. El diseño de la API incluye también la experiencia de quien la consume: paginar los listados, por número de página o por cursor —este último mantiene un orden estable aunque lleguen elementos nuevos—, ofrecer filtros por parámetros y seguir convenciones predecibles. En el extremo opuesto del contrato está la hipermedia (HATEOAS): cada respuesta incluye enlaces a lo siguiente que se puede hacer, y el cliente descubre las rutas navegando; un endpoint raíz de discovery que lista rutas, parámetros y autenticación cumple una función parecida para agentes de IA. Con tRPC, el cliente importa solo el tipo del servidor y el editor comprueba nombres y parámetros, a cambio de que ambos lados compartan TypeScript. Y detrás de todo está la validación: la del frontend es una cortesía, porque cualquiera puede copiar la petición de la pestaña de red; el backend debe validar siempre, por ejemplo con un esquema declarativo.",
+  "idea": "Una API es el contrato que dice cómo se usa un sistema desde fuera: en REST la URL nombra un recurso y el método dice qué se hace con él.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "La carta de un restaurante",
+        "texto": "Te dice qué puedes pedir, cómo pedirlo y qué te traerán; no te enseña la cocina. Lo que prometa la carta es el **contrato**: mientras se cumpla, la cocina puede cambiar sin que lo notes.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Un contrato, no una lista de rutas",
+      "texto": "Describe qué se puede pedir, con qué forma y qué se recibe. En backend suele ser un conjunto de endpoints sobre **HTTP**; hay alternativas como los **WebSockets** o capas como **GraphQL** y **tRPC**."
+    },
+    {
+      "titulo": "Un método sobre un recurso",
+      "texto": "En **REST**, cada petición aplica un método a un recurso, una URL: **GET** lee, **POST** crea, **PUT** reemplaza entero, **PATCH** modifica una parte y **DELETE** borra. Sobre /usuarios, GET lista la colección y POST añade un elemento."
+    },
+    {
+      "titulo": "Otros métodos, más técnicos",
+      "texto": "**HEAD** devuelve solo cabeceras; **OPTIONS** pregunta qué se admite y es el que usa el navegador en las comprobaciones previas de **CORS**."
+    },
+    {
+      "titulo": "Garantías en las que otros se apoyan",
+      "texto": "**Seguro**: no cambia el estado. **Idempotente**: repetirlo deja el mismo efecto que hacerlo una vez. **Cacheable**: la respuesta puede reutilizarse. Navegadores y proxies guardan respuestas o reintentan según ellas."
+    },
+    {
+      "titulo": "QUERY cubre un hueco",
+      "texto": "Estandarizado en el **RFC 10008**: solo lectura, con las garantías de GET, pero con un cuerpo donde viaja la consulta. Es muy reciente: todavía faltan cachés, intermediarios y servidores que lo soporten."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "GET, POST y QUERY, frente a frente",
+    "columnas": [
+      "GET",
+      "POST",
+      "QUERY"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué hace",
+        "valores": [
+          "Lee un recurso",
+          "Crea o envía algo nuevo",
+          "Consulta de solo lectura"
+        ]
+      },
+      {
+        "criterio": "Seguro",
+        "valores": [
+          "Sí",
+          "En general, no",
+          "Sí"
+        ]
+      },
+      {
+        "criterio": "Idempotente",
+        "valores": [
+          "Sí",
+          "En general, no",
+          "Sí"
+        ]
+      },
+      {
+        "criterio": "Cacheable",
+        "valores": [
+          "Sí",
+          "En general, no",
+          "Sí, con el cuerpo como parte de la clave; pocas cachés lo soportan aún"
+        ]
+      },
+      {
+        "criterio": "Cuerpo en la petición",
+        "valores": [
+          "No lo define",
+          "Sí",
+          "Sí: ahí viaja la consulta"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Elegir mal el verbo",
+    "texto": "Exponer una operación que **modifica datos** con un verbo cacheable puede hacer que la segunda llamada **ni llegue al servidor**. Y usar POST solo para poder enviar filtros renuncia a la caché y a los reintentos aunque la consulta sea inofensiva. Pruébalo en la máquina: «Una búsqueda con muchos filtros»."
+  },
+  "cuando": {
+    "si": [
+      "Quieres un contrato claro: la URL identifica el recurso y el método expresa la acción.",
+      "Quieres que navegadores y proxies **cacheen o reintenten** solos: elige el verbo cuya garantía necesitas.",
+      "Hay listados: pagina por número o por **cursor** y ofrece filtros por parámetros."
+    ],
+    "no": [
+      "Los filtros en la URL chocan con sus límites prácticos de longitud.",
+      "QUERY aún tiene poco soporte: ofrece una alternativa con **POST**. Desde el navegador exige comprobación previa de CORS.",
+      "La validación del frontend es una cortesía: el backend debe validar **siempre**."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Paginar y seguir convenciones",
+      "texto": "Los listados se paginan por número de página o por cursor —este último mantiene un orden estable aunque lleguen elementos nuevos—, con filtros por parámetros y convenciones predecibles. El diseño incluye la experiencia de quien consume la API."
+    },
+    {
+      "titulo": "Hipermedia (HATEOAS) y discovery",
+      "texto": "En el extremo opuesto del contrato, cada respuesta incluye enlaces a lo siguiente que se puede hacer y el cliente descubre las rutas navegando. Un endpoint raíz de discovery que lista rutas, parámetros y autenticación cumple una función parecida para agentes de IA."
+    },
+    {
+      "titulo": "tRPC y validación en el backend",
+      "texto": "Con tRPC el cliente importa solo el tipo del servidor y el editor comprueba nombres y parámetros, a cambio de que ambos lados compartan TypeScript. La validación del frontend es cortesía: cualquiera puede copiar la petición de la pestaña de red; el backend valida siempre, por ejemplo con un esquema declarativo."
+    }
+  ],
+  "puntos_clave": [
+    "El método expresa la acción y la URL identifica el recurso",
+    "GET lee, POST crea, PUT reemplaza, PATCH modifica en parte y DELETE elimina",
+    "Seguro, idempotente y cacheable son garantías que navegadores y cachés aprovechan",
+    "QUERY es de solo lectura como GET, pero admite cuerpo; hay que ofrecer alternativa con POST mientras el soporte sea incompleto",
+    "Una API es un contrato: paginación por cursor, filtros y convenciones predecibles",
+    "La hipermedia y el endpoint de discovery dejan que el cliente descubra las rutas",
+    "La validación del frontend es cortesía; la del backend es la que protege"
+  ],
+  "matices": [
+    "La descripción de PUT y POST es simplificada: la diferencia real está en la idempotencia y en quién decide la URL del recurso creado.",
+    "La cacheabilidad de POST es discutible: el estándar la permite en casos muy concretos, que casi nunca se aprovechan. El límite de unos 2000 caracteres en la URL es orientativo.",
+    "El vídeo dice «100008» y «1008»: el identificador correcto es RFC 10008, The HTTP QUERY Method, publicado como estándar propuesto en junio de 2026. El soporte en frameworks como .NET 10 puede haber cambiado desde que se grabó.",
+    "El RFC advierte que cachear QUERY es más complejo que cachear GET: la clave tiene que incluir el cuerpo de la petición, y normalizarlo mal devuelve respuestas equivocadas.",
+    "Que fetch no pueda emitir QUERY es una afirmación del vídeo: la especificación admite métodos arbitrarios, con salvedades. Lo que falta es soporte en cachés, intermediarios y servidores.",
+    "Que tRPC vaya a adoptar QUERY es una conjetura del autor.",
+    "Muchas APIs que se llaman REST no implementan hipermedia.",
+    "tRPC se presenta con entusiasmo y sin compararlo en profundidad con REST o GraphQL, que pueden convenir más si los clientes no usan TypeScript."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una tabla de verbos frente a una colección de usuarios: cada fila muestra la petición y cómo cambia la lista en el servidor. Tres tarjetas (GET, POST, QUERY) marcan cuerpo, seguro, idempotente y cacheable, y una fila navegador, caché y servidor muestra qué peticiones se detienen en la caché.",
+    "interaccion": "El usuario lanza peticiones con cada método, repite las que son idempotentes y ve cuáles las responde la caché; construye una consulta con muchos filtros y comprueba cuándo la URL se desborda; sigue enlaces de una respuesta hipermedia y prueba a saltarse la validación del formulario con una petición manual."
+  },
+  "omitido": []
+}

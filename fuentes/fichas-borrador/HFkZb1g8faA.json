@@ -1,0 +1,104 @@
+{
+  "video": {
+    "id": "HFkZb1g8faA",
+    "titulo": "OBSERVER (El PATRÓN que lo ve TODO) | PATRONES de DISEÑO",
+    "url": "https://www.youtube.com/watch?v=HFkZb1g8faA",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "patron-observer",
+      "titulo": "Patrón Observer: observable y observadores",
+      "resumen": "Un objeto observable avisa automáticamente a una lista de observadores cada vez que cambia su estado, sin conocerlos más que por una interfaz común.",
+      "desarrollo": "El patrón resuelve una necesidad muy habitual: cuando algo cambia, otros objetos deben enterarse. El ejemplo del vídeo es un canal de vídeos. Su estado son los vídeos publicados y cada vez que se añade uno hay que avisar a todos los suscriptores. El canal es el sujeto observado, o observable, y cada suscriptor es un observador.\n\nPara que funcione, el observable mantiene dentro de sí una colección, normalmente una lista, con los observadores registrados. Ofrece operaciones para añadir y quitar observadores y una operación de notificación que recorre la lista y avisa a cada uno. Los observadores, por su parte, implementan una operación que se invoca al recibir el aviso.\n\nUna decisión de diseño importante es que ambos lados se programen contra interfaces o clases abstractas. De ese modo el observable no depende de ninguna clase concreta de suscriptor y se pueden añadir nuevos tipos de observadores sin modificarlo. Este mecanismo está presente en muchas bibliotecas de programación reactiva y en frameworks de interfaz.",
+      "puntos_clave": [
+        "El observable guarda la lista de sus observadores",
+        "Ofrece operaciones para suscribir, desuscribir y notificar",
+        "Los observadores implementan una operación de actualización",
+        "Ambos se definen mediante interfaces",
+        "Es la base de muchas bibliotecas reactivas"
+      ],
+      "cita_video": {
+        "inicio": "00:31",
+        "url": "https://www.youtube.com/watch?v=HFkZb1g8faA&t=31s",
+        "que_cuenta": "Plantea el problema de notificar cambios y define observable y observador con el ejemplo del canal de vídeos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un canal en el centro con una lista de suscriptores a su alrededor y flechas que salen a cada uno al publicar.",
+        "interaccion": "El usuario añade o quita suscriptores y publica un vídeo; solo reciben el aviso los que están en la lista en ese momento.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "como-lee-el-observador-el-estado",
+        "observer-paso-a-paso-en-codigo"
+      ],
+      "avisos_rigor": [
+        "El vídeo dice que este patrón está en muchas bibliotecas de programación reactiva; la reactividad moderna lo amplía con flujos y operadores, que no se explican aquí."
+      ]
+    },
+    {
+      "id": "como-lee-el-observador-el-estado",
+      "titulo": "Cómo accede el observador al nuevo estado",
+      "resumen": "La notificación no lleva datos; el observador guarda una referencia al observable y le pregunta lo que ha cambiado cuando se le avisa.",
+      "desarrollo": "Avisar de un cambio no sirve si el destinatario no puede ver qué cambió. Sería como recibir una alerta de vídeo nuevo sin poder abrir el canal. En la versión clásica del patrón, el método de notificación y el de recepción no llevan parámetros, así que la información no viaja en el mensaje.\n\nEl truco clásico consiste en pasar el observable al constructor del observador. Este lo guarda y, cuando le llega el aviso, usa los métodos públicos del observable para consultar el estado actual, por ejemplo pedir el título del último vídeo publicado. Es el modelo de tirar de los datos (pull): el aviso solo indica que algo cambió y el observador decide qué le interesa.\n\nExisten variantes en las que el aviso ya incluye los datos nuevos, o un evento con el detalle. Cada opción tiene su compromiso: enviar datos evita consultas, pero obliga a decidir de antemano qué información se manda; consultar da flexibilidad, pero acopla al observador con la interfaz del observable.",
+      "puntos_clave": [
+        "Avisar sin poder ver el cambio no sirve de nada",
+        "La notificación clásica no lleva parámetros",
+        "El observador guarda una referencia al observable",
+        "Al recibir el aviso, consulta el estado actual",
+        "Variantes: enviar los datos dentro del aviso"
+      ],
+      "cita_video": {
+        "inicio": "02:03",
+        "url": "https://www.youtube.com/watch?v=HFkZb1g8faA&t=123s",
+        "que_cuenta": "Explica que el observador obtiene la información accediendo al observable pasado en su constructor."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un observable con un campo de estado y un observador con una flecha de vuelta para consultarlo tras el aviso.",
+        "interaccion": "El usuario cambia entre modo «el aviso lleva datos» y modo «el observador consulta», y ve el recorrido de los mensajes en cada caso.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-observer",
+        "observer-paso-a-paso-en-codigo"
+      ],
+      "avisos_rigor": [
+        "El autor presenta el paso del observable en el constructor como el método clásico; en la práctica muchos lenguajes prefieren pasar el dato o un evento en la notificación."
+      ]
+    },
+    {
+      "id": "observer-paso-a-paso-en-codigo",
+      "titulo": "Implementar Observer paso a paso",
+      "resumen": "Se definen las dos interfaces, se implementan el canal y los suscriptores, y al publicar un vídeo el canal recorre sus suscriptores llamando a su método de actualización.",
+      "desarrollo": "La construcción empieza por las interfaces. La del observable declara adjuntar un observador y notificar; la del observador declara una operación de actualización. Después se escribe el canal, que implementa la interfaz del observable y guarda en un campo privado la lista de suscriptores.\n\nAdjuntar consiste en añadir el observador a esa lista; quitarlo, un ejercicio que se deja al espectador, es el proceso inverso. Notificar recorre la lista y llama a la actualización de cada uno. El suscriptor recibe en su constructor una referencia al canal y, cuando se le actualiza, imprime un mensaje con el título del último vídeo consultándolo al canal.\n\nLa pieza que dispara todo es el método de publicar vídeo: guarda el título del último vídeo y a continuación llama a notificar, porque el estado acaba de cambiar. Al ejecutar el programa con un canal y dos suscriptores, aparece el mensaje de cada suscriptor en orden y luego el del canal. Es un patrón rara vez implementado a mano, pero entender su mecánica ayuda a usar mejor las bibliotecas que lo incorporan.",
+      "puntos_clave": [
+        "Primero las interfaces de observable y observador",
+        "El canal guarda una lista privada de suscriptores",
+        "Notificar recorre la lista y llama a la actualización",
+        "Publicar un vídeo cambia el estado y dispara la notificación",
+        "Cada suscriptor reacciona consultando el canal"
+      ],
+      "cita_video": {
+        "inicio": "03:05",
+        "url": "https://www.youtube.com/watch?v=HFkZb1g8faA&t=185s",
+        "que_cuenta": "Programa el canal y los suscriptores en TypeScript y ejecuta el ejemplo con dos suscriptores."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de tiempo del código con las llamadas: publicar, notificar y actualizar de cada suscriptor, con el orden de los mensajes.",
+        "interaccion": "El usuario añade suscriptores y publica un vídeo; ve en qué orden se ejecutan las actualizaciones y qué imprime cada uno.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-observer",
+        "como-lee-el-observador-el-estado"
+      ],
+      "avisos_rigor": [
+        "El vídeo no trata qué ocurre si un observador falla durante la notificación ni los problemas de orden o de referencias que impiden liberar memoria."
+      ]
+    }
+  ]
+}

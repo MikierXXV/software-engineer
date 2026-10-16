@@ -1,0 +1,303 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A sentence split into tokens with their numbers, a model that computes a list of candidates with probabilities for the next token, and the chosen token being appended to the sentence. This repeats token by token. If the most probable is always chosen the answer is the same; if one is drawn by probability it may vary.",
+    "resolucion": "A language model only predicts the next token and repeats. Tokens are chunks of text with a number, not words, and the choice among candidates decides whether it answers the same each time.",
+    "controles": [
+      {
+        "id": "eleccion",
+        "etiqueta": "How it picks the next token",
+        "opciones": [
+          {
+            "id": "max",
+            "etiqueta": "Always the most probable"
+          },
+          {
+            "id": "sorteo",
+            "etiqueta": "Draw by probability",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "nuevo",
+                  "etiqueta": " chair",
+                  "sub": "#5540"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The text is split into tokens and each token has a number. They are not exact words: sometimes syllables or spaces.",
+                  "activos": [
+                    "k0",
+                    "k1",
+                    "k2",
+                    "k3",
+                    "k4",
+                    "k5"
+                  ]
+                },
+                {
+                  "texto": "The model computes a probability for each possible next token.",
+                  "mensajes": [
+                    {
+                      "de": "k5",
+                      "a": "modelo"
+                    }
+                  ],
+                  "muestra": [
+                    "cand"
+                  ],
+                  "activos": [
+                    "modelo"
+                  ]
+                },
+                {
+                  "texto": "This time one is drawn according to those probabilities and “chair” comes out, which had 21 %.",
+                  "mensajes": [
+                    {
+                      "de": "modelo",
+                      "a": "nuevo"
+                    }
+                  ],
+                  "muestra": [
+                    "nuevo"
+                  ],
+                  "resalta": {
+                    "cand": [
+                      1
+                    ]
+                  }
+                },
+                {
+                  "texto": "The chosen token is appended to the text and everything is recalculated for the next one.",
+                  "mensajes": [
+                    {
+                      "de": "nuevo",
+                      "a": "modelo"
+                    }
+                  ],
+                  "activos": [
+                    "modelo"
+                  ]
+                },
+                {
+                  "texto": "With the same sentence another run may draw “rug” or “house”: different answers from the same input.",
+                  "activos": [
+                    "nuevo"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "k0",
+        "tipo": "ficha",
+        "x": 8,
+        "y": 20,
+        "etiqueta": "The",
+        "sub": "#464",
+        "movil": [
+          14,
+          6
+        ]
+      },
+      {
+        "id": "k1",
+        "tipo": "ficha",
+        "x": 22,
+        "y": 20,
+        "etiqueta": " cat",
+        "sub": "#9812",
+        "movil": [
+          38,
+          6
+        ]
+      },
+      {
+        "id": "k2",
+        "tipo": "ficha",
+        "x": 36,
+        "y": 20,
+        "etiqueta": " sat",
+        "sub": "#307",
+        "movil": [
+          62,
+          6
+        ]
+      },
+      {
+        "id": "k3",
+        "tipo": "ficha",
+        "x": 50,
+        "y": 20,
+        "etiqueta": " down",
+        "sub": "#6021",
+        "movil": [
+          86,
+          6
+        ]
+      },
+      {
+        "id": "k4",
+        "tipo": "ficha",
+        "x": 64,
+        "y": 20,
+        "etiqueta": " on",
+        "sub": "#287",
+        "movil": [
+          14,
+          22
+        ]
+      },
+      {
+        "id": "k5",
+        "tipo": "ficha",
+        "x": 78,
+        "y": 20,
+        "etiqueta": " the",
+        "sub": "#262",
+        "movil": [
+          38,
+          22
+        ]
+      },
+      {
+        "id": "nuevo",
+        "tipo": "ficha",
+        "x": 92,
+        "y": 20,
+        "etiqueta": " rug",
+        "sub": "#7733",
+        "rol": "acento",
+        "oculto": true,
+        "movil": [
+          62,
+          22
+        ]
+      },
+      {
+        "id": "modelo",
+        "x": 30,
+        "y": 60,
+        "etiqueta": "Model",
+        "sub": "predicts the next one",
+        "rol": "acento",
+        "movil": [
+          50,
+          46
+        ]
+      },
+      {
+        "id": "cand",
+        "tipo": "tabla",
+        "x": 76,
+        "y": 74,
+        "etiqueta": "Candidates",
+        "columnas": [
+          "Token",
+          "P"
+        ],
+        "filas": [
+          [
+            " rug",
+            "62 %"
+          ],
+          [
+            " chair",
+            "21 %"
+          ],
+          [
+            " house",
+            "9 %"
+          ]
+        ],
+        "oculto": true,
+        "movil": [
+          50,
+          74
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "k5",
+        "a": "modelo",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "modelo",
+        "a": "nuevo",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The text is split into tokens and each token has a number. They are not exact words: sometimes syllables or spaces.",
+        "activos": [
+          "k0",
+          "k1",
+          "k2",
+          "k3",
+          "k4",
+          "k5"
+        ]
+      },
+      {
+        "texto": "The model computes a probability for each possible next token.",
+        "mensajes": [
+          {
+            "de": "k5",
+            "a": "modelo"
+          }
+        ],
+        "muestra": [
+          "cand"
+        ],
+        "activos": [
+          "modelo"
+        ]
+      },
+      {
+        "texto": "It picks the most probable: “rug”, at 62 %.",
+        "mensajes": [
+          {
+            "de": "modelo",
+            "a": "nuevo"
+          }
+        ],
+        "muestra": [
+          "nuevo"
+        ],
+        "resalta": {
+          "cand": [
+            0
+          ]
+        }
+      },
+      {
+        "texto": "The chosen token is appended to the text and everything is recalculated for the next one.",
+        "mensajes": [
+          {
+            "de": "nuevo",
+            "a": "modelo"
+          }
+        ],
+        "activos": [
+          "modelo"
+        ]
+      },
+      {
+        "texto": "With the same sentence and this rule the answer is the same every time. Try the draw.",
+        "activos": [
+          "nuevo"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "video": {
+    "id": "RBzGXBYa0Lg",
+    "titulo": "4 Patrones Agénticos que deberías conocer",
+    "url": "https://www.youtube.com/watch?v=RBzGXBYa0Lg",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "patron-pipeline-encadenado-de-prompts",
+      "titulo": "Patrón pipeline: encadenar fases con agentes",
+      "resumen": "Una tarea se divide en etapas lineales y la salida de cada etapa alimenta la siguiente. Cada etapa puede estar a cargo de un agente con instrucciones propias.",
+      "desarrollo": "En lugar de pedirle a un modelo que haga todo de golpe, se separa el trabajo en fases ordenadas. Piensa en escribir un artículo técnico: la primera llamada genera solo un esquema de secciones; la segunda recibe ese esquema y redacta el contenido; la tercera toma el texto terminado y propone un título atractivo. Cada paso añade su resultado a lo anterior y el último devuelve la respuesta al usuario. A esto también se le llama encadenado de prompts.\n\nLa ventaja es que cada fase tiene un objetivo estrecho y por eso se puede especializar: un agente con perfil de redactor para el cuerpo, otro con perfil de marketing para el título, incluso con modelos diferentes si compensa. El desarrollo guiado por especificaciones es otro ejemplo conocido, con fases de diseño, especificación, tareas y programación.\n\nEn código no hay nada mágico. Basta con varias funciones que llaman a la API de un modelo con un mensaje de sistema distinto y que pasan su resultado a la siguiente, todo de forma secuencial. Puede intercalarse una confirmación del usuario entre pasos. El límite natural del patrón es que el recorrido es fijo: no decide nada sobre qué hacer, solo ejecuta las etapas en el orden previsto.",
+      "puntos_clave": [
+        "Dividir la tarea en etapas con entrada y salida claras",
+        "La salida de una etapa es la entrada de la siguiente",
+        "Cada etapa puede tener su propio rol y hasta su propio modelo",
+        "Es una secuencia fija, sin decisiones ni bifurcaciones",
+        "También conocido como encadenado de prompts"
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=RBzGXBYa0Lg&t=62s",
+        "que_cuenta": "Presenta el patrón con el desarrollo guiado por especificaciones y con el ejemplo de escribir un post en tres pasos, con un script que lo ejecuta."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres cajas en fila (esquema, contenido, título) conectadas por flechas, con el texto que va saliendo de cada una.",
+        "interaccion": "El usuario edita el prompt de una etapa o la apaga y ve cómo cambia el resultado final y qué información llega a las etapas posteriores.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-router-de-agentes",
+        "patron-planificador-y-ejecutores"
+      ],
+      "avisos_rigor": [
+        "Los patrones se presentan como una síntesis de varias fuentes sin citar cuál define cada nombre; las denominaciones varían entre autores."
+      ]
+    },
+    {
+      "id": "patron-router-de-agentes",
+      "titulo": "Patrón router: elegir qué agente atiende cada petición",
+      "resumen": "Antes de ejecutar nada, un enrutador analiza la petición y decide a qué agente especializado la manda, o si debe pasar a una persona.",
+      "desarrollo": "Aquí el flujo deja de ser una línea y aparece una bifurcación. Se tienen varios agentes, cada uno con sus instrucciones, sus herramientas y su ámbito, y delante de ellos se coloca un enrutador que mira la petición y escoge destino. Puede mandarla a uno o incluso a varios, y solo los agentes elegidos producen salida.\n\nHay varias maneras de construir el enrutador. La más directa es usar otro modelo como clasificador: se le describen los destinos y devuelve el elegido, junto con un nivel de confianza y una razón. Eso cuesta tokens en cada petición. Una alternativa es trabajar con embeddings: se convierte el texto en un vector numérico y se compara con vectores de ejemplos asociados a cada agente; se elige el más cercano. También se puede decidir por contexto, por ejemplo según la pantalla desde la que escribe el usuario.\n\nUn caso típico es un chat de soporte con tres departamentos: facturación, técnico y devoluciones. Un mensaje sobre un cargo duplicado en la tarjeta se clasifica como facturación con alta confianza y solo se activa ese especialista. Conviene prever una ruta de reserva: si ninguna opción supera cierto umbral, por ejemplo setenta por ciento, la conversación pasa a una persona. Y cada agente puede usar un modelo distinto, más potente o más barato según la dificultad.",
+      "puntos_clave": [
+        "Un punto de decisión antes de los agentes especializados",
+        "El enrutador puede ser un modelo clasificador o un cálculo con embeddings",
+        "La clasificación debería devolver también la confianza",
+        "Prever una ruta de reserva hacia una persona cuando la confianza es baja",
+        "Cada agente puede usar un modelo distinto según su tarea"
+      ],
+      "cita_video": {
+        "inicio": "06:41",
+        "url": "https://www.youtube.com/watch?v=RBzGXBYa0Lg&t=401s",
+        "que_cuenta": "Explica el enrutado con dos formas de implementarlo y lo ejemplifica con un soporte al cliente con tres departamentos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mensaje entra a un nodo central que lo envía a una de tres cajas (facturación, técnico, devoluciones) o a una cuarta de «persona». Un espacio de puntos muestra el enfoque por embeddings.",
+        "interaccion": "El usuario escribe un mensaje de ejemplo y ve la decisión con su confianza; al subir el umbral de reserva, los mensajes dudosos pasan a la ruta humana.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-pipeline-encadenado-de-prompts",
+        "patron-planificador-y-ejecutores"
+      ],
+      "avisos_rigor": [
+        "El valor de confianza que devuelve un modelo no está calibrado; fiarse de un 99 por ciento como probabilidad real puede ser engañoso.",
+        "El vídeo menciona modelos de pago concretos como ejemplo; las comparaciones de coste cambian con rapidez."
+      ]
+    },
+    {
+      "id": "patron-planificador-y-ejecutores",
+      "titulo": "Patrón planificador y ejecutores (orquestador con trabajadores)",
+      "resumen": "Un agente prepara un plan por etapas sin ejecutarlo, y otros agentes más sencillos o baratos realizan cada etapa, a menudo en paralelo, antes de sintetizar el resultado.",
+      "desarrollo": "Cuando se lanza una petición compleja directamente a un agente que ya escribe código, se acumulan aristas sin resolver. Con este patrón, el primer agente actúa de cerebro: conoce qué agentes y herramientas existen, define los pasos y no hace el trabajo. Después cada paso se reparte a un trabajador. Una razón económica es usar un modelo caro solo para planificar y uno barato para la parte que consume muchos tokens.\n\nPara repartir las etapas suele hacer falta además una capa de enrutado, así que los patrones se combinan. Lo que se monta es comunicación entre agentes: el orquestador envía mensajes a los trabajadores y estos devuelven resultados. Cuando el plan se abre en varias ramas paralelas y luego se recogen las salidas, se dibuja un rombo; se le llama diamante, pero es un reparto en abanico de toda la vida.\n\nEn el ejemplo, para valorar la idea de una aplicación que avisa cuándo regar plantas se lanzan tres agentes con visiones distintas a la vez, y al terminar otro agente integra las tres opiniones en un veredicto. Cada uno de esos agentes puede tener su propio bucle de trabajo con herramientas, aunque aquí no se detalla. La clave es que no se inventa tecnología nueva: se trata de grafos y flujos que definen quién llama a quién.",
+      "puntos_clave": [
+        "El planificador define etapas y no las ejecuta",
+        "Los trabajadores ejecutan cada etapa, a veces en paralelo",
+        "Permite poner un modelo caro solo en la planificación",
+        "El abanico de ramas con una síntesis final se llama diamante",
+        "Combina el router con el pipeline",
+        "Un agente final puede integrar los resultados"
+      ],
+      "cita_video": {
+        "inicio": "12:51",
+        "url": "https://www.youtube.com/watch?v=RBzGXBYa0Lg&t=771s",
+        "que_cuenta": "Introduce el esquema cerebro y ejecutores, su motivo económico, la forma de diamante y un ejemplo con tres agentes en paralelo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un nodo planificador que se abre en tres o cuatro agentes trabajadores en paralelo y se cierra en un nodo de síntesis, formando un rombo.",
+        "interaccion": "El usuario añade o quita trabajadores, cambia el modelo del planificador entre «caro» y «barato» y ve cómo varían el tiempo total y el coste estimado.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-router-de-agentes",
+        "patron-pipeline-encadenado-de-prompts",
+        "patron-evaluador-y-optimizador"
+      ],
+      "avisos_rigor": [
+        "El motivo del patrón se apoya en que un modelo reciente resulta «mucho más caro» que otros; es una afirmación de precios sujeta a cambios.",
+        "Se resta importancia al bucle de herramientas de cada agente, que en sistemas reales es donde aparecen buena parte de los fallos."
+      ]
+    },
+    {
+      "id": "patron-evaluador-y-optimizador",
+      "titulo": "Patrón evaluador y optimizador: agentes adversarios en bucle",
+      "resumen": "Un agente produce un resultado y otro, sin saber cómo se hizo, lo critica con una rúbrica; el primero lo corrige y se repite hasta aprobar o agotar las rondas.",
+      "desarrollo": "Estructuralmente es un bucle más, pero lo que importa es el reparto de roles. Un agente redacta; otro, aislado de ese razonamiento, solo evalúa el resultado frente a criterios explícitos y señala fallos. El autor transmite que agentes con papeles contrapuestos suelen mejorar la calidad, algo que conviene verificar con pruebas propias.\n\nEl ejemplo es la descripción de una mochila para una tienda en línea. El texto inicial es vago. Las reglas son tres: mencionar un beneficio concreto, evitar palabras vacías y no pasar de treinta palabras. El crítico recibe el texto y la rúbrica y devuelve veredicto y problemas; si no aprueba, el reescritor arregla únicamente lo señalado y conserva lo que ya funcionaba. Se repite hasta que el crítico da el visto bueno o se alcanza el máximo de rondas.\n\nLo útil es que todo se puede configurar: cambiar las reglas, por ejemplo exigir que aparezca la marca, modifica el comportamiento sin tocar el código; también se ajusta cuántas rondas se permiten y qué nivel de confianza basta. Al incluir la marca, el crítico detecta otra falta y obliga a una ronda más. Es un programa ordinario con modelos en medio, y la rúbrica puede enriquecerse con recuperación de documentos o herramientas.",
+      "puntos_clave": [
+        "Dos roles: quien produce y quien critica",
+        "El crítico trabaja con una rúbrica explícita",
+        "El reescritor corrige solo lo señalado",
+        "El bucle termina por aprobación o por número máximo de rondas",
+        "Cambiar la rúbrica cambia el resultado sin cambiar el código"
+      ],
+      "cita_video": {
+        "inicio": "19:09",
+        "url": "https://www.youtube.com/watch?v=RBzGXBYa0Lg&t=1149s",
+        "que_cuenta": "Plantea los agentes adversarios y los demuestra con la descripción de una mochila, probando dos rúbricas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un ciclo entre las cajas «escritor» y «crítico» con el texto en cada vuelta y una lista de criterios que se tachan.",
+        "interaccion": "El usuario añade o elimina reglas de la rúbrica y el número máximo de rondas, y observa cómo cambia el texto en cada iteración y cuándo se detiene el bucle.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-planificador-y-ejecutores",
+        "patron-pipeline-encadenado-de-prompts"
+      ],
+      "avisos_rigor": [
+        "Se afirma que los agentes adversarios dan mejores resultados como algo sabido, sin aportar medición; el crítico también puede aprobar texto malo o exigir cambios innecesarios.",
+        "Cada ronda añade llamadas y coste; sin tope de rondas el bucle puede no terminar."
+      ]
+    }
+  ]
+}

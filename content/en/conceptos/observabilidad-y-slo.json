@@ -1,0 +1,178 @@
+{
+  "id": "observabilidad-y-slo",
+  "familia_id": "cloud-devops",
+  "orden": 10,
+  "simbolo": "SLO",
+  "titulo": "Observability and availability (SLI, SLO, SLA)",
+  "sinonimos": [
+    "observability",
+    "observabilidad",
+    "monitoring",
+    "monitoreo",
+    "monitorización",
+    "logs",
+    "metrics",
+    "métricas",
+    "traces",
+    "trazas",
+    "tracing",
+    "three pillars",
+    "tres pilares",
+    "SLI",
+    "SLO",
+    "SLA",
+    "availability",
+    "disponibilidad",
+    "nines",
+    "nueves",
+    "alarms",
+    "alarmas",
+    "OpenTelemetry",
+    "CloudWatch",
+    "Prometheus",
+    "Grafana"
+  ],
+  "resumen": "Observability is being able to ask new questions of a system when something unexpected happens; monitoring covers the anticipated questions with dashboards. It relies on structured logs, metrics and traces with a request identifier. Availability is measured in nines, and SLI, SLO and SLA separate what is measured, the internal goal and the contractual promise.",
+  "puntos_clave": [
+    "Monitoring: known questions with prepared dashboards; observability: being able to ask unforeseen questions",
+    "Structured logs, ideally one line per request with user and context",
+    "Metrics show trends; traces follow a request between services with a unique identifier",
+    "Each nine of availability greatly reduces the allowed downtime and costs far more",
+    "SLI is what is measured, SLO the internal goal and SLA the promise to the customer",
+    "An alarm is defined on a metric and alerts when a threshold is exceeded"
+  ],
+  "matices": [
+    "The term comes from control theory (Kálmán, 1960): a system is observable if its internal state can be inferred from its outputs. The split from monitoring is a teaching device and not every author accepts it.",
+    "Real SLAs define how it is measured and what is excluded, such as scheduled maintenance; the video doesn't cover that, nor the cost of storing logs, which depends on volume."
+  ],
+  "video": {
+    "id": "UTNbLoZCOgM",
+    "titulo": "Todo lo que necesitas saber de DevOps en 20 minutos",
+    "inicio": "08:48",
+    "segundos": 528,
+    "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM&t=528s",
+    "que_cuenta": "Distinguishes monitoring and observability with examples, develops the three pillars and lists tools."
+  },
+  "tambien_en": [
+    {
+      "id": "2nEiIG-xca4",
+      "titulo": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos"
+    },
+    {
+      "id": "aU_g_cOia1E",
+      "titulo": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)"
+    }
+  ],
+  "relacionados": [
+    "circuit-breaker-y-fallos-en-cascada",
+    "devops-y-ci-cd",
+    "feature-flags",
+    "teorema-cap",
+    "nube-regiones-y-responsabilidad-compartida"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A request that crosses four services as a timeline, with a logs panel and a latency graph below; beside it, a panel of fixed graphs versus an event search with free filters. A yearly calendar shows the allowed downtime according to the number of nines, next to three layers: measured indicator, internal goal and contractual promise.",
+    "interaccion": "The user filters the logs by country or user to answer a question no dashboard anticipated; follows a trace to the slow service; goes from two to four nines and sees how much the allowed downtime shrinks and how the cost grows."
+  },
+  "idea": "Monitoring answers what you foresaw; observability lets you ask new questions when the unexpected breaks. SLI, SLO and SLA split what you measure, your target and your promise.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The dashboard and the diagnostic tool",
+        "texto": "A car's dashboard answers what was foreseen: temperature, fuel. When something odd fails, you need to plug in a diagnostic tool and **ask what nobody anticipated**. That is observability.",
+        "icono": "lupa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Monitoring: what you already know to ask",
+      "texto": "If processor use matters, you prepare a dashboard and check it. But a real incident brings unforeseen questions, like why a group of users in one country sees many errors. There is no dashboard for that."
+    },
+    {
+      "titulo": "Observability: asking the new",
+      "texto": "It's being able to interrogate the system without having planned for it. With many pieces failing separately you assume errors will happen, and it's most welcome on a night on-call shift."
+    },
+    {
+      "titulo": "Three complementary signals",
+      "texto": "**Logs** are for investigating afterwards, **metrics** for watching and **traces** for following a case from start to finish."
+    },
+    {
+      "titulo": "Availability is counted in nines",
+      "texto": "It's a percentage of uptime. Together with latency it lets you decide measures like retrying requests or using circuit breakers so a failure doesn't spread."
+    },
+    {
+      "titulo": "SLI, SLO and SLA",
+      "texto": "The **SLI** is the indicator you measure; the **SLO**, the internal target on it; the **SLA**, the contractual promise to the customer, with compensation if it's broken."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Logs, metrics and traces",
+    "intro": "Three complementary signals. In the machine, the metrics warn that something is wrong, the trace locates the slow service and the logs explain the cause.",
+    "columnas": [
+      "Logs",
+      "Metrics",
+      "Traces"
+    ],
+    "filas": [
+      {
+        "criterio": "What they are",
+        "valores": [
+          "Concrete events, treated as records that will be queried later",
+          "Numbers about what matters, like requests per second or latency over three days",
+          "A unique identifier assigned to the request and propagated through every service and message"
+        ]
+      },
+      {
+        "criterio": "Good for",
+        "valores": [
+          "Investigating afterwards",
+          "Watching: a quick view of the trend, cross-checked with the logs",
+          "Reconstructing a request's whole path and locating the bottleneck"
+        ]
+      },
+      {
+        "criterio": "Good practice",
+        "valores": [
+          "Canonical log: one structured line per request, for example in JSON, with the query, user, date and duration",
+          "An alarm is defined on any metric and warns when a threshold is exceeded",
+          "Useful when an action crosses a server, a queue and another process"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Chasing one more nine as if it were purely technical",
+    "texto": "Going to the next nine usually means redesigning, replicating in several places and spending far more: it stops being technical and becomes a **business decision**. Try it in the machine: switch “Availability target (SLO)” between 99.9% and 99.99%."
+  },
+  "cuando": {
+    "si": [
+      "A system with **many pieces** that can fail separately.",
+      "An action that crosses a server, a queue and another process: **follow its trace**.",
+      "Promising less than you demand of yourself: aiming for **four nines** and promising three leaves margin before failing the customer."
+    ],
+    "no": [
+      "Splitting monitoring from observability is a **teaching** device: the boundaries are blurry.",
+      "Having all three signals **isn't enough** to have observability.",
+      "Real SLAs define how it's measured and what is excluded."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "How much downtime each nine allows",
+      "texto": "99% allows about 3.65 days of downtime a year, 99.9% about 8.7 hours and 99.99% about 52 minutes. They are approximate yearly figures: measured per month, 99.9% leaves about 43 minutes."
+    },
+    {
+      "titulo": "Tools",
+      "texto": "OpenTelemetry to instrument, Prometheus to collect metrics, Grafana for dashboards, or each cloud's own services. The cost of CloudWatch or log storage depends on volume."
+    },
+    {
+      "titulo": "On a cloud provider",
+      "texto": "In managed services the logging tool is already on: each function writes to a log group that gathers all its replicas, you search a text across all of them at once, and default metrics are published, like invocations, duration or errors. A log in a specific format can become a metric of your own."
+    }
+  ]
+}

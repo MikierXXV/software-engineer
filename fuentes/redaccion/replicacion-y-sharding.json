@@ -1,0 +1,130 @@
+{
+  "simbolo": "Rep",
+  "sinonimos": [
+    "réplicas de lectura",
+    "read replicas",
+    "replicación",
+    "sharding",
+    "particionado",
+    "escalado vertical",
+    "escalado horizontal",
+    "retraso de replicación",
+    "nodo principal"
+  ],
+  "resumen": "Cuando una base de datos se queda corta hay dos caminos: darle más recursos a una máquina o repartir el trabajo entre varias. Las réplicas de lectura copian los datos para atender consultas sin estorbar a las escrituras, y el sharding reparte los propios datos entre servidores mediante una regla.",
+  "desarrollo": "Cuando una tabla pasa de mil a mil millones de registros, las lecturas se ralentizan y aparecen límites que antes no se notaban. La respuesta más simple es el escalado vertical: dar más procesador y memoria al servidor que aloja la base. Es sencillo y suele ser la vía de las bases relacionales, que se reparten peor, pero tiene un techo. La alternativa es el escalado horizontal: añadir servidores y repartir la información entre ellos, algo más natural en bases con estructura menos rígida, como las documentales o las de clave-valor.\n\nUna primera forma de repartir es separar lecturas y escrituras. Con una sola base, ambas compiten por bloqueos y recursos. Se mantiene entonces un nodo principal que recibe todas las escrituras y una o varias réplicas que copian sus cambios y contestan solo consultas. El enrutamiento es sencillo en teoría: lo que modifica va al principal y lo que solo lee se reparte entre las réplicas. Los motores SQL y MongoDB ofrecen mecanismos de replicación, con diferencias entre ellos. El precio es el retraso: la copia no es instantánea y una réplica puede ir unos segundos por detrás, de modo que quien guarda algo y lo consulta de inmediato podría no verlo todavía. En la mayoría de casos es tolerable, pero hay que contar con ello.\n\nLa segunda forma es el sharding: una regla decide a qué servidor va cada dato, por ejemplo separando a los usuarios por región. Aquí lo importante es que la regla reparta la carga de forma equilibrada; si una región concentra casi todo el tráfico, un servidor sufre mientras los demás descansan. El motor elegido condiciona no solo qué consultas se pueden hacer, sino cómo podrá crecer el sistema.",
+  "idea": "Cuando una base ya no cabe en un servidor, se reparten las lecturas con réplicas o los datos con sharding; ninguna de las dos es gratis.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Una biblioteca con sucursales",
+        "texto": "Una biblioteca puede tener **copias del mismo libro** en varias sucursales para atender a más lectores (réplicas), o **repartir los fondos**: novela en un local, ciencia en otro (sharding). Las copias tardan en ponerse al día; y si el reparto es desigual, un local se satura.",
+        "icono": "red"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Cuando la tabla crece",
+      "texto": "De mil a mil millones de registros, las lecturas se ralentizan y aparecen límites que antes no se notaban."
+    },
+    {
+      "titulo": "Vertical u horizontal",
+      "texto": "Vertical: más procesador y memoria para el servidor. Es sencillo y suele ser la vía de las bases relacionales, pero tiene un techo. Horizontal: más servidores con la información repartida."
+    },
+    {
+      "titulo": "Separar lecturas y escrituras",
+      "texto": "Un nodo **principal** recibe todas las escrituras; una o varias **réplicas** copian sus cambios y contestan solo consultas. Lo que modifica va al principal; lo que lee se reparte entre las réplicas."
+    },
+    {
+      "titulo": "El retraso de la copia",
+      "texto": "La copia no es instantánea: una réplica puede ir por detrás (de milisegundos a segundos), y quien guarda algo y lo consulta de inmediato podría no verlo todavía. En la mayoría de casos es tolerable, pero hay que contar con ello."
+    },
+    {
+      "titulo": "Sharding",
+      "texto": "Una **regla** decide a qué servidor va cada dato, por ejemplo separando a los usuarios por región, o aplicando un hash a su identificador, que reparte de forma más uniforme. Lo importante es que reparta la carga de forma equilibrada."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Réplicas de lectura y sharding",
+    "columnas": [
+      "Réplicas",
+      "Sharding"
+    ],
+    "filas": [
+      {
+        "criterio": "Cómo reparte",
+        "valores": [
+          "Un principal recibe las escrituras; las réplicas copian y contestan consultas",
+          "Una regla asigna cada dato a un servidor"
+        ]
+      },
+      {
+        "criterio": "Qué evita",
+        "valores": [
+          "Que lecturas y escrituras compitan por bloqueos y recursos",
+          "Que un solo servidor aloje toda la información"
+        ]
+      },
+      {
+        "criterio": "Su precio",
+        "valores": [
+          "El retraso: una réplica puede ir algo por detrás",
+          "Si la regla es desigual, un servidor sufre mientras los demás descansan"
+        ]
+      },
+      {
+        "criterio": "Ejemplo",
+        "valores": [
+          "Lo que modifica va al principal; lo que lee, a las réplicas",
+          "Usuarios separados por región"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Dar por hecho que la réplica va al día",
+    "texto": "Quien guarda un dato y lo consulta de inmediato en una réplica **podría no verlo todavía**. Cuenta con el retraso al decidir qué lecturas pueden ir a réplicas. Pruébalo en la máquina: «Técnica» → «Replicación»."
+  },
+  "cuando": {
+    "si": [
+      "Las lecturas se ralentizan y **compiten con las escrituras**.",
+      "Una base crece más allá de lo que un servidor soporta."
+    ],
+    "no": [
+      "Un reparto desequilibrado crea cuellos de botella: una región con casi todo el tráfico satura un servidor.",
+      "El motor elegido condiciona qué consultas se pueden hacer y cómo podrá crecer el sistema.",
+      "Hay variantes más complejas, como varios nodos de escritura, que aquí no se tratan."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Qué motores lo ofrecen",
+      "texto": "Los motores SQL y MongoDB ofrecen mecanismos de replicación, con diferencias entre ellos."
+    },
+    {
+      "titulo": "Cada familia tira hacia un lado",
+      "texto": "El escalado horizontal es más natural en bases con estructura menos rígida, como las documentales o las de clave-valor; las relacionales se reparten peor. Es una tendencia, no una norma."
+    }
+  ],
+  "puntos_clave": [
+    "Vertical: más recursos para una máquina; horizontal: más máquinas con los datos repartidos",
+    "Las réplicas de lectura atienden consultas y todas las escrituras van al nodo principal",
+    "La replicación no es instantánea: una réplica puede ir algo por detrás",
+    "Sharding: una regla asigna cada dato a un servidor, por ejemplo por región",
+    "Un reparto desequilibrado crea cuellos de botella"
+  ],
+  "matices": [
+    "El vídeo describe réplicas y sharding de forma básica; hay variantes más complejas, como varios nodos de escritura, que no trata.",
+    "Repartir por hash equilibra la carga, pero una consulta que abarca muchos usuarios tiene que preguntar a todos los servidores, y añadir un servidor obliga a mover datos."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un nodo principal con flechas de copia hacia varias réplicas y peticiones de lectura repartidas entre ellas; al lado, servidores como cajas que se llenan de registros según una regla de reparto.",
+    "interaccion": "El usuario sube la carga de lectura y añade réplicas, escribe un dato y ve el retraso hasta que llega a cada copia; en el sharding elige la regla de reparto y detecta qué servidor se satura."
+  },
+  "omitido": []
+}

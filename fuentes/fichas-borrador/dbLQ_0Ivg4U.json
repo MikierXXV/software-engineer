@@ -1,0 +1,180 @@
+{
+  "video": {
+    "id": "dbLQ_0Ivg4U",
+    "titulo": "El Diseño de Sistemas era Difícil hasta que Aprendí Esto",
+    "url": "https://www.youtube.com/watch?v=dbLQ_0Ivg4U",
+    "canal": "BettaTech"
+  },
+  "familia": "arquitectura",
+  "conceptos": [
+    {
+      "id": "patrones-de-acceso",
+      "titulo": "Patrones de acceso: lecturas frente a escrituras",
+      "resumen": "Antes de elegir herramientas hay que saber cómo usan los datos los usuarios: si el cuello de botella son las lecturas o las escrituras, porque las soluciones son distintas e incluso opuestas.",
+      "desarrollo": "Pedir un sistema escalable no significa nada hasta que se concreta de qué manera crece la carga. La pregunta de partida es cómo interactúan los usuarios con los datos, y casi siempre se reduce a dos escenarios: muchísima gente consulta información que hay que servir con rapidez, o muchísima gente genera información que hay que absorber.\n\nA ese comportamiento se le llama patrón de acceso. Dentro de él caben matices que cambian el diseño: un único usuario que sube un volumen enorme frente a millones que suben cada uno un poco; el mismo dato mostrado a todo el mundo frente a una versión personalizada para cada persona. Un vídeo que ven todos se puede copiar; una página distinta por usuario, mucho menos.\n\nEl resultado práctico es que no existe una receta universal. Primero se entiende el problema y el contexto, y después se escoge de la caja de herramientas. El vídeo llama fan out a los sistemas dominados por lecturas y fan in a los dominados por escrituras; no es terminología estándar (en diseño de sistemas, fan-out suele ser repartir una escritura entre muchos destinatarios, como en un timeline). Además, un mismo producto mezcla ambos tipos según la funcionalidad, así que conviene analizarlos por separado.",
+      "puntos_clave": [
+        "Escalar no tiene sentido sin saber qué crece: lecturas o escrituras.",
+        "Ese comportamiento se llama patrón de acceso.",
+        "Fan out: muchas lecturas; fan in: muchas escrituras.",
+        "Las soluciones para cada caso pueden ser contrarias entre sí.",
+        "Cada funcionalidad de un producto puede tener un patrón distinto."
+      ],
+      "cita_video": {
+        "inicio": "00:31",
+        "url": "https://www.youtube.com/watch?v=dbLQ_0Ivg4U&t=31s",
+        "que_cuenta": "Plantea la pregunta clave sobre cómo usan los datos los usuarios y la divide en cargas de lectura o de escritura."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un sistema central con flechas de entrada y salida cuyo grosor representa el volumen de escrituras y de lecturas.",
+        "interaccion": "El usuario desliza el reparto entre lecturas y escrituras y se resalta qué herramientas encajan en cada caso."
+      },
+      "relacionados": [
+        "cdn",
+        "cache-e-invalidacion",
+        "colas-de-mensajes"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "cdn",
+      "titulo": "CDN (red de distribución de contenido)",
+      "resumen": "Servicio de servidores repartidos por el mundo que guardan copias de contenido estático para servirlo cerca del usuario y aligerar al servidor central.",
+      "desarrollo": "Cuando miles de personas piden el mismo archivo, enviarlo siempre desde un único servidor es caro y lento. Una CDN coloca nodos en muchas regiones. La primera persona de una zona que pide un archivo provoca un viaje hasta el servidor de origen; el nodo cercano se queda con una copia y las siguientes peticiones de esa zona se resuelven allí.\n\nEl caso típico es una plataforma de series: todos ven el mismo capítulo, así que cada nodo lo almacena una vez y lo reparte a los espectadores de su entorno. Pero no solo sirve para vídeo; cualquier recurso estático (HTML, CSS, JavaScript, imágenes) se puede distribuir así. Cloudflare, CloudFront de AWS y las redes de Google Cloud y Azure son opciones conocidas.\n\nLa contrapartida es la actualización. Si publicas una versión nueva y no invalidas la copia en los nodos, la gente seguirá viendo la antigua. Por eso toda CDN necesita una estrategia de purga o de caducidad.",
+      "puntos_clave": [
+        "Acerca el contenido estático al usuario geográficamente.",
+        "El servidor de origen solo se consulta cuando el nodo no tiene el archivo.",
+        "Sirve para vídeo, páginas, scripts, estilos e imágenes.",
+        "Hay que invalidar las copias al publicar cambios.",
+        "Ejemplos: Cloudflare, CloudFront, Google Cloud CDN, Azure CDN."
+      ],
+      "cita_video": {
+        "inicio": "03:08",
+        "url": "https://www.youtube.com/watch?v=dbLQ_0Ivg4U&t=188s",
+        "que_cuenta": "Explica cómo una CDN reparte un capítulo a muchos usuarios y qué proveedores existen."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Mapa esquemático con un servidor de origen y varios nodos regionales que se llenan al recibir la primera petición.",
+        "interaccion": "El usuario pide un archivo desde distintas regiones y ve si responde el nodo o el origen, y cómo baja la carga del origen."
+      },
+      "relacionados": [
+        "cache-e-invalidacion",
+        "patrones-de-acceso"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "cache-e-invalidacion",
+      "titulo": "Cachés e invalidación",
+      "resumen": "Capa rápida en memoria delante del servidor o la base de datos que evita repetir lecturas, a cambio de decidir cuándo retirar los datos que han quedado obsoletos.",
+      "desarrollo": "Una caché guarda el resultado de lecturas frecuentes para responder sin molestar a la base de datos. Puede vivir dentro de la propia aplicación o ser un servicio externo como Redis o Memcached. Cuando las lecturas dominan, descarga mucho al servidor central.\n\nEl problema difícil es la invalidación. Si el dato cambia en la base de datos y la caché conserva el antiguo, los usuarios ven información vieja. Una práctica común es borrar la entrada de la caché en cada escritura, dejando que se rellene en la siguiente lectura.\n\nDe ahí sale un compromiso. Si los datos se escriben continuamente, la caché se invalida casi a cada paso y apenas aporta nada, además de añadir complejidad. Es una herramienta pensada para cargas de lectura alta con escrituras comparativamente raras; hay que medir la proporción antes de montarla.",
+      "puntos_clave": [
+        "Guarda en memoria las respuestas más consultadas.",
+        "Puede ser local o un servicio como Redis o Memcached.",
+        "Hay que decidir cuándo se elimina o se refresca una entrada.",
+        "Borrar la entrada al escribir es una estrategia habitual.",
+        "Con muchas escrituras pierde casi todo su valor."
+      ],
+      "cita_video": {
+        "inicio": "04:41",
+        "url": "https://www.youtube.com/watch?v=dbLQ_0Ivg4U&t=281s",
+        "que_cuenta": "Presenta las cachés como apoyo para escalar lecturas y avisa del coste de invalidarlas, sobre todo si hay muchas escrituras."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Cliente, caché y base de datos en fila, con indicadores de aciertos y fallos de caché.",
+        "interaccion": "El usuario ajusta la proporción de escrituras y observa cómo cae el porcentaje de aciertos de la caché."
+      },
+      "relacionados": [
+        "cdn",
+        "replicas-de-lectura"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "replicas-de-lectura",
+      "titulo": "Réplicas de lectura",
+      "resumen": "Copias de la base de datos que atienden solo consultas, para que la lectura masiva no compita con las escrituras de la base principal.",
+      "desarrollo": "Cuando una sola base de datos soporta a la vez muchas lecturas y escrituras, ambas se estorban: los bloqueos y el consumo de recursos afectan al rendimiento. Una solución es mantener una base principal que recibe todas las escrituras y una o varias réplicas que copian sus cambios y responden únicamente a las consultas.\n\nEl enrutamiento es sencillo en teoría: lo que modifica datos va al nodo principal y lo que solo consulta se reparte entre las réplicas. Tanto los motores SQL como MongoDB ofrecen mecanismos de replicación, con diferencias de uno a otro.\n\nHay un precio. La replicación no es instantánea, así que una réplica puede ir unos segundos por detrás de la principal. Si un usuario guarda algo y lo consulta de inmediato en una réplica, podría no verlo todavía. Para la mayoría de casos ese retraso es tolerable, pero conviene saberlo al diseñar.",
+      "puntos_clave": [
+        "Separa las lecturas de las escrituras en nodos distintos.",
+        "Todas las escrituras van al nodo principal.",
+        "Se puede añadir más réplicas para repartir lecturas.",
+        "Existe un retraso de replicación, normalmente pequeño.",
+        "Disponible en bases SQL y en MongoDB."
+      ],
+      "cita_video": {
+        "inicio": "06:14",
+        "url": "https://www.youtube.com/watch?v=dbLQ_0Ivg4U&t=374s",
+        "que_cuenta": "Describe separar lecturas y escrituras con réplicas y menciona el desfase de replicación."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un nodo principal con flechas de copia hacia varias réplicas, y peticiones de lectura repartidas entre ellas.",
+        "interaccion": "El usuario escribe un dato y ve cuánto tarda en aparecer en cada réplica según un deslizador de retraso."
+      },
+      "relacionados": [
+        "cache-e-invalidacion",
+        "patrones-de-acceso"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "colas-de-mensajes",
+      "titulo": "Colas para absorber escrituras",
+      "resumen": "Poner una cola delante de los procesadores permite aceptar picos de peticiones y consumirlas a un ritmo controlado, a costa de respuestas asíncronas.",
+      "desarrollo": "En sistemas con muchas escrituras, el límite aparece al procesar los datos o al impactar la base de datos. Escalar servidores horizontalmente ayuda, pero solo hasta cierto punto. Una cola guarda las órdenes tal como llegan y los procesos trabajadores las toman a su velocidad, de modo que un pico de tráfico se convierte en una espera y no en una caída.\n\nTomemos un generador de imágenes con IA. Millones de personas envían peticiones a la vez y los trabajadores no dan abasto. Se encolan los encargos, la interfaz muestra que la petición está en cola y, cuando se completa, se avisa al usuario con el resultado.\n\nLa velocidad de consumo se regula con el número de trabajadores: más trabajadores vacían la cola antes. A cambio, la experiencia deja de ser petición y respuesta inmediata; hay que comunicar estados intermedios y gestionar la notificación final.",
+      "puntos_clave": [
+        "La cola amortigua los picos de escritura.",
+        "Los trabajadores consumen a un ritmo que tú controlas.",
+        "Más trabajadores equivale a vaciar la cola más rápido.",
+        "El usuario recibe una respuesta diferida, no inmediata.",
+        "Hay que mostrar el estado y avisar al terminar."
+      ],
+      "cita_video": {
+        "inicio": "07:16",
+        "url": "https://www.youtube.com/watch?v=dbLQ_0Ivg4U&t=436s",
+        "que_cuenta": "Introduce los sistemas de muchas escrituras y propone las colas con el ejemplo del generador de imágenes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una tubería con peticiones que entran por un lado, se acumulan en una cola y salen hacia un grupo de trabajadores.",
+        "interaccion": "El usuario sube la tasa de entrada y el número de trabajadores y ve cómo crece o se vacía la cola."
+      },
+      "relacionados": [
+        "patrones-de-acceso",
+        "timeouts-y-circuit-breaker"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "timeouts-y-circuit-breaker",
+      "titulo": "Timeouts y circuit breaker",
+      "resumen": "Límites de espera y cortes automáticos de llamadas que evitan que la caída de un servicio arrastre a los demás.",
+      "desarrollo": "Un servicio que llama a otro y espera sin límite puede quedarse bloqueado si el segundo está caído, y entonces el primero también deja de funcionar. Un timeout fija un tiempo máximo; superado, la llamada se da por fallida y se gestiona con elegancia: un mensaje comprensible al usuario y una alerta al sistema de monitorización, en lugar de una pantalla en blanco.\n\nSobre los timeouts se construye el circuit breaker. Si un destino acumula cierto número de fallos seguidos, el cortacircuitos se abre y deja de enviarle peticiones. Eso le da respiro, por ejemplo si se ha quedado sin memoria, y a ti te facilita diagnosticar porque no hay una avalancha de errores.\n\nEl objetivo global es la resiliencia: que el sistema aguante la presión sin que alguien tenga que reiniciarlo a mano y que el usuario reciba retroalimentación útil. Pasado un tiempo, el circuito suele probar con alguna petición para ver si el servicio se ha recuperado.",
+      "puntos_clave": [
+        "Sin timeout, un servicio caído puede bloquear a quien lo llama.",
+        "Al fallar, informa al usuario y avisa a la monitorización.",
+        "El circuit breaker corta las llamadas tras varios fallos seguidos.",
+        "Da respiro al servicio dañado y simplifica la depuración.",
+        "Ambos buscan sistemas que sobrevivan a picos de carga."
+      ],
+      "cita_video": {
+        "inicio": "09:50",
+        "url": "https://www.youtube.com/watch?v=dbLQ_0Ivg4U&t=590s",
+        "que_cuenta": "Plantea la resiliencia y explica los timeouts y los circuit breakers como herramientas para lograrla."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos servicios conectados por una flecha con un interruptor que pasa de cerrado a abierto cuando acumula fallos.",
+        "interaccion": "El usuario tira el servicio de destino y ve cuántos fallos tarda el breaker en abrirse y cómo se recupera."
+      },
+      "relacionados": [
+        "colas-de-mensajes",
+        "patrones-de-acceso"
+      ],
+      "avisos_rigor": []
+    }
+  ]
+}

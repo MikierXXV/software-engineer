@@ -1,0 +1,143 @@
+{
+  "id": "factory-y-abstract-factory",
+  "familia_id": "diseno-software",
+  "orden": 2,
+  "simbolo": "Fa",
+  "titulo": "Factory and Abstract Factory",
+  "sinonimos": [
+    "factory",
+    "factory method",
+    "abstract factory",
+    "fábrica",
+    "factoría",
+    "método de fabricación",
+    "creational pattern",
+    "patrón creacional",
+    "object creation",
+    "creación de objetos",
+    "families of objects",
+    "familias de objetos"
+  ],
+  "resumen": "Factory concentrates in a single place the decision of which concrete class to instantiate, so the client only knows an abstraction; Abstract Factory goes further and creates families of related objects that must go together. Switching variant or family means switching factory, without touching the rest.",
+  "idea": "Factory gathers in one place the decision of which class to instantiate; Abstract Factory creates families of objects that must go together.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "A café counter",
+        "texto": "You ask for “a coffee” and they serve it without you seeing which machine they use; at another café you ask the same way and get theirs. If you ask for “the breakfast”, everything comes **from the same house**: that is already Abstract Factory.",
+        "icono": "tienda"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The new sneaks in",
+      "texto": "If you program against interfaces, sooner or later someone has to write the `new` of a real class. If it lives in the main code, the dependency on the concrete class comes back through the back door."
+    },
+    {
+      "titulo": "An example: random enemies",
+      "texto": "Enemies inherit from an abstract Entity class and one function picks with random numbers which constructor to call. It works until some players ask for more difficulty: changing it would change everyone’s experience."
+    },
+    {
+      "titulo": "Factory: several ways to create",
+      "texto": "A factory abstraction with a single creation method and several implementations: a random one, one that only gives hard enemies, one that always gives bombs."
+    },
+    {
+      "titulo": "The client asks, doesn’t build",
+      "texto": "It never calls concrete constructors: it asks the factory it was handed for an enemy and treats it through its interface. Structure: abstract product, concrete products, abstract creator and concrete creators."
+    },
+    {
+      "titulo": "Abstract Factory: families",
+      "texto": "It creates not one object but **families of objects that must go together**: one creation method per product type, and each concrete factory always returns its own style. Switching family means handing over another factory."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "From choosing an enemy to choosing a whole style",
+    "intro": "The first variant creates **one** object with several creation strategies; the second creates a coherent **family** (blocks and coins in the same style).",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Factory",
+        "codigo": "abstract class Entity { abstract attack(): string }\nclass Minion extends Entity { attack() { return \"the minion scratches\" } }\nclass Ogre extends Entity { attack() { return \"the ogre smashes\" } }\nclass Bomb extends Entity { attack() { return \"the bomb explodes\" } }\n\ninterface EnemyFactory {                           // a single creation method\n  createEnemy(): Entity\n}\n\nclass RandomFactory implements EnemyFactory {\n  createEnemy(): Entity {\n    const roll = Math.random()\n    return roll < 0.5 ? new Minion() : roll < 0.8 ? new Ogre() : new Bomb()\n  }\n}\nclass HardFactory implements EnemyFactory {        // only the hard ones\n  createEnemy(): Entity { return new Ogre() }\n}\nclass BombFactory implements EnemyFactory {        // always bombs\n  createEnemy(): Entity { return new Bomb() }\n}\nclass ChanceFactory implements EnemyFactory {      // parameterizable\n  constructor(private ogreChance: number) {}\n  createEnemy(): Entity {\n    return Math.random() < this.ogreChance ? new Ogre() : new Minion()\n  }\n}\n\nfunction play(factory: EnemyFactory) {             // the client never sees a constructor\n  console.log(factory.createEnemy().attack())\n}\nplay(new HardFactory())",
+        "nota": "Factories can take **parameters** (a percentage, a minimum level) and give many variants with no new logic in the rest of the code."
+      },
+      {
+        "etiqueta": "Abstract Factory",
+        "codigo": "interface Block { draw(): string }\ninterface Coin { draw(): string }\n\ninterface StyleFactory {                           // one method per product in the family\n  createBlock(): Block\n  createCoin(): Coin\n}\n\nclass ClassicBlock implements Block { draw() { return \"8-bit block\" } }\nclass ClassicCoin implements Coin { draw() { return \"8-bit coin\" } }\nclass ModernBlock implements Block { draw() { return \"block with shadows\" } }\nclass ModernCoin implements Coin { draw() { return \"coin with shine\" } }\n\nclass ClassicFactory implements StyleFactory {\n  createBlock() { return new ClassicBlock() }\n  createCoin() { return new ClassicCoin() }\n}\nclass ModernFactory implements StyleFactory {\n  createBlock() { return new ModernBlock() }\n  createCoin() { return new ModernCoin() }\n}\n\nfunction buildLevel(style: StyleFactory) {         // switching family = another factory\n  console.log(style.createBlock().draw(), \"+\", style.createCoin().draw())\n}\nbuildLevel(new ClassicFactory())",
+        "nota": "Nothing lets you ask for a modern coin in a classic level: each factory **always returns its own style**."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the source’s examples (random enemies, blocks and coins in two styles), but the lines are this site’s, not the video’s."
+  },
+  "error_tipico": {
+    "titulo": "Loose factories where there is a family",
+    "texto": "With loose factories, every element needs another class and **nothing stops styles from mixing**: a modern coin in a classic level. Try it in the machine: switch between “Factory” and “Abstract Factory” and compare which pieces change together."
+  },
+  "cuando": {
+    "si": [
+      "You want the client to depend on the **abstraction**, not the subclasses: the D in SOLID.",
+      "You need **several ways to create** and to pick one without touching the rest.",
+      "One varying piece calls for Factory; a **set of pieces** that change together, Abstract Factory.",
+      "Per-platform interfaces, or a light and a dark theme."
+    ],
+    "no": [
+      "Creation is **simple**: extra classes and indirection don’t pay off.",
+      "In Abstract Factory, **adding a product type** forces you to touch every factory."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Adding a variant is easy",
+      "texto": "A fourth type —bicycles in a logistics app with cars, motorcycles and trucks— means writing one product and one factory, without touching what already works."
+    }
+  ],
+  "puntos_clave": [
+    "Factory concentrates the choice of the concrete class so adding or removing variants touches few files",
+    "Several factories share an interface and are interchangeable; they can be parameterized",
+    "The client depends on the abstraction, not the subclasses: the D in SOLID",
+    "Abstract Factory creates coherent families with one creation method per product",
+    "One variable piece calls for Factory; a set of pieces that change together, Abstract Factory"
+  ],
+  "matices": [
+    "A video calls Factory what in the classic catalog is closer to a Factory Method; the distinction is subtle and isn't discussed.",
+    "In languages without strict typing, Abstract Factory avoiding mixed families is a convention more than a guarantee.",
+    "The cross-platform framework examples are the author's hypothesis of how they might be implemented, not a description of their code."
+  ],
+  "video": {
+    "id": "lLvYAzXO7Ek",
+    "titulo": "FACTORY | PATRONES de DISEÑO",
+    "inicio": "03:35",
+    "segundos": 215,
+    "url": "https://www.youtube.com/watch?v=lLvYAzXO7Ek&t=215s",
+    "que_cuenta": "Introduces enemy factories with different strategies and their common interface, and links to the pattern's diagram."
+  },
+  "tambien_en": [
+    {
+      "id": "3qTmBcxGlWk",
+      "titulo": "Las PIEZAS FUNDAMENTALES de la PROGRAMACIÓN ORIENTADA A OBJETOS"
+    },
+    {
+      "id": "rqOaZf4xMlI",
+      "titulo": "7 Patrones de Diseño que todo Programador Debería Conocer"
+    },
+    {
+      "id": "CVlpjFJN17U",
+      "titulo": "ABSTRACT FACTORY | PATRONES de DISEÑO"
+    }
+  ],
+  "relacionados": [
+    "builder",
+    "singleton",
+    "patrones-de-diseno",
+    "strategy",
+    "principios-solid"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Three factories with the same plug and a stack of enemies that each produces, with sliders for their parameters; then two style factories that each produce their coin and their block, with the client seeing only the abstract boxes and a screen that redraws in another style when the factory is switched.",
+    "interaccion": "The user plugs a factory into the generator, adjusts percentages and minimum level, and switches between classic and modern family checking that pieces don't get mixed."
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "A client and a primary node. In replication the primary copies every write to two replicas that share the reads, but one of them may lag and return an old value. In sharding a router splits records among three servers by a rule: by hash it stays balanced, by range one server can become overloaded.",
+    "resolucion": "Replicating copies the same data to read more and survive failures; sharding splits it to write more. They are combined, but they solve different problems.",
+    "controles": [
+      {
+        "id": "tecnica",
+        "etiqueta": "Technique",
+        "opciones": [
+          {
+            "id": "rep",
+            "etiqueta": "Replication"
+          },
+          {
+            "id": "hash",
+            "etiqueta": "Hash sharding",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "n",
+                  "etiqueta": "Router",
+                  "sub": "sharding rule"
+                },
+                {
+                  "id": "s1",
+                  "etiqueta": "Server A",
+                  "sub": "0 records"
+                },
+                {
+                  "id": "s2",
+                  "etiqueta": "Server B",
+                  "sub": "0 records"
+                },
+                {
+                  "id": "s3",
+                  "etiqueta": "Server C",
+                  "sub": "0 records",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "n",
+                  "a": "s3",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Data is divided among independent servers. A router decides which server each record goes to.",
+                  "activos": [
+                    "n"
+                  ]
+                },
+                {
+                  "texto": "User 7 arrives. The router computes hash(7) mod 3 = 1 and sends it to server B.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "n",
+                      "etiqueta": "user 7"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s2",
+                      "etiqueta": "hash = 1"
+                    }
+                  ],
+                  "sub": {
+                    "s2": "1 record"
+                  }
+                },
+                {
+                  "texto": "Users 8 and 9 arrive: the hash spreads them to C and A.",
+                  "mensajes": [
+                    {
+                      "de": "n",
+                      "a": "s3",
+                      "etiqueta": "hash = 2"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s1",
+                      "etiqueta": "hash = 0"
+                    }
+                  ],
+                  "sub": {
+                    "s1": "1 record",
+                    "s3": "1 record"
+                  }
+                },
+                {
+                  "texto": "After thousands of users each server holds roughly the same amount: balanced load.",
+                  "sub": {
+                    "s1": "3 400",
+                    "s2": "3 300",
+                    "s3": "3 300"
+                  },
+                  "estados": {
+                    "s1": "ok",
+                    "s2": "ok",
+                    "s3": "ok"
+                  }
+                },
+                {
+                  "texto": "The cost: a query that needs several users at once must ask every server.",
+                  "mensajes": [
+                    {
+                      "de": "n",
+                      "a": "s1"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s2"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s3"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "rango",
+            "etiqueta": "Range sharding",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "n",
+                  "etiqueta": "Router",
+                  "sub": "sharding rule"
+                },
+                {
+                  "id": "s1",
+                  "etiqueta": "Server A",
+                  "sub": "0 records"
+                },
+                {
+                  "id": "s2",
+                  "etiqueta": "Server B",
+                  "sub": "0 records"
+                },
+                {
+                  "id": "s3",
+                  "etiqueta": "Server C",
+                  "sub": "0 records",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "n",
+                  "a": "s3",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Data is divided among independent servers. A router decides which server each record goes to.",
+                  "activos": [
+                    "n"
+                  ]
+                },
+                {
+                  "texto": "The rule splits by surname initial: A–H to server A, I–P to B, Q–Z to C.",
+                  "sub": {
+                    "s1": "A–H",
+                    "s2": "I–P",
+                    "s3": "Q–Z"
+                  }
+                },
+                {
+                  "texto": "Records for every letter arrive and land on their server.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "n"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s1"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s2"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s3"
+                    }
+                  ],
+                  "sub": {
+                    "s1": "4 100",
+                    "s2": "3 000",
+                    "s3": "1 500"
+                  }
+                },
+                {
+                  "texto": "Letters are not uniform: many surnames start with G and M. Server A receives most of the traffic.",
+                  "sub": {
+                    "s1": "overloaded",
+                    "s2": "3 000",
+                    "s3": "1 500"
+                  },
+                  "estados": {
+                    "s1": "error"
+                  }
+                },
+                {
+                  "texto": "A poor sharding rule creates a hot server while the others sit idle.",
+                  "activos": [
+                    "s1"
+                  ],
+                  "estados": {
+                    "s1": "error",
+                    "s2": "atenuado",
+                    "s3": "atenuado"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Client",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "n",
+        "x": 45,
+        "y": 50,
+        "etiqueta": "Primary node",
+        "sub": "x = 1",
+        "rol": "acento",
+        "movil": [
+          50,
+          28
+        ]
+      },
+      {
+        "id": "s1",
+        "x": 86,
+        "y": 20,
+        "etiqueta": "Replica 1",
+        "sub": "x = 1",
+        "movil": [
+          22,
+          62
+        ]
+      },
+      {
+        "id": "s2",
+        "x": 86,
+        "y": 80,
+        "etiqueta": "Replica 2",
+        "sub": "x = 1",
+        "movil": [
+          78,
+          62
+        ]
+      },
+      {
+        "id": "s3",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "C",
+        "oculto": true,
+        "movil": [
+          50,
+          86
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "n"
+      },
+      {
+        "de": "n",
+        "a": "s1",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "n",
+        "a": "s2",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "n",
+        "a": "s3",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "All writes go through the primary node.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "n",
+            "etiqueta": "write"
+          }
+        ],
+        "sub": {
+          "n": "x = 2"
+        }
+      },
+      {
+        "texto": "The primary copies the change to the replicas. It does not reach all at once.",
+        "mensajes": [
+          {
+            "de": "n",
+            "a": "s1",
+            "etiqueta": "copy"
+          },
+          {
+            "de": "n",
+            "a": "s2",
+            "etiqueta": "copy"
+          }
+        ],
+        "sub": {
+          "s1": "x = 2",
+          "s2": "x = 1 (yet)"
+        }
+      },
+      {
+        "texto": "Reads are spread across the replicas: each one serves part of the load.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "s1",
+            "etiqueta": "read"
+          }
+        ],
+        "activos": [
+          "s1"
+        ]
+      },
+      {
+        "texto": "If a read lands on the replica that has not copied yet, it returns the old value: that is replication lag.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "s2",
+            "etiqueta": "read"
+          }
+        ],
+        "estados": {
+          "s2": "error"
+        }
+      },
+      {
+        "texto": "Replication scales reads and provides backups, but all writes still go through a single node.",
+        "activos": [
+          "n"
+        ]
+      }
+    ]
+  }
+}

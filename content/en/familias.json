@@ -1,0 +1,15 @@
+{
+  "$comment": "The ten families of the Table. Same ids, order and accents as es/familias.json: only the text is translated.",
+  "familias": [
+    { "id": "ia-agentes", "nombre": "AI and agents", "orden": 1, "descripcion": "How language models work and how to build systems around them: context, retrieval, agents and their risks.", "color_acento": { "claro": "#A232C9", "oscuro": "#BA62D8" } },
+    { "id": "fundamentos-cs", "nombre": "CS fundamentals", "orden": 2, "descripcion": "Data structures, algorithms, complexity and paradigms: what doesn't change with every language or fad.", "color_acento": { "claro": "#2366C5", "oscuro": "#4987DF" } },
+    { "id": "diseno-software", "nombre": "Software design and patterns", "orden": 3, "descripcion": "Design patterns, principles and refactoring: proven solutions to problems that keep coming back when structuring code.", "color_acento": { "claro": "#1E7651", "oscuro": "#54D49F" } },
+    { "id": "arquitectura", "nombre": "Architecture and systems", "orden": 4, "descripcion": "How a system is split up so it can grow and survive failures: scaling, caches, queues, microservices and system design.", "color_acento": { "claro": "#C52A51", "oscuro": "#DC5B7B" } },
+    { "id": "backend", "nombre": "Backend and APIs", "orden": 5, "descripcion": "The server side: APIs, authentication, real time and the subtle bugs of concurrency.", "color_acento": { "claro": "#167280", "oscuro": "#49CBDF" } },
+    { "id": "frontend", "nombre": "Frontend and the web", "orden": 6, "descripcion": "What happens between typing an address and seeing a page: the DOM, the event loop and the ways of rendering.", "color_acento": { "claro": "#77690D", "oscuro": "#EAD33E" } },
+    { "id": "bases-de-datos", "nombre": "Databases", "orden": 7, "descripcion": "How data is stored and queried: types of databases, normalization, indexes, transactions and spreading data across machines.", "color_acento": { "claro": "#417426", "oscuro": "#82C95E" } },
+    { "id": "cloud-devops", "nombre": "Cloud and DevOps", "orden": 8, "descripcion": "Getting software into production and keeping it there: cloud, containers, infrastructure as code, continuous delivery and observability.", "color_acento": { "claro": "#5C5CD6", "oscuro": "#7C7CDE" } },
+    { "id": "herramientas", "nombre": "Tools", "orden": 9, "descripcion": "The developer's everyday tools: version control, the terminal and automated code quality.", "color_acento": { "claro": "#B23498", "oscuro": "#CF5BB8" } },
+    { "id": "proceso", "nombre": "Process", "orden": 10, "descripcion": "How work is organized and quality is guaranteed: methodologies, testing, coverage and estimation.", "color_acento": { "claro": "#5A7014", "oscuro": "#B9DF49" } }
+  ]
+}

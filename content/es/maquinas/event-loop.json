@@ -1,0 +1,366 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "proporcion": [
+      2.3333333333333335,
+      0.7
+    ],
+    "alternativa": "Un programa de cuatro líneas a un lado y, alrededor, una pila de llamadas, una cola de microtareas, una de macrotareas, la salida y la pantalla. La pila escribe A, deja un temporizador en las macrotareas y un then en las microtareas, y escribe D. Al vaciarse la pila salen primero las microtareas (C) y luego las macrotareas (B), con lo que la salida es A D C B. Con una tarea larga la pantalla se congela.",
+    "resolucion": "JavaScript hace una sola cosa a la vez: tras lo síncrono vienen todas las microtareas y solo después una macrotarea, y una tarea larga bloquea todo lo demás, incluido el repintado.",
+    "controles": [
+      {
+        "id": "larga",
+        "etiqueta": "Tarea larga",
+        "opciones": [
+          {
+            "id": "no",
+            "etiqueta": "No"
+          },
+          {
+            "id": "si",
+            "etiqueta": "Sí",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "El programa tiene cuatro líneas. La pila de llamadas ejecuta la primera: escribe «A» en la salida.",
+                  "resalta": {
+                    "codigo": [
+                      0
+                    ]
+                  },
+                  "activos": [
+                    "pila"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "pila",
+                      "a": "salida",
+                      "etiqueta": "A"
+                    }
+                  ],
+                  "sub": {
+                    "salida": "A"
+                  }
+                },
+                {
+                  "texto": "setTimeout no espera: entrega el aviso al navegador, que lo deja en las macrotareas aunque el plazo sea 0.",
+                  "resalta": {
+                    "codigo": [
+                      1
+                    ]
+                  },
+                  "mensajes": [
+                    {
+                      "de": "pila",
+                      "a": "macro",
+                      "etiqueta": "timer 0 ms"
+                    }
+                  ],
+                  "sub": {
+                    "macro": "callback B"
+                  }
+                },
+                {
+                  "texto": "La promesa ya resuelta encola su .then en las microtareas.",
+                  "resalta": {
+                    "codigo": [
+                      2
+                    ]
+                  },
+                  "mensajes": [
+                    {
+                      "de": "pila",
+                      "a": "micro",
+                      "etiqueta": ".then"
+                    }
+                  ],
+                  "sub": {
+                    "micro": "then C"
+                  }
+                },
+                {
+                  "texto": "La cuarta línea es síncrona: se ejecuta ya y escribe «D».",
+                  "resalta": {
+                    "codigo": [
+                      3
+                    ]
+                  },
+                  "mensajes": [
+                    {
+                      "de": "pila",
+                      "a": "salida",
+                      "etiqueta": "D"
+                    }
+                  ],
+                  "sub": {
+                    "salida": "A D"
+                  }
+                },
+                {
+                  "texto": "Antes de seguir, una tarea larga —un cálculo de tres segundos— ocupa la pila. Nada puede interrumpirla.",
+                  "activos": [
+                    "pila"
+                  ],
+                  "sub": {
+                    "pila": "cálculo largo"
+                  },
+                  "estados": {
+                    "pila": "error"
+                  }
+                },
+                {
+                  "texto": "Mientras dura, ni el repintado ni los clics se atienden: la página se queda congelada.",
+                  "estados": {
+                    "pila": "error",
+                    "pantalla": "error",
+                    "micro": "atenuado",
+                    "macro": "atenuado"
+                  },
+                  "sub": {
+                    "pantalla": "congelada"
+                  }
+                },
+                {
+                  "texto": "Al acabar, la pila se vacía y el bucle retoma el orden de siempre: «C» y después «B». La solución es trocear el trabajo pesado.",
+                  "mensajes": [
+                    {
+                      "de": "micro",
+                      "a": "pila",
+                      "etiqueta": "then C"
+                    },
+                    {
+                      "de": "macro",
+                      "a": "pila",
+                      "etiqueta": "callback B"
+                    }
+                  ],
+                  "sub": {
+                    "salida": "A D C B",
+                    "pila": "de llamadas",
+                    "pantalla": "se repinta"
+                  },
+                  "estados": {
+                    "pantalla": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "codigo",
+        "x": 18,
+        "y": 18,
+        "etiqueta": "main.js",
+        "tipo": "codigo",
+        "lineas": [
+          "log('A')",
+          "setTimeout(() => log('B'), 0)",
+          "Promise.resolve().then(() => log('C'))",
+          "log('D')"
+        ],
+        "movil": [
+          50,
+          12
+        ]
+      },
+      {
+        "id": "pila",
+        "x": 18,
+        "y": 80,
+        "etiqueta": "Pila",
+        "sub": "de llamadas",
+        "rol": "acento",
+        "movil": [
+          25,
+          32
+        ]
+      },
+      {
+        "id": "micro",
+        "x": 56,
+        "y": 22,
+        "etiqueta": "Microtareas",
+        "tipo": "cilindro",
+        "movil": [
+          25,
+          66
+        ]
+      },
+      {
+        "id": "macro",
+        "x": 56,
+        "y": 80,
+        "etiqueta": "Macrotareas",
+        "tipo": "cilindro",
+        "movil": [
+          75,
+          66
+        ]
+      },
+      {
+        "id": "salida",
+        "x": 90,
+        "y": 22,
+        "etiqueta": "Salida",
+        "sub": "—",
+        "movil": [
+          75,
+          36
+        ]
+      },
+      {
+        "id": "pantalla",
+        "x": 90,
+        "y": 80,
+        "etiqueta": "Pantalla",
+        "sub": "se repinta",
+        "movil": [
+          50,
+          90
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "pila",
+        "a": "salida"
+      },
+      {
+        "de": "pila",
+        "a": "macro",
+        "estilo": "punteado"
+      },
+      {
+        "de": "pila",
+        "a": "micro",
+        "estilo": "punteado"
+      },
+      {
+        "de": "micro",
+        "a": "pila"
+      },
+      {
+        "de": "macro",
+        "a": "pila"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El programa tiene cuatro líneas. La pila de llamadas ejecuta la primera: escribe «A» en la salida.",
+        "resalta": {
+          "codigo": [
+            0
+          ]
+        },
+        "activos": [
+          "pila"
+        ],
+        "mensajes": [
+          {
+            "de": "pila",
+            "a": "salida",
+            "etiqueta": "A"
+          }
+        ],
+        "sub": {
+          "salida": "A"
+        }
+      },
+      {
+        "texto": "setTimeout no espera: entrega el aviso al navegador, que lo deja en las macrotareas aunque el plazo sea 0.",
+        "resalta": {
+          "codigo": [
+            1
+          ]
+        },
+        "mensajes": [
+          {
+            "de": "pila",
+            "a": "macro",
+            "etiqueta": "timer 0 ms"
+          }
+        ],
+        "sub": {
+          "macro": "callback B"
+        }
+      },
+      {
+        "texto": "La promesa ya resuelta encola su .then en las microtareas.",
+        "resalta": {
+          "codigo": [
+            2
+          ]
+        },
+        "mensajes": [
+          {
+            "de": "pila",
+            "a": "micro",
+            "etiqueta": ".then"
+          }
+        ],
+        "sub": {
+          "micro": "then C"
+        }
+      },
+      {
+        "texto": "La cuarta línea es síncrona: se ejecuta ya y escribe «D».",
+        "resalta": {
+          "codigo": [
+            3
+          ]
+        },
+        "mensajes": [
+          {
+            "de": "pila",
+            "a": "salida",
+            "etiqueta": "D"
+          }
+        ],
+        "sub": {
+          "salida": "A D"
+        }
+      },
+      {
+        "texto": "La pila queda vacía. El bucle mira primero las microtareas: ejecuta el then y escribe «C».",
+        "mensajes": [
+          {
+            "de": "micro",
+            "a": "pila",
+            "etiqueta": "then C"
+          },
+          {
+            "de": "pila",
+            "a": "salida",
+            "etiqueta": "C"
+          }
+        ],
+        "sub": {
+          "salida": "A D C",
+          "micro": "—"
+        }
+      },
+      {
+        "texto": "Solo cuando no queda ninguna microtarea toca una macrotarea: el setTimeout escribe «B». Entre tareas el navegador puede repintar.",
+        "mensajes": [
+          {
+            "de": "macro",
+            "a": "pila",
+            "etiqueta": "callback B"
+          }
+        ],
+        "sub": {
+          "salida": "A D C B",
+          "macro": "—"
+        },
+        "estados": {
+          "pantalla": "ok"
+        }
+      }
+    ]
+  }
+}

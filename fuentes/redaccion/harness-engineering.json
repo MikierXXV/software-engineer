@@ -1,0 +1,125 @@
+{
+  "simbolo": "Hrn",
+  "sinonimos": [
+    "harness engineering",
+    "arnés",
+    "arnés del agente",
+    "harness",
+    "guardarraíles",
+    "guardrails",
+    "validación de salida",
+    "evaluaciones",
+    "hooks"
+  ],
+  "resumen": "Harness engineering es diseñar todo lo que rodea al modelo —contexto, herramientas, memoria y verificación— para que su trabajo sea fiable y el modelo se pueda sustituir. Prefiere pocas herramientas sencillas y comprobaciones mecánicas a instrucciones que el modelo podría no cumplir.",
+  "desarrollo": "Cuando generar código es barato, lo difícil pasa a ser leerlo y controlarlo: un modelo escribe miles de líneas en poco tiempo y el trabajo humano consiste en encauzarlo. De ahí la imagen del arnés de un caballo, que no cambia su fuerza pero permite dirigirla. El arnés reúne cuatro piezas: el contexto que se envía, las herramientas con que actúa el modelo, una memoria de lo hecho y una validación del resultado. Gran parte de lo que se percibe como mejora en los asistentes viene de este entorno más que del modelo, y si el envoltorio es sólido basta con cambiar el cerebro cuando aparece uno mejor o más barato.\n\nNo es una metodología. Cascada, iterativo o guiado por tests definen qué pasos seguir; el arnés es la maquinaria que automatiza uno de esos flujos con agentes, de modo que cada etapa la haga un agente concreto y de forma repetible. En esencia son ficheros de instrucciones, un fichero de entrada que dice por dónde empezar y scripts de comprobación, lo que lo hace fácil de adaptar a las convenciones de cada equipo.\n\nDos criterios de diseño se repiten. Primero, herramientas: un caso comentado retiró casi todas las especializadas de un agente y le dejó utilidades básicas de Unix para buscar, leer y listar, y reportó que fue más rápido y gastó menos tokens, así que conviene empezar con lo mínimo y añadir solo lo que demuestre valor. Segundo, verificación: un modelo está entrenado para sonar verosímil y plausible no es cierto, de modo que se le exigen pruebas, no afirmaciones. Tests automáticos que pasan, pruebas en un navegador real, otros agentes como revisores y, en la salida estructurada, validación de esquemas cuyo error se devuelve al modelo. Pero una respuesta bien formada puede ser falsa, y por eso hacen falta guardarraíles y evaluaciones que comparen con lo esperado.\n\nHay que separar petición y garantía. Pedir a un agente que haga TDD es una petición; un script que comprueba que existen los tests, que se ejecutan y que la cobertura llega al umbral es una restricción dura. Si una comprobación es totalmente mecánica, quizá no deba decidir el modelo cuándo lanzarla: un hook de Git la ejecuta siempre y sin gastar tokens.",
+  "idea": "Harness engineering es diseñar todo lo que rodea al modelo —contexto, herramientas, memoria y verificación— para que su trabajo sea fiable y el modelo se pueda sustituir.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "El arnés de un caballo",
+        "texto": "No cambia su fuerza, pero **permite dirigirla**. Un modelo escribe miles de líneas en poco tiempo: el trabajo humano consiste en encauzarlo.",
+        "icono": "engranaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Generar código ya es barato",
+      "texto": "Lo difícil pasa a ser leerlo y controlarlo: un modelo escribe miles de líneas en poco tiempo."
+    },
+    {
+      "titulo": "El arnés rodea al modelo",
+      "texto": "Reúne cuatro piezas: el **contexto** que se envía, las **herramientas** con que actúa, una **memoria** de lo hecho y una **validación** del resultado."
+    },
+    {
+      "titulo": "Pocas herramientas, sencillas",
+      "texto": "Se empieza con lo mínimo y se añade solo lo que demuestre valor."
+    },
+    {
+      "titulo": "Se exigen pruebas, no afirmaciones",
+      "texto": "Tests automáticos que pasan, pruebas en un navegador real, otros agentes como revisores y esquemas cuyo error se devuelve al modelo."
+    },
+    {
+      "titulo": "Se cambia el cerebro, no el envoltorio",
+      "texto": "Si el envoltorio es sólido, basta con cambiar el modelo cuando aparece uno mejor o más barato."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Petición frente a garantía",
+    "intro": "Conviene separarlas: una cosa es pedir y otra asegurar.",
+    "columnas": [
+      "Petición",
+      "Restricción dura"
+    ],
+    "filas": [
+      {
+        "criterio": "Ejemplo",
+        "valores": [
+          "Pedir a un agente que haga TDD",
+          "Un script que comprueba que existen los tests, que se ejecutan y que la cobertura llega al umbral"
+        ]
+      },
+      {
+        "criterio": "Qué asegura",
+        "valores": [
+          "Nada: el modelo podría no cumplirla",
+          "Que se cumple, lo diga o no el modelo"
+        ]
+      },
+      {
+        "criterio": "Si es totalmente mecánica",
+        "valores": [
+          "Quizá no deba decidir el modelo cuándo lanzarla",
+          "Un hook de Git la ejecuta siempre y sin gastar tokens"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Fiarse de una respuesta bien formada",
+    "texto": "Un modelo está entrenado, en buena medida, para **sonar verosímil**, y plausible no es cierto. Una respuesta bien formada puede ser falsa: por eso hacen falta guardarraíles y evaluaciones que comparen con lo esperado."
+  },
+  "cuando": {
+    "si": [
+      "Quieres **sustituir el modelo** sin rehacer el sistema.",
+      "Quieres automatizar un flujo con agentes para que cada etapa la haga un agente concreto y **de forma repetible**.",
+      "Quieres adaptarlo a las convenciones de tu equipo: son ficheros de instrucciones y scripts."
+    ],
+    "no": [
+      "**No es una metodología**: cascada, iterativo o guiado por tests definen los pasos; el arnés automatiza uno de esos flujos."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Qué hay dentro, en la práctica",
+      "texto": "En esencia, ficheros de instrucciones, un fichero de entrada que dice por dónde empezar y scripts de comprobación."
+    },
+    {
+      "titulo": "Menos herramientas, más rápido",
+      "texto": "Un caso comentado retiró casi todas las herramientas especializadas de un agente y le dejó utilidades básicas de Unix para buscar, leer y listar: fue más rápido y gastó menos tokens. Sale de un único artículo de una empresa, Vercel, sobre su propio agente; no es generalizable."
+    }
+  ],
+  "puntos_clave": [
+    "El arnés agrupa contexto, herramientas, memoria y validación alrededor del modelo",
+    "Permite cambiar de modelo sin rehacer el sistema; el entorno pesa mucho en la calidad",
+    "Metodología (qué pasos) y arnés (cómo se imponen con agentes) son cosas distintas",
+    "Empezar con pocas herramientas genéricas y añadir solo si aportan",
+    "Exigir pruebas del resultado y preferir comprobaciones deterministas a instrucciones en el prompt"
+  ],
+  "matices": [
+    "Es un término nuevo y poco estandarizado; se define de forma amplia y otros autores lo acotan de otro modo.",
+    "Que el arnés influya más que el modelo se apoya en la experiencia del autor, sin mediciones.",
+    "Las cifras de «más de tres veces más rápido» y «37 % menos de tokens» salen del artículo de Vercel «We removed 80% of our agent's tools» (2025), sobre su agente de texto a SQL y medidas con un puñado de consultas: no son generalizables.",
+    "Sustituir las comprobaciones del agente por hooks de Git es una opinión del autor, no algo demostrado."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un modelo en el centro rodeado de las cuatro piezas del arnés (contexto, herramientas, memoria, verificación), con la posibilidad de sacar el modelo y poner otro sin mover el resto. Una tarea marcada como hecha debe pasar barreras: estructura, tests, prueba en navegador y revisor.",
+    "interaccion": "El usuario cambia de modelo y comprueba que el resto se mantiene; activa y desactiva barreras de verificación y ve qué fallos se cuelan en cada caso."
+  },
+  "omitido": []
+}

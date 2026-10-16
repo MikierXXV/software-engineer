@@ -1,0 +1,275 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Un navegador y un servidor. Con renderizado en cliente (CSR) el servidor envía una página vacía y el navegador construye todo con JavaScript: pantalla en blanco hasta que termina. Con renderizado en servidor (SSR) el HTML llega ya hecho y luego se vuelve interactivo. Con generación estática (SSG) el HTML se hizo de antemano, en el build, y se sirve al instante.",
+    "resolucion": "Las tres estrategias deciden quién construye el HTML y cuándo: en el navegador al abrir (CSR), en el servidor a cada visita (SSR) o antes de publicar (SSG). Cambia cuándo se ve la página y cuándo responde.",
+    "controles": [
+      {
+        "id": "estrategia",
+        "etiqueta": "Estrategia",
+        "opciones": [
+          {
+            "id": "csr",
+            "etiqueta": "CSR"
+          },
+          {
+            "id": "ssr",
+            "etiqueta": "SSR",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "servidor",
+                  "etiqueta": "Servidor",
+                  "sub": "genera el HTML"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "El navegador pide la página.",
+                  "mensajes": [
+                    {
+                      "de": "nav",
+                      "a": "servidor",
+                      "etiqueta": "pide"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El servidor trabaja: busca los datos y construye el HTML completo, a cada visita.",
+                  "activos": [
+                    "servidor"
+                  ],
+                  "sub": {
+                    "servidor": "consulta y monta"
+                  }
+                },
+                {
+                  "texto": "Llega el HTML ya hecho y el contenido se ve enseguida, aunque todavía no responde a clics.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "nav",
+                      "etiqueta": "HTML"
+                    }
+                  ],
+                  "sub": {
+                    "nav": "visible, aún no interactiva"
+                  }
+                },
+                {
+                  "texto": "El navegador descarga el JavaScript y lo engancha al HTML (hidratación).",
+                  "activos": [
+                    "nav"
+                  ],
+                  "sub": {
+                    "nav": "hidratando…"
+                  }
+                },
+                {
+                  "texto": "Ya es interactiva. Se ve pronto, pero el servidor trabaja en cada petición.",
+                  "estados": {
+                    "nav": "ok"
+                  },
+                  "sub": {
+                    "nav": "interactiva"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "ssg",
+            "etiqueta": "SSG",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "servidor",
+                  "etiqueta": "CDN",
+                  "sub": "ficheros ya hechos"
+                },
+                {
+                  "id": "build",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "build",
+                  "a": "servidor",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Antes de publicar, en el build, se genera el HTML de cada página una sola vez.",
+                  "mensajes": [
+                    {
+                      "de": "build",
+                      "a": "servidor",
+                      "etiqueta": "sube HTML"
+                    }
+                  ],
+                  "sub": {
+                    "servidor": "HTML guardado"
+                  }
+                },
+                {
+                  "texto": "El navegador pide la página.",
+                  "mensajes": [
+                    {
+                      "de": "nav",
+                      "a": "servidor",
+                      "etiqueta": "pide"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El CDN devuelve el fichero tal cual, sin calcular nada: la respuesta más rápida.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "nav",
+                      "etiqueta": "HTML"
+                    }
+                  ],
+                  "sub": {
+                    "nav": "visible, aún no interactiva"
+                  }
+                },
+                {
+                  "texto": "Se descarga el JavaScript y la página se vuelve interactiva.",
+                  "estados": {
+                    "nav": "ok"
+                  },
+                  "sub": {
+                    "nav": "interactiva"
+                  }
+                },
+                {
+                  "texto": "Ideal para contenido que no cambia por visitante. Si los datos cambian, hay que volver a construir.",
+                  "activos": [
+                    "build"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "nav",
+        "x": 12,
+        "y": 58,
+        "etiqueta": "Navegador",
+        "sub": "pantalla en blanco",
+        "rol": "acento",
+        "movil": [
+          50,
+          14
+        ]
+      },
+      {
+        "id": "servidor",
+        "x": 56,
+        "y": 58,
+        "etiqueta": "Servidor",
+        "sub": "envía una página vacía",
+        "movil": [
+          50,
+          52
+        ]
+      },
+      {
+        "id": "build",
+        "x": 56,
+        "y": 12,
+        "etiqueta": "Build",
+        "sub": "genera las páginas",
+        "oculto": true,
+        "movil": [
+          50,
+          88
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "nav",
+        "a": "servidor",
+        "tipo": "doble"
+      },
+      {
+        "de": "build",
+        "a": "servidor",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El navegador pide la página.",
+        "mensajes": [
+          {
+            "de": "nav",
+            "a": "servidor",
+            "etiqueta": "pide"
+          }
+        ]
+      },
+      {
+        "texto": "El servidor responde casi al instante con un HTML vacío y un paquete grande de JavaScript.",
+        "mensajes": [
+          {
+            "de": "servidor",
+            "a": "nav",
+            "etiqueta": "HTML + JS"
+          }
+        ],
+        "sub": {
+          "nav": "sigue en blanco"
+        }
+      },
+      {
+        "texto": "El navegador trabaja: descarga y ejecuta el JavaScript. Mientras tanto, la persona ve una pantalla en blanco.",
+        "activos": [
+          "nav"
+        ],
+        "sub": {
+          "nav": "ejecutando JS…"
+        },
+        "estados": {
+          "nav": "error"
+        }
+      },
+      {
+        "texto": "El JavaScript pide los datos al servidor y por fin pinta la página.",
+        "mensajes": [
+          {
+            "de": "nav",
+            "a": "servidor",
+            "etiqueta": "pide datos"
+          },
+          {
+            "de": "servidor",
+            "a": "nav",
+            "etiqueta": "datos"
+          }
+        ],
+        "sub": {
+          "nav": "se ve ahora"
+        }
+      },
+      {
+        "texto": "La página aparece e interactúa a la vez, pero tarde. Con red lenta o móvil modesto, la espera crece.",
+        "estados": {
+          "nav": "ok"
+        },
+        "sub": {
+          "nav": "interactiva"
+        }
+      }
+    ]
+  }
+}

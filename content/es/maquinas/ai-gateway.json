@@ -1,0 +1,240 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A la izquierda, la aplicación; en el centro, el gateway con un contador de gasto debajo; a la derecha, tres modelos: pequeño, grande y de respaldo. Las peticiones fáciles van al modelo pequeño y las difíciles al grande, y cada una suma al gasto. Con la opción de modelo grande caído, el gateway detecta el fallo y reintenta con el respaldo sin que la aplicación cambie.",
+    "resolucion": "El gateway es la puerta única: decide a qué modelo va cada petición, mide el gasto y tiene un plan B, y la aplicación nunca se entera.",
+    "controles": [
+      {
+        "id": "grande",
+        "etiqueta": "El modelo grande",
+        "opciones": [
+          {
+            "id": "ok",
+            "etiqueta": "Responde"
+          },
+          {
+            "id": "caido",
+            "etiqueta": "Está caído",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "La aplicación habla con una única interfaz, la del gateway; no sabe qué proveedores hay detrás.",
+                  "activos": [
+                    "app",
+                    "gateway"
+                  ]
+                },
+                {
+                  "texto": "Llega una pregunta fácil. El gateway la clasifica y la manda al modelo pequeño, que es barato.",
+                  "mensajes": [
+                    {
+                      "de": "app",
+                      "a": "gateway",
+                      "etiqueta": "resume esto"
+                    },
+                    {
+                      "de": "gateway",
+                      "a": "pequeno",
+                      "etiqueta": "fácil"
+                    }
+                  ],
+                  "sub": {
+                    "gasto": "gasto: 1"
+                  }
+                },
+                {
+                  "texto": "Llega una petición difícil. La regla de enrutado la dirige al modelo grande, más caro y más capaz.",
+                  "mensajes": [
+                    {
+                      "de": "app",
+                      "a": "gateway",
+                      "etiqueta": "razona esto"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El modelo grande falla. El gateway lo detecta por el error y el tiempo de espera, y la aplicación todavía no ha notado nada.",
+                  "mensajes": [
+                    {
+                      "de": "gateway",
+                      "a": "grande",
+                      "etiqueta": "razona esto"
+                    }
+                  ],
+                  "estados": {
+                    "grande": "error"
+                  }
+                },
+                {
+                  "texto": "Reintenta con el modelo de respaldo, de otro proveedor, con la misma petición.",
+                  "mensajes": [
+                    {
+                      "de": "gateway",
+                      "a": "respaldo",
+                      "etiqueta": "reintento"
+                    }
+                  ],
+                  "estados": {
+                    "grande": "error"
+                  },
+                  "sub": {
+                    "gasto": "gasto: 5"
+                  }
+                },
+                {
+                  "texto": "La aplicación recibe su respuesta por la misma interfaz. El fallo existió, pero quedó dentro del gateway.",
+                  "mensajes": [
+                    {
+                      "de": "gateway",
+                      "a": "app",
+                      "etiqueta": "respuesta"
+                    }
+                  ],
+                  "estados": {
+                    "grande": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "app",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Aplicación"
+      },
+      {
+        "id": "gateway",
+        "x": 44,
+        "y": 50,
+        "etiqueta": "Gateway",
+        "sub": "interfaz única",
+        "rol": "acento"
+      },
+      {
+        "id": "pequeno",
+        "x": 86,
+        "y": 14,
+        "etiqueta": "Modelo pequeño",
+        "sub": "barato"
+      },
+      {
+        "id": "grande",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Modelo grande",
+        "sub": "caro"
+      },
+      {
+        "id": "respaldo",
+        "x": 86,
+        "y": 86,
+        "etiqueta": "Respaldo",
+        "sub": "otro proveedor"
+      },
+      {
+        "id": "gasto",
+        "x": 44,
+        "y": 88,
+        "etiqueta": "Gasto",
+        "tipo": "cilindro",
+        "sub": "gasto: 0"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "app",
+        "a": "gateway",
+        "tipo": "doble"
+      },
+      {
+        "de": "gateway",
+        "a": "pequeno"
+      },
+      {
+        "de": "gateway",
+        "a": "grande"
+      },
+      {
+        "de": "gateway",
+        "a": "respaldo",
+        "estilo": "punteado"
+      },
+      {
+        "de": "gateway",
+        "a": "gasto",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "La aplicación habla con una única interfaz, la del gateway; no sabe qué proveedores hay detrás.",
+        "activos": [
+          "app",
+          "gateway"
+        ]
+      },
+      {
+        "texto": "Llega una pregunta fácil. El gateway la clasifica y la manda al modelo pequeño, que es barato.",
+        "mensajes": [
+          {
+            "de": "app",
+            "a": "gateway",
+            "etiqueta": "resume esto"
+          },
+          {
+            "de": "gateway",
+            "a": "pequeno",
+            "etiqueta": "fácil"
+          }
+        ],
+        "sub": {
+          "gasto": "gasto: 1"
+        }
+      },
+      {
+        "texto": "Llega una petición difícil. La regla de enrutado la dirige al modelo grande, más caro y más capaz.",
+        "mensajes": [
+          {
+            "de": "app",
+            "a": "gateway",
+            "etiqueta": "razona esto"
+          }
+        ]
+      },
+      {
+        "texto": "El modelo grande contesta y el gateway devuelve la respuesta por la misma interfaz.",
+        "mensajes": [
+          {
+            "de": "gateway",
+            "a": "grande",
+            "etiqueta": "difícil"
+          },
+          {
+            "de": "grande",
+            "a": "gateway",
+            "etiqueta": "respuesta"
+          }
+        ],
+        "sub": {
+          "gasto": "gasto: 7"
+        }
+      },
+      {
+        "texto": "Cada llamada suma al gasto y el gateway aplica un tope: cuando se roza, frena o baja a un modelo más barato.",
+        "activos": [
+          "gasto"
+        ],
+        "sub": {
+          "gasto": "gasto: 7 / tope 10"
+        }
+      }
+    ]
+  }
+}

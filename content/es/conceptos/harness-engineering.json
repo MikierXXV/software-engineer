@@ -1,0 +1,157 @@
+{
+  "id": "harness-engineering",
+  "familia_id": "ia-agentes",
+  "orden": 7,
+  "simbolo": "Hrn",
+  "titulo": "Harness engineering: el arnés del agente",
+  "sinonimos": [
+    "harness engineering",
+    "arnés",
+    "arnés del agente",
+    "harness",
+    "guardarraíles",
+    "guardrails",
+    "validación de salida",
+    "evaluaciones",
+    "hooks"
+  ],
+  "resumen": "Harness engineering es diseñar todo lo que rodea al modelo —contexto, herramientas, memoria y verificación— para que su trabajo sea fiable y el modelo se pueda sustituir. Prefiere pocas herramientas sencillas y comprobaciones mecánicas a instrucciones que el modelo podría no cumplir.",
+  "idea": "Harness engineering es diseñar todo lo que rodea al modelo —contexto, herramientas, memoria y verificación— para que su trabajo sea fiable y el modelo se pueda sustituir.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "El arnés de un caballo",
+        "texto": "No cambia su fuerza, pero **permite dirigirla**. Un modelo escribe miles de líneas en poco tiempo: el trabajo humano consiste en encauzarlo.",
+        "icono": "engranaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Generar código ya es barato",
+      "texto": "Lo difícil pasa a ser leerlo y controlarlo: un modelo escribe miles de líneas en poco tiempo."
+    },
+    {
+      "titulo": "El arnés rodea al modelo",
+      "texto": "Reúne cuatro piezas: el **contexto** que se envía, las **herramientas** con que actúa, una **memoria** de lo hecho y una **validación** del resultado."
+    },
+    {
+      "titulo": "Pocas herramientas, sencillas",
+      "texto": "Se empieza con lo mínimo y se añade solo lo que demuestre valor."
+    },
+    {
+      "titulo": "Se exigen pruebas, no afirmaciones",
+      "texto": "Tests automáticos que pasan, pruebas en un navegador real, otros agentes como revisores y esquemas cuyo error se devuelve al modelo."
+    },
+    {
+      "titulo": "Se cambia el cerebro, no el envoltorio",
+      "texto": "Si el envoltorio es sólido, basta con cambiar el modelo cuando aparece uno mejor o más barato."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Petición frente a garantía",
+    "intro": "Conviene separarlas: una cosa es pedir y otra asegurar.",
+    "columnas": [
+      "Petición",
+      "Restricción dura"
+    ],
+    "filas": [
+      {
+        "criterio": "Ejemplo",
+        "valores": [
+          "Pedir a un agente que haga TDD",
+          "Un script que comprueba que existen los tests, que se ejecutan y que la cobertura llega al umbral"
+        ]
+      },
+      {
+        "criterio": "Qué asegura",
+        "valores": [
+          "Nada: el modelo podría no cumplirla",
+          "Que se cumple, lo diga o no el modelo"
+        ]
+      },
+      {
+        "criterio": "Si es totalmente mecánica",
+        "valores": [
+          "Quizá no deba decidir el modelo cuándo lanzarla",
+          "Un hook de Git la ejecuta siempre y sin gastar tokens"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Fiarse de una respuesta bien formada",
+    "texto": "Un modelo está entrenado, en buena medida, para **sonar verosímil**, y plausible no es cierto. Una respuesta bien formada puede ser falsa: por eso hacen falta guardarraíles y evaluaciones que comparen con lo esperado."
+  },
+  "cuando": {
+    "si": [
+      "Quieres **sustituir el modelo** sin rehacer el sistema.",
+      "Quieres automatizar un flujo con agentes para que cada etapa la haga un agente concreto y **de forma repetible**.",
+      "Quieres adaptarlo a las convenciones de tu equipo: son ficheros de instrucciones y scripts."
+    ],
+    "no": [
+      "**No es una metodología**: cascada, iterativo o guiado por tests definen los pasos; el arnés automatiza uno de esos flujos."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Qué hay dentro, en la práctica",
+      "texto": "En esencia, ficheros de instrucciones, un fichero de entrada que dice por dónde empezar y scripts de comprobación."
+    },
+    {
+      "titulo": "Menos herramientas, más rápido",
+      "texto": "Un caso comentado retiró casi todas las herramientas especializadas de un agente y le dejó utilidades básicas de Unix para buscar, leer y listar: fue más rápido y gastó menos tokens. Sale de un único artículo de una empresa, Vercel, sobre su propio agente; no es generalizable."
+    }
+  ],
+  "puntos_clave": [
+    "El arnés agrupa contexto, herramientas, memoria y validación alrededor del modelo",
+    "Permite cambiar de modelo sin rehacer el sistema; el entorno pesa mucho en la calidad",
+    "Metodología (qué pasos) y arnés (cómo se imponen con agentes) son cosas distintas",
+    "Empezar con pocas herramientas genéricas y añadir solo si aportan",
+    "Exigir pruebas del resultado y preferir comprobaciones deterministas a instrucciones en el prompt"
+  ],
+  "matices": [
+    "Es un término nuevo y poco estandarizado; se define de forma amplia y otros autores lo acotan de otro modo.",
+    "Que el arnés influya más que el modelo se apoya en la experiencia del autor, sin mediciones.",
+    "Las cifras de «más de tres veces más rápido» y «37 % menos de tokens» salen del artículo de Vercel «We removed 80% of our agent's tools» (2025), sobre su agente de texto a SQL y medidas con un puñado de consultas: no son generalizables.",
+    "Sustituir las comprobaciones del agente por hooks de Git es una opinión del autor, no algo demostrado."
+  ],
+  "video": {
+    "id": "q9Vaoz0hd0U",
+    "titulo": "¿Qué es esto del Harness Engineering?",
+    "inicio": "01:01",
+    "segundos": 61,
+    "url": "https://www.youtube.com/watch?v=q9Vaoz0hd0U&t=61s",
+    "que_cuenta": "Define el arnés con la metáfora del caballo y enumera sus piezas y su ventaja de poder sustituir el modelo."
+  },
+  "tambien_en": [
+    {
+      "id": "ElGlTv2A_bM",
+      "titulo": "Esto es lo que Aprendí Adaptando Claude Code para SDD"
+    },
+    {
+      "id": "kIbr5lN-2F8",
+      "titulo": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos"
+    },
+    {
+      "id": "pBANOHIhmFI",
+      "titulo": "\"No revises más el código\""
+    }
+  ],
+  "relacionados": [
+    "agentes-y-herramientas",
+    "ventana-de-contexto",
+    "spec-driven-development",
+    "patrones-agenticos",
+    "ai-gateway",
+    "calidad-automatica-del-codigo"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un modelo en el centro rodeado de las cuatro piezas del arnés (contexto, herramientas, memoria, verificación), con la posibilidad de sacar el modelo y poner otro sin mover el resto. Una tarea marcada como hecha debe pasar barreras: estructura, tests, prueba en navegador y revisor.",
+    "interaccion": "El usuario cambia de modelo y comprueba que el resto se mantiene; activa y desactiva barreras de verificación y ve qué fallos se cuelan en cada caso."
+  }
+}

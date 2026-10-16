@@ -1,0 +1,254 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "ciclo",
+  "parametros": {
+    "alternativa": "Tres actores en fila —máquina, arnés y modelo— con una puerta de aprobación sobre el arnés y un contexto debajo. El arnés manda al modelo la tarea y el catálogo de herramientas; el modelo solo responde pidiendo una; el arnés la pasa por la puerta y, si se aprueba, la ejecuta en la máquina y devuelve el resultado al modelo, y así en bucle. Si se rechaza, el modelo recibe la negativa y busca otro camino.",
+    "resolucion": "El modelo no actúa: pide. Quien ejecuta, aprueba y recuerda es el arnés que lo rodea, y por eso es el sitio donde poner límites.",
+    "controles": [
+      {
+        "id": "permiso",
+        "etiqueta": "La herramienta pedida",
+        "opciones": [
+          {
+            "id": "ok",
+            "etiqueta": "Se aprueba"
+          },
+          {
+            "id": "no",
+            "etiqueta": "Se rechaza",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "El arnés envía al modelo la tarea y el catálogo de herramientas: el nombre y la descripción de cada una.",
+                  "activos": [
+                    "arnes"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "arnes",
+                      "a": "modelo",
+                      "etiqueta": "tarea + catálogo"
+                    }
+                  ],
+                  "sub": {
+                    "contexto": "1 mensaje"
+                  }
+                },
+                {
+                  "texto": "El modelo no ejecuta nada: responde pidiendo una herramienta, por ejemplo leer un fichero.",
+                  "mensajes": [
+                    {
+                      "de": "modelo",
+                      "a": "arnes",
+                      "etiqueta": "pide leer(a.ts)"
+                    }
+                  ],
+                  "sub": {
+                    "contexto": "2 mensajes"
+                  }
+                },
+                {
+                  "texto": "Antes de ejecutar, el arnés pasa la petición por la puerta de aprobación.",
+                  "activos": [
+                    "puerta"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "arnes",
+                      "a": "puerta",
+                      "etiqueta": "¿permitir?"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Se rechaza: la puerta no deja pasar la petición y la máquina no se toca.",
+                  "activos": [
+                    "puerta"
+                  ],
+                  "estados": {
+                    "puerta": "error"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "puerta",
+                      "a": "arnes",
+                      "etiqueta": "denegado"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El arnés cuenta la negativa al modelo, que debe buscar otro camino con lo que tiene.",
+                  "mensajes": [
+                    {
+                      "de": "arnes",
+                      "a": "modelo",
+                      "etiqueta": "denegado"
+                    }
+                  ],
+                  "sub": {
+                    "contexto": "3 mensajes"
+                  }
+                },
+                {
+                  "texto": "El modelo pide una alternativa más acotada y el bucle sigue: el rechazo es información, no un final.",
+                  "mensajes": [
+                    {
+                      "de": "modelo",
+                      "a": "arnes",
+                      "etiqueta": "pide otra"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "maquina",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Máquina",
+        "sub": "ficheros, terminal"
+      },
+      {
+        "id": "arnes",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "Arnés",
+        "sub": "el programa",
+        "rol": "acento"
+      },
+      {
+        "id": "modelo",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Modelo",
+        "sub": "solo texto"
+      },
+      {
+        "id": "puerta",
+        "x": 46,
+        "y": 12,
+        "etiqueta": "Aprobación",
+        "tipo": "ficha"
+      },
+      {
+        "id": "contexto",
+        "x": 46,
+        "y": 88,
+        "etiqueta": "Contexto",
+        "tipo": "cilindro",
+        "sub": "vacío"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "arnes",
+        "a": "modelo",
+        "tipo": "doble"
+      },
+      {
+        "de": "arnes",
+        "a": "maquina",
+        "tipo": "doble"
+      },
+      {
+        "de": "arnes",
+        "a": "puerta",
+        "tipo": "doble"
+      },
+      {
+        "de": "arnes",
+        "a": "contexto",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El arnés envía al modelo la tarea y el catálogo de herramientas: el nombre y la descripción de cada una.",
+        "activos": [
+          "arnes"
+        ],
+        "mensajes": [
+          {
+            "de": "arnes",
+            "a": "modelo",
+            "etiqueta": "tarea + catálogo"
+          }
+        ],
+        "sub": {
+          "contexto": "1 mensaje"
+        }
+      },
+      {
+        "texto": "El modelo no ejecuta nada: responde pidiendo una herramienta, por ejemplo leer un fichero.",
+        "mensajes": [
+          {
+            "de": "modelo",
+            "a": "arnes",
+            "etiqueta": "pide leer(a.ts)"
+          }
+        ],
+        "sub": {
+          "contexto": "2 mensajes"
+        }
+      },
+      {
+        "texto": "Antes de ejecutar, el arnés pasa la petición por la puerta de aprobación.",
+        "activos": [
+          "puerta"
+        ],
+        "mensajes": [
+          {
+            "de": "arnes",
+            "a": "puerta",
+            "etiqueta": "¿permitir?"
+          }
+        ]
+      },
+      {
+        "texto": "Aprobada: el arnés ejecuta la herramienta en la máquina, no el modelo.",
+        "mensajes": [
+          {
+            "de": "arnes",
+            "a": "maquina",
+            "etiqueta": "leer(a.ts)"
+          }
+        ],
+        "activos": [
+          "maquina"
+        ]
+      },
+      {
+        "texto": "El resultado vuelve al arnés y se añade al contexto, que crece con cada vuelta.",
+        "mensajes": [
+          {
+            "de": "maquina",
+            "a": "arnes",
+            "etiqueta": "contenido"
+          }
+        ],
+        "sub": {
+          "contexto": "3 mensajes"
+        }
+      },
+      {
+        "texto": "El arnés se lo da al modelo y el bucle se repite hasta que el modelo responde sin pedir ninguna herramienta.",
+        "mensajes": [
+          {
+            "de": "arnes",
+            "a": "modelo",
+            "etiqueta": "resultado"
+          }
+        ],
+        "activos": [
+          "modelo"
+        ]
+      }
+    ]
+  }
+}

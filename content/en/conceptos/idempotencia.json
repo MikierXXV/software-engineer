@@ -1,0 +1,132 @@
+{
+  "id": "idempotencia",
+  "familia_id": "backend",
+  "orden": 2,
+  "simbolo": "=",
+  "titulo": "Idempotence and idempotency keys",
+  "sinonimos": [
+    "idempotent",
+    "idempotente",
+    "idempotency",
+    "idempotencia",
+    "idempotency key",
+    "clave de idempotencia",
+    "retries",
+    "reintentos",
+    "double click",
+    "doble clic",
+    "duplicates",
+    "duplicados",
+    "safe and idempotent",
+    "seguro y idempotente",
+    "duplicate charge",
+    "cobro duplicado"
+  ],
+  "resumen": "An operation is idempotent when repeating it leaves the same result as doing it once. In real systems requests get repeated without warning, and an idempotency key lets the server recognize the repeated attempt and return what was already done instead of duplicating charges or sign-ups.",
+  "video": {
+    "id": "l3HJsXA-Fa4",
+    "titulo": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos",
+    "inicio": "25:16",
+    "segundos": 1516,
+    "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=1516s",
+    "que_cuenta": "Explains idempotence with the example of a payment clicked several times and connects it with the HTTP verbs."
+  },
+  "relacionados": [
+    "api-rest-y-metodos-http",
+    "transacciones-acid",
+    "colas-y-eventos",
+    "condiciones-de-carrera"
+  ],
+  "idea": "An operation is idempotent if repeating it leaves the same effect as doing it once; with an idempotency key, a retry only retrieves the first one's answer.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The crosswalk button",
+        "texto": "Pressing it ten times doesn't turn the light green ten times: the effect is the same as pressing it once. A **pay** button doesn't usually behave like that unless someone designs it to.",
+        "icono": "semaforo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Requests get repeated",
+      "texto": "The person clicks twice, the connection fails and the client retries, or an intermediary resends the request. If the operation only reads, nothing happens; if it creates something or moves money, each repetition has its effect."
+    },
+    {
+      "titulo": "Idempotent",
+      "texto": "Repeating it leaves the same effect as doing it once. When duplicates appear, the first suspect should be an action that **should have been idempotent and wasn't**."
+    },
+    {
+      "titulo": "The client generates a key",
+      "texto": "A unique identifier for the specific action —for example, when the payment screen opens— which it sends on every attempt."
+    },
+    {
+      "titulo": "The server remembers it",
+      "texto": "It records the keys it is processing or has processed. If a repeated one arrives, it **runs nothing again** and returns the result already obtained."
+    },
+    {
+      "titulo": "Retrying stops being a risk",
+      "texto": "The second attempt only retrieves the first one's answer."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "A payment pressed twice",
+    "lenguaje": "ts",
+    "intro": "The same payment of 10, sent twice by a double click or a retry. Each variant is a complete program.",
+    "variantes": [
+      {
+        "etiqueta": "No key",
+        "codigo": "let balance = 0\n\nfunction pay(amount: number): number {\n  balance += amount         // every call has its own effect\n  return balance\n}\n\npay(10)                     // the first attempt\npay(10)                     // the retry: charges again\nconsole.log(balance)        // 20",
+        "nota": "Two calls, two charges: **not idempotent**."
+      },
+      {
+        "etiqueta": "With a key",
+        "codigo": "const processed = new Map<string, number>()\nlet balance = 0\n\nfunction pay(key: string, amount: number): number {\n  const previous = processed.get(key)\n  if (previous !== undefined) return previous   // repeated: not run again\n  balance += amount\n  processed.set(key, balance)                   // recorded with its result\n  return balance\n}\n\npay(\"K-7\", 10)              // the first attempt\npay(\"K-7\", 10)              // the retry: returns what was already obtained\nconsole.log(balance)        // 10",
+        "nota": "Same key, a single charge: the second attempt **retrieves the answer** of the first."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: a mini-example from this site, not from the video; the source describes the idempotency key, not this code."
+  },
+  "error_tipico": {
+    "titulo": "A button pressed ten times charging ten times",
+    "texto": "A pay button pressed ten times can end up charging ten times if the operation isn't idempotent and nobody protects it. Try it in the machine: “Protection against repeats” → “No key”."
+  },
+  "cuando": {
+    "si": [
+      "The action **creates something or moves money**: a payment, an order.",
+      "The client or an intermediary may **retry** the request.",
+      "**Duplicates** show up and you suspect an action that should have been idempotent."
+    ],
+    "no": [
+      "POST isn't by default: creating resources with POST can duplicate them unless you add your own protection.",
+      "Safe and idempotent are not the same: an operation can be repeated harmlessly and still change state the first time.",
+      "Left out: how long to keep keys and what to do if two attempts with the same key arrive at once."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "The idea is already in HTTP",
+      "texto": "GET is safe, idempotent and cacheable. PUT and DELETE are idempotent too —deleting twice leaves the resource just as deleted—, but their responses aren't cached. POST isn't idempotent by default."
+    }
+  ],
+  "puntos_clave": [
+    "Repeating an idempotent operation doesn't change the final result",
+    "Retries and double clicks are the typical cause of duplicates",
+    "The idempotency key is generated by the client for each specific action",
+    "The server detects the repeated key and returns the previous result without running again",
+    "GET, PUT and DELETE are idempotent; POST is not by default",
+    "Safe and idempotent are different properties"
+  ],
+  "matices": [
+    "The videos don't cover how long to keep the keys or what to do if two attempts with the same key arrive at the same time, which is still a concurrency problem.",
+    "This site's addition: real implementations usually reject a repeated key that arrives with a different body, because it is no longer the same attempt."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A pay button that fires requests at a server with a key log; you see charges pile up when there is no protection or repeated ones being discarded when the key matches.",
+    "interaccion": "The user clicks the button several times, simulates a network failure that triggers a retry and turns the idempotency key on or off, comparing the final balance in each case."
+  }
+}

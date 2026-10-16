@@ -1,0 +1,219 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Una especificación que una IA convierte en código, y una tabla que enlaza cada requisito con su test. En spec-first la especificación se escribe antes, pero el código se edita a mano y la spec queda desfasada. En spec-as-source el código se regenera siempre desde la especificación y no se toca. Al quitar un test, el requisito queda marcado sin cubrir.",
+    "resolucion": "Desarrollar con especificaciones mueve la intención a un documento que la IA puede ejecutar. Lo importante es qué fuente manda: si el código se edita a mano, la spec envejece.",
+    "controles": [
+      {
+        "id": "carril",
+        "etiqueta": "Qué fuente manda",
+        "opciones": [
+          {
+            "id": "first",
+            "etiqueta": "Spec-first"
+          },
+          {
+            "id": "source",
+            "etiqueta": "Spec-as-source",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "codigo",
+                  "sub": "generado, no se edita"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "La especificación es la única fuente: describe qué debe hacer el sistema, en lenguaje claro.",
+                  "activos": [
+                    "spec"
+                  ]
+                },
+                {
+                  "texto": "La IA genera el código a partir de la especificación. Nadie lo edita a mano.",
+                  "mensajes": [
+                    {
+                      "de": "spec",
+                      "a": "ia"
+                    },
+                    {
+                      "de": "ia",
+                      "a": "codigo"
+                    }
+                  ],
+                  "sub": {
+                    "codigo": "generado v1"
+                  }
+                },
+                {
+                  "texto": "Cambia el requisito: ahora el cupón caduca a los 30 días. Se edita solo la especificación.",
+                  "activos": [
+                    "spec"
+                  ],
+                  "sub": {
+                    "spec": "v2: caduca a 30 días"
+                  }
+                },
+                {
+                  "texto": "Se regenera el código desde la nueva especificación. Spec y código no pueden desfasarse.",
+                  "mensajes": [
+                    {
+                      "de": "spec",
+                      "a": "ia"
+                    },
+                    {
+                      "de": "ia",
+                      "a": "codigo"
+                    }
+                  ],
+                  "sub": {
+                    "codigo": "generado v2"
+                  },
+                  "estados": {
+                    "codigo": "ok"
+                  }
+                },
+                {
+                  "texto": "Quitar un test a mano deja un requisito sin comprobar: la tabla de trazabilidad lo marca.",
+                  "celdas": {
+                    "traza": {
+                      "1,1": "sin test"
+                    }
+                  },
+                  "estados": {
+                    "traza": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "spec",
+        "x": 14,
+        "y": 22,
+        "etiqueta": "Especificación",
+        "sub": "v1: el cupón caduca",
+        "rol": "acento",
+        "movil": [
+          22,
+          8
+        ]
+      },
+      {
+        "id": "ia",
+        "tipo": "circulo",
+        "x": 44,
+        "y": 22,
+        "etiqueta": "IA",
+        "movil": [
+          50,
+          8
+        ]
+      },
+      {
+        "id": "codigo",
+        "x": 78,
+        "y": 22,
+        "etiqueta": "Código",
+        "sub": "generado v1",
+        "movil": [
+          78,
+          8
+        ]
+      },
+      {
+        "id": "traza",
+        "tipo": "tabla",
+        "x": 50,
+        "y": 74,
+        "etiqueta": "Trazabilidad",
+        "columnas": [
+          "Requisito",
+          "Test"
+        ],
+        "filas": [
+          [
+            "El cupón se aplica",
+            "✓ probado"
+          ],
+          [
+            "El cupón caduca",
+            "✓ probado"
+          ]
+        ],
+        "movil": [
+          50,
+          40
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "spec",
+        "a": "ia"
+      },
+      {
+        "de": "ia",
+        "a": "codigo"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Se escribe la especificación antes que el código: requisitos claros, comprobables.",
+        "activos": [
+          "spec"
+        ]
+      },
+      {
+        "texto": "La IA genera el código a partir de ella.",
+        "mensajes": [
+          {
+            "de": "spec",
+            "a": "ia"
+          },
+          {
+            "de": "ia",
+            "a": "codigo"
+          }
+        ],
+        "sub": {
+          "codigo": "generado v1"
+        }
+      },
+      {
+        "texto": "Aparece un caso raro y alguien arregla el código a mano, directamente.",
+        "activos": [
+          "codigo"
+        ],
+        "sub": {
+          "codigo": "editado a mano"
+        }
+      },
+      {
+        "texto": "La especificación sigue diciendo lo de antes: ya no describe lo que el código hace.",
+        "estados": {
+          "spec": "error"
+        },
+        "sub": {
+          "spec": "desfasada"
+        }
+      },
+      {
+        "texto": "Quitar un test a mano deja un requisito sin comprobar: la tabla de trazabilidad lo marca.",
+        "celdas": {
+          "traza": {
+            "1,1": "sin test"
+          }
+        },
+        "estados": {
+          "traza": "error"
+        }
+      }
+    ]
+  }
+}

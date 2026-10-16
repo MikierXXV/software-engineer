@@ -1,0 +1,170 @@
+{
+  "id": "diseno-de-sistemas",
+  "familia_id": "arquitectura",
+  "orden": 1,
+  "simbolo": "Sys",
+  "titulo": "System design: from three tiers to scale",
+  "sinonimos": [
+    "system design",
+    "diseño de sistemas",
+    "three-tier",
+    "tres capas",
+    "client-server",
+    "cliente servidor",
+    "system design interview",
+    "entrevista de diseño de sistemas",
+    "access pattern",
+    "patrón de acceso",
+    "fan-out",
+    "capacity estimation",
+    "estimación de capacidad",
+    "back-of-the-envelope",
+    "frontend backend database",
+    "frontend backend base de datos",
+    "scale",
+    "escala"
+  ],
+  "resumen": "Designing a system means starting from the simple —client, server and database— and reasoning aloud about what happens as it grows: bounding the scope, knowing whether reads or writes dominate, estimating the size of the data and refining at each bottleneck. It is also the format of an interview that evaluates reasoning.",
+  "video": {
+    "id": "2nEiIG-xca4",
+    "titulo": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+    "inicio": "01:33",
+    "segundos": 93,
+    "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=93s",
+    "que_cuenta": "Defines the three tiers with web and desktop examples and mentions the protocols they communicate with."
+  },
+  "tambien_en": [
+    {
+      "id": "QvmjNtrFiuk",
+      "titulo": "Cómo Aprender a Programar Desde Cero | Curso Completo de Introducción a la Programación"
+    },
+    {
+      "id": "Sc-rjCODBDY",
+      "titulo": "Problema REAL de DISEÑO de SISTEMAS (Visto en entrevista para posición de ingeniero de SOFTWARE)"
+    },
+    {
+      "id": "dbLQ_0Ivg4U",
+      "titulo": "El Diseño de Sistemas era Difícil hasta que Aprendí Esto"
+    },
+    {
+      "id": "s0zSaM-oeZM",
+      "titulo": "El SECRETO mejor guardado de UBER"
+    }
+  ],
+  "relacionados": [
+    "escalado-horizontal-y-balanceo",
+    "cache",
+    "cdn",
+    "colas-y-eventos",
+    "replicacion-y-sharding",
+    "indexacion-geoespacial"
+  ],
+  "idea": "Almost every product starts from three layers —client, server and database— and is refined at each bottleneck; first, scope what you design and what grows.",
+  "pasos": [
+    {
+      "titulo": "Three layers",
+      "texto": "Based on where each part runs: the **client** runs on the user's device (browser, mobile app, command line); the **server** receives everyone's requests; behind it, the **database** stores the state."
+    },
+    {
+      "titulo": "What each one does",
+      "texto": "The server handles what is common and reliable: authenticating, applying domain rules and deciding what data to return, so as not to leak what someone shouldn't see. A login illustrates it end to end."
+    },
+    {
+      "titulo": "How they talk",
+      "texto": "No cloud is needed: a desktop app can carry interface, server process and local database on the same machine. What changes is the medium: **HTTP** over the internet, **WebSockets**, **FTP** for files, or system sockets."
+    },
+    {
+      "titulo": "Scope before adding",
+      "texto": "A product like Uber has millions of pieces: you fix what you design —drivers sending their position and finding the nearest free one— and leave the rest out, like payments or ratings."
+    },
+    {
+      "titulo": "Know what grows",
+      "texto": "Asking for a scalable system says almost nothing until you know whether reads or writes grow. That behavior is the **access pattern**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "The three layers, one by one",
+    "intro": "A login goes through all three: the form, the check and the result.",
+    "columnas": [
+      "Client",
+      "Server",
+      "Database"
+    ],
+    "filas": [
+      {
+        "criterio": "Where it runs",
+        "valores": [
+          "On the user's device: browser, mobile app, command line",
+          "Receives everyone's requests",
+          "Behind the server"
+        ]
+      },
+      {
+        "criterio": "What it does",
+        "valores": [
+          "Shows the interface and sends the request",
+          "Authenticates, applies domain rules and decides what data to return",
+          "Stores the state"
+        ]
+      },
+      {
+        "criterio": "In a login",
+        "valores": [
+          "The form is the frontend; it shows the result",
+          "Checks the credentials against what the database stores and decides",
+          "Returns the user, if it exists"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Asking for “scalable” without knowing what grows",
+    "texto": "In tests with few people everything works; under real load **resource and concurrency problems** appear. Without knowing whether reads or writes grow you can't design the answer. Try it in the machine: “Scale” → “Millions”."
+  },
+  "cuando": {
+    "si": [
+      "You start a product: begin **simple** and refine at each bottleneck, with no universal recipe.",
+      "One product mixes access patterns: **analyze each feature separately**.",
+      "You have a design interview: reason with boxes and estimate with orders of magnitude."
+    ],
+    "no": [
+      "In the classic scheme the frontend never talks directly to the database, although Supabase or Firebase blur the line.",
+      "What is evaluated is the justified reasoning, not a single solution.",
+      "Solutions for different access patterns can be opposite."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "The system design interview",
+      "texto": "An open conversation in front of a whiteboard, no code: you draw boxes —API, database, queue— and reason about where it saturates and how to scale. Typical order: clarify requirements, sketch an architecture, spot problems and estimate size. Example: counting how many times flights are searched between each pair of airports, with an API that increments a counter in a key-value store like a hash table."
+    },
+    {
+      "titulo": "Estimating with orders of magnitude",
+      "texto": "About 40,000 airports give 40,000² ≈ 1.6 billion possible pairs. With 4 bytes of value and 6 of key, about 10 bytes per entry, that is about 16 GB of raw data: it fits on a single machine. And the initial design hides a concurrency bug: two simultaneous requests on the same counter can **lose an increment**."
+    },
+    {
+      "titulo": "The access pattern has nuances",
+      "texto": "A user uploading an enormous volume is not the same as millions uploading a little, nor is the same video for everyone the same as a personalized page. One product mixes patterns depending on the feature."
+    }
+  ],
+  "puntos_clave": [
+    "Three tiers: client, server (logic, authentication, filtering) and database; on one machine or spread out",
+    "Start simple and refine at each bottleneck, with no universal recipe",
+    "Bound the scope and anticipate scale: resource and concurrency limits appear",
+    "Access pattern: do reads or writes dominate? Each feature may have a different one",
+    "In the interview you reason with boxes and estimate with orders of magnitude"
+  ],
+  "matices": [
+    "That the three-tier architecture works for almost all situations is the author's practical opinion, not a measured fact.",
+    "The video goes from 16,000 MB to 16 TB; the correct conversion is about 16 GB. It also treats each ordered pair as a distinct entry and ignores index and engine overhead.",
+    "“Fan out” for reads and “fan in” for writes is the video's own usage: in system design, fan-out usually means spreading one write across many recipients, as in a timeline.",
+    "No real traffic figures are given; the Uber case is a conceptual illustration and not its architecture."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Three blocks in a row (client, server, database) with request and response arrows and a switch that places them in the cloud or on a single computer; a whiteboard with draggable boxes (user, API, database) and a visual formula of boxes multiplying —airports², key and value bytes— up to the total.",
+    "interaccion": "The user drags boxes, connects reads and writes, changes the number of airports and the entry size and sees how the estimate changes; raises the load until the system saturates."
+  }
+}

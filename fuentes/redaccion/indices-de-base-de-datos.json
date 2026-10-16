@@ -1,0 +1,139 @@
+{
+  "simbolo": "Idx",
+  "sinonimos": [
+    "índice",
+    "index",
+    "B-tree",
+    "árbol B",
+    "full scan",
+    "recorrido completo",
+    "índice invertido",
+    "Elasticsearch",
+    "Lucene",
+    "búsqueda de texto"
+  ],
+  "resumen": "Un índice es una estructura auxiliar, casi siempre un árbol ordenado, que permite llegar a una fila sin leer toda la tabla. Acelera las lecturas, pero cada escritura debe actualizarlo también, así que se indexa lo que se consulta mucho y no todo por si acaso.",
+  "desarrollo": "Sin ayuda, localizar a un usuario por su identificador obliga a revisar las filas una a una hasta dar con él. Con un millón de registros cada consulta es una lectura completa, y empeora a medida que los datos crecen. Un índice lo resuelve igual que el de un libro: en vez de hojear todas las páginas, consultas el índice y saltas directo a la que te interesa.\n\nPor dentro suele ser un árbol, como el B-tree, que se guarda aparte de la tabla y está ordenado por la columna indexada. La base de datos lo recorre descartando grandes partes en cada paso, igual que en una búsqueda binaria, y llega al dato en pocos accesos aunque la tabla sea enorme.\n\nEse atajo tiene un coste. Cada vez que se inserta o se cambia un dato hay que escribir en la tabla y, además, mantener el árbol al día, de modo que las escrituras se encarecen y el índice ocupa espacio. La regla práctica es indexar las columnas por las que se busca a menudo en tablas donde dominan las lecturas, y ser cauto en las que reciben muchísimas escrituras. Indexar todo por si acaso es un error.\n\nLa misma idea de preparar la búsqueda de antemano aparece en los motores de texto. Lucene, de Apache, procesa los documentos al recibirlos y construye una tabla que asocia cada palabra con los documentos donde aparece, un índice invertido, de forma que localizar una frase es rápido. Elasticsearch es un servicio documental construido sobre él. Leer es barato; lo delicado es ingerir un volumen muy alto de escrituras, otra vez el precio de mantener el índice.",
+  "idea": "Un índice funciona como el de un libro: la base salta directa a la fila que buscas en lugar de revisarlas todas, a cambio de encarecer cada escritura.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "El índice de un libro",
+        "texto": "En vez de hojear todas las páginas, **consultas el índice** y saltas directo a la que te interesa. Con una tabla de un millón de registros, la diferencia es leerlo todo en cada consulta o llegar en pocos pasos.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Sin ayuda, fila por fila",
+      "texto": "Localizar a un usuario por su identificador obliga a revisar las filas una a una. Con un millón de registros cada consulta es una **lectura completa**, y empeora a medida que los datos crecen."
+    },
+    {
+      "titulo": "Un árbol ordenado, aparte",
+      "texto": "Por dentro suele ser un árbol, como el **B-tree**, que se guarda aparte de la tabla y está ordenado por la columna indexada."
+    },
+    {
+      "titulo": "Descartar en cada paso",
+      "texto": "La base lo recorre descartando grandes partes en cada paso, igual que en una búsqueda binaria, y llega al dato en pocos accesos aunque la tabla sea enorme."
+    },
+    {
+      "titulo": "El atajo tiene un coste",
+      "texto": "Cada inserción o cambio escribe en la tabla y además **mantiene el árbol al día**: las escrituras se encarecen y el índice ocupa espacio."
+    },
+    {
+      "titulo": "Dónde conviene",
+      "texto": "En las columnas por las que se busca a menudo, en tablas donde dominan las lecturas. Con muchísimas escrituras, con cautela."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Buscar sin índice y con índice",
+    "columnas": [
+      "Sin índice",
+      "Con índice"
+    ],
+    "filas": [
+      {
+        "criterio": "Cómo busca",
+        "valores": [
+          "Revisa las filas una a una hasta dar con la que busca",
+          "Recorre el árbol y salta directo a la fila"
+        ]
+      },
+      {
+        "criterio": "Con un millón de registros",
+        "valores": [
+          "Cada consulta es una lectura completa",
+          "Pocos accesos, aunque la tabla sea enorme"
+        ]
+      },
+      {
+        "criterio": "Cuando los datos crecen",
+        "valores": [
+          "La búsqueda empeora",
+          "Sigue llegando en pocos accesos"
+        ]
+      },
+      {
+        "criterio": "Al insertar o cambiar un dato",
+        "valores": [
+          "Se escribe solo en la tabla",
+          "Se escribe en la tabla y se mantiene el árbol: más caro"
+        ]
+      },
+      {
+        "criterio": "Espacio",
+        "valores": [
+          "Solo la tabla",
+          "La tabla y el árbol, guardado aparte"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Indexar todo por si acaso",
+    "texto": "Cada índice encarece las escrituras y ocupa espacio. Indexa las columnas por las que **se busca a menudo**, no todas. Pruébalo en la máquina: en «Búsqueda», compara «Sin índice» con «Con índice»."
+  },
+  "cuando": {
+    "si": [
+      "Buscas a menudo por una columna en una tabla de **muchas lecturas**.",
+      "La tabla crece y cada consulta ya implica revisar demasiadas filas."
+    ],
+    "no": [
+      "Tablas que reciben **muchísimas escrituras**: cada una también tiene que actualizar el índice.",
+      "Indexar todo por si acaso es un error."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "El mismo truco en los motores de texto",
+      "texto": "Lucene, de Apache, procesa los documentos al recibirlos y construye una tabla que asocia cada palabra con los documentos donde aparece: un **índice invertido**. Así, encontrar los documentos que contienen unas palabras es rápido. Elasticsearch es un motor de búsqueda distribuido construido sobre él."
+    },
+    {
+      "titulo": "Lo delicado es escribir",
+      "texto": "Leer es barato; lo delicado es ingerir un volumen muy alto de escrituras, otra vez el precio de mantener el índice."
+    }
+  ],
+  "puntos_clave": [
+    "Sin índice, buscar obliga a recorrer toda la tabla y el coste crece con los datos",
+    "Funciona como el índice de un libro: permite saltar directo a la fila",
+    "Suele ser un árbol ordenado, como el B-tree, guardado aparte de la tabla",
+    "Cada inserción o modificación debe actualizar también el índice, y eso encarece las escrituras",
+    "Conviene en tablas de muchas lecturas; no se indexa todo por si acaso",
+    "Los motores de texto usan un índice invertido: de cada palabra a los documentos que la contienen"
+  ],
+  "matices": [
+    "El comportamiento exacto depende del motor y del tipo de índice; la explicación es general.",
+    "Buscar por id sin índice es un caso didáctico: en casi todas las bases relacionales la clave primaria ya lleva índice. Donde de verdad se nota es en otras columnas, como el correo o la fecha.",
+    "Lo dicho sobre Elasticsearch y Twitter procede de un artículo de ingeniería de 2022 citado en un vídeo; la infraestructura actual puede ser distinta."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una tabla larga de filas y, al lado, un árbol de búsqueda que se recorre hasta una fila concreta, con un contador de filas leídas con y sin índice.",
+    "interaccion": "El usuario busca una fila con y sin índice, hace crecer la tabla y comprueba cómo cambian las lecturas; después inserta filas y ve cuántos nodos del árbol hay que actualizar."
+  },
+  "omitido": []
+}

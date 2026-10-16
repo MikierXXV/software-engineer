@@ -1,0 +1,122 @@
+{
+  "video": {
+    "id": "dS8o50otIfo",
+    "titulo": "CONSTRUYE tu PROPIO MICROSERVICIO",
+    "url": "https://www.youtube.com/watch?v=dS8o50otIfo",
+    "canal": "BettaTech"
+  },
+  "familia": "arquitectura",
+  "conceptos": [
+    {
+      "id": "monolito-vs-microservicios",
+      "titulo": "Monolito frente a microservicios",
+      "resumen": "Un monolito es una aplicación que se compila y despliega como una sola pieza; la arquitectura de microservicios la parte en servicios pequeños e independientes que se desarrollan, despliegan y escalan por separado.",
+      "desarrollo": "En un monolito todo el código vive en el mismo proyecto: modelos, notificaciones, login, subida de archivos. Cuando el equipo crece aparecen dos fricciones. Muchas personas tocan el mismo repositorio y se pisan con conflictos, y cualquier cambio, por pequeño que sea, obliga a compilar y desplegar la aplicación entera, lo que vuelve lentos y poco frecuentes los despliegues.\n\nLa arquitectura de microservicios responde troceando esa pieza en módulos desacoplados, con pocas dependencias entre sí. Pensando en una red social, subir fotos y publicar comentarios son capacidades que no tienen por qué compartir código, así que pueden ser dos servicios distintos. Cada uno lo puede mantener un equipo propio, escribirse en el lenguaje que mejor le venga y desplegarse sin afectar al resto.\n\nLa ganancia es autonomía: se puede modificar y publicar el sistema de notificaciones muchas veces al día sin tocar el login. Y se puede escalar solo la parte que recibe más carga. Para que funcione, el reto de diseño es decidir dónde están los límites entre servicios, de modo que cada trozo sea de verdad independiente.",
+      "puntos_clave": [
+        "Un monolito se compila y despliega entero, aunque cambie una pequeña parte",
+        "Muchos equipos sobre un mismo repositorio generan conflictos",
+        "Los microservicios separan módulos con pocas dependencias entre ellos",
+        "Cada servicio puede usar su propio lenguaje, equipo y ritmo de despliegue",
+        "Se escala y se publica solo la parte que lo necesita"
+      ],
+      "cita_video": {
+        "inicio": "02:03",
+        "url": "https://www.youtube.com/watch?v=dS8o50otIfo&t=123s",
+        "que_cuenta": "Define el monolito y presenta los microservicios como forma de partirlo en unidades independientes, con un ejemplo de red social."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un bloque grande dividido en módulos coloreados que se separa en cajas pequeñas independientes, con una línea de tiempo de despliegues debajo de cada versión.",
+        "interaccion": "El usuario marca un módulo como modificado y se resalta qué hay que desplegar: en el monolito se reconstruye todo, en los microservicios solo la caja afectada."
+      },
+      "relacionados": ["costes-de-microservicios", "docker-swarm-cluster"],
+      "avisos_rigor": [
+        "El discurso de que los microservicios son siempre mejor se matiza más abajo; el autor admite que no son una solución universal",
+        "La frase sobre desplegar «cuatro mil veces al día» es un ejemplo exagerado, no una cifra real"
+      ]
+    },
+    {
+      "id": "costes-de-microservicios",
+      "titulo": "El precio de los microservicios: comunicación y orquestación",
+      "resumen": "Dividir en microservicios no elimina la complejidad, la traslada a la arquitectura: hay que comunicar servicios, decidir dónde corren, versionarlos y repartir réplicas, y para eso se usan orquestadores.",
+      "desarrollo": "Cuando todo está en un monolito, mostrar un comentario debajo de una foto es una llamada a función. Con microservicios, esos dos sistemas viven en procesos distintos, quizá en máquinas distintas, y tienen que hablar por red. Las opciones habituales son llamadas HTTP entre servicios o colas de mensajes como RabbitMQ o Kafka, que desacoplan emisor y receptor.\n\nAparecen además tareas nuevas: decidir en qué servidor se coloca cada servicio, cuántas réplicas mantener, cómo actualizar uno sin romper a otro que entendía su formato de mensajes, y cómo controlar las versiones en circulación. Hacerlo a mano no escala.\n\nPara eso existen los orquestadores, como Kubernetes o Docker Swarm. Se les describe el estado deseado de la arquitectura y ellos se encargan de arrancar contenedores, repartirlos entre las máquinas y mantenerlos vivos. Antes de adoptar microservicios conviene preguntarse si la complejidad operativa compensa lo que se gana, porque para equipos pequeños un monolito bien organizado puede ser más razonable.",
+      "puntos_clave": [
+        "La comunicación entre servicios pasa por red: HTTP o colas de mensajes",
+        "Hay que decidir ubicación, número de réplicas y versiones de cada servicio",
+        "Un cambio de formato en un servicio puede romper a otro que lo consume",
+        "Los orquestadores automatizan despliegue, reparto y recuperación",
+        "No son gratis: añaden complejidad operativa"
+      ],
+      "cita_video": {
+        "inicio": "03:37",
+        "url": "https://www.youtube.com/watch?v=dS8o50otIfo&t=217s",
+        "que_cuenta": "Advierte de que los microservicios no lo resuelven todo y presenta la necesidad de comunicación, versiones y orquestadores."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Varios servicios conectados por flechas HTTP y por una cola de mensajes central; un contador muestra cuántas conexiones hay frente a la sola llamada a función de un monolito.",
+        "interaccion": "El usuario añade servicios y observa cómo crece el número de enlaces y de elementos a gestionar; puede alternar entre comunicación directa y cola."
+      },
+      "relacionados": ["monolito-vs-microservicios", "docker-swarm-cluster"],
+      "avisos_rigor": [
+        "El vídeo nombra Kubernetes y Docker Swarm como orquestadores principales; hoy Kubernetes domina con diferencia y Swarm tiene mucha menos adopción"
+      ]
+    },
+    {
+      "id": "docker-swarm-cluster",
+      "titulo": "Docker Swarm: nodos manager y workers",
+      "resumen": "Docker Swarm convierte varias máquinas con Docker en un clúster: uno o más nodos manager lo gobiernan y los nodos worker ejecutan los contenedores. Se une a un clúster con un token.",
+      "desarrollo": "Un enjambre (swarm) es un grupo de servidores que Docker trata como una sola plataforma. Hay dos roles: los nodos manager, desde los que se dan las órdenes y se mantiene el estado del clúster, y los nodos worker, que ejecutan las tareas que se les asignan. Con tres servidores sencillos se puede montar un clúster pequeño.\n\nEl flujo del vídeo es el siguiente: en la máquina que hará de manager se inicializa el enjambre indicando qué dirección IP anuncia a los demás nodos. El propio comando imprime otro comando con un token que sirve para que otras máquinas se unan como workers. Si se pierde, se puede volver a pedir al manager que lo muestre. Después, listar los nodos desde el manager enseña quién forma parte del enjambre y cuál es el líder.\n\nLa barrera de entrada es baja si ya conoces Docker, porque la configuración reutiliza la sintaxis de los ficheros de Compose. Kubernetes ofrece lo mismo con conceptos propios, como Deployments y Services, y una curva de aprendizaje mayor.",
+      "puntos_clave": [
+        "Manager: gobierna el clúster; worker: ejecuta los contenedores",
+        "El enjambre se inicializa indicando la IP que se anuncia a los demás",
+        "Un token de unión permite añadir workers y se puede volver a consultar",
+        "Listar los nodos muestra quién es el líder",
+        "Su sintaxis es muy cercana a la de Docker Compose"
+      ],
+      "cita_video": {
+        "inicio": "08:13",
+        "url": "https://www.youtube.com/watch?v=dS8o50otIfo&t=493s",
+        "que_cuenta": "Monta tres servidores en la nube, inicializa el swarm en el manager y une dos workers con el token."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres servidores dibujados como cajas, uno marcado como manager con corona de líder y dos workers; flechas de unión con un token.",
+        "interaccion": "El usuario pulsa «unir worker» para copiar el token en cada máquina y ve cómo aparece en la lista de nodos; también puede apagar un worker y ver qué ocurre."
+      },
+      "relacionados": ["stack-de-servicios-y-balanceo", "costes-de-microservicios"],
+      "avisos_rigor": [
+        "El ejemplo usa un único manager, que es un punto de fallo; en producción se recomiendan varios",
+        "El proveedor de hosting se menciona por patrocinio y no forma parte del concepto técnico"
+      ]
+    },
+    {
+      "id": "stack-de-servicios-y-balanceo",
+      "titulo": "Desplegar un stack y balancear tráfico en Swarm",
+      "resumen": "Un fichero tipo Compose describe los servicios y sus réplicas; un solo comando los reparte entre los nodos, crea una red privada y la red de entrada (ingress) reparte las peticiones entre las réplicas.",
+      "desarrollo": "Primero se construye la imagen del microservicio (en el ejemplo, un pequeño servidor con Express que responde un saludo) y se sube a un registro como Docker Hub, que funciona como un repositorio de imágenes en lugar de código. Así los nodos pueden descargarla sin reconstruirla.\n\nDespués se escribe un fichero YAML al estilo Compose que define cada servicio: qué imagen usa, qué puerto expone y cuántas réplicas queremos. Un solo comando de despliegue de stack lo lee, crea una red privada por la que los contenedores pueden hablar y asigna las réplicas a los nodos del enjambre. Se puede comprobar con el listado de servicios cómo van arrancando las tres réplicas.\n\nLo más llamativo es el balanceo gratuito. La red de entrada, llamada ingress, acepta una petición en cualquier nodo del enjambre y la envía a una de las réplicas disponibles. Al refrescar la página repetidamente, los logs muestran que responden alternativamente distintos nodos. Eso da escalado horizontal con muy poca configuración, aunque con poco tráfico el reparto puede parecer irregular.",
+      "puntos_clave": [
+        "Las imágenes se publican en un registro para que los nodos las descarguen",
+        "Un fichero YAML define servicios, puertos y número de réplicas",
+        "Un único comando despliega el stack sobre todo el clúster",
+        "Docker crea una red privada para la comunicación entre contenedores",
+        "La red ingress balancea las peticiones entre réplicas sin configurar nada más"
+      ],
+      "cita_video": {
+        "inicio": "11:22",
+        "url": "https://www.youtube.com/watch?v=dS8o50otIfo&t=682s",
+        "que_cuenta": "Despliega el stack con tres réplicas y demuestra cómo el tráfico se reparte entre los nodos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un cliente que envía peticiones al clúster y tres réplicas en distintos nodos; cada petición se ilumina hacia la réplica que la atiende.",
+        "interaccion": "El usuario cambia el número de réplicas y la cadencia de peticiones; observa cómo se reparte la carga y qué pasa si elimina una réplica."
+      },
+      "relacionados": ["docker-swarm-cluster", "monolito-vs-microservicios"],
+      "avisos_rigor": [
+        "Se dice que el balanceo es «gratis», pero es un reparto simple entre réplicas: no sustituye a un balanceador con comprobaciones de salud avanzadas",
+        "Con poco tráfico el reparto observado puede no ser uniforme"
+      ]
+    }
+  ]
+}

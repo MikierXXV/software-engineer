@@ -1,0 +1,207 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Dos nodos con una copia del mismo dato, unidos por un enlace que se corta. Se escribe en un nodo y se lee en el otro. Si se prioriza la disponibilidad, el segundo nodo responde con el dato viejo; si se prioriza la consistencia, rechaza la lectura. No se pueden las dos cosas durante la partición.",
+    "resolucion": "Cuando la red se parte, hay que elegir: responder con un dato posiblemente viejo (disponibilidad) o negarse a responder (consistencia). La partición no se puede descartar.",
+    "controles": [
+      {
+        "id": "prioridad",
+        "etiqueta": "Durante la partición, el sistema elige",
+        "opciones": [
+          {
+            "id": "a",
+            "etiqueta": "Disponibilidad (AP)"
+          },
+          {
+            "id": "c",
+            "etiqueta": "Consistencia (CP)",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Dos nodos guardan una copia de x = 1 y se mantienen sincronizados por el enlace.",
+                  "activos": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "texto": "El enlace se corta: hay partición. Los nodos no pueden hablarse.",
+                  "oculta": [
+                    "a>b"
+                  ],
+                  "estados": {
+                    "a": "error",
+                    "b": "error"
+                  }
+                },
+                {
+                  "texto": "Alguien escribe x = 2 en el nodo A. B no se entera.",
+                  "mensajes": [
+                    {
+                      "de": "escritor",
+                      "a": "a",
+                      "etiqueta": "x = 2"
+                    }
+                  ],
+                  "sub": {
+                    "a": "x = 2"
+                  },
+                  "oculta": [
+                    "a>b"
+                  ]
+                },
+                {
+                  "texto": "Otra persona lee x en B. B sabe que podría estar desactualizado y rechaza la lectura.",
+                  "mensajes": [
+                    {
+                      "de": "lector",
+                      "a": "b",
+                      "etiqueta": "leer x"
+                    }
+                  ],
+                  "sub": {
+                    "b": "rechaza: no sé"
+                  },
+                  "estados": {
+                    "b": "error"
+                  },
+                  "oculta": [
+                    "a>b"
+                  ]
+                },
+                {
+                  "texto": "Consistente pero no disponible: nadie recibe un dato falso, pero B no responde hasta que vuelva el enlace.",
+                  "activos": [
+                    "b"
+                  ],
+                  "estados": {
+                    "b": "error"
+                  },
+                  "oculta": [
+                    "a>b"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "escritor",
+        "tipo": "ficha",
+        "x": 8,
+        "y": 16,
+        "etiqueta": "Escribe"
+      },
+      {
+        "id": "a",
+        "x": 30,
+        "y": 50,
+        "etiqueta": "Nodo A",
+        "sub": "x = 1",
+        "rol": "acento"
+      },
+      {
+        "id": "b",
+        "x": 74,
+        "y": 50,
+        "etiqueta": "Nodo B",
+        "sub": "x = 1"
+      },
+      {
+        "id": "lector",
+        "tipo": "ficha",
+        "x": 92,
+        "y": 86,
+        "etiqueta": "Lee"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "escritor",
+        "a": "a",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "a",
+        "a": "b",
+        "tipo": "doble"
+      },
+      {
+        "de": "lector",
+        "a": "b",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Dos nodos guardan una copia de x = 1 y se mantienen sincronizados por el enlace.",
+        "activos": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "texto": "El enlace se corta: hay partición. Los nodos no pueden hablarse.",
+        "oculta": [
+          "a>b"
+        ],
+        "estados": {
+          "a": "error",
+          "b": "error"
+        }
+      },
+      {
+        "texto": "Alguien escribe x = 2 en el nodo A. B no se entera.",
+        "mensajes": [
+          {
+            "de": "escritor",
+            "a": "a",
+            "etiqueta": "x = 2"
+          }
+        ],
+        "sub": {
+          "a": "x = 2"
+        },
+        "oculta": [
+          "a>b"
+        ]
+      },
+      {
+        "texto": "Otra persona lee x en B. B responde con lo que tiene: el dato viejo.",
+        "mensajes": [
+          {
+            "de": "lector",
+            "a": "b",
+            "etiqueta": "leer x"
+          },
+          {
+            "de": "b",
+            "a": "lector",
+            "etiqueta": "x = 1"
+          }
+        ],
+        "oculta": [
+          "a>b"
+        ]
+      },
+      {
+        "texto": "Disponible pero no consistente: B responde siempre, aunque a veces con un dato desactualizado.",
+        "activos": [
+          "b"
+        ],
+        "estados": {
+          "b": "error"
+        },
+        "oculta": [
+          "a>b"
+        ]
+      }
+    ]
+  }
+}

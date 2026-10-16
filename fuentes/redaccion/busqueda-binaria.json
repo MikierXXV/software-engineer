@@ -1,0 +1,95 @@
+{
+  "simbolo": "BS",
+  "sinonimos": [
+    "binary search",
+    "búsqueda lineal",
+    "linear search",
+    "búsqueda dicotómica",
+    "divide y vencerás",
+    "log n"
+  ],
+  "resumen": "La búsqueda binaria localiza un valor en una colección ordenada y accesible por índice descartando la mitad de los candidatos en cada paso, con coste logarítmico: un millón de elementos en unos veinte pasos. Se escribe con recursión o con un bucle, y exige conservar el orden.",
+  "desarrollo": "El punto de partida es la búsqueda lineal: comparar el objetivo con cada elemento, por orden, hasta dar con él. Si el vector es [4, 1, 3, 5, 2, 6] y buscamos el 6, hay que mirar las seis posiciones. Como no hay garantía sobre dónde está el dato, en el peor caso está al final o no existe, y se revisa todo: coste lineal, O(n). En un conjunto desordenado no se puede mejorar, porque cualquier posición puede esconderlo. Pero si se sabe algo más, el panorama cambia.\n\nLa búsqueda binaria necesita dos condiciones: poder saltar a cualquier posición por su índice, algo que ofrece un array y no una lista enlazada, y que los datos estén ordenados, lo que parece un detalle y lo cambia todo. La intuición es buscar la página 859 en un libro de 2000: se abre por la mitad, se ve que se ha llegado a la 1020 y se sabe que toda la segunda mitad sobra. Se repite con la mitad restante. El algoritmo mira el elemento central; si es el buscado, termina; si el objetivo es menor sigue por la izquierda y si es mayor por la derecha (hay que saber si el orden es creciente o decreciente). Al partir el problema por la mitad en cada paso, el número de pasos crece con el logaritmo del tamaño. Por eso compensa ordenar una vez y buscar muchas, o usar la función que ya trae la biblioteca.\n\nLa versión recursiva recibe el array, los límites izquierdo y derecho y el objetivo. Si los límites se cruzan no está y devuelve un valor centinela como −1: primer caso base. Si no, calcula el punto medio como izquierda + (derecha − izquierda) / 2, que evita desbordamientos con índices grandes, y si ahí está el objetivo devuelve el índice: segundo caso base. Si el central es mayor se llama de nuevo con derecha = medio − 1, y si es menor con izquierda = medio + 1; el ±1 se debe a que el medio ya se comprobó. La iterativa guarda los mismos límites en variables dentro de un bucle while que continúa mientras izquierda no supere a derecha; da el mismo resultado sin gastar pila de llamadas, y por eso es habitual en producción.",
+  "idea": "La búsqueda binaria mira el elemento central de una colección ordenada y descarta la mitad en cada paso: un millón de elementos se resuelven en unos veinte pasos.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Buscar la página 859 en un libro de 2000",
+        "texto": "Abres por la mitad y ves que has llegado a la 1020: toda la segunda mitad **sobra**. Repites con la mitad que queda.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "El punto de partida: la lineal",
+      "texto": "Comparar con cada elemento, por orden. En [4, 1, 3, 5, 2, 6], buscar el 6 obliga a mirar las seis posiciones: coste lineal, **O(n)**."
+    },
+    {
+      "titulo": "Dos condiciones",
+      "texto": "Poder saltar a cualquier posición por su índice (un array sí, una lista enlazada no) y que los datos estén **ordenados**."
+    },
+    {
+      "titulo": "Mirar el elemento central",
+      "texto": "Si es el buscado, termina; si el objetivo es menor sigue por la izquierda y si es mayor por la derecha. Hay que saber si el orden es creciente o decreciente."
+    },
+    {
+      "titulo": "Repetir con la mitad que queda",
+      "texto": "Al partir el problema por la mitad en cada paso, el número de pasos crece con el **logaritmo** del tamaño."
+    },
+    {
+      "titulo": "Ordenar una vez, buscar muchas",
+      "texto": "Suele compensar ordenar una vez y buscar muchas, o usar la función que ya trae la biblioteca."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Recursiva o con un bucle",
+    "lenguaje": "ts",
+    "intro": "La versión recursiva recibe el array, los límites izquierdo y derecho y el objetivo. La iterativa guarda los mismos límites en variables dentro de un bucle `while`. Las dos suponen una fila ordenada de forma creciente.",
+    "variantes": [
+      {
+        "etiqueta": "Recursiva",
+        "codigo": "function buscar(v: number[], izq: number, der: number, objetivo: number): number {\n  if (izq > der) return -1                          // límites cruzados: no está (caso base)\n  const medio = izq + Math.floor((der - izq) / 2)  // evita desbordar con índices grandes\n  if (v[medio] === objetivo) return medio           // encontrado (caso base)\n  if (v[medio] > objetivo) return buscar(v, izq, medio - 1, objetivo)\n  return buscar(v, medio + 1, der, objetivo)        // el ±1: el medio ya se comprobó\n}\n\nconst fila = [3, 8, 12, 17, 21, 26, 30]\nbuscar(fila, 0, fila.length - 1, 26)               // 5",
+        "nota": "Dos casos base: los límites se cruzan (se devuelve −1, un valor **centinela**) o el medio es el objetivo."
+      },
+      {
+        "etiqueta": "Iterativa",
+        "codigo": "function buscarIterativa(v: number[], objetivo: number): number {\n  let izq = 0\n  let der = v.length - 1\n  while (izq <= der) {                              // sigue mientras no se crucen\n    const medio = izq + Math.floor((der - izq) / 2)\n    if (v[medio] === objetivo) return medio\n    if (v[medio] > objetivo) der = medio - 1\n    else izq = medio + 1\n  }\n  return -1\n}\n\nbuscarIterativa([3, 8, 12, 17, 21, 26, 30], 26)    // 5",
+        "nota": "Mismo resultado **sin gastar pila de llamadas**; por eso es la habitual en producción."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue la descripción de la fuente (límites, punto medio, dos casos base), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Buscar en una fila desordenada",
+    "texto": "Si los datos no están ordenados, descartar una mitad puede dejar fuera el dato justo. Pruébalo en la máquina: en «Fila» elige «Desordenada» y mira cómo la búsqueda binaria no encuentra un valor que sí está."
+  },
+  "cuando": {
+    "si": [
+      "La colección está **ordenada** y se accede por **índice**, como en un array.",
+      "Vas a **buscar muchas veces** sobre los mismos datos: ordenar una vez compensa.",
+      "La colección es grande: un millón de elementos, **unos veinte pasos**."
+    ],
+    "no": [
+      "Los datos están **desordenados**: cualquier posición puede esconder el dato y no queda más que la lineal.",
+      "No puedes saltar por índice, como en una **lista enlazada**."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "puntos_clave": [
+    "Exige datos ordenados y acceso directo por índice",
+    "Compara con el elemento central y descarta la mitad que no puede contener el objetivo",
+    "Coste logarítmico frente al lineal: un millón de elementos, unos veinte pasos",
+    "Recursiva o con un bucle while; los límites se cruzan cuando el valor no existe",
+    "Ordenar una vez y buscar muchas suele compensar"
+  ],
+  "matices": [],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una fila ordenada de números donde un rango se estrecha paso a paso, tachando la mitad descartada y resaltando el punto medio; al lado, la misma fila recorrida por un cursor lineal con un contador de comparaciones, y una pila de llamadas o una tabla de izquierda, derecha y medio según la versión.",
+    "interaccion": "El usuario elige el objetivo y el tamaño, avanza paso a paso y compara el número de comparaciones lineal y binaria; alterna entre versión recursiva e iterativa y desordena la fila para ver que el algoritmo falla."
+  },
+  "omitido": []
+}

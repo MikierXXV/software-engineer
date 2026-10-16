@@ -1,0 +1,122 @@
+{
+  "simbolo": "Ctx",
+  "sinonimos": [
+    "context window",
+    "contexto",
+    "compactación",
+    "compaction",
+    "memoria del agente",
+    "memoria externa",
+    "context rot",
+    "resumen de contexto"
+  ],
+  "resumen": "El modelo solo atiende a una cantidad limitada de tokens a la vez y la calidad cae antes de llenarla. Se gestiona recortando, resumiendo o sacando información a ficheros o almacenes externos que el agente consulta con herramientas; todo lo que lee ocupa espacio.",
+  "desarrollo": "En cada llamada se reenvía todo: instrucciones, historial y respuestas previas. Esa suma ocupa la ventana de contexto, que tiene un tamaño máximo, y cada token enviado cuesta cálculo y dinero. Quien trabaja horas con un asistente de código nota que se vuelve torpe y parece olvidar lo dicho al principio. Es literal en parte: lo antiguo se ha recortado, resumido o simplemente pesa poco, y se suma que la calidad empieza a bajar antes de llegar al límite.\n\nPara controlar el tamaño hay tres estrategias básicas. No hacer nada, que es lo más simple y lo que acaba desbordando. Quedarse solo con los mensajes recientes, barato pero con pérdida. O pedir al propio modelo un resumen que sustituya al historial, que conserva el sentido pero es una llamada más y puede borrar justo el matiz decisivo, como una regla que solo valía para cierto tipo de usuario. Además, lo que el agente abre o ejecuta, cada fichero y cada salida, entra en la ventana, así que conviene darle lo imprescindible y dividir el trabajo en tareas acotadas.\n\nLa respuesta de fondo es sacar lo importante del contexto. El estado vive fuera, en ficheros del repositorio, como una lista de tareas con su estado y una carpeta por tarea con sus documentos, y el agente toma solo lo que necesita. Así se puede cortar una sesión y retomarla sin empezar de cero, y pasar a otro agente material ya depurado y no el rastro de dudas. La memoria entre sesiones se ofrece como dos herramientas, guardar y buscar, y el modelo decide cuándo usarlas; detrás puede haber ficheros, una base local o un servicio, tras una interfaz común que permite cambiar el almacén sin tocar el resto.",
+  "idea": "El modelo solo atiende a una cantidad limitada de tokens a la vez, y la calidad cae antes de llenarla. Se gestiona recortando, resumiendo o sacando información a ficheros.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un escritorio de oficina",
+        "texto": "Al empezar el día solo hay una tarea y todo está claro; van llegando informes, correos y papeles ajenos, hasta que **no cabe nada más**. La ventana es ese escritorio y cada documento, un conjunto de tokens.",
+        "icono": "caja"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Cada llamada reenvía todo",
+      "texto": "Instrucciones, historial y respuestas previas. Esa suma ocupa la ventana de contexto, que tiene un tamaño máximo; cada token cuesta cálculo y dinero."
+    },
+    {
+      "titulo": "El asistente parece olvidar",
+      "texto": "Lo antiguo se ha recortado, resumido o pesa poco, y la calidad empieza a bajar antes de llegar al límite."
+    },
+    {
+      "titulo": "Todo lo que lee ocupa sitio",
+      "texto": "Cada fichero abierto y cada salida entran en la ventana: dale lo imprescindible y divide el trabajo en tareas acotadas."
+    },
+    {
+      "titulo": "El estado se saca a ficheros",
+      "texto": "Una lista de tareas con su estado y una carpeta por tarea con sus documentos; el agente toma solo lo que necesita."
+    },
+    {
+      "titulo": "La memoria, como herramientas",
+      "texto": "Dos: guardar y buscar. El modelo decide cuándo usarlas; detrás puede haber ficheros, una base local o un servicio."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Tres formas de controlar el tamaño",
+    "columnas": [
+      "No hacer nada",
+      "Lo reciente",
+      "Resumir"
+    ],
+    "filas": [
+      {
+        "criterio": "En qué consiste",
+        "valores": [
+          "No tocar el historial",
+          "Quedarse solo con los mensajes recientes",
+          "Pedir al propio modelo un resumen que sustituya al historial"
+        ]
+      },
+      {
+        "criterio": "Lo que da",
+        "valores": [
+          "Es lo más simple",
+          "Es barato",
+          "Conserva el sentido"
+        ]
+      },
+      {
+        "criterio": "Lo que cuesta",
+        "valores": [
+          "Acaba desbordando la ventana",
+          "Pierde lo antiguo",
+          "Es una llamada más y puede borrar el matiz decisivo, como una regla que solo valía para cierto tipo de usuario"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Esperar a que se llene",
+    "texto": "La calidad cae **antes** de llenar la ventana: quien trabaja horas con un asistente de código nota que se vuelve torpe. No hacer nada es lo más simple, y lo que acaba desbordando."
+  },
+  "cuando": {
+    "si": [
+      "Trabajas **horas** con un asistente y notas que se vuelve torpe.",
+      "Quieres **cortar una sesión y retomarla** sin empezar de cero.",
+      "Quieres pasar a otro agente material ya depurado, no el rastro de dudas."
+    ],
+    "no": [
+      "Los umbrales concretos de degradación dependen del modelo y de la tarea.",
+      "Cada herramienta compacta con su propia estrategia."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Una interfaz común para la memoria",
+      "texto": "Detrás de las dos herramientas, guardar y buscar, puede haber ficheros, una base local o un servicio. Con una interfaz común se cambia el almacén sin tocar el resto."
+    }
+  ],
+  "puntos_clave": [
+    "El contexto es un recurso finito que se mide en tokens y hay que gestionarlo",
+    "La calidad se degrada antes de llenarlo; los umbrales concretos dependen del modelo y la tarea",
+    "Estrategias: no tocar, quedarse con lo reciente o resumir (con riesgo de perder matices)",
+    "Sacar el estado a ficheros o almacenes externos permite retomar y repartir trabajo",
+    "La memoria persistente se expone como herramientas de guardar y recordar"
+  ],
+  "matices": [
+    "Los porcentajes del 20 % y el 40 % de degradación salen de observaciones de usuarios en una incidencia pública, no de un estudio controlado: son una pista, no una norma.",
+    "La analogía del escritorio simplifica lo que ocurre dentro de cada herramienta."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una barra de capacidad que se llena con fichas (mensajes, ficheros, salidas) y tres botones de estrategia —cortar, resumir, atenuar— que transforman la pila. Al lado, un archivo externo donde se desvía el estado y un cajón de memoria con etiquetas.",
+    "interaccion": "El usuario añade mensajes, elige una estrategia de compactación y ve cuántos tokens se ahorran y qué etiqueta clave desaparece al resumir; guarda y recupera fichas del cajón."
+  },
+  "omitido": []
+}

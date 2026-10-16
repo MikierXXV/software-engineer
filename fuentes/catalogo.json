@@ -1,0 +1,3644 @@
+{
+  "generado": "2026-10-06",
+  "criterio": "fichas_origen: el mismo concepto en una o varias fichas (fusión); absorbe: conceptos menores que pasan a ser parte de este; descartados: sin página propia, con motivo.",
+  "resumen": {
+    "conceptos": 86,
+    "conceptos_fuente": 400,
+    "en_fichas_origen": 185,
+    "fusionados_con_otro": 99,
+    "absorbidos": 191,
+    "descartados": 24
+  },
+  "conceptos": [
+    {
+      "id": "llm-y-tokens",
+      "titulo": "LLM y tokens",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "MgtM_Ktuc5A",
+          "concepto_id": "llm-y-tokens"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "MgtM_Ktuc5A",
+          "concepto_id": "entrenamiento-de-modelos"
+        }
+      ],
+      "cita_principal": {
+        "video": "MgtM_Ktuc5A",
+        "concepto_id": "llm-y-tokens",
+        "titulo_video": "Todo lo que necesitas saber sobre el desarrollo con IA",
+        "minuto": "01:03",
+        "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=63s",
+        "que_cuenta": "Explica con la capital de Francia cómo un LLM reparte probabilidades y define el token con una herramienta de tokenización."
+      },
+      "relacionados": [
+        "atencion-y-transformers",
+        "ventana-de-contexto",
+        "embeddings",
+        "agentes-y-herramientas"
+      ]
+    },
+    {
+      "id": "atencion-y-transformers",
+      "titulo": "Atención y transformers",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "MgtM_Ktuc5A",
+          "concepto_id": "transformers-y-atencion"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "MgtM_Ktuc5A",
+        "concepto_id": "transformers-y-atencion",
+        "titulo_video": "Todo lo que necesitas saber sobre el desarrollo con IA",
+        "minuto": "05:45",
+        "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=345s",
+        "que_cuenta": "Muestra el problema de las frases largas con el ejemplo del gato cansado y presenta el transformer con pesos entre palabras."
+      },
+      "relacionados": [
+        "llm-y-tokens",
+        "embeddings",
+        "ventana-de-contexto"
+      ]
+    },
+    {
+      "id": "ventana-de-contexto",
+      "titulo": "Ventana de contexto, compactación y memoria externa",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "MgtM_Ktuc5A",
+          "concepto_id": "ventana-de-contexto"
+        },
+        {
+          "video": "XSFxZ5cf5xo",
+          "concepto_id": "ventana-de-contexto"
+        },
+        {
+          "video": "q9Vaoz0hd0U",
+          "concepto_id": "ventana-de-contexto-y-memoria"
+        },
+        {
+          "video": "2B9QTg_-nyc",
+          "concepto_id": "compactacion-de-contexto"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "2B9QTg_-nyc",
+          "concepto_id": "memoria-del-agente"
+        },
+        {
+          "video": "ElGlTv2A_bM",
+          "concepto_id": "memoria-externa-de-agentes"
+        }
+      ],
+      "cita_principal": {
+        "video": "MgtM_Ktuc5A",
+        "concepto_id": "ventana-de-contexto",
+        "titulo_video": "Todo lo que necesitas saber sobre el desarrollo con IA",
+        "minuto": "10:25",
+        "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=625s",
+        "que_cuenta": "Relaciona el consumo de tokens con la ventana de contexto y enumera las técnicas para manejar su límite."
+      },
+      "relacionados": [
+        "llm-y-tokens",
+        "agentes-y-herramientas",
+        "harness-engineering",
+        "patrones-agenticos",
+        "rag"
+      ]
+    },
+    {
+      "id": "embeddings",
+      "titulo": "Embeddings y búsqueda vectorial",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "lBimeKh88OU",
+          "concepto_id": "embeddings-vectoriales"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "lBimeKh88OU",
+          "concepto_id": "metricas-de-distancia"
+        },
+        {
+          "video": "lBimeKh88OU",
+          "concepto_id": "busqueda-vectorial-pgvector"
+        }
+      ],
+      "cita_principal": {
+        "video": "lBimeKh88OU",
+        "concepto_id": "embeddings-vectoriales",
+        "titulo_video": "Dame 30 Minutos y te enseño a implementar un RAG con Embeddings",
+        "minuto": "03:35",
+        "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=215s",
+        "que_cuenta": "Presenta la idea de colocar documentos en un espacio de varias dimensiones y qué piezas hacen falta para montarlo."
+      },
+      "relacionados": [
+        "rag",
+        "llm-y-tokens",
+        "atencion-y-transformers",
+        "indices-de-base-de-datos"
+      ]
+    },
+    {
+      "id": "rag",
+      "titulo": "RAG: generación aumentada por recuperación",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "lBimeKh88OU",
+          "concepto_id": "rag-generacion-aumentada"
+        },
+        {
+          "video": "kIbr5lN-2F8",
+          "concepto_id": "rag-embeddings"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "lBimeKh88OU",
+          "concepto_id": "chunking-de-documentos"
+        },
+        {
+          "video": "lBimeKh88OU",
+          "concepto_id": "evaluacion-de-recuperacion"
+        }
+      ],
+      "cita_principal": {
+        "video": "lBimeKh88OU",
+        "concepto_id": "rag-generacion-aumentada",
+        "titulo_video": "Dame 30 Minutos y te enseño a implementar un RAG con Embeddings",
+        "minuto": "00:31",
+        "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=31s",
+        "que_cuenta": "Define RAG y explica la limitación del chat de una academia que solo conocía la lección actual."
+      },
+      "relacionados": [
+        "embeddings",
+        "ventana-de-contexto",
+        "agentes-y-herramientas",
+        "ai-gateway",
+        "llm-y-tokens"
+      ]
+    },
+    {
+      "id": "agentes-y-herramientas",
+      "titulo": "Agentes: el bucle de modelo y herramientas (y MCP)",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "MgtM_Ktuc5A",
+          "concepto_id": "agentes-de-ia"
+        },
+        {
+          "video": "2B9QTg_-nyc",
+          "concepto_id": "bucle-del-agente"
+        },
+        {
+          "video": "2B9QTg_-nyc",
+          "concepto_id": "herramientas-del-agente"
+        },
+        {
+          "video": "kIbr5lN-2F8",
+          "concepto_id": "herramientas-tool-calling"
+        },
+        {
+          "video": "XSFxZ5cf5xo",
+          "concepto_id": "agentes-de-programacion"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "MgtM_Ktuc5A",
+          "concepto_id": "skills-y-mcp"
+        },
+        {
+          "video": "XSFxZ5cf5xo",
+          "concepto_id": "conexion-agente-editor-mcp"
+        }
+      ],
+      "cita_principal": {
+        "video": "2B9QTg_-nyc",
+        "concepto_id": "bucle-del-agente",
+        "titulo_video": "Construyo mi propio arnés de IA… y te enseño como hacer el tuyo",
+        "minuto": "02:35",
+        "url": "https://www.youtube.com/watch?v=2B9QTg_-nyc&t=155s",
+        "que_cuenta": "Compara el bucle de un videojuego con el REPL y explica los dos niveles de bucle de un agente."
+      },
+      "relacionados": [
+        "llm-y-tokens",
+        "ventana-de-contexto",
+        "harness-engineering",
+        "patrones-agenticos",
+        "prompt-injection",
+        "humano-en-el-bucle"
+      ]
+    },
+    {
+      "id": "harness-engineering",
+      "titulo": "Harness engineering: el arnés del agente",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "q9Vaoz0hd0U",
+          "concepto_id": "harness-engineering"
+        },
+        {
+          "video": "ElGlTv2A_bM",
+          "concepto_id": "harness-engineering"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "q9Vaoz0hd0U",
+          "concepto_id": "herramientas-simples-mejor"
+        },
+        {
+          "video": "q9Vaoz0hd0U",
+          "concepto_id": "verificacion-del-trabajo-de-la-ia"
+        },
+        {
+          "video": "kIbr5lN-2F8",
+          "concepto_id": "validacion-de-salidas-ia"
+        },
+        {
+          "video": "pBANOHIhmFI",
+          "concepto_id": "validaciones-deterministas-vs-prompts"
+        }
+      ],
+      "cita_principal": {
+        "video": "q9Vaoz0hd0U",
+        "concepto_id": "harness-engineering",
+        "titulo_video": "¿Qué es esto del Harness Engineering?",
+        "minuto": "01:01",
+        "url": "https://www.youtube.com/watch?v=q9Vaoz0hd0U&t=61s",
+        "que_cuenta": "Define el arnés con la metáfora del caballo y enumera sus piezas y su ventaja de poder sustituir el modelo."
+      },
+      "relacionados": [
+        "agentes-y-herramientas",
+        "ventana-de-contexto",
+        "spec-driven-development",
+        "patrones-agenticos",
+        "ai-gateway",
+        "calidad-automatica-del-codigo"
+      ]
+    },
+    {
+      "id": "spec-driven-development",
+      "titulo": "Spec-driven development (SDD)",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "ElGlTv2A_bM",
+          "concepto_id": "spec-driven-development"
+        },
+        {
+          "video": "XSFxZ5cf5xo",
+          "concepto_id": "spec-driven-development"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "ElGlTv2A_bM",
+          "concepto_id": "notacion-ears"
+        },
+        {
+          "video": "PoXC6XcVa1M",
+          "concepto_id": "especificaciones-en-gherkin"
+        }
+      ],
+      "cita_principal": {
+        "video": "ElGlTv2A_bM",
+        "concepto_id": "spec-driven-development",
+        "titulo_video": "Esto es lo que Aprendí Adaptando Claude Code para SDD",
+        "minuto": "02:03",
+        "url": "https://www.youtube.com/watch?v=ElGlTv2A_bM&t=123s",
+        "que_cuenta": "Define SDD como un flujo concreto y explica la idea de usar la especificación como origen del código."
+      },
+      "relacionados": [
+        "harness-engineering",
+        "humano-en-el-bucle",
+        "tdd",
+        "patrones-agenticos",
+        "cascada-y-agil"
+      ]
+    },
+    {
+      "id": "patrones-agenticos",
+      "titulo": "Patrones agénticos: pipeline, router, orquestador, evaluador (y loop/graph engineering)",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "RBzGXBYa0Lg",
+          "concepto_id": "patron-pipeline-encadenado-de-prompts"
+        },
+        {
+          "video": "RBzGXBYa0Lg",
+          "concepto_id": "patron-router-de-agentes"
+        },
+        {
+          "video": "RBzGXBYa0Lg",
+          "concepto_id": "patron-planificador-y-ejecutores"
+        },
+        {
+          "video": "RBzGXBYa0Lg",
+          "concepto_id": "patron-evaluador-y-optimizador"
+        },
+        {
+          "video": "q9Vaoz0hd0U",
+          "concepto_id": "orquestacion-multiagente"
+        },
+        {
+          "video": "18FeGXyB-sI",
+          "concepto_id": "loop-engineering"
+        },
+        {
+          "video": "2myd3cgqe2k",
+          "concepto_id": "orquestacion-de-agentes-en-grafo"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "18FeGXyB-sI",
+          "concepto_id": "bucle-cerrado-de-correccion-de-errores"
+        },
+        {
+          "video": "18FeGXyB-sI",
+          "concepto_id": "harness-vs-loop-engineering"
+        },
+        {
+          "video": "18FeGXyB-sI",
+          "concepto_id": "coste-de-los-bucles-de-agentes"
+        },
+        {
+          "video": "2myd3cgqe2k",
+          "concepto_id": "bucle-de-agente-hacia-objetivo"
+        },
+        {
+          "video": "2B9QTg_-nyc",
+          "concepto_id": "subagentes-como-herramienta"
+        },
+        {
+          "video": "q9Vaoz0hd0U",
+          "concepto_id": "subagentes-contexto-limpio"
+        },
+        {
+          "video": "ElGlTv2A_bM",
+          "concepto_id": "arnes-multiagente-sdd"
+        },
+        {
+          "video": "PoXC6XcVa1M",
+          "concepto_id": "traspaso-entre-agentes"
+        },
+        {
+          "video": "pBANOHIhmFI",
+          "concepto_id": "flujo-multiagente-con-handoffs"
+        }
+      ],
+      "cita_principal": {
+        "video": "RBzGXBYa0Lg",
+        "concepto_id": "patron-pipeline-encadenado-de-prompts",
+        "titulo_video": "4 Patrones Agénticos que deberías conocer",
+        "minuto": "01:02",
+        "url": "https://www.youtube.com/watch?v=RBzGXBYa0Lg&t=62s",
+        "que_cuenta": "Presenta el patrón con el desarrollo guiado por especificaciones y con el ejemplo de escribir un post en tres pasos, con un script que lo ejecuta."
+      },
+      "relacionados": [
+        "agentes-y-herramientas",
+        "harness-engineering",
+        "humano-en-el-bucle",
+        "maquinas-de-estado",
+        "ventana-de-contexto",
+        "spec-driven-development"
+      ]
+    },
+    {
+      "id": "humano-en-el-bucle",
+      "titulo": "Humano en el bucle (y sobre el bucle)",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "18FeGXyB-sI",
+          "concepto_id": "human-in-the-loop-vs-on-the-loop"
+        },
+        {
+          "video": "ElGlTv2A_bM",
+          "concepto_id": "human-in-the-loop"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "PoXC6XcVa1M",
+          "concepto_id": "especificacion-con-humano-en-el-bucle"
+        }
+      ],
+      "cita_principal": {
+        "video": "18FeGXyB-sI",
+        "concepto_id": "human-in-the-loop-vs-on-the-loop",
+        "titulo_video": "¿Qué es esto del Loop Engineering?",
+        "minuto": "07:45",
+        "url": "https://www.youtube.com/watch?v=18FeGXyB-sI&t=465s",
+        "que_cuenta": "Explica los términos in the loop y on the loop como nuevas etiquetas de ideas ya conocidas."
+      },
+      "relacionados": [
+        "patrones-agenticos",
+        "spec-driven-development",
+        "prompt-injection",
+        "agentes-y-herramientas"
+      ]
+    },
+    {
+      "id": "prompt-injection",
+      "titulo": "Prompt injection y mínimo privilegio para agentes",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "kIbr5lN-2F8",
+          "concepto_id": "prompt-injection"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "PYHSDl3Ru54",
+          "concepto_id": "api-intermedia-para-agentes"
+        },
+        {
+          "video": "PYHSDl3Ru54",
+          "concepto_id": "autenticacion-por-token-de-solo-lectura"
+        }
+      ],
+      "cita_principal": {
+        "video": "kIbr5lN-2F8",
+        "concepto_id": "prompt-injection",
+        "titulo_video": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos",
+        "minuto": "21:44",
+        "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8&t=1304s",
+        "que_cuenta": "Describe el riesgo de dar herramientas a la IA, un ejemplo de ataque que pasa por un registro, y la validación humana con la guía OWASP."
+      },
+      "relacionados": [
+        "agentes-y-herramientas",
+        "humano-en-el-bucle",
+        "iam-y-minimo-privilegio",
+        "autenticacion-y-autorizacion"
+      ]
+    },
+    {
+      "id": "ai-gateway",
+      "titulo": "AI gateway: enrutar modelos, costes y respaldo",
+      "familia": "ia-agentes",
+      "fichas_origen": [
+        {
+          "video": "kIbr5lN-2F8",
+          "concepto_id": "ai-gateway"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "2B9QTg_-nyc",
+          "concepto_id": "abstraccion-de-proveedores"
+        },
+        {
+          "video": "PYHSDl3Ru54",
+          "concepto_id": "modelo-de-respaldo"
+        }
+      ],
+      "cita_principal": {
+        "video": "kIbr5lN-2F8",
+        "concepto_id": "ai-gateway",
+        "titulo_video": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos",
+        "minuto": "06:13",
+        "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8&t=373s",
+        "que_cuenta": "Explica por qué hacen falta monitorización y un gateway que elija modelo por coste, y menciona herramientas ya existentes."
+      },
+      "relacionados": [
+        "llm-y-tokens",
+        "harness-engineering",
+        "rag",
+        "escalado-horizontal-y-balanceo",
+        "circuit-breaker-y-fallos-en-cascada"
+      ]
+    },
+    {
+      "id": "notacion-asintotica",
+      "titulo": "Notación asintótica: O, Ω y Θ",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "IZgOEC0NIbw",
+          "concepto_id": "notacion-o-grande"
+        },
+        {
+          "video": "5k2DWMRTXMM",
+          "concepto_id": "notacion-asintotica"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "IZgOEC0NIbw",
+          "concepto_id": "analisis-empirico-vs-asintotico"
+        },
+        {
+          "video": "IZgOEC0NIbw",
+          "concepto_id": "costes-lineal-y-polinomial"
+        },
+        {
+          "video": "IZgOEC0NIbw",
+          "concepto_id": "omega-y-theta"
+        },
+        {
+          "video": "IZgOEC0NIbw",
+          "concepto_id": "o-pequena-y-omega-pequena"
+        },
+        {
+          "video": "IZgOEC0NIbw",
+          "concepto_id": "mejor-medio-y-peor-caso"
+        },
+        {
+          "video": "HoT3y-L2t20",
+          "concepto_id": "conteo-cuadratico"
+        }
+      ],
+      "cita_principal": {
+        "video": "IZgOEC0NIbw",
+        "concepto_id": "notacion-o-grande",
+        "titulo_video": "Cómo ANALIZAR tus ALGORITMOS (en Ingeniería Informática) 👨‍💻📈",
+        "minuto": "05:10",
+        "url": "https://www.youtube.com/watch?v=IZgOEC0NIbw&t=310s",
+        "que_cuenta": "Define la O grande formalmente y la traduce a palabras con ejemplos de funciones que sí y que no pertenecen."
+      },
+      "relacionados": [
+        "busqueda-binaria",
+        "algoritmos-de-ordenacion",
+        "tabla-hash",
+        "p-vs-np",
+        "arrays-y-listas-enlazadas"
+      ]
+    },
+    {
+      "id": "arrays-y-listas-enlazadas",
+      "titulo": "Arrays y listas enlazadas",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "iDHzQO2r3xo",
+          "concepto_id": "arrays-y-listas-enlazadas"
+        },
+        {
+          "video": "5k2DWMRTXMM",
+          "concepto_id": "array-o-vector"
+        },
+        {
+          "video": "5k2DWMRTXMM",
+          "concepto_id": "lista-enlazada"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "iDHzQO2r3xo",
+        "concepto_id": "arrays-y-listas-enlazadas",
+        "titulo_video": "8 Estructuras de Datos que todo Programador Debería Conocer",
+        "minuto": "00:31",
+        "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=31s",
+        "que_cuenta": "Contrasta arrays y listas enlazadas con dibujos de la memoria y de los punteros."
+      },
+      "relacionados": [
+        "pilas-y-colas",
+        "tabla-hash",
+        "notacion-asintotica",
+        "busqueda-binaria"
+      ]
+    },
+    {
+      "id": "pilas-y-colas",
+      "titulo": "Pilas y colas",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "iDHzQO2r3xo",
+          "concepto_id": "pilas-y-colas"
+        },
+        {
+          "video": "5k2DWMRTXMM",
+          "concepto_id": "pilas-y-colas"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "iDHzQO2r3xo",
+        "concepto_id": "pilas-y-colas",
+        "titulo_video": "8 Estructuras de Datos que todo Programador Debería Conocer",
+        "minuto": "04:11",
+        "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=251s",
+        "que_cuenta": "Explica pilas y colas con las analogías de los platos y de la cola del cine."
+      },
+      "relacionados": [
+        "arrays-y-listas-enlazadas",
+        "grafos-bfs-y-dfs",
+        "recursividad",
+        "arboles-heaps-y-tries",
+        "event-loop"
+      ]
+    },
+    {
+      "id": "tabla-hash",
+      "titulo": "Tabla hash",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "LluB6jU-SwY",
+          "concepto_id": "tabla-de-hash"
+        },
+        {
+          "video": "LluB6jU-SwY",
+          "concepto_id": "funcion-de-hash"
+        },
+        {
+          "video": "LluB6jU-SwY",
+          "concepto_id": "colisiones-encadenamiento"
+        },
+        {
+          "video": "5k2DWMRTXMM",
+          "concepto_id": "tabla-hash"
+        },
+        {
+          "video": "J1_UIf17p7I",
+          "concepto_id": "tabla-hash-y-funcion-hash"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "HYsJyI2z2sQ",
+          "concepto_id": "two-sum-con-conjunto"
+        },
+        {
+          "video": "MgMDhF8K3F4",
+          "concepto_id": "two-sum-con-hashmap"
+        },
+        {
+          "video": "HoT3y-L2t20",
+          "concepto_id": "conteo-con-diccionario-hash"
+        }
+      ],
+      "cita_principal": {
+        "video": "LluB6jU-SwY",
+        "concepto_id": "tabla-de-hash",
+        "titulo_video": "¿Qué son las TABLAS de HASH? | Estructuras de Datos en Ingeniería Informática",
+        "minuto": "01:04",
+        "url": "https://www.youtube.com/watch?v=LluB6jU-SwY&t=64s",
+        "que_cuenta": "Presenta la tabla de hash como estructura asociativa clave-valor que calcula el índice con una función y explica cómo se guardan los elementos en casillas."
+      },
+      "relacionados": [
+        "funciones-hash-y-colisiones",
+        "arrays-y-listas-enlazadas",
+        "notacion-asintotica",
+        "tipos-de-bases-de-datos",
+        "modelado-por-patrones-de-acceso"
+      ]
+    },
+    {
+      "id": "funciones-hash-y-colisiones",
+      "titulo": "Funciones hash, colisiones y la paradoja del cumpleaños",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "J1_UIf17p7I",
+          "concepto_id": "paradoja-del-cumpleanos"
+        },
+        {
+          "video": "J1_UIf17p7I",
+          "concepto_id": "colisiones-de-hash"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "J1_UIf17p7I",
+          "concepto_id": "sha1-roto"
+        },
+        {
+          "video": "Rdcv7tJGAtU",
+          "concepto_id": "prueba-de-trabajo"
+        }
+      ],
+      "cita_principal": {
+        "video": "J1_UIf17p7I",
+        "concepto_id": "paradoja-del-cumpleanos",
+        "titulo_video": "Algoritmos y Estructuras de Datos en el Mundo Real: La Paradoja del Cumpleaños",
+        "minuto": "03:35",
+        "url": "https://www.youtube.com/watch?v=J1_UIf17p7I&t=215s",
+        "que_cuenta": "Plantea la paradoja con las cifras de 23 y 50 personas y la explica con la comparación de todos los pares."
+      },
+      "relacionados": [
+        "tabla-hash",
+        "notacion-asintotica"
+      ]
+    },
+    {
+      "id": "arboles-heaps-y-tries",
+      "titulo": "Árboles, heaps y tries",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "iDHzQO2r3xo",
+          "concepto_id": "arboles"
+        },
+        {
+          "video": "iDHzQO2r3xo",
+          "concepto_id": "heap-y-cola-de-prioridad"
+        },
+        {
+          "video": "5k2DWMRTXMM",
+          "concepto_id": "grafos-arboles-y-heaps"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "iDHzQO2r3xo",
+          "concepto_id": "trie"
+        }
+      ],
+      "cita_principal": {
+        "video": "iDHzQO2r3xo",
+        "concepto_id": "arboles",
+        "titulo_video": "8 Estructuras de Datos que todo Programador Debería Conocer",
+        "minuto": "08:52",
+        "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=532s",
+        "que_cuenta": "Define el árbol como un grafo particular y lo ilustra con la jerarquía del HTML."
+      },
+      "relacionados": [
+        "grafos-bfs-y-dfs",
+        "pilas-y-colas",
+        "busqueda-binaria",
+        "indices-de-base-de-datos",
+        "dom-y-dom-virtual"
+      ]
+    },
+    {
+      "id": "grafos-bfs-y-dfs",
+      "titulo": "Grafos: BFS, DFS y Dijkstra",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "_Yf8tneauJ8",
+          "concepto_id": "recorrido-en-profundidad-dfs"
+        },
+        {
+          "video": "_Yf8tneauJ8",
+          "concepto_id": "recorrido-en-anchura-bfs"
+        },
+        {
+          "video": "eOow74IMTpc",
+          "concepto_id": "recorridos-bfs-dfs"
+        },
+        {
+          "video": "iDHzQO2r3xo",
+          "concepto_id": "grafos"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "_Yf8tneauJ8",
+          "concepto_id": "coste-de-bfs-y-dfs"
+        },
+        {
+          "video": "_Yf8tneauJ8",
+          "concepto_id": "lista-o-matriz-de-adyacencia"
+        },
+        {
+          "video": "eOow74IMTpc",
+          "concepto_id": "dijkstra"
+        }
+      ],
+      "cita_principal": {
+        "video": "_Yf8tneauJ8",
+        "concepto_id": "recorrido-en-profundidad-dfs",
+        "titulo_video": "Algoritmos BFS y DFS (Recorridos en Grafos)",
+        "minuto": "00:30",
+        "url": "https://www.youtube.com/watch?v=_Yf8tneauJ8&t=30s",
+        "que_cuenta": "Define qué es un grafo y contrapone el recorrido en profundidad al de anchura, y después repasa su código."
+      },
+      "relacionados": [
+        "pilas-y-colas",
+        "arboles-heaps-y-tries",
+        "notacion-asintotica",
+        "recursividad",
+        "indexacion-geoespacial"
+      ]
+    },
+    {
+      "id": "busqueda-binaria",
+      "titulo": "Búsqueda binaria",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "OfqrO2hUEZY",
+          "concepto_id": "busqueda-binaria"
+        },
+        {
+          "video": "eOow74IMTpc",
+          "concepto_id": "busqueda-binaria"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "OfqrO2hUEZY",
+          "concepto_id": "busqueda-lineal"
+        },
+        {
+          "video": "OfqrO2hUEZY",
+          "concepto_id": "busqueda-binaria-recursiva"
+        },
+        {
+          "video": "OfqrO2hUEZY",
+          "concepto_id": "busqueda-binaria-iterativa"
+        }
+      ],
+      "cita_principal": {
+        "video": "OfqrO2hUEZY",
+        "concepto_id": "busqueda-binaria",
+        "titulo_video": "El ALGORITMO de Búsqueda que todo desarrollador DEBERÍA CONOCER",
+        "minuto": "03:03",
+        "url": "https://www.youtube.com/watch?v=OfqrO2hUEZY&t=183s",
+        "que_cuenta": "Introduce la búsqueda binaria con la analogía del libro de 2000 páginas y explica la regla de descartar la mitad."
+      },
+      "relacionados": [
+        "notacion-asintotica",
+        "algoritmos-de-ordenacion",
+        "arrays-y-listas-enlazadas",
+        "recursividad",
+        "indices-de-base-de-datos"
+      ]
+    },
+    {
+      "id": "algoritmos-de-ordenacion",
+      "titulo": "Quicksort y merge sort",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "eOow74IMTpc",
+          "concepto_id": "quicksort"
+        },
+        {
+          "video": "eOow74IMTpc",
+          "concepto_id": "merge-sort"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "J1_UIf17p7I",
+          "concepto_id": "ordenacion-externa-en-bases-de-datos"
+        }
+      ],
+      "cita_principal": {
+        "video": "eOow74IMTpc",
+        "concepto_id": "quicksort",
+        "titulo_video": "5 ALGORITMOS que DEBERÍAS (al menos) conocer",
+        "minuto": "02:30",
+        "url": "https://www.youtube.com/watch?v=eOow74IMTpc&t=150s",
+        "que_cuenta": "Describe el mecanismo del pivote y la partición, y menciona el coste medio y el peor caso según la calidad del punto de corte."
+      },
+      "relacionados": [
+        "notacion-asintotica",
+        "busqueda-binaria",
+        "recursividad"
+      ]
+    },
+    {
+      "id": "recursividad",
+      "titulo": "Recursividad",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "yX5kR63Dpdw",
+          "concepto_id": "recursividad-y-caso-base"
+        },
+        {
+          "video": "yX5kR63Dpdw",
+          "concepto_id": "costes-de-la-recursividad"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "C240g6_Dsl4",
+          "concepto_id": "limite-de-pila-en-recursion"
+        },
+        {
+          "video": "MgMDhF8K3F4",
+          "concepto_id": "recursion-en-lugar-de-bucles"
+        }
+      ],
+      "cita_principal": {
+        "video": "yX5kR63Dpdw",
+        "concepto_id": "recursividad-y-caso-base",
+        "titulo_video": "La MAGIA de la RECURSIVIDAD",
+        "minuto": "00:30",
+        "url": "https://www.youtube.com/watch?v=yX5kR63Dpdw&t=30s",
+        "que_cuenta": "Introduce la recursividad con el factorial, muestra por qué su definición se auto-referencia y por qué hace falta un caso base para detenerla."
+      },
+      "relacionados": [
+        "programacion-dinamica",
+        "pilas-y-colas",
+        "programacion-funcional",
+        "arboles-heaps-y-tries",
+        "busqueda-binaria"
+      ]
+    },
+    {
+      "id": "programacion-dinamica",
+      "titulo": "Programación dinámica y memoización",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "C240g6_Dsl4",
+          "concepto_id": "subproblemas-repetidos-en-recursion"
+        },
+        {
+          "video": "C240g6_Dsl4",
+          "concepto_id": "memoizacion"
+        },
+        {
+          "video": "C240g6_Dsl4",
+          "concepto_id": "programacion-dinamica-bottom-up"
+        },
+        {
+          "video": "yX5kR63Dpdw",
+          "concepto_id": "fibonacci-recursivo"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "C240g6_Dsl4",
+        "concepto_id": "subproblemas-repetidos-en-recursion",
+        "titulo_video": "¿En qué consiste REALMENTE la PROGRAMACIÓN DINÁMICA?",
+        "minuto": "01:02",
+        "url": "https://www.youtube.com/watch?v=C240g6_Dsl4&t=62s",
+        "que_cuenta": "Muestra con el árbol de llamadas de Fibonacci cómo se repiten cálculos, y después lo comprueba en código con un contador de llamadas."
+      },
+      "relacionados": [
+        "recursividad",
+        "notacion-asintotica",
+        "cache",
+        "p-vs-np"
+      ]
+    },
+    {
+      "id": "p-vs-np",
+      "titulo": "P contra NP",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "tBBfsM_0hrE",
+          "concepto_id": "p-versus-np"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "tBBfsM_0hrE",
+          "concepto_id": "clase-p-tiempo-polinomial"
+        },
+        {
+          "video": "tBBfsM_0hrE",
+          "concepto_id": "clase-np-verificacion-eficiente"
+        },
+        {
+          "video": "eOow74IMTpc",
+          "concepto_id": "optimizacion-y-poda"
+        }
+      ],
+      "cita_principal": {
+        "video": "tBBfsM_0hrE",
+        "concepto_id": "p-versus-np",
+        "titulo_video": "El PROBLEMA más DIFÍCIL de la INFORMÁTICA",
+        "minuto": "02:02",
+        "url": "https://www.youtube.com/watch?v=tBBfsM_0hrE&t=122s",
+        "que_cuenta": "Plantea la pregunta de P versus NP, su premio y sus implicaciones, incluida la posibilidad de una prueba no constructiva."
+      },
+      "relacionados": [
+        "notacion-asintotica",
+        "programacion-dinamica",
+        "grafos-bfs-y-dfs"
+      ]
+    },
+    {
+      "id": "paradigmas-de-programacion",
+      "titulo": "Paradigmas de programación",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "bQITKm7-63w",
+          "concepto_id": "paradigma-de-programacion"
+        },
+        {
+          "video": "2FE-cKIZFUQ",
+          "concepto_id": "paradigmas-de-programacion"
+        },
+        {
+          "video": "t1fif2x-Dmk",
+          "concepto_id": "paradigmas-de-programacion"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "bQITKm7-63w",
+          "concepto_id": "paradigma-imperativo-y-procedural"
+        },
+        {
+          "video": "bQITKm7-63w",
+          "concepto_id": "paradigma-declarativo"
+        },
+        {
+          "video": "t1fif2x-Dmk",
+          "concepto_id": "ingredientes-de-los-paradigmas"
+        },
+        {
+          "video": "t1fif2x-Dmk",
+          "concepto_id": "lo-que-un-lenguaje-te-prohibe"
+        },
+        {
+          "video": "t1fif2x-Dmk",
+          "concepto_id": "paradigma-logico-y-declarativo"
+        },
+        {
+          "video": "GehWsIr6oFo",
+          "concepto_id": "origen-del-paradigma-logico-prolog"
+        }
+      ],
+      "cita_principal": {
+        "video": "bQITKm7-63w",
+        "concepto_id": "paradigma-de-programacion",
+        "titulo_video": "¿Qué son los PARADIGMAS de PROGRAMACIÓN?  (Ingeniería Informática)",
+        "minuto": "00:31",
+        "url": "https://www.youtube.com/watch?v=bQITKm7-63w&t=31s",
+        "que_cuenta": "Define paradigma de programación y explica los efectos colaterales con una función que usa estado global."
+      },
+      "relacionados": [
+        "programacion-funcional",
+        "programacion-orientada-a-objetos",
+        "compiladores-e-interpretes",
+        "tipado-estatico-y-dinamico"
+      ]
+    },
+    {
+      "id": "programacion-funcional",
+      "titulo": "Programación funcional y su origen en el cálculo lambda",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "bQITKm7-63w",
+          "concepto_id": "programacion-funcional"
+        },
+        {
+          "video": "t1fif2x-Dmk",
+          "concepto_id": "inmutabilidad-y-funciones-puras"
+        },
+        {
+          "video": "o-RE0qBGRRA",
+          "concepto_id": "funciones-puras-y-recursividad"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "o-RE0qBGRRA",
+          "concepto_id": "calculo-lambda"
+        },
+        {
+          "video": "o-RE0qBGRRA",
+          "concepto_id": "church-turing-equivalencia"
+        },
+        {
+          "video": "GehWsIr6oFo",
+          "concepto_id": "church-y-turing-dos-modelos-de-computo"
+        }
+      ],
+      "cita_principal": {
+        "video": "bQITKm7-63w",
+        "concepto_id": "programacion-funcional",
+        "titulo_video": "¿Qué son los PARADIGMAS de PROGRAMACIÓN?  (Ingeniería Informática)",
+        "minuto": "05:38",
+        "url": "https://www.youtube.com/watch?v=bQITKm7-63w&t=338s",
+        "que_cuenta": "Explica la premisa de las funciones puras, su facilidad para probar y su presencia en lenguajes modernos."
+      },
+      "relacionados": [
+        "paradigmas-de-programacion",
+        "recursividad",
+        "strategy",
+        "tipado-estatico-y-dinamico"
+      ]
+    },
+    {
+      "id": "compiladores-e-interpretes",
+      "titulo": "Compiladores e intérpretes",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "bz_z3NMKC24",
+          "concepto_id": "compilador-vs-interprete"
+        },
+        {
+          "video": "2FE-cKIZFUQ",
+          "concepto_id": "lenguajes-compilados-vs-interpretados"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "2FE-cKIZFUQ",
+          "concepto_id": "jvm-y-compilacion-jit"
+        },
+        {
+          "video": "bz_z3NMKC24",
+          "concepto_id": "gramaticas-independientes-del-contexto"
+        },
+        {
+          "video": "bz_z3NMKC24",
+          "concepto_id": "analisis-lexico-y-tokens"
+        },
+        {
+          "video": "bz_z3NMKC24",
+          "concepto_id": "arbol-de-sintaxis-abstracta"
+        },
+        {
+          "video": "bz_z3NMKC24",
+          "concepto_id": "tabla-de-simbolos-y-codigo-maquina"
+        }
+      ],
+      "cita_principal": {
+        "video": "bz_z3NMKC24",
+        "concepto_id": "compilador-vs-interprete",
+        "titulo_video": "La MAGIA de los COMPILADORES",
+        "minuto": "01:00",
+        "url": "https://www.youtube.com/watch?v=bz_z3NMKC24&t=60s",
+        "que_cuenta": "Distingue qué es un compilador y qué es un intérprete y plantea cómo entienden el código."
+      },
+      "relacionados": [
+        "tipado-estatico-y-dinamico",
+        "paradigmas-de-programacion",
+        "arboles-heaps-y-tries",
+        "calidad-automatica-del-codigo"
+      ]
+    },
+    {
+      "id": "tipado-estatico-y-dinamico",
+      "titulo": "Tipado estático y dinámico",
+      "familia": "fundamentos-cs",
+      "fichas_origen": [
+        {
+          "video": "K--Lmy8qUCQ",
+          "concepto_id": "tipado-estatico-vs-dinamico"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "K--Lmy8qUCQ",
+          "concepto_id": "diseno-dirigido-por-tipos"
+        }
+      ],
+      "cita_principal": {
+        "video": "K--Lmy8qUCQ",
+        "concepto_id": "tipado-estatico-vs-dinamico",
+        "titulo_video": "Si usas TYPESCRIPT, DEBERÍAS tener MENOS TESTS",
+        "minuto": "01:02",
+        "url": "https://www.youtube.com/watch?v=K--Lmy8qUCQ&t=62s",
+        "que_cuenta": "Aclara que JavaScript y Python no carecen de tipos y contrasta cuándo se comprueban en cada tipo de lenguaje con ejemplos de compilación."
+      },
+      "relacionados": [
+        "compiladores-e-interpretes",
+        "maquinas-de-estado",
+        "piramide-de-testing",
+        "paradigmas-de-programacion"
+      ]
+    },
+    {
+      "id": "patrones-de-diseno",
+      "titulo": "Qué es un patrón de diseño (y el catálogo)",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "3qTmBcxGlWk",
+          "concepto_id": "que-es-un-patron-de-diseno"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "3qTmBcxGlWk",
+          "concepto_id": "clasificacion-de-patrones"
+        },
+        {
+          "video": "xtaqMX0OvH0",
+          "concepto_id": "criterio-al-aplicar-patrones"
+        },
+        {
+          "video": "xtaqMX0OvH0",
+          "concepto_id": "patron-chain-of-responsibility"
+        },
+        {
+          "video": "xtaqMX0OvH0",
+          "concepto_id": "patron-prototype"
+        },
+        {
+          "video": "xtaqMX0OvH0",
+          "concepto_id": "patron-flyweight"
+        }
+      ],
+      "cita_principal": {
+        "video": "3qTmBcxGlWk",
+        "concepto_id": "que-es-un-patron-de-diseno",
+        "titulo_video": "Las PIEZAS FUNDAMENTALES de la PROGRAMACIÓN ORIENTADA A OBJETOS",
+        "minuto": "01:02",
+        "url": "https://www.youtube.com/watch?v=3qTmBcxGlWk&t=62s",
+        "que_cuenta": "Define patrón de diseño con la analogía de la arquitectura y explica por qué son soluciones generales."
+      },
+      "relacionados": [
+        "factory-y-abstract-factory",
+        "composite",
+        "strategy",
+        "observer",
+        "decorator",
+        "principios-solid"
+      ]
+    },
+    {
+      "id": "factory-y-abstract-factory",
+      "titulo": "Factory y Abstract Factory",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "lLvYAzXO7Ek",
+          "concepto_id": "patron-factory"
+        },
+        {
+          "video": "3qTmBcxGlWk",
+          "concepto_id": "factory-method"
+        },
+        {
+          "video": "rqOaZf4xMlI",
+          "concepto_id": "factory-method"
+        },
+        {
+          "video": "CVlpjFJN17U",
+          "concepto_id": "definicion-de-abstract-factory"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "lLvYAzXO7Ek",
+          "concepto_id": "problema-de-crear-objetos-con-logica-variable"
+        },
+        {
+          "video": "lLvYAzXO7Ek",
+          "concepto_id": "factory-polimorfica-y-parametrizada"
+        },
+        {
+          "video": "lLvYAzXO7Ek",
+          "concepto_id": "factory-frente-a-abstract-factory"
+        },
+        {
+          "video": "CVlpjFJN17U",
+          "concepto_id": "limite-de-usar-solo-factory"
+        },
+        {
+          "video": "CVlpjFJN17U",
+          "concepto_id": "estructura-del-abstract-factory"
+        },
+        {
+          "video": "CVlpjFJN17U",
+          "concepto_id": "aplicaciones-de-abstract-factory"
+        }
+      ],
+      "cita_principal": {
+        "video": "lLvYAzXO7Ek",
+        "concepto_id": "patron-factory",
+        "titulo_video": "FACTORY | PATRONES de DISEÑO",
+        "minuto": "03:35",
+        "url": "https://www.youtube.com/watch?v=lLvYAzXO7Ek&t=215s",
+        "que_cuenta": "Introduce las factorías de enemigos con distintas estrategias y su interfaz común, y enlaza con el diagrama del patrón."
+      },
+      "relacionados": [
+        "builder",
+        "singleton",
+        "patrones-de-diseno",
+        "strategy",
+        "principios-solid"
+      ]
+    },
+    {
+      "id": "builder",
+      "titulo": "Builder",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "rqOaZf4xMlI",
+          "concepto_id": "builder"
+        },
+        {
+          "video": "3qTmBcxGlWk",
+          "concepto_id": "builder"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "rqOaZf4xMlI",
+        "concepto_id": "builder",
+        "titulo_video": "7 Patrones de Diseño que todo Programador Debería Conocer",
+        "minuto": "08:47",
+        "url": "https://www.youtube.com/watch?v=rqOaZf4xMlI&t=527s",
+        "que_cuenta": "Describe el problema de los constructores interminables y presenta el builder con la analogía del contratista."
+      },
+      "relacionados": [
+        "factory-y-abstract-factory",
+        "patrones-de-diseno",
+        "singleton"
+      ]
+    },
+    {
+      "id": "singleton",
+      "titulo": "Singleton",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "GGq6s7xhHzY",
+          "concepto_id": "patron-singleton"
+        },
+        {
+          "video": "rqOaZf4xMlI",
+          "concepto_id": "patron-singleton"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "GGq6s7xhHzY",
+          "concepto_id": "implementacion-singleton"
+        },
+        {
+          "video": "GGq6s7xhHzY",
+          "concepto_id": "criticas-singleton"
+        }
+      ],
+      "cita_principal": {
+        "video": "GGq6s7xhHzY",
+        "concepto_id": "patron-singleton",
+        "titulo_video": "SINGLETON | PATRONES de DISEÑO",
+        "minuto": "01:35",
+        "url": "https://www.youtube.com/watch?v=GGq6s7xhHzY&t=95s",
+        "que_cuenta": "Define el objetivo del Singleton, la diferencia entre querer una sola instancia e impedir que haya más, y los pocos casos donde se justifica."
+      },
+      "relacionados": [
+        "factory-y-abstract-factory",
+        "principios-solid",
+        "patrones-de-diseno",
+        "piramide-de-testing"
+      ]
+    },
+    {
+      "id": "composite",
+      "titulo": "Composite",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "ES3DnAPted0",
+          "concepto_id": "patron-composite"
+        },
+        {
+          "video": "3qTmBcxGlWk",
+          "concepto_id": "composite"
+        },
+        {
+          "video": "xtaqMX0OvH0",
+          "concepto_id": "patron-composite"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "ES3DnAPted0",
+          "concepto_id": "delegacion-en-entidad-compuesta"
+        },
+        {
+          "video": "ES3DnAPted0",
+          "concepto_id": "estructura-del-composite"
+        }
+      ],
+      "cita_principal": {
+        "video": "ES3DnAPted0",
+        "concepto_id": "patron-composite",
+        "titulo_video": "COMPOSITE (Así Es Como Funciona Unity) | PATRONES de DISEÑO",
+        "minuto": "00:32",
+        "url": "https://www.youtube.com/watch?v=ES3DnAPted0&t=32s",
+        "que_cuenta": "Presenta el patrón con el ejemplo de la jerarquía de objetos de Unity y la estructura recursiva en árbol."
+      },
+      "relacionados": [
+        "decorator",
+        "arboles-heaps-y-tries",
+        "patrones-de-diseno",
+        "dom-y-dom-virtual"
+      ]
+    },
+    {
+      "id": "decorator",
+      "titulo": "Decorator",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "nLy4x_LPPWU",
+          "concepto_id": "decorador-como-capas-de-cebolla"
+        },
+        {
+          "video": "nLy4x_LPPWU",
+          "concepto_id": "estructura-de-clases-del-decorator"
+        },
+        {
+          "video": "Ab9HxiPLryg",
+          "concepto_id": "decorator-estructura"
+        },
+        {
+          "video": "Ab9HxiPLryg",
+          "concepto_id": "decorator-capas-en-ejecucion"
+        },
+        {
+          "video": "rqOaZf4xMlI",
+          "concepto_id": "patron-decorator"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "nLy4x_LPPWU",
+          "concepto_id": "explosion-de-clases-por-combinaciones"
+        },
+        {
+          "video": "nLy4x_LPPWU",
+          "concepto_id": "orden-y-cortocircuito-de-los-decoradores"
+        },
+        {
+          "video": "Ab9HxiPLryg",
+          "concepto_id": "decorator-explosion-de-clases"
+        },
+        {
+          "video": "Ab9HxiPLryg",
+          "concepto_id": "decorator-en-java-io"
+        }
+      ],
+      "cita_principal": {
+        "video": "nLy4x_LPPWU",
+        "concepto_id": "decorador-como-capas-de-cebolla",
+        "titulo_video": "DECORATOR | Patrones de diseño",
+        "minuto": "03:05",
+        "url": "https://www.youtube.com/watch?v=nLy4x_LPPWU&t=185s",
+        "que_cuenta": "Define componente y decorador y explica la estructura por capas con un enemigo con armadura y casco."
+      },
+      "relacionados": [
+        "bridge",
+        "composite",
+        "strategy",
+        "patrones-de-diseno",
+        "principios-solid"
+      ]
+    },
+    {
+      "id": "bridge",
+      "titulo": "Bridge (y la explosión de clases por herencia)",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "6bIHhzqMdgg",
+          "concepto_id": "patron-bridge"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "6bIHhzqMdgg",
+          "concepto_id": "explosion-de-clases-por-herencia"
+        },
+        {
+          "video": "6bIHhzqMdgg",
+          "concepto_id": "bridge-en-el-ejemplo"
+        }
+      ],
+      "cita_principal": {
+        "video": "6bIHhzqMdgg",
+        "concepto_id": "patron-bridge",
+        "titulo_video": "BRIDGE | Patrones de Diseño",
+        "minuto": "03:06",
+        "url": "https://www.youtube.com/watch?v=6bIHhzqMdgg&t=186s",
+        "que_cuenta": "Presenta la solución: separar abstracción e implementación mediante composición, y explica por qué el patrón se llama puente."
+      },
+      "relacionados": [
+        "decorator",
+        "strategy",
+        "principios-solid",
+        "programacion-orientada-a-objetos"
+      ]
+    },
+    {
+      "id": "strategy",
+      "titulo": "Strategy",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "VQ8V0ym2JSo",
+          "concepto_id": "estrategias-con-interfaz-comun"
+        },
+        {
+          "video": "3qTmBcxGlWk",
+          "concepto_id": "patron-strategy"
+        },
+        {
+          "video": "rqOaZf4xMlI",
+          "concepto_id": "patron-strategy"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "VQ8V0ym2JSo",
+          "concepto_id": "problema-de-los-condicionales-por-variante"
+        },
+        {
+          "video": "VQ8V0ym2JSo",
+          "concepto_id": "strategy-en-el-logging"
+        },
+        {
+          "video": "VQ8V0ym2JSo",
+          "concepto_id": "estructura-del-patron-strategy"
+        },
+        {
+          "video": "MgMDhF8K3F4",
+          "concepto_id": "objeto-de-funciones-en-lugar-de-if"
+        }
+      ],
+      "cita_principal": {
+        "video": "VQ8V0ym2JSo",
+        "concepto_id": "estrategias-con-interfaz-comun",
+        "titulo_video": "STRATEGY | PATRONES de DISEÑO",
+        "minuto": "02:05",
+        "url": "https://www.youtube.com/watch?v=VQ8V0ym2JSo&t=125s",
+        "que_cuenta": "Muestra cómo definir una interfaz de ataque y varias estrategias polimórficas sin modificar la lógica del combate."
+      },
+      "relacionados": [
+        "decorator",
+        "bridge",
+        "factory-y-abstract-factory",
+        "programacion-funcional",
+        "maquinas-de-estado",
+        "principios-solid"
+      ]
+    },
+    {
+      "id": "observer",
+      "titulo": "Observer",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "HFkZb1g8faA",
+          "concepto_id": "patron-observer"
+        },
+        {
+          "video": "rqOaZf4xMlI",
+          "concepto_id": "patron-observer"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "HFkZb1g8faA",
+          "concepto_id": "como-lee-el-observador-el-estado"
+        },
+        {
+          "video": "HFkZb1g8faA",
+          "concepto_id": "observer-paso-a-paso-en-codigo"
+        }
+      ],
+      "cita_principal": {
+        "video": "HFkZb1g8faA",
+        "concepto_id": "patron-observer",
+        "titulo_video": "OBSERVER (El PATRÓN que lo ve TODO) | PATRONES de DISEÑO",
+        "minuto": "00:31",
+        "url": "https://www.youtube.com/watch?v=HFkZb1g8faA&t=31s",
+        "que_cuenta": "Plantea el problema de notificar cambios y define observable y observador con el ejemplo del canal de vídeos."
+      },
+      "relacionados": [
+        "colas-y-eventos",
+        "strategy",
+        "patrones-de-diseno",
+        "dom-y-dom-virtual",
+        "websockets-y-tiempo-real"
+      ]
+    },
+    {
+      "id": "maquinas-de-estado",
+      "titulo": "Máquinas de estado y patrón State",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "xtaqMX0OvH0",
+          "concepto_id": "patron-state"
+        },
+        {
+          "video": "2myd3cgqe2k",
+          "concepto_id": "maquinas-de-estado"
+        },
+        {
+          "video": "K--Lmy8qUCQ",
+          "concepto_id": "maquina-de-estados-con-tipos"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "K--Lmy8qUCQ",
+          "concepto_id": "patron-state-y-sus-limites"
+        }
+      ],
+      "cita_principal": {
+        "video": "xtaqMX0OvH0",
+        "concepto_id": "patron-state",
+        "titulo_video": "Ya usas estos 5 Patrones de Diseño (aunque no sepas cómo se llaman)",
+        "minuto": "06:15",
+        "url": "https://www.youtube.com/watch?v=xtaqMX0OvH0&t=375s",
+        "que_cuenta": "Resuelve con el patrón el caso de una publicación con estados borrador, privado y público y lo vincula con las máquinas de estados."
+      },
+      "relacionados": [
+        "tipado-estatico-y-dinamico",
+        "strategy",
+        "patrones-agenticos",
+        "patrones-de-diseno"
+      ]
+    },
+    {
+      "id": "principios-solid",
+      "titulo": "Principios SOLID",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "2X50sKeBAcQ",
+          "concepto_id": "responsabilidad-unica"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "2X50sKeBAcQ",
+          "concepto_id": "abierto-cerrado"
+        },
+        {
+          "video": "2X50sKeBAcQ",
+          "concepto_id": "sustitucion-de-liskov"
+        },
+        {
+          "video": "2X50sKeBAcQ",
+          "concepto_id": "segregacion-de-interfaces"
+        },
+        {
+          "video": "2X50sKeBAcQ",
+          "concepto_id": "inversion-de-dependencias"
+        },
+        {
+          "video": "2X50sKeBAcQ",
+          "concepto_id": "usar-solid-con-medida"
+        }
+      ],
+      "cita_principal": {
+        "video": "2X50sKeBAcQ",
+        "concepto_id": "responsabilidad-unica",
+        "titulo_video": "Los principios SOLID, ¡explicados!",
+        "minuto": "01:35",
+        "url": "https://www.youtube.com/watch?v=2X50sKeBAcQ&t=95s",
+        "que_cuenta": "Introduce SOLID y explica el primer principio con el ejemplo del registro de usuarios y el cifrado."
+      },
+      "relacionados": [
+        "programacion-orientada-a-objetos",
+        "refactorizacion-y-code-smells",
+        "strategy",
+        "decorator",
+        "factory-y-abstract-factory",
+        "arquitectura-por-capas-y-hexagonal"
+      ]
+    },
+    {
+      "id": "programacion-orientada-a-objetos",
+      "titulo": "Programación orientada a objetos: los cuatro pilares",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "tTPeP5dVuA4",
+          "concepto_id": "objetos-y-clases"
+        },
+        {
+          "video": "bQITKm7-63w",
+          "concepto_id": "programacion-orientada-a-objetos"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "tTPeP5dVuA4",
+          "concepto_id": "encapsulacion"
+        },
+        {
+          "video": "tTPeP5dVuA4",
+          "concepto_id": "abstraccion"
+        },
+        {
+          "video": "tTPeP5dVuA4",
+          "concepto_id": "herencia"
+        },
+        {
+          "video": "tTPeP5dVuA4",
+          "concepto_id": "polimorfismo"
+        },
+        {
+          "video": "GehWsIr6oFo",
+          "concepto_id": "origen-de-la-orientacion-a-objetos"
+        }
+      ],
+      "cita_principal": {
+        "video": "tTPeP5dVuA4",
+        "concepto_id": "objetos-y-clases",
+        "titulo_video": "4 PRINCIPIOS de la PROGRAMACIÓN ORIENTADA A OBJETOS",
+        "minuto": "01:03",
+        "url": "https://www.youtube.com/watch?v=tTPeP5dVuA4&t=63s",
+        "que_cuenta": "Define objeto, atributo, método y clase con el ejemplo del animal y sus instancias gato y perro."
+      },
+      "relacionados": [
+        "principios-solid",
+        "paradigmas-de-programacion",
+        "patrones-de-diseno",
+        "bridge"
+      ]
+    },
+    {
+      "id": "refactorizacion-y-code-smells",
+      "titulo": "Refactorización y code smells",
+      "familia": "diseno-software",
+      "fichas_origen": [
+        {
+          "video": "6uBOlGrcj4A",
+          "concepto_id": "refactorizacion"
+        },
+        {
+          "video": "6uBOlGrcj4A",
+          "concepto_id": "code-smells"
+        },
+        {
+          "video": "vd1jVajZZ3M",
+          "concepto_id": "code-smells"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "6uBOlGrcj4A",
+          "concepto_id": "cuando-refactorizar"
+        },
+        {
+          "video": "vd1jVajZZ3M",
+          "concepto_id": "demasiados-parametros"
+        },
+        {
+          "video": "vd1jVajZZ3M",
+          "concepto_id": "obsesion-por-primitivas"
+        },
+        {
+          "video": "vd1jVajZZ3M",
+          "concepto_id": "codigo-muerto"
+        },
+        {
+          "video": "vd1jVajZZ3M",
+          "concepto_id": "clase-dios"
+        }
+      ],
+      "cita_principal": {
+        "video": "6uBOlGrcj4A",
+        "concepto_id": "refactorizacion",
+        "titulo_video": "¿Sabes lo que significa Refactorizar?",
+        "minuto": "00:30",
+        "url": "https://www.youtube.com/watch?v=6uBOlGrcj4A&t=30s",
+        "que_cuenta": "Da la definición formal de refactorizar y lo separa de arreglar fallos o añadir funcionalidades."
+      },
+      "relacionados": [
+        "tdd",
+        "principios-solid",
+        "calidad-automatica-del-codigo",
+        "piramide-de-testing"
+      ]
+    },
+    {
+      "id": "diseno-de-sistemas",
+      "titulo": "Diseño de sistemas: de tres capas a la escala",
+      "familia": "arquitectura",
+      "fichas_origen": [
+        {
+          "video": "2nEiIG-xca4",
+          "concepto_id": "arquitectura-cliente-servidor-base-de-datos"
+        },
+        {
+          "video": "QvmjNtrFiuk",
+          "concepto_id": "arquitectura-por-capas"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "Sc-rjCODBDY",
+          "concepto_id": "entrevista-de-diseno-de-sistemas"
+        },
+        {
+          "video": "Sc-rjCODBDY",
+          "concepto_id": "contador-con-tabla-hash"
+        },
+        {
+          "video": "Sc-rjCODBDY",
+          "concepto_id": "estimacion-de-almacenamiento"
+        },
+        {
+          "video": "dbLQ_0Ivg4U",
+          "concepto_id": "patrones-de-acceso"
+        },
+        {
+          "video": "s0zSaM-oeZM",
+          "concepto_id": "acotar-el-alcance-del-diseno"
+        }
+      ],
+      "cita_principal": {
+        "video": "2nEiIG-xca4",
+        "concepto_id": "arquitectura-cliente-servidor-base-de-datos",
+        "titulo_video": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+        "minuto": "01:33",
+        "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=93s",
+        "que_cuenta": "Define las tres capas con ejemplos de web y escritorio y menciona los protocolos con los que se comunican."
+      },
+      "relacionados": [
+        "escalado-horizontal-y-balanceo",
+        "cache",
+        "cdn",
+        "colas-y-eventos",
+        "replicacion-y-sharding",
+        "indexacion-geoespacial"
+      ]
+    },
+    {
+      "id": "escalado-horizontal-y-balanceo",
+      "titulo": "Escalado horizontal, balanceador de carga y proxy inverso",
+      "familia": "arquitectura",
+      "fichas_origen": [
+        {
+          "video": "2nEiIG-xca4",
+          "concepto_id": "escalado-horizontal-y-balanceador-de-carga"
+        },
+        {
+          "video": "aQVImBSxxQc",
+          "concepto_id": "escalado-horizontal-con-balanceador"
+        },
+        {
+          "video": "l3HJsXA-Fa4",
+          "concepto_id": "balanceador-de-carga-y-reverse-proxy"
+        },
+        {
+          "video": "8OcPdAbSKMU",
+          "concepto_id": "balanceador-y-proxy-inverso"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "aQVImBSxxQc",
+          "concepto_id": "autoescalado-de-instancias"
+        },
+        {
+          "video": "zkSSoEpL7zU",
+          "concepto_id": "proxy-inverso-y-filtrado"
+        },
+        {
+          "video": "waHk1grLR5U",
+          "concepto_id": "proxy-para-reducir-conexiones"
+        },
+        {
+          "video": "s0zSaM-oeZM",
+          "concepto_id": "api-gateway-y-servicios"
+        }
+      ],
+      "cita_principal": {
+        "video": "2nEiIG-xca4",
+        "concepto_id": "escalado-horizontal-y-balanceador-de-carga",
+        "titulo_video": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+        "minuto": "06:09",
+        "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=369s",
+        "que_cuenta": "Plantea añadir máquinas, presenta el balanceador con dos algoritmos y explica por qué el estado local rompe el reparto."
+      },
+      "relacionados": [
+        "diseno-de-sistemas",
+        "cache",
+        "cdn",
+        "orquestacion-de-contenedores",
+        "serverless",
+        "monolito-y-microservicios"
+      ]
+    },
+    {
+      "id": "cache",
+      "titulo": "Caché e invalidación",
+      "familia": "arquitectura",
+      "fichas_origen": [
+        {
+          "video": "2nEiIG-xca4",
+          "concepto_id": "cache-e-invalidacion"
+        },
+        {
+          "video": "dbLQ_0Ivg4U",
+          "concepto_id": "cache-e-invalidacion"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "8OcPdAbSKMU",
+          "concepto_id": "feed-precalculado"
+        }
+      ],
+      "cita_principal": {
+        "video": "2nEiIG-xca4",
+        "concepto_id": "cache-e-invalidacion",
+        "titulo_video": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+        "minuto": "09:47",
+        "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=587s",
+        "que_cuenta": "Identifica la base de datos como cuello de botella y presenta la caché con dos formas de invalidarla."
+      },
+      "relacionados": [
+        "cdn",
+        "replicacion-y-sharding",
+        "programacion-dinamica",
+        "diseno-de-sistemas",
+        "api-rest-y-metodos-http"
+      ]
+    },
+    {
+      "id": "cdn",
+      "titulo": "CDN: red de entrega de contenido",
+      "familia": "arquitectura",
+      "fichas_origen": [
+        {
+          "video": "2nEiIG-xca4",
+          "concepto_id": "red-de-entrega-de-contenido-cdn"
+        },
+        {
+          "video": "dbLQ_0Ivg4U",
+          "concepto_id": "cdn"
+        },
+        {
+          "video": "8OcPdAbSKMU",
+          "concepto_id": "cdn-y-latencia"
+        },
+        {
+          "video": "aQVImBSxxQc",
+          "concepto_id": "cdn-open-connect"
+        },
+        {
+          "video": "zkSSoEpL7zU",
+          "concepto_id": "cdn"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "aQVImBSxxQc",
+          "concepto_id": "precarga-predictiva-de-cache"
+        }
+      ],
+      "cita_principal": {
+        "video": "2nEiIG-xca4",
+        "concepto_id": "red-de-entrega-de-contenido-cdn",
+        "titulo_video": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+        "minuto": "12:55",
+        "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=775s",
+        "que_cuenta": "Explica el problema de la distancia y presenta la CDN con el ejemplo de la distribución de películas."
+      },
+      "relacionados": [
+        "cache",
+        "almacenamiento-de-objetos",
+        "circuit-breaker-y-fallos-en-cascada",
+        "nube-regiones-y-responsabilidad-compartida",
+        "escalado-horizontal-y-balanceo"
+      ]
+    },
+    {
+      "id": "colas-y-eventos",
+      "titulo": "Colas de mensajes y arquitectura de eventos",
+      "familia": "arquitectura",
+      "fichas_origen": [
+        {
+          "video": "2nEiIG-xca4",
+          "concepto_id": "colas-de-mensajes-y-asincronia"
+        },
+        {
+          "video": "dbLQ_0Ivg4U",
+          "concepto_id": "colas-de-mensajes"
+        },
+        {
+          "video": "waHk1grLR5U",
+          "concepto_id": "kafka-y-workers"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "waHk1grLR5U",
+          "concepto_id": "ingesta-por-lotes"
+        },
+        {
+          "video": "s0zSaM-oeZM",
+          "concepto_id": "websockets-y-bus-de-mensajes"
+        },
+        {
+          "video": "FhQfG-Q4wL4",
+          "concepto_id": "mensajeria-en-aws"
+        },
+        {
+          "video": "aQVImBSxxQc",
+          "concepto_id": "ingesta-de-contenido-por-eventos"
+        },
+        {
+          "video": "8OcPdAbSKMU",
+          "concepto_id": "pipeline-de-procesado-de-video"
+        }
+      ],
+      "cita_principal": {
+        "video": "2nEiIG-xca4",
+        "concepto_id": "colas-de-mensajes-y-asincronia",
+        "titulo_video": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+        "minuto": "14:28",
+        "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=868s",
+        "que_cuenta": "Contrasta síncrono y asíncrono con el ejemplo del informe en PDF y presenta las colas con trabajadores."
+      },
+      "relacionados": [
+        "observer",
+        "cqrs",
+        "serverless",
+        "monolito-y-microservicios",
+        "diseno-de-sistemas",
+        "idempotencia"
+      ]
+    },
+    {
+      "id": "circuit-breaker-y-fallos-en-cascada",
+      "titulo": "Timeouts, circuit breaker y fallos en cascada",
+      "familia": "arquitectura",
+      "fichas_origen": [
+        {
+          "video": "dbLQ_0Ivg4U",
+          "concepto_id": "timeouts-y-circuit-breaker"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "zkSSoEpL7zU",
+          "concepto_id": "dns-y-fallo-en-cascada"
+        },
+        {
+          "video": "zkSSoEpL7zU",
+          "concepto_id": "resiliencia-ante-caidas-de-proveedor"
+        }
+      ],
+      "cita_principal": {
+        "video": "dbLQ_0Ivg4U",
+        "concepto_id": "timeouts-y-circuit-breaker",
+        "titulo_video": "El Diseño de Sistemas era Difícil hasta que Aprendí Esto",
+        "minuto": "09:50",
+        "url": "https://www.youtube.com/watch?v=dbLQ_0Ivg4U&t=590s",
+        "que_cuenta": "Plantea la resiliencia y explica los timeouts y los circuit breakers como herramientas para lograrla."
+      },
+      "relacionados": [
+        "observabilidad-y-slo",
+        "monolito-y-microservicios",
+        "cdn",
+        "nube-regiones-y-responsabilidad-compartida",
+        "colas-y-eventos"
+      ]
+    },
+    {
+      "id": "monolito-y-microservicios",
+      "titulo": "Monolito y microservicios",
+      "familia": "arquitectura",
+      "fichas_origen": [
+        {
+          "video": "q3YQy1lJutw",
+          "concepto_id": "monolito"
+        },
+        {
+          "video": "q3YQy1lJutw",
+          "concepto_id": "microservicios-cuando-si-y-cuando-no"
+        },
+        {
+          "video": "dS8o50otIfo",
+          "concepto_id": "monolito-vs-microservicios"
+        },
+        {
+          "video": "dS8o50otIfo",
+          "concepto_id": "costes-de-microservicios"
+        },
+        {
+          "video": "aVL3AObcb9M",
+          "concepto_id": "migrar-a-microservicios-con-razones"
+        },
+        {
+          "video": "RPEM2Kx5-JE",
+          "concepto_id": "monolito-vs-microservicios-prime-video"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "q3YQy1lJutw",
+          "concepto_id": "monolito-modular"
+        },
+        {
+          "video": "aVL3AObcb9M",
+          "concepto_id": "patron-strangler-fig"
+        },
+        {
+          "video": "aVL3AObcb9M",
+          "concepto_id": "descomponer-la-base-de-datos"
+        },
+        {
+          "video": "aVL3AObcb9M",
+          "concepto_id": "cambios-que-rompen-y-contratos"
+        },
+        {
+          "video": "RPEM2Kx5-JE",
+          "concepto_id": "coste-de-mover-datos-entre-servicios"
+        }
+      ],
+      "cita_principal": {
+        "video": "q3YQy1lJutw",
+        "concepto_id": "microservicios-cuando-si-y-cuando-no",
+        "titulo_video": "Cada Patrón de Arquitectura Explicado en 18 Minutos",
+        "minuto": "09:20",
+        "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=560s",
+        "que_cuenta": "Critica la adopción por moda, aporta las posturas de Fowler y Newman y cierra con su diagrama de decisión."
+      },
+      "relacionados": [
+        "arquitectura-por-capas-y-hexagonal",
+        "orquestacion-de-contenedores",
+        "serverless",
+        "colas-y-eventos",
+        "circuit-breaker-y-fallos-en-cascada",
+        "diseno-de-sistemas"
+      ]
+    },
+    {
+      "id": "arquitectura-por-capas-y-hexagonal",
+      "titulo": "Arquitectura por capas, clean y hexagonal",
+      "familia": "arquitectura",
+      "fichas_origen": [
+        {
+          "video": "q3YQy1lJutw",
+          "concepto_id": "arquitectura-por-capas-clean-y-hexagonal"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "8d4YarXk-ws",
+          "concepto_id": "backend-modular-en-capas"
+        }
+      ],
+      "cita_principal": {
+        "video": "q3YQy1lJutw",
+        "concepto_id": "arquitectura-por-capas-clean-y-hexagonal",
+        "titulo_video": "Cada Patrón de Arquitectura Explicado en 18 Minutos",
+        "minuto": "04:10",
+        "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=250s",
+        "que_cuenta": "Describe su división en tres capas y luego sitúa clean y hexagonal con sus críticas."
+      },
+      "relacionados": [
+        "monolito-y-microservicios",
+        "principios-solid",
+        "diseno-de-sistemas",
+        "api-rest-y-metodos-http"
+      ]
+    },
+    {
+      "id": "cqrs",
+      "titulo": "CQRS: separar lecturas y escrituras",
+      "familia": "arquitectura",
+      "fichas_origen": [
+        {
+          "video": "q3YQy1lJutw",
+          "concepto_id": "cqrs-separar-comandos-y-consultas"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "waHk1grLR5U",
+          "concepto_id": "separacion-de-lecturas-y-escrituras"
+        }
+      ],
+      "cita_principal": {
+        "video": "q3YQy1lJutw",
+        "concepto_id": "cqrs-separar-comandos-y-consultas",
+        "titulo_video": "Cada Patrón de Arquitectura Explicado en 18 Minutos",
+        "minuto": "10:53",
+        "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=653s",
+        "que_cuenta": "Explica el patrón con un ejemplo de comandos por WebSocket y lo limita a escenarios de mucho tráfico."
+      },
+      "relacionados": [
+        "replicacion-y-sharding",
+        "colas-y-eventos",
+        "monolito-y-microservicios",
+        "diseno-de-sistemas"
+      ]
+    },
+    {
+      "id": "indexacion-geoespacial",
+      "titulo": "Indexación geoespacial (H3)",
+      "familia": "arquitectura",
+      "fichas_origen": [
+        {
+          "video": "s0zSaM-oeZM",
+          "concepto_id": "indexacion-geoespacial-h3"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "s0zSaM-oeZM",
+          "concepto_id": "dispatch-y-conductor-mas-cercano"
+        }
+      ],
+      "cita_principal": {
+        "video": "s0zSaM-oeZM",
+        "concepto_id": "indexacion-geoespacial-h3",
+        "titulo_video": "El SECRETO mejor guardado de UBER",
+        "minuto": "10:19",
+        "url": "https://www.youtube.com/watch?v=s0zSaM-oeZM&t=619s",
+        "que_cuenta": "Presenta la indexación geoespacial y explica cómo H3 convierte las coordenadas en celdas hexagonales buscables."
+      },
+      "relacionados": [
+        "indices-de-base-de-datos",
+        "diseno-de-sistemas",
+        "websockets-y-tiempo-real",
+        "tabla-hash"
+      ]
+    },
+    {
+      "id": "api-rest-y-metodos-http",
+      "titulo": "APIs REST y métodos HTTP (incluido QUERY)",
+      "familia": "backend",
+      "fichas_origen": [
+        {
+          "video": "ZBLYVbG4beg",
+          "concepto_id": "metodos-http"
+        },
+        {
+          "video": "l3HJsXA-Fa4",
+          "concepto_id": "diseno-de-apis"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "ZBLYVbG4beg",
+          "concepto_id": "propiedades-metodos-http"
+        },
+        {
+          "video": "ZBLYVbG4beg",
+          "concepto_id": "metodo-http-query"
+        },
+        {
+          "video": "PYHSDl3Ru54",
+          "concepto_id": "hateoas-y-apis-autodescubribles"
+        },
+        {
+          "video": "PYHSDl3Ru54",
+          "concepto_id": "api-autodescubrible-para-llm"
+        },
+        {
+          "video": "QvmjNtrFiuk",
+          "concepto_id": "validacion-de-datos"
+        },
+        {
+          "video": "QvmjNtrFiuk",
+          "concepto_id": "trpc"
+        }
+      ],
+      "cita_principal": {
+        "video": "ZBLYVbG4beg",
+        "concepto_id": "metodos-http",
+        "titulo_video": "¡Por fin! El cambio de HTTP que todos necesitamos",
+        "minuto": "02:08",
+        "url": "https://www.youtube.com/watch?v=ZBLYVbG4beg&t=128s",
+        "que_cuenta": "Repasa cada método HTTP y para qué sirve, y cómo se asocian a recursos al diseñar APIs."
+      },
+      "relacionados": [
+        "idempotencia",
+        "autenticacion-y-autorizacion",
+        "cache",
+        "websockets-y-tiempo-real",
+        "escalado-horizontal-y-balanceo"
+      ]
+    },
+    {
+      "id": "idempotencia",
+      "titulo": "Idempotencia y claves de idempotencia",
+      "familia": "backend",
+      "fichas_origen": [
+        {
+          "video": "l3HJsXA-Fa4",
+          "concepto_id": "idempotencia"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "l3HJsXA-Fa4",
+        "concepto_id": "idempotencia",
+        "titulo_video": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos",
+        "minuto": "25:16",
+        "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=1516s",
+        "que_cuenta": "Explica la idempotencia con el ejemplo de un pago pulsado varias veces y la conecta con los verbos HTTP."
+      },
+      "relacionados": [
+        "api-rest-y-metodos-http",
+        "transacciones-acid",
+        "colas-y-eventos",
+        "condiciones-de-carrera"
+      ]
+    },
+    {
+      "id": "autenticacion-y-autorizacion",
+      "titulo": "Autenticación y autorización",
+      "familia": "backend",
+      "fichas_origen": [
+        {
+          "video": "l3HJsXA-Fa4",
+          "concepto_id": "autenticacion-vs-autorizacion"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "8d4YarXk-ws",
+          "concepto_id": "carencias-de-un-prototipo"
+        }
+      ],
+      "cita_principal": {
+        "video": "l3HJsXA-Fa4",
+        "concepto_id": "autenticacion-vs-autorizacion",
+        "titulo_video": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos",
+        "minuto": "11:23",
+        "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=683s",
+        "que_cuenta": "Separa ambos conceptos con la analogía de dos porteros en la puerta de un restaurante."
+      },
+      "relacionados": [
+        "iam-y-minimo-privilegio",
+        "api-rest-y-metodos-http",
+        "prompt-injection"
+      ]
+    },
+    {
+      "id": "websockets-y-tiempo-real",
+      "titulo": "WebSockets y tiempo real",
+      "familia": "backend",
+      "fichas_origen": [
+        {
+          "video": "Z6xkNTDQwmE",
+          "concepto_id": "websockets"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "Z6xkNTDQwmE",
+          "concepto_id": "polling-vs-push"
+        },
+        {
+          "video": "Z6xkNTDQwmE",
+          "concepto_id": "escalado-de-sockets"
+        },
+        {
+          "video": "Z6xkNTDQwmE",
+          "concepto_id": "socket-io"
+        }
+      ],
+      "cita_principal": {
+        "video": "Z6xkNTDQwmE",
+        "concepto_id": "websockets",
+        "titulo_video": "Cómo WHATSAPP sobrevive a MILLONES de USUARIOS",
+        "minuto": "02:02",
+        "url": "https://www.youtube.com/watch?v=Z6xkNTDQwmE&t=122s",
+        "que_cuenta": "Presenta el modelo push y los websockets como solución, y anticipa su coste cuando hay millones de usuarios."
+      },
+      "relacionados": [
+        "api-rest-y-metodos-http",
+        "colas-y-eventos",
+        "escalado-horizontal-y-balanceo",
+        "event-loop"
+      ]
+    },
+    {
+      "id": "condiciones-de-carrera",
+      "titulo": "Condiciones de carrera y operaciones atómicas",
+      "familia": "backend",
+      "fichas_origen": [
+        {
+          "video": "Sc-rjCODBDY",
+          "concepto_id": "concurrencia-y-operaciones-atomicas"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "Rla0IMxIlNc",
+          "concepto_id": "estado-en-frontend"
+        }
+      ],
+      "cita_principal": {
+        "video": "Sc-rjCODBDY",
+        "concepto_id": "concurrencia-y-operaciones-atomicas",
+        "titulo_video": "Problema REAL de DISEÑO de SISTEMAS (Visto en entrevista para posición de ingeniero de SOFTWARE)",
+        "minuto": "05:47",
+        "url": "https://www.youtube.com/watch?v=Sc-rjCODBDY&t=347s",
+        "que_cuenta": "Explica con una línea de tiempo cómo se pierden incrementos y cómo la atomicidad lo evita."
+      },
+      "relacionados": [
+        "transacciones-acid",
+        "idempotencia",
+        "event-loop",
+        "api-rest-y-metodos-http"
+      ]
+    },
+    {
+      "id": "del-url-a-la-pagina",
+      "titulo": "De la URL a la página",
+      "familia": "frontend",
+      "fichas_origen": [
+        {
+          "video": "Rla0IMxIlNc",
+          "concepto_id": "del-url-a-la-pagina"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "Rla0IMxIlNc",
+        "concepto_id": "del-url-a-la-pagina",
+        "titulo_video": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+        "minuto": "00:31",
+        "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=31s",
+        "que_cuenta": "Recorre lo que ocurre al escribir una URL y presenta HTML, CSS y JavaScript como las tres piezas del frontend."
+      },
+      "relacionados": [
+        "dom-y-dom-virtual",
+        "event-loop",
+        "renderizado-csr-ssr-ssg",
+        "cdn",
+        "api-rest-y-metodos-http"
+      ]
+    },
+    {
+      "id": "dom-y-dom-virtual",
+      "titulo": "DOM y DOM virtual",
+      "familia": "frontend",
+      "fichas_origen": [
+        {
+          "video": "Rla0IMxIlNc",
+          "concepto_id": "dom"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "Rla0IMxIlNc",
+          "concepto_id": "dom-virtual"
+        }
+      ],
+      "cita_principal": {
+        "video": "Rla0IMxIlNc",
+        "concepto_id": "dom",
+        "titulo_video": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+        "minuto": "03:37",
+        "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=217s",
+        "que_cuenta": "Distingue el HTML como plano del DOM como estructura ya construida con la que se interactúa."
+      },
+      "relacionados": [
+        "del-url-a-la-pagina",
+        "event-loop",
+        "arboles-heaps-y-tries",
+        "renderizado-csr-ssr-ssg",
+        "observer"
+      ]
+    },
+    {
+      "id": "event-loop",
+      "titulo": "El bucle de eventos de JavaScript",
+      "familia": "frontend",
+      "fichas_origen": [
+        {
+          "video": "Rla0IMxIlNc",
+          "concepto_id": "event-loop"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "Rla0IMxIlNc",
+        "concepto_id": "event-loop",
+        "titulo_video": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+        "minuto": "04:40",
+        "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=280s",
+        "que_cuenta": "Usa la analogía de los Sims para explicar el bucle de eventos y distingue microtareas de macrotareas."
+      },
+      "relacionados": [
+        "dom-y-dom-virtual",
+        "pilas-y-colas",
+        "condiciones-de-carrera",
+        "websockets-y-tiempo-real"
+      ]
+    },
+    {
+      "id": "renderizado-csr-ssr-ssg",
+      "titulo": "Renderizado en cliente, servidor o estático (CSR, SSR, SSG)",
+      "familia": "frontend",
+      "fichas_origen": [
+        {
+          "video": "Rla0IMxIlNc",
+          "concepto_id": "metodos-de-renderizado"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "Rla0IMxIlNc",
+        "concepto_id": "metodos-de-renderizado",
+        "titulo_video": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+        "minuto": "13:56",
+        "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=836s",
+        "que_cuenta": "Compara CSR, SSR y SSG según los tiempos de carga e interactividad y recomienda explorar Astro."
+      },
+      "relacionados": [
+        "del-url-a-la-pagina",
+        "dom-y-dom-virtual",
+        "cdn",
+        "cache"
+      ]
+    },
+    {
+      "id": "tipos-de-bases-de-datos",
+      "titulo": "Bases de datos relacionales y no relacionales",
+      "familia": "bases-de-datos",
+      "fichas_origen": [
+        {
+          "video": "xz1fJ7M2g-o",
+          "concepto_id": "modelo-relacional"
+        },
+        {
+          "video": "xz1fJ7M2g-o",
+          "concepto_id": "tipos-no-relacionales"
+        },
+        {
+          "video": "vvsqP1f1JJs",
+          "concepto_id": "bases-de-datos-relacionales"
+        },
+        {
+          "video": "vvsqP1f1JJs",
+          "concepto_id": "bases-de-datos-clave-valor"
+        },
+        {
+          "video": "vvsqP1f1JJs",
+          "concepto_id": "bases-de-datos-de-documentos"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "vvsqP1f1JJs",
+          "concepto_id": "bases-de-datos-de-grafos"
+        },
+        {
+          "video": "vvsqP1f1JJs",
+          "concepto_id": "bases-de-datos-de-series-temporales"
+        }
+      ],
+      "cita_principal": {
+        "video": "xz1fJ7M2g-o",
+        "concepto_id": "modelo-relacional",
+        "titulo_video": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos",
+        "minuto": "02:04",
+        "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=124s",
+        "que_cuenta": "Presenta el modelo relacional, sus tablas y su capacidad de relacionar entidades, y aclara la confusión con SQL."
+      },
+      "relacionados": [
+        "normalizacion",
+        "indices-de-base-de-datos",
+        "teorema-cap",
+        "modelado-por-patrones-de-acceso",
+        "replicacion-y-sharding"
+      ]
+    },
+    {
+      "id": "normalizacion",
+      "titulo": "Normalización y desnormalización",
+      "familia": "bases-de-datos",
+      "fichas_origen": [
+        {
+          "video": "xz1fJ7M2g-o",
+          "concepto_id": "normalizacion"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "xz1fJ7M2g-o",
+        "concepto_id": "normalizacion",
+        "titulo_video": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos",
+        "minuto": "16:31",
+        "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=991s",
+        "que_cuenta": "Recorre las tres formas normales con un ejemplo de pedidos, hasta llegar a una estructura sin repeticiones."
+      },
+      "relacionados": [
+        "tipos-de-bases-de-datos",
+        "indices-de-base-de-datos",
+        "modelado-por-patrones-de-acceso",
+        "transacciones-acid"
+      ]
+    },
+    {
+      "id": "indices-de-base-de-datos",
+      "titulo": "Índices de base de datos",
+      "familia": "bases-de-datos",
+      "fichas_origen": [
+        {
+          "video": "xz1fJ7M2g-o",
+          "concepto_id": "indices-de-base-de-datos"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "waHk1grLR5U",
+          "concepto_id": "motor-de-busqueda-elasticsearch"
+        }
+      ],
+      "cita_principal": {
+        "video": "xz1fJ7M2g-o",
+        "concepto_id": "indices-de-base-de-datos",
+        "titulo_video": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos",
+        "minuto": "14:27",
+        "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=867s",
+        "que_cuenta": "Explica por qué se vuelven lentas las consultas, cómo lo evita un índice en árbol y qué coste tiene en las escrituras."
+      },
+      "relacionados": [
+        "arboles-heaps-y-tries",
+        "busqueda-binaria",
+        "tipos-de-bases-de-datos",
+        "normalizacion",
+        "indexacion-geoespacial",
+        "embeddings"
+      ]
+    },
+    {
+      "id": "transacciones-acid",
+      "titulo": "Transacciones y ACID",
+      "familia": "bases-de-datos",
+      "fichas_origen": [
+        {
+          "video": "l3HJsXA-Fa4",
+          "concepto_id": "transacciones-y-acid"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "l3HJsXA-Fa4",
+        "concepto_id": "transacciones-y-acid",
+        "titulo_video": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos",
+        "minuto": "16:02",
+        "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=962s",
+        "que_cuenta": "Introduce las transacciones y recorre las cuatro letras de ACID con el ejemplo de dos ingresos simultáneos en una cuenta."
+      },
+      "relacionados": [
+        "condiciones-de-carrera",
+        "teorema-cap",
+        "idempotencia",
+        "tipos-de-bases-de-datos"
+      ]
+    },
+    {
+      "id": "teorema-cap",
+      "titulo": "Teorema CAP (y ACID frente a BASE)",
+      "familia": "bases-de-datos",
+      "fichas_origen": [
+        {
+          "video": "l3HJsXA-Fa4",
+          "concepto_id": "teorema-cap"
+        },
+        {
+          "video": "xz1fJ7M2g-o",
+          "concepto_id": "teorema-cap"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "l3HJsXA-Fa4",
+        "concepto_id": "teorema-cap",
+        "titulo_video": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos",
+        "minuto": "20:08",
+        "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=1208s",
+        "que_cuenta": "Enuncia el teorema, define cada propiedad y lo ilustra con un caso de datos desactualizados en una red social."
+      },
+      "relacionados": [
+        "transacciones-acid",
+        "replicacion-y-sharding",
+        "tipos-de-bases-de-datos",
+        "observabilidad-y-slo"
+      ]
+    },
+    {
+      "id": "replicacion-y-sharding",
+      "titulo": "Réplicas de lectura y sharding",
+      "familia": "bases-de-datos",
+      "fichas_origen": [
+        {
+          "video": "xz1fJ7M2g-o",
+          "concepto_id": "escalado-y-sharding"
+        },
+        {
+          "video": "dbLQ_0Ivg4U",
+          "concepto_id": "replicas-de-lectura"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "xz1fJ7M2g-o",
+        "concepto_id": "escalado-y-sharding",
+        "titulo_video": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos",
+        "minuto": "08:44",
+        "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=524s",
+        "que_cuenta": "Explica qué pasa al crecer los datos y contrapone escalar en vertical y en horizontal, con el ejemplo del sharding por región."
+      },
+      "relacionados": [
+        "teorema-cap",
+        "cqrs",
+        "escalado-horizontal-y-balanceo",
+        "diseno-de-sistemas",
+        "modelado-por-patrones-de-acceso"
+      ]
+    },
+    {
+      "id": "modelado-por-patrones-de-acceso",
+      "titulo": "Modelar desde las consultas (DynamoDB)",
+      "familia": "bases-de-datos",
+      "fichas_origen": [
+        {
+          "video": "aU_g_cOia1E",
+          "concepto_id": "dynamodb-patrones-de-acceso"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "aU_g_cOia1E",
+        "concepto_id": "dynamodb-patrones-de-acceso",
+        "titulo_video": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+        "minuto": "2:37:09",
+        "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=9429s",
+        "que_cuenta": "Contrasta SQL con DynamoDB, explica el reparto en particiones por hash y enseña cómo modela las claves de su app de cuestionarios."
+      },
+      "relacionados": [
+        "tipos-de-bases-de-datos",
+        "normalizacion",
+        "tabla-hash",
+        "serverless",
+        "replicacion-y-sharding"
+      ]
+    },
+    {
+      "id": "nube-regiones-y-responsabilidad-compartida",
+      "titulo": "La nube: regiones, zonas y responsabilidad compartida",
+      "familia": "cloud-devops",
+      "fichas_origen": [
+        {
+          "video": "aU_g_cOia1E",
+          "concepto_id": "regiones-zonas-y-responsabilidad-compartida"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "FhQfG-Q4wL4",
+          "concepto_id": "concepto-de-nube"
+        }
+      ],
+      "cita_principal": {
+        "video": "aU_g_cOia1E",
+        "concepto_id": "regiones-zonas-y-responsabilidad-compartida",
+        "titulo_video": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+        "minuto": "0:22:35",
+        "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=1355s",
+        "que_cuenta": "Dibuja en la pizarra región, zonas, la caída de un edificio y el reparto de responsabilidades, y lo ordena después en un espectro de control."
+      },
+      "relacionados": [
+        "iam-y-minimo-privilegio",
+        "serverless",
+        "almacenamiento-de-objetos",
+        "circuit-breaker-y-fallos-en-cascada",
+        "observabilidad-y-slo"
+      ]
+    },
+    {
+      "id": "iam-y-minimo-privilegio",
+      "titulo": "IAM y mínimo privilegio",
+      "familia": "cloud-devops",
+      "fichas_origen": [
+        {
+          "video": "aU_g_cOia1E",
+          "concepto_id": "gestion-de-identidad-y-permisos-iam"
+        },
+        {
+          "video": "FhQfG-Q4wL4",
+          "concepto_id": "iam-y-costes-aws"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "aU_g_cOia1E",
+        "concepto_id": "gestion-de-identidad-y-permisos-iam",
+        "titulo_video": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+        "minuto": "3:36:03",
+        "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=12963s",
+        "que_cuenta": "Presenta las cuatro preguntas que resuelve IAM, enseña acciones reales de S3 y DynamoDB y recorre una política y un rol en JSON."
+      },
+      "relacionados": [
+        "autenticacion-y-autorizacion",
+        "nube-regiones-y-responsabilidad-compartida",
+        "prompt-injection",
+        "almacenamiento-de-objetos"
+      ]
+    },
+    {
+      "id": "almacenamiento-de-objetos",
+      "titulo": "Almacenamiento de objetos (S3) y webs estáticas",
+      "familia": "cloud-devops",
+      "fichas_origen": [
+        {
+          "video": "8OcPdAbSKMU",
+          "concepto_id": "almacenamiento-de-objetos-y-metadatos"
+        },
+        {
+          "video": "aU_g_cOia1E",
+          "concepto_id": "sitio-estatico-s3-cloudfront-oac"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "FhQfG-Q4wL4",
+          "concepto_id": "almacenamiento-en-aws"
+        }
+      ],
+      "cita_principal": {
+        "video": "8OcPdAbSKMU",
+        "concepto_id": "almacenamiento-de-objetos-y-metadatos",
+        "titulo_video": "La INFRAESTRUCTURA detrás de TikTok",
+        "minuto": "02:34",
+        "url": "https://www.youtube.com/watch?v=8OcPdAbSKMU&t=154s",
+        "que_cuenta": "Propone guardar los vídeos en un almacén tipo S3 y registrar enlaces y etiquetas en una base de metadatos."
+      },
+      "relacionados": [
+        "cdn",
+        "iam-y-minimo-privilegio",
+        "serverless",
+        "tipos-de-bases-de-datos",
+        "nube-regiones-y-responsabilidad-compartida"
+      ]
+    },
+    {
+      "id": "serverless",
+      "titulo": "Serverless: funciones bajo demanda",
+      "familia": "cloud-devops",
+      "fichas_origen": [
+        {
+          "video": "aU_g_cOia1E",
+          "concepto_id": "funciones-lambda-y-api-gateway"
+        },
+        {
+          "video": "q3YQy1lJutw",
+          "concepto_id": "serverless-y-su-relacion-con-los-microservicios"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "FhQfG-Q4wL4",
+          "concepto_id": "espectro-de-computo-aws"
+        },
+        {
+          "video": "RPEM2Kx5-JE",
+          "concepto_id": "step-functions-y-coste-por-transicion"
+        },
+        {
+          "video": "RPEM2Kx5-JE",
+          "concepto_id": "elegir-tecnologia-segun-caso-de-uso"
+        }
+      ],
+      "cita_principal": {
+        "video": "aU_g_cOia1E",
+        "concepto_id": "funciones-lambda-y-api-gateway",
+        "titulo_video": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+        "minuto": "1:56:05",
+        "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=6965s",
+        "que_cuenta": "Define serverless, enseña funciones reales de la app de ejemplo, compara una función por endpoint con un servidor único y conecta rutas con disparadores."
+      },
+      "relacionados": [
+        "contenedores-docker",
+        "monolito-y-microservicios",
+        "colas-y-eventos",
+        "nube-regiones-y-responsabilidad-compartida",
+        "escalado-horizontal-y-balanceo"
+      ]
+    },
+    {
+      "id": "contenedores-docker",
+      "titulo": "Contenedores frente a máquinas virtuales (Docker)",
+      "familia": "cloud-devops",
+      "fichas_origen": [
+        {
+          "video": "Uu49ID0NBRQ",
+          "concepto_id": "contenerizacion"
+        },
+        {
+          "video": "Uu49ID0NBRQ",
+          "concepto_id": "contenedor-vs-maquina-virtual"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "Uu49ID0NBRQ",
+          "concepto_id": "imagenes-y-docker-hub"
+        },
+        {
+          "video": "Uu49ID0NBRQ",
+          "concepto_id": "docker-run-y-puertos"
+        },
+        {
+          "video": "Uu49ID0NBRQ",
+          "concepto_id": "contenedores-en-segundo-plano"
+        },
+        {
+          "video": "8d4YarXk-ws",
+          "concepto_id": "contenerizar-el-servidor-con-docker"
+        }
+      ],
+      "cita_principal": {
+        "video": "Uu49ID0NBRQ",
+        "concepto_id": "contenerizacion",
+        "titulo_video": "¿Qué es DOCKER y como funciona? 🐋| Tutorial Docker #1",
+        "minuto": "00:30",
+        "url": "https://www.youtube.com/watch?v=Uu49ID0NBRQ&t=30s",
+        "que_cuenta": "Introduce la contenerización y qué significa que una aplicación sea autocontenida."
+      },
+      "relacionados": [
+        "orquestacion-de-contenedores",
+        "serverless",
+        "infraestructura-como-codigo",
+        "devops-y-ci-cd"
+      ]
+    },
+    {
+      "id": "orquestacion-de-contenedores",
+      "titulo": "Orquestación de contenedores",
+      "familia": "cloud-devops",
+      "fichas_origen": [
+        {
+          "video": "dS8o50otIfo",
+          "concepto_id": "docker-swarm-cluster"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "dS8o50otIfo",
+          "concepto_id": "stack-de-servicios-y-balanceo"
+        },
+        {
+          "video": "RPEM2Kx5-JE",
+          "concepto_id": "contenedores-ecs-y-escalado"
+        }
+      ],
+      "cita_principal": {
+        "video": "dS8o50otIfo",
+        "concepto_id": "docker-swarm-cluster",
+        "titulo_video": "CONSTRUYE tu PROPIO MICROSERVICIO",
+        "minuto": "08:13",
+        "url": "https://www.youtube.com/watch?v=dS8o50otIfo&t=493s",
+        "que_cuenta": "Monta tres servidores en la nube, inicializa el swarm en el manager y une dos workers con el token."
+      },
+      "relacionados": [
+        "contenedores-docker",
+        "escalado-horizontal-y-balanceo",
+        "monolito-y-microservicios",
+        "infraestructura-como-codigo"
+      ]
+    },
+    {
+      "id": "infraestructura-como-codigo",
+      "titulo": "Infraestructura como código (Terraform)",
+      "familia": "cloud-devops",
+      "fichas_origen": [
+        {
+          "video": "PnjZcRvEo0o",
+          "concepto_id": "infraestructura-como-codigo"
+        },
+        {
+          "video": "UTNbLoZCOgM",
+          "concepto_id": "infraestructura-como-codigo"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "PnjZcRvEo0o",
+          "concepto_id": "terraform"
+        },
+        {
+          "video": "PnjZcRvEo0o",
+          "concepto_id": "providers-de-terraform"
+        },
+        {
+          "video": "PnjZcRvEo0o",
+          "concepto_id": "terraform-plan-apply"
+        }
+      ],
+      "cita_principal": {
+        "video": "PnjZcRvEo0o",
+        "concepto_id": "infraestructura-como-codigo",
+        "titulo_video": "EVITA volverte LOCO gestionando SERVIDORES 🤯 | Infraestructura como código",
+        "minuto": "00:30",
+        "url": "https://www.youtube.com/watch?v=PnjZcRvEo0o&t=30s",
+        "que_cuenta": "Explica por qué crece la complejidad de la infraestructura y qué problemas trae gestionarla a mano."
+      },
+      "relacionados": [
+        "devops-y-ci-cd",
+        "contenedores-docker",
+        "git-ramas-y-merge",
+        "nube-regiones-y-responsabilidad-compartida"
+      ]
+    },
+    {
+      "id": "devops-y-ci-cd",
+      "titulo": "DevOps e integración y despliegue continuos",
+      "familia": "cloud-devops",
+      "fichas_origen": [
+        {
+          "video": "UTNbLoZCOgM",
+          "concepto_id": "integracion-continua-y-despliegue-continuo"
+        },
+        {
+          "video": "UTNbLoZCOgM",
+          "concepto_id": "cultura-devops-y-cultura-sin-culpa"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "UTNbLoZCOgM",
+          "concepto_id": "shift-left-calidad-temprana"
+        },
+        {
+          "video": "7bjrpHF2D9M",
+          "concepto_id": "entrega-continua-en-xp"
+        },
+        {
+          "video": "WP2yXIEDJ9c",
+          "concepto_id": "trunk-based-development-y-flags"
+        }
+      ],
+      "cita_principal": {
+        "video": "UTNbLoZCOgM",
+        "concepto_id": "integracion-continua-y-despliegue-continuo",
+        "titulo_video": "Todo lo que necesitas saber de DevOps en 20 minutos",
+        "minuto": "05:11",
+        "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM&t=311s",
+        "que_cuenta": "Separa las dos prácticas, que se suelen explicar juntas, y describe qué exige cada una."
+      },
+      "relacionados": [
+        "feature-flags",
+        "infraestructura-como-codigo",
+        "piramide-de-testing",
+        "calidad-automatica-del-codigo",
+        "observabilidad-y-slo",
+        "git-ramas-y-merge"
+      ]
+    },
+    {
+      "id": "feature-flags",
+      "titulo": "Feature flags y despliegue gradual (canary)",
+      "familia": "cloud-devops",
+      "fichas_origen": [
+        {
+          "video": "WP2yXIEDJ9c",
+          "concepto_id": "feature-flags"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "WP2yXIEDJ9c",
+          "concepto_id": "separar-despliegue-de-lanzamiento"
+        },
+        {
+          "video": "WP2yXIEDJ9c",
+          "concepto_id": "rollout-gradual-y-canary"
+        },
+        {
+          "video": "WP2yXIEDJ9c",
+          "concepto_id": "ab-testing-con-flags"
+        },
+        {
+          "video": "WP2yXIEDJ9c",
+          "concepto_id": "limpieza-de-flags"
+        }
+      ],
+      "cita_principal": {
+        "video": "WP2yXIEDJ9c",
+        "concepto_id": "feature-flags",
+        "titulo_video": "¿Deploy directo a Producción? Así lo hacen Sin Miedo",
+        "minuto": "01:01",
+        "url": "https://www.youtube.com/watch?v=WP2yXIEDJ9c&t=61s",
+        "que_cuenta": "Explica con el ejemplo de un rediseño qué es una bandera de característica y cómo se aplica a un porcentaje de usuarios."
+      },
+      "relacionados": [
+        "devops-y-ci-cd",
+        "observabilidad-y-slo",
+        "git-ramas-y-merge"
+      ]
+    },
+    {
+      "id": "observabilidad-y-slo",
+      "titulo": "Observabilidad y disponibilidad (SLI, SLO, SLA)",
+      "familia": "cloud-devops",
+      "fichas_origen": [
+        {
+          "video": "UTNbLoZCOgM",
+          "concepto_id": "monitoreo-y-observabilidad"
+        },
+        {
+          "video": "2nEiIG-xca4",
+          "concepto_id": "observabilidad-logs-metricas-y-trazas"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "UTNbLoZCOgM",
+          "concepto_id": "disponibilidad-nueves-sla-sli-slo"
+        },
+        {
+          "video": "aU_g_cOia1E",
+          "concepto_id": "cloudwatch-logs-y-metricas"
+        }
+      ],
+      "cita_principal": {
+        "video": "UTNbLoZCOgM",
+        "concepto_id": "monitoreo-y-observabilidad",
+        "titulo_video": "Todo lo que necesitas saber de DevOps en 20 minutos",
+        "minuto": "08:48",
+        "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM&t=528s",
+        "que_cuenta": "Distingue monitoreo y observabilidad con ejemplos, desarrolla los tres pilares y enumera herramientas."
+      },
+      "relacionados": [
+        "circuit-breaker-y-fallos-en-cascada",
+        "devops-y-ci-cd",
+        "feature-flags",
+        "teorema-cap",
+        "nube-regiones-y-responsabilidad-compartida"
+      ]
+    },
+    {
+      "id": "git-ramas-y-merge",
+      "titulo": "Git: ramas, merge y conflictos",
+      "familia": "herramientas",
+      "fichas_origen": [
+        {
+          "video": "QvmjNtrFiuk",
+          "concepto_id": "ramas-git"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "QvmjNtrFiuk",
+          "concepto_id": "merge-y-conflictos"
+        }
+      ],
+      "cita_principal": {
+        "video": "QvmjNtrFiuk",
+        "concepto_id": "ramas-git",
+        "titulo_video": "Cómo Aprender a Programar Desde Cero | Curso Completo de Introducción a la Programación",
+        "minuto": "57:01",
+        "url": "https://www.youtube.com/watch?v=QvmjNtrFiuk&t=3421s",
+        "que_cuenta": "Dibuja la bifurcación del historial, explica para qué sirven las ramas en equipo y crea una nueva en la terminal."
+      },
+      "relacionados": [
+        "calidad-automatica-del-codigo",
+        "devops-y-ci-cd",
+        "feature-flags",
+        "infraestructura-como-codigo"
+      ]
+    },
+    {
+      "id": "terminal-y-bash",
+      "titulo": "La terminal y los scripts de Bash",
+      "familia": "herramientas",
+      "fichas_origen": [
+        {
+          "video": "yra-6WrYA_Y",
+          "concepto_id": "navegacion-por-terminal"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "yra-6WrYA_Y",
+          "concepto_id": "scripts-bash-y-permisos"
+        },
+        {
+          "video": "yra-6WrYA_Y",
+          "concepto_id": "borrar-y-ayuda-en-terminal"
+        }
+      ],
+      "cita_principal": {
+        "video": "yra-6WrYA_Y",
+        "concepto_id": "navegacion-por-terminal",
+        "titulo_video": "Cómo utilizar la TERMINAL | Comandos básicos de BASH",
+        "minuto": "02:02",
+        "url": "https://www.youtube.com/watch?v=yra-6WrYA_Y&t=122s",
+        "que_cuenta": "Recorre los primeros comandos (ls, mkdir, cd, touch), los directorios especiales y el autocompletado."
+      },
+      "relacionados": [
+        "git-ramas-y-merge",
+        "contenedores-docker",
+        "infraestructura-como-codigo"
+      ]
+    },
+    {
+      "id": "calidad-automatica-del-codigo",
+      "titulo": "Linters, formateadores y hooks antes del commit",
+      "familia": "herramientas",
+      "fichas_origen": [
+        {
+          "video": "PG4q3zEkzw0",
+          "concepto_id": "verificacion-antes-del-commit"
+        },
+        {
+          "video": "PG4q3zEkzw0",
+          "concepto_id": "linter-eslint"
+        },
+        {
+          "video": "PG4q3zEkzw0",
+          "concepto_id": "formateador-prettier"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "PG4q3zEkzw0",
+          "concepto_id": "conventional-commits"
+        },
+        {
+          "video": "PG4q3zEkzw0",
+          "concepto_id": "git-hooks-con-husky"
+        }
+      ],
+      "cita_principal": {
+        "video": "PG4q3zEkzw0",
+        "concepto_id": "verificacion-antes-del-commit",
+        "titulo_video": "¡SE ACABARON las discusiones de ESTILO en el CÓDIGO!",
+        "minuto": "15:40",
+        "url": "https://www.youtube.com/watch?v=PG4q3zEkzw0&t=940s",
+        "que_cuenta": "Configura el hook previo al commit con Prettier y ESLint y muestra un commit rechazado y otro aceptado."
+      },
+      "relacionados": [
+        "git-ramas-y-merge",
+        "devops-y-ci-cd",
+        "refactorizacion-y-code-smells",
+        "compiladores-e-interpretes",
+        "harness-engineering"
+      ]
+    },
+    {
+      "id": "scrum",
+      "titulo": "Scrum",
+      "familia": "proceso",
+      "fichas_origen": [
+        {
+          "video": "DT2NEBCAPHw",
+          "concepto_id": "scrum-premisa-y-origen"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "DT2NEBCAPHw",
+          "concepto_id": "sprints-y-reuniones-scrum"
+        },
+        {
+          "video": "DT2NEBCAPHw",
+          "concepto_id": "roles-de-scrum"
+        }
+      ],
+      "cita_principal": {
+        "video": "DT2NEBCAPHw",
+        "concepto_id": "scrum-premisa-y-origen",
+        "titulo_video": "Scrum y Metodologías Ágiles en INGENIERÍA INFORMÁTICA",
+        "minuto": "00:30",
+        "url": "https://www.youtube.com/watch?v=DT2NEBCAPHw&t=30s",
+        "que_cuenta": "Presenta Scrum como marco que acepta los cambios de requisitos y repasa su origen en 1986."
+      },
+      "relacionados": [
+        "cascada-y-agil",
+        "estimacion-de-tareas",
+        "tdd"
+      ]
+    },
+    {
+      "id": "cascada-y-agil",
+      "titulo": "Cascada frente a metodologías ágiles (y XP)",
+      "familia": "proceso",
+      "fichas_origen": [
+        {
+          "video": "uxlOPJC3NzY",
+          "concepto_id": "metodologia-en-cascada"
+        },
+        {
+          "video": "uxlOPJC3NzY",
+          "concepto_id": "metodologias-agiles"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "uxlOPJC3NzY",
+          "concepto_id": "eleccion-de-metodologia"
+        },
+        {
+          "video": "7bjrpHF2D9M",
+          "concepto_id": "extreme-programming-ciclos-cortos"
+        },
+        {
+          "video": "7bjrpHF2D9M",
+          "concepto_id": "adaptar-las-practicas-al-equipo"
+        }
+      ],
+      "cita_principal": {
+        "video": "uxlOPJC3NzY",
+        "concepto_id": "metodologia-en-cascada",
+        "titulo_video": "Como PLANIFICAR un PROYECTO de SOFTWARE | Metodologías WATERFALL o AGILE",
+        "minuto": "01:34",
+        "url": "https://www.youtube.com/watch?v=uxlOPJC3NzY&t=94s",
+        "que_cuenta": "Describe la metodología en cascada, su origen industrial y por qué resulta rígida en software."
+      },
+      "relacionados": [
+        "scrum",
+        "estimacion-de-tareas",
+        "devops-y-ci-cd",
+        "spec-driven-development"
+      ]
+    },
+    {
+      "id": "tdd",
+      "titulo": "TDD: desarrollo guiado por pruebas",
+      "familia": "proceso",
+      "fichas_origen": [
+        {
+          "video": "6uBOlGrcj4A",
+          "concepto_id": "tdd-y-refactor"
+        },
+        {
+          "video": "7bjrpHF2D9M",
+          "concepto_id": "tdd-desarrollo-guiado-por-pruebas"
+        },
+        {
+          "video": "PoXC6XcVa1M",
+          "concepto_id": "tdd-con-agentes"
+        }
+      ],
+      "absorbe": [],
+      "cita_principal": {
+        "video": "6uBOlGrcj4A",
+        "concepto_id": "tdd-y-refactor",
+        "titulo_video": "¿Sabes lo que significa Refactorizar?",
+        "minuto": "05:09",
+        "url": "https://www.youtube.com/watch?v=6uBOlGrcj4A&t=309s",
+        "que_cuenta": "Explica con la imagen de los tres sombreros cómo el ciclo de pruebas, código y refactor protege el comportamiento durante los cambios."
+      },
+      "relacionados": [
+        "piramide-de-testing",
+        "cobertura-y-mutation-testing",
+        "refactorizacion-y-code-smells",
+        "spec-driven-development",
+        "cascada-y-agil"
+      ]
+    },
+    {
+      "id": "piramide-de-testing",
+      "titulo": "Tipos de prueba y pirámide de testing",
+      "familia": "proceso",
+      "fichas_origen": [
+        {
+          "video": "PQYeWODU8Lo",
+          "concepto_id": "piramide-de-testing"
+        },
+        {
+          "video": "PQYeWODU8Lo",
+          "concepto_id": "tipos-de-test-unitario-integracion-y-e2e"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "PQYeWODU8Lo",
+          "concepto_id": "mocks-frente-a-contenedores-reales"
+        },
+        {
+          "video": "PQYeWODU8Lo",
+          "concepto_id": "integracion-contra-la-api"
+        }
+      ],
+      "cita_principal": {
+        "video": "PQYeWODU8Lo",
+        "concepto_id": "piramide-de-testing",
+        "titulo_video": "¿Estamos haciendo MAL los tests de software?",
+        "minuto": "07:14",
+        "url": "https://www.youtube.com/watch?v=PQYeWODU8Lo&t=434s",
+        "que_cuenta": "Describe los tres niveles de la pirámide con su coste y adelanta que la aplicaría con matices."
+      },
+      "relacionados": [
+        "tdd",
+        "cobertura-y-mutation-testing",
+        "devops-y-ci-cd",
+        "tipado-estatico-y-dinamico",
+        "singleton"
+      ]
+    },
+    {
+      "id": "cobertura-y-mutation-testing",
+      "titulo": "Cobertura de código y mutation testing",
+      "familia": "proceso",
+      "fichas_origen": [
+        {
+          "video": "PQYeWODU8Lo",
+          "concepto_id": "trampa-del-coverage"
+        },
+        {
+          "video": "PoXC6XcVa1M",
+          "concepto_id": "mutation-testing"
+        },
+        {
+          "video": "pBANOHIhmFI",
+          "concepto_id": "mutation-testing"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "PQYeWODU8Lo",
+          "concepto_id": "testear-lo-que-puede-romperse"
+        },
+        {
+          "video": "pBANOHIhmFI",
+          "concepto_id": "metrica-crap"
+        }
+      ],
+      "cita_principal": {
+        "video": "PQYeWODU8Lo",
+        "concepto_id": "trampa-del-coverage",
+        "titulo_video": "¿Estamos haciendo MAL los tests de software?",
+        "minuto": "11:52",
+        "url": "https://www.youtube.com/watch?v=PQYeWODU8Lo&t=712s",
+        "que_cuenta": "Explica qué mide la cobertura y la desmonta con el ejemplo de una suma que siempre devuelve tres."
+      },
+      "relacionados": [
+        "piramide-de-testing",
+        "tdd",
+        "refactorizacion-y-code-smells",
+        "harness-engineering"
+      ]
+    },
+    {
+      "id": "estimacion-de-tareas",
+      "titulo": "Estimar tareas de software",
+      "familia": "proceso",
+      "fichas_origen": [
+        {
+          "video": "Wu-54tO-njc",
+          "concepto_id": "incertidumbre-en-estimaciones"
+        }
+      ],
+      "absorbe": [
+        {
+          "video": "Wu-54tO-njc",
+          "concepto_id": "estimacion-optimista-pesimista"
+        },
+        {
+          "video": "Wu-54tO-njc",
+          "concepto_id": "estimacion-total-del-proyecto"
+        }
+      ],
+      "cita_principal": {
+        "video": "Wu-54tO-njc",
+        "concepto_id": "incertidumbre-en-estimaciones",
+        "titulo_video": "Cómo ESTIMAR tareas de Software",
+        "minuto": "00:32",
+        "url": "https://www.youtube.com/watch?v=Wu-54tO-njc&t=32s",
+        "que_cuenta": "Explica por qué las estimaciones fallan por la incertidumbre y defiende dar rangos en lugar de fechas cerradas."
+      },
+      "relacionados": [
+        "scrum",
+        "cascada-y-agil"
+      ]
+    }
+  ],
+  "descartados": [
+    {
+      "video": "8d4YarXk-ws",
+      "concepto_id": "like-mutuo-y-match",
+      "motivo": "Lógica de producto de una app concreta (likes y matches), sin concepto técnico general"
+    },
+    {
+      "video": "8d4YarXk-ws",
+      "concepto_id": "cliente-flutter-con-estado",
+      "motivo": "Demostración de un framework concreto (Flutter); el patrón de estado ya se cubre en frontend"
+    },
+    {
+      "video": "HYsJyI2z2sQ",
+      "concepto_id": "suma-de-tres-numeros",
+      "motivo": "Ejercicio concreto de Advent of Code: resolución de un enunciado, sin concepto de fondo con fuente propia; el vídeo deja abierta la mejora"
+    },
+    {
+      "video": "HoT3y-L2t20",
+      "concepto_id": "normalizacion-de-texto",
+      "motivo": "Detalle de implementación de un ejercicio de entrevista"
+    },
+    {
+      "video": "MgMDhF8K3F4",
+      "concepto_id": "excepciones-como-control-de-flujo",
+      "motivo": "Truco forzado por un reto; usar excepciones para el flujo normal es un antipatrón"
+    },
+    {
+      "video": "QvmjNtrFiuk",
+      "concepto_id": "algebra-booleana",
+      "motivo": "Contenido de iniciación tratado de pasada en un curso de 164 min; sin vídeo propio ni hueco en las rutas"
+    },
+    {
+      "video": "Rdcv7tJGAtU",
+      "concepto_id": "ataque-del-51",
+      "motivo": "Tangencial al temario (cadenas de bloques) y con datos de 2021"
+    },
+    {
+      "video": "Rdcv7tJGAtU",
+      "concepto_id": "prueba-de-participacion",
+      "motivo": "Tangencial y desactualizado: describe como en curso el paso de Ethereum a PoS, completado en 2022"
+    },
+    {
+      "video": "Z6xkNTDQwmE",
+      "concepto_id": "almacenamiento-de-mensajes-en-el-dispositivo",
+      "motivo": "Dato de arquitectura de un producto concreto, simplificado y probablemente desactualizado"
+    },
+    {
+      "video": "ZdXqJjTwT6g",
+      "concepto_id": "automatizacion-de-flujos-low-code",
+      "motivo": "Curso de una herramienta concreta (n8n); el mapa de temas ya lo marcaba como herramienta, no concepto"
+    },
+    {
+      "video": "ZdXqJjTwT6g",
+      "concepto_id": "triggers-de-flujo",
+      "motivo": "Curso de una herramienta concreta (n8n); el mapa de temas ya lo marcaba como herramienta, no concepto"
+    },
+    {
+      "video": "ZdXqJjTwT6g",
+      "concepto_id": "nodos-de-accion-e-integraciones",
+      "motivo": "Curso de una herramienta concreta (n8n); el mapa de temas ya lo marcaba como herramienta, no concepto"
+    },
+    {
+      "video": "ZdXqJjTwT6g",
+      "concepto_id": "flujos-como-json-versionable",
+      "motivo": "Curso de una herramienta concreta (n8n); el mapa de temas ya lo marcaba como herramienta, no concepto"
+    },
+    {
+      "video": "ZdXqJjTwT6g",
+      "concepto_id": "ia-en-flujos-de-automatizacion",
+      "motivo": "Curso de una herramienta concreta (n8n); el mapa de temas ya lo marcaba como herramienta, no concepto"
+    },
+    {
+      "video": "dGY1e_ebn4w",
+      "concepto_id": "parseo-de-entrada-de-problemas",
+      "motivo": "Ejercicio concreto de Advent of Code: resolución de un enunciado, sin concepto de fondo con fuente propia"
+    },
+    {
+      "video": "dGY1e_ebn4w",
+      "concepto_id": "simulacion-con-estado",
+      "motivo": "Ejercicio concreto de Advent of Code: resolución de un enunciado, sin concepto de fondo con fuente propia"
+    },
+    {
+      "video": "dGY1e_ebn4w",
+      "concepto_id": "ventana-deslizante",
+      "motivo": "Ejercicio concreto de Advent of Code: resolución de un enunciado, sin concepto de fondo con fuente propia; la explicación general de la técnica la añadió el redactor, no está en el vídeo"
+    },
+    {
+      "video": "fC-JHrqhsYY",
+      "concepto_id": "parseo-de-lineas-con-split",
+      "motivo": "Ejercicio concreto de Advent of Code: resolución de un enunciado, sin concepto de fondo con fuente propia"
+    },
+    {
+      "video": "fC-JHrqhsYY",
+      "concepto_id": "validacion-por-conteo-de-ocurrencias",
+      "motivo": "Ejercicio concreto de Advent of Code: resolución de un enunciado, sin concepto de fondo con fuente propia"
+    },
+    {
+      "video": "fC-JHrqhsYY",
+      "concepto_id": "validacion-por-posiciones-xor",
+      "motivo": "Ejercicio concreto de Advent of Code: resolución de un enunciado, sin concepto de fondo con fuente propia"
+    },
+    {
+      "video": "r7HNZReHvFE",
+      "concepto_id": "modelar-un-mapa-como-matriz",
+      "motivo": "Ejercicio concreto de Advent of Code: resolución de un enunciado, sin concepto de fondo con fuente propia"
+    },
+    {
+      "video": "r7HNZReHvFE",
+      "concepto_id": "indice-circular-con-modulo",
+      "motivo": "Ejercicio concreto de Advent of Code: resolución de un enunciado, sin concepto de fondo con fuente propia"
+    },
+    {
+      "video": "r7HNZReHvFE",
+      "concepto_id": "condicion-de-parada-del-recorrido",
+      "motivo": "Ejercicio concreto de Advent of Code: resolución de un enunciado, sin concepto de fondo con fuente propia"
+    },
+    {
+      "video": "r7HNZReHvFE",
+      "concepto_id": "parametrizar-la-pendiente",
+      "motivo": "Ejercicio concreto de Advent of Code: resolución de un enunciado, sin concepto de fondo con fuente propia"
+    }
+  ]
+}

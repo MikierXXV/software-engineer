@@ -1,0 +1,318 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Un productor a la izquierda y un servicio a la derecha. Sin cola, un pico de peticiones va directo al servicio y lo satura. Con cola, las peticiones se acumulan en espera y los trabajadores las toman a su ritmo. En la tercera opción, un bus de eventos reparte un aviso a varios suscriptores y se añade uno nuevo sin tocar al productor.",
+    "resolucion": "Una cola convierte el pico en espera y un bus de eventos desacopla a quien produce de quien escucha; el precio es complejidad y respuestas que ya no son inmediatas.",
+    "controles": [
+      {
+        "id": "modo",
+        "etiqueta": "Cómo se atiende",
+        "opciones": [
+          {
+            "id": "directo",
+            "etiqueta": "Directo"
+          },
+          {
+            "id": "cola",
+            "etiqueta": "Con cola",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "cola",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Cola",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "origen",
+                  "a": "t1",
+                  "quitar": true
+                },
+                {
+                  "de": "origen",
+                  "a": "cola"
+                },
+                {
+                  "de": "cola",
+                  "a": "t1"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Llega un pico: 100 peticiones de golpe a un servicio que solo atiende unas pocas a la vez.",
+                  "activos": [
+                    "origen"
+                  ],
+                  "sub": {
+                    "origen": "pico: 100"
+                  }
+                },
+                {
+                  "texto": "Ahora las peticiones entran en una cola, que acepta todas al instante y las guarda.",
+                  "mensajes": [
+                    {
+                      "de": "origen",
+                      "a": "cola",
+                      "etiqueta": "100"
+                    }
+                  ],
+                  "sub": {
+                    "cola": "en espera: 100"
+                  }
+                },
+                {
+                  "texto": "El trabajador toma tareas a su ritmo, sin que nadie más le empuje.",
+                  "mensajes": [
+                    {
+                      "de": "cola",
+                      "a": "t1",
+                      "etiqueta": "de 10 en 10"
+                    }
+                  ],
+                  "sub": {
+                    "cola": "en espera: 90"
+                  },
+                  "estados": {
+                    "t1": "ok"
+                  }
+                },
+                {
+                  "texto": "El pico se ha convertido en espera, no en caída. Se paga con respuestas que dejan de ser inmediatas.",
+                  "activos": [
+                    "cola"
+                  ],
+                  "sub": {
+                    "cola": "en espera: 40"
+                  }
+                },
+                {
+                  "texto": "Si el trabajo sigue acumulándose, se añaden más trabajadores sin tocar a quien produce.",
+                  "muestra": [
+                    "t2",
+                    "cola>t2"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "cola",
+                      "a": "t2",
+                      "etiqueta": "de 10 en 10"
+                    }
+                  ],
+                  "sub": {
+                    "cola": "en espera: 10"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "evento",
+            "etiqueta": "Evento a varios",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "origen",
+                  "x": 12,
+                  "y": 50,
+                  "etiqueta": "Productor",
+                  "sub": ""
+                },
+                {
+                  "id": "cola",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Bus de eventos",
+                  "oculto": false
+                },
+                {
+                  "id": "t1",
+                  "x": 88,
+                  "y": 14,
+                  "etiqueta": "Facturación",
+                  "sub": ""
+                },
+                {
+                  "id": "t2",
+                  "x": 88,
+                  "y": 50,
+                  "etiqueta": "Correo",
+                  "oculto": false
+                },
+                {
+                  "id": "t3",
+                  "x": 88,
+                  "y": 86,
+                  "etiqueta": "Envíos",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "origen",
+                  "a": "t1",
+                  "quitar": true
+                },
+                {
+                  "de": "origen",
+                  "a": "cola"
+                },
+                {
+                  "de": "cola",
+                  "a": "t1"
+                },
+                {
+                  "de": "cola",
+                  "a": "t2",
+                  "oculto": false
+                },
+                {
+                  "de": "cola",
+                  "a": "t3",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "El productor publica un hecho —«pedido creado»— en un tema, sin saber quién lo va a escuchar.",
+                  "activos": [
+                    "origen"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "origen",
+                      "a": "cola",
+                      "etiqueta": "pedido creado"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El bus reparte el evento a todos los suscriptores del tema, cada uno por su lado.",
+                  "mensajes": [
+                    {
+                      "de": "cola",
+                      "a": "t1",
+                      "etiqueta": "pedido creado"
+                    },
+                    {
+                      "de": "cola",
+                      "a": "t2",
+                      "etiqueta": "pedido creado"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Se añade un tercer suscriptor, Envíos, sin cambiar ni una línea del productor.",
+                  "muestra": [
+                    "t3",
+                    "cola>t3"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "cola",
+                      "a": "t3",
+                      "etiqueta": "pedido creado"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El precio: nadie ve el flujo entero, y si algo falla en un suscriptor hay que ir a buscarlo en sus propios registros.",
+                  "estados": {
+                    "t2": "error"
+                  },
+                  "sub": {
+                    "t2": "falla"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "origen",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Clientes",
+        "sub": "sin peticiones"
+      },
+      {
+        "id": "cola",
+        "x": 48,
+        "y": 50,
+        "etiqueta": "Cola",
+        "tipo": "cilindro",
+        "sub": "en espera: 0",
+        "oculto": true
+      },
+      {
+        "id": "t1",
+        "x": 88,
+        "y": 50,
+        "etiqueta": "Trabajador",
+        "sub": "atiende pocas",
+        "rol": "acento"
+      },
+      {
+        "id": "t2",
+        "x": 88,
+        "y": 86,
+        "etiqueta": "Trabajador 2",
+        "oculto": true
+      },
+      {
+        "id": "t3",
+        "x": 88,
+        "y": 86,
+        "etiqueta": "Envíos",
+        "oculto": true
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "origen",
+        "a": "t1"
+      },
+      {
+        "de": "cola",
+        "a": "t2",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Llega un pico: 100 peticiones de golpe a un servicio que solo atiende unas pocas a la vez.",
+        "activos": [
+          "origen"
+        ],
+        "sub": {
+          "origen": "pico: 100"
+        }
+      },
+      {
+        "texto": "Sin cola, todas van directo al servicio y cada cliente se queda esperando su respuesta.",
+        "mensajes": [
+          {
+            "de": "origen",
+            "a": "t1",
+            "etiqueta": "100"
+          }
+        ]
+      },
+      {
+        "texto": "El servicio se satura: empiezan los errores y las peticiones se pierden.",
+        "estados": {
+          "t1": "error"
+        },
+        "sub": {
+          "t1": "saturado ✗"
+        }
+      }
+    ]
+  }
+}

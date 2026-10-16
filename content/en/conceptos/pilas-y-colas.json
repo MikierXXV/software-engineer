@@ -1,0 +1,149 @@
+{
+  "id": "pilas-y-colas",
+  "familia_id": "fundamentos-cs",
+  "orden": 3,
+  "simbolo": "P/C",
+  "titulo": "Stacks and queues",
+  "sinonimos": [
+    "stack",
+    "queue",
+    "pila",
+    "cola",
+    "LIFO",
+    "FIFO",
+    "push",
+    "pop",
+    "undo",
+    "deshacer"
+  ],
+  "resumen": "The stack and the queue restrict where a collection is entered and exited: the stack returns first whatever went in last (LIFO) and the queue whatever went in first (FIFO). That restriction guarantees an order and decides, for example, whether a graph is traversed depth-first or breadth-first.",
+  "idea": "The stack returns first whatever went in last (LIFO) and the queue whatever went in first (FIFO): restricting where you enter and exit is what guarantees an order.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Stack: a pile of plates",
+        "texto": "You only add or remove **at the top**, so the last to arrive is the first to leave.",
+        "icono": "platos"
+      },
+      {
+        "titulo": "Queue: the line at the cinema",
+        "texto": "You enter **at the back**, you are served **at the front** and the first to arrive is the first to leave.",
+        "icono": "fila"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Stack: only at the top",
+      "texto": "If 0, 1 and 2 go in, **2, 1 and 0** come out. Taking the top one out is usually called *pop*."
+    },
+    {
+      "titulo": "Queue: back in, front out",
+      "texto": "With 0, 1 and 2, **0, 1 and 2** come out."
+    },
+    {
+      "titulo": "An array or a linked list",
+      "texto": "Both a stack and a queue can be built on either an array or a linked list."
+    },
+    {
+      "titulo": "The restriction is the value",
+      "texto": "By forbidding certain operations, an **order** is guaranteed that makes some algorithms correct."
+    },
+    {
+      "titulo": "Same graph, another order",
+      "texto": "With a stack you follow one path to the bottom before turning back (**depth**); with a queue you visit the nodes level by level (**breadth**)."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Side by side",
+    "columnas": [
+      "Stack",
+      "Queue"
+    ],
+    "filas": [
+      {
+        "criterio": "What comes out first",
+        "valores": [
+          "The last one in (LIFO)",
+          "The first one in (FIFO)"
+        ]
+      },
+      {
+        "criterio": "0, 1, 2 go in",
+        "valores": [
+          "2, 1, 0 come out",
+          "0, 1, 2 come out"
+        ]
+      },
+      {
+        "criterio": "Where you operate",
+        "valores": [
+          "Only at the top",
+          "You enter at the back, you exit at the front"
+        ]
+      },
+      {
+        "criterio": "Good for",
+        "valores": [
+          "Undoing in the reverse order of entry: the function call history, an editor's undo button",
+          "Processing work in order of arrival, like pending tasks"
+        ]
+      },
+      {
+        "criterio": "On a graph",
+        "valores": [
+          "Depth-first traversal",
+          "Breadth-first traversal"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "A queue on an array that takes from the front",
+    "texto": "Taking from the front of an array **forces you to shift** the rest. In an efficient queue, the **linked list** is a reasonable option."
+  },
+  "cuando": {
+    "si": [
+      "**Stack**: you need to undo in the reverse order of entry, or follow a path to the bottom before turning back.",
+      "**Queue**: you need to process in order of arrival, or visit a graph level by level."
+    ]
+  },
+  "puntos_clave": [
+    "Stack: LIFO, you only operate at the top",
+    "Queue: FIFO, you enter at the back and exit at the front",
+    "They are implemented with arrays or linked lists",
+    "The restriction guarantees an order that certain algorithms need",
+    "Stack for depth-first traversal and queue for breadth-first traversal"
+  ],
+  "matices": [
+    "One video says both are “practically arrays”: that is a common implementation, not the only one."
+  ],
+  "video": {
+    "id": "iDHzQO2r3xo",
+    "titulo": "8 Estructuras de Datos que todo Programador Debería Conocer",
+    "inicio": "04:11",
+    "segundos": 251,
+    "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=251s",
+    "que_cuenta": "Explains stacks and queues with the analogies of the plates and the cinema line."
+  },
+  "tambien_en": [
+    {
+      "id": "5k2DWMRTXMM",
+      "titulo": "6 ESTRUCTURAS de DATOS que todo INGENIERO debería CONOCER"
+    }
+  ],
+  "relacionados": [
+    "arrays-y-listas-enlazadas",
+    "grafos-bfs-y-dfs",
+    "recursividad",
+    "arboles-heaps-y-tries",
+    "event-loop"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A vertical container (stack) and a horizontal one (queue) with numbered tokens, both with their entry and exit operations, and a small graph whose traversal changes when the auxiliary structure is switched.",
+    "interaccion": "The user pushes and pops tokens and sees the exit order; switches between stack and queue to traverse the graph and watches how it is explored depth-first or level by level."
+  }
+}

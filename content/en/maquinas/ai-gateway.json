@@ -1,0 +1,240 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "On the left, the application; in the middle, the gateway with a spend counter below; on the right, three models: small, large and fallback. Easy requests go to the small model and hard ones to the large one, and each adds to the spend. With the large model down, the gateway detects the failure and retries with the fallback without the application changing.",
+    "resolucion": "The gateway is the single door: it decides which model gets each request, measures the spend and has a plan B, and the application never finds out.",
+    "controles": [
+      {
+        "id": "grande",
+        "etiqueta": "The large model",
+        "opciones": [
+          {
+            "id": "ok",
+            "etiqueta": "Responds"
+          },
+          {
+            "id": "caido",
+            "etiqueta": "Is down",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "The application talks to one interface, the gateway’s; it does not know which providers stand behind it.",
+                  "activos": [
+                    "app",
+                    "gateway"
+                  ]
+                },
+                {
+                  "texto": "An easy question arrives. The gateway classifies it and sends it to the small model, which is cheap.",
+                  "mensajes": [
+                    {
+                      "de": "app",
+                      "a": "gateway",
+                      "etiqueta": "summarize this"
+                    },
+                    {
+                      "de": "gateway",
+                      "a": "pequeno",
+                      "etiqueta": "easy"
+                    }
+                  ],
+                  "sub": {
+                    "gasto": "spend: 1"
+                  }
+                },
+                {
+                  "texto": "A hard request arrives. The routing rule sends it to the large model, which costs more and can do more.",
+                  "mensajes": [
+                    {
+                      "de": "app",
+                      "a": "gateway",
+                      "etiqueta": "reason on this"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The large model fails. The gateway spots it from the error and the timeout, and the application has noticed nothing yet.",
+                  "mensajes": [
+                    {
+                      "de": "gateway",
+                      "a": "grande",
+                      "etiqueta": "reason on this"
+                    }
+                  ],
+                  "estados": {
+                    "grande": "error"
+                  }
+                },
+                {
+                  "texto": "It retries with the fallback model, from another provider, with the same request.",
+                  "mensajes": [
+                    {
+                      "de": "gateway",
+                      "a": "respaldo",
+                      "etiqueta": "retry"
+                    }
+                  ],
+                  "estados": {
+                    "grande": "error"
+                  },
+                  "sub": {
+                    "gasto": "spend: 5"
+                  }
+                },
+                {
+                  "texto": "The application gets its answer through the same interface. The failure happened, but it stayed inside the gateway.",
+                  "mensajes": [
+                    {
+                      "de": "gateway",
+                      "a": "app",
+                      "etiqueta": "answer"
+                    }
+                  ],
+                  "estados": {
+                    "grande": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "app",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Application"
+      },
+      {
+        "id": "gateway",
+        "x": 44,
+        "y": 50,
+        "etiqueta": "Gateway",
+        "sub": "single interface",
+        "rol": "acento"
+      },
+      {
+        "id": "pequeno",
+        "x": 86,
+        "y": 14,
+        "etiqueta": "Small model",
+        "sub": "cheap"
+      },
+      {
+        "id": "grande",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Large model",
+        "sub": "costly"
+      },
+      {
+        "id": "respaldo",
+        "x": 86,
+        "y": 86,
+        "etiqueta": "Fallback",
+        "sub": "other provider"
+      },
+      {
+        "id": "gasto",
+        "x": 44,
+        "y": 88,
+        "etiqueta": "Spend",
+        "tipo": "cilindro",
+        "sub": "spend: 0"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "app",
+        "a": "gateway",
+        "tipo": "doble"
+      },
+      {
+        "de": "gateway",
+        "a": "pequeno"
+      },
+      {
+        "de": "gateway",
+        "a": "grande"
+      },
+      {
+        "de": "gateway",
+        "a": "respaldo",
+        "estilo": "punteado"
+      },
+      {
+        "de": "gateway",
+        "a": "gasto",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The application talks to one interface, the gateway’s; it does not know which providers stand behind it.",
+        "activos": [
+          "app",
+          "gateway"
+        ]
+      },
+      {
+        "texto": "An easy question arrives. The gateway classifies it and sends it to the small model, which is cheap.",
+        "mensajes": [
+          {
+            "de": "app",
+            "a": "gateway",
+            "etiqueta": "summarize this"
+          },
+          {
+            "de": "gateway",
+            "a": "pequeno",
+            "etiqueta": "easy"
+          }
+        ],
+        "sub": {
+          "gasto": "spend: 1"
+        }
+      },
+      {
+        "texto": "A hard request arrives. The routing rule sends it to the large model, which costs more and can do more.",
+        "mensajes": [
+          {
+            "de": "app",
+            "a": "gateway",
+            "etiqueta": "reason on this"
+          }
+        ]
+      },
+      {
+        "texto": "The large model answers and the gateway returns the reply through the same interface.",
+        "mensajes": [
+          {
+            "de": "gateway",
+            "a": "grande",
+            "etiqueta": "hard"
+          },
+          {
+            "de": "grande",
+            "a": "gateway",
+            "etiqueta": "answer"
+          }
+        ],
+        "sub": {
+          "gasto": "spend: 7"
+        }
+      },
+      {
+        "texto": "Each call adds to the spend and the gateway enforces a ceiling: near it, it throttles or drops to a cheaper model.",
+        "activos": [
+          "gasto"
+        ],
+        "sub": {
+          "gasto": "spend: 7 / cap 10"
+        }
+      }
+    ]
+  }
+}

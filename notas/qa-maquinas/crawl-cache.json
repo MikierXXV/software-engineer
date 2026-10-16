@@ -1,0 +1,318 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 7Toca una clave de la izquierda para leerla. Después cambia a «Escribir» y mira cómo se queda la caché.",
+    "med": "Aciertos— | Consultas a la base0 | Lecturas desfasadas0",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 7K1: fallo. No está en la caché, así que hay que ir a la base de datos (el viaje largo).",
+    "med": "Aciertos0 % | Consultas a la base1 | Lecturas desfasadas0",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 7K1: acierto. La respuesta salió de la caché, que está al lado: viaje corto y la base ni se enteró.",
+    "med": "Aciertos50 % | Consultas a la base1 | Lecturas desfasadas0",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 7K1 pasa a la v2 en la base. La caché no se entera: guarda la copia vieja hasta que caduque (a los 6 s). Más simple, pero admite lecturas desfasadas.",
+    "med": "Aciertos50 % | Consultas a la base1 | Lecturas desfasadas0",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 7K1: acierto… pero la caché devolvió la v1 y la base ya tiene la v2. Dato desfasado hasta que caduque.",
+    "med": "Aciertos67 % | Consultas a la base1 | Lecturas desfasadas1",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 7Pasan 6 segundos: la copia caduca y se descarta.",
+    "med": "Aciertos67 % | Consultas a la base1 | Lecturas desfasadas1",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 7K1: fallo. No está en la caché, así que hay que ir a la base de datos (el viaje largo).",
+    "med": "Aciertos50 % | Consultas a la base2 | Lecturas desfasadas1",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Borrar al escribir",
+    "Caducar a los 6 s",
+    "Opciones siguientes",
+    "Opciones anteriores",
+    "Leer",
+    "Escribir",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Soltar tráfico",
+    "Vaciar la caché"
+   ],
+   "medidores": [
+    "Aciertos—",
+    "Consultas a la base0",
+    "Lecturas desfasadas0"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Seis claves en fila: a la izquierda el cliente, en medio la caché, cerca, y a la derecha la base de datos, lejos. Al tocar una clave se lee o se escribe, según lo elegido, y un punto hace el viaje: corto si la caché ya tiene el dato, largo si hay que ir a la base. Cada casilla de la caché muestra su",
+   "total": 7
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 7Tap a key on the left to read it. Then switch to “Write” and see how the cache is left.",
+    "med": "Hits— | Database queries0 | Stale reads0",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 7K1: miss → query the database → the cache stores v1. The next read will be served from here.",
+    "med": "Hits0 % | Database queries1 | Stale reads0",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 7K1: hit. The answer came from the cache, which is right next door: a short trip and the database never knew.",
+    "med": "Hits50 % | Database queries1 | Stale reads0",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 7K1 becomes v2 in the database. The cache doesn't find out: it keeps the old copy until it expires (after 6 s). Simpler, but it allows stale reads.",
+    "med": "Hits50 % | Database queries1 | Stale reads0",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 7K1: hit… but the cache returned v1 and the database already has v2. Stale data until it expires.",
+    "med": "Hits67 % | Database queries1 | Stale reads1",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 76 seconds go by: the copy expires and is discarded.",
+    "med": "Hits67 % | Database queries1 | Stale reads1",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 7K1: miss → query the database → the cache stores v2. The next read will be served from here.",
+    "med": "Hits50 % | Database queries2 | Stale reads1",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "Delete on write",
+    "Expire after 6 s",
+    "Next options",
+    "Previous options",
+    "Read",
+    "Write",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Release traffic",
+    "Empty the cache"
+   ],
+   "medidores": [
+    "Hits—",
+    "Database queries0",
+    "Stale reads0"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Six keys in a row: the client on the left, the cache in the middle, close by, and the database on the right, far away. Tapping a key reads or writes it, depending on the choice, and a dot makes the trip: short if the cache already has the data, long if it has to go to the database. Each cache cell s",
+   "total": 7
+  },
+  "medInicial": []
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 7Toca una clave de la izquierda para leerla. Después cambia a «Escribir» y mira cómo se queda la caché.",
+    "med": "Aciertos— | Consultas a la base0 | Lecturas desfasadas0",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 7K1: fallo → consulta a la base → la caché guarda la v1. La próxima lectura saldrá de aquí.",
+    "med": "Aciertos0 % | Consultas a la base1 | Lecturas desfasadas0",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 7K1: acierto. La respuesta salió de la caché, que está al lado: viaje corto y la base ni se enteró.",
+    "med": "Aciertos50 % | Consultas a la base1 | Lecturas desfasadas0",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 7K1 pasa a la v2 en la base. La caché no se entera: guarda la copia vieja hasta que caduque (a los 6 s). Más simple, pero admite lecturas desfasadas.",
+    "med": "Aciertos50 % | Consultas a la base1 | Lecturas desfasadas0",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 7K1: acierto… pero la caché devolvió la v1 y la base ya tiene la v2. Dato desfasado hasta que caduque.",
+    "med": "Aciertos67 % | Consultas a la base1 | Lecturas desfasadas1",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 7Pasan 6 segundos: la copia caduca y se descarta.",
+    "med": "Aciertos67 % | Consultas a la base1 | Lecturas desfasadas1",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 7K1: fallo → consulta a la base → la caché guarda la v2. La próxima lectura saldrá de aquí.",
+    "med": "Aciertos50 % | Consultas a la base2 | Lecturas desfasadas1",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Opciones anteriores",
+    "Borrar al escribir",
+    "Caducar a los 6 s",
+    "Opciones siguientes",
+    "Opciones anteriores",
+    "Leer",
+    "Escribir",
+    "Opciones siguientes",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Soltar tráfico",
+    "Vaciar la caché"
+   ],
+   "medidores": [
+    "Aciertos—",
+    "Consultas a la base0",
+    "Lecturas desfasadas0"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Seis claves en fila: a la izquierda el cliente, en medio la caché, cerca, y a la derecha la base de datos, lejos. Al tocar una clave se lee o se escribe, según lo elegido, y un punto hace el viaje: corto si la caché ya tiene el dato, largo si hay que ir a la base. Cada casilla de la caché muestra su",
+   "total": 7
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 7Tap a key on the left to read it. Then switch to “Write” and see how the cache is left.",
+    "med": "Hits— | Database queries0 | Stale reads0",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 7K1: miss. It isn't in the cache, so it has to go to the database (the long trip).",
+    "med": "Hits0 % | Database queries1 | Stale reads0",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 7K1: hit. The answer came from the cache, which is right next door: a short trip and the database never knew.",
+    "med": "Hits50 % | Database queries1 | Stale reads0",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 7K1 becomes v2 in the database. The cache doesn't find out: it keeps the old copy until it expires (after 6 s). Simpler, but it allows stale reads.",
+    "med": "Hits50 % | Database queries1 | Stale reads0",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 7K1: hit… but the cache returned v1 and the database already has v2. Stale data until it expires.",
+    "med": "Hits67 % | Database queries1 | Stale reads1",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 76 seconds go by: the copy expires and is discarded.",
+    "med": "Hits67 % | Database queries1 | Stale reads1",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 7K1: miss. It isn't in the cache, so it has to go to the database (the long trip).",
+    "med": "Hits50 % | Database queries2 | Stale reads1",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Previous options",
+    "Delete on write",
+    "Expire after 6 s",
+    "Next options",
+    "Previous options",
+    "Read",
+    "Write",
+    "Next options",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Release traffic",
+    "Empty the cache"
+   ],
+   "medidores": [
+    "Hits—",
+    "Database queries0",
+    "Stale reads0"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Six keys in a row: the client on the left, the cache in the middle, close by, and the database on the right, far away. Tapping a key reads or writes it, depending on the choice, and a dot makes the trip: short if the cache already has the data, long if it has to go to the database. Each cache cell s",
+   "total": 7
+  },
+  "medInicial": []
+ }
+}

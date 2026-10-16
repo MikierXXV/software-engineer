@@ -1,0 +1,93 @@
+{
+  "video": {
+    "id": "2myd3cgqe2k",
+    "titulo": "¿Qué es esto del Graph Engineering?",
+    "url": "https://www.youtube.com/watch?v=2myd3cgqe2k",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "bucle-de-agente-hacia-objetivo",
+      "titulo": "Bucle de agente orientado a un objetivo",
+      "resumen": "Patrón en el que un agente de IA persigue un objetivo y repite sus pasos hasta que se cumple una condición de cierre.",
+      "desarrollo": "En su forma más simple, un agente recibe una meta y no termina hasta cerrar un ciclo: actúa, observa el resultado y decide si debe continuar. Un ejemplo útil es un agente que vigila una herramienta de tickets. Cuando aparece un ticket nuevo, redacta una especificación, escribe el código necesario, abre la petición de cambio y solo entonces da el ciclo por completado.\n\nLa idea de fondo es que el control del progreso lo lleva el propio ciclo, no una persona que repite indicaciones. Eso exige definir con claridad qué significa cerrar: una condición verificable, como que la PR exista y pase las pruebas. Sin ese criterio, el bucle puede no terminar nunca o terminar demasiado pronto.\n\nEs la base sobre la que se apoyan después los esquemas de varios agentes. Lo importante es la estructura (objetivo, iteración, criterio de parada), no el nombre con que se bautice, que ha cambiado varias veces en poco tiempo.",
+      "puntos_clave": [
+        "Un agente repite pasos hasta alcanzar un objetivo",
+        "Necesita una condición de cierre verificable",
+        "Ejemplo: un ticket nuevo desemboca en especificación, código y PR",
+        "Es el antecedente de las orquestaciones de varios agentes",
+        "Los nombres de moda cambian, la estructura permanece"
+      ],
+      "cita_video": {
+        "inicio": "03:05",
+        "url": "https://www.youtube.com/watch?v=2myd3cgqe2k&t=185s",
+        "que_cuenta": "Resume qué se entendía por loop engineering con el caso de un agente que atiende tickets hasta generar la PR."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un ciclo con tres fases (actuar, observar, decidir) y una salida condicionada que se activa al cumplirse el objetivo.",
+        "interaccion": "El usuario define si el criterio de parada es estricto o laxo y observa cuántas vueltas da el agente o si se queda atascado.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["orquestacion-de-agentes-en-grafo", "maquinas-de-estado"],
+      "avisos_rigor": [
+        "Los términos prompt, context, harness, loop y graph engineering son etiquetas recientes y no tienen una definición unificada."
+      ]
+    },
+    {
+      "id": "orquestacion-de-agentes-en-grafo",
+      "titulo": "Orquestación de agentes como grafo",
+      "resumen": "Los agentes son nodos de un grafo y las aristas indican qué estado y contexto se pasan de una etapa a otra, con ramas y trabajo en paralelo.",
+      "desarrollo": "Frente al bucle lineal de un solo agente, la orquestación en grafo define varios agentes especializados y las relaciones entre ellos. Cada nodo es un agente con su tarea; cada arista, la transferencia de resultados y contexto hacia el siguiente. Un nodo puede enviar su salida a dos agentes a la vez, y otros esperar a que terminen varios antecedentes antes de continuar.\n\nPiensa en un equipo humano: nadie hace todo en línea recta, se entrega trabajo a otros y se espera el suyo, y a veces varias personas avanzan en paralelo. El grafo modela eso y, de paso, hace visible cómo fluye la información, lo que ayuda a trazar quién decidió qué y a especializar cada modelo.\n\nNo es una idea nueva. Herramientas como Make, n8n o LangGraph ya organizaban agentes en diagramas, y quien ve el patrón con distancia lo considera una forma de llamar con nombre llamativo a algo conocido. El valor real es práctico: trazabilidad y especialización. El precio es un mayor gasto de tokens al coordinar muchos agentes.",
+      "puntos_clave": [
+        "Nodo = agente; arista = estado y contexto que se transmiten",
+        "Permite bifurcaciones y ramas en paralelo",
+        "Mejora la trazabilidad de cómo se delega la información",
+        "Facilita especializar cada modelo en una tarea",
+        "Herramientas previas ya hacían algo similar"
+      ],
+      "cita_video": {
+        "inicio": "04:08",
+        "url": "https://www.youtube.com/watch?v=2myd3cgqe2k&t=248s",
+        "que_cuenta": "Explica la propuesta de representar la orquestación de agentes como un grafo y la relaciona con herramientas ya existentes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un grafo dirigido con agentes como nodos, aristas con etiquetas del contexto que transportan y una ejecución que se ilumina nodo a nodo.",
+        "interaccion": "El usuario añade o quita aristas, convierte un tramo en paralelo y observa el orden de ejecución y el coste acumulado.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["bucle-de-agente-hacia-objetivo", "maquinas-de-estado"],
+      "avisos_rigor": [
+        "El carácter novedoso de 'graph engineering' es discutido: el propio vídeo lo considera una etiqueta nueva sobre prácticas existentes."
+      ]
+    },
+    {
+      "id": "maquinas-de-estado",
+      "titulo": "Máquinas de estado como base de los flujos con IA",
+      "resumen": "Una máquina de estado define estados, transiciones y reglas de paso; si cada estado ejecuta un agente de IA se obtiene un sistema orquestado.",
+      "desarrollo": "Una máquina de estado describe un sistema mediante un conjunto de estados posibles y las transiciones permitidas entre ellos, activadas por eventos o por el resultado de cada paso. Es una técnica veterana del desarrollo: las interfaces de usuario robustas se modelan así, y los servicios de la nube ofrecen productos para definir flujos de ese tipo.\n\nLa conexión con los agentes es directa. Una orquestación en grafo no es más que una máquina de estado donde cada nodo ejecuta un modelo en vez de código tradicional. Por eso conviene estudiar máquinas de estado, no la etiqueta de moda: se aprende cómo evitar estados imposibles, cómo gestionar errores y reintentos y cómo hacer los flujos predecibles.\n\nUn ejemplo propio: el flujo de un pedido pasa por pendiente, pagado, enviado y entregado. No se puede enviar un pedido sin pagar porque no existe esa transición. Lo mismo vale para un flujo de agentes: la estructura impone un orden y deja al modelo la parte creativa dentro de cada paso.",
+      "puntos_clave": [
+        "Estados, transiciones y eventos que las disparan",
+        "Impiden estados y saltos no previstos",
+        "Se usan en interfaces y en servicios de orquestación en la nube",
+        "Con IA, cada estado ejecuta un agente o un modelo",
+        "Estudiar el modelo base rinde más que seguir la etiqueta del momento"
+      ],
+      "cita_video": {
+        "inicio": "17:06",
+        "url": "https://www.youtube.com/watch?v=2myd3cgqe2k&t=1026s",
+        "que_cuenta": "Recomienda aprender máquinas de estado en lugar de artículos sobre graph engineering y explica por qué son el fundamento."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de estados de un pedido con flechas permitidas y un marcador que indica el estado actual.",
+        "interaccion": "El usuario lanza eventos; los permitidos mueven el marcador y los no permitidos se rechazan señalando el motivo.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["orquestacion-de-agentes-en-grafo", "bucle-de-agente-hacia-objetivo"],
+      "avisos_rigor": []
+    }
+  ]
+}

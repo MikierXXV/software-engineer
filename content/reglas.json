@@ -1,0 +1,148 @@
+{
+  "$comment": "Reglas del contenido de ESTE proyecto. scripts/validar-contenido.mjs es genérico: lo que comprueba lo lee de aquí. Los enlaces entre conceptos (relacionados, rutas) los comprueba scripts/validar-enlaces.mjs, porque el guion genérico solo sigue referencias escalares.",
+  "idiomas": [
+    "es",
+    "en"
+  ],
+  "$comment_idiomas": "es y en: la paridad de ids y de claves de ui.json la vigila validar-contenido.mjs.",
+  "colecciones": {
+    "familias": {
+      "fichero": "familias.json",
+      "lista": "familias",
+      "schema": "familia.schema.json"
+    },
+    "conceptos": {
+      "directorio": "conceptos",
+      "schema": "concepto.schema.json"
+    },
+    "rutas": {
+      "fichero": "rutas.json",
+      "lista": "rutas",
+      "schema": "ruta.schema.json"
+    }
+  },
+  "referencias": [
+    {
+      "de": "conceptos",
+      "campo": "familia_id",
+      "a": "familias",
+      "exigir_uso": true
+    }
+  ],
+  "orden": [
+    {
+      "coleccion": "conceptos",
+      "agrupado_por": "familia_id",
+      "campo": "orden"
+    }
+  ],
+  "$comment_longitudes": "Límites editoriales en caracteres. El resumen de un concepto fusionado tiene que cubrirlo entero, por eso el techo es holgado; el desarrollo admite más que en un sitio de recorrido porque aquí es lo que se lee tras ver la máquina.",
+  "longitudes": {
+    "conceptos": {
+      "titulo": [
+        3,
+        80
+      ],
+      "resumen": [
+        80,
+        420
+      ],
+      "desarrollo": [
+        600,
+        3200
+      ]
+    }
+  },
+  "$comment_bloques": "Fase 2: el texto del concepto en bloques (idea, analogía, pasos, ejemplo, error típico, cuándo, detalles). Convive con `desarrollo` mientras dura la migración: si un concepto tiene bloques, el renderizador los usa y se exigen todos los obligatorios; si no los tiene, se exige `desarrollo`. Los límites cuentan caracteres del texto tal como está escrito (con sus marcas de markdown). `paridad` son los campos cuyo VALOR (no solo su presencia) tiene que ser igual en todos los idiomas. `iconos` apunta al registro donde están los trazos de la analogía: el schema no puede enumerarlos sin duplicar la lista.",
+  "bloques": {
+    "coleccion": "conceptos",
+    "alternativa": "desarrollo",
+    "obligatorios": [
+      "idea",
+      "pasos",
+      "ejemplo",
+      "error_tipico",
+      "cuando"
+    ],
+    "limites": {
+      "idea": 180,
+      "analogia": {
+        "items": [
+          1,
+          2
+        ],
+        "titulo": 60,
+        "texto": 360
+      },
+      "pasos": {
+        "items": [
+          3,
+          5
+        ],
+        "titulo": 40,
+        "texto": 240
+      },
+      "ejemplo": {
+        "titulo": 80,
+        "intro": 420,
+        "variantes": [
+          1,
+          3
+        ],
+        "nota": 240,
+        "aviso_codigo": 240,
+        "columnas": [
+          2,
+          3
+        ],
+        "filas": [
+          2,
+          8
+        ],
+        "celda": 260
+      },
+      "error_tipico": {
+        "titulo": 80,
+        "texto": 360
+      },
+      "cuando": {
+        "si": [
+          1,
+          4
+        ],
+        "no": [
+          0,
+          4
+        ],
+        "texto": 140
+      },
+      "detalles": {
+        "items": [
+          0,
+          3
+        ],
+        "titulo": 80,
+        "texto": 420
+      }
+    },
+    "paridad": [
+      "origen",
+      "tipo",
+      "icono",
+      "lenguaje",
+      "no_titulo"
+    ],
+    "iconos": {
+      "registro": "src/app/bloques.ts",
+      "lista": "ICONOS_ANALOGIA"
+    }
+  },
+  "visualizacion": null,
+  "citas": null,
+  "escenografia": null,
+  "paridad_idiomas": true,
+  "acentos": {
+    "fichero": "familias.json",
+    "lista": "familias"
+  }
+}

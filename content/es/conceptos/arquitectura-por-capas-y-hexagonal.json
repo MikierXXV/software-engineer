@@ -1,0 +1,135 @@
+{
+  "id": "arquitectura-por-capas-y-hexagonal",
+  "familia_id": "arquitectura",
+  "orden": 8,
+  "simbolo": "Hex",
+  "titulo": "Arquitectura por capas, clean y hexagonal",
+  "sinonimos": [
+    "arquitectura por capas",
+    "layered architecture",
+    "arquitectura hexagonal",
+    "hexagonal",
+    "puertos y adaptadores",
+    "ports and adapters",
+    "clean architecture",
+    "arquitectura limpia",
+    "controlador",
+    "repositorio",
+    "capa de dominio",
+    "inversión de dependencias"
+  ],
+  "resumen": "Separar el backend en capas —lo que habla con el exterior, la lógica de negocio y el acceso a datos— aísla responsabilidades y permite cambiar una pieza sin romper otras. Clean y hexagonal llevan la idea más lejos, haciendo que todo dependa del dominio, a cambio de más estructura.",
+  "idea": "Separar el backend en capas —transporte, dominio y datos— aísla responsabilidades; clean y hexagonal hacen que todo dependa del dominio.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Un restaurante",
+        "texto": "La sala recibe los pedidos, la cocina aplica las recetas y la despensa guarda los ingredientes. La cocina no sabe si el pedido llegó por la sala o por teléfono, y cambiar de despensa no obliga a cambiar las recetas.",
+        "icono": "capas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Capa de transporte",
+      "texto": "Trata con el exterior: el protocolo HTTP y la definición de la API."
+    },
+    {
+      "titulo": "Capa de dominio",
+      "texto": "Guarda las reglas y los cálculos. No sabe si la petición llegó por la web, por otro protocolo o desde un terminal."
+    },
+    {
+      "titulo": "Capa de datos",
+      "texto": "O repositorios: reúne el acceso a bases de datos y a servicios de terceros. Se aplica igual dentro de un monolito que dentro de cada microservicio."
+    },
+    {
+      "titulo": "Un módulo por área",
+      "texto": "Cada área del dominio —usuarios, valoraciones, coincidencias— es un módulo con la misma estructura: controlador, negocio, repositorio y modelo."
+    },
+    {
+      "titulo": "La respuesta sube",
+      "texto": "El controlador recibe y se limita a eso; el negocio aplica las reglas; el repositorio es el único que toca la base de datos. La respuesta sube por el mismo camino."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "La misma consulta, por capas y en hexagonal",
+    "intro": "Las capas apuntan en una sola dirección. En la hexagonal, el dominio queda en el centro y define las interfaces; la tecnología se conecta con **adaptadores**.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Por capas",
+        "codigo": "interface Usuario { id: number; nombre: string }\n\nclass UsuarioRepositorio {                         // datos: el único que toca la base\n  private filas: Usuario[] = [{ id: 1, nombre: \"Ana\" }]\n  buscar(id: number): Usuario | undefined { return this.filas.find(u => u.id === id) }\n}\n\nclass UsuarioNegocio {                             // dominio: reglas y cálculos\n  constructor(private repo: UsuarioRepositorio) {}\n  perfil(id: number) {\n    const usuario = this.repo.buscar(id)\n    if (!usuario) throw new Error(\"no existe\")\n    return { nombre: usuario.nombre.toUpperCase() }\n  }\n}\n\nclass UsuarioControlador {                         // transporte: recibe y se limita a eso\n  constructor(private negocio: UsuarioNegocio) {}\n  get(peticion: { id: number }) {\n    try { return { estado: 200, cuerpo: this.negocio.perfil(peticion.id) } }\n    catch { return { estado: 404, cuerpo: null } }\n  }\n}\n\nconst api = new UsuarioControlador(new UsuarioNegocio(new UsuarioRepositorio()))\nconsole.log(api.get({ id: 1 }))                    // la respuesta sube por el mismo camino",
+        "nota": "Si el repositorio conserva sus métodos, cambiar el almacenamiento **solo lo toca a él**. Pero el negocio depende de esa clase concreta: si cambia su forma, el cambio sube."
+      },
+      {
+        "etiqueta": "Hexagonal",
+        "codigo": "interface Usuario { id: number; nombre: string }\n\ninterface PuertoUsuarios {                         // la define el dominio, no la base de datos\n  buscar(id: number): Usuario | undefined\n}\n\nclass Perfiles {                                   // dominio: no importa nada de fuera\n  constructor(private usuarios: PuertoUsuarios) {}\n  perfil(id: number) {\n    const usuario = this.usuarios.buscar(id)\n    if (!usuario) throw new Error(\"no existe\")\n    return { nombre: usuario.nombre.toUpperCase() }\n  }\n}\n\nclass UsuariosEnMemoria implements PuertoUsuarios {    // adaptador de datos\n  private filas: Usuario[] = [{ id: 1, nombre: \"Ana\" }]\n  buscar(id: number) { return this.filas.find(u => u.id === id) }\n}\n\nconst dominio = new Perfiles(new UsuariosEnMemoria())  // cambiar de base = otro adaptador\n\n// Dos adaptadores de entrada para el mismo dominio:\nconst api = (peticion: { id: number }) => ({ estado: 200, cuerpo: dominio.perfil(peticion.id) })\nconst terminal = (argumento: string) => console.log(dominio.perfil(Number(argumento)))\nconsole.log(api({ id: 1 }))\nterminal(\"1\")",
+        "nota": "El dominio define el puerto y todo lo demás se conecta mediante interfaces: un adaptador (la API, la línea de comandos, la base de datos) se sustituye **sin tocar la lógica**."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue la estructura que muestra la fuente (controlador, negocio, repositorio y modelo) y la idea de los adaptadores, pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Montar toda la estructura demasiado pronto",
+    "texto": "Según las críticas que recoge el vídeo, clean y hexagonal piden conocer por adelantado las funcionalidades del negocio, algo que choca con el prototipado rápido, y generan bastante código repetitivo. Rinden mejor en fases estables de mantenimiento. Pruébalo en la máquina: alterna «Por capas» y «Hexagonal»."
+  },
+  "cuando": {
+    "si": [
+      "Tienes **más bases de datos, más APIs externas y más puntos de entrada**: clean y hexagonal ayudan a gobernar las dependencias.",
+      "Quieres cambiar una pieza **sin romper las demás**.",
+      "Quieres un proyecto **predecible**: se sabe dónde buscar y se copia el esqueleto para un módulo nuevo.",
+      "Preparas un paso previo para **extraer un módulo como servicio**."
+    ],
+    "no": [
+      "Estás **prototipando rápido** y no conoces aún las funcionalidades.",
+      "El equipo **no puede sostener** la estructura: no son mejores por defecto."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Clean y hexagonal: dependencias hacia el dominio",
+      "texto": "El dominio queda en el centro y todo lo demás se conecta mediante interfaces, de modo que un adaptador se sustituye sin tocar la lógica. Estas ideas enlazan con el principio de inversión de dependencias."
+    }
+  ],
+  "puntos_clave": [
+    "Tres capas básicas: transporte, dominio y datos",
+    "El dominio no depende de cómo llega la petición ni de dónde se guardan los datos",
+    "Controlador recibe, negocio decide, repositorio accede a datos; la respuesta sube por el mismo camino",
+    "Clean y hexagonal apuntan las dependencias hacia el dominio mediante interfaces",
+    "Se puede cambiar un adaptador sin tocar la lógica",
+    "Cuestan más estructura y requisitos conocidos de antemano; rinden más con varios puntos de entrada y varias fuentes de datos"
+  ],
+  "matices": [
+    "Las críticas a la arquitectura hexagonal salen de una entrada de blog: es un debate abierto, no una conclusión.",
+    "La división en controlador, negocio, repositorio y modelo es una opción entre varias, mostrada en una demostración narrada sin entrar en el detalle de cada capa.",
+    "La arquitectura hexagonal, o de puertos y adaptadores, la propuso Alistair Cockburn en 2005; la clean architecture, Robert C. Martin en 2012."
+  ],
+  "video": {
+    "id": "q3YQy1lJutw",
+    "titulo": "Cada Patrón de Arquitectura Explicado en 18 Minutos",
+    "inicio": "04:10",
+    "segundos": 250,
+    "url": "https://www.youtube.com/watch?v=q3YQy1lJutw&t=250s",
+    "que_cuenta": "Describe su división en tres capas y luego sitúa clean y hexagonal con sus críticas."
+  },
+  "tambien_en": [
+    {
+      "id": "8d4YarXk-ws",
+      "titulo": "Replicando el ALGORITMO de TINDER 🔥| Fullstack Development"
+    }
+  ],
+  "relacionados": [
+    "monolito-y-microservicios",
+    "principios-solid",
+    "diseno-de-sistemas",
+    "api-rest-y-metodos-http"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Tres capas apiladas con una petición que desciende del controlador al repositorio y vuelve a subir; al activar el modo hexagonal, el dominio queda en el centro y aparecen alrededor adaptadores intercambiables (API, línea de comandos, base de datos).",
+    "interaccion": "El usuario sustituye la base de datos o añade un punto de entrada nuevo y ve qué capas hay que tocar en cada arquitectura, con un contador de ficheros afectados."
+  }
+}

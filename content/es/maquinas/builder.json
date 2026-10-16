@@ -1,0 +1,47 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A la izquierda, el código que construye una casa pieza a pieza encadenando llamadas del builder; a la derecha, la casa que va tomando forma. En el modo alternativo, un único constructor con muchos parámetros posicionales donde nadie sabe qué significa cada valor. Al final, la validación de construir() detecta una pieza obligatoria que falta.",
+    "resolucion": "El builder separa construir un objeto complejo de su representación: las piezas se nombran, se pueden omitir las opcionales y la validación ocurre al final, no a medias.",
+    "controles": [
+      {
+        "id": "estilo",
+        "etiqueta": "Cómo se construye",
+        "opciones": [
+          { "id": "builder", "etiqueta": "Con Builder" },
+          {
+            "id": "largo",
+            "etiqueta": "Constructor largo",
+            "parche": {
+              "elementos": [
+                { "id": "codigo", "lineas": ["new Casa(2, 4, true,", "         false, null, 0)"] }
+              ],
+              "pasos": [
+                { "texto": "Un constructor con seis parámetros: la llamada es una fila de valores sin nombre.", "resalta": { "codigo": [0, 1] } },
+                { "texto": "¿Qué es el 2? ¿Y el null? Para saberlo hay que abrir la clase y contar posiciones.", "resalta": { "codigo": [0, 1] }, "activos": ["codigo"] },
+                { "texto": "Se resuelve el primer valor: 2 puertas.", "sub": { "casa": "puertas 2" } },
+                { "texto": "Se cambia el orden de dos parámetros del mismo tipo por error y compila igual: la casa sale mal sin ningún aviso.", "sub": { "casa": "puertas 2 · ventanas 4 · ¿garaje?" }, "estados": { "casa": "error" } }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      { "id": "codigo", "tipo": "codigo", "x": 26, "y": 50, "etiqueta": "Código", "lineas": ["Casa.nueva()", "  .puertas(2)", "  .ventanas(4)", "  .garaje()", "  .construir()"] },
+      { "id": "casa", "x": 80, "y": 50, "etiqueta": "Casa", "sub": "sin piezas", "rol": "acento" }
+    ],
+    "enlaces": [
+      { "de": "codigo", "a": "casa", "etiqueta": "construir()" }
+    ],
+    "pasos": [
+      { "texto": "Se empieza con una casa vacía y se van nombrando las piezas.", "resalta": { "codigo": [0] }, "activos": ["codigo"] },
+      { "texto": "puertas(2): la primera pieza, con nombre propio.", "resalta": { "codigo": [1] }, "sub": { "casa": "2 puertas" } },
+      { "texto": "ventanas(4): el orden de las llamadas no importa.", "resalta": { "codigo": [2] }, "sub": { "casa": "2 puertas · 4 ventanas" } },
+      { "texto": "garaje() es opcional: quien no lo quiere simplemente no lo llama.", "resalta": { "codigo": [3] }, "sub": { "casa": "2 puertas · 4 ventanas · garaje" } },
+      { "texto": "construir() valida el conjunto y entrega la casa terminada.", "resalta": { "codigo": [4] }, "mensajes": [{ "de": "codigo", "a": "casa" }], "estados": { "casa": "ok" } },
+      { "texto": "Si falta una pieza obligatoria, como el techo, construir() lo detecta y avisa en lugar de entregar una casa a medias.", "resalta": { "codigo": [4] }, "sub": { "casa": "✗ falta el techo" }, "estados": { "casa": "error" } }
+    ]
+  }
+}

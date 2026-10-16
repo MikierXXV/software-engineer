@@ -1,0 +1,389 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Una petición que atraviesa nodos de IA según el patrón elegido. En pipeline pasa por tres pasos fijos. En router, un nodo clasifica y manda la petición a un solo especialista, o a una persona si no está seguro. En evaluador, un escritor y un crítico se repiten hasta que se cumple la rúbrica o se agota el límite de rondas. Un contador muestra el coste en llamadas.",
+    "resolucion": "Los patrones agénticos son formas de conectar llamadas a un modelo: cadena fija, reparto según la petición o bucle de mejora. Cuanto más libres, más flexibles y más caros e impredecibles.",
+    "controles": [
+      {
+        "id": "patron",
+        "etiqueta": "Patrón",
+        "opciones": [
+          {
+            "id": "pipeline",
+            "etiqueta": "Pipeline"
+          },
+          {
+            "id": "router",
+            "etiqueta": "Router",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "n1",
+                  "x": 34,
+                  "y": 50,
+                  "etiqueta": "Router",
+                  "sub": "clasifica",
+                  "rol": "acento"
+                },
+                {
+                  "id": "n2",
+                  "x": 80,
+                  "y": 14,
+                  "etiqueta": "Facturas"
+                },
+                {
+                  "id": "n3",
+                  "x": 80,
+                  "y": 50,
+                  "etiqueta": "Soporte técnico"
+                },
+                {
+                  "id": "n4",
+                  "x": 80,
+                  "y": 86,
+                  "etiqueta": "Persona",
+                  "oculto": false
+                },
+                {
+                  "id": "coste",
+                  "sub": "0 llamadas"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "n1",
+                  "a": "n3",
+                  "oculto": false
+                },
+                {
+                  "de": "n1",
+                  "a": "n4",
+                  "oculto": false
+                },
+                {
+                  "de": "n2",
+                  "a": "n3",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Llega una petición: «mi factura de octubre sale duplicada».",
+                  "mensajes": [
+                    {
+                      "de": "entrada",
+                      "a": "n1"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El router es una llamada al modelo que solo clasifica: «facturas», con confianza 0,92.",
+                  "activos": [
+                    "n1"
+                  ],
+                  "sub": {
+                    "n1": "facturas · 0,92"
+                  }
+                },
+                {
+                  "texto": "La petición va a UN especialista, no a todos. Dos llamadas en total.",
+                  "mensajes": [
+                    {
+                      "de": "n1",
+                      "a": "n2"
+                    }
+                  ],
+                  "estados": {
+                    "n3": "atenuado",
+                    "n4": "atenuado"
+                  },
+                  "sub": {
+                    "coste": "2 llamadas"
+                  }
+                },
+                {
+                  "texto": "Otra petición ambigua obtiene confianza 0,41, por debajo del mínimo: el router no adivina.",
+                  "activos": [
+                    "n1"
+                  ],
+                  "estados": {
+                    "n1": "error"
+                  },
+                  "sub": {
+                    "n1": "? · 0,41"
+                  }
+                },
+                {
+                  "texto": "Con poca confianza la petición pasa a una persona. Mejor que responder mal con aplomo.",
+                  "mensajes": [
+                    {
+                      "de": "n1",
+                      "a": "n4"
+                    }
+                  ],
+                  "estados": {
+                    "n4": "ok"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "loop",
+            "etiqueta": "Evaluador",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "n1",
+                  "x": 38,
+                  "y": 50,
+                  "etiqueta": "Escritor"
+                },
+                {
+                  "id": "n2",
+                  "x": 74,
+                  "y": 50,
+                  "etiqueta": "Crítico",
+                  "sub": "rúbrica: 3 criterios"
+                },
+                {
+                  "id": "n3",
+                  "oculto": true
+                },
+                {
+                  "id": "n4",
+                  "oculto": true
+                },
+                {
+                  "id": "coste",
+                  "sub": "0 llamadas"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "n2",
+                  "a": "n3",
+                  "oculto": true
+                },
+                {
+                  "de": "n2",
+                  "a": "n1",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Llega la petición: «escribe una descripción de producto».",
+                  "mensajes": [
+                    {
+                      "de": "entrada",
+                      "a": "n1"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El escritor produce un primer borrador.",
+                  "mensajes": [
+                    {
+                      "de": "n1",
+                      "a": "n2"
+                    }
+                  ],
+                  "sub": {
+                    "coste": "1 llamada"
+                  }
+                },
+                {
+                  "texto": "El crítico lo compara con la rúbrica: cumple 2 de 3 criterios. Devuelve sus observaciones.",
+                  "mensajes": [
+                    {
+                      "de": "n2",
+                      "a": "n1"
+                    }
+                  ],
+                  "sub": {
+                    "n2": "2 de 3",
+                    "coste": "3 llamadas"
+                  },
+                  "estados": {
+                    "n2": "error"
+                  }
+                },
+                {
+                  "texto": "Segunda ronda: el escritor corrige y el crítico ve ahora 3 de 3. Se detiene.",
+                  "mensajes": [
+                    {
+                      "de": "n1",
+                      "a": "n2"
+                    }
+                  ],
+                  "sub": {
+                    "n2": "3 de 3",
+                    "coste": "5 llamadas"
+                  },
+                  "estados": {
+                    "n2": "ok"
+                  }
+                },
+                {
+                  "texto": "Mejor calidad a cambio de más llamadas. Por eso se fija un límite de rondas: sin él podría repetirse sin fin.",
+                  "activos": [
+                    "coste"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "entrada",
+        "tipo": "ficha",
+        "x": 8,
+        "y": 50,
+        "etiqueta": "Petición",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "n1",
+        "x": 32,
+        "y": 50,
+        "etiqueta": "Extraer datos",
+        "movil": [
+          50,
+          26
+        ]
+      },
+      {
+        "id": "n2",
+        "x": 58,
+        "y": 50,
+        "etiqueta": "Resumir",
+        "movil": [
+          50,
+          48
+        ]
+      },
+      {
+        "id": "n3",
+        "x": 84,
+        "y": 50,
+        "etiqueta": "Traducir",
+        "movil": [
+          50,
+          70
+        ]
+      },
+      {
+        "id": "n4",
+        "x": 84,
+        "y": 86,
+        "etiqueta": "",
+        "oculto": true,
+        "movil": [
+          80,
+          70
+        ]
+      },
+      {
+        "id": "coste",
+        "tipo": "texto",
+        "x": 50,
+        "y": 92,
+        "etiqueta": "Coste",
+        "sub": "0 llamadas",
+        "movil": [
+          82,
+          6
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "entrada",
+        "a": "n1"
+      },
+      {
+        "de": "n1",
+        "a": "n2"
+      },
+      {
+        "de": "n2",
+        "a": "n3"
+      },
+      {
+        "de": "n1",
+        "a": "n3",
+        "oculto": true
+      },
+      {
+        "de": "n1",
+        "a": "n4",
+        "oculto": true
+      },
+      {
+        "de": "n2",
+        "a": "n1",
+        "oculto": true,
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Llega la petición. El camino está fijado de antemano: tres pasos, siempre los mismos.",
+        "mensajes": [
+          {
+            "de": "entrada",
+            "a": "n1"
+          }
+        ]
+      },
+      {
+        "texto": "Primer paso: un modelo extrae los datos del texto.",
+        "activos": [
+          "n1"
+        ],
+        "sub": {
+          "coste": "1 llamada"
+        }
+      },
+      {
+        "texto": "Segundo paso: otro modelo resume lo extraído.",
+        "mensajes": [
+          {
+            "de": "n1",
+            "a": "n2"
+          }
+        ],
+        "sub": {
+          "coste": "2 llamadas"
+        }
+      },
+      {
+        "texto": "Tercer paso: se traduce el resumen. Cada paso recibe la salida del anterior.",
+        "mensajes": [
+          {
+            "de": "n2",
+            "a": "n3"
+          }
+        ],
+        "sub": {
+          "coste": "3 llamadas"
+        }
+      },
+      {
+        "texto": "Es predecible y barato: siempre tres llamadas. Pero no se adapta si la petición pide otra cosa.",
+        "activos": [
+          "coste"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "mecanica": "indexacion-geoespacial",
+  "tipo": "espacial",
+  "parametros": {
+    "alternativa": "Un mapa cubierto de hexágonos con conductores como puntos y un cliente que se coloca tocando el mapa. La búsqueda con índice solo compara con los conductores de la celda del cliente, y opcionalmente de las contiguas; la búsqueda sin índice compara con todos. Un contador muestra el trabajo de cada una y el mapa marca al conductor más cercano de verdad, que el índice pierde cuando está al otro lado del borde de la celda.",
+    "resolucion": "Indexar por celdas convierte «comparar con todos» en «mirar unas pocas celdas». Pero el borde engaña: el más cercano puede estar en la celda de al lado, así que hay que consultar también las contiguas.",
+    "conductores": [
+      30,
+      60,
+      120,
+      240
+    ],
+    "resoluciones": [
+      {
+        "id": "baja",
+        "etiqueta": "Celdas grandes",
+        "celda": 0.16
+      },
+      {
+        "id": "media",
+        "etiqueta": "Celdas medianas",
+        "celda": 0.09
+      },
+      {
+        "id": "alta",
+        "etiqueta": "Celdas pequeñas",
+        "celda": 0.05
+      }
+    ],
+    "rotulos": {
+      "ctl_resolucion": "Resolución",
+      "ctl_vecinas": "Celdas contiguas",
+      "vec_no": "Solo la del cliente",
+      "vec_si": "Con las contiguas",
+      "acc_mas": "Cambiar nº de conductores",
+      "geo_cliente_aria": "Cliente: arrastra o usa las flechas para moverlo",
+      "geo_fuerza": "Sin índice: {n} {n|comparación|comparaciones}",
+      "geo_indice": "Con índice (una celda): {k} comparaciones",
+      "geo_indice_vec": "Con índice (celda y contiguas): {k} comparaciones",
+      "geo_pierde": "El conductor más cercano (anillo) queda fuera de las celdas consultadas: el borde engaña.",
+      "geo_acierta": "El índice encuentra al conductor más cercano (anillo).",
+      "geo_resumen": "{n} {n|conductor|conductores}. El índice compara con {k}. {estado}"
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "builder",
+  "familia_id": "diseno-software",
+  "orden": 3,
+  "simbolo": "Bu",
+  "titulo": "Builder",
+  "sinonimos": [
+    "builder",
+    "constructor paso a paso",
+    "interfaz fluida",
+    "fluent interface",
+    "patrón creacional",
+    "constructores con muchos parámetros",
+    "telescoping constructor"
+  ],
+  "resumen": "Builder construye objetos complejos paso a paso con un objeto auxiliar que fija cada valor por su nombre y entrega el resultado con una llamada final. Evita constructores con decenas de parámetros ilegibles, deja omitir lo opcional y permite validar el conjunto una sola vez antes de crear nada.",
+  "idea": "Builder construye un objeto complejo paso a paso con un ayudante que fija cada valor por su nombre y entrega el resultado con una llamada final.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Encargar una casa a un contratista",
+        "texto": "No compras la pintura ni pones los ladrillos: le dices qué **suelo**, qué **paredes** y qué **tejado** quieres y te entrega la casa. Tú indicas solo lo que te interesa.",
+        "icono": "fabrica"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Constructores que no se leen",
+      "texto": "Las clases crecen y sus constructores también. Con veinte parámetros, una llamada como `new Config(true, true, \"\", false, [], …)` es ilegible: nadie sabe qué significa cada posición."
+    },
+    {
+      "titulo": "Un objeto auxiliar",
+      "texto": "El *builder*, un objeto aparte, tiene un método para configurar **cada aspecto por separado**, en el orden que convenga. Quien lo usa indica solo lo que le interesa."
+    },
+    {
+      "titulo": "Una operación final",
+      "texto": "Una operación final —`build`, `create`— devuelve el objeto terminado. Lo opcional se omite sin ruido."
+    },
+    {
+      "titulo": "Se lee por los nombres",
+      "texto": "Los nombres de los métodos documentan la intención, y la **validación** del conjunto puede ejecutarse una sola vez dentro de `build()`."
+    },
+    {
+      "titulo": "Variantes y cadena fluida",
+      "texto": "Con distintos procesos de construcción se crean variantes del mismo objeto. Muchas bibliotecas lo ofrecen con interfaz **fluida**, encadenando llamadas."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "De cinco posiciones mudas a una cadena legible",
+    "intro": "Lo mismo, construir una casa, de dos maneras. En la primera llamada, quien lee no sabe qué es cada valor; en la segunda, cada valor lleva su nombre.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Constructor largo",
+        "codigo": "class Casa {\n  constructor(\n    public suelo: string, public paredes: string, public tejado: string,\n    public garaje: boolean, public jardin: boolean,\n  ) {}\n}\n\n// ¿Qué significa cada posición? Nadie lo sabe sin abrir la clase.\nconst casa = new Casa(\"madera\", \"blanco\", \"teja\", false, true)\nconsole.log(casa)",
+        "nota": "Funciona, pero es fácil **equivocarse** de posición y la llamada no se explica sola."
+      },
+      {
+        "etiqueta": "Con Builder",
+        "codigo": "class Casa {\n  constructor(\n    readonly suelo: string, readonly paredes: string,\n    readonly tejado: string, readonly garaje: boolean,\n  ) {}\n}\n\nclass HouseBuilder {\n  private _suelo = \"cemento\"\n  private _paredes = \"blanco\"\n  private _tejado = \"\"\n  private _garaje = false\n\n  suelo(valor: string)    { this._suelo = valor;    return this }\n  paredes(valor: string)  { this._paredes = valor;  return this }\n  tejado(valor: string)   { this._tejado = valor;   return this }\n  garaje(valor: boolean)  { this._garaje = valor;   return this }\n\n  build(): Casa {\n    if (this._tejado === \"\") throw new Error(\"falta el tejado\")   // validación única\n    return new Casa(this._suelo, this._paredes, this._tejado, this._garaje)\n  }\n}\n\nconst casa = new HouseBuilder().suelo(\"madera\").paredes(\"blanco\").tejado(\"teja\").build()\nconsole.log(casa)",
+        "nota": "Cada método **documenta la intención**, lo opcional se omite y la validación vive en un solo sitio: `build()`."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue la idea de la fuente (HouseBuilder encadenado y una llamada final a build), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Usar Builder para un objeto pequeño",
+    "texto": "Para un objeto con tres campos, el patrón sería **ceremonia innecesaria**. Compensa cuando hay muchas partes opcionales; antes de eso, un constructor normal se lee mejor. Pruébalo en la máquina: cambia entre «Con Builder» y «Constructor largo»."
+  },
+  "cuando": {
+    "si": [
+      "El constructor tendría **decenas de parámetros** y la llamada no se entendería.",
+      "Hay **muchas partes opcionales** que quien llama puede omitir.",
+      "Quieres **validar el conjunto una sola vez** antes de crear nada.",
+      "Construyes peticiones HTTP o consultas, donde la interfaz fluida es habitual."
+    ],
+    "no": [
+      "El objeto tiene **tres campos**: sería ceremonia innecesaria."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Un caso típico: el mapa de un nivel",
+      "texto": "El mapa de un nivel de un videojuego, con tamaño, terreno, enemigos y objetos, tiene tantas piezas que un único constructor se volvería ilegible. Con Builder se configura cada pieza por separado y se entrega el nivel con una llamada final."
+    }
+  ],
+  "puntos_clave": [
+    "Resuelve los constructores con muchos parámetros ilegibles",
+    "Los valores se fijan con métodos que se leen por su nombre y las partes opcionales se omiten",
+    "Un método final (build o create) entrega el objeto terminado",
+    "Permite validar el conjunto una sola vez y crear variantes del mismo objeto",
+    "Es habitual con interfaz fluida en peticiones HTTP y consultas"
+  ],
+  "matices": [
+    "El Builder del libro de la Banda de los Cuatro incluye un «director» que fija el orden de los pasos; la versión fluida que se usa hoy, y la del vídeo, prescinde de él.",
+    "Donde hay parámetros con nombre o un objeto de opciones —`new Casa({ suelo: \"madera\", tejado: \"teja\" })` en TypeScript—, buena parte del problema desaparece sin el patrón; Builder sigue aportando la validación final y la construcción por pasos."
+  ],
+  "video": {
+    "id": "rqOaZf4xMlI",
+    "titulo": "7 Patrones de Diseño que todo Programador Debería Conocer",
+    "inicio": "08:47",
+    "segundos": 527,
+    "url": "https://www.youtube.com/watch?v=rqOaZf4xMlI&t=527s",
+    "que_cuenta": "Describe el problema de los constructores interminables y presenta el builder con la analogía del contratista."
+  },
+  "tambien_en": [
+    {
+      "id": "3qTmBcxGlWk",
+      "titulo": "Las PIEZAS FUNDAMENTALES de la PROGRAMACIÓN ORIENTADA A OBJETOS"
+    }
+  ],
+  "relacionados": [
+    "factory-y-abstract-factory",
+    "patrones-de-diseno",
+    "singleton"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una casa o un mapa de juego que se dibuja por piezas según se llaman los pasos del builder, comparada con un constructor lleno de booleanos donde cada posición es un misterio; al llamar a build la validación señala lo que falta.",
+    "interaccion": "El usuario encadena pasos del builder en el orden que quiera, omite opcionales y ve el objeto resultante y los errores de validación; alterna con la versión del constructor largo."
+  }
+}

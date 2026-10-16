@@ -1,0 +1,299 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Two transactions reading and writing the same balance of 100. Without isolation both read 100, each adds its deposit and the last one to write overwrites the other: a deposit is lost. With isolation the second one waits. A third option cuts a transfer halfway and shows it being undone entirely.",
+    "resolucion": "A transaction is all or nothing, leaves data valid, does not interleave with others halfway and, once committed, endures. Without those guarantees the balance depends on who gets there first.",
+    "controles": [
+      {
+        "id": "caso",
+        "etiqueta": "What is tested",
+        "opciones": [
+          {
+            "id": "sin",
+            "etiqueta": "No isolation"
+          },
+          {
+            "id": "con",
+            "etiqueta": "With isolation",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "The balance is 100. A and B want to deposit 50 and 30 at the same time.",
+                  "activos": [
+                    "ta",
+                    "tb"
+                  ]
+                },
+                {
+                  "texto": "A starts: it reads 100 and locks the balance while it works.",
+                  "mensajes": [
+                    {
+                      "de": "saldo",
+                      "a": "ta",
+                      "etiqueta": "100"
+                    }
+                  ],
+                  "sub": {
+                    "ta": "read: 100",
+                    "saldo": "locked by A"
+                  }
+                },
+                {
+                  "texto": "B wants to read, but the balance is locked: it waits its turn.",
+                  "estados": {
+                    "tb": "atenuado"
+                  },
+                  "sub": {
+                    "tb": "waiting…"
+                  }
+                },
+                {
+                  "texto": "A writes 150 and commits. The lock is released.",
+                  "mensajes": [
+                    {
+                      "de": "ta",
+                      "a": "saldo",
+                      "etiqueta": "150"
+                    }
+                  ],
+                  "sub": {
+                    "saldo": "150",
+                    "ta": "commit ✓"
+                  },
+                  "estados": {
+                    "saldo": "ok"
+                  }
+                },
+                {
+                  "texto": "Now B reads 150, adds 30 and writes 180. Both deposits count: the result is the same as if they had run one after the other.",
+                  "mensajes": [
+                    {
+                      "de": "saldo",
+                      "a": "tb",
+                      "etiqueta": "150"
+                    },
+                    {
+                      "de": "tb",
+                      "a": "saldo",
+                      "etiqueta": "180"
+                    }
+                  ],
+                  "sub": {
+                    "saldo": "180",
+                    "tb": "commit ✓"
+                  },
+                  "estados": {
+                    "saldo": "ok"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "fallo",
+            "etiqueta": "Failure halfway",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "ta",
+                  "etiqueta": "Transfer",
+                  "sub": "50 from Ana to Luis"
+                },
+                {
+                  "id": "tb",
+                  "oculto": true
+                },
+                {
+                  "id": "saldo",
+                  "etiqueta": "Ana’s account",
+                  "sub": "100"
+                },
+                {
+                  "id": "destino",
+                  "tipo": "cilindro",
+                  "x": 86,
+                  "y": 86,
+                  "etiqueta": "Luis’s account",
+                  "sub": "0"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "ta",
+                  "a": "destino"
+                },
+                {
+                  "de": "tb",
+                  "a": "saldo",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A transfer of 50 takes two steps: subtract from Ana and add to Luis. Both must happen or neither.",
+                  "activos": [
+                    "ta"
+                  ]
+                },
+                {
+                  "texto": "First step: the amount is subtracted from Ana’s account.",
+                  "mensajes": [
+                    {
+                      "de": "ta",
+                      "a": "saldo",
+                      "etiqueta": "−50"
+                    }
+                  ],
+                  "sub": {
+                    "saldo": "50"
+                  }
+                },
+                {
+                  "texto": "The system fails before the second step. Without a transaction, 50 would have vanished.",
+                  "estados": {
+                    "ta": "error"
+                  },
+                  "sub": {
+                    "ta": "failure!"
+                  }
+                },
+                {
+                  "texto": "The transaction is undone entirely (rollback): Ana’s money goes back to 100.",
+                  "mensajes": [
+                    {
+                      "de": "ta",
+                      "a": "saldo",
+                      "etiqueta": "rollback"
+                    }
+                  ],
+                  "sub": {
+                    "saldo": "100",
+                    "ta": "rollback"
+                  },
+                  "estados": {
+                    "saldo": "ok"
+                  }
+                },
+                {
+                  "texto": "Atomicity: either everything happens or nothing does. Data is never left halfway.",
+                  "activos": [
+                    "saldo",
+                    "destino"
+                  ],
+                  "estados": {
+                    "saldo": "ok",
+                    "destino": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "ta",
+        "x": 14,
+        "y": 20,
+        "etiqueta": "Transaction A",
+        "sub": "deposits 50",
+        "rol": "acento"
+      },
+      {
+        "id": "tb",
+        "x": 14,
+        "y": 82,
+        "etiqueta": "Transaction B",
+        "sub": "deposits 30"
+      },
+      {
+        "id": "saldo",
+        "tipo": "cilindro",
+        "x": 80,
+        "y": 50,
+        "etiqueta": "Balance",
+        "sub": "100"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "ta",
+        "a": "saldo",
+        "tipo": "doble"
+      },
+      {
+        "de": "tb",
+        "a": "saldo",
+        "tipo": "doble"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The balance is 100. A and B want to deposit 50 and 30 at the same time.",
+        "activos": [
+          "ta",
+          "tb"
+        ]
+      },
+      {
+        "texto": "Both read the balance before either writes: both see 100.",
+        "mensajes": [
+          {
+            "de": "saldo",
+            "a": "ta",
+            "etiqueta": "100"
+          },
+          {
+            "de": "saldo",
+            "a": "tb",
+            "etiqueta": "100"
+          }
+        ],
+        "sub": {
+          "ta": "read: 100",
+          "tb": "read: 100"
+        }
+      },
+      {
+        "texto": "A adds 50 and writes 150.",
+        "mensajes": [
+          {
+            "de": "ta",
+            "a": "saldo",
+            "etiqueta": "150"
+          }
+        ],
+        "sub": {
+          "saldo": "150"
+        }
+      },
+      {
+        "texto": "B adds 30 to what it read (100) and writes 130, overwriting A’s result.",
+        "mensajes": [
+          {
+            "de": "tb",
+            "a": "saldo",
+            "etiqueta": "130"
+          }
+        ],
+        "sub": {
+          "saldo": "130"
+        },
+        "estados": {
+          "saldo": "error"
+        }
+      },
+      {
+        "texto": "The final balance is 130, not 180: A’s deposit was lost. Without isolation the outcome depends on who gets there first.",
+        "activos": [
+          "saldo"
+        ],
+        "estados": {
+          "saldo": "error"
+        }
+      }
+    ]
+  }
+}

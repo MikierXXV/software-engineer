@@ -1,0 +1,411 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Four refactoring cases, each with a test suite watching that behavior doesn't change. A class that does everything is split into three; a call with many parameters is grouped into an object; a sum of money with decimals is replaced by a Money type; and a change that alters the result is marked “not a refactor” because the tests fail.",
+    "resolucion": "Refactoring is changing the structure without changing the behavior, and what guarantees it is the tests. If the result changes, it isn't a refactor: it is something else.",
+    "controles": [
+      {
+        "id": "olor",
+        "etiqueta": "Smell",
+        "opciones": [
+          {
+            "id": "dios",
+            "etiqueta": "God Class",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "antes",
+                  "x": 18,
+                  "y": 40,
+                  "etiqueta": "Manager",
+                  "sub": "orders, payments and emails",
+                  "rol": "acento"
+                },
+                {
+                  "id": "pruebas",
+                  "tipo": "caja",
+                  "x": 50,
+                  "y": 86,
+                  "etiqueta": "Testing",
+                  "sub": "not run"
+                },
+                {
+                  "id": "d1",
+                  "x": 84,
+                  "y": 14,
+                  "etiqueta": "Orders",
+                  "oculto": true
+                },
+                {
+                  "id": "d2",
+                  "x": 84,
+                  "y": 42,
+                  "etiqueta": "Payments",
+                  "oculto": true
+                },
+                {
+                  "id": "d3",
+                  "x": 84,
+                  "y": 70,
+                  "etiqueta": "Emails",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "antes",
+                  "a": "d1",
+                  "oculto": true
+                },
+                {
+                  "de": "antes",
+                  "a": "d2",
+                  "oculto": true
+                },
+                {
+                  "de": "antes",
+                  "a": "d3",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "One class does everything: orders, payments and emails. Any change touches all of it.",
+                  "activos": [
+                    "antes"
+                  ],
+                  "estados": {
+                    "antes": "error"
+                  }
+                },
+                {
+                  "texto": "Before touching anything, the tests say the current behavior is correct.",
+                  "sub": {
+                    "pruebas": "green ✓"
+                  },
+                  "estados": {
+                    "pruebas": "ok"
+                  }
+                },
+                {
+                  "texto": "Recipe: extract class. Each responsibility moves to its own class.",
+                  "muestra": [
+                    "d1",
+                    "d2",
+                    "d3",
+                    "antes>d1",
+                    "antes>d2",
+                    "antes>d3"
+                  ],
+                  "sub": {
+                    "antes": "only coordinates"
+                  },
+                  "activos": [
+                    "d1",
+                    "d2",
+                    "d3"
+                  ]
+                },
+                {
+                  "texto": "The same tests stay green: the result is identical and the structure, better.",
+                  "sub": {
+                    "pruebas": "green ✓"
+                  },
+                  "estados": {
+                    "pruebas": "ok"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "parametros",
+            "etiqueta": "Many parameters",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "antes",
+                  "tipo": "codigo",
+                  "x": 25,
+                  "y": 40,
+                  "etiqueta": "Before",
+                  "lineas": [
+                    "ship(street, num, floor,",
+                    "     zip, city, country)"
+                  ]
+                },
+                {
+                  "id": "pruebas",
+                  "tipo": "caja",
+                  "x": 50,
+                  "y": 86,
+                  "etiqueta": "Testing",
+                  "sub": "not run"
+                },
+                {
+                  "id": "despues",
+                  "tipo": "codigo",
+                  "x": 75,
+                  "y": 40,
+                  "etiqueta": "After",
+                  "lineas": [
+                    "ship(address)"
+                  ],
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "antes",
+                  "a": "despues",
+                  "oculto": true,
+                  "etiqueta": "group"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Six parameters in a row: easy to mix up the order and hard to read.",
+                  "resalta": {
+                    "antes": [
+                      0,
+                      1
+                    ]
+                  },
+                  "estados": {
+                    "antes": "error"
+                  }
+                },
+                {
+                  "texto": "The tests confirm that shipping works today.",
+                  "sub": {
+                    "pruebas": "green ✓"
+                  },
+                  "estados": {
+                    "pruebas": "ok"
+                  }
+                },
+                {
+                  "texto": "Recipe: introduce a parameter object. The address data travels together.",
+                  "muestra": [
+                    "despues",
+                    "antes>despues"
+                  ],
+                  "resalta": {
+                    "despues": [
+                      0
+                    ]
+                  },
+                  "activos": [
+                    "despues"
+                  ]
+                },
+                {
+                  "texto": "Same behavior and the same tests green, with a call you can read at a glance.",
+                  "sub": {
+                    "pruebas": "green ✓"
+                  },
+                  "estados": {
+                    "pruebas": "ok"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "dinero",
+            "etiqueta": "Primitive obsession",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "antes",
+                  "tipo": "codigo",
+                  "x": 25,
+                  "y": 40,
+                  "etiqueta": "Before",
+                  "lineas": [
+                    "0.1 + 0.2",
+                    "// 0.30000000000000004"
+                  ]
+                },
+                {
+                  "id": "pruebas",
+                  "tipo": "caja",
+                  "x": 50,
+                  "y": 86,
+                  "etiqueta": "Testing",
+                  "sub": "not run"
+                },
+                {
+                  "id": "despues",
+                  "tipo": "codigo",
+                  "x": 75,
+                  "y": 40,
+                  "etiqueta": "After",
+                  "lineas": [
+                    "Money(10) + Money(20)",
+                    "// Money(30) cents"
+                  ],
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "antes",
+                  "a": "despues",
+                  "oculto": true,
+                  "etiqueta": "own type"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Money stored as a decimal number carries rounding errors.",
+                  "resalta": {
+                    "antes": [
+                      1
+                    ]
+                  },
+                  "estados": {
+                    "antes": "error"
+                  }
+                },
+                {
+                  "texto": "Tests with round amounts pass and hide the problem.",
+                  "sub": {
+                    "pruebas": "green ✓"
+                  },
+                  "estados": {
+                    "pruebas": "ok"
+                  }
+                },
+                {
+                  "texto": "Recipe: replace the primitive with a Money type that stores whole cents.",
+                  "muestra": [
+                    "despues",
+                    "antes>despues"
+                  ],
+                  "resalta": {
+                    "despues": [
+                      0,
+                      1
+                    ]
+                  },
+                  "activos": [
+                    "despues"
+                  ]
+                },
+                {
+                  "texto": "The result is the same for the cases that mattered, and the rounding error no longer fits.",
+                  "sub": {
+                    "pruebas": "green ✓"
+                  },
+                  "estados": {
+                    "pruebas": "ok"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "norefactor",
+            "etiqueta": "This is not a refactor",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "antes",
+                  "tipo": "codigo",
+                  "x": 25,
+                  "y": 40,
+                  "etiqueta": "Before",
+                  "lineas": [
+                    "price = base * 1.21",
+                    "// with VAT"
+                  ]
+                },
+                {
+                  "id": "pruebas",
+                  "tipo": "caja",
+                  "x": 50,
+                  "y": 86,
+                  "etiqueta": "Testing",
+                  "sub": "not run"
+                },
+                {
+                  "id": "despues",
+                  "tipo": "codigo",
+                  "x": 75,
+                  "y": 40,
+                  "etiqueta": "After",
+                  "lineas": [
+                    "price = base * 1.10",
+                    "// with other VAT"
+                  ],
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "antes",
+                  "a": "despues",
+                  "oculto": true,
+                  "etiqueta": "changes"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A price calculation with VAT, and tests that check it.",
+                  "sub": {
+                    "pruebas": "green ✓"
+                  },
+                  "estados": {
+                    "pruebas": "ok"
+                  }
+                },
+                {
+                  "texto": "Someone “cleans up” the code and changes the percentage along the way.",
+                  "muestra": [
+                    "despues",
+                    "antes>despues"
+                  ],
+                  "resalta": {
+                    "despues": [
+                      0
+                    ]
+                  },
+                  "activos": [
+                    "despues"
+                  ]
+                },
+                {
+                  "texto": "The tests fail: the behavior has changed.",
+                  "sub": {
+                    "pruebas": "red ✗"
+                  },
+                  "estados": {
+                    "pruebas": "error"
+                  }
+                },
+                {
+                  "texto": "That isn't a refactor, it's a feature change. It is done separately and announced as such.",
+                  "activos": [
+                    "despues",
+                    "pruebas"
+                  ],
+                  "estados": {
+                    "pruebas": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [],
+    "pasos": [
+      {
+        "texto": "Choose a smell to see it."
+      }
+    ]
+  }
+}

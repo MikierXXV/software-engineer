@@ -1,0 +1,112 @@
+{
+  "simbolo": "Ob",
+  "sinonimos": [
+    "observer",
+    "observador",
+    "observable",
+    "pub/sub",
+    "publish subscribe",
+    "listener",
+    "event emitter",
+    "suscriptor",
+    "subscriber",
+    "RxJS",
+    "programación reactiva",
+    "eventos"
+  ],
+  "resumen": "Observer resuelve la comunicación uno a muchos: un objeto observable guarda una lista de observadores y los avisa cada vez que cambia, sin conocerlos más que por una interfaz común. Es la base de los eventos de las interfaces y de la programación reactiva; hay que decidir cómo el observador obtiene el nuevo estado y gestionar las bajas.",
+  "desarrollo": "Cuando algo cambia, otros objetos deben enterarse. En un canal de vídeos, su estado son los vídeos publicados y cada vez que se añade uno hay que avisar a los suscriptores: el canal es el sujeto observado, el observable, y cada suscriptor es un observador. El observable mantiene una colección, normalmente una lista, con los registrados; ofrece operaciones para añadir y quitar observadores y una de notificación que recorre la lista y avisa a cada uno. Los observadores implementan una operación que se invoca al recibir el aviso. Ambos lados se programan contra interfaces, de modo que el observable no depende de ninguna clase concreta y se pueden añadir observadores nuevos sin modificarlo. Un seguidor puede apuntarse o borrarse cuando quiera y el canal no cambia una línea.\n\nAvisar de un cambio no basta si el destinatario no puede ver qué cambió. En la versión clásica, los métodos de notificación y recepción no llevan parámetros y la información no viaja en el aviso: el observador recibe en su constructor una referencia al observable y, al ser avisado, usa sus métodos públicos para consultar el estado actual, por ejemplo el título del último vídeo. Es el modelo de tirar de los datos. Existen variantes en las que el aviso incluye los datos o un evento con el detalle, y cada una tiene su compromiso: enviar datos evita consultas pero obliga a decidir qué se manda; consultar da flexibilidad pero acopla al observador con la interfaz del observable.\n\nLa implementación paso a paso: las dos interfaces, el canal con su lista privada de suscriptores, y un método publicar que guarda el título del último vídeo y llama a notificar porque el estado acaba de cambiar; cada suscriptor reacciona consultando al canal. Rara vez se escribe a mano, pero entender la mecánica ayuda con las bibliotecas que lo incorporan: pulsar un botón y que se actualice otra zona de la pantalla, los observables de Angular y RxJS, la reactividad en general (que además añade flujos y operadores). Los riesgos son perder de vista quién reacciona a qué, el orden de las notificaciones, qué ocurre si un observador falla durante el aviso y olvidar darse de baja, lo que deja referencias vivas y provoca fugas de memoria.",
+  "idea": "Un objeto avisa a todos los que se han apuntado cada vez que cambia, sin conocerlos más que por una interfaz común.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un canal de vídeos",
+        "texto": "Su **estado** son los vídeos publicados. Cada vez que sube uno, avisa a sus suscriptores: el canal es el **sujeto observado** (el *observable*) y cada suscriptor es un **observador**. Un seguidor puede apuntarse o borrarse cuando quiera y el canal no cambia una línea.",
+        "icono": "canal"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "El canal lleva la lista",
+      "texto": "El observable mantiene una colección, normalmente una lista, con los observadores registrados."
+    },
+    {
+      "titulo": "Apuntarse y borrarse",
+      "texto": "Ofrece operaciones para **añadir** y **quitar** observadores."
+    },
+    {
+      "titulo": "Algo cambia: se avisa",
+      "texto": "Una operación de **notificación** recorre la lista y avisa a cada uno."
+    },
+    {
+      "titulo": "Cada observador reacciona",
+      "texto": "Los observadores implementan una operación que se invoca al recibir el aviso."
+    },
+    {
+      "titulo": "Todo contra interfaces",
+      "texto": "Ambos lados se programan contra interfaces: el observable no depende de ninguna clase concreta y se pueden añadir observadores nuevos **sin modificarlo**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Avisar no basta: ¿cómo se entera del qué?",
+    "intro": "Si el destinatario no puede ver qué cambió, el aviso no sirve. En la versión clásica, los métodos de notificación y recepción **no llevan parámetros**: el observador recibe en su constructor una referencia al observable y, al ser avisado, usa sus métodos públicos para consultar el estado actual, por ejemplo el título del último vídeo. Es el modelo de **tirar** de los datos (*pull*).",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Pull (clásica)",
+        "codigo": "interface Observador { actualizar(): void }\ninterface Observable {\n  suscribir(o: Observador): void\n  desuscribir(o: Observador): void\n  notificar(): void\n}\n\nclass Canal implements Observable {\n  private suscriptores: Observador[] = []\n  private ultimoVideo = \"\"\n\n  suscribir(o: Observador)    { this.suscriptores.push(o) }\n  desuscribir(o: Observador) { this.suscriptores = this.suscriptores.filter(s => s !== o) }\n  notificar() { this.suscriptores.forEach(s => s.actualizar()) }\n\n  publicar(titulo: string) {\n    this.ultimoVideo = titulo\n    this.notificar()               // el estado acaba de cambiar\n  }\n  getUltimoVideo() { return this.ultimoVideo }\n}\n\nclass Seguidor implements Observador {\n  constructor(private canal: Canal) {}\n  actualizar() { console.log(this.canal.getUltimoVideo()) }  // tira del dato\n}",
+        "nota": "**Flexibilidad** a cambio de **acoplamiento**: consultar da libertad al observador, pero lo ata a la interfaz del observable."
+      },
+      {
+        "etiqueta": "Push (con datos)",
+        "codigo": "interface Observador { actualizar(titulo: string): void }\ninterface Observable {\n  suscribir(o: Observador): void\n  desuscribir(o: Observador): void\n  notificar(): void\n}\n\nclass Canal implements Observable {\n  private suscriptores: Observador[] = []\n  private ultimoVideo = \"\"\n\n  suscribir(o: Observador)    { this.suscriptores.push(o) }\n  desuscribir(o: Observador) { this.suscriptores = this.suscriptores.filter(s => s !== o) }\n  notificar() {\n    this.suscriptores.forEach(s => s.actualizar(this.ultimoVideo))  // el dato viaja en el aviso\n  }\n\n  publicar(titulo: string) {\n    this.ultimoVideo = titulo\n    this.notificar()\n  }\n}\n\nclass Seguidor implements Observador {\n  actualizar(titulo: string) { console.log(titulo) }   // ya no necesita al canal\n}",
+        "nota": "**Sin consultas** a cambio de **decidir qué se manda**. Existen variantes en las que el aviso lleva los datos o un evento con el detalle."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue la implementación que describe la fuente (dos interfaces, un canal con su lista privada, publicar que llama a notificar), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Olvidar darse de baja",
+    "texto": "Un observador que se marcha sin avisar **deja referencias vivas** en la lista del observable y provoca **fugas de memoria**. Pruébalo en la máquina: elige «Se olvida» y cierra a un suscriptor."
+  },
+  "cuando": {
+    "si": [
+      "Algo cambia y **otros objetos deben enterarse**.",
+      "La comunicación es de **uno a muchos**.",
+      "Quieres añadir observadores nuevos **sin tocar al emisor**."
+    ],
+    "no": [
+      "Perder de vista **quién reacciona a qué**.",
+      "El **orden** de las notificaciones.",
+      "Qué ocurre si un observador **falla durante el aviso**.",
+      "Olvidar darse de baja (ver «Error típico»)."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "En la práctica: rara vez se escribe a mano",
+      "texto": "Entender la mecánica ayuda con las bibliotecas que lo incorporan: pulsar un botón y que se actualice otra zona de la pantalla, los observables de Angular y RxJS, la reactividad en general (que además añade flujos y operadores)."
+    }
+  ],
+  "puntos_clave": [
+    "Comunicación uno a muchos: el observable guarda la lista de observadores y los notifica",
+    "Ofrece suscribir, desuscribir y notificar; los observadores comparten una interfaz de actualización",
+    "El emisor no conoce a quien escucha, y se pueden añadir observadores sin modificarlo",
+    "El observador consulta el estado (pull) o recibe los datos en el aviso (push)",
+    "Hay que gestionar las bajas para evitar suscripciones huérfanas y fugas de memoria"
+  ],
+  "matices": [
+    "Pasar el observable al constructor del observador es el método clásico, pero muchos lenguajes prefieren enviar el dato o un evento en la notificación.",
+    "La reactividad moderna amplía el patrón con flujos y operadores que aquí no se explican; tampoco se trata el fallo de un observador ni el orden de las notificaciones."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un canal en el centro con una lista de suscriptores a su alrededor y flechas que salen a cada uno al publicar; una línea de tiempo con las llamadas publicar, notificar y actualizar, y una flecha de vuelta del observador al observable para consultar el estado tras el aviso.",
+    "interaccion": "El usuario suscribe y da de baja observadores, publica un vídeo y ve cómo se notifica en orden; alterna entre pull y push y comprueba qué observador se queda huérfano si no se da de baja."
+  },
+  "omitido": []
+}

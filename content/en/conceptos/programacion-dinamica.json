@@ -1,0 +1,164 @@
+{
+  "id": "programacion-dinamica",
+  "familia_id": "fundamentos-cs",
+  "orden": 11,
+  "simbolo": "DP",
+  "titulo": "Dynamic programming and memoization",
+  "sinonimos": [
+    "dynamic programming",
+    "programación dinámica",
+    "memoization",
+    "memoización",
+    "bottom-up",
+    "top-down",
+    "fibonacci",
+    "overlapping subproblems",
+    "subproblemas repetidos",
+    "tabulation",
+    "tabulación"
+  ],
+  "resumen": "Dynamic programming avoids recomputing repeated subproblems by storing their results: memoizing is a cache that goes through the problem top-down, and the bottom-up version fills a table from the base cases with a loop. It goes from exponential to linear cost, and the latter doesn't overflow the stack.",
+  "idea": "If a solution is made of subproblems that repeat, store their results: exponential recursion becomes linear cost.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The notebook of results",
+        "texto": "Before computing something, you check your notebook: if it is already written down, you read it; if not, you compute it **and write it down**. That way you never do the same calculation twice.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Fibonacci, almost word for word",
+      "texto": "`fib(n) = fib(n−1) + fib(n−2)`, with two base cases because each call needs two earlier values. It is clear, and it is a disaster."
+    },
+    {
+      "titulo": "The work repeats",
+      "texto": "For fib(4) you need fib(3) and fib(2), but fib(3) asks for fib(2) again: the call tree branches in two at every level and asking for the fiftieth term seems to freeze the program."
+    },
+    {
+      "titulo": "Memoization: top-down",
+      "texto": "An array shared between calls is checked before computing; if the value is there it is returned, and if not it is computed and stored. Each value is computed once: **linear** cost."
+    },
+    {
+      "titulo": "Bottom-up",
+      "texto": "You start from base cases already in place and a loop adds the previous two. No recursion, no calls and **no risk to the stack**."
+    },
+    {
+      "titulo": "More parameters, more dimensions",
+      "texto": "With a single parameter an array is enough; if the function depends on two, a matrix; with more, higher-dimensional structures. The logic is the same."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Fibonacci in three ways",
+    "lenguaje": "ts",
+    "intro": "The same logic in three versions: exponential with plain recursion, linear with a stack risk when memoized, and linear with no risk when bottom-up.",
+    "variantes": [
+      {
+        "etiqueta": "Plain recursion",
+        "codigo": "function fib(n: number): number {\n  if (n < 2) return n                // base cases: fib(0) = 0, fib(1) = 1\n  return fib(n - 1) + fib(n - 2)     // every call acts as if it were the first\n}\n\nconsole.log(fib(10))   // 55",
+        "nota": "It computes the same subproblems again and again: the cost is **exponential**."
+      },
+      {
+        "etiqueta": "Memoization",
+        "codigo": "function fibMemo(n: number, memo: number[] = []): number {\n  if (n < 2) return n\n  if (memo[n] !== undefined) return memo[n]          // already computed: read it\n  memo[n] = fibMemo(n - 1, memo) + fibMemo(n - 2, memo)\n  return memo[n]                                        // stored before returning\n}\n\nconsole.log(fibMemo(50))",
+        "nota": "**Linear** cost, but still recursive: with a huge term the stack runs out."
+      },
+      {
+        "etiqueta": "Bottom-up",
+        "codigo": "function fibTable(n: number): number {\n  const table: number[] = [0, 1]          // the base cases, already in place\n  for (let i = 2; i <= n; i++) {\n    table[i] = table[i - 1] + table[i - 2]\n  }\n  return table[n]\n}\n\nconsole.log(fibTable(50))",
+        "nota": "**Linear** cost, no calls and no stack risk. The base-case conditional disappears."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: the lines are this site's, not the video's. They follow the three versions the source describes."
+  },
+  "error_tipico": {
+    "titulo": "Blaming recursion",
+    "texto": "The problem is not recursion, but that each call **remembers nothing**. And the memoized version is still recursive: asking for a huge term runs out of call stack even though the algorithm is fast."
+  },
+  "cuando": {
+    "si": [
+      "The solution is made of **subproblems that repeat**.",
+      "You want to go from exponential cost to **linear** by storing results.",
+      "The size could exhaust the stack: use the **bottom-up** version."
+    ],
+    "no": [
+      "**Memoization** with a huge parameter: it is still recursive and can exhaust the stack."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "How fast the cost really grows",
+      "texto": "The number of calls in naive Fibonacci grows by about 60% per increment (a factor of around 1.6, the golden ratio). It is usually bounded as O(2^n), but that is only a bound."
+    },
+    {
+      "titulo": "Seeing the repetition",
+      "texto": "Putting a message inside the function shows how many times the same value is computed again."
+    }
+  ],
+  "puntos_clave": [
+    "Naive recursion recomputes the same subproblems: the cost is exponential",
+    "Memoization: shared cache consulted before computing; linear cost, top-down",
+    "Bottom-up: a table is filled from the base cases with a loop, no recursion or stack risk",
+    "One parameter implies an array; two, a matrix",
+    "Sign of use: solutions made of repeating subproblems"
+  ],
+  "matices": [
+    "The bottom-up table only needs the last two values: keeping them in two variables brings memory down from linear to constant.",
+    "The stack limit depends on the engine and its configuration: the ten-thousand value that fails in the video isn't general."
+  ],
+  "video": {
+    "id": "C240g6_Dsl4",
+    "titulo": "¿En qué consiste REALMENTE la PROGRAMACIÓN DINÁMICA?",
+    "inicio": "01:02",
+    "segundos": 62,
+    "url": "https://www.youtube.com/watch?v=C240g6_Dsl4&t=62s",
+    "que_cuenta": "Shows with Fibonacci's call tree how calculations repeat, and then checks it in code with a call counter.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Introducción"
+      },
+      {
+        "inicio": 170,
+        "titulo": "Hostinger"
+      },
+      {
+        "inicio": 235,
+        "titulo": "Solución Recursiva"
+      },
+      {
+        "inicio": 370,
+        "titulo": "Memoización"
+      },
+      {
+        "inicio": 596,
+        "titulo": "Bottom Up"
+      },
+      {
+        "inicio": 767,
+        "titulo": "Final"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "yX5kR63Dpdw",
+      "titulo": "La MAGIA de la RECURSIVIDAD"
+    }
+  ],
+  "relacionados": [
+    "recursividad",
+    "notacion-asintotica",
+    "cache",
+    "p-vs-np"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Fibonacci's call tree with repeated nodes colored and a counter of total calls; the memoized version with branches pruned when the value is found, and the bottom-up one as a row of cells filled left to right with arrows from the previous two.",
+    "interaccion": "The user chooses n and switches between naive, memoized and bottom-up; compares the number of calls and stack usage until seeing the overflow."
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Un cliente y un nodo principal. En replicación, el principal copia cada escritura a dos réplicas que reparten las lecturas, pero una de ellas puede ir con retraso y devolver un dato viejo. En sharding, un enrutador reparte los registros entre tres servidores según una regla: por hash queda equilibrado, por rango un servidor puede saturarse.",
+    "resolucion": "Replicar copia los mismos datos para leer más y sobrevivir a fallos; hacer sharding los parte para escribir más. Se combinan, pero resuelven problemas distintos.",
+    "controles": [
+      {
+        "id": "tecnica",
+        "etiqueta": "Técnica",
+        "opciones": [
+          {
+            "id": "rep",
+            "etiqueta": "Replicación"
+          },
+          {
+            "id": "hash",
+            "etiqueta": "Sharding por hash",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "n",
+                  "etiqueta": "Enrutador",
+                  "sub": "regla de reparto"
+                },
+                {
+                  "id": "s1",
+                  "etiqueta": "Servidor A",
+                  "sub": "0 registros"
+                },
+                {
+                  "id": "s2",
+                  "etiqueta": "Servidor B",
+                  "sub": "0 registros"
+                },
+                {
+                  "id": "s3",
+                  "etiqueta": "Servidor C",
+                  "sub": "0 registros",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "n",
+                  "a": "s3",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "El dato se reparte entre servidores independientes. Un enrutador decide a qué servidor va cada registro.",
+                  "activos": [
+                    "n"
+                  ]
+                },
+                {
+                  "texto": "Llega el usuario 7. El enrutador calcula hash(7) mod 3 = 1 y lo manda al servidor B.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "n",
+                      "etiqueta": "usuario 7"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s2",
+                      "etiqueta": "hash = 1"
+                    }
+                  ],
+                  "sub": {
+                    "s2": "1 registro"
+                  }
+                },
+                {
+                  "texto": "Llegan los usuarios 8 y 9: el hash los reparte a C y a A.",
+                  "mensajes": [
+                    {
+                      "de": "n",
+                      "a": "s3",
+                      "etiqueta": "hash = 2"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s1",
+                      "etiqueta": "hash = 0"
+                    }
+                  ],
+                  "sub": {
+                    "s1": "1 registro",
+                    "s3": "1 registro"
+                  }
+                },
+                {
+                  "texto": "Tras miles de usuarios, cada servidor guarda aproximadamente la misma cantidad: carga equilibrada.",
+                  "sub": {
+                    "s1": "3 400",
+                    "s2": "3 300",
+                    "s3": "3 300"
+                  },
+                  "estados": {
+                    "s1": "ok",
+                    "s2": "ok",
+                    "s3": "ok"
+                  }
+                },
+                {
+                  "texto": "El coste: una consulta que necesita varios usuarios a la vez ha de preguntar a todos los servidores.",
+                  "mensajes": [
+                    {
+                      "de": "n",
+                      "a": "s1"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s2"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s3"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "rango",
+            "etiqueta": "Sharding por rango",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "n",
+                  "etiqueta": "Enrutador",
+                  "sub": "regla de reparto"
+                },
+                {
+                  "id": "s1",
+                  "etiqueta": "Servidor A",
+                  "sub": "0 registros"
+                },
+                {
+                  "id": "s2",
+                  "etiqueta": "Servidor B",
+                  "sub": "0 registros"
+                },
+                {
+                  "id": "s3",
+                  "etiqueta": "Servidor C",
+                  "sub": "0 registros",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "n",
+                  "a": "s3",
+                  "tipo": "linea",
+                  "estilo": "punteado",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "El dato se reparte entre servidores independientes. Un enrutador decide a qué servidor va cada registro.",
+                  "activos": [
+                    "n"
+                  ]
+                },
+                {
+                  "texto": "La regla reparte por inicial del apellido: A–H al servidor A, I–P al B, Q–Z al C.",
+                  "sub": {
+                    "s1": "A–H",
+                    "s2": "I–P",
+                    "s3": "Q–Z"
+                  }
+                },
+                {
+                  "texto": "Llegan registros de todas las letras y van cayendo en su servidor.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "n"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s1"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s2"
+                    },
+                    {
+                      "de": "n",
+                      "a": "s3"
+                    }
+                  ],
+                  "sub": {
+                    "s1": "4 100",
+                    "s2": "3 000",
+                    "s3": "1 500"
+                  }
+                },
+                {
+                  "texto": "Las letras no son uniformes: muchos apellidos empiezan por G y M. El servidor A recibe casi todo el tráfico.",
+                  "sub": {
+                    "s1": "saturado",
+                    "s2": "3 000",
+                    "s3": "1 500"
+                  },
+                  "estados": {
+                    "s1": "error"
+                  }
+                },
+                {
+                  "texto": "Una regla de reparto mala crea un servidor caliente mientras los demás están ociosos.",
+                  "activos": [
+                    "s1"
+                  ],
+                  "estados": {
+                    "s1": "error",
+                    "s2": "atenuado",
+                    "s3": "atenuado"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Cliente",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "n",
+        "x": 45,
+        "y": 50,
+        "etiqueta": "Nodo principal",
+        "sub": "x = 1",
+        "rol": "acento",
+        "movil": [
+          50,
+          28
+        ]
+      },
+      {
+        "id": "s1",
+        "x": 86,
+        "y": 20,
+        "etiqueta": "Réplica 1",
+        "sub": "x = 1",
+        "movil": [
+          22,
+          62
+        ]
+      },
+      {
+        "id": "s2",
+        "x": 86,
+        "y": 80,
+        "etiqueta": "Réplica 2",
+        "sub": "x = 1",
+        "movil": [
+          78,
+          62
+        ]
+      },
+      {
+        "id": "s3",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "C",
+        "oculto": true,
+        "movil": [
+          50,
+          86
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "n"
+      },
+      {
+        "de": "n",
+        "a": "s1",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "n",
+        "a": "s2",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "n",
+        "a": "s3",
+        "tipo": "linea",
+        "estilo": "punteado",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Todas las escrituras entran por el nodo principal.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "n",
+            "etiqueta": "escribe"
+          }
+        ],
+        "sub": {
+          "n": "x = 2"
+        }
+      },
+      {
+        "texto": "El principal copia el cambio a las réplicas. No llega a todas a la vez.",
+        "mensajes": [
+          {
+            "de": "n",
+            "a": "s1",
+            "etiqueta": "copia"
+          },
+          {
+            "de": "n",
+            "a": "s2",
+            "etiqueta": "copia"
+          }
+        ],
+        "sub": {
+          "s1": "x = 2",
+          "s2": "x = 1 (aún)"
+        }
+      },
+      {
+        "texto": "Las lecturas se reparten entre las réplicas: cada una atiende una parte de la carga.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "s1",
+            "etiqueta": "lee"
+          }
+        ],
+        "activos": [
+          "s1"
+        ]
+      },
+      {
+        "texto": "Si una lectura cae en la réplica que aún no ha copiado, devuelve el dato viejo: es el retraso de replicación.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "s2",
+            "etiqueta": "lee"
+          }
+        ],
+        "estados": {
+          "s2": "error"
+        }
+      },
+      {
+        "texto": "La replicación escala las lecturas y da copias de reserva, pero todas las escrituras siguen pasando por un solo nodo.",
+        "activos": [
+          "n"
+        ]
+      }
+    ]
+  }
+}

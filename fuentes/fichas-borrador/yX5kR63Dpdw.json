@@ -1,0 +1,92 @@
+{
+  "video": {
+    "id": "yX5kR63Dpdw",
+    "titulo": "La MAGIA de la RECURSIVIDAD",
+    "url": "https://www.youtube.com/watch?v=yX5kR63Dpdw",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "recursividad-y-caso-base",
+      "titulo": "Recursividad y caso base",
+      "resumen": "Una función es recursiva si para resolver un problema se invoca a sí misma con una versión más pequeña. Necesita un caso base que corte la cadena de llamadas; sin él nunca termina.",
+      "desarrollo": "Piensa en el factorial. El factorial de 5 es 5·4·3·2·1, pero eso es 5 multiplicado por el factorial de 4. Es decir, definimos algo usando una versión reducida de sí mismo. En general, factorial(n) = n · factorial(n − 1). Esa es la parte recursiva: reducir el problema a otro del mismo tipo pero más sencillo.\n\nSi te quedas ahí, el cálculo no acaba: factorial(1) pediría factorial(0), éste pediría factorial(−1), y así indefinidamente, como un bucle infinito. Falta el caso base, la situación tan simple que se responde directamente sin nuevas llamadas. Para el factorial, se declara que factorial(0) vale 1, y el camino hacia atrás se detiene.\n\nPor eso toda función recursiva tiene dos ramas: el caso base, que devuelve un valor directo, y el caso recursivo, que se acerca al caso base en cada llamada. Es una forma de resolver problemas descomponiéndolos en trozos cada vez menores, y es muy natural con estructuras que se contienen a sí mismas, como los árboles, donde cada subárbol es el mismo problema a menor escala. En lenguajes puramente funcionales, donde no hay bucles for o while, la recursión sustituye a la iteración.",
+      "puntos_clave": [
+        "Una función recursiva se llama a sí misma con un problema más pequeño",
+        "Sin caso base la recursión no termina nunca",
+        "El caso base se resuelve directamente, sin más llamadas",
+        "Cada llamada debe acercarse al caso base",
+        "Encaja muy bien con árboles y estructuras autosemejantes",
+        "En lenguajes funcionales puros sustituye a los bucles"
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=yX5kR63Dpdw&t=30s",
+        "que_cuenta": "Introduce la recursividad con el factorial, muestra por qué su definición se auto-referencia y por qué hace falta un caso base para detenerla."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una pila de cajas que representan las llamadas de factorial(5) bajando hasta factorial(0) y luego devolviendo valores hacia arriba que se van multiplicando.",
+        "interaccion": "El usuario elige n y pulsa avanzar; puede quitar el caso base y ver cómo la pila crece sin parar hasta desbordarse.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["fibonacci-recursivo", "costes-de-la-recursividad"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "fibonacci-recursivo",
+      "titulo": "Fibonacci recursivo y cálculos repetidos",
+      "resumen": "La sucesión de Fibonacci se define con dos casos base y un caso recursivo que suma los dos términos previos. Escrita así es clara, pero recalcula los mismos valores muchas veces.",
+      "desarrollo": "En la sucesión de Fibonacci cada término es la suma de los dos anteriores, empezando por 0 y 1. Eso se traduce casi palabra por palabra en código: fib(n) = fib(n−1) + fib(n−2). Aquí hacen falta dos casos base, fib(0) y fib(1), porque cada llamada necesita dos valores previos para poder sumarlos.\n\nLa elegancia tiene un coste. Calcular fib(4) requiere fib(3) y fib(2); pero fib(3) a su vez vuelve a pedir fib(2). Ese valor se calcula dos veces, y el desperdicio se multiplica al crecer n, porque el árbol de llamadas se ramifica en dos en cada nivel. Para números moderados el tiempo se dispara de forma exponencial.\n\nHay dos remedios clásicos. La memoización guarda cada resultado la primera vez que se calcula y lo reutiliza después. La alternativa es una versión iterativa que avanza desde los casos base sumando hacia arriba, de modo que nunca calcula un término dos veces.",
+      "puntos_clave": [
+        "Caso recursivo: fib(n) = fib(n−1) + fib(n−2)",
+        "Hacen falta dos casos base porque se dependen dos términos anteriores",
+        "El árbol de llamadas repite subproblemas",
+        "El coste crece de forma exponencial en la versión ingenua",
+        "Se arregla con memoización o con una versión iterativa"
+      ],
+      "cita_video": {
+        "inicio": "03:07",
+        "url": "https://www.youtube.com/watch?v=yX5kR63Dpdw&t=187s",
+        "que_cuenta": "Aplica la idea a la secuencia de Fibonacci, define sus dos casos base y, más adelante, muestra que al calcular los términos se repiten llamadas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Árbol de llamadas de fib(n) donde los nodos repetidos se pintan del mismo color y se cuenta cuántas veces aparece cada valor.",
+        "interaccion": "El usuario sube n y activa la memoización; los nodos repetidos se podan y el contador de llamadas cae drásticamente.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["recursividad-y-caso-base", "costes-de-la-recursividad"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "costes-de-la-recursividad",
+      "titulo": "Costes de la recursividad: pila y velocidad",
+      "resumen": "La recursión gana en claridad pero suele ser algo más lenta que un bucle y, con muchísimas llamadas anidadas, puede agotar la pila de ejecución.",
+      "desarrollo": "Cada llamada a una función reserva un hueco en la pila de ejecución con sus variables y su punto de retorno. En una recursión profunda esos huecos se acumulan, porque ninguno se libera hasta que se alcanza el caso base y se vuelve hacia atrás. Si la profundidad es enorme, la pila se llena y el programa falla con un desbordamiento de pila.\n\nAdemás, llamar a una función cuesta más que dar otra vuelta en un bucle, así que en lenguajes procedurales una solución recursiva suele ser algo más lenta que su equivalente iterativa. Lo que ganas en legibilidad lo pierdes algo en rendimiento.\n\nPor tanto, la recursión es una herramienta con pros y contras, no una norma. Conviene usarla cuando el problema se descompone de forma natural y la profundidad es acotada, y plantearse la versión iterativa o memoizada cuando los datos son muy grandes o se repiten subproblemas.",
+      "puntos_clave": [
+        "Cada llamada ocupa espacio en la pila hasta que termina",
+        "Demasiada profundidad provoca desbordamiento de pila",
+        "Llamar a funciones suele costar más que iterar en un bucle",
+        "Se gana claridad y se pierde algo de rendimiento",
+        "Memoización o iteración son alternativas cuando hay repeticiones o gran profundidad"
+      ],
+      "cita_video": {
+        "inicio": "06:13",
+        "url": "https://www.youtube.com/watch?v=yX5kR63Dpdw&t=373s",
+        "que_cuenta": "Cierra con las desventajas: menor velocidad, riesgo de desbordar la pila y repetición de cálculos, y recuerda que es una herramienta más."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una columna de marcos de pila que se apila con cada llamada y un indicador de capacidad máxima que se desborda en rojo.",
+        "interaccion": "El usuario fija la profundidad de recursión y el límite de pila; al pasarlo ve el desbordamiento, y puede comparar con la versión en bucle, que usa un solo marco.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["recursividad-y-caso-base", "fibonacci-recursivo"],
+      "avisos_rigor": [
+        "La lentitud de la recursión depende del lenguaje: algunos compiladores optimizan la recursión de cola y eliminan el coste de pila"
+      ]
+    }
+  ]
+}

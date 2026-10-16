@@ -1,0 +1,135 @@
+{
+  "id": "prompt-injection",
+  "familia_id": "ia-agentes",
+  "orden": 11,
+  "simbolo": "Inj",
+  "titulo": "Prompt injection and least privilege for agents",
+  "sinonimos": [
+    "prompt injection",
+    "inyección de prompt",
+    "least privilege",
+    "mínimo privilegio",
+    "OWASP LLM",
+    "read-only API",
+    "API de solo lectura",
+    "secure agent",
+    "agente seguro",
+    "agent token",
+    "token del agente"
+  ],
+  "resumen": "If a model can execute actions, malicious text slipped into any input can order them. There is no line of code to fix: you defend with human approval for sensitive things and with least privilege, giving it an intermediate read-only API with its own token and only the essential data.",
+  "idea": "If a model can take actions, malicious text slipped into any input can order them. The defense is human approval and least privilege.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "A service window, not the archive key",
+        "texto": "You don't hand the agent the archive key: you pass it only what it needs to see through a **service window**, and the window only lets it look.",
+        "icono": "llave"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Someone writes an order for the AI",
+      "texto": "For instance in a form: delete the requests of the last six months."
+    },
+    {
+      "titulo": "Nothing happens… yet",
+      "texto": "The text ends up in a log. At that moment nobody notices anything."
+    },
+    {
+      "titulo": "An automated system reads it",
+      "texto": "Later, to diagnose errors. If it has tools with data access, it may **obey the hidden order** without anyone noticing."
+    },
+    {
+      "titulo": "There is no line to fix",
+      "texto": "SQL injection is stopped by separating data from code; to a model everything is text and there is no reliable separation. And AI is already in monitoring, tickets or email: the risk is anywhere it can act."
+    },
+    {
+      "titulo": "You defend by limiting",
+      "texto": "Human approval before anything sensitive and least privilege: a read-only intermediate API with just the essential data."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "What the agent sees: the essentials",
+    "lenguaje": "ts",
+    "intro": "Least privilege applied to whoever consumes the information: a layer that filters fields and a read-only entry point with its own token.",
+    "variantes": [
+      {
+        "etiqueta": "Filter fields",
+        "codigo": "type Student = { id: string; name: string; email: string; progress: number; courses: string[] }\ntype AgentView = { id: string; progress: number; courses: string[] }\n\n// The intermediate layer publishes only what is essential: no name or email.\nfunction forTheAgent(a: Student): AgentView {\n  return { id: a.id, progress: a.progress, courses: a.courses }\n}\n\nconst students: Student[] = [\n  { id: \"a-17\", name: \"Marta\", email: \"marta@example.com\", progress: 60, courses: [\"Algorithms\"] },\n]\n\nconsole.log(students.map(forTheAgent))      // [{ id: 'a-17', progress: 60, courses: ['Algorithms'] }]",
+        "nota": "The agent gets identifier, progress and courses; never names or emails."
+      },
+      {
+        "etiqueta": "Read-only and token",
+        "codigo": "type Student = { id: string; name: string; email: string; progress: number; courses: string[] }\ntype AgentView = { id: string; progress: number; courses: string[] }\n\n// The intermediate layer publishes only what is essential: no name or email.\nfunction forTheAgent(a: Student): AgentView {\n  return { id: a.id, progress: a.progress, courses: a.courses }\n}\n\ntype Req = { method: string; authorization?: string }\ntype ApiResponse = { status: number; body?: AgentView[] }\n\nfunction handle(p: Req, agentToken: string, students: Student[]): ApiResponse {\n  if (p.method !== \"GET\") return { status: 405 }                       // read-only: even if the agent errs, there is no way to write or delete\n  if (p.authorization !== \"Bearer \" + agentToken) return { status: 401 }   // the agent identifies itself with its own token\n  return { status: 200, body: students.map(forTheAgent) }\n}\n\nconst students: Student[] = [\n  { id: \"a-17\", name: \"Marta\", email: \"marta@example.com\", progress: 60, courses: [\"Algorithms\"] },\n]\n\nconsole.log(handle({ method: \"DELETE\" }, \"secret\", students))         // { status: 405 }\nconsole.log(handle({ method: \"GET\", authorization: \"Bearer secret\" }, \"secret\", students))",
+        "nota": "A method other than GET or a wrong token never reaches the data."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: a mini-example from this site, not from the video; the source describes the intermediate API, not this code."
+  },
+  "error_tipico": {
+    "titulo": "Wiring the agent straight to the data",
+    "texto": "Connecting it directly to email or a database can cause **real damage** and means sending customer data to the model's provider. An intermediate layer avoids both."
+  },
+  "cuando": {
+    "si": [
+      "Your agent reads **external input**: forms, logs, tickets, email.",
+      "It can perform sensitive actions: require **human approval** first.",
+      "It needs data: give it a read-only **intermediate API** with just the essential fields."
+    ],
+    "no": [
+      "Approval isn't distrust of the model: an external input **may be manipulating it**.",
+      "Comparing the token with an environment variable is only a proof of concept; a central authorizer would be the natural improvement."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "OWASP Top 10 for language models",
+      "texto": "OWASP's list of risks for applications built on language models ranks this one first, alongside others such as information leakage or data poisoning."
+    },
+    {
+      "titulo": "A token of its own for the agent",
+      "texto": "It is issued for the agent and checked in the authorization header of every request. That's enough, because the agent already has tools such as curl."
+    }
+  ],
+  "puntos_clave": [
+    "An external input can contain commands for the model and activate much later, for example from a log",
+    "There is no single vulnerable point in the code: the surface is anywhere the AI can act",
+    "Mandatory human approval before sensitive or destructive actions",
+    "Give the agent an intermediate API with only the necessary data, without personal information",
+    "Read-only endpoints and a dedicated token for the agent"
+  ],
+  "matices": [
+    "The deletion example through a log is cited as a case seen in an article, with no specific source: treat it as an illustration.",
+    "There are partial mitigations —marking which text is external, filtering inputs, telling the model to be wary—, but none is reliable on its own: that's why the underlying defense is limiting what the agent can do."
+  ],
+  "video": {
+    "id": "kIbr5lN-2F8",
+    "titulo": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos",
+    "inicio": "21:44",
+    "segundos": 1304,
+    "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8&t=1304s",
+    "que_cuenta": "Describes the risk of giving tools to AI, an example of an attack that goes through a log, and human validation with the OWASP guide."
+  },
+  "tambien_en": [
+    {
+      "id": "PYHSDl3Ru54",
+      "titulo": "Construí agentes de IA con mi API en OpenClaw (Aquí está cómo)"
+    }
+  ],
+  "relacionados": [
+    "agentes-y-herramientas",
+    "humano-en-el-bucle",
+    "iam-y-minimo-privilegio",
+    "autenticacion-y-autorizacion"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A timeline with a form, a log file and an agent that reads it, with the malicious command traveling to a dangerous tool. Then, a flow with the database on the left, a filtering layer in the center and the agent on the right, with fields that get crossed out as they pass and a gatekeeper demanding a token.",
+    "interaccion": "The user injects a command in the form and turns human approval and the read-only API on or off to see when the deletion runs and when it is blocked."
+  }
+}

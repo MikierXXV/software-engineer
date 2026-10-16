@@ -1,0 +1,93 @@
+{
+  "video": {
+    "id": "LluB6jU-SwY",
+    "titulo": "¿Qué son las TABLAS de HASH? | Estructuras de Datos en Ingeniería Informática",
+    "url": "https://www.youtube.com/watch?v=LluB6jU-SwY",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "tabla-de-hash",
+      "titulo": "Tabla de hash",
+      "resumen": "Estructura que asocia claves con valores y usa una función para decidir en qué casilla se guarda cada par. Permite buscar en tiempo medio constante, sin importar cuántos datos haya.",
+      "desarrollo": "Imagina un archivador con muchos cajones numerados. Para guardar la ficha de una persona no la colocas en cualquier cajón: aplicas una regla que, a partir de su nombre, te dice el número de cajón. Cuando después quieres recuperarla, aplicas la misma regla y vas directo al cajón, sin abrir los demás. Eso es una tabla de hash: un conjunto de casillas (slots o buckets) y una función de hash que convierte la clave en un índice.\n\nSu ventaja sobre los arrays y las listas encadenadas aparece al buscar. En un vector sin ordenar hay que revisar elemento por elemento, y el coste crece con el tamaño. En una tabla de hash bien construida, calcular el índice y mirar esa casilla cuesta lo mismo con diez elementos que con diez millones, de ahí el coste medio constante.\n\nEl matiz importante es que esa promesa depende por completo de la calidad de la función de hash. Si reparte las claves de forma desigual, la estructura pierde su gracia. Por eso se usa tanto en bases de datos, cachés, diccionarios de los lenguajes y algoritmos de búsqueda masiva, y por eso es pregunta recurrente en entrevistas técnicas.",
+      "puntos_clave": [
+        "Asocia una clave con un valor mediante una función de hash",
+        "La función convierte la clave en el índice de una casilla (slot o bucket)",
+        "Buscar cuesta de media tiempo constante, independiente del número de elementos",
+        "Todo depende de lo bien que la función reparta las claves",
+        "Se usa en diccionarios, cachés, bases de datos y algoritmos de búsqueda"
+      ],
+      "cita_video": {
+        "inicio": "01:04",
+        "url": "https://www.youtube.com/watch?v=LluB6jU-SwY&t=64s",
+        "que_cuenta": "Presenta la tabla de hash como estructura asociativa clave-valor que calcula el índice con una función y explica cómo se guardan los elementos en casillas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila de casillas numeradas y, a la izquierda, una lista de nombres. Al insertar un nombre se anima una flecha desde él, pasando por una caja 'función de hash', hasta su casilla.",
+        "interaccion": "El usuario escribe una clave y ve qué índice calcula la función y dónde cae; al buscarla, se ilumina solo esa casilla y se cuenta cuántas comparaciones hizo.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["funcion-de-hash", "colisiones-encadenamiento"],
+      "avisos_rigor": [
+        "El coste constante es un coste medio, no el peor caso, y exige una buena función de hash y un tamaño de tabla adecuado"
+      ]
+    },
+    {
+      "id": "funcion-de-hash",
+      "titulo": "Función de hash y reparto uniforme",
+      "resumen": "Es la regla que transforma una clave en un índice de la tabla. Para que la tabla sea rápida debe repartir las claves de forma uniforme entre todas las casillas.",
+      "desarrollo": "La función de hash recibe una clave, por ejemplo un texto, y devuelve un número que se usa como posición. Dos cualidades importan. Primero, debe ser determinista: la misma clave da siempre el mismo índice, o nunca la encontrarías. Segundo, debe repartir bien: los índices tienen que aparecer con una frecuencia parecida, sin zonas favoritas.\n\nPara verlo, piensa en el caso absurdo de una función que devuelve siempre cero. Todas las claves acaban en la primera casilla y la estructura se convierte en una única lista larga. Buscar un elemento obliga a recorrerla entera, igual que en un vector normal, y se pierde la ventaja que justificaba la tabla.\n\nSi en cambio el reparto es uniforme, cada casilla recibe uno o dos elementos como mucho y recorrerlas es insignificante. Elegir una buena función es terreno de la criptografía y de estudios sobre cuántas colisiones provoca cada una, así que en la práctica se reutilizan funciones ya probadas en lugar de inventarlas.",
+      "puntos_clave": [
+        "Debe ser determinista: misma clave, mismo índice",
+        "Un reparto uniforme evita que unas casillas se llenen y otras queden vacías",
+        "Una función que siempre devuelve 0 degrada la tabla a una lista lineal",
+        "Con buen reparto cada casilla tiene muy pocos elementos",
+        "Conviene usar funciones ya estudiadas en vez de improvisar la propia"
+      ],
+      "cita_video": {
+        "inicio": "01:35",
+        "url": "https://www.youtube.com/watch?v=LluB6jU-SwY&t=95s",
+        "que_cuenta": "Explica que la función de hash es la pieza clave de la estructura y razona por qué debe distribuir los índices de forma uniforme, con el ejemplo extremo de devolver siempre cero."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un histograma de casillas que se llena al insertar muchas claves, con un selector entre función uniforme y función que concentra todo.",
+        "interaccion": "El usuario cambia de función y pulsa insertar mil claves; ve cómo las barras se igualan o se acumulan en una sola, y el contador de comparaciones por búsqueda cambia.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["tabla-de-hash", "colisiones-encadenamiento"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "colisiones-encadenamiento",
+      "titulo": "Colisiones y resolución por encadenamiento",
+      "resumen": "Una colisión ocurre cuando dos claves distintas dan el mismo índice. El encadenamiento la resuelve guardando en cada casilla una lista con todos los elementos que caen en ella.",
+      "desarrollo": "Como hay muchas más claves posibles que casillas, tarde o temprano dos claves distintas obtendrán el mismo índice. Eso es una colisión y no es un fallo: es inevitable y la estructura tiene que saber convivir con ello.\n\nLa estrategia más habitual es el encadenamiento: cada casilla contiene una lista enlazada. Si llega un segundo elemento a una casilla ocupada, se añade a su lista. Para buscar, se calcula el índice y se recorre esa pequeña lista comparando claves hasta dar con la buscada.\n\nEl coste de buscar es entonces el de calcular el índice más el de recorrer la lista de la casilla. Con buena distribución esas listas son cortas y el coste sigue siendo prácticamente constante; con mala distribución crecen y se acercan a una búsqueda lineal. Existen otros métodos de resolución, como probar otras casillas libres, pero el encadenamiento es el más sencillo de entender para empezar.",
+      "puntos_clave": [
+        "Una colisión es que dos claves distintas obtienen el mismo índice",
+        "Es inevitable porque hay más claves posibles que casillas",
+        "El encadenamiento guarda una lista en cada casilla",
+        "Buscar = calcular índice + recorrer la lista de esa casilla",
+        "Con listas cortas el coste medio sigue siendo constante"
+      ],
+      "cita_video": {
+        "inicio": "02:06",
+        "url": "https://www.youtube.com/watch?v=LluB6jU-SwY&t=126s",
+        "que_cuenta": "Define la colisión, muestra que con una función mala todo se acumula en una lista y nombra la resolución por encadenamiento y su efecto en el coste de buscar."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Casillas con cadenas de nodos que crecen horizontalmente al insertar claves que chocan; los nodos nuevos aparecen con una animación.",
+        "interaccion": "El usuario inserta claves y puede forzar una colisión; al buscar, se resalta el recorrido nodo a nodo dentro de la lista de la casilla.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["tabla-de-hash", "funcion-de-hash"],
+      "avisos_rigor": [
+        "El vídeo deja para otro momento los demás métodos de resolución (direccionamiento abierto, etc.), así que el encadenamiento no es la única opción"
+      ]
+    }
+  ]
+}

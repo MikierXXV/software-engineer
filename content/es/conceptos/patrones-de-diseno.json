@@ -1,0 +1,193 @@
+{
+  "id": "patrones-de-diseno",
+  "familia_id": "diseno-software",
+  "orden": 1,
+  "simbolo": "GoF",
+  "titulo": "Qué es un patrón de diseño (y el catálogo)",
+  "sinonimos": [
+    "design patterns",
+    "patrón de diseño",
+    "creacionales",
+    "estructurales",
+    "de comportamiento",
+    "Gang of Four",
+    "Prototype",
+    "Flyweight",
+    "peso mosca",
+    "Chain of Responsibility",
+    "cadena de responsabilidad",
+    "middleware",
+    "sobreingeniería",
+    "UML"
+  ],
+  "resumen": "Un patrón de diseño es un problema recurrente con una solución general probada, independiente del lenguaje; se agrupan en creacionales, estructurales y de comportamiento. Aquí también se tratan Prototype (clonar), Flyweight (compartir datos idénticos) y Chain of Responsibility (cadena de manejadores), y cuándo no aplicarlos.",
+  "idea": "Un patrón de diseño nombra un problema que se repite y propone una estructura probada para resolverlo: se aprende el problema, no la estructura.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Una receta",
+        "texto": "Nombra un problema que aparece una y otra vez y propone una estructura probada. La idea viene de la arquitectura de edificios, donde el arco o el puente se combinan para salvar cargas y obstáculos. No es código que copiar, sino un esquema que **adaptar**.",
+        "icono": "receta"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Un problema que se repite",
+      "texto": "Los mismos problemas han salido en proyectos muy distintos y se han resuelto de manera parecida. De ahí nace el patrón: el problema recurrente más una solución general probada."
+    },
+    {
+      "titulo": "Independiente del lenguaje",
+      "texto": "Valen para frontend o backend y para varios lenguajes; cada equipo decide cómo implementarlos."
+    },
+    {
+      "titulo": "Un esquema, no código",
+      "texto": "Suelen dibujarse con diagramas de clases, como UML. Se adaptan al caso; no se copian."
+    },
+    {
+      "titulo": "Tres familias",
+      "texto": "**Creacionales** (cómo se crean los objetos), **estructurales** (cómo se componen) y **de comportamiento** (cómo se reparten el trabajo). Sirve para saber dónde buscar según el problema."
+    },
+    {
+      "titulo": "Se aprende el problema",
+      "texto": "La lección es aprender qué problema resuelve cada patrón y no memorizar estructuras. Aplicarlos sin necesidad añade complejidad."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Las tres familias, frente a frente",
+    "intro": "Una forma de buscar: primero decide si tu dolor está en **crear**, en **conectar** o en **repartir**, y luego elige el patrón. Las tres familias son las del libro de la Banda de los Cuatro; la última fila la añade este sitio.",
+    "columnas": [
+      "Creacionales",
+      "Estructurales",
+      "De comportamiento"
+    ],
+    "filas": [
+      {
+        "criterio": "De qué tratan",
+        "valores": [
+          "De cómo se crean los objetos: evitan cadenas de condicionales para decidir qué clase instanciar o simplifican construcciones complicadas",
+          "De cómo se componen, se envuelven o se comunican las piezas para formar estructuras mayores",
+          "De cómo se reparten responsabilidades, cómo colaboran los objetos y cómo se reutilizan algoritmos"
+        ]
+      },
+      {
+        "criterio": "Ejemplo de esta ficha",
+        "valores": [
+          "**Prototype**: el propio objeto ofrece una operación clonar",
+          "**Flyweight**: los datos idénticos se guardan una sola vez",
+          "**Chain of Responsibility**: la petición atraviesa una cadena de manejadores"
+        ]
+      },
+      {
+        "criterio": "Ya tratados en este sitio",
+        "valores": [
+          "Factory y Abstract Factory, Builder, Singleton",
+          "Bridge, Composite, Decorator",
+          "Observer, Strategy"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Aplicarlos sin un problema real",
+    "texto": "La sobreingeniería aparece al usar un patrón **sin un problema real que lo justifique**: solo añade complejidad. Pruébalo en la máquina: cambia «Lo que me cuesta» entre crear objetos, conectar piezas y repartir comportamiento, y mira qué familia responde."
+  },
+  "cuando": {
+    "si": [
+      "Te topas con un **problema recurrente** y quieres una estructura probada de partida.",
+      "Quieres saber **dónde buscar**: crear, componer o repartir tareas.",
+      "Dos patrones se **mezclan** bien, como State con Flyweight para que cada partícula tenga un estado barato."
+    ],
+    "no": [
+      "No hay un **problema real** que justifique el patrón: sobreingeniería.",
+      "Con funciones de primera clase, **Strategy** se reduce a pasar una función."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Prototype: que el objeto sepa clonarse",
+      "texto": "Copiar un objeto leyendo sus campos desde fuera obliga a conocer su interior y falla con campos privados. Con Prototype el propio objeto ofrece una operación clonar que fabrica una copia fiel, y quien copia no depende de la clase concreta."
+    },
+    {
+      "titulo": "Flyweight: compartir lo idéntico",
+      "texto": "Cuando muchos objetos repiten datos idénticos, como la textura de millones de partículas de chispas, esos datos intrínsecos se guardan una sola vez y cada objeto conserva por separado lo propio (posición, giro, transparencia) con una referencia a lo compartido."
+    },
+    {
+      "titulo": "Chain of Responsibility: la cadena de manejadores",
+      "texto": "Cada manejador decide si procesa la petición, la modifica, la pasa al siguiente o la corta. Un sistema de permisos puede poner cada requisito en un eslabón y cortar al primero que falle antes de llegar a la base de datos; los middlewares de Express o Flask son su ejemplo cotidiano."
+    }
+  ],
+  "puntos_clave": [
+    "Un patrón es un problema recurrente más una solución general, independiente del lenguaje y de la capa",
+    "Tres familias: creacionales (crear), estructurales (componer) y de comportamiento (repartir tareas)",
+    "Prototype: el objeto sabe clonarse; Flyweight: datos idénticos compartidos entre muchos objetos",
+    "Chain of Responsibility: manejadores en cadena que procesan, modifican o cortan una petición",
+    "Se aprende el problema, no la estructura; se evita la sobreingeniería y se pueden combinar"
+  ],
+  "matices": [
+    "La idea viene de A Pattern Language, del arquitecto Christopher Alexander (1977); Gamma, Helm, Johnson y Vlissides, la «Banda de los Cuatro», la llevaron al software en 1994 con un catálogo de 23 patrones.",
+    "Prototype: el vídeo no distingue copia superficial y profunda, la trampa habitual; y la relación con los prototipos de JavaScript es cercana pero no equivalente.",
+    "Flyweight: el ejemplo de millones de partículas es retórico; el rendimiento real depende del motor gráfico y del hardware.",
+    "Muchos middlewares envuelven la siguiente llamada y se parecen más al patrón decorador que a una cadena de responsabilidad."
+  ],
+  "video": {
+    "id": "3qTmBcxGlWk",
+    "titulo": "Las PIEZAS FUNDAMENTALES de la PROGRAMACIÓN ORIENTADA A OBJETOS",
+    "inicio": "01:02",
+    "segundos": 62,
+    "url": "https://www.youtube.com/watch?v=3qTmBcxGlWk&t=62s",
+    "que_cuenta": "Define patrón de diseño con la analogía de la arquitectura y explica por qué son soluciones generales.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "<Untitled Chapter 1>"
+      },
+      {
+        "inicio": 144,
+        "titulo": "DIAGRAMAS UML"
+      },
+      {
+        "inicio": 178,
+        "titulo": "ESTRUCTURALES"
+      },
+      {
+        "inicio": 246,
+        "titulo": "FACTORY"
+      },
+      {
+        "inicio": 274,
+        "titulo": "BUILDER"
+      },
+      {
+        "inicio": 353,
+        "titulo": "COMPOSITE"
+      },
+      {
+        "inicio": 419,
+        "titulo": "STRATEGY"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "xtaqMX0OvH0",
+      "titulo": "Ya usas estos 5 Patrones de Diseño (aunque no sepas cómo se llaman)"
+    }
+  ],
+  "relacionados": [
+    "factory-y-abstract-factory",
+    "composite",
+    "strategy",
+    "observer",
+    "decorator",
+    "principios-solid"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Tres columnas, una por familia, con tarjetas de patrones y el problema típico que atacan. Una petición como bola atraviesa una fila de cajas (autenticación, permisos, validación, destino) donde puede quedar bloqueada, y un sistema de partículas compara la memoria con una textura por partícula y con una compartida.",
+    "interaccion": "El usuario describe un problema (¿me cuesta crear algo, conectar piezas o repartir comportamiento?) y el panel señala la familia; activa y desactiva eslabones de la cadena y ve dónde se corta, y sube el número de partículas para comparar el consumo."
+  }
+}

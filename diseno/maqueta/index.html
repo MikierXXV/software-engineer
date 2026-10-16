@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineer · maqueta</title>
+<meta name="description" content="Maqueta de diseño: portada y dos páginas de concepto (Observer y RAG).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/* Tokens: los de design/tokens.json de la plantilla. En el sitio real salen de tokens.css. */
+:root{
+  --fondo:#FAFAFB;--fondo-elevado:#FFFFFF;--fondo-hundido:#F0F0F3;--texto:#141418;--texto-2:#56565F;
+  --separador:#D8D8E0;--borde-int:#76767F;--foco:#141418;--enlace:#B54708;--accion:#B54708;--sobre-accion:#FFFFFF;
+  --neutro:#5C5850;--senal:#1A1917;
+  --sombra:0 1px 2px rgba(20,20,24,.05),0 8px 24px rgba(20,20,24,.06);
+  --f-titulo:"Newsreader",Georgia,serif;--f-texto:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --t-micro:clamp(.75rem,.72rem + .15vw,.8125rem);--t-peq:clamp(.875rem,.85rem + .12vw,.9375rem);--t-base:clamp(1rem,.96rem + .2vw,1.125rem);
+  --t-medio:clamp(1.25rem,1.15rem + .5vw,1.5rem);--t-grande:clamp(1.75rem,1.5rem + 1.2vw,2.5rem);--t-titulo:clamp(2.25rem,1.7rem + 2.7vw,4rem);
+  --curva:cubic-bezier(.16,1,.3,1);--rapido:220ms;--medio:400ms;
+  --radio:10px;--ancho:1180px;
+  color-scheme:light;
+}
+:root[data-theme="oscuro"]{
+  --fondo:#0B0B0F;--fondo-elevado:#15151C;--fondo-hundido:#08080B;--texto:#F4F4F7;--texto-2:#9B9BAA;
+  --separador:#26262F;--borde-int:#6D6D7E;--foco:#FF7A1A;--enlace:#FF7A1A;--accion:#FF7A1A;--sobre-accion:#14110C;
+  --neutro:#A8A39A;--senal:#EDEBE6;
+  --sombra:0 1px 2px rgba(0,0,0,.6),0 12px 32px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+.fam{--acento:var(--ac-c)}
+:root[data-theme="oscuro"] .fam{--acento:var(--ac-o)}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 var(--t-base)/1.65 var(--f-texto)}
+a{color:var(--enlace)}
+:focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+button{font:inherit;color:inherit}
+.mono{font-family:var(--f-mono)}
+.envoltura{max-width:var(--ancho);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.saltar{position:absolute;left:-999px;top:8px;background:var(--fondo-elevado);padding:8px 12px;z-index:50}
+.saltar:focus{left:8px}
+
+/* Cabecera */
+.cab{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fondo) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--separador)}
+.cab .envoltura{display:flex;align-items:center;gap:12px;height:60px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--texto);font-weight:600;letter-spacing:-.01em}
+.marca b{font-family:var(--f-mono);font-weight:600;font-size:.8rem;border:1.5px solid var(--texto);border-radius:6px;padding:2px 6px}
+.cab .hueco{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--borde-int);background:transparent;cursor:pointer;font-size:var(--t-peq);text-decoration:none;color:var(--texto)}
+.btn:hover{background:var(--fondo-hundido)}
+.btn.primario{background:var(--accion);color:var(--sobre-accion);border-color:var(--accion);font-weight:600}
+.btn.primario:hover{filter:brightness(1.08);background:var(--accion)}
+.btn[aria-pressed="true"]{background:var(--texto);color:var(--fondo);border-color:var(--texto)}
+.tecla{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--separador);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--texto-2)}
+.btn-buscar{min-width:220px;justify-content:space-between;color:var(--texto-2)}
+.solo-ancho{}
+@media (max-width:719px){.solo-ancho{display:none!important}}
+
+/* Portada */
+.hero{padding:clamp(40px,8vw,96px) 0 clamp(24px,4vw,40px)}
+.hero h1{font:500 var(--t-titulo)/1.08 var(--f-titulo);letter-spacing:-.02em;margin:0 0 16px;max-width:18ch}
+.hero p{color:var(--texto-2);max-width:56ch;margin:0 0 28px}
+.buscador-grande{display:flex;align-items:center;gap:12px;width:min(100%,640px);min-height:60px;padding:0 18px;border-radius:14px;border:1.5px solid var(--borde-int);background:var(--fondo-elevado);box-shadow:var(--sombra);cursor:text;font-size:var(--t-medio);color:var(--texto-2);text-align:left}
+.buscador-grande:hover{border-color:var(--texto)}
+.buscador-grande span.h{flex:1}
+.sugerencias{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--separador);background:transparent;color:var(--texto);cursor:pointer;font-size:var(--t-peq);text-decoration:none}
+.chip:hover{border-color:var(--borde-int)}
+.chip[aria-pressed="true"]{border-color:var(--texto);background:var(--fondo-hundido);font-weight:600}
+.chip .punto{width:10px;height:10px;border-radius:3px;background:var(--acento)}
+
+.seccion-t{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:48px 0 16px;border-top:1px solid var(--separador);padding-top:20px}
+.seccion-t h2{font:500 var(--t-grande)/1.2 var(--f-titulo);margin:0}
+.seccion-t p{margin:0;color:var(--texto-2);font-size:var(--t-peq)}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.filtros .chip{flex:none}
+
+/* La Tabla */
+.tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px 16px}
+.bloque{border-top:3px solid var(--acento);padding-top:10px}
+.bloque summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-height:36px}
+.bloque summary::-webkit-details-marker{display:none}
+.bloque h3{margin:0;font-size:var(--t-peq);font-weight:600;color:var(--acento)}
+.bloque .n{font-family:var(--f-mono);font-size:var(--t-micro);color:var(--texto-2)}
+.baldosas{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-top:8px}
+.bal{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1;min-height:76px;padding:7px 8px;border-radius:8px;border:1px solid var(--separador);background:var(--fondo-elevado);text-decoration:none;color:var(--texto);transition:transform var(--rapido) var(--curva),border-color var(--rapido)}
+.bal:hover,.bal:focus-visible{transform:translateY(-2px);border-color:var(--acento)}
+.bal .sim{font:600 1.15rem/1 var(--f-mono);color:var(--acento);letter-spacing:-.03em}
+.bal .nom{font-size:.72rem;line-height:1.2;hyphens:auto;overflow-wrap:break-word;color:var(--texto);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bal .meta{position:absolute;top:7px;right:7px;display:flex;align-items:center;gap:3px;color:var(--texto-2)}
+.bal .meta svg{width:14px;height:14px}
+.bal.hecha::after{content:"";position:absolute;left:8px;bottom:-1px;right:8px;height:2px;background:var(--acento);border-radius:2px}
+.bal[hidden]{display:none}
+.vista-previa{min-height:1.6em;margin:14px 0 0;font-size:var(--t-peq);color:var(--texto-2)}
+.vista-previa b{color:var(--texto)}
+
+.rutas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ruta{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--separador);border-radius:var(--radio);background:var(--fondo-elevado);text-decoration:none;color:var(--texto);min-height:150px}
+.ruta:hover{border-color:var(--borde-int)}
+.ruta h3{margin:0;font:500 var(--t-medio)/1.2 var(--f-titulo)}
+.ruta .pasos{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto}
+.ruta .pasos span{font:600 .72rem/1 var(--f-mono);padding:5px 6px;border-radius:5px;background:var(--fondo-hundido);color:var(--acento)}
+.ruta .pasos span.fam{color:var(--acento)}
+
+.pie{margin-top:72px;padding:28px 0 100px;border-top:1px solid var(--separador);color:var(--texto-2);font-size:var(--t-peq)}
+.pie p{max-width:70ch}
+
+/* Página de concepto */
+.miga{display:flex;gap:8px;align-items:center;margin:24px 0 0;font-size:var(--t-peq);color:var(--texto-2)}
+.miga a{color:var(--texto-2)}
+.miga .fam-n{color:var(--acento);font-weight:600;text-decoration:none}
+.barra-ruta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:8px 12px;border:1px solid var(--separador);border-radius:999px;font-size:var(--t-peq)}
+.barra-ruta .avance{display:flex;gap:3px}
+.barra-ruta .avance i{width:16px;height:4px;border-radius:2px;background:var(--separador)}
+.barra-ruta .avance i.si{background:var(--accion)}
+.barra-ruta a{margin-left:auto}
+.cab-concepto{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center;margin:16px 0 20px}
+.simbolo-grande{grid-row:span 2;display:grid;place-items:center;width:clamp(64px,10vw,96px);aspect-ratio:1;border-radius:14px;border:2px solid var(--acento);font:600 clamp(1.4rem,3vw,2.2rem)/1 var(--f-mono);color:var(--acento);letter-spacing:-.04em}
+.cab-concepto h1{font:500 clamp(2rem,1.5rem + 2.2vw,3.4rem)/1.05 var(--f-titulo);letter-spacing:-.02em;margin:0}
+.cab-concepto .resumen{margin:0;color:var(--texto-2);max-width:62ch;font-size:var(--t-medio);line-height:1.45}
+.acciones-cab{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btn-video{border-color:var(--separador)}
+.btn-video .ico{display:inline-grid;place-items:center;width:22px;height:16px;border-radius:4px;background:var(--accion);color:var(--sobre-accion);font-size:.6rem}
+
+.maquina{border:1px solid var(--separador);border-radius:14px;background:var(--fondo-elevado);overflow:hidden}
+.maquina-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--separador);font:600 var(--t-micro)/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--texto-2)}
+.maquina-cab .luz{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acento);margin-right:8px}
+.lienzo{position:relative;aspect-ratio:7/3;background-image:radial-gradient(color-mix(in srgb,var(--texto-2) 22%,transparent) 1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
+@media (max-width:719px){.lienzo{aspect-ratio:4/3}}
+.lienzo svg,.lienzo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lienzo canvas{touch-action:none;cursor:grab}
+.lienzo canvas:active{cursor:grabbing}
+.controles{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 16px;border-top:1px solid var(--separador)}
+.controles .sep{width:1px;height:28px;background:var(--separador);margin:0 4px}
+.controles label{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-peq);min-height:44px}
+.controles select,.controles input[type=range]{font:inherit;min-height:36px;accent-color:var(--accion)}
+.controles select{padding:0 8px;border-radius:8px;border:1px solid var(--borde-int);background:var(--fondo);color:var(--texto);max-width:100%}
+.estado{padding:10px 16px;border-top:1px solid var(--separador);font:400 var(--t-peq)/1.5 var(--f-mono);color:var(--texto);background:var(--fondo-hundido);min-height:3.2em}
+.estado b{color:var(--acento)}
+.codigo{margin:0;padding:12px 16px;border-top:1px solid var(--separador);font:400 .82rem/1.7 var(--f-mono);color:var(--texto-2);overflow-x:auto}
+.codigo span{display:block;padding:0 6px;border-radius:4px;transition:background var(--rapido),color var(--rapido)}
+.codigo span.activa{background:color-mix(in srgb,var(--acento) 16%,transparent);color:var(--texto)}
+.resolucion{margin:16px 0 0;padding-left:14px;border-left:3px solid var(--acento);font:500 var(--t-medio)/1.4 var(--f-titulo);max-width:60ch}
+.alternativa{margin-top:10px;font-size:var(--t-peq);color:var(--texto-2)}
+.alternativa summary{cursor:pointer;min-height:36px;display:flex;align-items:center}
+
+.cuerpo{display:grid;grid-template-columns:minmax(0,68ch) minmax(240px,1fr);gap:48px;margin-top:48px;align-items:start}
+@media (max-width:899px){.cuerpo{grid-template-columns:1fr;gap:24px}}
+.explicacion h2,.lateral h2,.video h2,.relacionados h2{font:600 var(--t-micro)/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2);margin:0 0 16px}
+.explicacion p{margin:0 0 1.1em}
+.explicacion code,.lateral code{font-family:var(--f-mono);font-size:.88em;background:var(--fondo-hundido);padding:1px 5px;border-radius:4px}
+.lateral{position:sticky;top:84px;padding:20px;border-radius:var(--radio);background:var(--fondo-hundido)}
+@media (max-width:899px){.lateral{position:static}}
+.lateral ol{margin:0;padding:0;list-style:none;counter-reset:p}
+.lateral li{counter-increment:p;display:grid;grid-template-columns:28px 1fr;gap:6px;margin-bottom:12px;font-size:var(--t-peq);line-height:1.5}
+.lateral li::before{content:counter(p,decimal-leading-zero);font:600 .75rem/1.9 var(--f-mono);color:var(--acento)}
+
+.video{margin-top:56px;padding:24px;border-radius:14px;border:1px solid var(--separador);background:var(--fondo-elevado)}
+.video-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.video-cab h3{margin:0;font:500 var(--t-medio)/1.3 var(--f-titulo);max-width:52ch}
+.video-cab .canal{font-size:var(--t-peq);color:var(--texto-2);margin:4px 0 0}
+.capitulos{position:relative;margin:28px 0 8px;height:44px}
+.capitulos .pista{position:absolute;left:0;right:0;top:14px;height:8px;border-radius:4px;background:var(--fondo-hundido);overflow:hidden;display:flex}
+.capitulos .pista i{height:100%;border-right:2px solid var(--fondo-elevado)}
+.capitulos .tramo{position:absolute;top:10px;height:16px;border-radius:5px;background:var(--accion);opacity:.9}
+.capitulos .marca{position:absolute;top:0;width:2px;height:36px;background:var(--texto)}
+.capitulos .marca span{position:absolute;top:38px;left:-2px;white-space:nowrap;font:600 .75rem/1 var(--f-mono)}
+.lista-cap{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:var(--t-micro);color:var(--texto-2)}
+.lista-cap li.citado{color:var(--texto);font-weight:600}
+.lista-cap .mono{margin-right:4px}
+.que-cuenta{margin:14px 0 0;font-size:var(--t-peq)}
+.cita-fuente{margin:12px 0 0;font-size:var(--t-micro);color:var(--texto-2)}
+
+.relacionados{margin-top:56px}
+.rel-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:719px){.rel-grid{grid-template-columns:1fr}}
+.rel-svg{width:100%;height:auto;max-height:280px}
+.rel-svg a:focus-visible circle{stroke:var(--foco);stroke-width:3}
+.ant-sig{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.ant-sig a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--separador);border-radius:var(--radio);text-decoration:none;color:var(--texto);min-height:64px}
+.ant-sig a:hover{border-color:var(--borde-int)}
+.ant-sig small{color:var(--texto-2);font-size:var(--t-micro)}
+.ant-sig .sig{text-align:right}
+
+.pendiente{margin:24px 0;padding:24px;border:1.5px dashed var(--borde-int);border-radius:14px;color:var(--texto-2)}
+
+/* Paleta de búsqueda */
+dialog.paleta{width:min(640px,calc(100vw - 32px));max-height:min(560px,80vh);padding:0;border:1px solid var(--separador);border-radius:14px;background:var(--fondo-elevado);color:var(--texto);box-shadow:var(--sombra);margin:12vh auto auto}
+dialog.paleta::backdrop{background:rgba(8,8,11,.55)}
+.paleta-campo{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--separador)}
+.paleta-campo input{flex:1;min-height:58px;border:0;outline:0;background:transparent;color:var(--texto);font:400 var(--t-medio) var(--f-texto)}
+.paleta ul{list-style:none;margin:0;padding:6px;overflow:auto;max-height:calc(min(560px,80vh) - 110px)}
+.paleta li a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--texto)}
+.paleta li[aria-selected="true"] a{background:var(--fondo-hundido);outline:1.5px solid var(--borde-int)}
+.paleta .r-sim{display:grid;place-items:center;height:40px;border-radius:7px;border:1.5px solid var(--acento);font:600 .9rem/1 var(--f-mono);color:var(--acento)}
+.paleta .r-t{font-weight:500}
+.paleta .r-f{display:block;font-size:var(--t-micro);color:var(--texto-2)}
+.paleta .r-min{font:400 .75rem var(--f-mono);color:var(--texto-2)}
+.paleta-pie{display:flex;gap:16px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--separador);font-size:var(--t-micro);color:var(--texto-2)}
+.vacio{padding:24px 16px;color:var(--texto-2)}
+
+/* Barra de búsqueda inferior en móvil */
+.barra-movil{display:none}
+@media (max-width:719px){
+  .barra-movil{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;min-height:52px;align-items:center;gap:10px;padding:0 18px;border-radius:999px;border:1px solid var(--borde-int);background:var(--fondo-elevado);box-shadow:var(--sombra);color:var(--texto-2);font-size:var(--t-base)}
+  .tabla{grid-template-columns:1fr}
+  .baldosas{grid-template-columns:repeat(4,1fr)}
+  .bal{min-height:0}
+  .bal .meta{display:none}
+  .cab-concepto{grid-template-columns:1fr}
+  .simbolo-grande{grid-row:auto;width:56px}
+  .controles .sep{display:none}
+  .ant-sig{grid-template-columns:1fr}
+  .ant-sig .sig{text-align:left}
+}
+@media (max-width:380px){.baldosas{grid-template-columns:repeat(3,1fr)}}
+
+/* Entrada de bloques: solo si hay JS y no hay movimiento reducido */
+@media (prefers-reduced-motion:no-preference){
+  [data-viva] .entra{animation:entra var(--medio) var(--curva) both}
+  @keyframes entra{from{opacity:0;transform:translateY(12px)}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* SVG de las máquinas */
+.v-rot{font:500 var(--tam-rotulo,15px) var(--f-texto);fill:var(--texto)}
+.v-rot-2{font:400 calc(var(--tam-rotulo,15px)*.85) var(--f-mono);fill:var(--texto-2)}
+.v-nodo{fill:var(--fondo-elevado);stroke:var(--neutro);stroke-width:1.5}
+.v-sujeto{fill:var(--fondo-elevado);stroke:var(--acento);stroke-width:3}
+.v-enlace{stroke:var(--neutro);stroke-width:1.5;fill:none}
+.v-enlace.off{stroke-dasharray:5 6;opacity:.35}
+.v-obs{cursor:pointer}
+.v-obs.off rect{opacity:.35}
+.v-obs.recibe rect{stroke:var(--senal);stroke-width:3}
+.v-obs:focus{outline:none}
+.v-obs:focus-visible rect{stroke:var(--foco);stroke-width:3}
+.v-msg rect{fill:var(--senal)}
+.v-msg text{font:600 calc(var(--tam-rotulo,15px)*.8) var(--f-mono);fill:var(--fondo)}
+.v-add{cursor:pointer}
+.v-add rect{fill:none;stroke:var(--borde-int);stroke-width:1.5;stroke-dasharray:4 4}
+.v-add:focus-visible rect{stroke:var(--foco);stroke-width:3}
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal" data-t="saltar">Saltar al contenido</a>
+<header class="cab">
+  <div class="envoltura">
+    <a class="marca" href="#/"><b>SE</b><span data-t="marca">Software Engineer</span></a>
+    <span class="hueco"></span>
+    <button class="btn btn-buscar solo-ancho" id="abrir-buscar"><span data-t="buscar">Buscar un concepto</span><span class="tecla">Ctrl K</span></button>
+    <button class="btn" id="idioma" aria-label="Change language to English">EN</button>
+    <button class="btn" id="tema" aria-label="Cambiar tema">◐</button>
+  </div>
+</header>
+<main id="principal" tabindex="-1"></main>
+<button class="barra-movil" id="buscar-movil"><span aria-hidden="true">⌕</span><span data-t="buscar">Buscar un concepto</span></button>
+
+<dialog class="paleta" id="paleta" aria-labelledby="paleta-et">
+  <div class="paleta-campo">
+    <span aria-hidden="true">⌕</span>
+    <label class="sr" id="paleta-et" for="q" data-t="buscar">Buscar un concepto</label>
+    <input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="resultados" aria-autocomplete="list">
+    <span class="tecla">Esc</span>
+  </div>
+  <ul id="resultados" role="listbox"></ul>
+  <div class="paleta-pie"><span><span class="tecla">↑↓</span> <span data-t="p-mover">moverse</span></span><span><span class="tecla">Enter</span> <span data-t="p-abrir">abrir</span></span><span><span class="tecla">Shift Enter</span> <span data-t="p-video">ir al vídeo</span></span></div>
+</dialog>
+
+<script>
+'use strict';
+/* ============================================================
+   DATOS (en el sitio real: content/<idioma>/*.json)
+   ============================================================ */
+const FAM = [
+  {id:'ia-agentes',c:'#A839CE',o:'#BA62D8',es:'IA y agentes',en:'AI & agents'},
+  {id:'fundamentos-cs',c:'#256CD0',o:'#4987DF',es:'Fundamentos de CS',en:'CS fundamentals'},
+  {id:'diseno-software',c:'#207E57',o:'#54D49F',es:'Diseño de software y patrones',en:'Software design & patterns'},
+  {id:'arquitectura',c:'#D02C55',o:'#DC5B7B',es:'Arquitectura y sistemas',en:'Architecture & systems'},
+  {id:'backend',c:'#187A89',o:'#49CBDF',es:'Backend y APIs',en:'Backend & APIs'},
+  {id:'frontend',c:'#7E6F0E',o:'#EAD33E',es:'Frontend y web',en:'Frontend & web'},
+  {id:'bases-de-datos',c:'#457C29',o:'#82C95E',es:'Bases de datos',en:'Databases'},
+  {id:'cloud-devops',c:'#5C5CD6',o:'#7C7CDE',es:'Cloud y DevOps',en:'Cloud & DevOps'},
+  {id:'herramientas',c:'#BA369F',o:'#CF5BB8',es:'Herramientas',en:'Tools'},
+  {id:'proceso',c:'#5F7715',o:'#B9DF49',es:'Proceso',en:'Process'},
+];
+const FAMI = Object.fromEntries(FAM.map(f=>[f.id,f]));
+// [id, familia, símbolo, es, en, vídeo, minutos, inicio(s), mecánica, sinónimos]
+const C = [
+ ['rag','ia-agentes','RAG','RAG con embeddings','RAG with embeddings','lBimeKh88OU',31,215,'espacio','retrieval augmented generation busqueda vectorial vector search semantic search embeddings pgvector'],
+ ['patrones-agenticos','ia-agentes','Pa','Patrones agénticos','Agentic patterns','RBzGXBYa0Lg',25,0,'bucle','agentes reflexion herramientas planificacion multiagente'],
+ ['ingenieria-ia','ia-agentes','IA','Ingeniería de IA','AI engineering','kIbr5lN-2F8',26,0,'tuberia','llm prompts modelos'],
+ ['harness','ia-agentes','Hn','Harness engineering','Harness engineering','q9Vaoz0hd0U',25,0,'capas','arnes agentes'],
+ ['loop-engineering','ia-agentes','Lp','Loop engineering','Loop engineering','18FeGXyB-sI',10,0,'bucle','bucle agente'],
+ ['graph-engineering','ia-agentes','Gx','Graph engineering','Graph engineering','2myd3cgqe2k',18,0,'grafo','contexto grafo'],
+ ['desarrollo-ia','ia-agentes','Dx','Desarrollo con IA','AI-assisted development','MgtM_Ktuc5A',19,0,'tuberia','copilot flujo'],
+ ['sdd','ia-agentes','Sdd','Spec-driven development','Spec-driven development','ElGlTv2A_bM',29,0,'tuberia','claude code especificacion'],
+ ['programar','fundamentos-cs','Pr','Bases de programación','Programming basics','QvmjNtrFiuk',164,0,'codigo','variables bucles condicionales curso'],
+ ['estructuras-datos','fundamentos-cs','Ed','Estructuras de datos','Data structures','iDHzQO2r3xo',17,0,'estructura','array lista pila cola arbol'],
+ ['tabla-hash','fundamentos-cs','Ht','Tabla hash','Hash table','LluB6jU-SwY',5,0,'estructura','hashmap diccionario dictionary'],
+ ['grafos','fundamentos-cs','G','Grafos','Graphs','23pdz9VtIBo',17,0,'grafo','nodos aristas'],
+ ['bfs-dfs','fundamentos-cs','Bfs','BFS y DFS','BFS & DFS','_Yf8tneauJ8',10,0,'grafo','anchura profundidad recorrido'],
+ ['algoritmos','fundamentos-cs','Al','5 algoritmos básicos','5 basic algorithms','eOow74IMTpc',8,0,'array','ordenacion sorting'],
+ ['busqueda-binaria','fundamentos-cs','Bb','Búsqueda binaria','Binary search','OfqrO2hUEZY',16,0,'array','binary search'],
+ ['recursividad','fundamentos-cs','Rc','Recursividad','Recursion','yX5kR63Dpdw',8,0,'pila','recursion pila de llamadas'],
+ ['programacion-dinamica','fundamentos-cs','Pd','Programación dinámica','Dynamic programming','C240g6_Dsl4',13,0,'pila','memoizacion dp'],
+ ['big-o','fundamentos-cs','O(n)','Análisis de algoritmos','Algorithm analysis','IZgOEC0NIbw',14,0,'curva','big o complejidad complexity'],
+ ['cumpleanos','fundamentos-cs','Cu','Paradoja del cumpleaños','Birthday paradox','J1_UIf17p7I',14,0,'curva','colisiones probabilidad'],
+ ['paradigmas','fundamentos-cs','Pg','Paradigmas de programación','Programming paradigms','GehWsIr6oFo',15,0,'eje','imperativo declarativo'],
+ ['funcional','fundamentos-cs','Fn','Programación funcional','Functional programming','o-RE0qBGRRA',10,0,'eje','lambda haskell lisp'],
+ ['compiladores','fundamentos-cs','Cp','Compiladores','Compilers','bz_z3NMKC24',8,0,'tuberia','lexer parser'],
+ ['p-vs-np','fundamentos-cs','NP','P vs NP','P vs NP','tBBfsM_0hrE',4,0,'curva','complejidad'],
+ ['sin-if','fundamentos-cs','¬if','Sin if ni bucles','No ifs, no loops','MgMDhF8K3F4',8,0,'clases','polimorfismo entrevista'],
+ ['patrones-5','diseno-software','P5','5 patrones que ya usas','5 patterns you already use','xtaqMX0OvH0',14,0,'clases','patrones de diseño'],
+ ['patrones-7','diseno-software','P7','7 patrones esenciales','7 essential patterns','rqOaZf4xMlI',15,0,'clases','patrones de diseño'],
+ ['bridge','diseno-software','Br','Bridge','Bridge','6bIHhzqMdgg',10,0,'clases','puente'],
+ ['composite','diseno-software','Cm','Composite','Composite','ES3DnAPted0',6,0,'clases','arbol unity jerarquia'],
+ ['observer','diseno-software','Ob','Observer','Observer','HFkZb1g8faA',12,36,'flujo','observador pub/sub publish subscribe listener event emitter eventos suscripcion'],
+ ['decorator','diseno-software','Dc','Decorator','Decorator','nLy4x_LPPWU',8,0,'clases','decorador wrapper'],
+ ['singleton','diseno-software','Sg','Singleton','Singleton','GGq6s7xhHzY',10,0,'clases','instancia unica'],
+ ['strategy','diseno-software','St','Strategy','Strategy','VQ8V0ym2JSo',8,0,'clases','estrategia'],
+ ['abstract-factory','diseno-software','Af','Abstract Factory','Abstract Factory','CVlpjFJN17U',8,0,'clases','fabrica abstracta'],
+ ['factory','diseno-software','Fa','Factory','Factory','lLvYAzXO7Ek',7,0,'clases','fabrica'],
+ ['poo','diseno-software','Oo','Pilares de la POO','OOP pillars','3qTmBcxGlWk',8,0,'clases','oop herencia polimorfismo encapsulacion abstraccion'],
+ ['solid','diseno-software','So','Principios SOLID','SOLID principles','2X50sKeBAcQ',11,0,'clases','solid'],
+ ['refactorizar','diseno-software','Rf','Refactorizar','Refactoring','6uBOlGrcj4A',10,0,'clases','refactor'],
+ ['codigo-limpio','diseno-software','Cl','Malos olores del código','Code smells','vd1jVajZZ3M',9,0,'codigo','clean code'],
+ ['testing','diseno-software','Te','Tests de software','Software testing','PQYeWODU8Lo',16,0,'bucle','unit test pruebas'],
+ ['tipos-vs-tests','diseno-software','Tt','Tipos frente a tests','Types vs tests','K--Lmy8qUCQ',15,0,'codigo','typescript'],
+ ['linters','diseno-software','Li','Linters y formato','Linters & formatting','PG4q3zEkzw0',18,0,'codigo','eslint prettier estilo'],
+ ['diseno-sistemas','arquitectura','Ds','Diseño de sistemas','System design','2nEiIG-xca4',24,0,'carga','escalabilidad system design'],
+ ['patrones-arquitectura','arquitectura','Ar','Patrones de arquitectura','Architecture patterns','q3YQy1lJutw',18,0,'capas','hexagonal capas eventos'],
+ ['monolito','arquitectura','Mo','Monolito o microservicios','Monolith or microservices','aVL3AObcb9M',13,0,'carga','monolith microservices'],
+ ['caidas-internet','arquitectura','Dn','Por qué se cae Internet','Why the Internet goes down','zkSSoEpL7zU',11,0,'carga','cdn dns cloudflare aws caida'],
+ ['twitter','arquitectura','Tw','Infraestructura de Twitter','Twitter infrastructure','waHk1grLR5U',16,0,'carga','fan-out timeline'],
+ ['netflix','arquitectura','Nf','Tecnología de Netflix','Netflix technology','aQVImBSxxQc',18,0,'carga','cdn open connect'],
+ ['chaos','arquitectura','Ch','Chaos engineering','Chaos engineering','aGBg6UemJl4',8,0,'carga','chaos monkey resiliencia'],
+ ['tiktok','arquitectura','Tk','Infraestructura de TikTok','TikTok infrastructure','8OcPdAbSKMU',13,0,'carga','recomendacion'],
+ ['whatsapp','arquitectura','Wa','Escalado de WhatsApp','WhatsApp at scale','Z6xkNTDQwmE',10,0,'flujo','erlang concurrencia'],
+ ['uber','arquitectura','Ub','Arquitectura de Uber','Uber architecture','s0zSaM-oeZM',13,0,'flujo','geoespacial'],
+ ['backend','backend','Be','Desarrollo backend','Backend development','l3HJsXA-Fa4',29,0,'flujo','servidor'],
+ ['api-http','backend','Api','API HTTP','HTTP APIs','Nw07gG6lf54',14,0,'flujo','rest endpoint'],
+ ['http-evolucion','backend','H3','Evolución de HTTP','HTTP evolution','ZBLYVbG4beg',15,0,'eje','http2 http3 quic'],
+ ['microservicio','backend','Ms','Construir un microservicio','Building a microservice','dS8o50otIfo',15,0,'flujo','microservice'],
+ ['serverless','backend','λ','Serverless','Serverless','tENbCdmO1OY',8,0,'flujo','lambda faas'],
+ ['contrasenas','backend','Pw','Guardar contraseñas','Storing passwords','I2pblc9FdmI',6,0,'codigo','hash sal bcrypt'],
+ ['frontend','frontend','Fe','Desarrollo frontend','Frontend development','Rla0IMxIlNc',19,0,'capas','html css javascript'],
+ ['typescript','frontend','Ts','TypeScript vs JavaScript','TypeScript vs JavaScript','DBk8zejrFHI',12,0,'codigo','tipos'],
+ ['rarezas-js','frontend','Js','Rarezas de JavaScript','JavaScript quirks','OlKwQX4ipN8',7,0,'codigo','coercion'],
+ ['bases-datos','bases-de-datos','Db','Bases de datos','Databases','xz1fJ7M2g-o',25,0,'estructura','sql nosql indices'],
+ ['aws','cloud-devops','Aws','Introducción a AWS','Intro to AWS','aU_g_cOia1E',249,0,'capas','amazon cloud'],
+ ['devops','cloud-devops','Dv','DevOps y CI/CD','DevOps & CI/CD','UTNbLoZCOgM',20,0,'tuberia','ci cd pipeline'],
+ ['docker','cloud-devops','Dk','Docker y contenedores','Docker & containers','Uu49ID0NBRQ',6,0,'capas','contenedor imagen'],
+ ['iac','cloud-devops','IaC','Infraestructura como código','Infrastructure as code','PnjZcRvEo0o',14,0,'capas','terraform'],
+ ['deploy-produccion','cloud-devops','Ff','Desplegar sin miedo','Deploying without fear','WP2yXIEDJ9c',13,0,'carga','feature flags canary'],
+ ['terminal','herramientas','Sh','Terminal y bash','Terminal & bash','yra-6WrYA_Y',13,0,'codigo','shell comandos'],
+ ['git','herramientas','Git','Git','Git','Yld4FlRk3Kk',58,0,'tuberia','control de versiones'],
+ ['scrum','proceso','Sc','Scrum y agilidad','Scrum & agile','DT2NEBCAPHw',10,0,'bucle','agile sprint'],
+ ['estimacion','proceso','Es','Estimar tareas','Estimating tasks','Wu-54tO-njc',11,0,'curva','estimacion puntos'],
+].map(a=>({id:a[0],f:a[1],s:a[2],es:a[3],en:a[4],v:a[5],min:a[6],t:a[7],m:a[8],syn:a[9]}));
+const CI = Object.fromEntries(C.map(c=>[c.id,c]));
+
+const RUTAS = [
+  {id:'cimientos',es:'Programar desde los cimientos',en:'Programming from the ground up',p:['programar','estructuras-datos','big-o','busqueda-binaria','recursividad','programacion-dinamica']},
+  {id:'patrones',es:'Patrones en una tarde',en:'Patterns in an afternoon',p:['poo','solid','strategy','observer','decorator','factory','composite']},
+  {id:'sistemas',es:'Diseño de sistemas para la entrevista',en:'System design for the interview',p:['api-http','diseno-sistemas','monolito','bases-datos','caidas-internet','chaos']},
+  {id:'ia',es:'IA aplicada: de embeddings a agentes',en:'Applied AI: from embeddings to agents',p:['ingenieria-ia','rag','patrones-agenticos','loop-engineering','harness','sdd']},
+  {id:'produccion',es:'Del código a producción',en:'From code to production',p:['git','terminal','docker','devops','iac','deploy-produccion']},
+];
+const RI = Object.fromEntries(RUTAS.map(r=>[r.id,r]));
+
+const ICO = {
+  flujo:'<circle cx="3" cy="8" r="2"/><circle cx="13" cy="4" r="2"/><circle cx="13" cy="12" r="2"/><path d="M5 7.5 11 4.5M5 8.5l6 3"/>',
+  clases:'<rect x="1.5" y="2" width="6" height="5"/><rect x="8.5" y="9" width="6" height="5"/><path d="M4.5 7v4.5h4"/>',
+  estructura:'<rect x="1.5" y="5.5" width="4" height="5"/><rect x="6" y="5.5" width="4" height="5"/><rect x="10.5" y="5.5" width="4" height="5"/>',
+  grafo:'<circle cx="3" cy="3" r="1.8"/><circle cx="13" cy="5" r="1.8"/><circle cx="6" cy="13" r="1.8"/><path d="M4.6 3.5l6.6 1.2M4 4.5l1.6 6.8M11.8 6.3 7.4 11.8"/>',
+  array:'<path d="M3 14V9M6 14V5M9 14V7M12 14V2"/>',
+  pila:'<rect x="3" y="2" width="10" height="3"/><rect x="3" y="6.5" width="10" height="3"/><rect x="3" y="11" width="10" height="3"/>',
+  curva:'<path d="M1.5 14.5h13M1.5 14.5V1.5M2 14c5 0 8-2 12-12"/>',
+  carga:'<circle cx="3" cy="4" r="1"/><circle cx="5" cy="9" r="1"/><circle cx="2.5" cy="12" r="1"/><rect x="9" y="2" width="5" height="4"/><rect x="9" y="10" width="5" height="4"/>',
+  tuberia:'<rect x="1" y="5.5" width="4" height="5"/><rect x="6" y="5.5" width="4" height="5"/><rect x="11" y="5.5" width="4" height="5"/>',
+  capas:'<path d="M8 2 14.5 5 8 8 1.5 5zM1.5 8 8 11l6.5-3M1.5 11 8 14l6.5-3"/>',
+  espacio:'<path d="M2 5 8 2l6 3v6l-6 3-6-3zM2 5l6 3 6-3M8 8v6"/>',
+  bucle:'<path d="M13 8a5 5 0 1 1-1.5-3.6"/><path d="M12 1.5v3h-3"/>',
+  codigo:'<path d="M5 4 1.5 8 5 12M11 4l3.5 4-3.5 4"/>',
+  eje:'<path d="M1.5 8h13"/><circle cx="10" cy="8" r="2.2"/>',
+};
+const icono = m => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">${ICO[m]||''}</svg>`;
+const MEC_ES = {flujo:'flujo de mensajes',clases:'diagrama que se recompone',estructura:'estructura viva',grafo:'recorrido de grafo',array:'traza sobre array',pila:'pila y tabla',curva:'curva de coste',carga:'simulador de carga',tuberia:'tubería',capas:'capas',espacio:'espacio 3D',bucle:'bucle',codigo:'código vivo',eje:'eje'};
+const MEC_EN = {flujo:'message flow',clases:'recomposing diagram',estructura:'live structure',grafo:'graph traversal',array:'array trace',pila:'stack & table',curva:'cost curve',carga:'load simulator',tuberia:'pipeline',capas:'layers',espacio:'3D space',bucle:'loop',codigo:'live code',eje:'axis'};
+
+/* Textos de interfaz (en el sitio real: content/<idioma>/ui.json) */
+const UI = {
+ es:{saltar:'Saltar al contenido',marca:'Software Engineer',buscar:'Buscar un concepto','p-mover':'moverse','p-abrir':'abrir','p-video':'ir al vídeo',
+  heroT:'Mira la ingeniería de software funcionando.',heroP:'Setenta conceptos explicados con palabras propias, con una máquina que puedes poner en marcha y el minuto exacto del vídeo de BettaTech donde se cuenta.',
+  heroB:'¿Qué quieres ver funcionar?',sug:'Prueba con',tabla:'La Tabla',tablaP:'Todos los conceptos, por familia. El símbolo es el atajo.',todas:'Todas',
+  solo3d:'Con 3D',rutas:'Rutas',rutasP:'Secuencias cortas para estudiar un bloque.',conceptos:'conceptos',
+  pie:'Las explicaciones y visualizaciones son propias. Cada concepto enlaza al vídeo de BettaTech en el minuto en que lo cuenta: es la fuente y la mejor forma de ir más allá. Sitio no oficial, sin relación con el canal.',
+  previa:'Pasa por una baldosa para ver de qué va.',verVideo:'Ver en BettaTech',maquina:'La máquina',quesVes:'Qué estás viendo',alt:'Descripción de la visualización',
+  explic:'Explicación',claves:'Puntos clave',mira:'Míralo en BettaTech',desde:'Ver desde',fuente:'Fuente',de:'de',a:'a',capitulo:'capítulo',relac:'Relacionados',ant:'Anterior',sig:'Siguiente',
+  ruta:'Ruta',dee:'de',pend:'Esta página no está en la maqueta. Así quedará: misma anatomía que Observer y RAG, con la mecánica',pend2:'Mientras, el vídeo ya está enlazado.',
+  vacio:'No está en la Tabla.',quiza:'Quizá buscabas:',verTabla:'Ver la Tabla completa',min:'min',es_video:'',
+  reproducir:'▶ Notificar',paso:'⏭ Paso',reiniciar:'↺ Reiniciar',pasoapaso:'Paso a paso',anadir:'+ Observador',
+ },
+ en:{saltar:'Skip to content',marca:'Software Engineer',buscar:'Search a concept','p-mover':'move','p-abrir':'open','p-video':'go to the video',
+  heroT:'Watch software engineering at work.',heroP:'Seventy concepts explained in our own words, each with a machine you can run and the exact minute of the BettaTech video where it is covered.',
+  heroB:'What do you want to see working?',sug:'Try',tabla:'The Table',tablaP:'Every concept, by family. The symbol is the shortcut.',todas:'All',
+  solo3d:'In 3D',rutas:'Paths',rutasP:'Short sequences to study one block.',conceptos:'concepts',
+  pie:'Explanations and visualizations are our own. Each concept links to the BettaTech video at the minute it is covered: it is the source and the best way to go further. Unofficial site, not affiliated with the channel.',
+  previa:'Hover a tile to see what it is about.',verVideo:'Watch on BettaTech',maquina:'The machine',quesVes:'What you are seeing',alt:'Description of the visualization',
+  explic:'Explanation',claves:'Key points',mira:'Watch it on BettaTech (in Spanish)',desde:'Watch from',fuente:'Source',de:'from',a:'to',capitulo:'chapter',relac:'Related',ant:'Previous',sig:'Next',
+  ruta:'Path',dee:'of',pend:'This page is not in the mock-up. It will have the same anatomy as Observer and RAG, with the mechanic',pend2:'The video is already linked.',
+  vacio:'Not in the Table.',quiza:'Maybe you meant:',verTabla:'See the full Table',min:'min',
+  reproducir:'▶ Notify',paso:'⏭ Step',reiniciar:'↺ Reset',pasoapaso:'Step by step',anadir:'+ Observer',
+ }
+};
+
+/* Contenido completo de las dos páginas tipo */
+const PAG = {
+ observer:{
+  es:{resumen:'Un objeto avisa a todos los que se han apuntado cuando cambia, sin saber quiénes son ni qué harán con el aviso.',
+   resolucion:'El sujeto solo recorre su lista y avisa. Añadir o quitar un observador no cambia ni una línea del sujeto.',
+   alternativa:'A la izquierda, una tienda que es el sujeto, con su precio actual. A la derecha, varios observadores —app del móvil, email, panel— unidos a la tienda por líneas. Al cambiar el precio, sale un mensaje hacia cada observador suscrito, que muestra el precio recibido. Los observadores dados de baja aparecen con línea discontinua y no reciben nada.',
+   desarrollo:['Piensa en una tienda online y en todo lo que debe reaccionar cuando cambia un precio: la app avisa al móvil, sale un email a quien lo tenía en favoritos, se actualiza un panel interno. La tentación es que la tienda llame a cada uno: <code>app.avisar()</code>, <code>email.enviar()</code>, <code>panel.refrescar()</code>. Funciona hasta el día en que alguien añade un cuarto interesado y hay que tocar la tienda, que no tenía nada que ver.',
+    'Observer le da la vuelta. La tienda —el <em>sujeto</em>— guarda una lista de interesados y ofrece dos operaciones: apuntarse y borrarse. Cuando algo cambia, recorre la lista y llama al mismo método en todos, <code>actualizar(dato)</code>. Cada <em>observador</em> decide qué hacer con el aviso. El sujeto depende de una interfaz, no de clases concretas.',
+    'Por eso está en todas partes aunque no lo llames así: los <code>addEventListener</code> del navegador, los <code>EventEmitter</code> de Node, las suscripciones de un estado global o un sistema pub/sub entre servicios son variaciones de la misma idea. La diferencia del pub/sub es que hay un intermediario y ni siquiera el sujeto sabe cuántos escuchan.',
+    'El coste: el flujo deja de leerse de arriba abajo. Quien lee el código del sujeto no ve qué pasa después del aviso, y un observador lento o que falla puede frenar a los demás si la notificación es síncrona. Y hay que acordarse de borrarse: un observador que nunca se da de baja es una fuga de memoria clásica.'],
+   claves:['El sujeto mantiene una lista y avisa a todos con el mismo método.','Los observadores se apuntan y se borran en tiempo de ejecución.','El sujeto no conoce clases concretas: abierto a extensión, cerrado a modificación.','Eventos del DOM, EventEmitter y pub/sub son la misma idea.','Cuidado con las bajas olvidadas y con observadores lentos.'],
+   que:'Teoría del patrón: el problema que resuelve, sujeto y observadores, y cómo se suscriben.',
+   capitulos:[[0,'Introducción'],[36,'Teoría del patrón'],[193,'Programando el patrón'],[670,'Conclusión']],titulo:'OBSERVER (El PATRÓN que lo ve TODO) | PATRONES de DISEÑO'},
+  en:{resumen:'An object notifies everyone who has signed up whenever it changes, without knowing who they are or what they will do.',
+   resolucion:'The subject only walks its list and notifies. Adding or removing an observer changes not a single line of the subject.',
+   alternativa:'On the left, a shop acting as the subject, with its current price. On the right, several observers —mobile app, email, dashboard— linked to the shop. When the price changes, a message travels to each subscribed observer, which shows the price it received. Unsubscribed observers have a dashed link and receive nothing.',
+   desarrollo:['Think of an online shop and everything that must react when a price changes: the app pings your phone, an email goes out, an internal dashboard refreshes. The temptation is to make the shop call each one directly. It works until someone adds a fourth listener and you have to edit the shop, which had nothing to do with it.',
+    'Observer turns it around. The shop —the <em>subject</em>— keeps a list of listeners and offers two operations: subscribe and unsubscribe. When something changes it walks the list and calls the same method on each, <code>update(data)</code>. Each <em>observer</em> decides what to do. The subject depends on an interface, not on concrete classes.',
+    'That is why it is everywhere: browser <code>addEventListener</code>, Node <code>EventEmitter</code>, global state subscriptions and pub/sub between services are all variations. Pub/sub adds a broker, so not even the subject knows how many are listening.',
+    'The cost: the flow no longer reads top to bottom, a slow observer can stall the rest if notification is synchronous, and a forgotten unsubscribe is a classic memory leak.'],
+   claves:['The subject keeps a list and notifies all with the same method.','Observers subscribe and unsubscribe at runtime.','The subject knows no concrete classes: open for extension, closed for modification.','DOM events, EventEmitter and pub/sub are the same idea.','Watch out for forgotten unsubscribes and slow observers.'],
+   que:'Pattern theory: the problem it solves, subject and observers, and how they subscribe.',
+   capitulos:[[0,'Intro'],[36,'Pattern theory'],[193,'Coding the pattern'],[670,'Conclusion']],titulo:'OBSERVER (El PATRÓN que lo ve TODO) | PATRONES de DISEÑO'},
+  fin:193,dur:700,rel:['strategy','decorator','solid','api-http','serverless','patrones-5']},
+ rag:{
+  es:{resumen:'Antes de que el modelo responda, se buscan los fragmentos de tus documentos que más se parecen a la pregunta y se le dan como contexto.',
+   resolucion:'«Parecerse» es estar cerca en el espacio de embeddings. Y una proyección plana engaña: puntos que en 2D parecen vecinos pueden estar muy lejos.',
+   alternativa:'Una nube de 32 frases como puntos en un espacio de tres dimensiones, agrupadas en cuatro temas: cocina, deporte, programación y viajes. La pregunta elegida aparece como un punto nuevo y se trazan líneas hacia sus k vecinos más cercanos, que se listan debajo con su distancia. En la vista 2D, los temas programación y viajes se superponen aunque en 3D están separados.',
+   desarrollo:['Un modelo de lenguaje solo sabe lo que vio al entrenarse. Si le preguntas por el manual interno de tu empresa, se lo inventará con mucha seguridad. RAG (<em>retrieval-augmented generation</em>) lo resuelve sin reentrenar nada: antes de preguntar al modelo, se <strong>busca</strong> la información relevante y se pega en el prompt.',
+    'La búsqueda no es por palabras sino por significado. Un modelo de <em>embeddings</em> convierte cada fragmento de texto en un vector de cientos de números, de forma que textos con significado parecido quedan cerca. «¿Cómo cuajo una tortilla?» y «trucos para la tortilla de patatas» no comparten casi palabras y aun así caen juntos.',
+    'Cerca, ¿según qué? La distancia euclídea (L2) mide la recta entre dos puntos; la Manhattan (L1) suma las diferencias eje a eje; el coseno mide solo el <em>ángulo</em>, e ignora la longitud del vector, que es lo que suele interesar con texto. Una base de datos vectorial, como Postgres con pgvector, guarda los vectores y responde rápido a «dame los k más cercanos a este».',
+    'Lo que más decide la calidad no es el modelo, sino cómo trocees los documentos (<em>chunking</em>): trozos enormes mezclan temas y diluyen el vector; trozos diminutos pierden el contexto. Y hay que medir: un conjunto de preguntas con su respuesta esperada para saber si un cambio mejora o empeora.'],
+   claves:['RAG = buscar primero, generar después, con lo encontrado como contexto.','Un embedding convierte texto en un vector; significados parecidos quedan cerca.','Coseno compara ángulos; L2 y L1, distancias. Con texto suele usarse coseno.','Una base vectorial responde «los k más cercanos» sin recorrer todo.','El troceado y la evaluación pesan más que el modelo.'],
+   que:'De qué es un embedding a cómo se mide la distancia entre vectores (L1, L2 y coseno).',
+   capitulos:[[0,'Fundamentos de RAG'],[215,'Embeddings y vectores'],[387,'Distancias L1, L2 y coseno'],[623,'PG Vector'],[923,'Indexado con Lambda'],[1311,'Chunking y contexto'],[1551,'Evaluación']],titulo:'Dame 30 Minutos y te enseño a implementar un RAG con Embeddings'},
+  en:{resumen:'Before the model answers, you search your documents for the fragments most similar to the question and hand them over as context.',
+   resolucion:'"Similar" means close in embedding space. And a flat projection lies: points that look like neighbours in 2D can be far apart.',
+   alternativa:'A cloud of 32 sentences as points in three-dimensional space, grouped into four topics: cooking, sport, programming and travel. The chosen question appears as a new point with lines to its k nearest neighbours, listed below with their distance. In the 2D view, programming and travel overlap although they are separate in 3D.',
+   desarrollo:['A language model only knows what it saw during training. Ask it about your company handbook and it will confidently make things up. RAG fixes that without retraining: before asking the model, you <strong>retrieve</strong> the relevant information and paste it into the prompt.',
+    'The search is by meaning, not words. An <em>embedding</em> model turns each text fragment into a vector of hundreds of numbers so that texts with similar meaning end up close together.',
+    'Close according to what? Euclidean distance (L2) is the straight line; Manhattan (L1) adds up per-axis differences; cosine measures only the <em>angle</em> and ignores vector length, which is usually what you want with text. A vector database such as Postgres with pgvector answers "give me the k nearest" quickly.',
+    'Quality depends less on the model than on how you split documents (<em>chunking</em>), and on measuring with a set of questions and expected answers.'],
+   claves:['RAG = retrieve first, then generate with what was found.','An embedding turns text into a vector; similar meanings land close.','Cosine compares angles; L2 and L1 compare distances.','A vector database answers "k nearest" without scanning everything.','Chunking and evaluation matter more than the model.'],
+   que:'From what an embedding is to how distance between vectors is measured (L1, L2, cosine).',
+   capitulos:[[0,'RAG basics'],[215,'Embeddings & vectors'],[387,'L1, L2 & cosine'],[623,'PG Vector'],[923,'Indexing with Lambda'],[1311,'Chunking & context'],[1551,'Evaluation']],titulo:'Dame 30 Minutos y te enseño a implementar un RAG con Embeddings'},
+  fin:623,dur:1836,rel:['ingenieria-ia','patrones-agenticos','bases-datos','tabla-hash','sdd','graph-engineering']},
+};
+
+/* ============================================================
+   ESTADO, TEMA E IDIOMA
+   ============================================================ */
+let L = 'es';
+const raiz = document.documentElement;
+function guardar(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function leer(k){try{return localStorage.getItem(k)}catch(e){return null}}
+raiz.dataset.theme = leer('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+L = leer('idioma') || 'es';
+raiz.dataset.viva = '';
+const t = k => UI[L][k] ?? k;
+const tit = c => c[L];
+const fmt = s => { s=Math.round(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=String(s%60).padStart(2,'0'); return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`; };
+const urlVideo = c => `https://www.youtube.com/watch?v=${c.v}${c.t?`&t=${c.t}s`:''}`;
+const famStyle = id => `style="--ac-c:${FAMI[id].c};--ac-o:${FAMI[id].o}"`;
+const esc = s => String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const reducido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.getElementById('tema').onclick = () => { raiz.dataset.theme = raiz.dataset.theme==='oscuro'?'claro':'oscuro'; guardar('tema',raiz.dataset.theme); dispatchEvent(new Event('tema')); };
+document.getElementById('idioma').onclick = () => { L = L==='es'?'en':'es'; guardar('idioma',L); pintar(); };
+
+function textosFijos(){
+  raiz.lang = L;
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  const b = document.getElementById('idioma');
+  b.textContent = L==='es'?'EN':'ES';
+  b.setAttribute('aria-label', L==='es'?'Change language to English':'Cambiar idioma a español');
+  document.getElementById('tema').setAttribute('aria-label', L==='es'?'Cambiar entre tema claro y oscuro':'Toggle light and dark theme');
+}
+
+/* ============================================================
+   RUTAS
+   ============================================================ */
+let limpiar = [];
+function pintar(){
+  limpiar.forEach(f=>f()); limpiar=[];
+  textosFijos();
+  const h = location.hash.replace(/^#\/?/,'');
+  const [ruta,qs] = h.split('?');
+  const params = new URLSearchParams(qs||'');
+  const main = document.getElementById('principal');
+  if (ruta.startsWith('c/') && CI[ruta.slice(2)]) pintarConcepto(main, CI[ruta.slice(2)], params.get('r'));
+  else pintarPortada(main, ruta.startsWith('f/') ? ruta.slice(2) : null);
+}
+addEventListener('hashchange', ()=>{ pintar(); scrollTo(0,0); document.getElementById('principal').focus({preventScroll:true}); });
+
+/* ============================================================
+   PORTADA
+   ============================================================ */
+function pintarPortada(main, famFiltro){
+  const sug = ['observer','rag','big-o','docker'];
+  main.innerHTML = `
+  <div class="envoltura">
+    <section class="hero entra">
+      <h1>${t('heroT')}</h1>
+      <p>${t('heroP')}</p>
+      <button class="buscador-grande" id="buscar-hero"><span aria-hidden="true">⌕</span><span class="h">${t('heroB')}</span><span class="tecla solo-ancho">/</span></button>
+      <div class="sugerencias"><span class="sr">${t('sug')}</span>${sug.map(id=>`<a class="chip fam" ${famStyle(CI[id].f)} href="#/c/${id}"><span class="punto"></span><span class="mono">${CI[id].s}</span> ${esc(tit(CI[id]))}</a>`).join('')}</div>
+    </section>
+
+    <div class="seccion-t entra"><h2>${t('tabla')}</h2><p>${C.length} ${t('conceptos')} · ${FAM.length} familias</p></div>
+    <div class="filtros" role="group" aria-label="Filtros">
+      <button class="chip" data-fil="" aria-pressed="${!famFiltro}">${t('todas')}</button>
+      ${FAM.map(f=>`<button class="chip fam" ${famStyle(f.id)} data-fil="${f.id}" aria-pressed="${famFiltro===f.id}"><span class="punto"></span>${esc(f[L])}</button>`).join('')}
+      <button class="chip" data-fil="3d" aria-pressed="false">${icono('espacio').replace('<svg','<svg width="14" height="14"')} ${t('solo3d')}</button>
+    </div>
+    <div class="tabla" id="tabla">
+      ${FAM.map(f=>{ const cs=C.filter(c=>c.f===f.id); return `
+      <details class="bloque fam" ${famStyle(f.id)} data-fam="${f.id}" open>
+        <summary><h3>${esc(f[L])}</h3><span class="n">${cs.length}</span></summary>
+        <div class="baldosas">${cs.map(c=>`<a class="bal${PAG[c.id]?' hecha':''}" href="#/c/${c.id}" data-id="${c.id}" data-m="${c.m}" aria-label="${esc(tit(c))} — ${esc(f[L])}, ${c.min} ${t('min')}">
+          <span class="meta" title="${(L==='es'?MEC_ES:MEC_EN)[c.m]}">${icono(c.m)}</span>
+          <span class="sim">${esc(c.s)}</span><span class="nom">${esc(tit(c))}</span></a>`).join('')}</div>
+      </details>`}).join('')}
+    </div>
+    <p class="vista-previa" id="previa" aria-live="polite">${t('previa')}</p>
+
+    <div class="seccion-t"><h2>${t('rutas')}</h2><p>${t('rutasP')}</p></div>
+    <div class="rutas">${RUTAS.map(r=>`<a class="ruta" href="#/c/${r.p[0]}?r=${r.id}"><h3>${esc(r[L])}</h3><span class="mono" style="font-size:.8rem;color:var(--texto-2)">${r.p.length} ${t('conceptos')}</span>
+      <span class="pasos">${r.p.map(id=>`<span class="fam" ${famStyle(CI[id].f)} title="${esc(tit(CI[id]))}">${esc(CI[id].s)}</span>`).join('')}</span></a>`).join('')}</div>
+
+    <footer class="pie"><p>${t('pie')}</p></footer>
+  </div>`;
+  document.getElementById('buscar-hero').onclick = abrirPaleta;
+  const previa = document.getElementById('previa');
+  const mostrar = e => { const b=e.target.closest('.bal'); if(!b) return; const c=CI[b.dataset.id]; previa.innerHTML=`<b class="mono">${esc(c.s)}</b> · <b>${esc(tit(c))}</b> — ${esc(FAMI[c.f][L])} · ${(L==='es'?MEC_ES:MEC_EN)[c.m]} · ${c.min} ${t('min')}`; };
+  const tabla = document.getElementById('tabla');
+  tabla.addEventListener('mouseover', mostrar); tabla.addEventListener('focusin', mostrar);
+  document.querySelectorAll('[data-fil]').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('[data-fil]').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    filtrar(b.dataset.fil);
+  });
+  if (famFiltro) filtrar(famFiltro);
+  if (matchMedia('(max-width:719px)').matches) document.querySelectorAll('.bloque').forEach((d,i)=>{ if(!famFiltro && i>1) d.open=false; });
+}
+function filtrar(f){
+  document.querySelectorAll('.bloque').forEach(b=>{
+    const vis = !f || f==='3d' || b.dataset.fam===f;
+    b.hidden = !vis; if (vis && f) b.open = true;
+    b.querySelectorAll('.bal').forEach(x=>x.hidden = f==='3d' && x.dataset.m!=='espacio');
+    if (f==='3d') b.hidden = !b.querySelector('.bal:not([hidden])');
+  });
+}
+
+/* ============================================================
+   PÁGINA DE CONCEPTO
+   ============================================================ */
+function pintarConcepto(main, c, rutaId){
+  const f = FAMI[c.f], p = PAG[c.id] && PAG[c.id][L];
+  const hermanos = C.filter(x=>x.f===c.f), i = hermanos.indexOf(c);
+  const ruta = rutaId && RI[rutaId] && RI[rutaId].p.includes(c.id) ? RI[rutaId] : null;
+  const seq = ruta ? ruta.p.map(id=>CI[id]) : hermanos;
+  const j = seq.indexOf(c), ant = seq[j-1], sig = seq[j+1];
+  const q = ruta ? `?r=${ruta.id}` : '';
+  document.title = `${tit(c)} · Software Engineer`;
+
+  const barraRuta = ruta ? `<div class="barra-ruta"><span>${t('ruta')}: <b>${esc(ruta[L])}</b> · ${j+1} ${t('dee')} ${ruta.p.length}</span><span class="avance" aria-hidden="true">${ruta.p.map((_,k)=>`<i class="${k<=j?'si':''}"></i>`).join('')}</span>${sig?`<a href="#/c/${sig.id}${q}">${t('sig')}: ${esc(tit(sig))} →</a>`:''}</div>` : '';
+
+  const cab = `
+    <nav class="miga" aria-label="Miga"><a href="#/">${t('tabla')}</a><span aria-hidden="true">/</span><a class="fam-n" href="#/f/${f.id}">${esc(f[L])}</a></nav>
+    ${barraRuta}
+    <header class="cab-concepto entra">
+      <div class="simbolo-grande" aria-hidden="true">${esc(c.s)}</div>
+      <h1>${esc(tit(c))}</h1>
+      <p class="resumen">${p ? p.resumen : '—'}</p>
+      <div class="acciones-cab">
+        <a class="btn btn-video" href="${urlVideo(c)}" target="_blank" rel="noopener"><span class="ico">▶</span>${t('verVideo')} · <span class="mono">${fmt(c.t)}</span></a>
+      </div>
+    </header>`;
+
+  const antSig = `<nav class="ant-sig" aria-label="${t('ant')} / ${t('sig')}">
+      ${ant?`<a href="#/c/${ant.id}${q}"><small>← ${t('ant')}</small>${esc(tit(ant))}</a>`:'<span></span>'}
+      ${sig?`<a class="sig" href="#/c/${sig.id}${q}"><small>${t('sig')} →</small>${esc(tit(sig))}</a>`:'<span></span>'}</nav>`;
+
+  if (!p){
+    main.innerHTML = `<div class="envoltura fam" ${famStyle(c.f)}>${cab}
+      <div class="pendiente"><p>${t('pend')} <b class="mono">${(L==='es'?MEC_ES:MEC_EN)[c.m]}</b>. ${t('pend2')}</p></div>
+      ${antSig}<footer class="pie"><p>${t('pie')}</p></footer></div>`;
+    return;
+  }
+  const P = PAG[c.id];
+  main.innerHTML = `<div class="envoltura fam" ${famStyle(c.f)}>
+    ${cab}
+    <section class="entra" aria-labelledby="maq-t">
+      <div class="maquina">
+        <div class="maquina-cab"><span id="maq-t"><span class="luz" aria-hidden="true"></span>${t('maquina')} · ${(L==='es'?MEC_ES:MEC_EN)[c.m]}</span><span class="mono">${c.m==='espacio'?'3D':'SVG'}</span></div>
+        <div id="maquina"></div>
+      </div>
+      <p class="resolucion">${p.resolucion}</p>
+      <details class="alternativa"><summary>${t('alt')}</summary><p>${p.alternativa}</p></details>
+    </section>
+
+    <div class="cuerpo">
+      <article class="explicacion"><h2>${t('explic')}</h2>${p.desarrollo.map(x=>`<p>${x}</p>`).join('')}</article>
+      <aside class="lateral"><h2>${t('claves')}</h2><ol>${p.claves.map(x=>`<li>${x}</li>`).join('')}</ol></aside>
+    </div>
+
+    <section class="video" aria-labelledby="video-t">
+      <h2 id="video-t">${t('mira')}</h2>
+      <div class="video-cab">
+        <div><h3>${esc(p.titulo)}</h3><p class="canal">BettaTech · YouTube · ${fmt(P.dur)}</p></div>
+        <a class="btn primario" href="${urlVideo(c)}" target="_blank" rel="noopener">▶ ${t('desde')} <span class="mono">${fmt(c.t)}</span></a>
+      </div>
+      <div class="capitulos" aria-hidden="true">
+        <div class="pista">${p.capitulos.map((ch,k)=>{ const fin=(p.capitulos[k+1]||[P.dur])[0]; return `<i style="width:${(fin-ch[0])/P.dur*100}%"></i>`; }).join('')}</div>
+        <div class="tramo" style="left:${c.t/P.dur*100}%;width:${(P.fin-c.t)/P.dur*100}%"></div>
+        <div class="marca" style="left:${c.t/P.dur*100}%"><span>${fmt(c.t)}</span></div>
+      </div>
+      <ol class="lista-cap">${p.capitulos.map((ch,k)=>{ const fin=(p.capitulos[k+1]||[P.dur])[0]; const cit = ch[0]>=c.t && fin<=P.fin; return `<li class="${cit?'citado':''}"><a class="mono" href="https://www.youtube.com/watch?v=${c.v}&t=${ch[0]}s" target="_blank" rel="noopener">${fmt(ch[0])}</a>${esc(ch[1])}</li>`; }).join('')}</ol>
+      <p class="que-cuenta"><b>${fmt(c.t)}–${fmt(P.fin)}</b> · ${p.que}</p>
+      <p class="cita-fuente">${t('fuente')}: BettaTech, «${esc(p.titulo)}», ${t('de')} ${fmt(c.t)} ${t('a')} ${fmt(P.fin)}. ${L==='es'?'La explicación de esta página es propia.':'The explanation on this page is our own.'}</p>
+    </section>
+
+    <section class="relacionados" aria-labelledby="rel-t">
+      <h2 id="rel-t">${t('relac')}</h2>
+      <div class="rel-grid"><div id="grafo-rel"></div><ul style="margin:0;padding-left:18px">${P.rel.map(id=>`<li><a href="#/c/${id}">${esc(tit(CI[id]))}</a> <span style="color:var(--texto-2);font-size:var(--t-micro)">· ${esc(FAMI[CI[id].f][L])}</span></li>`).join('')}</ul></div>
+      ${antSig}
+    </section>
+    <footer class="pie"><p>${t('pie')}</p></footer>
+  </div>`;
+  grafoRelacionados(document.getElementById('grafo-rel'), c, P.rel);
+  const cont = document.getElementById('maquina');
+  limpiar.push((c.id==='observer' ? maquinaObserver : maquinaRag)(cont));
+}
+
+/* Mini-grafo de vecinos */
+function grafoRelacionados(cont, c, rel){
+  const W=360,H=240,cx=W/2,cy=H/2,R=88;
+  const n = rel.map((id,k)=>{ const a=-Math.PI/2+k*2*Math.PI/rel.length; return {c:CI[id],x:cx+Math.cos(a)*R*1.35,y:cy+Math.sin(a)*R}; });
+  cont.innerHTML = `<svg class="rel-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${t('relac')}">
+    ${n.map(o=>`<line x1="${cx}" y1="${cy}" x2="${o.x}" y2="${o.y}" stroke="var(--separador)" stroke-width="1.5"/>`).join('')}
+    <g class="fam" ${famStyle(c.f)}><circle cx="${cx}" cy="${cy}" r="26" fill="var(--fondo-elevado)" stroke="var(--acento)" stroke-width="3"/><text x="${cx}" y="${cy+5}" text-anchor="middle" style="font:600 14px var(--f-mono);fill:var(--acento)">${esc(c.s)}</text></g>
+    ${n.map(o=>`<a href="#/c/${o.c.id}" class="fam" ${famStyle(o.c.f)} aria-label="${esc(tit(o.c))}"><circle cx="${o.x}" cy="${o.y}" r="19" fill="var(--fondo-elevado)" stroke="var(--acento)" stroke-width="1.5"/><text x="${o.x}" y="${o.y+4}" text-anchor="middle" style="font:600 11px var(--f-mono);fill:var(--acento)">${esc(o.c.s)}</text></a>`).join('')}
+  </svg>`;
+}
+
+/* ============================================================
+   MÁQUINA 1 · flujo-mensajes (Observer)  — SVG
+   ============================================================ */
+function maquinaObserver(cont){
+  const NS='http://www.w3.org/2000/svg';
+  const nombres = L==='es' ? ['App móvil','Email','Panel','Webhook','Registro'] : ['Mobile app','Email','Dashboard','Webhook','Log'];
+  let obs, precio, pasoAPaso=false, cola=[], ocupado=false, cancel=false;
+  const reiniciarEstado = ()=>{ obs = nombres.slice(0,3).map((n,k)=>({n,sub:true,ult:null})); precio=20; cola=[]; ocupado=false; };
+  reiniciarEstado();
+
+  cont.innerHTML = `<div class="lienzo"><svg aria-label="${L==='es'?'Sujeto y observadores':'Subject and observers'}" role="group"></svg></div>
+   <div class="controles">
+     <button class="btn primario" id="o-not">${t('reproducir')}</button>
+     <button class="btn" id="o-paso" disabled>${t('paso')}</button>
+     <button class="btn" id="o-rei">${t('reiniciar')}</button><span class="sep"></span>
+     <label><input type="checkbox" id="o-pap"> ${t('pasoapaso')}</label>
+     <span style="font-size:var(--t-micro);color:var(--texto-2)">${L==='es'?'Toca un observador para darlo de alta o de baja.':'Tap an observer to subscribe or unsubscribe it.'}</span>
+   </div>
+   <pre class="codigo" aria-hidden="true"><span data-l="sub">tienda.suscribir(observador)      <span style="display:inline;color:var(--texto-2)">// ${L==='es'?'alta':'subscribe'}</span></span><span data-l="cambia">tienda.precio = nuevo</span><span data-l="for">for (const o of this.observadores) o.actualizar(this.precio)</span></pre>
+   <div class="estado" aria-live="polite" id="o-estado"></div>`;
+  const svg = cont.querySelector('svg'), est = cont.querySelector('#o-estado');
+  const lineas = cont.querySelectorAll('.codigo [data-l]');
+  const marcarLinea = l => lineas.forEach(x=>x.classList.toggle('activa', x.dataset.l===l));
+  const decir = s => est.innerHTML = s;
+  let geo;
+
+  function layout(){
+    const movil = svg.getBoundingClientRect().width < 560;
+    const W = movil?360:700, H = movil?270:300;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const esc = svg.getBoundingClientRect().width / W || 1;
+    svg.style.setProperty('--tam-rotulo', `${15/esc}px`);
+    const k = Math.min(1.5, 1/esc);           // crecer lo que se toca en pantallas pequeñas
+    const n = obs.length + (obs.length<5?1:0);
+    const S = movil ? {x:W/2,y:44,w:180,h:68} : {x:150,y:H/2,w:200,h:96};
+    // En móvil, rejilla de 3 × 2: en fila única no caben cinco nodos tocables en 360 unidades.
+    const celda = i => ({x: 62 + (i%3)*118, y: i<3 ? 150 : 226, w: 108, h: 52});
+    const O = obs.map((o,i)=> movil ? celda(i)
+      : {x: 545, y: H/(n+1)*(i+1), w: 160, h: Math.max(40, 46*k*.8)});
+    const add = obs.length<5 ? (movil ? celda(obs.length) : {x:545,y:H/(n+1)*n,w:160,h:40}) : null;
+    return {W,H,movil,S,O,add};
+  }
+  function dibujar(){
+    geo = layout();
+    const {S,O,add,movil} = geo;
+    const borde = (a,b) => movil ? [a.x, a.y+a.h/2, b.x, b.y-b.h/2] : [a.x+a.w/2, a.y, b.x-b.w/2, b.y];
+    let h = '';
+    O.forEach((o,i)=>{ const [x1,y1,x2,y2]=borde(S,o); h+=`<path class="v-enlace${obs[i].sub?'':' off'}" d="M${x1} ${y1} C ${movil?`${x1} ${(y1+y2)/2}, ${x2} ${(y1+y2)/2}`:`${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}`}, ${x2} ${y2}"/>`; });
+    h += `<g><rect class="v-sujeto" x="${S.x-S.w/2}" y="${S.y-S.h/2}" width="${S.w}" height="${S.h}" rx="10"/>
+      <text class="v-rot-2" x="${S.x}" y="${S.y-S.h/2+22}" text-anchor="middle">${L==='es'?'sujeto':'subject'}</text>
+      <text class="v-rot" x="${S.x}" y="${S.y+2}" text-anchor="middle" style="font-weight:600">${L==='es'?'Tienda':'Shop'}</text>
+      <text class="v-rot-2" x="${S.x}" y="${S.y+S.h/2-12}" text-anchor="middle">${L==='es'?'precio':'price'}: <tspan style="fill:var(--texto);font-weight:600">${precio} €</tspan></text></g>`;
+    O.forEach((o,i)=>{ const ob=obs[i];
+      h += `<g class="v-obs${ob.sub?'':' off'}" data-i="${i}" tabindex="0" role="button" aria-pressed="${ob.sub}" aria-label="${ob.n}: ${ob.sub?(L==='es'?'suscrito':'subscribed'):(L==='es'?'de baja':'unsubscribed')}">
+        <rect class="v-nodo" x="${o.x-o.w/2}" y="${o.y-o.h/2}" width="${o.w}" height="${o.h}" rx="8"/>
+        <text class="v-rot" x="${o.x}" y="${o.y-(movil?4:3)}" text-anchor="middle" style="font-size:calc(var(--tam-rotulo)*${movil?.8:1})">${ob.n}</text>
+        <text class="v-rot-2" x="${o.x}" y="${o.y+(movil?14:15)}" text-anchor="middle">${ob.sub ? (ob.ult!=null?`✓ ${ob.ult} €`:'—') : (L==='es'?'de baja':'off')}</text></g>`; });
+    if (add) h += `<g class="v-add" tabindex="0" role="button" aria-label="${t('anadir')}"><rect x="${add.x-add.w/2}" y="${add.y-add.h/2}" width="${add.w}" height="${add.h}" rx="8"/><text class="v-rot-2" x="${add.x}" y="${add.y+5}" text-anchor="middle">${t('anadir')}</text></g>`;
+    h += `<g id="msgs"></g>`;
+    svg.innerHTML = h;
+  }
+  function toggle(i){ if (ocupado) return; obs[i].sub=!obs[i].sub; marcarLinea('sub'); decir(`<b>${obs[i].n}</b> ${obs[i].sub?(L==='es'?'se suscribe. La tienda no cambia: solo crece su lista.':'subscribes. The shop does not change: only its list grows.'):(L==='es'?'se da de baja. Ya no recibirá avisos.':'unsubscribes. It will not be notified.')}`); dibujar(); }
+  function anadir(){ if (ocupado || obs.length>=5) return; const o={n:nombres[obs.length],sub:true,ult:null}; obs.push(o); marcarLinea('sub'); decir(`<b>${o.n}</b> ${L==='es'?'se suscribe. Cero cambios en la clase Tienda.':'subscribes. Zero changes to the Shop class.'}`); dibujar(); }
+  svg.addEventListener('click', e=>{ const g=e.target.closest('.v-obs'); if(g) toggle(+g.dataset.i); else if (e.target.closest('.v-add')) anadir(); });
+  svg.addEventListener('keydown', e=>{ if(e.key!=='Enter'&&e.key!==' ') return; const g=e.target.closest('.v-obs'); e.preventDefault(); if(g){ const i=+g.dataset.i; toggle(i); svg.querySelector(`.v-obs[data-i="${i}"]`)?.focus(); } else if (e.target.closest('.v-add')) { anadir(); svg.querySelector('.v-add')?.focus(); } });
+
+  function viajar(i){
+    return new Promise(res=>{
+      const {S,O,movil} = geo, o=O[i];
+      const a = movil?{x:S.x,y:S.y+S.h/2}:{x:S.x+S.w/2,y:S.y}, b = movil?{x:o.x,y:o.y-o.h/2}:{x:o.x-o.w/2,y:o.y};
+      const g = document.createElementNS(NS,'g'); g.setAttribute('class','v-msg');
+      g.innerHTML = `<rect x="-30" y="-12" width="60" height="24" rx="12"/><text x="0" y="5" text-anchor="middle">${precio}€</text>`;
+      svg.querySelector('#msgs').append(g);
+      const fin = ()=>{ g.remove(); obs[i].ult=precio; dibujar(); svg.querySelector(`.v-obs[data-i="${i}"]`)?.classList.add('recibe'); res(); };
+      if (reducido()) { fin(); return; }
+      const t0=performance.now(), D=650;
+      const paso = now=>{ if(cancel){g.remove();return;} const u=Math.min(1,(now-t0)/D), e=1-Math.pow(1-u,3);
+        g.setAttribute('transform',`translate(${a.x+(b.x-a.x)*e} ${a.y+(b.y-a.y)*e})`); u<1?requestAnimationFrame(paso):fin(); };
+      requestAnimationFrame(paso);
+    });
+  }
+  const bNot=cont.querySelector('#o-not'), bPaso=cont.querySelector('#o-paso');
+  let siguiente=null;
+  async function notificar(){
+    if (ocupado) return; ocupado=true; cancel=false; bNot.disabled=true;
+    const antes=precio; precio = precio + ([-3,-2,2,3,5][Math.floor(Math.random()*5)]); if(precio<5) precio=12;
+    obs.forEach(o=>{ if(o.sub) o.ult=o.ult; }); dibujar(); marcarLinea('cambia');
+    const subs = obs.map((o,i)=>o.sub?i:-1).filter(i=>i>=0);
+    decir(L==='es'?`El precio pasa de ${antes} € a <b>${precio} €</b>. La tienda recorre su lista: ${subs.length} suscritos.`:`Price goes from ${antes} € to <b>${precio} €</b>. The shop walks its list: ${subs.length} subscribed.`);
+    await new Promise(r=>setTimeout(r, reducido()?0:500));
+    marcarLinea('for');
+    for (const [k,i] of subs.entries()){
+      if (cancel) break;
+      if (pasoAPaso){ bPaso.disabled=false; decir((L==='es'?`Siguiente: avisar a <b>${obs[i].n}</b> (${k+1} de ${subs.length}). Pulsa «Paso».`:`Next: notify <b>${obs[i].n}</b> (${k+1} of ${subs.length}). Press "Step".`)); await new Promise(r=>siguiente=r); bPaso.disabled=true; if (cancel) break; }
+      await viajar(i);
+      decir(`<b>${obs[i].n}</b>.actualizar(${precio}) ✓ — ${k+1}/${subs.length}`);
+    }
+    if (!cancel) decir(L==='es'?`Hecho: ${subs.length} observadores avisados y la tienda no sabe qué ha hecho cada uno. ${obs.length-subs.length?`${obs.length-subs.length} de baja no han recibido nada.`:''}`:`Done: ${subs.length} observers notified; the shop has no idea what each one did.`);
+    ocupado=false; bNot.disabled=false; marcarLinea('');
+  }
+  bNot.onclick = notificar;
+  bPaso.onclick = ()=>{ if(siguiente){ const s=siguiente; siguiente=null; s(); } };
+  cont.querySelector('#o-pap').onchange = e=> pasoAPaso = e.target.checked;
+  cont.querySelector('#o-rei').onclick = ()=>{ cancel=true; if(siguiente){siguiente();siguiente=null;} setTimeout(()=>{ reiniciarEstado(); bNot.disabled=false; bPaso.disabled=true; marcarLinea(''); dibujar(); decir(L==='es'?'Una tienda y tres observadores suscritos. Pulsa «Notificar» para cambiar el precio.':'A shop and three subscribed observers. Press "Notify" to change the price.'); },30); };
+  decir(L==='es'?'Una tienda y tres observadores suscritos. Pulsa «Notificar» para cambiar el precio.':'A shop and three subscribed observers. Press "Notify" to change the price.');
+  const ro = new ResizeObserver(()=>{ if(!ocupado) dibujar(); }); ro.observe(svg);
+  requestAnimationFrame(dibujar);
+  const alTema = ()=>dibujar(); addEventListener('tema', alTema);
+  return ()=>{ cancel=true; ro.disconnect(); removeEventListener('tema', alTema); };
+}
+
+/* ============================================================
+   MÁQUINA 2 · espacio-vectorial (RAG) — 3D con alternativa 2D
+   En el sitio real es Three.js vía src/vis/escena3d.ts; aquí, una
+   proyección en canvas para que la maqueta no necesite build.
+   ============================================================ */
+function maquinaRag(cont){
+  const temas = L==='es' ? {
+    cocina:['Cómo cuajar una tortilla de patatas','Trucos para un arroz meloso','Cuánto hervir la pasta al dente','Masa madre paso a paso','Salsa de tomate casera','Pochar cebolla sin quemarla','Bizcocho esponjoso','Gazpacho andaluz'],
+    deporte:['Calentar antes de correr','Reglas del fuera de juego','Plan para tu primer 10K','Técnica del saque en tenis','Estiramientos después de entrenar','Cómo se puntúa en baloncesto','Rutina de fuerza en casa','Hidratación en un maratón'],
+    prog:['Qué es una función recursiva','Caso base de una recursión','Pila de llamadas y stack overflow','Recorrer un árbol en profundidad','Memoizar para no repetir cálculos','Bucle frente a recursión','Divide y vencerás','Complejidad de Fibonacci ingenuo'],
+    viajes:['Mejor época para ir a Japón','Pase de tren JR, ¿merece la pena?','Qué ver en Kioto en dos días','Vuelos baratos a Tokio','Ryokan: cómo es dormir en uno','Visado para viajar a Japón','Presupuesto para dos semanas en Asia','Moverse en metro por Tokio'],
+  } : {
+    cocina:['How to set a Spanish omelette','Tips for creamy rice','How long to boil pasta al dente','Sourdough step by step','Homemade tomato sauce','Softening onions without burning','Fluffy sponge cake','Andalusian gazpacho'],
+    deporte:['Warming up before a run','The offside rule','Plan for your first 10K','Tennis serve technique','Stretching after training','How basketball scoring works','Home strength routine','Hydration during a marathon'],
+    prog:['What a recursive function is','The base case of a recursion','Call stack and stack overflow','Depth-first tree traversal','Memoize to avoid recomputing','Loops versus recursion','Divide and conquer','Complexity of naive Fibonacci'],
+    viajes:['Best time to visit Japan','JR rail pass, worth it?','What to see in Kyoto in two days','Cheap flights to Tokyo','What staying in a ryokan is like','Visa to travel to Japan','Budget for two weeks in Asia','Getting around Tokyo by metro'],
+  };
+  const nomTema = L==='es'?{cocina:'cocina',deporte:'deporte',prog:'programación',viajes:'viajes'}:{cocina:'cooking',deporte:'sport',prog:'programming',viajes:'travel'};
+  // Centros elegidos para que programación y viajes coincidan en X,Y y se separen en Z: la trampa de la proyección.
+  const centros = {cocina:[-.75,.45,.15],deporte:[-.25,-.75,-.25],prog:[.45,.52,.7],viajes:[.66,.34,-.7]};
+  let semilla=7; const rnd=()=>{ semilla=(semilla*16807)%2147483647; return semilla/2147483647-.5; };
+  const puntos=[]; for (const [k,lista] of Object.entries(temas)) lista.forEach(txt=>{ const c=centros[k]; puntos.push({txt,tema:k,v:[c[0]+rnd()*.42,c[1]+rnd()*.42,c[2]+rnd()*.42]}); });
+  const preguntas = L==='es'
+    ? [['¿Qué pasa si una recursión no tiene caso base?','prog'],['¿Cuándo hay cerezos en flor en Japón?','viajes'],['¿Cómo hago que la tortilla quede jugosa?','cocina']]
+    : [['What if a recursion has no base case?','prog'],['When do cherry blossoms bloom in Japan?','viajes'],['How do I keep my omelette juicy?','cocina']];
+  const vq = {prog:[.64,.36,.6],viajes:[.47,.5,-.6],cocina:[-.7,.5,.1]};
+  let qi=0, k=3, metrica='coseno', modo2d=false, ang=.6, incl=.35, girando=!reducido(), arrastre=null, raf=0;
+
+  cont.innerHTML = `<div class="lienzo"><canvas tabindex="0" role="img" aria-label="${L==='es'?'Espacio de embeddings en 3D. Arrastra o usa las flechas para girarlo.':'3D embedding space. Drag or use the arrow keys to rotate.'}"></canvas></div>
+   <div class="controles">
+     <label>${L==='es'?'Pregunta':'Question'} <select id="r-q">${preguntas.map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join('')}</select></label>
+     <label>k <input type="range" id="r-k" min="1" max="5" value="3" aria-describedby="r-kv"><span class="mono" id="r-kv">3</span></label>
+     <label>${L==='es'?'Distancia':'Distance'} <select id="r-m"><option value="coseno">${L==='es'?'coseno':'cosine'}</option><option value="l2">L2</option><option value="l1">L1</option></select></label>
+     <span class="sep"></span>
+     <button class="btn" id="r-2d" aria-pressed="false">${L==='es'?'Ver en 2D':'View in 2D'}</button>
+     <button class="btn" id="r-gira" aria-pressed="${girando}">${L==='es'?'Girar':'Rotate'}</button>
+   </div>
+   <div class="estado" aria-live="polite" id="r-estado"></div>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border-top:1px solid var(--separador)">
+     <div style="padding:14px 16px"><div class="mono" style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2);margin-bottom:8px">${L==='es'?'Contexto recuperado':'Retrieved context'}</div><ol id="r-lista" style="margin:0;padding-left:20px;font-size:var(--t-peq)"></ol></div>
+     <div style="padding:14px 16px;border-left:1px solid var(--separador)"><div class="mono" style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2);margin-bottom:8px">${L==='es'?'Prompt que recibe el modelo':'Prompt the model receives'}</div><pre id="r-prompt" class="mono" style="margin:0;white-space:pre-wrap;font-size:.78rem;line-height:1.55;color:var(--texto-2)"></pre></div>
+   </div>`;
+  const cv = cont.querySelector('canvas'), cx = cv.getContext('2d');
+  const est = cont.querySelector('#r-estado');
+
+  const norm = a=>Math.hypot(...a);
+  const dist = (a,b,m)=> m==='coseno' ? 1-(a[0]*b[0]+a[1]*b[1]+a[2]*b[2])/(norm(a)*norm(b))
+    : m==='l2' ? Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]) : Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);
+  const vecinos = (q,m,dims)=> puntos.map((p,i)=>({i,d: dims===2 ? Math.hypot(p.v[0]-q[0],p.v[1]-q[1]) : dist(p.v,q,m)})).sort((a,b)=>a.d-b.d).slice(0,k);
+
+  function actualizarTexto(){
+    const [pq,tema] = preguntas[qi], q = vq[tema];
+    const vs = vecinos(q, metrica, 3);
+    cont.querySelector('#r-lista').innerHTML = vs.map(v=>`<li>${esc(puntos[v.i].txt)} <span class="mono" style="color:var(--texto-2);font-size:.75rem">· ${nomTema[puntos[v.i].tema]} · d=${v.d.toFixed(3)}</span></li>`).join('');
+    cont.querySelector('#r-prompt').textContent = (L==='es'?'Responde usando solo este contexto:\n':'Answer using only this context:\n') + vs.map((v,n)=>`[${n+1}] ${puntos[v.i].txt}`).join('\n') + (L==='es'?'\n\nPregunta: ':'\n\nQuestion: ') + pq;
+    if (modo2d){
+      const v2 = vecinos(q,null,2), malos = v2.filter(v=>puntos[v.i].tema!==tema).length;
+      est.innerHTML = !malos
+        ? (L==='es' ? `Vista 2D (solo ejes X e Y). Con esta pregunta la proyección no engaña: ningún otro tema cae encima de ${nomTema[tema]}. Prueba con la pregunta de recursión o la de Japón.`
+                    : `2D view (X and Y only). For this question the projection does not lie: no other topic overlaps ${nomTema[tema]}. Try the recursion or the Japan question.`)
+        : L==='es'
+        ? `Vista 2D (solo ejes X e Y). Las líneas discontinuas marcan los ${k} que parecerían más cercanos: <b>${malos} de ${k}</b> son de otro tema. La lista de abajo sigue siendo la buena, la del espacio completo.`
+        : `2D view (X and Y only). Dashed lines mark the ${k} that would look nearest: <b>${malos} of ${k}</b> belong to another topic. The list below is still the right one, from the full space.`;
+    } else {
+      const ok = vs.filter(v=>puntos[v.i].tema===tema).length;
+      est.innerHTML = L==='es'
+        ? `La pregunta cae junto al grupo de <b>${nomTema[tema]}</b>. ${ok} de ${k} vecinos por ${metrica==='coseno'?'coseno':metrica.toUpperCase()} son de ese tema. Gira el espacio y prueba «Ver en 2D».`
+        : `The question lands next to the <b>${nomTema[tema]}</b> group. ${ok} of ${k} neighbours by ${metrica==='coseno'?'cosine':metrica.toUpperCase()} are on that topic. Rotate the space and try "View in 2D".`;
+    }
+  }
+
+  function proyectar(v,W,H){
+    const E=Math.min(W*.42,H*.4);
+    if (modo2d) return {x:W/2+v[0]*E*1.1, y:H/2-v[1]*E*1.1, s:1, z:0};
+    const ca=Math.cos(ang), sa=Math.sin(ang), ci=Math.cos(incl), si=Math.sin(incl);
+    let x=v[0]*ca+v[2]*sa, z=-v[0]*sa+v[2]*ca, y=v[1];
+    const y2=y*ci-z*si, z2=y*si+z*ci;
+    const f=3.2, s=f/(f+z2);
+    return {x:W/2+x*s*E, y:H/2-y2*s*E, s, z:z2};
+  }
+  function css(n){ return getComputedStyle(cont).getPropertyValue(n).trim(); }
+  function dibujar(){
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio||1);
+    if (!r.width) return;
+    if (cv.width !== Math.round(r.width*dpr)) { cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr); }
+    const W=r.width,H=r.height; cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H);
+    const col = {neutro:css('--neutro'),acento:css('--acento'),senal:css('--senal'),sep:css('--borde-int'),fondo:css('--fondo-elevado'),txt:css('--texto'),txt2:css('--texto-2')};
+    // ejes
+    const ejes=[[[-1,0,0],[1,0,0],'x'],[[0,-1,0],[0,1,0],'y'],[[0,0,-1],[0,0,1],'z']];
+    cx.lineWidth=1; cx.strokeStyle=col.sep; cx.globalAlpha=.5;
+    ejes.forEach(([a,b,n])=>{ if(modo2d&&n==='z')return; const p=proyectar(a,W,H),q=proyectar(b,W,H); cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(q.x,q.y); cx.stroke(); cx.globalAlpha=1; cx.fillStyle=col.txt2; cx.font='12px "JetBrains Mono",monospace'; cx.fillText(n,q.x+4,q.y-4); cx.globalAlpha=.5; });
+    cx.globalAlpha=1;
+    const [,tema]=preguntas[qi], q=vq[tema], Q=proyectar(q,W,H);
+    const vs = vecinos(q, modo2d?null:metrica, modo2d?2:3), set=new Set(vs.map(v=>v.i));
+    // enlaces a vecinos
+    cx.lineWidth=1.5; cx.strokeStyle=col.senal; cx.setLineDash(modo2d?[5,5]:[]);
+    vs.forEach(v=>{ const p=proyectar(puntos[v.i].v,W,H); cx.beginPath(); cx.moveTo(Q.x,Q.y); cx.lineTo(p.x,p.y); cx.stroke(); });
+    cx.setLineDash([]);
+    // puntos, del fondo al frente
+    const pr = puntos.map((p,i)=>({p,i,P:proyectar(p.v,W,H)})).sort((a,b)=>b.P.z-a.P.z);
+    pr.forEach(({p,i,P})=>{
+      const delTema = p.tema===tema, r=(set.has(i)?6:4.2)*P.s;
+      cx.beginPath(); cx.arc(P.x,P.y,r,0,7);
+      cx.fillStyle = delTema?col.acento:col.neutro; cx.globalAlpha = delTema||set.has(i)?1:.45; cx.fill(); cx.globalAlpha=1;
+      if (set.has(i)){ cx.lineWidth=2; cx.strokeStyle=col.senal; cx.stroke(); }
+    });
+    // rótulos de grupo
+    cx.font='600 12px "JetBrains Mono",monospace'; cx.fillStyle=col.txt2;
+    for (const [kk,c] of Object.entries(centros)){ const P=proyectar([c[0],c[1]+.32,c[2]],W,H); cx.fillText(nomTema[kk],P.x-20,P.y); }
+    // pregunta
+    cx.beginPath(); cx.arc(Q.x,Q.y,8,0,7); cx.fillStyle=col.fondo; cx.fill(); cx.lineWidth=3; cx.strokeStyle=col.senal; cx.stroke();
+    cx.font='600 13px Inter,system-ui,sans-serif'; cx.fillStyle=col.txt; cx.fillText(L==="es"?"pregunta":"question", Q.x+12, Q.y-12);
+  }
+  function bucle(){ if (girando && !modo2d && !arrastre) ang += .004; dibujar(); raf = requestAnimationFrame(bucle); }
+  // Solo anima mientras se ve: equivalente al montar/desmontar de main.ts
+  let visible=false;
+  const io = new IntersectionObserver(([e])=>{ visible=e.isIntersecting; cancelAnimationFrame(raf); if (visible) raf=requestAnimationFrame(bucle); });
+  io.observe(cv);
+
+  cv.addEventListener('pointerdown', e=>{ if(modo2d) return; arrastre={x:e.clientX,y:e.clientY,a:ang,i:incl}; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e=>{ if(!arrastre) return; ang=arrastre.a+(e.clientX-arrastre.x)*.01; incl=Math.max(-1.2,Math.min(1.2,arrastre.i+(e.clientY-arrastre.y)*.01)); });
+  cv.addEventListener('pointerup', ()=>arrastre=null);
+  cv.addEventListener('keydown', e=>{ const m={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key]; if(!m||modo2d) return; e.preventDefault(); ang+=m[0]; incl=Math.max(-1.2,Math.min(1.2,incl+m[1])); });
+  cont.querySelector('#r-q').onchange = e=>{ qi=+e.target.value; actualizarTexto(); };
+  cont.querySelector('#r-k').oninput = e=>{ k=+e.target.value; cont.querySelector('#r-kv').textContent=k; actualizarTexto(); };
+  cont.querySelector('#r-m').onchange = e=>{ metrica=e.target.value; actualizarTexto(); };
+  const b2 = cont.querySelector('#r-2d');
+  b2.onclick = ()=>{ modo2d=!modo2d; b2.setAttribute('aria-pressed',modo2d); b2.textContent = modo2d?(L==='es'?'Ver en 3D':'View in 3D'):(L==='es'?'Ver en 2D':'View in 2D'); actualizarTexto(); };
+  const bg = cont.querySelector('#r-gira');
+  bg.onclick = ()=>{ girando=!girando; bg.setAttribute('aria-pressed',girando); };
+  actualizarTexto();
+  return ()=>{ cancelAnimationFrame(raf); io.disconnect(); };
+}
+
+/* ============================================================
+   PALETA DE BÚSQUEDA (⌘K / Ctrl+K / "/")
+   ============================================================ */
+const dlg = document.getElementById('paleta'), qIn = document.getElementById('q'), ul = document.getElementById('resultados');
+let sel = 0, res = [];
+const norma = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function buscar(q){
+  const n = norma(q.trim());
+  if (!n) return C.filter(c=>PAG[c.id]).concat(C.filter(c=>!PAG[c.id]).slice(0,6));
+  return C.map(c=>{
+    const ti=norma(c[L]), otro=norma(c[L==='es'?'en':'es']), s=norma(c.s), sy=norma(c.syn), fa=norma(FAMI[c.f][L]);
+    let p = 0;
+    if (s===n) p+=100; if (ti.startsWith(n)) p+=60; else if (ti.includes(n)) p+=40;
+    if (otro.includes(n)) p+=25; if (sy.includes(n)) p+=30; if (fa.includes(n)) p+=10;
+    if (!p) { const ps=n.split(/\s+/); if (ps.every(w=>(ti+' '+sy+' '+otro).includes(w))) p+=20; }
+    return {c,p};
+  }).filter(x=>x.p).sort((a,b)=>b.p-a.p).map(x=>x.c).slice(0,10);
+}
+function pintarRes(){
+  res = buscar(qIn.value);
+  if (!res.length){
+    const parecidos = C.filter(c=>norma(c[L]).includes(norma(qIn.value).slice(0,3))).slice(0,3);
+    ul.innerHTML = `<li class="vacio" role="presentation">${t('vacio')} ${parecidos.length?`${t('quiza')} ${parecidos.map(c=>`<a href="#/c/${c.id}">${esc(tit(c))}</a>`).join(', ')}.`:''} <a href="#/">${t('verTabla')}</a></li>`;
+    return;
+  }
+  sel = Math.min(sel, res.length-1);
+  ul.innerHTML = res.map((c,i)=>`<li role="option" id="op-${i}" aria-selected="${i===sel}"><a href="#/c/${c.id}" tabindex="-1" class="fam" ${famStyle(c.f)}>
+    <span class="r-sim">${esc(c.s)}</span><span><span class="r-t">${esc(tit(c))}</span><span class="r-f">${esc(FAMI[c.f][L])}</span></span><span class="r-min">▶ ${fmt(c.t)}</span></a></li>`).join('');
+  qIn.setAttribute('aria-activedescendant', `op-${sel}`);
+  ul.querySelector(`#op-${sel}`)?.scrollIntoView({block:'nearest'});
+}
+function abrirPaleta(){ if (dlg.open) return; qIn.placeholder = t('heroB'); qIn.value=''; sel=0; pintarRes(); dlg.showModal(); qIn.focus(); }
+qIn.addEventListener('input', ()=>{ sel=0; pintarRes(); });
+qIn.addEventListener('keydown', e=>{
+  if (e.key==='ArrowDown'){ e.preventDefault(); sel=Math.min(sel+1,res.length-1); pintarRes(); }
+  else if (e.key==='ArrowUp'){ e.preventDefault(); sel=Math.max(sel-1,0); pintarRes(); }
+  else if (e.key==='Enter' && res[sel]){ e.preventDefault(); const c=res[sel]; dlg.close(); if (e.shiftKey) window.open(urlVideo(c),'_blank','noopener'); else location.hash=`#/c/${c.id}`; }
+});
+ul.addEventListener('click', e=>{ if (e.target.closest('a')) dlg.close(); });
+dlg.addEventListener('click', e=>{ if (e.target===dlg) dlg.close(); });
+document.getElementById('abrir-buscar').onclick = abrirPaleta;
+document.getElementById('buscar-movil').onclick = abrirPaleta;
+addEventListener('keydown', e=>{
+  const enCampo = /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'');
+  if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); abrirPaleta(); }
+  else if (e.key==='/' && !enCampo && !dlg.open){ e.preventDefault(); abrirPaleta(); }
+});
+
+pintar();
+</script>
+</body>
+</html>

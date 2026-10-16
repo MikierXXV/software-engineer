@@ -1,0 +1,125 @@
+{
+  "id": "idempotencia",
+  "familia_id": "backend",
+  "orden": 2,
+  "simbolo": "=",
+  "titulo": "Idempotencia y claves de idempotencia",
+  "sinonimos": [
+    "idempotente",
+    "idempotency",
+    "clave de idempotencia",
+    "idempotency key",
+    "reintentos",
+    "doble clic",
+    "duplicados",
+    "seguro y idempotente",
+    "cobro duplicado"
+  ],
+  "resumen": "Una operación es idempotente cuando repetirla deja el mismo resultado que hacerla una vez. En sistemas reales las peticiones se repiten sin avisar, y una clave de idempotencia permite al servidor reconocer el intento repetido y devolver lo ya hecho en lugar de duplicar cobros o altas.",
+  "idea": "Una operación es idempotente si repetirla deja el mismo efecto que hacerla una vez; con una clave de idempotencia, un reintento solo recupera la respuesta del primero.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "El botón del semáforo",
+        "texto": "Pulsarlo diez veces no pone el semáforo en verde diez veces: el efecto es el mismo que pulsarlo una. Un botón de **pagar** no suele comportarse así a menos que alguien lo diseñe para ello.",
+        "icono": "semaforo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Las peticiones se repiten",
+      "texto": "La persona pulsa dos veces, la conexión falla y el cliente reintenta, o un intermediario reenvía la petición. Si la operación solo lee, no pasa nada; si crea algo o mueve dinero, cada repetición tiene su efecto."
+    },
+    {
+      "titulo": "Idempotente",
+      "texto": "Repetirla deja el mismo efecto que hacerla una vez. Cuando aparecen duplicados, lo primero que conviene sospechar es una acción que **debió ser idempotente y no lo era**."
+    },
+    {
+      "titulo": "El cliente genera una clave",
+      "texto": "Un identificador único para la acción concreta —por ejemplo, al abrir la pantalla de pago— que envía en cada intento."
+    },
+    {
+      "titulo": "El servidor la recuerda",
+      "texto": "Anota las claves que está procesando o ha procesado. Si llega una repetida, **no ejecuta nada de nuevo** y devuelve el resultado ya obtenido."
+    },
+    {
+      "titulo": "Reintentar deja de ser un riesgo",
+      "texto": "El segundo intento solo recupera la respuesta del primero."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Un pago pulsado dos veces",
+    "lenguaje": "ts",
+    "intro": "El mismo pago de 10, enviado dos veces por un doble clic o un reintento. Cada variante es un programa completo.",
+    "variantes": [
+      {
+        "etiqueta": "Sin clave",
+        "codigo": "let saldo = 0\n\nfunction pagar(importe: number): number {\n  saldo += importe          // cada llamada tiene su propio efecto\n  return saldo\n}\n\npagar(10)                   // el primer intento\npagar(10)                   // el reintento: cobra otra vez\nconsole.log(saldo)          // 20",
+        "nota": "Dos llamadas, dos cobros: **no es idempotente**."
+      },
+      {
+        "etiqueta": "Con clave",
+        "codigo": "const procesadas = new Map<string, number>()\nlet saldo = 0\n\nfunction pagar(clave: string, importe: number): number {\n  const anterior = procesadas.get(clave)\n  if (anterior !== undefined) return anterior   // repetida: no se ejecuta de nuevo\n  saldo += importe\n  procesadas.set(clave, saldo)                  // se anota con su resultado\n  return saldo\n}\n\npagar(\"K-7\", 10)            // el primer intento\npagar(\"K-7\", 10)            // el reintento: devuelve lo ya obtenido\nconsole.log(saldo)          // 10",
+        "nota": "Misma clave, un solo cobro: el segundo intento **recupera la respuesta** del primero."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: es un mini-ejemplo de este sitio, no del vídeo; la fuente describe la clave de idempotencia, no este código."
+  },
+  "error_tipico": {
+    "titulo": "Cobrar diez veces un botón pulsado diez veces",
+    "texto": "Un botón de pagar pulsado diez veces puede terminar cobrando diez veces si la operación no es idempotente y nadie lo protege. Pruébalo en la máquina: «Protección contra repeticiones» → «Sin clave»."
+  },
+  "cuando": {
+    "si": [
+      "La acción **crea algo o mueve dinero**: un pago, un pedido.",
+      "El cliente o un intermediario pueden **reintentar** la petición.",
+      "Aparecen **duplicados** y sospechas de una acción que debió ser idempotente."
+    ],
+    "no": [
+      "POST no lo es por defecto: crear recursos con POST puede duplicarlos si no añades protección propia.",
+      "Seguro e idempotente no son lo mismo: una operación puede repetirse sin consecuencias y aun así modificar el estado una primera vez.",
+      "Quedan fuera cuánto guardar las claves y qué hacer si dos intentos con la misma clave llegan a la vez."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "La idea ya está en HTTP",
+      "texto": "GET es seguro, idempotente y cacheable. PUT y DELETE también son idempotentes —borrar dos veces deja el recurso igual de borrado—, pero sus respuestas no se cachean. POST no es idempotente por defecto."
+    }
+  ],
+  "puntos_clave": [
+    "Repetir una operación idempotente no cambia el resultado final",
+    "Reintentos y dobles clics son la causa típica de duplicados",
+    "La clave de idempotencia la genera el cliente por cada acción concreta",
+    "El servidor detecta la clave repetida y devuelve el resultado anterior sin ejecutar de nuevo",
+    "GET, PUT y DELETE son idempotentes; POST no lo es por defecto",
+    "Seguro e idempotente son propiedades distintas"
+  ],
+  "matices": [
+    "Los vídeos no tratan cuánto tiempo guardar las claves ni qué hacer si dos intentos con la misma clave llegan a la vez, que sigue siendo un problema de concurrencia.",
+    "Ampliación de este sitio: las implementaciones reales suelen rechazar una clave repetida que llega con un cuerpo distinto, porque ya no es el mismo intento."
+  ],
+  "video": {
+    "id": "l3HJsXA-Fa4",
+    "titulo": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos",
+    "inicio": "25:16",
+    "segundos": 1516,
+    "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=1516s",
+    "que_cuenta": "Explica la idempotencia con el ejemplo de un pago pulsado varias veces y la conecta con los verbos HTTP."
+  },
+  "relacionados": [
+    "api-rest-y-metodos-http",
+    "transacciones-acid",
+    "colas-y-eventos",
+    "condiciones-de-carrera"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un botón de pago que lanza peticiones a un servidor con un registro de claves; se ve cómo se acumulan cobros cuando no hay protección o cómo se descartan los repetidos cuando la clave coincide.",
+    "interaccion": "El usuario pulsa el botón varias veces, simula un fallo de red que provoca un reintento y activa o desactiva la clave de idempotencia, comparando el saldo final en cada caso."
+  }
+}

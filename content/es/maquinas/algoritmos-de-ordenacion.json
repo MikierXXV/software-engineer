@@ -1,0 +1,141 @@
+{
+  "mecanica": "ordenacion-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Diez barras de distinta altura que se reordenan paso a paso. En quicksort se ve el pivote marcado, el tramo en el que trabaja (un corchete bajo las barras), la frontera entre los menores y el resto, y cómo el pivote queda en su sitio definitivo; en merge sort se ven dos tandas ya ordenadas que se copian a una fila de memoria auxiliar y vuelven a la fila tomando siempre la menor de las dos cabezas. Debajo, un marcador por algoritmo cuenta comparaciones e intercambios (o copias) sobre la misma fila, y el rastro lista los pivotes o las fusiones en orden. Se puede pulsar «Siguiente tramo», «Comparar los tres», elegir tú el pivote tocando una barra o jugar al reto: adivinar dónde queda el pivote o qué cabeza sale primero.",
+    "resolucion": "Quicksort es rápido de media, pero si el pivote es malo (el último de una fila ya ordenada) cada partición deja un lado vacío y hace n² comparaciones. Merge sort no depende de los datos, a cambio de memoria auxiliar.",
+    "algoritmos": [
+      {
+        "id": "q-ultimo",
+        "etiqueta": "Quicksort (pivote: el último)",
+        "tipo": "quick",
+        "pivote": "ultimo"
+      },
+      {
+        "id": "q-mediana",
+        "etiqueta": "Quicksort (mediana de tres)",
+        "tipo": "quick",
+        "pivote": "mediana"
+      },
+      {
+        "id": "merge",
+        "etiqueta": "Merge sort",
+        "tipo": "merge"
+      },
+      {
+        "id": "q-tu",
+        "etiqueta": "Quicksort (tú eliges el pivote)",
+        "tipo": "quick",
+        "pivote": "tu"
+      }
+    ],
+    "entradas": [
+      {
+        "id": "aleatoria",
+        "etiqueta": "Aleatoria",
+        "valores": [
+          7,
+          3,
+          9,
+          1,
+          10,
+          5,
+          2,
+          8,
+          4,
+          6
+        ]
+      },
+      {
+        "id": "ordenada",
+        "etiqueta": "Ya ordenada",
+        "valores": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "id": "inversa",
+        "etiqueta": "Inversa",
+        "valores": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      }
+    ],
+    "guion": [
+      {
+        "accion": "intro"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "avanzar"
+      },
+      {
+        "accion": "terminar"
+      },
+      {
+        "accion": "comparar"
+      }
+    ],
+    "rotulos": {
+      "os_ctl_algoritmo": "Algoritmo",
+      "os_ctl_entrada": "Entrada",
+      "os_btn_avanzar": "Siguiente tramo",
+      "os_btn_comparar": "Comparar los tres",
+      "os_btn_reto": "Reto: adivina qué pasa",
+      "os_marca_pivote": "pivote",
+      "os_aux": "Memoria auxiliar: {n}",
+      "os_rastro_quick": "Pivotes:",
+      "os_rastro_merge": "Fusiones:",
+      "os_aria_pivote": "Posición {pos}: el {v}. Pulsa para que sea el pivote",
+      "os_aria_reto": "Posición {pos}: el {v}. Pulsa para responder",
+      "os_valor_quick": "{c} comp. · {m} interc.",
+      "os_valor_merge": "{c} comp. · {m} copias",
+      "os_q_inicio": "Fila sin ordenar de {n} números. Quicksort elige un pivote, deja los menores a su izquierda y los mayores a su derecha, y repite en cada lado. Pulsa «Siguiente tramo».",
+      "os_q_inicio_tu": "Fila sin ordenar de {n} números. Aquí **eliges tú** el pivote de cada tramo: pulsa «Siguiente tramo» y toca la barra que quieras.",
+      "os_m_inicio": "Fila de {n} números. Merge sort la parte por la mitad hasta tener elementos sueltos y los fusiona de dos en dos. Pulsa «Siguiente tramo».",
+      "os_q_elige": "Trabaja con las posiciones {lo} a {hi}. Pivote elegido: **{p}**.",
+      "os_q_mediana": "Mediana de tres: compara las posiciones {a}, {b} y {c} (valores {va}, {vb} y {vc}) y elige el **{p}** como pivote. Cuesta tres comparaciones.",
+      "os_q_pide": "**Elige el pivote:** toca una barra de las posiciones {lo} a {hi}.",
+      "os_q_parte": "El pivote **{p}** queda en su sitio definitivo: {menores} {menores|menor|menores} a la izquierda y {mayores} {mayores|mayor|mayores} a la derecha. Comparaciones hasta ahora: {c}.",
+      "os_q_solo": "Un solo elemento en la posición {pos} ({v}): ya está en su sitio.",
+      "os_q_fin": "Ordenada. Quicksort ha hecho **{c}** comparaciones y {m} intercambios.",
+      "os_peor": "Es su peor caso: el pivote era siempre un extremo, así que cada paso descartó un solo elemento (coste n²).",
+      "os_m_une": "Fusiona dos tandas ya ordenadas, de {a} y {b} elementos (posiciones {lo} a {hi}): las copia a la memoria auxiliar y toma siempre la menor de las dos cabezas. Comparaciones hasta ahora: {c}.",
+      "os_m_fin": "Ordenada. Merge sort ha hecho **{c}** comparaciones y {m} copias, y ha necesitado memoria auxiliar para {aux} elementos.",
+      "os_ya": "Ya está ordenada. Cambia de algoritmo o de entrada, o pulsa Reiniciar para verla otra vez.",
+      "os_comparar": "Con esta misma fila: quicksort con el último como pivote, **{a}** comparaciones; con la mediana de tres, **{b}**; merge sort, **{c}**.",
+      "os_comparar_peor": "Con el último como pivote es el peor caso: n² comparaciones.",
+      "os_reto_on": "Modo **reto**: en quicksort tendrás que decir dónde quedará el pivote; en merge sort, qué cabeza sale primero. El guion no pregunta.",
+      "os_reto_off": "Modo reto desactivado.",
+      "os_reto_pos": "**Reto:** el pivote es el **{p}**. ¿En qué posición quedará cuando acabe de repartir? Toca esa barra.",
+      "os_reto_pos_ok": "**¡Eso es!** Hay {menores} {menores|menor|menores} que el {p}, así que queda en la posición {pos}.",
+      "os_reto_pos_fallo": "**No: queda en la posición {pos}.** Hay {menores} {menores|menor|menores} que el {p} y el pivote se coloca justo detrás.",
+      "os_reto_cab": "**Reto:** se fusionan dos tandas ordenadas. ¿Qué cabeza sale primero: la de la posición {a} (un {va}) o la de la {b} (un {vb})? Tócala.",
+      "os_reto_cab_ok": "**¡Eso es!** Sale primero la menor de las dos cabezas: el {v}.",
+      "os_reto_cab_fallo": "**No: sale el {v}.** Se toma siempre la menor de las dos cabezas."
+    }
+  }
+}

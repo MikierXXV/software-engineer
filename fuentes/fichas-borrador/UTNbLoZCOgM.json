@@ -1,0 +1,201 @@
+{
+  "video": {
+    "id": "UTNbLoZCOgM",
+    "titulo": "Todo lo que necesitas saber de DevOps en 20 minutos",
+    "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM",
+    "canal": "BettaTech"
+  },
+  "familia": "cloud-devops",
+  "conceptos": [
+    {
+      "id": "cultura-devops-y-cultura-sin-culpa",
+      "titulo": "DevOps como cultura y cultura sin culpa",
+      "resumen": "DevOps es una forma de trabajar en la que todo el equipo responde de construir, desplegar y mantener lo que crea. Para que funcione, los fallos se atribuyen al proceso y no a las personas.",
+      "desarrollo": "La idea original no era crear un puesto, sino derribar los silos entre quienes escriben el software y quienes lo operan. Cuando algo se rompe tras una publicación, en un equipo dividido cada parte busca demostrar que la causa está en la otra, y eso genera desconfianza y lentitud. El principio de DevOps es que quien escribe el código también lo despliega y lo mantiene, y por tanto asume sus consecuencias de principio a fin.\n\nEse compromiso tiene un riesgo: si todos son responsables, es fácil acabar señalando a la persona que cometió el error. La respuesta es la cultura sin culpa. No consiste en eludir la responsabilidad, sino en cambiar la pregunta. En lugar de «por qué se saltó la comprobación esta persona», se pregunta «cómo pudo llegar a producción código sin probar». El foco se pone en las salvaguardas que fallaron: revisiones de código, pruebas automáticas, controles de calidad, para reforzarlas.\n\nDe ahí que la automatización sea un pilar. Si se ejecutan cientos o miles de pruebas al día, no puede depender de pasos manuales. Una confusión extendida es pensar que contratar un perfil de DevOps o instalar herramientas equivale a hacer DevOps. Un especialista aislado reproduce las mismas barreras, y las herramientas sin cambio de hábitos no mejoran nada. Muchos de esos puestos son en realidad ingeniería de fiabilidad del sitio, centrada en gestionar la monitorización.",
+      "puntos_clave": [
+        "Objetivo: romper los silos entre desarrollo y operación",
+        "Quien escribe el código responde de desplegarlo y mantenerlo",
+        "Cultura sin culpa: se analiza el proceso, no a la persona",
+        "Las salvaguardas (revisiones, pruebas) evitan que un error llegue a producción",
+        "Contratar a un especialista o instalar herramientas no basta"
+      ],
+      "cita_video": {
+        "inicio": "00:31",
+        "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM&t=31s",
+        "que_cuenta": "Aclara que DevOps no es un puesto, ilustra el problema de los silos y desarrolla la cultura sin culpa."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos escenarios lado a lado: dos equipos separados señalándose tras un fallo, frente a un equipo único con un diagrama de capas de salvaguardas por las que un error intenta pasar.",
+        "interaccion": "El usuario activa o desactiva salvaguardas (revisión, pruebas automáticas, QA) y ve en qué punto se detiene un error simulado.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "integracion-continua-y-despliegue-continuo",
+        "shift-left-calidad-temprana"
+      ],
+      "avisos_rigor": [
+        "La afirmación de que la mayoría de perfiles «DevOps» son en realidad ingeniería de fiabilidad del sitio es una opinión del autor; los títulos varían mucho según la empresa.",
+        "La frase sobre quién escribe el código y su despliegue se presenta como norma propia de su equipo, no como definición universal."
+      ]
+    },
+    {
+      "id": "integracion-continua-y-despliegue-continuo",
+      "titulo": "Integración continua y despliegue continuo",
+      "resumen": "La integración continua incorpora cada cambio a la rama principal de forma automática y segura; el despliegue continuo lleva esa rama a producción también de forma automática.",
+      "desarrollo": "Suelen nombrarse juntas, pero son dos pasos distintos. La integración continua trata de poder meter el trabajo de cada persona en la rama que acabará en producción con garantías. Para ello se necesitan pruebas automáticas, pruebas de integración y un flujo, por ejemplo en GitHub Actions, que compruebe cada cambio antes de aceptarlo. Integrar no significa publicar: significa que existe un camino rápido y fiable para combinar el código de todos.\n\nEl despliegue continuo es el siguiente eslabón. Cada vez que algo se integra en la rama principal, se publica sin intervención humana. La meta es que ocurra decenas, cientos o incluso miles de veces al día y que pase casi inadvertido. Llegar ahí es difícil y exige muchas pruebas y controles previos; por eso es una aspiración, no un punto de partida.\n\nPara que el despliegue vaya al ritmo del código, también hay que automatizar la propia infraestructura: crear servidores o bases de datos a mano en un panel es lento y propenso a errores. Estas dos prácticas se refuerzan, porque una publicación frecuente y pequeña es menos arriesgada que una grande y esporádica.",
+      "puntos_clave": [
+        "Integración continua: combinar cambios en la rama principal de forma automática y segura",
+        "Se apoya en pruebas automáticas y en flujos de trabajo",
+        "Despliegue continuo: cada integración llega a producción sin pasos manuales",
+        "La aspiración es publicar muchas veces al día",
+        "Necesita salvaguardas previas para ser seguro"
+      ],
+      "cita_video": {
+        "inicio": "05:11",
+        "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM&t=311s",
+        "que_cuenta": "Separa las dos prácticas, que se suelen explicar juntas, y describe qué exige cada una."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un flujo con rama de trabajo, comprobaciones automáticas, rama principal y entorno de producción, con una división visible entre «integración» y «despliegue».",
+        "interaccion": "El usuario envía cambios, hace fallar una prueba y ve cómo el flujo se detiene antes de la rama principal; luego activa el despliegue automático y ve el cambio llegar a producción.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "infraestructura-como-codigo",
+        "shift-left-calidad-temprana",
+        "cultura-devops-y-cultura-sin-culpa"
+      ],
+      "avisos_rigor": [
+        "Se usa la sigla CD sin precisar que también puede significar entrega continua, que mantiene un paso manual antes de publicar."
+      ]
+    },
+    {
+      "id": "infraestructura-como-codigo",
+      "titulo": "Infraestructura como código",
+      "resumen": "Los servidores, bases de datos y redes se describen mediante código o configuración que se versiona, se prueba y se aplica automáticamente.",
+      "desarrollo": "En lugar de entrar al panel de un proveedor y crear recursos con el ratón, o de instalar un servidor a mano en la oficina, se escribe una descripción de lo que se quiere. Puede hacerse con un lenguaje de programación como TypeScript o Go, o con una herramienta de configuración especializada como Terraform. Esa descripción vive junto al código de la aplicación, y el mismo flujo que despliega el programa crea también el servidor y la base de datos que necesita.\n\nLas ventajas son varias. El proceso se vuelve repetible: el entorno de pruebas y el de producción se montan igual. Se puede revisar un cambio de infraestructura como cualquier otro cambio de código. Y, como dice el autor, incluso se pueden escribir pruebas sobre la propia infraestructura. Todo ello elimina pasos manuales que son fuente habitual de fallos y retrasos.\n\nEs una pieza que encaja con el despliegue continuo, porque levantar nueva capacidad deja de ser una tarea aparte y pasa a formar parte del flujo automático.",
+      "puntos_clave": [
+        "Se describe la infraestructura en código en vez de crearla a mano",
+        "Se puede hacer con lenguajes generales o con herramientas como Terraform",
+        "Los cambios se revisan y se versionan como el resto del código",
+        "Permite probar la infraestructura",
+        "Elimina pasos manuales en el despliegue"
+      ],
+      "cita_video": {
+        "inicio": "06:44",
+        "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM&t=404s",
+        "que_cuenta": "Presenta la infraestructura como código como complemento del despliegue continuo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un fichero de descripción a la izquierda que, al aplicarse, hace aparecer cajas de servidor y base de datos en un diagrama de entorno a la derecha.",
+        "interaccion": "El usuario modifica una línea (por ejemplo, número de servidores) y ve cómo se actualiza el diagrama, con una vista previa de qué recursos se crean o cambian.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "integracion-continua-y-despliegue-continuo"
+      ],
+      "avisos_rigor": [
+        "El vídeo no distingue entre descripción declarativa y programación imperativa de la infraestructura, que tienen compromisos distintos."
+      ]
+    },
+    {
+      "id": "shift-left-calidad-temprana",
+      "titulo": "Shift left: mover la calidad al principio del proceso",
+      "resumen": "Consiste en comprobar la calidad lo antes posible, durante el desarrollo, en lugar de dejarla para una fase final de pruebas.",
+      "desarrollo": "En organizaciones grandes es común tener un equipo de pruebas independiente: se le entrega el código, se despliega en un entorno intermedio y allí se prueba. Si algo sale mal, vuelve atrás. El problema es que ese reparto crea otro silo de responsabilidad. Si algo falla en producción, ¿la culpa es de quien lo probó o de quien lo escribió?\n\nEl enfoque de DevOps busca que la comprobación no ocurra al final sino cuanto antes. La razón es económica y práctica: cuanto antes se detecta un error, más barato es arreglarlo, porque aún se tiene fresco el contexto y no se ha propagado a otras partes. Por eso se llama «desplazar a la izquierda», imaginando el flujo de trabajo como una línea que va de la idea a la producción.\n\nEn la práctica, esto significa pruebas automáticas que corren con cada cambio, revisiones entre compañeros y comprobaciones en el flujo de integración. Los especialistas en calidad no desaparecen, pero su trabajo se orienta a mejorar esas pruebas y a compartir la responsabilidad con quien desarrolla.",
+      "puntos_clave": [
+        "Un equipo de pruebas aparte al final crea otro silo",
+        "Detectar antes un error lo hace más barato de corregir",
+        "Se llama así por el eje que va de izquierda (idea) a derecha (producción)",
+        "Se apoya en pruebas automáticas y revisiones tempranas",
+        "La calidad pasa a ser tarea compartida"
+      ],
+      "cita_video": {
+        "inicio": "07:46",
+        "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM&t=466s",
+        "que_cuenta": "Compara el modelo de un equipo de pruebas final con la calidad temprana y nombra el concepto."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de tiempo de la idea a producción con una curva del coste de corregir un error que crece hacia la derecha, y marcadores de dónde se hacen las pruebas.",
+        "interaccion": "El usuario desplaza el punto donde se detecta un error a lo largo de la línea y ve cómo cambia el coste estimado de arreglarlo.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "cultura-devops-y-cultura-sin-culpa",
+        "integracion-continua-y-despliegue-continuo"
+      ],
+      "avisos_rigor": [
+        "La idea de que los errores tempranos son más baratos de arreglar es muy aceptada, pero las cifras concretas de esa curva se discuten."
+      ]
+    },
+    {
+      "id": "monitoreo-y-observabilidad",
+      "titulo": "Monitoreo frente a observabilidad",
+      "resumen": "El monitoreo responde preguntas que ya conoces de antemano; la observabilidad permite hacer preguntas nuevas a un sistema cuando algo imprevisto ocurre.",
+      "desarrollo": "Si sabes que te interesa el consumo de procesador de un servidor, preparas un panel con esa gráfica y consultas la respuesta cuando quieras. Eso es monitoreo: cubre las preguntas que se pueden prever. Pero los incidentes reales suelen traer preguntas imprevistas, como por qué un grupo de usuarios de un país concreto ve muchos errores. Ahí no existe ningún panel, y hace falta poder interrogar al sistema. Esa capacidad es la observabilidad, que se agradece sobre todo en una guardia de madrugada.\n\nSe apoya en tres señales. Los registros deben tratarse como eventos que se consultarán después: una línea sin usuario ni contexto es casi inútil. La práctica recomendada es el registro canónico, una sola línea estructurada por petición, por ejemplo en JSON, con la consulta, el usuario, la fecha y la duración. Las métricas son datos cuantificables, como peticiones por segundo, y permiten relacionar causa y efecto con los registros. Las trazas siguen el camino completo de una petición por varios servidores para localizar un cuello de botella.\n\nExisten muchas herramientas: OpenTelemetry para instrumentar, Prometheus para recoger métricas, la pila de Elasticsearch, Logstash y Kibana, Grafana para paneles, y en AWS el servicio CloudWatch. La lección es diseñar bien qué se registra, no solo instalar herramientas.",
+      "puntos_clave": [
+        "Monitoreo: preguntas conocidas con paneles preparados",
+        "Observabilidad: poder hacer preguntas no previstas",
+        "Registros estructurados con una línea por petición",
+        "Métricas para ver tendencias y cruzarlas con los registros",
+        "Trazas para seguir una petición entre servicios",
+        "Herramientas habituales: OpenTelemetry, Prometheus, Grafana, ELK, CloudWatch"
+      ],
+      "cita_video": {
+        "inicio": "08:48",
+        "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM&t=528s",
+        "que_cuenta": "Distingue monitoreo y observabilidad con ejemplos, desarrolla los tres pilares y enumera herramientas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un panel de gráficas fijas (monitoreo) junto a un buscador de eventos estructurados con filtros libres (observabilidad).",
+        "interaccion": "El usuario simula un incidente en un país concreto; ve que los paneles fijos no lo muestran y usa filtros sobre los registros para aislar la causa.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "disponibilidad-nueves-sla-sli-slo",
+        "cultura-devops-y-cultura-sin-culpa"
+      ],
+      "avisos_rigor": [
+        "La separación entre monitoreo y observabilidad es una forma pedagógica de verlo; en la práctica los límites son difusos y no todos los autores la comparten.",
+        "Se afirma que CloudWatch tiene poco coste en pruebas pequeñas, algo que depende del volumen de registros."
+      ]
+    },
+    {
+      "id": "disponibilidad-nueves-sla-sli-slo",
+      "titulo": "Disponibilidad, nueves y los acuerdos SLA, SLO y SLI",
+      "resumen": "La disponibilidad se expresa en porcentaje de tiempo activo, con «nueves». Cada nueve extra reduce mucho la caída permitida y cuesta mucho más. SLI, SLO y SLA separan lo que se mide, lo que se aspira a lograr y lo que se promete al cliente.",
+      "desarrollo": "Un servicio con 99 por ciento de disponibilidad puede estar caído unos 3,65 días al año. Con 99,9 son unas 8,7 horas, y con 99,99, unos 52 minutos. Se habla de dos, tres o cuatro nueves. Pasar de uno al siguiente suele exigir rediseñar el sistema, replicar servidores en varios sitios y gastar mucho más, de modo que la disponibilidad deja de ser un asunto puramente técnico y se convierte en una decisión de negocio.\n\nEso se refleja en los contratos. Un SLA es el compromiso con el cliente sobre cuántos nueves se ofrecen; si se incumple, la empresa puede tener que compensarlo económicamente. Para gestionarlo, el libro sobre ingeniería de fiabilidad del sitio distingue otros dos conceptos. El SLI es el indicador medido: latencia, tasa de errores, tiempo en marcha, peticiones fallidas por segundo. El SLO es el objetivo interno que el equipo se marca sobre esos indicadores.\n\nUna práctica inteligente es que el objetivo interno sea más ambicioso que la promesa contractual. Por ejemplo, el equipo aspira a cuatro nueves pero el contrato solo garantiza tres, dejando un margen antes de incumplir con el cliente. Para poder hacer cualquier cálculo así, primero hay que medir bien.",
+      "puntos_clave": [
+        "99 %: unos 3,65 días de caída al año; 99,9 %: unas 8,7 horas; 99,99 %: unos 52 minutos",
+        "Cada nueve extra requiere mucho más esfuerzo y dinero",
+        "SLA: promesa contractual al cliente",
+        "SLI: indicador que se mide",
+        "SLO: objetivo interno sobre el indicador",
+        "El objetivo interno suele ser más exigente que la promesa"
+      ],
+      "cita_video": {
+        "inicio": "13:29",
+        "url": "https://www.youtube.com/watch?v=UTNbLoZCOgM&t=809s",
+        "que_cuenta": "Traduce los nueves a tiempo de caída anual y explica la relación entre SLA, SLI y SLO."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un calendario anual con una barra que muestra el tiempo de caída permitido según el número de nueves, y a su lado tres capas: indicador medido, objetivo interno y promesa contractual.",
+        "interaccion": "El usuario desliza el porcentaje de disponibilidad y ve el tiempo de caída permitido; después fija un objetivo interno y una promesa y comprueba cuándo se incumple cada uno con una caída simulada.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "monitoreo-y-observabilidad"
+      ],
+      "avisos_rigor": [
+        "Las cifras anuales son aproximadas y dependen de si se mide por mes o por año; el titular sobre una caída de un conocido servicio por debajo del 90 % se menciona como comentario, sin datos verificados.",
+        "Los SLA reales suelen definir cómo se mide la disponibilidad y qué excluye, algo que el vídeo no trata."
+      ]
+    }
+  ]
+}

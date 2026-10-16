@@ -1,0 +1,281 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A row of three gates —formatter, linter and message check— that a commit passes through on its way to the history, with a code snippet to one side. The formatter fixes style by itself; the linter stops the commit over an unused variable; a badly formed message rejects it; with everything right, the commit goes through without friction.",
+    "resolucion": "Checks before the commit keep rule-breaking code out of the history; some fix themselves and others stop you to fix them.",
+    "controles": [
+      {
+        "id": "commit",
+        "etiqueta": "The commit has",
+        "opciones": [
+          {
+            "id": "fallos",
+            "etiqueta": "Several faults"
+          },
+          {
+            "id": "limpio",
+            "etiqueta": "Everything right",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "A commit is attempted. Before it is created, the Git hook runs the checks one after another.",
+                  "mensajes": [
+                    {
+                      "de": "dev",
+                      "a": "formato",
+                      "etiqueta": "git commit"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The formatter finds nothing to change.",
+                  "activos": [
+                    "formato"
+                  ],
+                  "estados": {
+                    "formato": "ok"
+                  }
+                },
+                {
+                  "texto": "Nor does the linter: no unused variables or obvious errors.",
+                  "mensajes": [
+                    {
+                      "de": "formato",
+                      "a": "lint"
+                    }
+                  ],
+                  "estados": {
+                    "formato": "ok",
+                    "lint": "ok"
+                  }
+                },
+                {
+                  "texto": "The message “fix: correct the sum” follows the convention.",
+                  "mensajes": [
+                    {
+                      "de": "lint",
+                      "a": "mensaje",
+                      "etiqueta": "fix: …"
+                    }
+                  ],
+                  "estados": {
+                    "formato": "ok",
+                    "lint": "ok",
+                    "mensaje": "ok"
+                  }
+                },
+                {
+                  "texto": "All three gates pass: the commit enters the history without friction. The checks only get in the way when something fails.",
+                  "mensajes": [
+                    {
+                      "de": "mensaje",
+                      "a": "historial",
+                      "etiqueta": "commit"
+                    }
+                  ],
+                  "estados": {
+                    "formato": "ok",
+                    "lint": "ok",
+                    "mensaje": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "dev",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Your commit",
+        "tipo": "ficha",
+        "movil": [
+          22,
+          6
+        ]
+      },
+      {
+        "id": "formato",
+        "x": 34,
+        "y": 50,
+        "etiqueta": "Formatter",
+        "sub": "style",
+        "movil": [
+          22,
+          28
+        ]
+      },
+      {
+        "id": "lint",
+        "x": 60,
+        "y": 50,
+        "etiqueta": "Linter",
+        "sub": "correctness",
+        "movil": [
+          22,
+          50
+        ]
+      },
+      {
+        "id": "mensaje",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Message",
+        "sub": "convention",
+        "movil": [
+          22,
+          72
+        ]
+      },
+      {
+        "id": "historial",
+        "x": 86,
+        "y": 90,
+        "etiqueta": "History",
+        "tipo": "cilindro",
+        "movil": [
+          22,
+          94
+        ]
+      },
+      {
+        "id": "codigo",
+        "x": 34,
+        "y": 14,
+        "etiqueta": "app.ts",
+        "tipo": "codigo",
+        "lineas": [
+          "let  total = 1+2",
+          "const sinUsar = 0"
+        ],
+        "movil": [
+          66,
+          40
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "dev",
+        "a": "formato"
+      },
+      {
+        "de": "formato",
+        "a": "lint"
+      },
+      {
+        "de": "lint",
+        "a": "mensaje"
+      },
+      {
+        "de": "mensaje",
+        "a": "historial"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "A commit is attempted. Before it is created, the Git hook runs the checks one after another.",
+        "mensajes": [
+          {
+            "de": "dev",
+            "a": "formato",
+            "etiqueta": "git commit"
+          }
+        ]
+      },
+      {
+        "texto": "The formatter fixes the style by itself: spaces, quotes, indentation. Nothing to decide.",
+        "activos": [
+          "formato",
+          "codigo"
+        ],
+        "estados": {
+          "formato": "ok"
+        },
+        "resalta": {
+          "codigo": [
+            0
+          ]
+        }
+      },
+      {
+        "texto": "The linter inspects the code without running it and finds an unused variable. It does not fix this by itself: the commit stops.",
+        "mensajes": [
+          {
+            "de": "formato",
+            "a": "lint"
+          }
+        ],
+        "activos": [
+          "lint",
+          "codigo"
+        ],
+        "estados": {
+          "formato": "ok",
+          "lint": "error"
+        },
+        "resalta": {
+          "codigo": [
+            1
+          ]
+        }
+      },
+      {
+        "texto": "The variable is deleted and the commit retried: the linter finds nothing now.",
+        "mensajes": [
+          {
+            "de": "formato",
+            "a": "lint"
+          }
+        ],
+        "activos": [
+          "lint"
+        ],
+        "estados": {
+          "formato": "ok",
+          "lint": "ok"
+        }
+      },
+      {
+        "texto": "Last gate: the message “fixed stuff” breaks the convention. The commit is rejected.",
+        "mensajes": [
+          {
+            "de": "lint",
+            "a": "mensaje",
+            "etiqueta": "“fixed stuff”"
+          }
+        ],
+        "estados": {
+          "formato": "ok",
+          "lint": "ok",
+          "mensaje": "error"
+        },
+        "sub": {
+          "mensaje": "invalid format"
+        }
+      },
+      {
+        "texto": "With “fix: correct the sum” the message complies. The commit enters the history, and continuous integration repeats the same checks.",
+        "mensajes": [
+          {
+            "de": "mensaje",
+            "a": "historial",
+            "etiqueta": "commit"
+          }
+        ],
+        "estados": {
+          "formato": "ok",
+          "lint": "ok",
+          "mensaje": "ok"
+        },
+        "sub": {
+          "mensaje": "convention ✓"
+        }
+      }
+    ]
+  }
+}

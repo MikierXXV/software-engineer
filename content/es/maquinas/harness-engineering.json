@@ -1,0 +1,288 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Un modelo en el centro rodeado por tres piezas del arnés —contexto, herramientas y memoria— y, a la derecha, una tabla de barreras de verificación: estructura, tests, navegador y revisor. Con barreras, una tarea dada por hecha vuelve al modelo cuando fallan los tests y solo cuenta como terminada al pasarlas todas; después se cambia de modelo sin mover nada más. Sin barreras, el fallo se cuela.",
+    "resolucion": "El arnés —contexto, herramientas, memoria y verificación— hace fiable el trabajo y permite cambiar de modelo; las comprobaciones mecánicas valen más que pedirle al modelo que se porte bien.",
+    "controles": [
+      {
+        "id": "verif",
+        "etiqueta": "Verificación",
+        "opciones": [
+          {
+            "id": "con",
+            "etiqueta": "Con barreras"
+          },
+          {
+            "id": "sin",
+            "etiqueta": "Sin barreras",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "El modelo es solo una pieza. El arnés es todo lo que lo rodea: el contexto, las herramientas, la memoria y la verificación.",
+                  "activos": [
+                    "contexto",
+                    "herr",
+                    "memoria",
+                    "modelo"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "contexto",
+                      "a": "modelo"
+                    },
+                    {
+                      "de": "herr",
+                      "a": "modelo"
+                    },
+                    {
+                      "de": "memoria",
+                      "a": "modelo"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El modelo recibe pocas herramientas sencillas, bien descritas, en vez de un catálogo enorme que lo confunda.",
+                  "activos": [
+                    "herr"
+                  ],
+                  "sub": {
+                    "herr": "pocas y simples"
+                  }
+                },
+                {
+                  "texto": "El modelo da la tarea por terminada y nadie lo contrasta: se confía en su palabra.",
+                  "mensajes": [
+                    {
+                      "de": "modelo",
+                      "a": "barreras",
+                      "etiqueta": "¿hecho?"
+                    }
+                  ],
+                  "estados": {
+                    "barreras": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Sin barreras, los tests rotos se cuelan como si todo estuviera bien. El fallo llega a quien use el resultado.",
+                  "celdas": {
+                    "barreras": {
+                      "0,1": "sin mirar",
+                      "1,1": "sin mirar",
+                      "2,1": "sin mirar",
+                      "3,1": "sin mirar"
+                    }
+                  },
+                  "estados": {
+                    "barreras": "error",
+                    "modelo": "error"
+                  }
+                },
+                {
+                  "texto": "Pedirle al modelo en las instrucciones que «revise todo» no es una barrera: puede no cumplirlo. Una comprobación mecánica sí.",
+                  "activos": [
+                    "barreras"
+                  ],
+                  "estados": {
+                    "barreras": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "contexto",
+        "x": 12,
+        "y": 16,
+        "etiqueta": "Contexto",
+        "movil": [
+          24,
+          6
+        ]
+      },
+      {
+        "id": "herr",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Herramientas",
+        "movil": [
+          76,
+          6
+        ]
+      },
+      {
+        "id": "memoria",
+        "x": 12,
+        "y": 84,
+        "etiqueta": "Memoria",
+        "tipo": "cilindro",
+        "movil": [
+          50,
+          22
+        ]
+      },
+      {
+        "id": "modelo",
+        "x": 46,
+        "y": 50,
+        "etiqueta": "Modelo",
+        "sub": "modelo A",
+        "rol": "acento",
+        "movil": [
+          50,
+          40
+        ]
+      },
+      {
+        "id": "barreras",
+        "x": 82,
+        "y": 50,
+        "etiqueta": "Verificación",
+        "tipo": "tabla",
+        "columnas": [
+          "Barrera",
+          "Estado"
+        ],
+        "filas": [
+          [
+            "Estructura",
+            "—"
+          ],
+          [
+            "Tests",
+            "—"
+          ],
+          [
+            "Navegador",
+            "—"
+          ],
+          [
+            "Revisor",
+            "—"
+          ]
+        ],
+        "movil": [
+          50,
+          82
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "contexto",
+        "a": "modelo"
+      },
+      {
+        "de": "herr",
+        "a": "modelo",
+        "tipo": "doble"
+      },
+      {
+        "de": "memoria",
+        "a": "modelo",
+        "tipo": "doble"
+      },
+      {
+        "de": "modelo",
+        "a": "barreras",
+        "tipo": "doble"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El modelo es solo una pieza. El arnés es todo lo que lo rodea: el contexto, las herramientas, la memoria y la verificación.",
+        "activos": [
+          "contexto",
+          "herr",
+          "memoria",
+          "modelo"
+        ],
+        "mensajes": [
+          {
+            "de": "contexto",
+            "a": "modelo"
+          },
+          {
+            "de": "herr",
+            "a": "modelo"
+          },
+          {
+            "de": "memoria",
+            "a": "modelo"
+          }
+        ]
+      },
+      {
+        "texto": "El modelo recibe pocas herramientas sencillas, bien descritas, en vez de un catálogo enorme que lo confunda.",
+        "activos": [
+          "herr"
+        ],
+        "sub": {
+          "herr": "pocas y simples"
+        }
+      },
+      {
+        "texto": "El modelo da la tarea por terminada. Lo que importa es que la verificación no dependa de que él lo diga.",
+        "mensajes": [
+          {
+            "de": "modelo",
+            "a": "barreras",
+            "etiqueta": "¿hecho?"
+          }
+        ]
+      },
+      {
+        "texto": "Primera barrera mecánica: la estructura del proyecto. Se comprueba sola y pasa.",
+        "celdas": {
+          "barreras": {
+            "0,1": "ok"
+          }
+        }
+      },
+      {
+        "texto": "Segunda barrera: los tests fallan. Es un hecho, no una opinión: la tarea vuelve al modelo con el error.",
+        "celdas": {
+          "barreras": {
+            "1,1": "falla"
+          }
+        },
+        "estados": {
+          "barreras": "error"
+        },
+        "mensajes": [
+          {
+            "de": "barreras",
+            "a": "modelo",
+            "etiqueta": "tests rotos"
+          }
+        ]
+      },
+      {
+        "texto": "Corregido, pasan los tests, la prueba en el navegador y el revisor. Solo ahora la tarea cuenta como hecha.",
+        "celdas": {
+          "barreras": {
+            "1,1": "ok",
+            "2,1": "ok",
+            "3,1": "ok"
+          }
+        },
+        "estados": {
+          "barreras": "ok"
+        }
+      },
+      {
+        "texto": "Se cambia de modelo: el contexto, las herramientas, la memoria y las barreras no se mueven. Por eso el modelo es sustituible.",
+        "activos": [
+          "modelo"
+        ],
+        "sub": {
+          "modelo": "modelo B"
+        }
+      }
+    ]
+  }
+}

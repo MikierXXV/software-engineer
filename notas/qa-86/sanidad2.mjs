@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+const R = JSON.parse(readFileSync('notas/qa-86/resultados.json','utf8'));
+const x = R.filter(r=>r.t==='claro'&&r.w===390&&r.i==='es');
+console.log('sin analogia', x.filter(r=>!r.secciones.includes('analogia')).map(r=>r.id));
+console.log('sin detalles', x.filter(r=>!r.secciones.includes('detalles')).map(r=>r.id));
+console.log('sin alt', R.filter(r=>!r.alt).map(r=>r.id+r.i+r.w));
+console.log('lienzo bajo', R.filter(r=>r.lienzo&&r.lienzo[1]<150).map(r=>r.id+r.i+r.w+r.lienzo));
+console.log('con ejemplo comp', x.filter(r=>r.comp.length).map(r=>r.id).join(' '));
+console.log('con codigo', x.filter(r=>r.cod.length).map(r=>r.id).join(' '));
+console.log('familias'); 

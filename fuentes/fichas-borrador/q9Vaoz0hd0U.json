@@ -1,0 +1,161 @@
+{
+  "video": {
+    "id": "q9Vaoz0hd0U",
+    "titulo": "¿Qué es esto del Harness Engineering?",
+    "url": "https://www.youtube.com/watch?v=q9Vaoz0hd0U",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "harness-engineering",
+      "titulo": "Harness engineering: el entorno que rodea al modelo",
+      "resumen": "Es la práctica de diseñar todo lo que envuelve a un modelo de IA (contexto, herramientas, memoria y validación) para controlarlo y poder cambiar de modelo sin rehacer el sistema.",
+      "desarrollo": "Cuando generar código se vuelve barato, el cuello de botella pasa a ser leerlo y controlarlo. Un modelo puede producir miles de líneas en poco tiempo, y la tarea humana consiste en encauzarlo. De ahí la metáfora del arnés, las riendas y la silla de un caballo: no cambian la fuerza del animal, pero permiten dirigirla.\n\nEn concreto, el arnés reúne cuatro piezas: el contexto que se envía, las herramientas con las que el modelo puede actuar, una memoria que recuerda qué se ha hecho y qué importa, y un mecanismo de validación. Muchas de las mejoras percibidas en los asistentes de programación vienen de este entorno más que de modelos mejores.\n\nLa gran ventaja es la sustituibilidad. Si el envoltorio es sólido, cuando aparece un modelo mejor o más barato basta con cambiar el cerebro y mantener todo lo demás. Dejar de tratar la IA como un chatbot y empezar a construir sistemas encima de ella es, en esencia, lo que propone esta disciplina.",
+      "puntos_clave": [
+        "Escribir código es cada vez más fácil y controlarlo cada vez más importante",
+        "El arnés agrupa contexto, herramientas, memoria y validación",
+        "Buena parte de las mejoras vienen del entorno y no del modelo",
+        "Permite cambiar de modelo sin rehacer el sistema",
+        "Supone pasar de usar un chat a construir sistemas sobre el modelo"
+      ],
+      "cita_video": {
+        "inicio": "01:01",
+        "url": "https://www.youtube.com/watch?v=q9Vaoz0hd0U&t=61s",
+        "que_cuenta": "Define el arnés con la metáfora del caballo y enumera sus piezas y su ventaja de poder sustituir el modelo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un modelo en el centro rodeado de cuatro piezas del arnés, con la posibilidad de sacar el modelo y poner otro sin mover el resto.",
+        "interaccion": "La persona intercambia el modelo por otro y quita o añade piezas del arnés; ve qué capacidades se mantienen y cuáles se pierden."
+      },
+      "relacionados": ["herramientas-simples-mejor", "ventana-de-contexto-y-memoria", "verificacion-del-trabajo-de-la-ia"],
+      "avisos_rigor": ["Es un término nuevo y poco estandarizado; el vídeo lo define de forma amplia y otros autores lo acotan de otra manera."]
+    },
+    {
+      "id": "herramientas-simples-mejor",
+      "titulo": "Menos herramientas especializadas, más herramientas sencillas",
+      "resumen": "Dar al agente muchas herramientas hiperespecializadas puede empeorar su rendimiento; un conjunto pequeño de utilidades genéricas, como las de Unix, suele funcionar mejor y gastar menos.",
+      "desarrollo": "La intuición dice que cuantas más herramientas a medida se entreguen al modelo, más fácil le resultará el trabajo. Un caso comentado en el vídeo es el de un agente que analiza datos mediante consultas: al principio se le dieron herramientas especializadas para escribir SQL y conectarse a distintas bases, con un envoltorio que dictaba cómo debía razonar.\n\nDespués se retiró buena parte de ellas y se le dejaron las utilidades básicas de Unix: buscar texto en ficheros, leer su contenido y listar directorios. Según lo que se cuenta, el agente pasó a ser más de tres veces más rápido, usó un 37 % menos de tokens y superó a la versión anterior en todas las peticiones. Al parecer, las herramientas demasiado rígidas limitaban caminos que el modelo podía encontrar por su cuenta.\n\nLa lección práctica es empezar con lo mínimo necesario y añadir solo lo que demuestre aportar valor. Eso no significa prescindir de toda estructura, sino evitar que el entorno dicte cada paso del razonamiento. Conviene tomar las cifras como el resultado de un caso concreto, no como una ley universal.",
+      "puntos_clave": [
+        "Más herramientas especializadas no implica mejor agente",
+        "Un caso reportado retiró la mayoría y mejoró velocidad y coste",
+        "Las utilidades básicas de Unix bastan para navegar un proyecto",
+        "Empezar con lo mínimo y añadir según evidencia",
+        "Las cifras proceden de un caso concreto"
+      ],
+      "cita_video": {
+        "inicio": "03:05",
+        "url": "https://www.youtube.com/watch?v=q9Vaoz0hd0U&t=185s",
+        "que_cuenta": "Cuenta el caso de un agente de análisis de datos al que se le quitaron las herramientas especializadas y mejoró en velocidad y consumo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos paneles comparados con un agente: uno con una caja llena de herramientas especializadas y otro con pocas utilidades genéricas, con barras de tiempo y de tokens.",
+        "interaccion": "La persona retira herramientas una a una y ve cómo cambian las barras de tiempo y consumo en un caso simulado."
+      },
+      "relacionados": ["harness-engineering", "ventana-de-contexto-y-memoria"],
+      "avisos_rigor": ["Las cifras de mejora (más de tres veces más rápido, 37 % menos de tokens) provienen de un único artículo de una empresa sobre su propio agente; no son generalizables."]
+    },
+    {
+      "id": "ventana-de-contexto-y-memoria",
+      "titulo": "La ventana de contexto se degrada: sacar la información fuera",
+      "resumen": "Los resultados empeoran mucho antes de que la ventana de contexto se llene, así que conviene mantenerla ligera y guardar lo importante en ficheros o bases de datos externas.",
+      "desarrollo": "Quien ha trabajado horas con un asistente de código ha notado que parece volverse más torpe. Aunque los modelos actuales admiten ventanas enormes, la calidad empieza a caer bastante antes de que se agoten. El vídeo cita una discusión abierta en un repositorio donde se sugiere que la degradación puede empezar en torno al veinte por ciento y que a partir del cuarenta por ciento conviene limpiar o abrir una sesión nueva.\n\nLa respuesta de ingeniería es trasladar lo relevante a un lugar externo. Puede ser un fichero con la lista de tareas en JSON, con su estado, de modo que el agente tome solo lo que necesite y otros agentes consulten cómo va cada una. Así se pueden repartir varias tareas entre agentes sin que todos carguen con todo el historial.\n\nEste enfoque es también la razón por la que pedir a un agente una aplicación completa y dejarlo trabajar durante horas, sin controlar qué contexto recibe, suele dar malos resultados. Los umbrales concretos varían según el modelo y la tarea, así que son una pista, no una norma.",
+      "puntos_clave": [
+        "El rendimiento cae antes de llenar la ventana",
+        "Conviene limpiar o reiniciar sesiones largas",
+        "Guardar el estado fuera, en ficheros o bases de datos",
+        "Una lista de tareas externa permite coordinar varios agentes",
+        "Los umbrales dependen del modelo y la tarea"
+      ],
+      "cita_video": {
+        "inicio": "05:41",
+        "url": "https://www.youtube.com/watch?v=q9Vaoz0hd0U&t=341s",
+        "que_cuenta": "Explica que los resultados se degradan pronto y propone mover la información a un sistema externo, con una lista de tareas en JSON como ejemplo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un recipiente que representa la ventana, con una marca de degradación, y un archivo externo al lado donde se desvía la información.",
+        "interaccion": "La persona añade información al recipiente y ve cuándo cruza el umbral de degradación; puede mover elementos al archivo externo y ver cómo baja el nivel."
+      },
+      "relacionados": ["harness-engineering", "subagentes-contexto-limpio"],
+      "avisos_rigor": ["Los porcentajes del 20 % y el 40 % proceden de una incidencia abierta en GitHub, es decir, de observaciones de usuarios y no de un estudio controlado."]
+    },
+    {
+      "id": "verificacion-del-trabajo-de-la-ia",
+      "titulo": "Verificar lo que dice haber hecho la IA",
+      "resumen": "Como el modelo está entrenado para sonar verosímil, hay que exigirle pruebas de que el trabajo está bien: tests automáticos, pruebas en navegador y revisores, en lugar de fiarse de su afirmación.",
+      "desarrollo": "El código generado puede parecer totalmente convincente y esconder fallos pequeños. Un modelo busca producir respuestas plausibles, y plausible no es lo mismo que cierto. La salida no es creer su palabra, sino darle medios para comprobar su propio trabajo.\n\nEsos medios son habituales en el desarrollo de software, que tiene la ventaja de ser verificable: pruebas automáticas que se ejecutan y pasan, o abrir un navegador con herramientas como Puppeteer o las de desarrollo de Chrome y comprobar el comportamiento real. Una regla útil es que una tarea no se da por terminada hasta que los tests estén en verde.\n\nComo la cantidad de código crece, revisar todo a mano es inviable, y ha surgido la práctica de usar otros agentes como revisores. Esa capa de verificación se integra en el propio arnés con instrucciones sobre cómo validar y revisar, e incluso permite que el arnés se corrija a sí mismo si detecta que algo no cumple las necesidades del proyecto.",
+      "puntos_clave": [
+        "Un modelo puede parecer convincente sin tener razón",
+        "Exigir pruebas, no afirmaciones",
+        "Tests automáticos y pruebas de navegador como evidencia",
+        "Usar agentes revisores para escalar la revisión",
+        "El arnés puede actualizarse si falla la verificación"
+      ],
+      "cita_video": {
+        "inicio": "09:18",
+        "url": "https://www.youtube.com/watch?v=q9Vaoz0hd0U&t=558s",
+        "que_cuenta": "Explica por qué no hay que fiarse de lo que dice la IA y qué herramientas darle para demostrar que su trabajo es correcto."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una tarea marcada como hecha que debe pasar por barreras antes de aceptarse: tests, prueba en navegador y revisor.",
+        "interaccion": "La persona activa o desactiva cada barrera y ve qué fallos sutiles llegan a la versión final."
+      },
+      "relacionados": ["harness-engineering", "orquestacion-multiagente"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "orquestacion-multiagente",
+      "titulo": "Orquestación multiagente con un líder",
+      "resumen": "Un agente líder reparte el trabajo entre subagentes pequeños (implementador, explorador, revisor) y los coordina; para no perder información, cada uno deja sus resultados escritos en ficheros.",
+      "desarrollo": "En el esquema que se muestra, un agente orquestador recibe la petición, decide cuántos agentes necesita y los lanza de forma iterativa. Si la tarea es de investigación crea un explorador; si es de implementación, un implementador, y cuando este termina lanza un revisor que aprueba o rechaza. Esa estructura se parece a la de un sistema de investigación multiagente que Anthropic ha descrito, con un orquestador y varios agentes que buscan información y la guardan en memoria.\n\nUn riesgo conocido es el teléfono descompuesto: lo que cada agente aprende se pierde o se deforma al pasar de uno a otro. Para evitarlo se pide al líder que ordene a los subagentes escribir sus resultados en una carpeta de progreso, de modo que cualquier agente nuevo vea qué se hizo sin releer el proyecto. Esa memoria puede ser una carpeta de ficheros, una base local o incluso una base remota compartida.\n\nEl revisor lee las convenciones y la arquitectura, ejecuta las comprobaciones del proyecto y devuelve comentarios al implementador. Como las definiciones de los agentes son ficheros del repositorio, el revisor puede incluso mejorar su propia definición si observa carencias.",
+      "puntos_clave": [
+        "Un líder lanza y coordina agentes pequeños",
+        "Roles típicos: explorador, implementador y revisor",
+        "Los resultados se escriben en ficheros para evitar el teléfono descompuesto",
+        "La memoria puede ser ficheros, base local o remota",
+        "Las definiciones son ficheros del repo y pueden mejorarse"
+      ],
+      "cita_video": {
+        "inicio": "11:22",
+        "url": "https://www.youtube.com/watch?v=q9Vaoz0hd0U&t=682s",
+        "que_cuenta": "Presenta la arquitectura orquestador y subagentes y, más adelante, un proyecto de ejemplo con líder, implementador y revisor."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un líder en el centro que lanza agentes que escriben sus resultados en una carpeta compartida de progreso, con flechas de ida y vuelta.",
+        "interaccion": "La persona activa o desactiva la escritura en la carpeta compartida y ve cómo se pierde información entre agentes en el segundo caso."
+      },
+      "relacionados": ["subagentes-contexto-limpio", "verificacion-del-trabajo-de-la-ia", "harness-engineering"],
+      "avisos_rigor": ["La descripción del sistema de investigación de Anthropic es la que da el autor del vídeo a partir de un artículo; conviene leer el artículo original."]
+    },
+    {
+      "id": "subagentes-contexto-limpio",
+      "titulo": "Subagentes con contexto limpio y el repositorio como arnés",
+      "resumen": "Los subagentes funcionan mejor si no heredan el contexto lleno del padre, y el arnés puede vivir en el propio repositorio mediante ficheros como AGENTS.md y un script de inicialización.",
+      "desarrollo": "Cuando un agente padre ya ha leído el proyecto y las tareas, su contexto está cargado. Si cada subagente heredara todo, empezaría con la ventana llena. Lo deseable es que cada uno reciba solo lo necesario para su encargo, de forma que trabaje con un contexto más vacío y sea más eficiente.\n\nEl ejemplo del vídeo coloca el arnés en el repositorio. El fichero AGENTS.md es el punto de entrada: lo primero que entra en el contexto, con las reglas que deben seguir todos los agentes. Entre ellas, ejecutar antes de nada un script de inicialización que comprueba que el entorno es válido y que los tests pasan, y que detiene el trabajo si algo falla. Luego se consulta la lista de funcionalidades pendientes, con criterios de aceptación y estado, y se elige una.\n\nTambién puede incluir un mapa del repositorio para evitar leerlo entero, y normas como no marcar una tarea como terminada sin tests en verde. Se pueden añadir ganchos que ejecuten ese script al cerrar la sesión para no dejar el proyecto roto. Todo esto funciona mejor si el proyecto es consistente y sigue buenas prácticas, porque al modelo le resulta más fácil imitar un patrón claro.",
+      "puntos_clave": [
+        "El subagente debería recibir solo el contexto de su tarea",
+        "AGENTS.md actúa como punto de entrada común",
+        "Un script de inicialización decide si el proyecto está listo para trabajar",
+        "Una lista de funcionalidades con estado guía el trabajo",
+        "Un código consistente facilita que la IA siga el patrón"
+      ],
+      "cita_video": {
+        "inicio": "14:33",
+        "url": "https://www.youtube.com/watch?v=q9Vaoz0hd0U&t=873s",
+        "que_cuenta": "Recorre un proyecto de ejemplo con AGENTS.md, un script de inicialización, una lista de funcionalidades y agentes con reglas comunes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de carpetas del repositorio con AGENTS.md arriba y flechas que muestran el orden en que un agente lee cada pieza.",
+        "interaccion": "La persona elige si el subagente hereda o no el contexto del padre y ve cuánto de su ventana queda libre en cada caso."
+      },
+      "relacionados": ["orquestacion-multiagente", "ventana-de-contexto-y-memoria", "harness-engineering"],
+      "avisos_rigor": ["El ejemplo es del autor del vídeo y su estructura de carpetas es una elección personal, no un estándar."]
+    }
+  ]
+}

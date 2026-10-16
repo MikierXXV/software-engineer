@@ -1,0 +1,167 @@
+{
+  "id": "notacion-asintotica",
+  "familia_id": "fundamentos-cs",
+  "orden": 1,
+  "simbolo": "O(n)",
+  "titulo": "Asymptotic notation: O, Ω and Θ",
+  "sinonimos": [
+    "big O",
+    "O grande",
+    "O notation",
+    "notación O",
+    "Omega",
+    "Theta",
+    "complexity",
+    "complejidad",
+    "time complexity",
+    "complejidad temporal",
+    "cost of an algorithm",
+    "coste de un algoritmo",
+    "worst case",
+    "peor caso",
+    "average case",
+    "caso medio"
+  ],
+  "resumen": "Asymptotic notation describes how an algorithm's cost grows as the input grows, counting operations and not seconds and discarding constants. O is a ceiling, Ω a floor and Θ the exact rate; the cost can change depending on the best, average or worst case.",
+  "idea": "It measures how cost grows as the input grows, counting operations rather than seconds: O is a ceiling, Ω a floor and Θ the exact rate.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A ceiling, a floor and a channel",
+        "texto": "O bounds the curve **from above**, Ω **from below**, and Θ keeps it inside a channel between two scaled versions of the same function: it grows exactly at its rate.",
+        "icono": "capas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Operations, not seconds",
+      "texto": "Timing depends on the processor and on whatever else the machine is doing. So cost is expressed as a function of input size, counting operations."
+    },
+    {
+      "titulo": "Each loop leaves its shape",
+      "texto": "A simple traversal gives a straight line (linear); two nested loops, a parabola; three, a cubic polynomial."
+    },
+    {
+      "titulo": "Constants are ignored",
+      "texto": "Whether each step is worth 1 or 3 units only tilts the curve. Functions are grouped by family: constant, logarithmic, linear, quadratic."
+    },
+    {
+      "titulo": "O, Ω and Θ bound the family",
+      "texto": "f is in O(g) if, from some size on, it never exceeds a constant multiple of g. Ω is the mirror, a lower bound; Θ combines both."
+    },
+    {
+      "titulo": "Best, average and worst case",
+      "texto": "Cost depends on the data: sorting an already sorted array doesn't cost the same as a reversed one. You choose the case according to the guarantee you need."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Three bounds, three promises",
+    "columnas": [
+      "O",
+      "Ω",
+      "Θ"
+    ],
+    "filas": [
+      {
+        "criterio": "What it is",
+        "valores": [
+          "An upper bound",
+          "A lower bound",
+          "A tight bound: both at once"
+        ]
+      },
+      {
+        "criterio": "What it promises",
+        "valores": [
+          "A ceiling: it doesn't grow faster than g",
+          "A floor: it doesn't grow slower than g",
+          "The exact rate: it grows like g"
+        ]
+      },
+      {
+        "criterio": "How to read it",
+        "valores": [
+          "f never exceeds a constant multiple of g, from some size on",
+          "f never drops below a constant multiple of g, from some size on",
+          "f sits in a channel between two scaled versions of g"
+        ]
+      },
+      {
+        "criterio": "Careful",
+        "valores": [
+          "Saying something is O(n²) only promises a ceiling",
+          "It is the mirror of O",
+          "By habit people say O when they mean Θ"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "A nested loop sneaking in",
+    "texto": "Counting words by comparing each one with all the others takes about five thousand comparisons with a hundred words; with a million it would be **hundreds of billions**. Multiplying the data by 10 multiplies the time by 100."
+  },
+  "cuando": {
+    "si": [
+      "Comparing algorithms on **large inputs**: only large sizes count.",
+      "Spotting **nested loops** that give quadratic cost.",
+      "Choosing the case according to the guarantee: **worst case** or **average case**."
+    ],
+    "no": [
+      "Measuring how long a piece of code takes **on your machine** with ten elements: that is timing, not analysis."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "o and ω: the strict versions",
+      "texto": "The small versions, o and ω, are strict inequalities: they are required for every positive constant, and you recognize them by the limit of f/g, which tends to zero or to infinity."
+    },
+    {
+      "titulo": "Quicksort, the classic case",
+      "texto": "It is quadratic in the worst case and n·log n on average, which is the figure that is taught and the one you actually live with given a good pivot (random, or the median of three): then the inputs that degrade it are rare. With the last element as pivot, on the other hand, an already sorted list is enough. The same tools work for memory."
+    }
+  ],
+  "puntos_clave": [
+    "The growth of the cost is measured according to input size, not seconds",
+    "Constants are ignored: what matters is the family (constant, logarithmic, linear, quadratic)",
+    "O is an upper bound, Ω a lower bound and Θ a tight bound; only large sizes count",
+    "Two nested loops usually mean quadratic cost: multiplying the data by 10 multiplies the time by 100",
+    "Best, average and worst case can differ, as in quicksort"
+  ],
+  "matices": [
+    "One of the videos explains O without distinguishing worst case, average case and amortized cost: they are different analyses.",
+    "“Only large sizes count” is meant literally: with small n, a quadratic algorithm with low constants can beat an n·log n one, which is why libraries sort small pieces with insertion sort."
+  ],
+  "video": {
+    "id": "IZgOEC0NIbw",
+    "titulo": "Cómo ANALIZAR tus ALGORITMOS (en Ingeniería Informática) 👨‍💻📈",
+    "inicio": "05:10",
+    "segundos": 310,
+    "url": "https://www.youtube.com/watch?v=IZgOEC0NIbw&t=310s",
+    "que_cuenta": "Defines big O formally and translates it into words with examples of functions that do and don't belong."
+  },
+  "tambien_en": [
+    {
+      "id": "5k2DWMRTXMM",
+      "titulo": "6 ESTRUCTURAS de DATOS que todo INGENIERO debería CONOCER"
+    },
+    {
+      "id": "HoT3y-L2t20",
+      "titulo": "Resuelvo un EJERCICIO REAL de ENTREVISTA TÉCNICA para posición de Ingeniero de Software"
+    }
+  ],
+  "relacionados": [
+    "busqueda-binaria",
+    "algoritmos-de-ordenacion",
+    "tabla-hash",
+    "p-vs-np",
+    "arrays-y-listas-enlazadas"
+  ],
+  "maquina": {
+    "tecnica": "canvas",
+    "idea": "A graph with the constant, logarithmic, linear and quadratic curves against size, and a function f enclosed under c·g with a vertical line at x₀. Two machines with different real times share the same cost curve.",
+    "interaccion": "The user drags n, changes the constant c and the point x₀ and sees when f stays below c·g; runs quicksort with sorted, random or reversed inputs and counts comparisons."
+  }
+}

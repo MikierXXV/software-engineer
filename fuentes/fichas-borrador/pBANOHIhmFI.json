@@ -1,0 +1,121 @@
+{
+  "video": {
+    "id": "pBANOHIhmFI",
+    "titulo": "\"No revises más el código\"",
+    "url": "https://www.youtube.com/watch?v=pBANOHIhmFI",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "flujo-multiagente-con-handoffs",
+      "titulo": "Flujo multiagente por fases con traspasos (handoff)",
+      "resumen": "Reparto del desarrollo entre agentes de IA con un rol cada uno, que se pasan el trabajo mediante mensajes de traspaso con validaciones intermedias.",
+      "desarrollo": "En vez de un único agente que lo hace todo, este enfoque define una cadena de roles: uno especifica lo que hay que construir, otro codifica, otro limpia el código, otro revisa la arquitectura, otro endurece las pruebas y un último hace el control de calidad final. Cada agente tiene su propio conjunto de instrucciones y solo se ocupa de su fase.\n\nEl punto delicado es el traspaso, el momento en que una fase termina y avisa a la siguiente. Ahí se colocan las comprobaciones que garantizan la calidad. Entre especificar y codificar, por ejemplo, interviene una persona que aprueba la especificación antes de que se escriba una línea (el llamado human in the loop). Los mensajes siguen un formato definido y se apoyan en cambios de Git, de modo que cada rol trabaja en su propia copia del repositorio.\n\nUna idea interesante es el reparto adversarial: quien programa lo hace guiado por pruebas, y otro rol distinto, el arquitecto, parte de código que ya funciona y lo reestructura sin romper los tests. Como contrapartida, cada agente consume contexto propio, y para un ejercicio pequeño el gasto de tokens puede resultar desproporcionado frente a un solo agente supervisado por una persona.",
+      "puntos_clave": [
+        "Seis roles: especificación, codificación, limpieza, arquitectura, endurecimiento de pruebas y QA",
+        "Las comprobaciones de calidad se colocan en los traspasos entre fases",
+        "Una persona aprueba la especificación antes de programar",
+        "Los roles trabajan en copias separadas del repositorio y se comunican con mensajes y commits",
+        "Un sistema multiagente sin supervisión gasta muchos más tokens"
+      ],
+      "cita_video": {
+        "inicio": "01:03",
+        "url": "https://www.youtube.com/watch?v=pBANOHIhmFI&t=63s",
+        "que_cuenta": "Describe las seis fases del flujo de agentes y explica que los traspasos son donde se verifica la calidad."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de seis estaciones conectadas por flechas de traspaso, con un testigo que avanza y se detiene en las puertas de validación.",
+        "interaccion": "El usuario hace avanzar el trabajo de fase en fase, aprueba o rechaza en la puerta humana y ve cómo un fallo devuelve el testigo a la fase anterior.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["validaciones-deterministas-vs-prompts", "mutation-testing", "metrica-crap"],
+      "avisos_rigor": [
+        "El título del vídeo y la frase de Robert C. Martin se prestan a malentendidos: el autor sostiene que no abandona la calidad, sino que la delega en comprobaciones automáticas."
+      ]
+    },
+    {
+      "id": "validaciones-deterministas-vs-prompts",
+      "titulo": "Restricciones duras: validaciones deterministas frente a instrucciones en prompts",
+      "resumen": "Pedir a un modelo que siga una práctica no garantiza que lo haga; un programa que lo compruebe sí.",
+      "desarrollo": "Muchas reglas de estos flujos viven dentro de los prompts, y por tanto dependen de que el modelo las obedezca. Decirle a un agente que use TDD es una petición, no una garantía. La solución es complementar la instrucción con scripts que verifiquen de forma mecánica que el proceso se ha seguido: que exista el fichero de tests, que se ejecuten, que la cobertura alcance cierto umbral, que el formato del mensaje de traspaso sea el esperado.\n\nLa diferencia es la de un cerebro creativo y poco fiable frente a un inspector que siempre da el mismo veredicto. Los agentes saben cuándo tienen que llamar a esas herramientas y cómo interpretar el resultado, pero el cálculo en sí lo hacen programas de línea de comandos, no el modelo.\n\nDe ahí surge una crítica razonable: si una comprobación es totalmente mecánica, quizá no convenga dejar que el modelo decida cuándo lanzarla, con el consumo de tokens que eso supone. Los hooks de Git y otras herramientas clásicas pueden ejecutarla siempre, sin coste y sin depender de que el modelo se acuerde.",
+      "puntos_clave": [
+        "Una instrucción en un prompt es una petición, no una garantía",
+        "Los scripts comprueban de forma repetible que el proceso se ha seguido",
+        "El modelo decide cuándo usar la herramienta; la herramienta calcula",
+        "Se pueden verificar la existencia de tests, la cobertura y el formato de los mensajes",
+        "Lo totalmente mecánico se puede mover a hooks de Git sin gastar tokens"
+      ],
+      "cita_video": {
+        "inicio": "03:09",
+        "url": "https://www.youtube.com/watch?v=pBANOHIhmFI&t=189s",
+        "que_cuenta": "Distingue las reglas que dependen de que el modelo obedezca de las que se verifican con scripts, y más tarde propone usar hooks de Git."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos carriles paralelos: uno donde un agente declara que ha cumplido y otro donde un script verifica; se ven los casos en que ambos discrepan.",
+        "interaccion": "El usuario activa o desactiva el verificador y el agente simulado omite pasos al azar; con verificador el fallo se detecta, sin él pasa desapercibido.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["flujo-multiagente-con-handoffs", "metrica-crap", "mutation-testing"],
+      "avisos_rigor": [
+        "La propuesta de sustituir las comprobaciones del agente por hooks de Git es una opinión del autor, no algo demostrado."
+      ]
+    },
+    {
+      "id": "metrica-crap",
+      "titulo": "Métrica CRAP: cobertura y complejidad ciclomática",
+      "resumen": "CRAP estima el riesgo de cambiar una función combinando su complejidad ciclomática con la cobertura de sus tests.",
+      "desarrollo": "La complejidad ciclomática cuenta los caminos independientes de ejecución de un fragmento de código. Cada condición, y cada bucle, añade una bifurcación; un if dentro de otro if multiplica las rutas posibles. Cuantas más ramas, más difícil resulta entender y probar la función, y un valor por encima de seis suele considerarse alto.\n\nLa cobertura es el porcentaje de líneas que ejecutan las pruebas: si hay tres líneas y los tests pasan por dos, es el 66 %. Ninguna de las dos medidas basta por sí sola. CRAP (change risk anti-patterns) las combina en una fórmula que penaliza mucho el código complejo sin pruebas y poco el complejo bien cubierto.\n\nLo útil es que se puede mejorar por dos vías: añadiendo tests para subir la cobertura o refactorizando para bajar la complejidad. Esa flexibilidad evita optimizar a ciegas una sola cifra. En el flujo comentado, el agente de limpieza ejecuta una herramienta de análisis CRAP y decide qué funciones conviene reestructurar.",
+      "puntos_clave": [
+        "La complejidad ciclomática cuenta las ramas de ejecución",
+        "Más de seis suele considerarse complejidad alta",
+        "La cobertura es el porcentaje de líneas ejecutadas por los tests",
+        "CRAP combina ambas e indica el riesgo de modificar el código",
+        "Se reduce testeando más o simplificando el código"
+      ],
+      "cita_video": {
+        "inicio": "07:31",
+        "url": "https://www.youtube.com/watch?v=pBANOHIhmFI&t=451s",
+        "que_cuenta": "Explica de dónde sale la métrica CRAP y desglosa cobertura y complejidad ciclomática con ejemplos simples."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de flujo de una función cuyas condiciones añaden ramas y un medidor de cobertura sobre cada línea, con el valor de riesgo resultante.",
+        "interaccion": "El usuario añade condiciones a la función y marca qué líneas cubren los tests; el indicador de riesgo sube o baja en tiempo real.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["mutation-testing", "validaciones-deterministas-vs-prompts"],
+      "avisos_rigor": [
+        "El umbral de seis para la complejidad ciclomática es una convención extendida, no una regla universal."
+      ]
+    },
+    {
+      "id": "mutation-testing",
+      "titulo": "Mutation testing",
+      "resumen": "Consiste en alterar el código a propósito para comprobar si los tests detectan el cambio; si no lo hacen, esos tests no protegen nada.",
+      "desarrollo": "La cobertura mide qué líneas se ejecutan, no si los tests comprueban algo útil. Se puede cubrir al cien por cien una función de suma sin verificar nunca su resultado. El mutation testing ataca ese hueco: una herramienta genera copias del programa con pequeñas modificaciones, llamadas mutantes, como cambiar un más por un menos, invertir una condición o borrar una línea.\n\nPor cada mutante se ejecuta la batería de tests. Si alguna prueba falla, el mutante queda eliminado, que es lo deseable. Si todas pasan, el mutante sobrevive, y eso indica que ese comportamiento no está realmente verificado. La proporción de mutantes eliminados da una medida más honesta de la calidad de las pruebas que la cobertura sola.\n\nEn el flujo descrito, el rol de endurecimiento ejecuta las herramientas de mutación propias de cada lenguaje. La ejecución no corre a cargo del modelo, sino de herramientas externas; el agente se limita a lanzarlas e interpretar qué mutantes sobrevivieron para reforzar los tests.",
+      "puntos_clave": [
+        "Una cobertura alta no garantiza tests que comprueben algo",
+        "Se crean mutantes con cambios pequeños en el código",
+        "Mutante eliminado: algún test falla; mutante superviviente: el hueco existe",
+        "Complementa la cobertura con una medida de eficacia real",
+        "Cada lenguaje tiene sus propias herramientas"
+      ],
+      "cita_video": {
+        "inicio": "10:24",
+        "url": "https://www.youtube.com/watch?v=pBANOHIhmFI&t=624s",
+        "que_cuenta": "Plantea por qué la cobertura no basta y presenta la capa de mutation testing del rol endurecedor."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un fragmento de código con un operador resaltado que se sustituye en cada mutante, junto a una columna de tests que se ponen en rojo o verde.",
+        "interaccion": "El usuario elige qué mutación aplicar y ve si la batería la detecta; puede añadir una aserción y comprobar que el mutante superviviente pasa a eliminado.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["metrica-crap", "flujo-multiagente-con-handoffs"],
+      "avisos_rigor": []
+    }
+  ]
+}

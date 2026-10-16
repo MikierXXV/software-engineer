@@ -1,0 +1,122 @@
+{
+  "simbolo": "POO",
+  "sinonimos": [
+    "OOP",
+    "programación orientada a objetos",
+    "object-oriented programming",
+    "encapsulación",
+    "encapsulamiento",
+    "abstracción",
+    "herencia",
+    "polimorfismo",
+    "clase",
+    "instancia",
+    "objeto",
+    "getters y setters",
+    "Alan Kay",
+    "Smalltalk",
+    "Simula"
+  ],
+  "resumen": "La programación orientada a objetos agrupa datos y métodos en objetos que gestionan su propio estado y colaboran enviándose mensajes. Se sostiene en cuatro pilares: encapsulación, abstracción, herencia y polimorfismo, y su origen, de Simula 67 a Smalltalk, explica por qué su creador discute que Java o C++ sean realmente orientados a objetos.",
+  "desarrollo": "En el estilo procedural el código es una secuencia de pasos, con funciones por un lado y datos por otro. La orientación a objetos cambia el foco hacia componentes que interactúan: un objeto es un grupo de atributos y métodos que van juntos, y sus funciones actúan solo sobre su propio estado. Un coche acelera, frena y gira, y con eso cambia su velocidad y su posición, pero no puede cambiar el clima, que es otro objeto con su propio método. La clase es el molde —un animal con edad y un método envejecer— y cada instancia tiene su propio estado: un gato de veintidós años y un perro de tres comparten la lógica, pero cada edad es independiente. Qué objetos hay depende del problema y esa fase es el modelado.\n\nLa encapsulación hace a cada objeto responsable de su información: los atributos no se tocan desde fuera, solo mediante sus métodos, que pueden validar las reglas; en una cuenta bancaria, el saldo solo cambia por ingreso o retirada, que impiden pasar del límite. De ahí vienen getters y setters, aunque lo importante es restringir el acceso para poder cambiar la implementación sin romper a quien usa el objeto. La abstracción es pensar en el objeto por lo que ofrece y no por cómo lo logra, como una caja negra: un móvil se usa por sus botones; una clase que entrega datos no debería delatar si los saca de SQL, de un fichero o de una API, y se define bien su interfaz pública ocultando el resto. En la práctica se solapa con la ocultación de información y la encapsulación.\n\nLa herencia busca reutilizar: de un Animal general se derivan el acuático, que añade aletas y nadar, y el terrestre, con piernas y andar, y la lógica de envejecer se escribe una vez; es la relación «es un». Conviene usarla con criterio, porque las jerarquías profundas se vuelven rígidas y a menudo se prefiere la composición. El polimorfismo trata objetos de distintas clases mediante un tipo común: cuadrúpedo y bípedo redefinen andar, y una función moverse que recibe un animal terrestre llama a andar sin saber cuál es, de modo que no hace falta una cadena de condicionales por tipo y se pueden añadir tipos sin tocar lo escrito. Sobre estos pilares se levantan SOLID y los patrones de diseño.\n\nEl origen tiene una paradoja. Los programas largos en lenguajes como C se volvían difíciles de mantener y Alan Kay, con formación en matemáticas y biología molecular, buscó que las personas entendieran a las máquinas. Las clases y los objetos ya existían en Simula 67, de Dahl y Nygaard, que le sirvió de inspiración; lo propio de Smalltalk, creado en su grupo de investigación, es poner en el centro el paso de mensajes entre objetos autónomos. Kay acuñó el término y sostenía que C++ y Java se alejan de su visión, con objetos que son más estructuras de datos con funciones añadidas. Es su postura: otras escuelas definen el paradigma de otro modo.",
+  "idea": "La orientación a objetos agrupa datos y métodos en objetos que gestionan su propio estado, apoyada en encapsulación, abstracción, herencia y polimorfismo.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un coche con su propio estado",
+        "texto": "Acelera, frena y gira, y con eso cambia su velocidad y su posición, pero no puede cambiar el clima, que es otro objeto con su propio método. La **clase** es el molde; cada **instancia**, un coche con su estado.",
+        "icono": "caja"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Del procedural a los objetos",
+      "texto": "En el estilo procedural hay funciones por un lado y datos por otro. Un objeto agrupa atributos y métodos que van juntos, y sus funciones actúan solo sobre su propio estado. Qué objetos hay depende del problema: es el modelado."
+    },
+    {
+      "titulo": "Clase e instancias",
+      "texto": "La clase es el molde, un animal con edad y un método envejecer. Cada instancia tiene su propio estado: un gato de veintidós años y un perro de tres comparten la lógica, pero cada edad es independiente."
+    },
+    {
+      "titulo": "Encapsulación",
+      "texto": "Cada objeto es responsable de su información: los atributos no se tocan desde fuera, solo mediante sus métodos, que pueden validar las reglas."
+    },
+    {
+      "titulo": "Abstracción",
+      "texto": "Pensar en el objeto por lo que ofrece y no por cómo lo logra, como una caja negra: se define bien su interfaz pública y se oculta el resto."
+    },
+    {
+      "titulo": "Herencia y polimorfismo",
+      "texto": "Las clases hijas reutilizan y añaden («es un»). El polimorfismo trata objetos de distintas clases mediante un tipo común: la misma llamada ejecuta el comportamiento de cada una, sin condicionales por tipo."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Encapsular un saldo y heredar un animal",
+    "intro": "Dos de los pilares en código: la **encapsulación** de una cuenta bancaria y la **herencia con polimorfismo** de los animales.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Encapsulación",
+        "codigo": "class Cuenta {\n  private saldo = 0\n  constructor(private limite: number) {}\n\n  ingresar(cantidad: number) { this.saldo += cantidad }\n  retirar(cantidad: number) {\n    if (this.saldo - cantidad < -this.limite) throw new Error(\"supera el límite\")\n    this.saldo -= cantidad\n  }\n  consultar() { return this.saldo }          // el saldo solo se toca por los métodos\n}\n\nconst cuenta = new Cuenta(100)\ncuenta.ingresar(50)\ncuenta.retirar(120)\nconsole.log(cuenta.consultar())              // -70\n// cuenta.saldo = 1000000  → no compila: es privado",
+        "nota": "El saldo solo cambia por ingreso o retirada, que impiden pasar del límite. Lo importante es **restringir el acceso** para poder cambiar la implementación."
+      },
+      {
+        "etiqueta": "Herencia y polimorfismo",
+        "codigo": "abstract class Animal {\n  constructor(protected edad: number) {}\n  envejecer() { this.edad += 1 }              // la lógica se escribe una vez\n}\n\nclass Acuatico extends Animal {\n  nadar() { return \"nada con aletas\" }\n}\n\nabstract class Terrestre extends Animal {\n  abstract andar(): string\n}\nclass Cuadrupedo extends Terrestre {\n  andar() { return \"anda a cuatro patas\" }\n}\nclass Bipedo extends Terrestre {\n  andar() { return \"anda a dos patas\" }\n}\n\nfunction moverse(animal: Terrestre) {\n  console.log(animal.andar())                 // llama a andar sin saber cuál es\n}\nmoverse(new Cuadrupedo(22))\nmoverse(new Bipedo(3))                        // un tipo nuevo no obliga a tocar moverse",
+        "nota": "La lógica de envejecer se escribe **una vez**; `moverse` llama a `andar` sin saber cuál es, y se pueden añadir tipos sin tocar lo escrito."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue los ejemplos de la fuente (la cuenta bancaria, el animal terrestre y acuático), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Abusar de la herencia",
+    "texto": "Conviene usarla con criterio: las jerarquías profundas se vuelven rígidas y a menudo se prefiere la **composición**. Pruébalo en la máquina: recorre «Idea» de «Herencia» a «Polimorfismo» y mira qué se reutiliza y qué cambia en cada clase."
+  },
+  "cuando": {
+    "si": [
+      "El problema se describe bien como **componentes que interactúan**, cada uno con su estado.",
+      "Quieres **cambiar la implementación** sin romper a quien usa el objeto.",
+      "Quieres añadir tipos nuevos **sin tocar lo escrito** (polimorfismo).",
+      "Buscas la base sobre la que se levantan **SOLID** y los patrones de diseño."
+    ],
+    "no": [
+      "El problema es sobre todo **transformar datos** (un cálculo, una cadena de pasos): suelen bastar funciones puras, sin objetos con estado."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Getters, setters y la caja negra",
+      "texto": "De la encapsulación vienen getters y setters, aunque lo importante es restringir el acceso. Un móvil se usa por sus botones; una clase que entrega datos no debería delatar si los saca de SQL, de un fichero o de una API. En la práctica abstracción y encapsulación se solapan."
+    },
+    {
+      "titulo": "El origen: de Simula a Smalltalk",
+      "texto": "En los años setenta, Alan Kay buscaba una forma de programar que cualquiera pudiera entender, inspirada en células que se comunican con mensajes. Las clases y los objetos ya existían en Simula 67, de Dahl y Nygaard; lo propio de Smalltalk es el paso de mensajes entre objetos autónomos."
+    },
+    {
+      "titulo": "La paradoja de Kay",
+      "texto": "Kay acuñó el término y sostenía que C++ y Java se alejan de su visión, con objetos que son más estructuras de datos con funciones añadidas. Es su postura: otras escuelas definen el paradigma de otro modo."
+    }
+  ],
+  "puntos_clave": [
+    "Un objeto agrupa atributos y métodos; la clase es el molde y cada instancia tiene su propio estado",
+    "Encapsulación: el estado solo cambia por los métodos del objeto, que pueden validar",
+    "Abstracción: el objeto como caja negra con una interfaz pública que oculta la implementación",
+    "Herencia: las hijas reutilizan y añaden («es un»), sin abusar de jerarquías profundas",
+    "Polimorfismo: la misma llamada ejecuta el comportamiento propio de cada clase, sin condicionales por tipo",
+    "Clases y objetos vienen de Simula 67; Kay acuñó el término y lo propio de Smalltalk es el paso de mensajes"
+  ],
+  "matices": [
+    "Las declaraciones de Kay son su opinión sobre qué cuenta como orientación a objetos; otras escuelas definen el paradigma distinto. La cita más conocida («inventé el término orientado a objetos y no tenía C++ en mente») es de su charla en la conferencia OOPSLA de 1997.",
+    "El vídeo no separa abstracción y ocultación de información, que en la práctica se solapan con la encapsulación.",
+    "La advertencia sobre jerarquías profundas no figura en el vídeo: es un matiz añadido, que viene del libro de la Banda de los Cuatro («favorece la composición sobre la herencia»)."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un molde (clase Animal) que genera varias tarjetas con edades distintas y su botón envejecer; una cápsula con el atributo en el centro y puertas (métodos) como única entrada; una caja negra con tres implementaciones intercambiables; un árbol de clases con miembros heredados y propios de distinto color; y una función moverse que recibe animales cuya animación cambia según el tipo.",
+    "interaccion": "El usuario crea instancias, intenta cambiar el saldo desde fuera y ve que solo pasa por el método, sustituye la implementación detrás de la interfaz y añade un tipo nuevo sin tocar la función moverse."
+  },
+  "omitido": []
+}

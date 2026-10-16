@@ -1,0 +1,178 @@
+{
+  "id": "scrum",
+  "familia_id": "proceso",
+  "orden": 1,
+  "simbolo": "Scr",
+  "titulo": "Scrum",
+  "sinonimos": [
+    "Scrum",
+    "sprint",
+    "daily",
+    "retrospectiva",
+    "Product Owner",
+    "Scrum Master",
+    "backlog",
+    "lista de pendientes",
+    "marco ágil",
+    "revisión del sprint",
+    "planificación del sprint"
+  ],
+  "resumen": "Scrum es un marco ágil que parte de que los requisitos cambian y organiza el trabajo en sprints de duración fija, con una versión utilizable al final de cada uno. Define reuniones (planificación, daily, revisión y retrospectiva) y tres roles: el Product Owner decide qué se construye, el Scrum Master facilita el proceso y el equipo de desarrollo lo ejecuta.",
+  "idea": "Scrum es un marco ágil que parte de que los requisitos cambian: trabaja en sprints de duración fija y entrega una versión utilizable al final de cada uno.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Una melé, no una carrera de relevos",
+        "texto": "El nombre viene del rugby. En una carrera de relevos cada corredor espera a que el anterior le pase el testigo, como las fases de una cascada; en una **melé** todo el equipo empuja a la vez y se reajusta sobre la marcha.",
+        "icono": "fila"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Los requisitos cambian",
+      "texto": "Quien encarga el proyecto cambia de opinión al ver avances. Scrum parte de esa realidad en vez de buscar una especificación completa de antemano."
+    },
+    {
+      "titulo": "Un sprint: ciclo de duración fija",
+      "texto": "No mayor de un mes y habitualmente de dos semanas. El equipo se compromete con objetivos alcanzables."
+    },
+    {
+      "titulo": "Al final, una versión utilizable",
+      "texto": "El resultado que busca es una versión del producto utilizable al terminar cada ciclo, no una gran entrega única al final."
+    },
+    {
+      "titulo": "Cuatro reuniones lo articulan",
+      "texto": "Planificación, daily, revisión y retrospectiva."
+    },
+    {
+      "titulo": "Tres roles con intereses distintos",
+      "texto": "Product Owner, Scrum Master y equipo de desarrollo. Los intereses pueden chocar y esa tensión es deliberada."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Las cuatro reuniones de un sprint",
+    "intro": "Para un sprint de dos semanas se recomiendan estas duraciones, orientativas.",
+    "columnas": [
+      "Qué se hace",
+      "Duración"
+    ],
+    "filas": [
+      {
+        "criterio": "Planificación",
+        "valores": [
+          "Se eligen tareas de la lista de pendientes del producto y se estima cuántas caben; ser realista es lo importante",
+          "Unas cuatro horas"
+        ]
+      },
+      {
+        "criterio": "Daily",
+        "valores": [
+          "Cada persona cuenta en qué trabajó, en qué trabajará y si algo la bloquea: da visibilidad y acelera los bloqueos",
+          "Unos quince minutos, cada día"
+        ]
+      },
+      {
+        "criterio": "Revisión",
+        "valores": [
+          "Analiza lo completado y lo que no; suele incluir una demostración a clientes e interesados",
+          "Dos horas"
+        ]
+      },
+      {
+        "criterio": "Retrospectiva",
+        "valores": [
+          "Mira hacia dentro: cómo trabajó el equipo, qué problemas surgieron y qué acciones, mejor pequeñas, se aplicarán en el siguiente sprint",
+          "Hora y media"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Tomar al Scrum Master por un jefe",
+    "texto": "El Scrum Master **no es un jefe de proyecto**: no dicta cómo se hace el trabajo. Facilita, vela por que el marco se aplique bien, modera buena parte de las reuniones y protege al equipo de interferencias."
+  },
+  "cuando": {
+    "si": [
+      "Los requisitos van a cambiar y quieres **adaptarte** en vez de definirlo todo al principio.",
+      "Quieres una versión **utilizable** al final de cada ciclo.",
+      "Quieres visibilidad diaria y resolver bloqueos pronto, con la daily."
+    ],
+    "no": [
+      "Es un marco, no una receta rígida: los equipos adaptan, y muchas empresas dicen usarlo sin celebrar todas las reuniones.",
+      "Los tiempos de reunión son orientativos, y hay equipos que consideran excesivo el que se dedica a reuniones."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Los tres roles",
+      "texto": "El Product Owner es la voz del cliente y responsable del resultado de negocio: mantiene y ordena la lista de pendientes, decide qué entra y explica el porqué. El Scrum Master facilita. El equipo de desarrollo se autogestiona y construye el producto."
+    },
+    {
+      "titulo": "De dónde viene",
+      "texto": "El nombre procede de un artículo de 1986 de Takeuchi y Nonaka en Harvard Business Review sobre desarrollo de productos. Schwaber y Sutherland lo adaptaron al software en 1995."
+    },
+    {
+      "titulo": "La lectura estricta",
+      "texto": "La lectura estricta de la guía dice que sin los tres perfiles no se hace Scrum, aunque en la práctica los equipos adaptan."
+    }
+  ],
+  "puntos_clave": [
+    "Los requisitos cambian, y Scrum asume esa incertidumbre en vez de intentar eliminarla",
+    "Es un marco con reglas y roles, no una receta rígida",
+    "Sprint: periodo de duración fija, normalmente de dos semanas, que entrega una versión utilizable",
+    "Cuatro reuniones: planificación, daily, revisión y retrospectiva",
+    "Product Owner decide qué y en qué orden; Scrum Master facilita y protege al equipo",
+    "El Scrum Master no es un jefe de proyecto y el equipo se autogestiona"
+  ],
+  "matices": [
+    "El vídeo presenta Scrum como respuesta al cambio de requisitos, pero la evidencia sobre su eficacia varía según el contexto.",
+    "La Guía Scrum de 2020 sustituye «equipo de desarrollo» por «Developers» y habla de un equipo autogestionado único.",
+    "Los nombres correctos de los roles son Product Owner y Scrum Master.",
+    "Las tres preguntas de la daily son la forma clásica; la guía de 2020 ya no las prescribe y solo pide revisar el avance hacia el objetivo del sprint.",
+    "La comparación con el rugby sale del artículo de Takeuchi y Nonaka, que oponía la «carrera de relevos» secuencial al enfoque de equipo que avanza junto."
+  ],
+  "video": {
+    "id": "DT2NEBCAPHw",
+    "titulo": "Scrum y Metodologías Ágiles en INGENIERÍA INFORMÁTICA",
+    "inicio": "00:30",
+    "segundos": 30,
+    "url": "https://www.youtube.com/watch?v=DT2NEBCAPHw&t=30s",
+    "que_cuenta": "Presenta Scrum como marco que acepta los cambios de requisitos y repasa su origen en 1986.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "<Untitled Chapter 1>"
+      },
+      {
+        "inicio": 155,
+        "titulo": "Sprints"
+      },
+      {
+        "inicio": 205,
+        "titulo": "Planificación"
+      },
+      {
+        "inicio": 386,
+        "titulo": "Product Owner"
+      },
+      {
+        "inicio": 420,
+        "titulo": "Scrum Master"
+      }
+    ]
+  },
+  "relacionados": [
+    "cascada-y-agil",
+    "estimacion-de-tareas",
+    "tdd"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos líneas de tiempo: una cascada con una gran entrega final y requisitos que cambian a mitad del camino, y otra con sprints cortos que incorporan cada cambio. Debajo, un sprint de diez días con las cuatro reuniones marcadas y su duración como bloques proporcionales, y un triángulo con los tres roles y flechas de prioridades, facilitación y entregas.",
+    "interaccion": "El usuario introduce un cambio de requisitos a mitad del proyecto y ve cuánto se rehace en cada enfoque; reorganiza la lista de pendientes como Product Owner y comprueba qué cabe en el sprint."
+  }
+}

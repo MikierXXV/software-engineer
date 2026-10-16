@@ -1,0 +1,160 @@
+{
+  "id": "harness-engineering",
+  "familia_id": "ia-agentes",
+  "orden": 7,
+  "simbolo": "Hrn",
+  "titulo": "Harness engineering: the agent's harness",
+  "sinonimos": [
+    "harness engineering",
+    "harness",
+    "arnés",
+    "agent harness",
+    "arnés del agente",
+    "guardrails",
+    "guardarraíles",
+    "output validation",
+    "validación de salida",
+    "evals",
+    "evaluaciones",
+    "hooks"
+  ],
+  "resumen": "Harness engineering is designing everything around the model —context, tools, memory and verification— so that its work is reliable and the model can be swapped out. It prefers a few simple tools and mechanical checks to instructions the model might not follow.",
+  "idea": "Harness engineering is designing everything around the model —context, tools, memory and verification— so its work is reliable and the model can be swapped out.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A horse's harness",
+        "texto": "It doesn't change the horse's strength, but it **lets you steer it**. A model writes thousands of lines in no time: the human job is to channel it.",
+        "icono": "engranaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Generating code is now cheap",
+      "texto": "The hard part becomes reading and controlling it: a model writes thousands of lines in no time."
+    },
+    {
+      "titulo": "The harness surrounds the model",
+      "texto": "It gathers four pieces: the **context** sent, the **tools** it acts with, a **memory** of what was done and a **validation** of the result."
+    },
+    {
+      "titulo": "Few, simple tools",
+      "texto": "Start with the minimum and add only what proves its value."
+    },
+    {
+      "titulo": "Demand proof, not claims",
+      "texto": "Passing automated tests, tests in a real browser, other agents as reviewers and schemas whose error goes back to the model."
+    },
+    {
+      "titulo": "Swap the brain, not the wrapper",
+      "texto": "If the wrapper is solid, you only need to change the model when a better or cheaper one appears."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Request versus guarantee",
+    "intro": "It pays to keep them apart: asking is one thing, ensuring is another.",
+    "columnas": [
+      "Request",
+      "Hard constraint"
+    ],
+    "filas": [
+      {
+        "criterio": "Example",
+        "valores": [
+          "Asking an agent to do TDD",
+          "A script that checks the tests exist, that they run and that coverage reaches the threshold"
+        ]
+      },
+      {
+        "criterio": "What it ensures",
+        "valores": [
+          "Nothing: the model might not comply",
+          "That it happens, whether the model says so or not"
+        ]
+      },
+      {
+        "criterio": "If it is fully mechanical",
+        "valores": [
+          "The model perhaps shouldn't decide when to run it",
+          "A Git hook runs it every time, without spending tokens"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Trusting a well-formed answer",
+    "texto": "A model is trained, to a large extent, to **sound plausible**, and plausible is not true. A well-formed answer can be false: that's why you need guardrails and evaluations that compare against what's expected."
+  },
+  "cuando": {
+    "si": [
+      "You want to **swap the model** without rebuilding the system.",
+      "You want to automate a flow with agents so each stage is done by a specific agent, **repeatably**.",
+      "You want to adapt it to your team's conventions: it is instruction files and scripts."
+    ],
+    "no": [
+      "**It is not a methodology**: waterfall, iterative or test-driven define the steps; the harness automates one of those flows."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "What's inside, in practice",
+      "texto": "In essence, instruction files, an entry file that says where to start, and verification scripts."
+    },
+    {
+      "titulo": "Fewer tools, faster",
+      "texto": "A discussed case removed almost all of an agent's specialized tools and left it basic Unix utilities to search, read and list: it was faster and spent fewer tokens. It comes from a single article by one company, Vercel, about its own agent; it can't be generalized."
+    }
+  ],
+  "puntos_clave": [
+    "The harness groups context, tools, memory and validation around the model",
+    "It lets you change model without rebuilding the system; the environment weighs heavily on quality",
+    "Methodology (which steps) and harness (how they are enforced with agents) are different things",
+    "Start with a few generic tools and add only if they contribute",
+    "Demand proof of the result and prefer deterministic checks to instructions in the prompt"
+  ],
+  "matices": [
+    "It is a new, poorly standardized term; it is defined broadly and other authors delimit it differently.",
+    "That the harness influences more than the model rests on the author's experience, without measurements.",
+    "The figures of “more than three times faster” and “37% fewer tokens” come from Vercel's article “We removed 80% of our agent's tools” (2025), about its text-to-SQL agent and measured on a handful of queries: they can't be generalized.",
+    "Replacing the agent's checks with Git hooks is the author's opinion, not something demonstrated."
+  ],
+  "video": {
+    "id": "q9Vaoz0hd0U",
+    "titulo": "¿Qué es esto del Harness Engineering?",
+    "inicio": "01:01",
+    "segundos": 61,
+    "url": "https://www.youtube.com/watch?v=q9Vaoz0hd0U&t=61s",
+    "que_cuenta": "Defines the harness with the horse metaphor and lists its pieces and its advantage of being able to swap the model."
+  },
+  "tambien_en": [
+    {
+      "id": "ElGlTv2A_bM",
+      "titulo": "Esto es lo que Aprendí Adaptando Claude Code para SDD"
+    },
+    {
+      "id": "kIbr5lN-2F8",
+      "titulo": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos"
+    },
+    {
+      "id": "pBANOHIhmFI",
+      "titulo": "\"No revises más el código\""
+    }
+  ],
+  "relacionados": [
+    "agentes-y-herramientas",
+    "ventana-de-contexto",
+    "spec-driven-development",
+    "patrones-agenticos",
+    "ai-gateway",
+    "calidad-automatica-del-codigo"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A model at the center surrounded by the four pieces of the harness (context, tools, memory, verification), with the possibility of taking the model out and putting another in without moving the rest. A task marked as done must pass barriers: structure, tests, browser test and reviewer.",
+    "interaccion": "The user switches model and checks that the rest stays in place; turns verification barriers on and off and sees which failures slip through in each case."
+  }
+}

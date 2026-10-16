@@ -1,0 +1,121 @@
+{
+  "id": "event-loop",
+  "familia_id": "frontend",
+  "orden": 3,
+  "simbolo": "Ev",
+  "titulo": "The JavaScript event loop",
+  "sinonimos": [
+    "event loop",
+    "bucle de eventos",
+    "microtasks",
+    "microtareas",
+    "macrotasks",
+    "macrotareas",
+    "task queue",
+    "cola de tareas",
+    "setTimeout",
+    "promises",
+    "promesas",
+    "single thread",
+    "hilo único"
+  ],
+  "resumen": "JavaScript in the browser runs one thing at a time; the event loop arranges pending work in queues and serves it in turns, which gives the appearance of simultaneity. Microtasks, like promises, go ahead of macrotasks, and a long task leaves the page frozen.",
+  "idea": "The browser runs one thing at a time: the event loop keeps pending work in queues and serves it in turns, which creates the illusion of parallelism.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Giving orders to a game character",
+        "texto": "You ask it to make the bed, go to the fridge, come back. It does not do them at once, but if it interleaves them quickly **it looks as if it does**.",
+        "icono": "persona"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "A single thread",
+      "texto": "The browser’s JavaScript engine runs only one thing at any moment, even if the page seems to animate, listen to the keyboard and fetch data at once."
+    },
+    {
+      "titulo": "Work waits in queues",
+      "texto": "The event loop keeps pending work and, when the thread is free, takes the next task."
+    },
+    {
+      "titulo": "Microtasks go first",
+      "texto": "Among them, the continuation of a resolved promise. When the running code finishes, **all** of them are drained before moving on."
+    },
+    {
+      "titulo": "Macrotasks wait their turn",
+      "texto": "They are everything else: `setTimeout` timers or input and output events."
+    },
+    {
+      "titulo": "Repainting goes between tasks",
+      "texto": "It is not just another task: the browser slots it in between tasks when it is due."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "The output order, and what a long task does",
+    "lenguaje": "ts",
+    "intro": "Four lines are enough to see the two queues. It is the program in the machine above.",
+    "variantes": [
+      {
+        "etiqueta": "Output order",
+        "codigo": "console.log(\"A\")                                    // synchronous: prints now\nsetTimeout(() => console.log(\"B\"), 0)               // macrotask\nPromise.resolve().then(() => console.log(\"C\"))     // microtask\nconsole.log(\"D\")                                    // synchronous: prints now\n\n// Output: A D C B",
+        "nota": "Microtasks are drained **before** moving on to a macrotask: that is why the promise (C) prints before the timer (B)."
+      },
+      {
+        "etiqueta": "Long task",
+        "codigo": "function longComputation(): void {\n  const end = Date.now() + 3000\n  while (Date.now() < end) {\n    // holds the thread for three seconds\n  }\n}\n\nsetTimeout(() => console.log(\"tick\"), 0)\nlongComputation()                    // nobody can interrupt it\nconsole.log(\"computation done\")      // prints before \"tick\"",
+        "nota": "While it holds the thread, clicks and repainting wait. The practical way out: **split up** heavy work or move it off the main thread."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: the A D C B order is the one in this site’s machine; the lines are not from the video."
+  },
+  "error_tipico": {
+    "titulo": "Believing setTimeout with 0 ms is immediate",
+    "texto": "With zero milliseconds, `setTimeout` **postpones** the function until whatever was already running and queued finishes; it neither runs at once nor guarantees an exact delay. Try it in the machine: the timer’s “B” prints after the promise’s “C”."
+  },
+  "cuando": {
+    "si": [
+      "You want to understand why a `setTimeout` of 0 ms does not fire instantly.",
+      "A promise seems to resolve **before** a timer.",
+      "The interface **freezes** during a long computation."
+    ],
+    "no": [
+      "A long task holds the thread and leaves **clicks and repainting** waiting.",
+      "Nobody can interrupt it: **split up** heavy work or move it off the main thread."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "puntos_clave": [
+    "The browser's JavaScript engine has a single thread; concurrency is apparent",
+    "The event loop queues the work and serves it in turns",
+    "Microtasks, like promises, are emptied before moving on to macrotasks",
+    "Timers and input and output events are macrotasks",
+    "A long task blocks repainting and the response to interaction"
+  ],
+  "matices": [
+    "Repainting isn't a macrotask: the browser interleaves it between tasks, at its own pace.",
+    "With zero milliseconds, setTimeout postpones the function; it doesn't run it immediately nor guarantee an exact delay."
+  ],
+  "video": {
+    "id": "Rla0IMxIlNc",
+    "titulo": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+    "inicio": "04:40",
+    "segundos": 280,
+    "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=280s",
+    "que_cuenta": "Uses The Sims analogy to explain the event loop and distinguishes microtasks from macrotasks."
+  },
+  "relacionados": [
+    "dom-y-dom-virtual",
+    "pilas-y-colas",
+    "condiciones-de-carrera",
+    "websockets-y-tiempo-real"
+  ],
+  "maquina": {
+    "tecnica": "canvas",
+    "idea": "A call stack, a microtask queue and a macrotask queue, with pieces that move from one to another and an indicator of when painting happens.",
+    "interaccion": "The user fires a setTimeout, a promise and a long task, and predicts the output order before watching it advance step by step; with the long task checks how repainting stops."
+  }
+}

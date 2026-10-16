@@ -1,0 +1,234 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A row of four states —pending, specification ready, in progress and done— with a person above and a task token moving through them. In the loop, the person approves every step and becomes the bottleneck. On the loop, they only approve two milestones, the specification and the tests, and the agent works alone between them; removing a gate speeds things up but lets faults through.",
+    "resolucion": "The more autonomy the agent gets, the more it matters where the gates are: a person on the loop watches the milestones, not every step, and each gate removed lets something through.",
+    "controles": [
+      {
+        "id": "humano",
+        "etiqueta": "The person is",
+        "opciones": [
+          {
+            "id": "dentro",
+            "etiqueta": "In the loop"
+          },
+          {
+            "id": "sobre",
+            "etiqueta": "On the loop",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "A person “on the loop” does not step into each stage: they design the flow, set the limits and only approve at milestones.",
+                  "activos": [
+                    "persona"
+                  ]
+                },
+                {
+                  "texto": "The agent expands a specification of a few lines into a list of cases. The person approves it: first milestone.",
+                  "mueve": {
+                    "tarea": [
+                      36,
+                      76
+                    ]
+                  },
+                  "mensajes": [
+                    {
+                      "de": "persona",
+                      "a": "spec",
+                      "etiqueta": "approves"
+                    }
+                  ],
+                  "sub": {
+                    "spec": "12 cases"
+                  }
+                },
+                {
+                  "texto": "The agent works alone, runs its own tests and moves on without waiting. The person is not in this turn.",
+                  "mueve": {
+                    "tarea": [
+                      62,
+                      76
+                    ]
+                  },
+                  "estados": {
+                    "persona": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Second milestone: the person reviews the tests, not every line of code, and gives the green light.",
+                  "mensajes": [
+                    {
+                      "de": "persona",
+                      "a": "progreso",
+                      "etiqueta": "reviews tests"
+                    }
+                  ],
+                  "estados": {
+                    "persona": "ok"
+                  }
+                },
+                {
+                  "texto": "Done, without stopping. Removing a gate, such as the specification one, speeds things up, but whatever fails is no longer caught.",
+                  "mueve": {
+                    "tarea": [
+                      88,
+                      76
+                    ]
+                  },
+                  "estados": {
+                    "spec": "error"
+                  },
+                  "sub": {
+                    "spec": "no gate ✗"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "persona",
+        "x": 50,
+        "y": 10,
+        "etiqueta": "Person",
+        "tipo": "ficha",
+        "rol": "acento",
+        "movil": [
+          80,
+          8
+        ]
+      },
+      {
+        "id": "pendiente",
+        "x": 10,
+        "y": 44,
+        "etiqueta": "Pending",
+        "movil": [
+          30,
+          12
+        ]
+      },
+      {
+        "id": "spec",
+        "x": 36,
+        "y": 44,
+        "etiqueta": "Specification ready",
+        "sub": "3 lines",
+        "movil": [
+          30,
+          34
+        ]
+      },
+      {
+        "id": "progreso",
+        "x": 62,
+        "y": 44,
+        "etiqueta": "In progress",
+        "movil": [
+          30,
+          56
+        ]
+      },
+      {
+        "id": "hecha",
+        "x": 88,
+        "y": 44,
+        "etiqueta": "Done",
+        "movil": [
+          30,
+          78
+        ]
+      },
+      {
+        "id": "tarea",
+        "x": 10,
+        "y": 76,
+        "etiqueta": "Task",
+        "tipo": "ficha",
+        "movil": [
+          72,
+          40
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "pendiente",
+        "a": "spec"
+      },
+      {
+        "de": "spec",
+        "a": "progreso"
+      },
+      {
+        "de": "progreso",
+        "a": "hecha"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "A task waits in the backlog. “In the loop” means a person steps in at every stage.",
+        "activos": [
+          "tarea",
+          "persona"
+        ]
+      },
+      {
+        "texto": "The agent drafts a short specification and the person reviews and approves it before going on.",
+        "mueve": {
+          "tarea": [
+            36,
+            76
+          ]
+        },
+        "mensajes": [
+          {
+            "de": "persona",
+            "a": "spec",
+            "etiqueta": "approves"
+          }
+        ]
+      },
+      {
+        "texto": "The agent takes one implementation step. The person looks it over and approves it before the next.",
+        "mueve": {
+          "tarea": [
+            62,
+            76
+          ]
+        },
+        "mensajes": [
+          {
+            "de": "persona",
+            "a": "progreso"
+          }
+        ]
+      },
+      {
+        "texto": "Another step, another review. Nothing slips through, but the flow stops each time it waits for the person: they are the bottleneck.",
+        "estados": {
+          "persona": "error"
+        },
+        "sub": {
+          "persona": "waiting…"
+        }
+      },
+      {
+        "texto": "After the last review the task is done, with the person tied to the pace of every turn.",
+        "mueve": {
+          "tarea": [
+            88,
+            76
+          ]
+        },
+        "estados": {
+          "persona": "atenuado"
+        }
+      }
+    ]
+  }
+}

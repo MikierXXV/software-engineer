@@ -1,0 +1,271 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "proporcion": [
+      2.3333333333333335,
+      0.62
+    ],
+    "alternativa": "A row with the working branch, the automated tests, the main branch and production. A change is pushed, the tests run by themselves and, if they pass, it is merged: that is continuous integration. Afterwards it is either deployed to production with no intervention —continuous deployment— or waits for manual approval —continuous delivery—. A change that breaks a test stops early, where fixing it is cheap.",
+    "resolucion": "Continuous integration checks and merges every change; continuous deployment also takes it to production on its own. Catching the failure early, on the left, is what makes it cheap.",
+    "controles": [
+      {
+        "id": "salida",
+        "etiqueta": "To production",
+        "opciones": [
+          {
+            "id": "continuo",
+            "etiqueta": "No manual step"
+          },
+          {
+            "id": "manual",
+            "etiqueta": "With approval",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "aprob",
+                  "x": 75,
+                  "y": 86,
+                  "etiqueta": "Approval",
+                  "tipo": "ficha",
+                  "oculto": false,
+                  "movil": [
+                    78,
+                    74
+                  ]
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "main",
+                  "a": "prod",
+                  "quitar": true
+                },
+                {
+                  "de": "main",
+                  "a": "aprob"
+                },
+                {
+                  "de": "aprob",
+                  "a": "prod"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Someone finishes a change and pushes it from their working branch.",
+                  "activos": [
+                    "rama"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "rama",
+                      "a": "pruebas",
+                      "etiqueta": "push"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Continuous integration: the automated tests run on that change by themselves, with nobody launching them.",
+                  "activos": [
+                    "pruebas"
+                  ],
+                  "estados": {
+                    "pruebas": "ok"
+                  },
+                  "sub": {
+                    "pruebas": "all pass ✓"
+                  }
+                },
+                {
+                  "texto": "Because they pass, the change is merged into the main branch. Continuous integration ends here.",
+                  "mensajes": [
+                    {
+                      "de": "pruebas",
+                      "a": "main",
+                      "etiqueta": "merges"
+                    }
+                  ],
+                  "estados": {
+                    "pruebas": "ok"
+                  }
+                },
+                {
+                  "texto": "Continuous delivery: the change is ready to ship, but waits for a person to approve it.",
+                  "mensajes": [
+                    {
+                      "de": "main",
+                      "a": "aprob",
+                      "etiqueta": "ready"
+                    }
+                  ],
+                  "activos": [
+                    "aprob"
+                  ]
+                },
+                {
+                  "texto": "Someone approves and only then does it deploy. That button is the difference between continuous delivery and continuous deployment.",
+                  "mensajes": [
+                    {
+                      "de": "aprob",
+                      "a": "prod"
+                    }
+                  ],
+                  "sub": {
+                    "prod": "new version"
+                  }
+                },
+                {
+                  "texto": "Another change breaks a test. It stops before reaching main: fixing it now is cheap (shift left).",
+                  "mensajes": [
+                    {
+                      "de": "rama",
+                      "a": "pruebas",
+                      "etiqueta": "push"
+                    }
+                  ],
+                  "estados": {
+                    "pruebas": "error",
+                    "main": "atenuado",
+                    "prod": "atenuado"
+                  },
+                  "sub": {
+                    "pruebas": "1 test fails ✗"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "rama",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Working branch"
+      },
+      {
+        "id": "pruebas",
+        "x": 36,
+        "y": 50,
+        "etiqueta": "Automated tests",
+        "rol": "acento"
+      },
+      {
+        "id": "main",
+        "x": 62,
+        "y": 50,
+        "etiqueta": "Main branch"
+      },
+      {
+        "id": "prod",
+        "x": 88,
+        "y": 50,
+        "etiqueta": "Production",
+        "tipo": "cilindro",
+        "sub": "current version"
+      },
+      {
+        "id": "aprob",
+        "x": 75,
+        "y": 86,
+        "etiqueta": "Approval",
+        "tipo": "ficha",
+        "oculto": true,
+        "movil": [
+          78,
+          74
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "rama",
+        "a": "pruebas"
+      },
+      {
+        "de": "pruebas",
+        "a": "main"
+      },
+      {
+        "de": "main",
+        "a": "prod"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Someone finishes a change and pushes it from their working branch.",
+        "activos": [
+          "rama"
+        ],
+        "mensajes": [
+          {
+            "de": "rama",
+            "a": "pruebas",
+            "etiqueta": "push"
+          }
+        ]
+      },
+      {
+        "texto": "Continuous integration: the automated tests run on that change by themselves, with nobody launching them.",
+        "activos": [
+          "pruebas"
+        ],
+        "estados": {
+          "pruebas": "ok"
+        },
+        "sub": {
+          "pruebas": "all pass ✓"
+        }
+      },
+      {
+        "texto": "Because they pass, the change is merged into the main branch. Continuous integration ends here.",
+        "mensajes": [
+          {
+            "de": "pruebas",
+            "a": "main",
+            "etiqueta": "merges"
+          }
+        ],
+        "estados": {
+          "pruebas": "ok"
+        }
+      },
+      {
+        "texto": "Continuous deployment: with no manual step, the new version goes to production by itself.",
+        "mensajes": [
+          {
+            "de": "main",
+            "a": "prod",
+            "etiqueta": "deploys"
+          }
+        ],
+        "activos": [
+          "prod"
+        ],
+        "sub": {
+          "prod": "new version"
+        }
+      },
+      {
+        "texto": "Another change breaks a test. It stops before reaching main: fixing it now is cheap (shift left).",
+        "mensajes": [
+          {
+            "de": "rama",
+            "a": "pruebas",
+            "etiqueta": "push"
+          }
+        ],
+        "estados": {
+          "pruebas": "error",
+          "main": "atenuado",
+          "prod": "atenuado"
+        },
+        "sub": {
+          "pruebas": "1 test fails ✗"
+        }
+      }
+    ]
+  }
+}

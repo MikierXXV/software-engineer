@@ -1,0 +1,256 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Una región con tres zonas y una tabla que dice quién gestiona cada capa. Al apagar la zona A, una aplicación que solo estaba en esa zona cae; la que estaba replicada en dos zonas sigue en pie. La tabla muestra que con una máquina virtual el usuario gestiona más capas que con una función.",
+    "resolucion": "La nube se organiza en regiones y zonas: replicar entre zonas es decisión tuya. Y el proveedor protege la infraestructura, pero tus datos y tu aplicación siguen siendo tu responsabilidad.",
+    "controles": [
+      {
+        "id": "despliegue",
+        "etiqueta": "Aplicación",
+        "opciones": [
+          {
+            "id": "una",
+            "etiqueta": "En una zona"
+          },
+          {
+            "id": "dos",
+            "etiqueta": "Replicada en dos zonas",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "za",
+                  "sub": "app"
+                },
+                {
+                  "id": "zb",
+                  "sub": "app (copia)"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Una región agrupa varias zonas, edificios independientes con su propia energía y red.",
+                  "activos": [
+                    "region",
+                    "za",
+                    "zb",
+                    "zc"
+                  ]
+                },
+                {
+                  "texto": "La aplicación está desplegada en la zona A y tiene una copia en la zona B.",
+                  "activos": [
+                    "za",
+                    "zb"
+                  ]
+                },
+                {
+                  "texto": "La zona A se apaga: un fallo de energía, por ejemplo.",
+                  "estados": {
+                    "za": "error"
+                  },
+                  "sub": {
+                    "za": "apagada"
+                  }
+                },
+                {
+                  "texto": "La copia de la zona B sigue atendiendo. El servicio no se cae.",
+                  "estados": {
+                    "za": "error",
+                    "zb": "ok"
+                  },
+                  "sub": {
+                    "za": "apagada",
+                    "zb": "atiende"
+                  }
+                },
+                {
+                  "texto": "Replicar entre zonas es decisión del usuario. Ahora, la tabla: qué le toca a quién.",
+                  "activos": [
+                    "resp"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "servicio",
+        "etiqueta": "Tipo de servicio",
+        "opciones": [
+          {
+            "id": "vm",
+            "etiqueta": "Máquina virtual"
+          },
+          {
+            "id": "fn",
+            "etiqueta": "Función",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "resp",
+                  "filas": [
+                    [
+                      "Datos",
+                      "Tú"
+                    ],
+                    [
+                      "Aplicación",
+                      "Tú"
+                    ],
+                    [
+                      "Sistema operativo",
+                      "Proveedor"
+                    ],
+                    [
+                      "Hardware",
+                      "Proveedor"
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "region",
+        "x": 30,
+        "y": 12,
+        "etiqueta": "Región eu-oeste",
+        "rol": "acento",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "za",
+        "x": 10,
+        "y": 55,
+        "etiqueta": "Zona A",
+        "sub": "app",
+        "movil": [
+          20,
+          22
+        ]
+      },
+      {
+        "id": "zb",
+        "x": 30,
+        "y": 55,
+        "etiqueta": "Zona B",
+        "sub": "libre",
+        "movil": [
+          50,
+          22
+        ]
+      },
+      {
+        "id": "zc",
+        "x": 50,
+        "y": 55,
+        "etiqueta": "Zona C",
+        "sub": "libre",
+        "movil": [
+          80,
+          22
+        ]
+      },
+      {
+        "id": "resp",
+        "tipo": "tabla",
+        "x": 83,
+        "y": 48,
+        "etiqueta": "¿Quién gestiona?",
+        "columnas": [
+          "Capa",
+          "Quién"
+        ],
+        "filas": [
+          [
+            "Datos",
+            "Tú"
+          ],
+          [
+            "Aplicación",
+            "Tú"
+          ],
+          [
+            "Sistema operativo",
+            "Tú"
+          ],
+          [
+            "Hardware",
+            "Proveedor"
+          ]
+        ],
+        "movil": [
+          50,
+          66
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "region",
+        "a": "za",
+        "tipo": "linea"
+      },
+      {
+        "de": "region",
+        "a": "zb",
+        "tipo": "linea"
+      },
+      {
+        "de": "region",
+        "a": "zc",
+        "tipo": "linea"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Una región agrupa varias zonas, edificios independientes con su propia energía y red.",
+        "activos": [
+          "region",
+          "za",
+          "zb",
+          "zc"
+        ]
+      },
+      {
+        "texto": "La aplicación está desplegada solo en la zona A.",
+        "activos": [
+          "za"
+        ]
+      },
+      {
+        "texto": "La zona A se apaga: un fallo de energía, por ejemplo.",
+        "estados": {
+          "za": "error"
+        },
+        "sub": {
+          "za": "apagada"
+        }
+      },
+      {
+        "texto": "No hay otra copia: la aplicación cae hasta que la zona vuelva. Las zonas B y C funcionan, pero vacías.",
+        "estados": {
+          "za": "error"
+        },
+        "sub": {
+          "za": "app caída"
+        }
+      },
+      {
+        "texto": "La disponibilidad entre zonas no viene sola: hay que replicar. Ahora, la tabla: qué le toca a quién.",
+        "activos": [
+          "resp"
+        ]
+      }
+    ]
+  }
+}

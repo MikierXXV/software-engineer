@@ -1,0 +1,9 @@
+{
+  "name": "bettatech-sources",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "metadatos": "node --experimental-strip-types scripts/metadatos.ts",
+    "subtitulos": "node --experimental-strip-types scripts/subtitulos.ts"
+  }
+}

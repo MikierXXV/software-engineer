@@ -1,0 +1,299 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "A graph of commits: on the top row, the main branch with commits A, B and D; on the bottom, a branch leaving B with commits C and E. Merging them produces a commit M with two parents. If the two branches changed different lines, Git joins them itself; if they changed the same line, it shows a conflict block to be resolved by hand.",
+    "resolucion": "A branch lets you work without touching the main one; merge joins them, and only when both changed the same thing does Git ask you to decide.",
+    "controles": [
+      {
+        "id": "cambios",
+        "etiqueta": "The two branches change",
+        "opciones": [
+          {
+            "id": "distintas",
+            "etiqueta": "Different lines"
+          },
+          {
+            "id": "misma",
+            "etiqueta": "The same line",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "The main branch has two commits, A and B. A branch is just a line of history starting at a commit.",
+                  "activos": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "texto": "A new branch is created from B and commit C is made on it. The main branch is untouched.",
+                  "muestra": [
+                    "c",
+                    "b>c",
+                    "trama"
+                  ],
+                  "activos": [
+                    "c"
+                  ]
+                },
+                {
+                  "texto": "Meanwhile the main branch changes the price line to 10 in D. The branch, in C and E, also changes that same line.",
+                  "muestra": [
+                    "d",
+                    "b>d",
+                    "e",
+                    "c>e"
+                  ],
+                  "activos": [
+                    "d",
+                    "e"
+                  ]
+                },
+                {
+                  "texto": "Merge: both branches changed the same line in different ways. Git does not decide for you and marks the conflict.",
+                  "muestra": [
+                    "m",
+                    "d>m",
+                    "e>m",
+                    "conflicto"
+                  ],
+                  "estados": {
+                    "m": "error"
+                  },
+                  "resalta": {
+                    "conflicto": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4
+                    ]
+                  }
+                },
+                {
+                  "texto": "It is resolved by hand: one version is chosen, they are blended or a new one is written, and the merge commit is confirmed.",
+                  "estados": {
+                    "m": "ok"
+                  },
+                  "resalta": {
+                    "conflicto": [
+                      1,
+                      3
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "a",
+        "x": 6,
+        "y": 22,
+        "etiqueta": "A",
+        "tipo": "circulo",
+        "movil": [
+          20,
+          6
+        ]
+      },
+      {
+        "id": "b",
+        "x": 24,
+        "y": 22,
+        "etiqueta": "B",
+        "tipo": "circulo",
+        "movil": [
+          20,
+          24
+        ]
+      },
+      {
+        "id": "d",
+        "x": 44,
+        "y": 22,
+        "etiqueta": "D",
+        "tipo": "circulo",
+        "oculto": true,
+        "movil": [
+          20,
+          42
+        ]
+      },
+      {
+        "id": "c",
+        "x": 36,
+        "y": 70,
+        "etiqueta": "C",
+        "tipo": "circulo",
+        "oculto": true,
+        "movil": [
+          75,
+          38
+        ]
+      },
+      {
+        "id": "e",
+        "x": 54,
+        "y": 70,
+        "etiqueta": "E",
+        "tipo": "circulo",
+        "oculto": true,
+        "movil": [
+          75,
+          56
+        ]
+      },
+      {
+        "id": "m",
+        "x": 74,
+        "y": 22,
+        "etiqueta": "M",
+        "tipo": "circulo",
+        "oculto": true,
+        "rol": "acento",
+        "movil": [
+          20,
+          64
+        ]
+      },
+      {
+        "id": "tmain",
+        "x": 6,
+        "y": 6,
+        "etiqueta": "main branch",
+        "tipo": "texto",
+        "movil": [
+          50,
+          8
+        ]
+      },
+      {
+        "id": "trama",
+        "x": 36,
+        "y": 90,
+        "etiqueta": "new branch",
+        "tipo": "texto",
+        "oculto": true,
+        "movil": [
+          75,
+          72
+        ]
+      },
+      {
+        "id": "conflicto",
+        "x": 84,
+        "y": 70,
+        "etiqueta": "precio.txt",
+        "tipo": "codigo",
+        "oculto": true,
+        "lineas": [
+          "<<<<<<< main",
+          "precio = 10",
+          "=======",
+          "precio = 12",
+          ">>>>>>> rama"
+        ],
+        "movil": [
+          50,
+          88
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "a",
+        "a": "b"
+      },
+      {
+        "de": "b",
+        "a": "d",
+        "oculto": true
+      },
+      {
+        "de": "b",
+        "a": "c",
+        "oculto": true
+      },
+      {
+        "de": "c",
+        "a": "e",
+        "oculto": true
+      },
+      {
+        "de": "d",
+        "a": "m",
+        "oculto": true
+      },
+      {
+        "de": "e",
+        "a": "m",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The main branch has two commits, A and B. A branch is just a line of history starting at a commit.",
+        "activos": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "texto": "A new branch is created from B and commit C is made on it. The main branch is untouched.",
+        "muestra": [
+          "c",
+          "b>c",
+          "trama"
+        ],
+        "activos": [
+          "c"
+        ]
+      },
+      {
+        "texto": "Meanwhile the main branch moves on, with commit D. The two lines have now diverged.",
+        "muestra": [
+          "d",
+          "b>d"
+        ],
+        "activos": [
+          "d"
+        ]
+      },
+      {
+        "texto": "The branch carries on with commit E.",
+        "muestra": [
+          "e",
+          "c>e"
+        ],
+        "activos": [
+          "e"
+        ]
+      },
+      {
+        "texto": "Merge: each branch touched different lines, so Git joins them by itself and creates a commit M with two parents.",
+        "muestra": [
+          "m",
+          "d>m",
+          "e>m"
+        ],
+        "mensajes": [
+          {
+            "de": "d",
+            "a": "m"
+          },
+          {
+            "de": "e",
+            "a": "m"
+          }
+        ],
+        "estados": {
+          "m": "ok"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "mecanica": "indexacion-geoespacial",
+  "tipo": "espacial",
+  "parametros": {
+    "alternativa": "A map covered in hexagons with drivers as dots and a client placed by tapping the map. Indexed search only compares with the drivers in the client cell, and optionally the neighboring ones; unindexed search compares with all of them. A counter shows the work each does, and the map marks the truly nearest driver, which the index misses when it sits across the cell border.",
+    "resolucion": "Indexing by cells turns comparing with everyone into looking at a few cells. But borders deceive: the nearest may be in the next cell over, so the neighboring cells must be queried too.",
+    "conductores": [
+      30,
+      60,
+      120,
+      240
+    ],
+    "resoluciones": [
+      {
+        "id": "baja",
+        "etiqueta": "Large cells",
+        "celda": 0.16
+      },
+      {
+        "id": "media",
+        "etiqueta": "Medium cells",
+        "celda": 0.09
+      },
+      {
+        "id": "alta",
+        "etiqueta": "Small cells",
+        "celda": 0.05
+      }
+    ],
+    "rotulos": {
+      "ctl_resolucion": "Resolution",
+      "ctl_vecinas": "Neighboring cells",
+      "vec_no": "Client cell only",
+      "vec_si": "With neighbors",
+      "acc_mas": "Change driver count",
+      "geo_cliente_aria": "Client: drag it or use the arrow keys to move it",
+      "geo_fuerza": "No index: {n} {n|comparison|comparisons}",
+      "geo_indice": "With index (one cell): {k} comparisons",
+      "geo_indice_vec": "With index (cell and neighbors): {k} comparisons",
+      "geo_pierde": "The nearest driver (ring) lies outside the queried cells: the border deceives.",
+      "geo_acierta": "The index finds the nearest driver (ring).",
+      "geo_resumen": "{n} {n|driver|drivers}. The index compares with {k}. {estado}"
+    }
+  }
+}

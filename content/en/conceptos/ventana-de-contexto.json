@@ -1,0 +1,162 @@
+{
+  "id": "ventana-de-contexto",
+  "familia_id": "ia-agentes",
+  "orden": 3,
+  "simbolo": "Ctx",
+  "titulo": "Context window, compaction and external memory",
+  "sinonimos": [
+    "context window",
+    "ventana de contexto",
+    "context",
+    "contexto",
+    "compaction",
+    "compactación",
+    "agent memory",
+    "memoria del agente",
+    "external memory",
+    "memoria externa",
+    "context rot",
+    "context summary",
+    "resumen de contexto"
+  ],
+  "resumen": "The model only attends to a limited number of tokens at once and quality drops before it fills up. It is managed by trimming, summarizing or moving information to files or external stores that the agent queries with tools; everything it reads takes up space.",
+  "idea": "The model only attends to a limited number of tokens at once, and quality drops before it fills. You manage it by trimming, summarizing or moving information out to files.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "An office desk",
+        "texto": "At the start of the day there is one task and everything is clear; reports, emails and unrelated papers keep arriving until **nothing else fits**. The window is that desk and each document, a set of tokens.",
+        "icono": "caja"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Every call resends everything",
+      "texto": "Instructions, history and earlier answers. That sum fills the context window, which has a maximum size; every token costs compute and money."
+    },
+    {
+      "titulo": "The assistant seems to forget",
+      "texto": "Old material has been trimmed, summarized or just weighs little, and quality starts to drop before the limit is reached."
+    },
+    {
+      "titulo": "Everything it reads takes space",
+      "texto": "Every opened file and every output enters the window: give it only the essentials and split work into bounded tasks."
+    },
+    {
+      "titulo": "State moves out to files",
+      "texto": "A task list with its state and one folder per task with its documents; the agent takes only what it needs."
+    },
+    {
+      "titulo": "Memory, as tools",
+      "texto": "Two: save and search. The model decides when to use them; behind them there can be files, a local database or a service."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Three ways to control the size",
+    "columnas": [
+      "Do nothing",
+      "Keep recent",
+      "Summarize"
+    ],
+    "filas": [
+      {
+        "criterio": "What it is",
+        "valores": [
+          "Leave the history alone",
+          "Keep only the recent messages",
+          "Ask the model itself for a summary that replaces the history"
+        ]
+      },
+      {
+        "criterio": "What it gives",
+        "valores": [
+          "It is the simplest",
+          "It is cheap",
+          "It keeps the meaning"
+        ]
+      },
+      {
+        "criterio": "What it costs",
+        "valores": [
+          "It ends up overflowing the window",
+          "It loses the old material",
+          "It is one more call and may erase the decisive nuance, like a rule that only applied to a certain type of user"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Waiting for it to fill up",
+    "texto": "Quality drops **before** the window fills: whoever works for hours with a coding assistant notices it getting clumsy. Doing nothing is the simplest option, and the one that ends up overflowing."
+  },
+  "cuando": {
+    "si": [
+      "You work for **hours** with an assistant and notice it getting clumsy.",
+      "You want to **cut a session and resume it** without starting from scratch.",
+      "You want to hand another agent refined material, not the trail of doubts."
+    ],
+    "no": [
+      "The concrete degradation thresholds depend on the model and the task.",
+      "Each tool compacts with its own strategy."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "A common interface for memory",
+      "texto": "Behind the two tools, save and search, there can be files, a local database or a service. With a common interface you swap the store without touching the rest."
+    }
+  ],
+  "puntos_clave": [
+    "Context is a finite resource measured in tokens and has to be managed",
+    "Quality degrades before it fills up; specific thresholds depend on the model and the task",
+    "Strategies: don't touch, keep what is recent or summarize (with the risk of losing nuances)",
+    "Moving state to files or external stores lets you resume and split work",
+    "Persistent memory is exposed as save and recall tools"
+  ],
+  "matices": [
+    "The 20% and 40% degradation percentages come from users' observations in a public incident, not from a controlled study: they are a clue, not a rule.",
+    "The desk analogy simplifies what happens inside each tool."
+  ],
+  "video": {
+    "id": "MgtM_Ktuc5A",
+    "titulo": "Todo lo que necesitas saber sobre el desarrollo con IA",
+    "inicio": "10:25",
+    "segundos": 625,
+    "url": "https://www.youtube.com/watch?v=MgtM_Ktuc5A&t=625s",
+    "que_cuenta": "Relates token consumption to the context window and lists techniques for handling its limit."
+  },
+  "tambien_en": [
+    {
+      "id": "XSFxZ5cf5xo",
+      "titulo": "La Nueva Forma de Programar (sin VibeCoding)"
+    },
+    {
+      "id": "q9Vaoz0hd0U",
+      "titulo": "¿Qué es esto del Harness Engineering?"
+    },
+    {
+      "id": "2B9QTg_-nyc",
+      "titulo": "Construyo mi propio arnés de IA… y te enseño como hacer el tuyo"
+    },
+    {
+      "id": "ElGlTv2A_bM",
+      "titulo": "Esto es lo que Aprendí Adaptando Claude Code para SDD"
+    }
+  ],
+  "relacionados": [
+    "llm-y-tokens",
+    "agentes-y-herramientas",
+    "harness-engineering",
+    "patrones-agenticos",
+    "rag"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A capacity bar that fills with tokens (messages, files, outputs) and three strategy buttons —cut, summarize, fade— that transform the stack. Beside it, an external file where state is diverted and a memory drawer with labels.",
+    "interaccion": "The user adds messages, chooses a compaction strategy and sees how many tokens are saved and which key label disappears when summarizing; saves and retrieves tokens from the drawer."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "simbolo": "St",
+  "sinonimos": [
+    "strategy",
+    "estrategia",
+    "algoritmos intercambiables",
+    "comportamiento intercambiable",
+    "tabla de despacho",
+    "dispatch table",
+    "logger",
+    "plugins",
+    "polimorfismo"
+  ],
+  "resumen": "Strategy encapsula cada variante de un comportamiento en una clase con la misma interfaz, y el contexto que la usa solo depende de esa abstracción y la puede cambiar en ejecución. Sustituye cadenas de if y switch, permite añadir variantes sin tocar el código existente y en lenguajes con funciones de primera clase basta pasar una función.",
+  "desarrollo": "Cuando una acción tiene muchas variantes, resolverlas con if o switch hace crecer el código sin control. En un juego de combates con criaturas cada ataque produce un efecto distinto —daño, un cambio de estado, el clima, huir— y la primera solución es una cadena de condicionales que pregunta el tipo de ataque. Con pocos ataques es manejable; con cientos se vuelve ilegible, cada ataque nuevo obliga a editar el mismo código central y crece el riesgo de romper lo existente. Cambiar el if por un switch solo disfraza el problema. La pregunta de diseño es cómo añadir variantes sin tocar la función que las ejecuta.\n\nStrategy, un patrón de comportamiento, separa el qué se hace del cómo. Hay tres piezas: el contexto, la parte del programa que necesita una lógica variable, guarda una referencia a una estrategia y le delega el trabajo; la interfaz declara el contrato, por ejemplo ejecutar ataque, que recibe el estado del combate; y cada estrategia concreta lo implementa a su manera. El contexto no sabe cuál tiene. Un enemigo con un atributo de tipo Arma, con Espada y Lanza que implementan atacar(), cambia su forma de atacar reasignando el arma, sin condicionales ni subclases de enemigo. Es la composición preferida a la herencia: así se evita duplicar código entre enemigos parecidos, se prueba cada estrategia aislada y se inventan ataques nuevos con una clase más. Cuando los efectos son muy combinados la estructura se queda corta y se complementa con otro patrón.\n\nFuera de los videojuegos, el ejemplo clásico es el registro de actividad: una interfaz de logger con una operación escribir y una implementación para consola, otra para fichero y otra para un servicio remoto, de modo que se elige el destino según el entorno sin editar cada sitio que registra. Otros usos: intercambiar algoritmos de optimización para comparar métricas, y sistemas de plugins. Hay un matiz moderno: donde las funciones son valores, como JavaScript o TypeScript, la misma idea se resuelve pasando una función por parámetro, y una tabla de despacho —un objeto cuyas claves, incluso true y false, apuntan a funciones— sustituye al condicional por una búsqueda y deja añadir ramas sin tocar la lógica de selección. El patrón clásico sigue siendo habitual en código muy orientado a objetos.",
+  "idea": "Strategy encapsula cada variante de un comportamiento en una clase con la misma interfaz; el contexto delega en ella y puede cambiarla en ejecución.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Cambiar de arma",
+        "texto": "Un enemigo con un atributo de tipo **Arma** ataca con **Espada** o con **Lanza**, que implementan `atacar()`. Para cambiar su forma de atacar basta reasignar el arma: sin condicionales ni subclases de enemigo.",
+        "icono": "engranaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Muchas variantes, un if enorme",
+      "texto": "En un juego de combates cada ataque produce un efecto distinto (daño, estado, clima, huir) y la primera solución es una cadena de condicionales sobre el tipo de ataque. Con cientos se vuelve ilegible."
+    },
+    {
+      "titulo": "Separar el qué del cómo",
+      "texto": "**Strategy**, un patrón de comportamiento, separa qué se hace de cómo. Tres piezas: el contexto, la interfaz y las estrategias concretas."
+    },
+    {
+      "titulo": "El contexto delega",
+      "texto": "La parte del programa que necesita una lógica variable guarda una referencia a una estrategia y le delega el trabajo. No sabe cuál tiene."
+    },
+    {
+      "titulo": "La interfaz es el contrato",
+      "texto": "Declara la operación, por ejemplo ejecutar ataque, que recibe el estado del combate. Cada estrategia concreta la implementa a su manera."
+    },
+    {
+      "titulo": "Una variante, una clase",
+      "texto": "Inventar un ataque nuevo es escribir una clase más, sin editar la función que las ejecuta. Es composición en vez de herencia: no se duplica código entre enemigos parecidos."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Armas intercambiables, con clases y con funciones",
+    "intro": "La versión clásica usa una interfaz y una clase por estrategia. Donde las funciones son valores (JavaScript, TypeScript), la misma idea se resuelve pasando una función o con una **tabla de despacho**.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Con clases",
+        "codigo": "interface Arma { atacar(objetivo: Enemigo): void }\n\nclass Enemigo {\n  vida = 100\n  constructor(private arma: Arma) {}\n  cambiarArma(nueva: Arma) { this.arma = nueva }      // se cambia en ejecución\n  atacarA(otro: Enemigo) { this.arma.atacar(otro) }   // delega, sin saber cuál tiene\n}\n\nclass Espada implements Arma {\n  atacar(objetivo: Enemigo) { objetivo.vida -= 10 }\n}\nclass Lanza implements Arma {\n  atacar(objetivo: Enemigo) { objetivo.vida -= 7 }\n}\n\nconst a = new Enemigo(new Espada())\nconst b = new Enemigo(new Lanza())\na.atacarA(b)\na.cambiarArma(new Lanza())                            // sin condicionales ni subclases\na.atacarA(b)\nconsole.log(b.vida)",
+        "nota": "El enemigo cambia de arma **reasignándola**. Cada estrategia se puede probar aislada."
+      },
+      {
+        "etiqueta": "Tabla de despacho",
+        "codigo": "type Ataque = (objetivo: { vida: number }) => void\n\nconst ataques: Record<string, Ataque> = {\n  espada: o => { o.vida -= 10 },\n  lanza: o => { o.vida -= 7 },\n}\n\nfunction atacar(tipo: string, objetivo: { vida: number }) {\n  ataques[tipo](objetivo)                 // una búsqueda en vez de un if por cada tipo\n}\n\nconst diana = { vida: 100 }\natacar(\"espada\", diana)\n\n// Las claves pueden ser incluso true y false, que apuntan a funciones:\nconst esSuma = true\nconst operacion = { true: (a: number, b: number) => a + b, false: (a: number, b: number) => a - b }\nconsole.log(diana.vida, operacion[String(esSuma) as \"true\" | \"false\"](2, 3))",
+        "nota": "Una búsqueda sustituye al condicional y se añaden ramas **sin tocar** la lógica de selección."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: sigue los ejemplos de la fuente (armas de un enemigo, tabla de despacho), pero las líneas son de este sitio, no del vídeo."
+  },
+  "error_tipico": {
+    "titulo": "Cambiar el if por un switch",
+    "texto": "Solo **disfraza** el problema: cada ataque nuevo sigue obligando a editar el mismo código central, con el riesgo de romper lo existente. Pruébalo en la máquina: alterna «Con if» y «Con Strategy» y mira qué se toca al llegar el hacha."
+  },
+  "cuando": {
+    "si": [
+      "Una acción tiene **muchas variantes** y los if o switch crecen sin control.",
+      "Quieres **añadir variantes sin tocar** la función que las ejecuta.",
+      "Ejemplos: destinos de un logger, algoritmos de optimización intercambiables, plugins."
+    ],
+    "no": [
+      "Los efectos se **combinan** (daño, estado, clima): una estrategia por combinación se dispara; mejor componer varias pequeñas.",
+      "Con funciones de primera clase sobra **la jerarquía de clases**: pasar una función es el mismo patrón, más ligero."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "El registro de actividad",
+      "texto": "Una interfaz de logger con una operación escribir y una implementación para consola, otra para fichero y otra para un servicio remoto: el destino se elige según el entorno sin editar cada sitio que registra."
+    }
+  ],
+  "puntos_clave": [
+    "Una clase por variante, todas con la misma interfaz; el contexto delega y desconoce la concreta",
+    "Sustituye cadenas de if o switch y permite añadir comportamientos sin tocar el código central",
+    "El comportamiento se puede cambiar en ejecución; composición en vez de herencia",
+    "Ejemplos: ataques en un juego, destinos de un logger, algoritmos de optimización, plugins",
+    "Con funciones de primera clase basta pasar una función o usar una tabla de despacho"
+  ],
+  "matices": [
+    "Que Strategy esté en desuso en paradigmas modernos es una apreciación del autor; sigue siendo habitual en código orientado a objetos.",
+    "La cifra de más de setecientos ataques es memoria del autor sobre el juego, ilustrativa.",
+    "El vídeo sugiere un patrón complementario para efectos combinados sin nombrarlo; el ejemplo laboral de optimización se cuenta de pasada."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un bloque «combate» o «aplicación» conectado a una interfaz y a varias cajas intercambiables en un enchufe —ataques, destinos de log—, junto a un bloque de código cuya cadena de ramas se alarga al añadir variantes y un indicador de líneas a modificar.",
+    "interaccion": "El usuario enchufa una estrategia, la cambia en caliente y añade una nueva viendo cuántas líneas toca con if y con Strategy; alterna con la versión de función pasada por parámetro."
+  },
+  "omitido": []
+}

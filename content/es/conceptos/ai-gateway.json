@@ -1,0 +1,141 @@
+{
+  "id": "ai-gateway",
+  "familia_id": "ia-agentes",
+  "orden": 12,
+  "simbolo": "GW",
+  "titulo": "AI gateway: enrutar modelos, costes y respaldo",
+  "sinonimos": [
+    "AI gateway",
+    "gateway de IA",
+    "LiteLLM",
+    "OpenRouter",
+    "fallback",
+    "modelo de respaldo",
+    "proveedor de modelos",
+    "time to first token",
+    "enrutado de modelos"
+  ],
+  "resumen": "Un gateway de IA es la puerta única entre la aplicación y los proveedores de modelos: decide a qué modelo va cada petición según coste y complejidad, mide el gasto, aplica límites y cambia a un modelo de respaldo si falla. Se apoya en una interfaz propia que oculta las diferencias entre proveedores.",
+  "idea": "Un gateway de IA es la puerta única entre tu aplicación y los modelos: enruta cada petición, mide el gasto y pasa a un modelo de respaldo si el principal falla.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Un enchufe universal",
+        "texto": "Tu código habla con **una sola interfaz** y cada proveedor es un adaptador que se conecta detrás, como el adaptador de viaje que deja usar el mismo aparato en cualquier país.",
+        "icono": "puente"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Una llamada puede fallar o salir cara",
+      "texto": "Llamar a un modelo es llamar a una API: puede fallar, devolver algo inesperado o costar más de lo previsto, y los precios y los modelos cambian cada pocos meses."
+    },
+    {
+      "titulo": "Un punto central gobierna las llamadas",
+      "texto": "En lugar de repartir el código de cada proveedor por la aplicación, todas las peticiones pasan por el mismo sitio."
+    },
+    {
+      "titulo": "Enruta según la tarea",
+      "texto": "Resumir cuatro párrafos no pide el modelo más potente y caro; un razonamiento complejo sí. Aquí también se fijan presupuestos y se atribuye el gasto a quien lo genera."
+    },
+    {
+      "titulo": "Interfaz propia, adaptador por proveedor",
+      "texto": "El código usa tipos genéricos de mensaje, respuesta y herramienta; cada proveedor vive en un módulo que traduce hacia fuera y hacia dentro."
+    },
+    {
+      "titulo": "Si el principal cae, entra el respaldo",
+      "texto": "Si se cae, agota la cuota o falla, el sistema pasa al secundario y la conversación sigue."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Interfaz propia y modelo de respaldo",
+    "lenguaje": "ts",
+    "intro": "Dos proveedores detrás de la misma interfaz. El código que llama no sabe cuál responde, y por eso el respaldo no cuesta reescribir nada.",
+    "variantes": [
+      {
+        "etiqueta": "Un adaptador",
+        "codigo": "type Mensaje = { rol: \"usuario\" | \"asistente\"; texto: string }\ntype Respuesta = { texto: string; modelo: string }\n\n// La interfaz propia: el resto del código solo conoce esto.\ninterface ProveedorDeModelo {\n  nombre: string\n  responder(mensajes: Mensaje[]): Promise<Respuesta>\n}\n\n// Un adaptador por proveedor: aquí, y solo aquí, se importaría su SDK.\nconst nube: ProveedorDeModelo = {\n  nombre: \"nube\",\n  async responder(mensajes) {\n    return { texto: \"Mensajes recibidos: \" + mensajes.length, modelo: \"nube\" }\n  },\n}\n\nasync function llamar(mensajes: Mensaje[], proveedor: ProveedorDeModelo): Promise<Respuesta> {\n  return proveedor.responder(mensajes)        // no importa quién haya detrás\n}\n\nllamar([{ rol: \"usuario\", texto: \"Resume este texto\" }], nube).then((r) => console.log(r.modelo, r.texto))",
+        "nota": "El resto de la aplicación depende de `ProveedorDeModelo`, no de ningún SDK."
+      },
+      {
+        "etiqueta": "Con respaldo",
+        "codigo": "type Mensaje = { rol: \"usuario\" | \"asistente\"; texto: string }\ntype Respuesta = { texto: string; modelo: string }\n\n// La interfaz propia: el resto del código solo conoce esto.\ninterface ProveedorDeModelo {\n  nombre: string\n  responder(mensajes: Mensaje[]): Promise<Respuesta>\n}\n\n// Un adaptador por proveedor: aquí, y solo aquí, se importaría su SDK.\nconst nube: ProveedorDeModelo = {\n  nombre: \"nube\",\n  async responder() {\n    throw new Error(\"cuota agotada\")\n  },\n}\n\n// Otro adaptador con la misma forma: un modelo local.\nconst local: ProveedorDeModelo = {\n  nombre: \"local\",\n  async responder(mensajes) {\n    return { texto: \"Mensajes recibidos: \" + mensajes.length, modelo: \"local\" }\n  },\n}\n\nasync function llamar(\n  mensajes: Mensaje[],\n  principal: ProveedorDeModelo,\n  respaldo: ProveedorDeModelo,\n): Promise<Respuesta> {\n  try {\n    return await principal.responder(mensajes)\n  } catch {\n    return await respaldo.responder(mensajes)  // el principal falla: la conversación sigue con el de respaldo\n  }\n}\n\nllamar([{ rol: \"usuario\", texto: \"Resume este texto\" }], nube, local).then((r) => console.log(r.modelo, r.texto))",
+        "nota": "Si `nube` falla, responde `local` y quien llamó ni se entera."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: es un mini-ejemplo de este sitio, no del vídeo; la fuente describe la interfaz y el adaptador, no este código."
+  },
+  "error_tipico": {
+    "titulo": "Importar el SDK por todas partes",
+    "texto": "Si el SDK de un proveedor se usa repartido por la aplicación, cambiar de modelo obliga a reescribir. Debe vivir en **un único módulo adaptador**: el único lugar donde se importa."
+  },
+  "cuando": {
+    "si": [
+      "Tu producto llama a modelos y un **fallo del proveedor** no puede pararlo.",
+      "Quieres **presupuestos** por equipo o por modelo y saber quién genera el gasto.",
+      "Quieres fijar qué modelos pueden usarse para qué acciones, como una regla de negocio más."
+    ],
+    "no": [
+      "Un modelo de respaldo más débil puede dar **resultados distintos**.",
+      "Los **precios** y la oferta de modelos cambian muy rápido: una cifra de coste puede quedar desfasada."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Soluciones ya hechas",
+      "texto": "LiteLLM u OpenRouter ofrecen una interfaz unificada para muchos modelos, sin construir el gateway desde cero."
+    },
+    {
+      "titulo": "Lo que se exige a toda dependencia externa",
+      "texto": "Reintentos, gestión de errores y monitorización. Una métrica útil es el tiempo hasta el primer token: lo que espera el usuario desde que pide algo hasta que ve la primera respuesta."
+    },
+    {
+      "titulo": "Modelo local y modelo simulado",
+      "texto": "Añadir un modelo local es otro adaptador con la misma forma, y uno simulado permite ejecutar pruebas sin coste ni red."
+    }
+  ],
+  "puntos_clave": [
+    "Centraliza las llamadas a modelos y enruta según coste y complejidad de la tarea",
+    "Permite presupuestos y atribución del gasto por equipo o modelo",
+    "Se completa con reintentos, gestión de errores y monitorización; el tiempo hasta el primer token mide la espera percibida",
+    "Una interfaz propia con un adaptador por proveedor evita la dependencia de un SDK",
+    "Un modelo de respaldo evita que un único proveedor sea un punto de fallo"
+  ],
+  "matices": [
+    "Qué modelos se pueden usar desde cada herramienta depende de las condiciones del proveedor en ese momento y puede haber cambiado."
+  ],
+  "video": {
+    "id": "kIbr5lN-2F8",
+    "titulo": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos",
+    "inicio": "06:13",
+    "segundos": 373,
+    "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8&t=373s",
+    "que_cuenta": "Explica por qué hacen falta monitorización y un gateway que elija modelo por coste, y menciona herramientas ya existentes."
+  },
+  "tambien_en": [
+    {
+      "id": "2B9QTg_-nyc",
+      "titulo": "Construyo mi propio arnés de IA… y te enseño como hacer el tuyo"
+    },
+    {
+      "id": "PYHSDl3Ru54",
+      "titulo": "Construí agentes de IA con mi API en OpenClaw (Aquí está cómo)"
+    }
+  ],
+  "relacionados": [
+    "llm-y-tokens",
+    "harness-engineering",
+    "rag",
+    "escalado-horizontal-y-balanceo",
+    "circuit-breaker-y-fallos-en-cascada"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un embudo con peticiones de distinta dificultad que entran por un lado y salen hacia modelos baratos o caros, con un contador de gasto. Un enchufe central con la interfaz y varios conectores intercambiables (nube, local, simulado), y un modelo principal con un interruptor de fallo que activa el de respaldo.",
+    "interaccion": "El usuario lanza peticiones fáciles y difíciles, ajusta la regla de enrutado y el presupuesto, tumba el modelo principal y ve cómo entra el respaldo y cómo cambia el gasto."
+  }
+}

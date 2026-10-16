@@ -1,0 +1,271 @@
+{
+  "id": "git-ramas-y-merge",
+  "familia_id": "herramientas",
+  "orden": 1,
+  "simbolo": "Git",
+  "titulo": "Git: branches, merge and conflicts",
+  "sinonimos": [
+    "Git",
+    "branch",
+    "rama",
+    "merge",
+    "fusión",
+    "merge conflict",
+    "conflicto de merge",
+    "main",
+    "checkout",
+    "commit",
+    "upstream",
+    "version control",
+    "control de versiones"
+  ],
+  "resumen": "In Git a branch is an independent line of history that starts from a commit, and it serves to work on something without touching the main branch. When finished it is combined with merge; if two branches changed the same lines, Git doesn't decide for you and the conflict has to be resolved by hand.",
+  "puntos_clave": [
+    "A branch is an independent line of commits from a common point; main acts as the trunk",
+    "One branch per task keeps the team from stepping on each other and lets you discard experiments at no risk",
+    "git checkout -b creates and activates a branch; the first push with -u creates it on the remote and links them",
+    "Merge combines two lines using their common ancestor; changes in different areas join on their own",
+    "A conflict arises when two branches edit the same lines differently, and a person resolves it",
+    "Short branches and frequent syncing with main reduce conflicts"
+  ],
+  "matices": [
+    "If main hasn't moved since the branch left it, Git creates no merge commit: it just moves the label forward (fast-forward).",
+    "`git switch` has split branch switching off from `checkout` since 2019; the video uses the classic form, which still works."
+  ],
+  "video": {
+    "id": "QvmjNtrFiuk",
+    "titulo": "Cómo Aprender a Programar Desde Cero | Curso Completo de Introducción a la Programación",
+    "inicio": "57:01",
+    "segundos": 3421,
+    "url": "https://www.youtube.com/watch?v=QvmjNtrFiuk&t=3421s",
+    "que_cuenta": "Draws the fork in the history, explains what branches are for on a team and creates a new one in the terminal.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Introducción"
+      },
+      {
+        "inicio": 44,
+        "titulo": "Pensamiento Lógico"
+      },
+      {
+        "inicio": 626,
+        "titulo": "Operaciones Booleanas"
+      },
+      {
+        "inicio": 1031,
+        "titulo": "Pseudocódigo y Diagramas"
+      },
+      {
+        "inicio": 1408,
+        "titulo": "Introducción a TypeScript"
+      },
+      {
+        "inicio": 1547,
+        "titulo": "Node y NVM"
+      },
+      {
+        "inicio": 1805,
+        "titulo": "Proyecto con NPM"
+      },
+      {
+        "inicio": 2075,
+        "titulo": "Tipos con TypeScript"
+      },
+      {
+        "inicio": 2360,
+        "titulo": "Introducción a Git"
+      },
+      {
+        "inicio": 2506,
+        "titulo": "Commits y cambios"
+      },
+      {
+        "inicio": 2844,
+        "titulo": "Repositorios Remotos"
+      },
+      {
+        "inicio": 3189,
+        "titulo": "Fichero .gitignore"
+      },
+      {
+        "inicio": 3421,
+        "titulo": "Ramas"
+      },
+      {
+        "inicio": 3771,
+        "titulo": "Merge y Conflictos"
+      },
+      {
+        "inicio": 4237,
+        "titulo": "Clonar repositorios"
+      },
+      {
+        "inicio": 4373,
+        "titulo": "Arquitectura aplicación moderna"
+      },
+      {
+        "inicio": 4804,
+        "titulo": "Frontend"
+      },
+      {
+        "inicio": 5284,
+        "titulo": "Backend"
+      },
+      {
+        "inicio": 5736,
+        "titulo": "Bases de Datos"
+      },
+      {
+        "inicio": 6095,
+        "titulo": "Validación de Datos"
+      },
+      {
+        "inicio": 6411,
+        "titulo": "Proyecto con tRPC"
+      },
+      {
+        "inicio": 6913,
+        "titulo": "Llamadas a tRPC"
+      },
+      {
+        "inicio": 7247,
+        "titulo": "tRPC Adapters"
+      },
+      {
+        "inicio": 7455,
+        "titulo": "Procedures en tRPC"
+      },
+      {
+        "inicio": 7952,
+        "titulo": "Añadiendo más procedures"
+      },
+      {
+        "inicio": 8245,
+        "titulo": "Introducción de Vue"
+      },
+      {
+        "inicio": 8690,
+        "titulo": "Completando funcionalidades"
+      },
+      {
+        "inicio": 9037,
+        "titulo": "Vue Router"
+      },
+      {
+        "inicio": 9325,
+        "titulo": "Base de datos con Supabase"
+      },
+      {
+        "inicio": 9646,
+        "titulo": "Usando SQL"
+      },
+      {
+        "inicio": 9847,
+        "titulo": "Despedida"
+      }
+    ]
+  },
+  "relacionados": [
+    "calidad-automatica-del-codigo",
+    "devops-y-ci-cd",
+    "feature-flags",
+    "infraestructura-como-codigo"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A graph of commits as connected nodes, with branch labels that shift as commits are created, and two columns of code over a common ancestor with the modified lines highlighted.",
+    "interaccion": "The user creates branches, adds commits and merges them; when editing the same line on two branches the conflict opens and they can choose one version, mix them or write another."
+  },
+  "idea": "So each task moves on in isolation and main stays trustworthy; the price is that merging is deliberate, and the later a branch is merged, the likelier it clashes.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A trunk and its detours",
+        "texto": "`main` is the **trunk**, the state considered good. The other branches are short-lived **detours**: a feature, a fix, an experiment. If it goes badly you drop it; if it goes well, it's merged into main.",
+        "icono": "ramas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "A branch is a movable label",
+      "texto": "Git's history is a chain of commits, each pointing to the previous one. A branch is, at heart, a movable label on a commit."
+    },
+    {
+      "titulo": "Two paths, no interference",
+      "texto": "When you create another branch, what you do in one doesn't show in the other until you decide to join them. With a branch per task, everyone moves at their own pace and integration is deliberate."
+    },
+    {
+      "titulo": "Create and push the branch",
+      "texto": "`git checkout -b name` (or `git switch -c name`) creates a branch and switches to it. The first time, `git push -u origin name` creates it on the remote and links the two."
+    },
+    {
+      "titulo": "Merge using the common ancestor",
+      "texto": "Meanwhile main may have moved on. Git compares both lines against their last common ancestor and combines what each changed: if they touched different areas, the merge is automatic."
+    },
+    {
+      "titulo": "A person resolves a conflict",
+      "texto": "If both changed the same lines, Git stops and marks both versions. You pick one, blend them or write another, delete the delimiters, add the file and commit."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Merging: without and with a conflict",
+    "intro": "Same merge, two outcomes. Switch it in the machine with “The two branches change”.",
+    "columnas": [
+      "Different lines",
+      "The same line"
+    ],
+    "filas": [
+      {
+        "criterio": "When it happens",
+        "valores": [
+          "Each branch touched a different area of the file",
+          "Both changed the same lines in different ways"
+        ]
+      },
+      {
+        "criterio": "What Git does",
+        "valores": [
+          "Joins them on its own and a merge commit with two parents appears",
+          "Stops and marks both versions in the file between delimiters"
+        ]
+      },
+      {
+        "criterio": "Who decides",
+        "valores": [
+          "Nobody: the merge is automatic",
+          "A person: Git can't guess the intent"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Resolving a conflict blindly",
+    "texto": "A conflict resolved without looking can break behavior even though the merge finishes. After resolving it, **check that it compiles and passes the tests**."
+  },
+  "cuando": {
+    "si": [
+      "You work in a team: a **branch per task** keeps people from stepping on each other.",
+      "You want to try an **experiment** and be able to drop it with no consequences.",
+      "You want integration to be **deliberate**, not accidental."
+    ],
+    "no": [
+      "Branches that come off other branches **are possible**; having all of them start from main is a simplicity recommendation, not a Git rule.",
+      "Merge is one way to integrate; there are others, like **rebase**, not covered here."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "What a conflict looks like",
+      "texto": "For example, one branch changes a sum and the other turns it into a subtraction. Git can't guess the intent and leaves both versions in the file between delimiters."
+    },
+    {
+      "titulo": "How to have fewer conflicts",
+      "texto": "Short branches help, as does pulling main's changes often and splitting the work so you don't edit the same code at the same time."
+    }
+  ]
+}

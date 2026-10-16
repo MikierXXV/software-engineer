@@ -1,0 +1,26 @@
+{
+  "mecanica": "curva-de-coste",
+  "tipo": "comparar",
+  "parametros": {
+    "modo": "notacion",
+    "alternativa": "A chart with input size horizontally and operations vertically. It plots constant, logarithmic, linear, n log n and quadratic cost curves; a slider picks a size n and reads each curve there. The function f(n) = 2n + 30 is also compared with c times n: with a constant c above two, c times n ends up above f from some point x zero on, which is why f is linear.",
+    "resolucion": "Asymptotic notation ignores constants and looks at how cost grows with size. Saying f is O(n) means that, with a suitable constant c, c·n ends up above f from some size on; constants do not change the family.",
+    "rotulos": {
+      "ctl_n": "Size n",
+      "ctl_c": "Constant c",
+      "eje_x": "Input size (n)",
+      "eje_y": "Operations",
+      "s_cuad": "n²",
+      "s_nlog": "n log n",
+      "s_lin": "n",
+      "s_log": "log n",
+      "s_uno": "1",
+      "s_f": "f(n)",
+      "s_cota": "{c}·n",
+      "x0": "x₀ = {x0}",
+      "lec_valores": "With n = {n}: the constant costs {uno}, log n {log}, n {lin}, n log n {nlog} and n² {cuad} operations.",
+      "lec_cota": "With c = {c}, c·n beats f(n) = 2n + 30 from n = {x0} on: f is O(n).",
+      "lec_cota_nunca": "With c = {c}, c·n never beats f(n) = 2n + 30: raise the constant above 2."
+    }
+  }
+}

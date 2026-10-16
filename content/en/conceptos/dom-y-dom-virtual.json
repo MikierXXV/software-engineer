@@ -1,0 +1,128 @@
+{
+  "id": "dom-y-dom-virtual",
+  "familia_id": "frontend",
+  "orden": 2,
+  "simbolo": "DOM",
+  "titulo": "DOM and virtual DOM",
+  "sinonimos": [
+    "DOM",
+    "Document Object Model",
+    "virtual DOM",
+    "reconciliation",
+    "reconciliación",
+    "diffing",
+    "node tree",
+    "árbol de nodos",
+    "React",
+    "Vue"
+  ],
+  "resumen": "The DOM is the live version of the page that the browser keeps in memory as a tree of nodes, and it is what code modifies, not the HTML file. Touching it often is expensive, so frameworks like React or Vue work first on a lightweight copy and apply to the real DOM only what changed.",
+  "puntos_clave": [
+    "HTML is a file; the DOM is its live representation in memory",
+    "Code changes the browser's DOM, not the server's file, and the changes are lost on reload",
+    "Writing many separate changes to the real DOM is expensive",
+    "The virtual DOM compares two versions of a lightweight copy and applies only the differences",
+    "Angular doesn't use it: it updates the DOM incrementally"
+  ],
+  "matices": [
+    "The example counts writes as a simplification. The browser already batches several consecutive writes before repainting; what is really expensive is interleaving reads of measurements between writes, because it forces a recalculation each time.",
+    "The virtual DOM was popularized by React from 2013 and Vue adopted it later; others, like Svelte or Solid, do without it."
+  ],
+  "video": {
+    "id": "Rla0IMxIlNc",
+    "titulo": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+    "inicio": "03:37",
+    "segundos": 217,
+    "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=217s",
+    "que_cuenta": "Distinguishes HTML as the blueprint from the DOM as the already built structure you interact with."
+  },
+  "relacionados": [
+    "del-url-a-la-pagina",
+    "event-loop",
+    "arboles-heaps-y-tries",
+    "renderizado-csr-ssr-ssg",
+    "observer"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two trees, one virtual and one real, with the nodes that differ highlighted and a counter of operations on the real DOM.",
+    "interaccion": "The user edits a text or adds an element in the virtual tree and compares how many writes the real DOM needs if they are applied one by one or after reconciliation."
+  },
+  "idea": "The DOM is the page's live version in memory, and it's what code changes, not the HTML. Touching it often is costly; the virtual DOM batches changes and writes only the difference.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "The plans and the finished house",
+        "texto": "The HTML is the **plans**; the DOM, the **finished house**. You can paint a wall of the house from JavaScript, but the server's plans stay the same.",
+        "icono": "mapa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "HTML is text",
+      "texto": "An HTML file describes a structure. When it parses it, the browser builds in memory a tree with one node per element: the **DOM**."
+    },
+    {
+      "titulo": "Code changes the DOM",
+      "texto": "From JavaScript you find a node, hide it or change its text or color, and the screen reflects it. The server's file doesn't change: those modifications live in the browser."
+    },
+    {
+      "titulo": "Changing the DOM costs",
+      "texto": "In an interactive application the DOM changes constantly, and each change may force the browser to recalculate positions and repaint. The bigger the page, the more it costs."
+    },
+    {
+      "titulo": "A light copy gets changed",
+      "texto": "React and Vue, among others, modify a light representation in memory: a tree of objects with no painting cost."
+    },
+    {
+      "titulo": "It reconciles",
+      "texto": "When the copy settles, it's compared with the previous one, the differing nodes are worked out and only that difference is written to the real DOM. Comparing and deciding is called **reconciliation**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Three changes: direct or with a light copy",
+    "lenguaje": "ts",
+    "intro": "The same element's text changes three times in a row. Each variant is a complete program that counts the writes to the real DOM.",
+    "variantes": [
+      {
+        "etiqueta": "Straight to the DOM",
+        "codigo": "const list = document.createElement(\"ul\")\nfor (const name of [\"A\", \"B\", \"C\"]) {\n  const li = document.createElement(\"li\")\n  li.textContent = name\n  list.append(li)\n}\n\nlet writes = 0\nfunction write(li: Element, text: string): void {\n  li.textContent = text\n  writes += 1                     // each write may force a recalculation and a repaint\n}\n\nconst first = list.children[0]\nwrite(first, \"A1\")\nwrite(first, \"A2\")\nwrite(first, \"A3\")\nconsole.log(writes)               // 3: three writes to the real DOM",
+        "nota": "Each change is a real write: three writes."
+      },
+      {
+        "etiqueta": "With a light copy",
+        "codigo": "type VNode = { text: string }\n\nconst previous: VNode[] = [{ text: \"A\" }, { text: \"B\" }, { text: \"C\" }]\nconst virtual: VNode[] = previous.map((n) => ({ ...n }))   // the light copy: just objects, nothing to paint\n\nconst list = document.createElement(\"ul\")\nconst items = previous.map((n) => {\n  const li = document.createElement(\"li\")\n  li.textContent = n.text\n  list.append(li)\n  return li\n})\n\nvirtual[0].text = \"A1\"\nvirtual[0].text = \"A2\"\nvirtual[0].text = \"A3\"                                     // three changes, in memory only\n\nlet writes = 0\nfunction reconcile(oldTree: VNode[], newTree: VNode[]): void {\n  newTree.forEach((n, i) => {                              // comparing has its own cost\n    if (n.text !== oldTree[i].text) {\n      items[i].textContent = n.text                        // only what changed is written\n      writes += 1\n    }\n  })\n}\n\nreconcile(previous, virtual)\nconsole.log(writes)                                        // 1: a single write to the real DOM",
+        "nota": "Changes are noted in the copy; when reconciling, only the difference is written. The comparison has its own cost."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: a mini-example from this site, not from the video; it isn't the real React or Vue algorithm."
+  },
+  "error_tipico": {
+    "titulo": "Confusing the DOM with the HTML file",
+    "texto": "They look alike, but changing the DOM from JavaScript **doesn't touch the server's file**: the changes are lost on reload. The distinction matters as soon as the page stops being static. Try it in the machine with “How changes are applied”."
+  },
+  "cuando": {
+    "si": [
+      "An application with **lots of interaction**, where the DOM changes constantly.",
+      "Several changes that can be **batched** into few writes."
+    ],
+    "no": [
+      "Comparing trees **also costs**: it's not a universal solution.",
+      "There are approaches without a virtual DOM: **Angular** detects changes and updates the DOM incrementally."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Fewer writes, no meaningless intermediate states",
+      "texto": "Several changes are batched into few writes, which avoids pointless intermediate states."
+    },
+    {
+      "titulo": "One strategy among several",
+      "texto": "Think of it as one strategy among several, useful in some cases and dispensable in others: some frameworks reach good performance without a virtual tree."
+    }
+  ]
+}

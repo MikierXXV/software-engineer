@@ -1,0 +1,160 @@
+{
+  "id": "tipos-de-bases-de-datos",
+  "familia_id": "bases-de-datos",
+  "orden": 1,
+  "simbolo": "DB",
+  "titulo": "Bases de datos relacionales y no relacionales",
+  "sinonimos": [
+    "relacional",
+    "no relacional",
+    "SQL",
+    "NoSQL",
+    "documental",
+    "clave-valor",
+    "grafos",
+    "series temporales",
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "Redis",
+    "Neo4j",
+    "InfluxDB",
+    "clave foránea"
+  ],
+  "resumen": "Las bases de datos se agrupan en familias según cómo guardan la información: tablas con relaciones, documentos, pares clave-valor, grafos o series temporales. No hay una mejor para todo; cada una encaja con un tipo de datos y de consulta, y es habitual combinar varias en un mismo producto.",
+  "idea": "No hay una base óptima para todo: cada familia —relacional, documental, clave-valor, grafos, series temporales— resuelve bien un tipo de datos y de consulta.",
+  "pasos": [
+    {
+      "titulo": "Relacional: tablas enlazadas",
+      "texto": "Cada tabla describe un tipo de entidad, las columnas son atributos y cada fila un caso. Las tablas se **enlazan** entre sí por identificadores. El modelo lo propuso Edgar Codd en 1970."
+    },
+    {
+      "titulo": "El motor impide huérfanos",
+      "texto": "Una clave foránea solo admite identificadores que existan en otra tabla, así que el propio motor impide dejar registros huérfanos o borrar algo a lo que otro apunta."
+    },
+    {
+      "titulo": "Relacional no es SQL",
+      "texto": "SQL es un lenguaje de consulta que también pueden ofrecer bases de otro tipo. Por eso se habla mejor de relacional y no relacional que de SQL y NoSQL."
+    },
+    {
+      "titulo": "Bajo «no relacional», muchos diseños",
+      "texto": "Documentales, clave-valor, de grafos y de series temporales: diseños muy distintos, cada uno hecho para un tipo de dato y de consulta."
+    },
+    {
+      "titulo": "Elegir no es una carrera",
+      "texto": "Parte de lo conocido y fiable, que en muchos casos es una relacional, y cambia solo cuando la forma de los datos, el volumen o el tipo de consulta lo pidan."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Las cinco familias, de un vistazo",
+    "columnas": [
+      "Cómo guarda",
+      "Brilla en"
+    ],
+    "filas": [
+      {
+        "criterio": "Relacional (PostgreSQL, MySQL)",
+        "valores": [
+          "Tablas con columnas fijas, enlazadas por claves foráneas",
+          "Consistencia y estructura; cuesta más cambiar el esquema o repartir los datos"
+        ]
+      },
+      {
+        "criterio": "Documental (MongoDB)",
+        "valores": [
+          "Objetos tipo JSON sin esquema cerrado",
+          "Productos que todavía cambian; la aplicación gestiona relaciones e integridad"
+        ]
+      },
+      {
+        "criterio": "Clave-valor (Redis)",
+        "valores": [
+          "Un diccionario enorme: pides una clave y obtienes el valor",
+          "Cachés y sesiones, con claves diseñadas según las consultas previstas"
+        ]
+      },
+      {
+        "criterio": "Grafos (Neo4j)",
+        "valores": [
+          "Nodos y aristas, con operaciones como el camino más corto",
+          "Redes sociales y mapas"
+        ]
+      },
+      {
+        "criterio": "Series temporales (InfluxDB)",
+        "valores": [
+          "Mediciones con marca de tiempo",
+          "Absorber muchas mediciones y consultarlas por intervalos, como las métricas de monitorización"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Buscar la base óptima para todo",
+    "texto": "No existe: una pregunta como «amigos de amigos» es natural en un grafo; en clave-valor no se puede pedir tal cual, y la aplicación tendría que traer listas y cruzarlas a mano. Un mismo producto puede guardar pagos en una relacional y la actividad de los usuarios o una caché en otra. Pruébalo en la máquina: «Consulta» → «Amigos de amigos»."
+  },
+  "cuando": {
+    "si": [
+      "Empiezas y no tienes razones para otra cosa: **parte de una relacional**, conocida y fiable.",
+      "La forma de los datos, el volumen o el tipo de consulta **ya no encajan**: considera otra familia.",
+      "Distintas partes del producto piden cosas distintas: combina varias bases."
+    ],
+    "no": [
+      "Documentales: la aplicación se encarga de las relaciones y de la integridad.",
+      "Clave-valor: buscar por otra cosa que la clave es costoso.",
+      "Relacionales: cambiar el esquema o repartir los datos entre máquinas resulta más trabajoso."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Redis y la memoria",
+      "texto": "Redis trabaja en memoria, pero puede volcar los datos a disco; y hay almacenes clave-valor pensados para disco desde el principio, como RocksDB o DynamoDB."
+    },
+    {
+      "titulo": "SQL y NoSQL, una etiqueta corriente",
+      "texto": "Es la pareja de nombres más extendida, pero mezcla un lenguaje con un modelo: por eso conviene hablar de relacional y no relacional."
+    }
+  ],
+  "puntos_clave": [
+    "Relacional: tablas con columnas fijas, relaciones entre ellas y consistencia impuesta por el motor mediante claves foráneas",
+    "Relacional no equivale a SQL: SQL es un lenguaje; lo relacional es el modelo de tablas y relaciones",
+    "Documental: objetos tipo JSON con esquema flexible, a costa de gestionar relaciones y consistencia en la aplicación",
+    "Clave-valor: acceso muy rápido por clave, pero consultas limitadas a lo que el diseño de claves permita",
+    "Grafos y series temporales resuelven bien un problema concreto: relaciones complejas o mediciones en el tiempo",
+    "No existe una base óptima para todo; combinar varias en un producto es normal"
+  ],
+  "matices": [
+    "La preferencia por lo relacional como opción por defecto y la crítica a la división SQL frente a NoSQL son valoraciones del autor, aunque muy extendidas.",
+    "Los ejemplos de qué empresa usa qué base y la oferta de cada producto son datos del momento de los vídeos y pueden haber cambiado.",
+    "Las fuentes tratan por separado documentales, clave-valor, grafos y series temporales; en la práctica hay productos multimodelo que mezclan varias.",
+    "«Relacional» no viene de los enlaces entre tablas, como a veces se explica, sino de la «relación» matemática del modelo de Codd: cada tabla es una relación."
+  ],
+  "video": {
+    "id": "xz1fJ7M2g-o",
+    "titulo": "Todo lo que necesitas saber sobre Bases de Datos en 25 minutos",
+    "inicio": "02:04",
+    "segundos": 124,
+    "url": "https://www.youtube.com/watch?v=xz1fJ7M2g-o&t=124s",
+    "que_cuenta": "Presenta el modelo relacional, sus tablas y su capacidad de relacionar entidades, y aclara la confusión con SQL."
+  },
+  "tambien_en": [
+    {
+      "id": "vvsqP1f1JJs",
+      "titulo": "5 Bases de Datos que DEBERÍAS CONOCER (como Ingeniero de Software)"
+    }
+  ],
+  "relacionados": [
+    "normalizacion",
+    "indices-de-base-de-datos",
+    "teorema-cap",
+    "modelado-por-patrones-de-acceso",
+    "replicacion-y-sharding"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Cuatro paneles con el mismo dato, un usuario y sus amigos, representado como tabla, documento, par clave-valor y grafo, más una serie temporal de una métrica.",
+    "interaccion": "El usuario elige una consulta (por identificador, por atributo, amigos de amigos, media por hora) y ve qué familias la resuelven con facilidad y cuáles obligan a recorrerlo todo."
+  }
+}

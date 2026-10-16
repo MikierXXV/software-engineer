@@ -1,0 +1,294 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "A sentence —cat, crossed, street, because, tired— with a chosen word at the bottom and the others in a row above. The chosen word spreads its attention with arcs of different thickness: “tired” attends mostly to “cat”, even though they are far apart, and “crossed” attends to “cat” and “street”. The weights are illustrative.",
+    "resolucion": "Attention lets each word decide which others to look at and how much, regardless of distance: that is how “tired” gets tied to “cat” and the text comes out coherent.",
+    "controles": [
+      {
+        "id": "palabra",
+        "etiqueta": "Word that attends",
+        "opciones": [
+          {
+            "id": "cansado",
+            "etiqueta": "tired"
+          },
+          {
+            "id": "cruzo",
+            "etiqueta": "crossed",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "cruzo",
+                  "x": 50,
+                  "y": 82,
+                  "etiqueta": "crossed",
+                  "tipo": "ficha",
+                  "rol": "acento"
+                },
+                {
+                  "id": "cansado",
+                  "x": 36,
+                  "y": 16,
+                  "etiqueta": "tired",
+                  "tipo": "ficha",
+                  "rol": "neutro"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cansado",
+                  "a": "gato",
+                  "quitar": true
+                },
+                {
+                  "de": "cansado",
+                  "a": "cruzo",
+                  "quitar": true
+                },
+                {
+                  "de": "cansado",
+                  "a": "calle",
+                  "quitar": true
+                },
+                {
+                  "de": "cansado",
+                  "a": "porque",
+                  "quitar": true
+                },
+                {
+                  "de": "cruzo",
+                  "a": "gato",
+                  "grosor": 3,
+                  "oculto": true
+                },
+                {
+                  "de": "cruzo",
+                  "a": "calle",
+                  "grosor": 2,
+                  "oculto": true
+                },
+                {
+                  "de": "cruzo",
+                  "a": "cansado",
+                  "grosor": 1,
+                  "oculto": true
+                },
+                {
+                  "de": "cruzo",
+                  "a": "porque",
+                  "grosor": 1,
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Each word of the sentence is a token. To understand “crossed”, the model has to know which of the others it refers to.",
+                  "activos": [
+                    "cruzo"
+                  ]
+                },
+                {
+                  "texto": "Attention: “crossed” works out how much to look at each of the other words. Each figure is a weight.",
+                  "activos": [
+                    "cruzo"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "cruzo",
+                      "a": "gato",
+                      "etiqueta": "0.55"
+                    },
+                    {
+                      "de": "cruzo",
+                      "a": "calle",
+                      "etiqueta": "0.30"
+                    },
+                    {
+                      "de": "cruzo",
+                      "a": "cansado",
+                      "etiqueta": "0.10"
+                    },
+                    {
+                      "de": "cruzo",
+                      "a": "porque",
+                      "etiqueta": "0.05"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The weights add up to 1. The thickness of each arc shows how much that word counts toward the chosen one’s meaning.",
+                  "muestra": [
+                    "cruzo>gato",
+                    "cruzo>calle",
+                    "cruzo>cansado",
+                    "cruzo>porque"
+                  ],
+                  "activos": [
+                    "cruzo"
+                  ]
+                },
+                {
+                  "texto": "“crossed” looks at “cat”, the one crossing, and then at “street”, what is crossed. Each word asks something different.",
+                  "muestra": [
+                    "cruzo>gato",
+                    "cruzo>calle",
+                    "cruzo>cansado",
+                    "cruzo>porque"
+                  ],
+                  "activos": [
+                    "cruzo",
+                    "gato"
+                  ]
+                },
+                {
+                  "texto": "The weights in this example are illustrative: in a real model they change in every layer and every attention head.",
+                  "muestra": [
+                    "cruzo>gato",
+                    "cruzo>calle",
+                    "cruzo>cansado",
+                    "cruzo>porque"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "gato",
+        "x": 10,
+        "y": 16,
+        "etiqueta": "cat",
+        "tipo": "ficha"
+      },
+      {
+        "id": "cruzo",
+        "x": 36,
+        "y": 16,
+        "etiqueta": "crossed",
+        "tipo": "ficha"
+      },
+      {
+        "id": "calle",
+        "x": 62,
+        "y": 16,
+        "etiqueta": "street",
+        "tipo": "ficha"
+      },
+      {
+        "id": "porque",
+        "x": 88,
+        "y": 16,
+        "etiqueta": "because",
+        "tipo": "ficha"
+      },
+      {
+        "id": "cansado",
+        "x": 50,
+        "y": 82,
+        "etiqueta": "tired",
+        "tipo": "ficha",
+        "rol": "acento"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cansado",
+        "a": "gato",
+        "grosor": 3,
+        "oculto": true
+      },
+      {
+        "de": "cansado",
+        "a": "cruzo",
+        "grosor": 1,
+        "oculto": true
+      },
+      {
+        "de": "cansado",
+        "a": "calle",
+        "grosor": 1,
+        "oculto": true
+      },
+      {
+        "de": "cansado",
+        "a": "porque",
+        "grosor": 1,
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Each word of the sentence is a token. To understand “tired”, the model has to know which of the others it refers to.",
+        "activos": [
+          "cansado"
+        ]
+      },
+      {
+        "texto": "Attention: “tired” works out how much to look at each of the other words. Each figure is a weight.",
+        "activos": [
+          "cansado"
+        ],
+        "mensajes": [
+          {
+            "de": "cansado",
+            "a": "gato",
+            "etiqueta": "0.62"
+          },
+          {
+            "de": "cansado",
+            "a": "cruzo",
+            "etiqueta": "0.16"
+          },
+          {
+            "de": "cansado",
+            "a": "porque",
+            "etiqueta": "0.12"
+          },
+          {
+            "de": "cansado",
+            "a": "calle",
+            "etiqueta": "0.10"
+          }
+        ]
+      },
+      {
+        "texto": "The weights add up to 1. The thickness of each arc shows how much that word counts toward the chosen one’s meaning.",
+        "muestra": [
+          "cansado>gato",
+          "cansado>cruzo",
+          "cansado>porque",
+          "cansado>calle"
+        ],
+        "activos": [
+          "cansado"
+        ]
+      },
+      {
+        "texto": "“tired” looks mostly at “cat”, even with words in between: attention does not depend on closeness.",
+        "muestra": [
+          "cansado>gato",
+          "cansado>cruzo",
+          "cansado>porque",
+          "cansado>calle"
+        ],
+        "activos": [
+          "cansado",
+          "gato"
+        ]
+      },
+      {
+        "texto": "The weights in this example are illustrative: in a real model they change in every layer and every attention head.",
+        "muestra": [
+          "cansado>gato",
+          "cansado>cruzo",
+          "cansado>porque",
+          "cansado>calle"
+        ]
+      }
+    ]
+  }
+}

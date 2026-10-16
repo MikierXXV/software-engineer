@@ -1,0 +1,160 @@
+{
+  "id": "cache",
+  "familia_id": "arquitectura",
+  "orden": 3,
+  "simbolo": "$",
+  "titulo": "Caché e invalidación",
+  "sinonimos": [
+    "caché",
+    "cache",
+    "invalidación",
+    "cache invalidation",
+    "redis",
+    "memcached",
+    "acierto y fallo",
+    "cache hit",
+    "cache miss",
+    "ttl",
+    "caducidad",
+    "feed precalculado",
+    "réplicas de lectura",
+    "sharding"
+  ],
+  "resumen": "Una caché guarda en una capa rápida lo que ya se calculó o se leyó para no repetir el trabajo. Su valor depende de que se lea mucho más de lo que se escribe, y su dificultad real es decidir cuándo una copia deja de valer.",
+  "idea": "Una caché guarda en una capa rápida lo que ya se leyó o se calculó para no repetir el trabajo; lo difícil no es guardar, es decidir cuándo una copia deja de valer.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "La nevera de casa",
+        "texto": "Abrirla es inmediato; ir al supermercado, no. Mientras lo de dentro siga bueno, no sales de casa. Cuando la leche caduca —o alguien cambió la compra— la copia ya no vale: eso es **invalidar**.",
+        "icono": "nevera"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "El primer cuello de botella",
+      "texto": "La base de datos suele serlo. Si el nombre de un usuario casi nunca cambia, preguntárselo en cada petición es **trabajo desperdiciado**."
+    },
+    {
+      "titulo": "Se guarda la respuesta",
+      "texto": "En una capa rápida, normalmente en memoria. Las lecturas siguientes salen de ahí."
+    },
+    {
+      "titulo": "Acierto o fallo",
+      "texto": "Una lectura que la encuentra es un **acierto**; la que no, un **fallo** y debe ir a la fuente."
+    },
+    {
+      "titulo": "Dentro de la app o aparte",
+      "texto": "Puede vivir en la propia aplicación o ser un servicio aparte, como **Redis** o **Memcached**, compartido por todas las réplicas."
+    },
+    {
+      "titulo": "El resultado",
+      "texto": "Aunque crezca el número de peticiones, la presión sobre la base crece **mucho más despacio**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "El problema: la copia se queda vieja",
+    "intro": "Por eso hay que elegir una estrategia de invalidación. **Cada una compra una cosa y sacrifica otra.**",
+    "columnas": [
+      "Borrar al escribir",
+      "Caducar por tiempo"
+    ],
+    "filas": [
+      {
+        "criterio": "Cómo funciona",
+        "valores": [
+          "Se borra la entrada cada vez que se escribe el dato original; la lectura siguiente la rellena con el valor nuevo",
+          "Pasado un plazo, la copia se descarta y se vuelve a consultar"
+        ]
+      },
+      {
+        "criterio": "Lo que compra",
+        "valores": [
+          "Datos frescos",
+          "Simplicidad"
+        ]
+      },
+      {
+        "criterio": "Lo que sacrifica",
+        "valores": [
+          "El código que escribe tiene que conocer la caché",
+          "Admite lecturas desactualizadas durante ese plazo"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Montar una caché sin medir antes",
+    "texto": "Si los datos se escriben sin parar, la caché se invalida casi a cada paso: **aporta poco y añade complejidad**. Conviene medir la proporción entre lecturas y escrituras antes de montarla. Pruébalo en la máquina: sube las escrituras."
+  },
+  "cuando": {
+    "si": [
+      "Cargas de **lectura alta** con **escrituras raras**.",
+      "Datos que casi nunca cambian, como el nombre de un usuario."
+    ],
+    "no": [
+      "Datos que se **escriben sin parar**.",
+      "Si no has medido la proporción entre lecturas y escrituras."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Adelantar el trabajo: el feed precalculado",
+      "texto": "Un feed de recomendaciones se puede recalcular en segundo plano y dejarlo preparado, de modo que abrir la aplicación solo requiere leer una lista ya hecha. Se gana velocidad a costa de cierto desfase."
+    },
+    {
+      "titulo": "Una CDN",
+      "texto": "Es, en esencia, una caché repartida por el mundo."
+    },
+    {
+      "titulo": "Cuando la caché no basta",
+      "texto": "La base se escala con **réplicas de lectura**, que atienden consultas, y con **sharding**, que reparte los datos entre servidores. Ambas son bastante más delicadas que sumar réplicas de un servidor sin estado."
+    }
+  ],
+  "puntos_clave": [
+    "Guarda en una capa rápida el resultado de lecturas frecuentes para no repetirlas",
+    "Puede ser local a la aplicación o un servicio compartido como Redis o Memcached",
+    "La dificultad está en la invalidación: cuándo borrar o refrescar una copia",
+    "Borrar al escribir mantiene frescura pero acopla; caducar por tiempo es simple pero admite datos viejos",
+    "Con muchas escrituras pierde casi todo su valor: medir antes la proporción entre lecturas y escrituras",
+    "Precalcular en segundo plano es la misma idea: respuesta rápida a cambio de algo de desfase"
+  ],
+  "matices": [
+    "Réplicas de lectura y sharding solo se nombran: su coste real (retraso de réplica, reparto de claves) queda fuera.",
+    "El feed precalculado es una simplificación del autor; los sistemas de recomendación reales son mucho más complejos."
+  ],
+  "video": {
+    "id": "2nEiIG-xca4",
+    "titulo": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+    "inicio": "09:47",
+    "segundos": 587,
+    "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=587s",
+    "que_cuenta": "Identifica la base de datos como cuello de botella y presenta la caché con dos formas de invalidarla."
+  },
+  "tambien_en": [
+    {
+      "id": "dbLQ_0Ivg4U",
+      "titulo": "El Diseño de Sistemas era Difícil hasta que Aprendí Esto"
+    },
+    {
+      "id": "8OcPdAbSKMU",
+      "titulo": "La INFRAESTRUCTURA detrás de TikTok"
+    }
+  ],
+  "relacionados": [
+    "cdn",
+    "replicacion-y-sharding",
+    "programacion-dinamica",
+    "diseno-de-sistemas",
+    "api-rest-y-metodos-http"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Cliente, caché y base de datos en fila; cada lectura pasa primero por la caché y se marca como acierto o fallo. Un contador muestra cuántas consultas llegan a la base y otro la edad de lo que se sirve.",
+    "interaccion": "El usuario ajusta la proporción de lecturas y escrituras, elige invalidar al escribir o caducar por tiempo, y observa la tasa de aciertos y cuántas lecturas devuelven un dato desfasado."
+  }
+}

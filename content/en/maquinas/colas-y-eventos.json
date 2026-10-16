@@ -1,0 +1,318 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A producer on the left and a service on the right. With no queue, a spike of requests goes straight to the service and overwhelms it. With a queue, requests pile up waiting and workers take them at their own pace. In the third option, an event bus delivers a notice to several subscribers and a new one is added without touching the producer.",
+    "resolucion": "A queue turns a spike into waiting, and an event bus decouples whoever produces from whoever listens; the price is complexity and answers that are no longer immediate.",
+    "controles": [
+      {
+        "id": "modo",
+        "etiqueta": "How it is served",
+        "opciones": [
+          {
+            "id": "directo",
+            "etiqueta": "Directly"
+          },
+          {
+            "id": "cola",
+            "etiqueta": "With a queue",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "cola",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Queue",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "origen",
+                  "a": "t1",
+                  "quitar": true
+                },
+                {
+                  "de": "origen",
+                  "a": "cola"
+                },
+                {
+                  "de": "cola",
+                  "a": "t1"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A spike arrives: 100 requests at once for a service that handles only a few at a time.",
+                  "activos": [
+                    "origen"
+                  ],
+                  "sub": {
+                    "origen": "spike: 100"
+                  }
+                },
+                {
+                  "texto": "Now the requests go into a queue, which accepts them all at once and holds them.",
+                  "mensajes": [
+                    {
+                      "de": "origen",
+                      "a": "cola",
+                      "etiqueta": "100"
+                    }
+                  ],
+                  "sub": {
+                    "cola": "waiting: 100"
+                  }
+                },
+                {
+                  "texto": "The worker takes tasks at its own pace, with nobody pushing it.",
+                  "mensajes": [
+                    {
+                      "de": "cola",
+                      "a": "t1",
+                      "etiqueta": "10 at a time"
+                    }
+                  ],
+                  "sub": {
+                    "cola": "waiting: 90"
+                  },
+                  "estados": {
+                    "t1": "ok"
+                  }
+                },
+                {
+                  "texto": "The spike has become waiting, not failure. The price is answers that stop being immediate.",
+                  "activos": [
+                    "cola"
+                  ],
+                  "sub": {
+                    "cola": "waiting: 40"
+                  }
+                },
+                {
+                  "texto": "If work keeps piling up, more workers are added without touching whoever produces.",
+                  "muestra": [
+                    "t2",
+                    "cola>t2"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "cola",
+                      "a": "t2",
+                      "etiqueta": "10 at a time"
+                    }
+                  ],
+                  "sub": {
+                    "cola": "waiting: 10"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "evento",
+            "etiqueta": "Event to many",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "origen",
+                  "x": 12,
+                  "y": 50,
+                  "etiqueta": "Producer",
+                  "sub": ""
+                },
+                {
+                  "id": "cola",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Event bus",
+                  "oculto": false
+                },
+                {
+                  "id": "t1",
+                  "x": 88,
+                  "y": 14,
+                  "etiqueta": "Billing",
+                  "sub": ""
+                },
+                {
+                  "id": "t2",
+                  "x": 88,
+                  "y": 50,
+                  "etiqueta": "Email",
+                  "oculto": false
+                },
+                {
+                  "id": "t3",
+                  "x": 88,
+                  "y": 86,
+                  "etiqueta": "Shipping",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "origen",
+                  "a": "t1",
+                  "quitar": true
+                },
+                {
+                  "de": "origen",
+                  "a": "cola"
+                },
+                {
+                  "de": "cola",
+                  "a": "t1"
+                },
+                {
+                  "de": "cola",
+                  "a": "t2",
+                  "oculto": false
+                },
+                {
+                  "de": "cola",
+                  "a": "t3",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The producer publishes a fact —“order created”— on a topic, without knowing who will listen.",
+                  "activos": [
+                    "origen"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "origen",
+                      "a": "cola",
+                      "etiqueta": "order created"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The bus delivers the event to every subscriber of the topic, each on its own.",
+                  "mensajes": [
+                    {
+                      "de": "cola",
+                      "a": "t1",
+                      "etiqueta": "order created"
+                    },
+                    {
+                      "de": "cola",
+                      "a": "t2",
+                      "etiqueta": "order created"
+                    }
+                  ]
+                },
+                {
+                  "texto": "A third subscriber, Shipping, is added without changing a line of the producer.",
+                  "muestra": [
+                    "t3",
+                    "cola>t3"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "cola",
+                      "a": "t3",
+                      "etiqueta": "order created"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The price: nobody sees the whole flow, and when a subscriber fails you have to hunt for it in its own logs.",
+                  "estados": {
+                    "t2": "error"
+                  },
+                  "sub": {
+                    "t2": "fails"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "origen",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Clients",
+        "sub": "no requests"
+      },
+      {
+        "id": "cola",
+        "x": 48,
+        "y": 50,
+        "etiqueta": "Queue",
+        "tipo": "cilindro",
+        "sub": "waiting: 0",
+        "oculto": true
+      },
+      {
+        "id": "t1",
+        "x": 88,
+        "y": 50,
+        "etiqueta": "Worker",
+        "sub": "handles few",
+        "rol": "acento"
+      },
+      {
+        "id": "t2",
+        "x": 88,
+        "y": 86,
+        "etiqueta": "Worker 2",
+        "oculto": true
+      },
+      {
+        "id": "t3",
+        "x": 88,
+        "y": 86,
+        "etiqueta": "Shipping",
+        "oculto": true
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "origen",
+        "a": "t1"
+      },
+      {
+        "de": "cola",
+        "a": "t2",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "A spike arrives: 100 requests at once for a service that handles only a few at a time.",
+        "activos": [
+          "origen"
+        ],
+        "sub": {
+          "origen": "spike: 100"
+        }
+      },
+      {
+        "texto": "With no queue, all go straight to the service and every client waits for its answer.",
+        "mensajes": [
+          {
+            "de": "origen",
+            "a": "t1",
+            "etiqueta": "100"
+          }
+        ]
+      },
+      {
+        "texto": "The service is overwhelmed: errors begin and requests are lost.",
+        "estados": {
+          "t1": "error"
+        },
+        "sub": {
+          "t1": "overwhelmed ✗"
+        }
+      }
+    ]
+  }
+}

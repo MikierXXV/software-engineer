@@ -1,0 +1,153 @@
+{
+  "id": "spec-driven-development",
+  "familia_id": "ia-agentes",
+  "orden": 8,
+  "simbolo": "SDD",
+  "titulo": "Spec-driven development (SDD)",
+  "sinonimos": [
+    "spec-driven development",
+    "desarrollo guiado por especificaciones",
+    "spec-first",
+    "spec-anchored",
+    "spec-as-source",
+    "EARS",
+    "Gherkin",
+    "especificación",
+    "requisitos"
+  ],
+  "resumen": "En el desarrollo guiado por especificaciones el artefacto principal es la especificación y la IA genera y valida el código a partir de ella. Hay tres grados de compromiso (spec-first, spec-anchored, spec-as-source) y formatos como EARS y Gherkin que convierten cada requisito en una prueba.",
+  "idea": "En el desarrollo guiado por especificaciones, el artefacto principal es la especificación: la IA genera y valida el código a partir de ella.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "La IA como compilador",
+        "texto": "Llevado al extremo, nadie tocaría el código, **solo la especificación**, como si la IA fuera un compilador. La comparación tiene límites: un modelo no es determinista.",
+        "icono": "fabrica"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "La especificación es el centro",
+      "texto": "Describe lo que el software debe hacer: historias de usuario, requisitos o una notación más formal."
+    },
+    {
+      "titulo": "La IA la traduce a código",
+      "texto": "Y comprueba que el resultado la cumple."
+    },
+    {
+      "titulo": "Especificar, implementar, validar",
+      "texto": "Y repetir. La calidad de lo primero decide la de lo último."
+    },
+    {
+      "titulo": "Cada requisito, verificable",
+      "texto": "Con formatos como EARS o Gherkin, cada requisito se corresponde casi uno a uno con un test."
+    },
+    {
+      "titulo": "Un formato fijo en el proyecto",
+      "texto": "Ninguno es obligatorio: lo importante es fijar uno y exigir a los agentes que lo sigan."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Tres grados de compromiso",
+    "intro": "Cuánto manda la especificación sobre el código.",
+    "columnas": [
+      "Spec-first",
+      "Spec-anchored",
+      "Spec-as-source"
+    ],
+    "filas": [
+      {
+        "criterio": "La especificación",
+        "valores": [
+          "Se escribe detallada, se delega la implementación y después el documento se olvida",
+          "Se conserva y se actualiza junto con el código, para poder evolucionar el producto",
+          "Es lo único que edita la persona"
+        ]
+      },
+      {
+        "criterio": "El código",
+        "valores": [
+          "Lo implementa la IA a partir de ella",
+          "Evoluciona junto con la especificación",
+          "Se regenera siempre desde la especificación, sin tocarlo a mano"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Dar una especificación vaga",
+    "texto": "Los requisitos vagos de un encargo de cliente hay que **afinarlos antes** de dárselos a un modelo: la calidad de la especificación decide la del código."
+  },
+  "cuando": {
+    "si": [
+      "Puedes escribir requisitos **verificables** y quieres que cada uno tenga su test.",
+      "Quieres que un revisor compruebe que **ningún requisito quedó sin prueba**.",
+      "Quieres que las personas revisen los escenarios antes de que se implemente nada."
+    ],
+    "no": [
+      "Un modelo no es determinista: dos ejecuciones pueden diferir, y la comparación con un compilador **flojea**.",
+      "Las herramientas afirman niveles que en la práctica no siempre cumplen: mira cómo trabajan de verdad."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "EARS",
+      "texto": "Una plantilla breve del estilo «cuando ocurra X, el sistema debe hacer Y». Cada requisito describe un comportamiento y se corresponde casi uno a uno con un test."
+    },
+    {
+      "titulo": "Gherkin",
+      "texto": "Escribe escenarios con una situación de partida, un suceso y un resultado esperado, con identificador. De cada uno se deriva una prueba, y las personas pueden revisarlos antes de implementar. También valen historias de usuario con criterios de aceptación."
+    },
+    {
+      "titulo": "SDD no es lo mismo que un arnés",
+      "texto": "SDD es un flujo concreto, no sinónimo de arnés: se puede montar un arnés que lo implemente, igual que otro para TDD."
+    }
+  ],
+  "puntos_clave": [
+    "La especificación, y no el código, es la fuente de verdad",
+    "Ciclo: especificar, implementar, validar y repetir; una especificación vaga da código incorrecto",
+    "Tres grados: spec-first (se usa y se olvida), spec-anchored (se mantiene) y spec-as-source (se regenera el código)",
+    "El modelo no es determinista: la analogía con un compilador tiene límites",
+    "EARS y Gherkin hacen cada requisito verificable y traducible a un test"
+  ],
+  "matices": [
+    "SDD es un enfoque joven y se presenta como una promesa; su eficacia frente a otros flujos no se demuestra en los vídeos.",
+    "Las definiciones cambian según la fuente, como reconoce el propio vídeo, y la descripción de herramientas concretas depende de versiones que pueden haber evolucionado.",
+    "EARS y Gherkin son opciones entre varias, no requisitos del método.",
+    "Los tres grados siguen la clasificación de Birgitta Böckeler (martinfowler.com, octubre de 2025). En ella, spec-first incluye que el código lo genere un asistente de IA; la misma autora observa que varias herramientas que dicen ir más allá se quedan en spec-first."
+  ],
+  "video": {
+    "id": "ElGlTv2A_bM",
+    "titulo": "Esto es lo que Aprendí Adaptando Claude Code para SDD",
+    "inicio": "02:03",
+    "segundos": 123,
+    "url": "https://www.youtube.com/watch?v=ElGlTv2A_bM&t=123s",
+    "que_cuenta": "Define SDD como un flujo concreto y explica la idea de usar la especificación como origen del código."
+  },
+  "tambien_en": [
+    {
+      "id": "XSFxZ5cf5xo",
+      "titulo": "La Nueva Forma de Programar (sin VibeCoding)"
+    },
+    {
+      "id": "PoXC6XcVa1M",
+      "titulo": "Implemento el sistema de Agentes de Uncle Bob, te lo muestro"
+    }
+  ],
+  "relacionados": [
+    "harness-engineering",
+    "humano-en-el-bucle",
+    "tdd",
+    "patrones-agenticos",
+    "cascada-y-agil"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Tres carriles (spec-first, anchored, as-source) con las piezas spec y código, marcando qué se edita a mano y qué se genera en cada uno. Debajo, una lista de requisitos EARS con una flecha por cada uno hacia su test, y escenarios Gherkin que producen pruebas.",
+    "interaccion": "El usuario edita un requisito y ve qué se regenera según el carril elegido; quita un test y comprueba que el requisito queda marcado sin cubrir."
+  }
+}

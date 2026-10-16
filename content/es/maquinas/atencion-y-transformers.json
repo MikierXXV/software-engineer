@@ -1,0 +1,294 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Una frase —gato, cruzó, calle, porque, cansado— con una palabra elegida abajo y las demás en una fila arriba. La palabra elegida reparte su atención con arcos de distinto grosor: «cansado» atiende sobre todo a «gato», aunque estén lejos, y «cruzó» atiende a «gato» y a «calle». Los pesos son ilustrativos.",
+    "resolucion": "La atención deja que cada palabra decida a cuáles mirar y cuánto, sin importar la distancia: así se relaciona «cansado» con «gato» y el texto sale coherente.",
+    "controles": [
+      {
+        "id": "palabra",
+        "etiqueta": "Palabra que atiende",
+        "opciones": [
+          {
+            "id": "cansado",
+            "etiqueta": "cansado"
+          },
+          {
+            "id": "cruzo",
+            "etiqueta": "cruzó",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "cruzo",
+                  "x": 50,
+                  "y": 82,
+                  "etiqueta": "cruzó",
+                  "tipo": "ficha",
+                  "rol": "acento"
+                },
+                {
+                  "id": "cansado",
+                  "x": 36,
+                  "y": 16,
+                  "etiqueta": "cansado",
+                  "tipo": "ficha",
+                  "rol": "neutro"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cansado",
+                  "a": "gato",
+                  "quitar": true
+                },
+                {
+                  "de": "cansado",
+                  "a": "cruzo",
+                  "quitar": true
+                },
+                {
+                  "de": "cansado",
+                  "a": "calle",
+                  "quitar": true
+                },
+                {
+                  "de": "cansado",
+                  "a": "porque",
+                  "quitar": true
+                },
+                {
+                  "de": "cruzo",
+                  "a": "gato",
+                  "grosor": 3,
+                  "oculto": true
+                },
+                {
+                  "de": "cruzo",
+                  "a": "calle",
+                  "grosor": 2,
+                  "oculto": true
+                },
+                {
+                  "de": "cruzo",
+                  "a": "cansado",
+                  "grosor": 1,
+                  "oculto": true
+                },
+                {
+                  "de": "cruzo",
+                  "a": "porque",
+                  "grosor": 1,
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Cada palabra de la frase es un token. Para entender «cruzó», el modelo tiene que saber a cuál de las otras se refiere.",
+                  "activos": [
+                    "cruzo"
+                  ]
+                },
+                {
+                  "texto": "Atención: «cruzó» calcula cuánto debe fijarse en cada una de las demás palabras. Cada cifra es un peso.",
+                  "activos": [
+                    "cruzo"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "cruzo",
+                      "a": "gato",
+                      "etiqueta": "0,55"
+                    },
+                    {
+                      "de": "cruzo",
+                      "a": "calle",
+                      "etiqueta": "0,30"
+                    },
+                    {
+                      "de": "cruzo",
+                      "a": "cansado",
+                      "etiqueta": "0,10"
+                    },
+                    {
+                      "de": "cruzo",
+                      "a": "porque",
+                      "etiqueta": "0,05"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Los pesos suman 1. El grosor de cada arco marca cuánto pesa esa palabra en el significado de la elegida.",
+                  "muestra": [
+                    "cruzo>gato",
+                    "cruzo>calle",
+                    "cruzo>cansado",
+                    "cruzo>porque"
+                  ],
+                  "activos": [
+                    "cruzo"
+                  ]
+                },
+                {
+                  "texto": "«cruzó» se fija en «gato», el sujeto que cruza, y después en «calle», lo que se cruza. Cada palabra pregunta algo distinto.",
+                  "muestra": [
+                    "cruzo>gato",
+                    "cruzo>calle",
+                    "cruzo>cansado",
+                    "cruzo>porque"
+                  ],
+                  "activos": [
+                    "cruzo",
+                    "gato"
+                  ]
+                },
+                {
+                  "texto": "Los pesos de este ejemplo son ilustrativos: en un modelo real cambian en cada capa y en cada cabeza de atención.",
+                  "muestra": [
+                    "cruzo>gato",
+                    "cruzo>calle",
+                    "cruzo>cansado",
+                    "cruzo>porque"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "gato",
+        "x": 10,
+        "y": 16,
+        "etiqueta": "gato",
+        "tipo": "ficha"
+      },
+      {
+        "id": "cruzo",
+        "x": 36,
+        "y": 16,
+        "etiqueta": "cruzó",
+        "tipo": "ficha"
+      },
+      {
+        "id": "calle",
+        "x": 62,
+        "y": 16,
+        "etiqueta": "calle",
+        "tipo": "ficha"
+      },
+      {
+        "id": "porque",
+        "x": 88,
+        "y": 16,
+        "etiqueta": "porque",
+        "tipo": "ficha"
+      },
+      {
+        "id": "cansado",
+        "x": 50,
+        "y": 82,
+        "etiqueta": "cansado",
+        "tipo": "ficha",
+        "rol": "acento"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cansado",
+        "a": "gato",
+        "grosor": 3,
+        "oculto": true
+      },
+      {
+        "de": "cansado",
+        "a": "cruzo",
+        "grosor": 1,
+        "oculto": true
+      },
+      {
+        "de": "cansado",
+        "a": "calle",
+        "grosor": 1,
+        "oculto": true
+      },
+      {
+        "de": "cansado",
+        "a": "porque",
+        "grosor": 1,
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Cada palabra de la frase es un token. Para entender «cansado», el modelo tiene que saber a cuál de las otras se refiere.",
+        "activos": [
+          "cansado"
+        ]
+      },
+      {
+        "texto": "Atención: «cansado» calcula cuánto debe fijarse en cada una de las demás palabras. Cada cifra es un peso.",
+        "activos": [
+          "cansado"
+        ],
+        "mensajes": [
+          {
+            "de": "cansado",
+            "a": "gato",
+            "etiqueta": "0,62"
+          },
+          {
+            "de": "cansado",
+            "a": "cruzo",
+            "etiqueta": "0,16"
+          },
+          {
+            "de": "cansado",
+            "a": "porque",
+            "etiqueta": "0,12"
+          },
+          {
+            "de": "cansado",
+            "a": "calle",
+            "etiqueta": "0,10"
+          }
+        ]
+      },
+      {
+        "texto": "Los pesos suman 1. El grosor de cada arco marca cuánto pesa esa palabra en el significado de la elegida.",
+        "muestra": [
+          "cansado>gato",
+          "cansado>cruzo",
+          "cansado>porque",
+          "cansado>calle"
+        ],
+        "activos": [
+          "cansado"
+        ]
+      },
+      {
+        "texto": "«cansado» se fija sobre todo en «gato», aunque haya palabras entre medias: la atención no depende de la cercanía.",
+        "muestra": [
+          "cansado>gato",
+          "cansado>cruzo",
+          "cansado>porque",
+          "cansado>calle"
+        ],
+        "activos": [
+          "cansado",
+          "gato"
+        ]
+      },
+      {
+        "texto": "Los pesos de este ejemplo son ilustrativos: en un modelo real cambian en cada capa y en cada cabeza de atención.",
+        "muestra": [
+          "cansado>gato",
+          "cansado>cruzo",
+          "cansado>porque",
+          "cansado>calle"
+        ]
+      }
+    ]
+  }
+}

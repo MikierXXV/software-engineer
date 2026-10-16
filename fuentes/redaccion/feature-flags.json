@@ -1,0 +1,124 @@
+{
+  "simbolo": "Ff",
+  "sinonimos": [
+    "feature flags",
+    "feature toggles",
+    "banderas de funcionalidad",
+    "interruptores",
+    "despliegue canary",
+    "canary release",
+    "despliegue gradual",
+    "A/B testing",
+    "pruebas A/B",
+    "rollout progresivo",
+    "desarrollo sobre rama principal",
+    "trunk-based development"
+  ],
+  "resumen": "Un feature flag es un interruptor configurable que decide qué versión de una funcionalidad ve cada usuario, de modo que el código nuevo puede estar en producción sin estar a la vista. Separa desplegar de lanzar, permite exponer el cambio de forma gradual (canary) o comparar variantes (A/B) y se apaga sin volver a desplegar. Su coste es el ruido en el código si no se retiran las banderas.",
+  "desarrollo": "Muchas veces hemos participado sin saberlo en un experimento: una gran plataforma prueba un rediseño y solo algunos usuarios lo ven. Detrás hay una bandera que, para cada persona, está activada o no, y la controla el equipo desde un panel, no desde el código. En el código la bandera es una condición: si está activa para este usuario, el producto se configura de la forma nueva; si no, de la clásica. Como una persona debe ver lo mismo en todos sus dispositivos y entre sesiones, el estado se guarda en un servicio remoto, asociado a un identificador de usuario.\n\nLa idea de fondo es separar dos acciones que casi siempre van unidas: desplegar el código y hacerlo visible. Con una bandera, el código llega a producción apagado y se enciende después, cuando se decide. Si algo falla, como una caída con el nuevo diseño o una bajada en la actividad, no hay que revertir ni volver a desplegar: basta con poner la exposición a cero. La pregunta deja de ser cuándo se despliega y pasa a ser quién lo ve y desde cuándo. El riesgo se concentra en el momento de encender, que es fácil de deshacer.\n\nEso permite integrar código inacabado en la rama principal sin miedo y trabajar sobre ella sin ramas largas por funcionalidad: lo que distingue lo terminado de lo que no lo está es el estado de la bandera. También reduce la necesidad de entornos intermedios, porque una funcionalidad se activa solo para las cuentas del equipo y se prueba en el entorno real. Menos entornos, menos coste de mantenimiento y un área de impacto más acotada. No elimina por completo los motivos para tener preproducción, como las pruebas de integración o los requisitos de cumplimiento.\n\nUna bandera se puede segmentar por identificador, correo o porcentaje de la población. El despliegue canary empieza con un grupo pequeño, un cinco o un diez por ciento, observa y sube por etapas hasta el cien. El nombre alude al canario que avisaba del peligro en las minas: un grupo reducido detecta el problema antes que todos y limita el daño. Para que funcione, la asignación debe ser estable, de forma que nadie vea la versión nueva un día y la vieja al siguiente.\n\nLas banderas también sustentan pruebas A/B. Primero se elige qué medir, por ejemplo cuánta gente pulsa una recomendación; luego se lanzan las dos variantes a la vez, la bandera asigna cada usuario a una, y se compara la métrica por grupos. Adoptar la ganadora es cambiar la configuración, no el código, y se pueden comparar más de dos variantes.\n\nTiene un precio. Cada bandera es un condicional más, y con varios experimentos a la vez los caminos posibles se multiplican y el código se ensucia. Cuando una funcionalidad ya está activa para todos o el experimento termina, hay que quitar la condición y conservar solo la versión ganadora. Si se olvida, las banderas se convierten en deuda técnica. Una buena regla es darle a cada una una fecha prevista de retirada y tratar su eliminación como otra tarea.",
+  "puntos_clave": [
+    "Una bandera está activa o no para cada usuario y se controla desde un panel, no desde el código",
+    "Separa desplegar de lanzar: el código llega apagado y se enciende después",
+    "Desactivar es poner la exposición a cero, sin redesplegar",
+    "Canary: exposición por etapas a un grupo creciente, con asignación estable de usuarios",
+    "A/B: dos variantes asignadas por la bandera y una métrica elegida de antemano",
+    "Cada bandera añade un condicional; hay que retirarlas al terminar o se vuelven deuda técnica"
+  ],
+  "matices": [
+    "El vídeo está patrocinado por un proveedor de feature flags: las ventajas son generales, pero la valoración de su producto no es neutral.",
+    "Los porcentajes de mejora del ejemplo de A/B son inventados; un experimento real necesita un tamaño de muestra y un criterio estadístico que el vídeo no detalla."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una población de usuarios representada como puntos, con un panel de control que colorea los que ven la versión nueva. Debajo, una barra de exposición que crece por etapas junto a un panel de errores que reacciona en cada paso, y dos grupos A y B con un contador de clics por grupo.",
+    "interaccion": "El usuario sube el porcentaje de exposición por etapas y ve aparecer errores en el panel; apaga la bandera y observa que todo vuelve atrás sin desplegar; añade banderas al código y ve crecer los caminos hasta que retira las terminadas."
+  },
+  "idea": "Un feature flag decide qué versión ve cada usuario: el código nuevo llega a producción apagado, se enciende por etapas y se apaga sin volver a desplegar.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "El canario de la mina",
+        "texto": "Un grupo reducido detecta el problema antes que todos y limita el daño, como el canario que avisaba del peligro en las minas. Lanzas a unos pocos, observas y subes por etapas.",
+        "icono": "escudo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Una bandera por usuario",
+      "texto": "Para cada persona está activada o no, y la controla el equipo desde un panel, no desde el código. En el código es una condición: si está activa, la forma nueva; si no, la clásica."
+    },
+    {
+      "titulo": "El estado vive fuera",
+      "texto": "Una persona debe ver lo mismo en todos sus dispositivos y entre sesiones, así que el estado suele guardarse en un servicio remoto, asociado a un identificador de usuario."
+    },
+    {
+      "titulo": "Desplegar no es lanzar",
+      "texto": "El código llega a producción apagado y se enciende después, cuando se decide. La pregunta deja de ser cuándo se despliega y pasa a ser **quién lo ve y desde cuándo**."
+    },
+    {
+      "titulo": "Apagar sin redesplegar",
+      "texto": "Si algo falla, como una caída con el nuevo diseño o una bajada de actividad, no hay que revertir ni volver a desplegar: pones la exposición a cero."
+    },
+    {
+      "titulo": "Segmentar: canary y A/B",
+      "texto": "Se segmenta por identificador, correo o porcentaje. **Canary**: empiezas con un 5 o un 10 %, observas y subes hasta el 100 %. **A/B**: dos variantes a la vez, y comparas la métrica por grupos."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Una bandera, un canary y un A/B",
+    "lenguaje": "ts",
+    "intro": "Tres fotos de la misma idea. Cada una es un programa completo.",
+    "variantes": [
+      {
+        "etiqueta": "Condición",
+        "codigo": "type Usuario = { id: string }\n\nconst banderas = new Map<string, boolean>([[\"diseno-nuevo\", false]])   // la cambia el panel, no el código\n\nfunction activa(bandera: string): boolean {\n  return banderas.get(bandera) ?? false\n}\n\nfunction inicio(usuario: Usuario): string {\n  return activa(\"diseno-nuevo\") ? `${usuario.id}: diseño nuevo` : `${usuario.id}: diseño clásico`\n}\n\nconsole.log(inicio({ id: \"ana\" }))   // clásico: el código nuevo ya está en producción, pero apagado\nbanderas.set(\"diseno-nuevo\", true)   // alguien la enciende en el panel; sin desplegar nada\nconsole.log(inicio({ id: \"ana\" }))   // diseño nuevo\nbanderas.set(\"diseno-nuevo\", false)  // algo falla: se apaga igual de rápido\nconsole.log(inicio({ id: \"ana\" }))   // vuelve el clásico",
+        "nota": "El código nuevo está desplegado desde el principio; lo que cambia es el estado de la bandera."
+      },
+      {
+        "etiqueta": "Canary",
+        "codigo": "function cubo(id: string): number {\n  let h = 0\n  for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 100\n  return h                                  // 0..99, siempre el mismo para el mismo id\n}\n\nfunction enCanary(id: string, porcentaje: number): boolean {\n  return cubo(id) < porcentaje\n}\n\nconst usuarios = [\"ana\", \"luis\", \"marta\", \"pablo\", \"sofia\", \"diego\"]\n\nfor (const porcentaje of [20, 50, 100]) {\n  console.log(`${porcentaje} %`, usuarios.filter((u) => enCanary(u, porcentaje)))\n}\nconsole.log(enCanary(\"ana\", 50) === enCanary(\"ana\", 50))   // true: misma respuesta en cada visita",
+        "nota": "La asignación es estable: quien entra con un 20 % sigue dentro al subir a un 50 %, y nadie ve la versión nueva un día y la vieja al siguiente."
+      },
+      {
+        "etiqueta": "A/B",
+        "codigo": "type Variante = \"A\" | \"B\"\n\nfunction cubo(id: string): number {\n  let h = 0\n  for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 100\n  return h\n}\n\nfunction variante(id: string): Variante {\n  return cubo(id) < 50 ? \"A\" : \"B\"          // la bandera asigna cada usuario a una variante\n}\n\nconst eventos = [\n  { usuario: \"ana\", pulso: true },\n  { usuario: \"luis\", pulso: false },\n  { usuario: \"marta\", pulso: true },\n  { usuario: \"pablo\", pulso: false },\n  { usuario: \"sofia\", pulso: true },\n  { usuario: \"diego\", pulso: false },\n]\n\nconst vistas: Record<Variante, number> = { A: 0, B: 0 }\nconst pulsos: Record<Variante, number> = { A: 0, B: 0 }\nfor (const e of eventos) {\n  const v = variante(e.usuario)\n  vistas[v] += 1\n  if (e.pulso) pulsos[v] += 1\n}\nconsole.log(\"A:\", pulsos.A, \"de\", vistas.A)      // la métrica, comparada por grupos\nconsole.log(\"B:\", pulsos.B, \"de\", vistas.B)",
+        "nota": "Primero eliges qué medir, por ejemplo cuánta gente pulsa una recomendación; luego la bandera asigna y se compara por grupos."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: es un mini-ejemplo de este sitio, no del vídeo; el hash y los datos son inventados, no los de ningún proveedor."
+  },
+  "error_tipico": {
+    "titulo": "Olvidar retirar las banderas",
+    "texto": "Cada bandera es un condicional más, y con varios experimentos a la vez los caminos posibles se multiplican. Cuando una funcionalidad ya está activa para todos o el experimento termina, quita la condición y conserva solo la versión ganadora, o se vuelven **deuda técnica**. Dale a cada una una fecha prevista de retirada."
+  },
+  "cuando": {
+    "si": [
+      "Quieres **integrar código inacabado** en la rama principal sin ramas largas por funcionalidad.",
+      "Quieres exponer un cambio **por etapas** y poder apagarlo al instante.",
+      "Quieres **comparar variantes** con una métrica elegida de antemano."
+    ],
+    "no": [
+      "Quitar la preproducción **no es una ventaja general**: muchos equipos la conservan por pruebas de integración o cumplimiento.",
+      "Un experimento real necesita un **tamaño de muestra** y un criterio estadístico."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Sin saberlo, ya participaste",
+      "texto": "Muchas veces hemos participado en un experimento sin saberlo: una gran plataforma prueba un rediseño y solo algunos usuarios lo ven. Detrás hay una bandera."
+    },
+    {
+      "titulo": "Menos entornos intermedios",
+      "texto": "Una funcionalidad se activa solo para las cuentas del equipo y se prueba en el entorno real: menos entornos, menos coste de mantenimiento y un área de impacto más acotada. No elimina por completo los motivos para tener preproducción."
+    },
+    {
+      "titulo": "Adoptar al ganador",
+      "texto": "En un A/B, adoptar la variante ganadora es cambiar la configuración, no el código, y se pueden comparar más de dos variantes."
+    }
+  ],
+  "omitido": []
+}

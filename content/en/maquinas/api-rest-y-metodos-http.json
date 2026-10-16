@@ -1,0 +1,322 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A client, a cache and a server users table in a row. GET reads and the cache keeps the answer; POST adds a new user; PUT replaces an existing one and repeating it changes nothing. The last step shows a query with many filters: with GET the address overflows, and with QUERY, a new method, the filters go in the body and the query stays cacheable.",
+    "resolucion": "The URL names the resource and the method says what is done with it; safety, idempotency and cacheability are the guarantees that caches and retries lean on.",
+    "controles": [
+      {
+        "id": "busqueda",
+        "etiqueta": "A search with many filters",
+        "opciones": [
+          {
+            "id": "get",
+            "etiqueta": "With GET"
+          },
+          {
+            "id": "query",
+            "etiqueta": "With QUERY",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "GET /users: it only reads. It is safe (changes nothing) and idempotent, which is why a cache may store the answer.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "cache",
+                      "etiqueta": "GET /usuarios"
+                    },
+                    {
+                      "de": "cache",
+                      "a": "tabla",
+                      "etiqueta": "cache miss"
+                    }
+                  ],
+                  "sub": {
+                    "cache": "stores the list"
+                  }
+                },
+                {
+                  "texto": "The GET is repeated: the cache answers it and the server never knows.",
+                  "mensajes": [
+                    {
+                      "de": "cache",
+                      "a": "cliente",
+                      "etiqueta": "from cache"
+                    }
+                  ],
+                  "estados": {
+                    "tabla": "atenuado"
+                  }
+                },
+                {
+                  "texto": "POST /users with Eva: it creates a new resource. It is not idempotent: repeating it would create another Eva.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "cache",
+                      "etiqueta": "POST Eva"
+                    },
+                    {
+                      "de": "cache",
+                      "a": "tabla",
+                      "etiqueta": "POST Eva"
+                    }
+                  ],
+                  "celdas": {
+                    "tabla": {
+                      "2,0": "3",
+                      "2,1": "Eva"
+                    }
+                  },
+                  "sub": {
+                    "cache": "stale copy"
+                  }
+                },
+                {
+                  "texto": "PUT /users/2 with “Lía”: it replaces the whole resource. It is idempotent: applying it twice leaves the same result.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "cache",
+                      "etiqueta": "PUT /usuarios/2"
+                    },
+                    {
+                      "de": "cache",
+                      "a": "tabla",
+                      "etiqueta": "PUT /usuarios/2"
+                    }
+                  ],
+                  "celdas": {
+                    "tabla": {
+                      "1,1": "Lía"
+                    }
+                  }
+                },
+                {
+                  "texto": "The PUT is repeated: the table ends up exactly the same. That is why a client can safely retry it after a network drop.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "cache",
+                      "etiqueta": "PUT /usuarios/2"
+                    },
+                    {
+                      "de": "cache",
+                      "a": "tabla",
+                      "etiqueta": "PUT /usuarios/2"
+                    }
+                  ]
+                },
+                {
+                  "texto": "QUERY carries the filters in the body, like a POST, yet is still safe and idempotent, and therefore cacheable.",
+                  "muestra": [
+                    "peticion"
+                  ],
+                  "activos": [
+                    "peticion"
+                  ],
+                  "estados": {
+                    "peticion": "ok"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "cache",
+                      "etiqueta": "QUERY + cuerpo"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 12,
+        "y": 22,
+        "etiqueta": "Client",
+        "movil": [
+          22,
+          5
+        ]
+      },
+      {
+        "id": "cache",
+        "x": 46,
+        "y": 22,
+        "etiqueta": "Cache",
+        "sub": "empty",
+        "rol": "acento",
+        "movil": [
+          50,
+          30
+        ]
+      },
+      {
+        "id": "tabla",
+        "x": 80,
+        "y": 58,
+        "etiqueta": "/usuarios",
+        "tipo": "tabla",
+        "columnas": [
+          "id",
+          "name"
+        ],
+        "filas": [
+          [
+            "1",
+            "Ana"
+          ],
+          [
+            "2",
+            "Luis"
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "movil": [
+          50,
+          68
+        ]
+      },
+      {
+        "id": "peticion",
+        "x": 40,
+        "y": 86,
+        "etiqueta": "Query",
+        "tipo": "codigo",
+        "oculto": true,
+        "lineas": [
+          "/usuarios?edad=20&ciudad=Lima",
+          "&rol=admin&orden=nombre&…"
+        ],
+        "movil": [
+          50,
+          93
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "cache",
+        "tipo": "doble"
+      },
+      {
+        "de": "cache",
+        "a": "tabla",
+        "tipo": "doble"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "GET /users: it only reads. It is safe (changes nothing) and idempotent, which is why a cache may store the answer.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "cache",
+            "etiqueta": "GET /usuarios"
+          },
+          {
+            "de": "cache",
+            "a": "tabla",
+            "etiqueta": "cache miss"
+          }
+        ],
+        "sub": {
+          "cache": "stores the list"
+        }
+      },
+      {
+        "texto": "The GET is repeated: the cache answers it and the server never knows.",
+        "mensajes": [
+          {
+            "de": "cache",
+            "a": "cliente",
+            "etiqueta": "from cache"
+          }
+        ],
+        "estados": {
+          "tabla": "atenuado"
+        }
+      },
+      {
+        "texto": "POST /users with Eva: it creates a new resource. It is not idempotent: repeating it would create another Eva.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "cache",
+            "etiqueta": "POST Eva"
+          },
+          {
+            "de": "cache",
+            "a": "tabla",
+            "etiqueta": "POST Eva"
+          }
+        ],
+        "celdas": {
+          "tabla": {
+            "2,0": "3",
+            "2,1": "Eva"
+          }
+        },
+        "sub": {
+          "cache": "stale copy"
+        }
+      },
+      {
+        "texto": "PUT /users/2 with “Lía”: it replaces the whole resource. It is idempotent: applying it twice leaves the same result.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "cache",
+            "etiqueta": "PUT /usuarios/2"
+          },
+          {
+            "de": "cache",
+            "a": "tabla",
+            "etiqueta": "PUT /usuarios/2"
+          }
+        ],
+        "celdas": {
+          "tabla": {
+            "1,1": "Lía"
+          }
+        }
+      },
+      {
+        "texto": "The PUT is repeated: the table ends up exactly the same. That is why a client can safely retry it after a network drop.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "cache",
+            "etiqueta": "PUT /usuarios/2"
+          },
+          {
+            "de": "cache",
+            "a": "tabla",
+            "etiqueta": "PUT /usuarios/2"
+          }
+        ]
+      },
+      {
+        "texto": "A search with many filters via GET: everything goes in the URL, which overflows (the rough limit is about 2000 characters) and takes no body.",
+        "muestra": [
+          "peticion"
+        ],
+        "activos": [
+          "peticion"
+        ],
+        "estados": {
+          "peticion": "error"
+        }
+      }
+    ]
+  }
+}

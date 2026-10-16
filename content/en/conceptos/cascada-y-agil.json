@@ -1,0 +1,165 @@
+{
+  "id": "cascada-y-agil",
+  "familia_id": "proceso",
+  "orden": 2,
+  "simbolo": "Agl",
+  "titulo": "Waterfall vs. agile methodologies (and XP)",
+  "sinonimos": [
+    "waterfall",
+    "cascada",
+    "agile",
+    "metodologías ágiles",
+    "agile methodologies",
+    "Scrum",
+    "Extreme Programming",
+    "XP",
+    "Kanban",
+    "iterations",
+    "iteraciones",
+    "pair programming",
+    "programación en pareja",
+    "incremental delivery",
+    "entrega incremental"
+  ],
+  "resumen": "Waterfall splits the project into sequential phases without moving on until the previous one is closed; it fits when requirements are stable and known. Agile methodologies, such as Scrum, Kanban or Extreme Programming, work in short iterations that deliver value and are validated with the customer. Neither guarantees success: you choose by duration, stability of requirements and customer involvement.",
+  "idea": "Waterfall moves through phases without going back; agile works in short iterations that the customer validates. Neither guarantees success: you choose by project.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "From scooter to car",
+        "texto": "The classic image of agile: going from a scooter to a bike, a motorbike and finally a car, **making use of every step**. At each one you're already moving.",
+        "icono": "camion"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Waterfall: chained stages",
+      "texto": "Requirements, design, coding, testing, release and maintenance. You don't move to the next without fully finishing the previous one."
+    },
+    {
+      "titulo": "It was born in manufacturing",
+      "texto": "There it made sense: once production starts, changing the design is very expensive. In software changing is much cheaper, and that rigidity is a problem."
+    },
+    {
+      "titulo": "Agile: incremental blocks",
+      "texto": "Each iteration adds the essentials for the product to work and leaves the rest for later."
+    },
+    {
+      "titulo": "The customer tests at each close",
+      "texto": "If the direction was wrong, you reorganize without having spent effort on everything planned."
+    },
+    {
+      "titulo": "Choose by context",
+      "texto": "Project length, requirement stability and whether the customer can really give feedback."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Waterfall versus agile",
+    "columnas": [
+      "Waterfall",
+      "Agile"
+    ],
+    "filas": [
+      {
+        "criterio": "How it organizes the project",
+        "valores": [
+          "Sequential phases: no moving on without closing the previous one",
+          "Incremental blocks, each with the essentials"
+        ]
+      },
+      {
+        "criterio": "A late error or change",
+        "valores": [
+          "A design flaw or misunderstood requirement that shows up in testing or production forces you to go back, at extra cost",
+          "The customer tests and gives an opinion at each close; if the direction was wrong, you reorganize"
+        ]
+      },
+      {
+        "criterio": "When it fits",
+        "valores": [
+          "Stable, clear requirements from the start; a short job with a closed brief",
+          "A long project with a customer who doesn't yet know what they need"
+        ]
+      },
+      {
+        "criterio": "Its weak point",
+        "valores": [
+          "Rigidity, carried over to software",
+          "Without customer feedback it is a disguised waterfall"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "A disguised waterfall",
+    "texto": "If the customer doesn't test the versions, the team can't tell whether it's right and what it is doing is a **disguised waterfall**. That feedback is agile's weak point."
+  },
+  "cuando": {
+    "si": [
+      "Waterfall: **stable, clear** requirements from the start, or a short job with a closed brief.",
+      "Agile: a long project with a customer who **doesn't quite know what they need**.",
+      "Agile: the customer can give **real feedback** at every iteration."
+    ],
+    "no": [
+      "Methodologies are tools, not guarantees: people matter more than the method.",
+      "The description of waterfall is simplified: many real projects include iterations and reviews."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Scrum, Kanban and XP",
+      "texto": "Scrum and Kanban are common agile frameworks. Extreme Programming (XP) is another: values, principles and practices to shorten as much as possible the cycle between writing something and seeing how its user reacts, with small, tested, working slices and cycles down to hours."
+    },
+    {
+      "titulo": "XP is adopted practice by practice",
+      "texto": "You don't have to apply all of it: it is a recipe book from which you pick the practices that help, and the team shapes the methodology. With pair programming, if it costs someone wellbeing or performance, it is adjusted, for example with solo tasks."
+    },
+    {
+      "titulo": "People matter more than method",
+      "texto": "A professional, well-coordinated team can carry a waterfall project through, and a disorganized one fails even with agile practices."
+    }
+  ],
+  "puntos_clave": [
+    "Waterfall: sequential phases, no moving on until the previous one is closed; it comes from manufacturing",
+    "Errors detected late in waterfall force you to go back and are expensive",
+    "Agile: short iterations with the essentials for the product to be useful, validated by the customer",
+    "Without customer feedback, agile becomes a hidden waterfall",
+    "XP takes the short cycle to the extreme and is adopted practice by practice, according to the team",
+    "You choose by duration, stability of requirements and customer availability"
+  ],
+  "matices": [
+    "The manufacturing origin is the video's account. In software, waterfall is usually traced to a 1970 paper by Winston Royce which, in fact, warned about its risks and proposed going back and iterating.",
+    "The image of the scooter that becomes a car is Henrik Kniberg's, who uses it to explain the minimum viable product.",
+    "The author's recommendation of waterfall for university assignments is an opinion based on their experience, not a general rule.",
+    "The XP video is an informal interview in which the interviewee says she hasn't read the reference book: it is personal experience and not an authoritative definition, and the pair programming anecdote is not general evidence."
+  ],
+  "video": {
+    "id": "uxlOPJC3NzY",
+    "titulo": "Como PLANIFICAR un PROYECTO de SOFTWARE | Metodologías WATERFALL o AGILE",
+    "inicio": "01:34",
+    "segundos": 94,
+    "url": "https://www.youtube.com/watch?v=uxlOPJC3NzY&t=94s",
+    "que_cuenta": "Describes the waterfall methodology, its industrial origin and why it is rigid in software."
+  },
+  "tambien_en": [
+    {
+      "id": "7bjrpHF2D9M",
+      "titulo": "Así se Aplica Extreme Programming En Un Equipo Real"
+    }
+  ],
+  "relacionados": [
+    "scrum",
+    "estimacion-de-tareas",
+    "devops-y-ci-cd",
+    "spec-driven-development"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Five stepped blocks in a waterfall with backward arrows that appear when an error is found, next to a cycle of iterations that produce increasingly complete versions with the customer testing on each turn. Below, a decision tree with questions about duration, stability of requirements and customer feedback.",
+    "interaccion": "The user introduces a requirements flaw in different phases and compares how much it costs to go back in waterfall and in iterations; answers the tree's questions for their project and sees which approach fits."
+  }
+}

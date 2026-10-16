@@ -1,0 +1,145 @@
+{
+  "id": "circuit-breaker-y-fallos-en-cascada",
+  "familia_id": "arquitectura",
+  "orden": 6,
+  "simbolo": "CB",
+  "titulo": "Timeouts, circuit breaker and cascading failures",
+  "sinonimos": [
+    "circuit breaker",
+    "cortacircuitos",
+    "timeout",
+    "tiempo de espera",
+    "cascading failure",
+    "fallo en cascada",
+    "resilience",
+    "resiliencia",
+    "dns",
+    "vendor lock-in",
+    "dependencia de proveedor",
+    "multi-region",
+    "multirregión",
+    "single point of failure",
+    "punto único de fallo",
+    "postmortem"
+  ],
+  "resumen": "When one service depends on another, the second one going down can drag the first with it and from there everything. Timeouts bound how long you wait and the circuit breaker stops calling a destination that is failing, so the system degrades gracefully instead of collapsing in a chain.",
+  "video": {
+    "id": "dbLQ_0Ivg4U",
+    "titulo": "El Diseño de Sistemas era Difícil hasta que Aprendí Esto",
+    "inicio": "09:50",
+    "segundos": 590,
+    "url": "https://www.youtube.com/watch?v=dbLQ_0Ivg4U&t=590s",
+    "que_cuenta": "Raises the topic of resilience and explains timeouts and circuit breakers as tools to achieve it."
+  },
+  "tambien_en": [
+    {
+      "id": "zkSSoEpL7zU",
+      "titulo": "Cloudflare, AWS… ¿Por qué se cae medio Internet?"
+    }
+  ],
+  "relacionados": [
+    "observabilidad-y-slo",
+    "monolito-y-microservicios",
+    "cdn",
+    "nube-regiones-y-responsabilidad-compartida",
+    "colas-y-eventos"
+  ],
+  "idea": "If one service depends on another, the second one going down can drag the first with it. A timeout bounds the wait and a circuit breaker stops calling whoever fails.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The breaker at home",
+        "texto": "On an overload it **trips** and cuts the power so nothing burns. It doesn't fix the fault, but it stops it from spreading. The pattern takes its name from it; the difference is that software **switches it back on by itself**, as a test.",
+        "icono": "rayo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Waiting without limit spreads failure",
+      "texto": "If a service waits for a dead one, it hangs with the request open, piles up others behind it and ends up **out of resources**: it has gone down by contagion."
+    },
+    {
+      "titulo": "Timeout: a maximum time",
+      "texto": "Past that period the call is considered failed. It is the first defense, and everything else is built on top of timeouts."
+    },
+    {
+      "titulo": "Handling the failure",
+      "texto": "Cutting isn't enough: you need a clear message for the person and a **warning to monitoring**, instead of a blank screen."
+    },
+    {
+      "titulo": "The circuit breaker opens",
+      "texto": "It counts a target's failures and, on reaching a certain number **in a row**, opens: for a while nothing is sent to it. It gives the damaged service room to breathe and eases diagnosis."
+    },
+    {
+      "titulo": "It tests and closes",
+      "texto": "After a while it lets a probe request through. If the target answers, it closes again: the system withstands the pressure without anyone restarting anything by hand."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "A minimal timeout and circuit breaker",
+    "lenguaje": "ts",
+    "intro": "Two small pieces: bounding the wait of a call and stopping calls to a target after several failures in a row. Each variant is a complete program.",
+    "variantes": [
+      {
+        "etiqueta": "Timeout",
+        "codigo": "function withTimeout<T>(call: Promise<T>, ms: number): Promise<T> {\n  const limit = new Promise<never>((_, reject) =>\n    setTimeout(() => reject(new Error(\"timeout\")), ms))\n  return Promise.race([call, limit])          // whichever arrives first wins\n}\n\nasync function fetchProfile(): Promise<string> {\n  try {\n    return await withTimeout(fetch(\"/profile\").then((r) => r.text()), 2000)\n  } catch {\n    console.warn(\"profile: no response\")      // warning to monitoring\n    return \"We can't load your profile right now.\"  // message for the person\n  }\n}",
+        "nota": "If the other service doesn't answer within 2 seconds, the call **is considered failed** and the failure is handled."
+      },
+      {
+        "etiqueta": "Circuit breaker",
+        "codigo": "class CircuitBreaker {\n  private failures = 0\n  private openUntil = 0\n\n  constructor(private maxFailures: number, private waitMs: number) {}\n\n  async call<T>(action: () => Promise<T>): Promise<T> {\n    if (Date.now() < this.openUntil) {\n      throw new Error(\"open: not even trying\")    // nothing is sent\n    }\n    try {\n      const result = await action()\n      this.failures = 0                            // it answered: closes\n      return result\n    } catch (error) {\n      this.failures += 1\n      if (this.failures >= this.maxFailures) {\n        this.openUntil = Date.now() + this.waitMs   // opens for a while\n      }\n      throw error\n    }\n  }\n}\n\nconst toPayments = new CircuitBreaker(3, 10_000)\ntoPayments.call(() => fetch(\"/payments\").then((r) => r.text()))",
+        "nota": "After 3 failures in a row it opens for 10 seconds; once that time passes, the next call acts as the probe."
+      }
+    ],
+    "aviso_codigo": "Illustrative code from this site, not from the video. Real libraries add states and retries with growing waits. And this timeout doesn't cancel the request: real code would use a signal such as AbortSignal.timeout(2000)."
+  },
+  "error_tipico": {
+    "titulo": "Calling another service with no wait limit",
+    "texto": "The first service hangs, other requests pile up behind it and **its resources run out**: it goes down even though its own code is fine. Someone else's fault becomes its own. Try it in the machine: choose “None”, take B down and start traffic; then repeat with “Timeout and circuit breaker”."
+  },
+  "cuando": {
+    "si": [
+      "A service depends on another that can go down: put a **timeout** on every call.",
+      "A target starts failing and you want to give it **room to breathe** instead of an avalanche.",
+      "You want the system to degrade gracefully without manual restarts."
+    ],
+    "no": [
+      "A timeout that is too long doesn't protect; one that is too short cuts calls that would have succeeded.",
+      "If the business can wait a few hours, full redundancy can cost more than the outage.",
+      "Cutting isn't enough: without a message for the person and a warning to monitoring, the failure goes silent."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Cascades at large scale",
+      "texto": "Cloud provider outages show it: components rely on each other. If a basic one fails —in the AWS outage of October 2025, the DNS name of its DynamoDB database in one region stopped resolving—, the services that depend on it stall, and others with them. Choosing well where you deploy affects how much of it reaches you."
+    },
+    {
+      "titulo": "Depending on a single provider",
+      "texto": "Internet infrastructure is concentrated in a few companies and a small product may unknowingly lean on a big one. Measures, cheapest to costliest: being able to quickly disable the CDN or proxy and point to the origin, knowing these pieces well enough to switch provider, and keeping a minimum of infrastructure in another region to redirect DNS to."
+    }
+  ],
+  "puntos_clave": [
+    "Without a timeout, a downed service can block its caller and spread the failure",
+    "When the deadline runs out, the person is informed and monitoring is alerted",
+    "The circuit breaker opens after several failures in a row and stops sending requests",
+    "It gives the damaged destination breathing room and simplifies diagnosis; afterwards it tests whether it has recovered",
+    "In a cascade, a basic component drags down everything that depends on it",
+    "Being able to disable the CDN or having another region is the defense against a downed provider",
+    "Redundancy only pays off if the outage costs more than keeping the alternative"
+  ],
+  "matices": [
+    "The DNS explanation is simplified. According to AWS's official report (aws.amazon.com/message/101925), a latent defect in DynamoDB's automated DNS management left its endpoint in us-east-1 unresolvable, and the services that depended on it went down from there.",
+    "“One or two big outages a year” is a rough estimate, not a statistic.",
+    "The videos describe the circuit breaker with three basic behaviors; real libraries add states, thresholds and retries with growing delays."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two services joined by an arrow with a switch that goes from closed to open as failures accumulate, and a dependency graph (database, DNS, servers, load balancers, queues) where one node's failure spreads along the edges.",
+    "interaccion": "The user takes down the destination service, enables or disables the timeout and the breaker and compares how the caller's resources run out; then breaks a basic node of the graph and sees how many it drags down, with a switch to a backup route and its cost."
+  }
+}

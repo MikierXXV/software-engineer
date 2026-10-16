@@ -1,0 +1,208 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A snippet of code that passes a piece of text where a number is expected, the compiler and the run. In a dynamic language the compiler does not check types and the error appears at run time, perhaps in front of a customer. In a static one the error is flagged before running, as the code is written.",
+    "resolucion": "Static typing moves a class of errors from run time to writing time. Dynamic typing is more flexible, but type errors wait for the code to run.",
+    "controles": [
+      {
+        "id": "modelo",
+        "etiqueta": "Type model",
+        "opciones": [
+          {
+            "id": "dinamico",
+            "etiqueta": "Dynamic"
+          },
+          {
+            "id": "estatico",
+            "etiqueta": "Static",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "codigo",
+                  "lineas": [
+                    "function celebrate(age: number)",
+                    "celebrate(\"thirty\")"
+                  ]
+                },
+                {
+                  "id": "compilador",
+                  "sub": "checks the types"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Here each variable declares its type: “age” can only be a number.",
+                  "resalta": {
+                    "codigo": [
+                      0
+                    ]
+                  },
+                  "activos": [
+                    "codigo"
+                  ]
+                },
+                {
+                  "texto": "The compiler checks the code before running it and sees a piece of text where a number was expected.",
+                  "mensajes": [
+                    {
+                      "de": "codigo",
+                      "a": "compilador"
+                    }
+                  ],
+                  "estados": {
+                    "compilador": "error"
+                  },
+                  "sub": {
+                    "compilador": "type error"
+                  }
+                },
+                {
+                  "texto": "The program never runs: the failure is seen while writing.",
+                  "estados": {
+                    "compilador": "error",
+                    "ejecucion": "atenuado"
+                  },
+                  "sub": {
+                    "ejecucion": "does not run"
+                  }
+                },
+                {
+                  "texto": "The value is fixed and the compiler lets the program through.",
+                  "mensajes": [
+                    {
+                      "de": "compilador",
+                      "a": "ejecucion"
+                    }
+                  ],
+                  "estados": {
+                    "compilador": "ok",
+                    "ejecucion": "ok"
+                  },
+                  "sub": {
+                    "compilador": "no errors",
+                    "ejecucion": "works"
+                  }
+                },
+                {
+                  "texto": "The error was found early and cheaply. In exchange, types must be written.",
+                  "activos": [
+                    "compilador"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "codigo",
+        "tipo": "codigo",
+        "x": 18,
+        "y": 50,
+        "etiqueta": "Code",
+        "lineas": [
+          "function celebrate(age)",
+          "celebrate(\"thirty\")"
+        ],
+        "movil": [
+          50,
+          14
+        ]
+      },
+      {
+        "id": "compilador",
+        "x": 56,
+        "y": 50,
+        "etiqueta": "Before running",
+        "sub": "does not check types",
+        "movil": [
+          50,
+          44
+        ]
+      },
+      {
+        "id": "ejecucion",
+        "x": 90,
+        "y": 50,
+        "etiqueta": "Run time",
+        "movil": [
+          50,
+          76
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "codigo",
+        "a": "compilador"
+      },
+      {
+        "de": "compilador",
+        "a": "ejecucion"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Here variables do not declare their type: “age” accepts whatever it is given.",
+        "resalta": {
+          "codigo": [
+            0
+          ]
+        },
+        "activos": [
+          "codigo"
+        ]
+      },
+      {
+        "texto": "Before running nobody checks the types: the code goes through as is.",
+        "mensajes": [
+          {
+            "de": "codigo",
+            "a": "compilador"
+          }
+        ],
+        "estados": {
+          "compilador": "ok"
+        },
+        "sub": {
+          "compilador": "no errors"
+        }
+      },
+      {
+        "texto": "The program runs in production and reaches the second line.",
+        "mensajes": [
+          {
+            "de": "compilador",
+            "a": "ejecucion"
+          }
+        ],
+        "resalta": {
+          "codigo": [
+            1
+          ]
+        }
+      },
+      {
+        "texto": "Using the text “thirty” as a number fails at that moment, perhaps in front of a customer.",
+        "estados": {
+          "ejecucion": "error"
+        },
+        "sub": {
+          "ejecucion": "error at run time"
+        }
+      },
+      {
+        "texto": "The error existed since it was written, but showed only when run. Try the static option.",
+        "activos": [
+          "ejecucion"
+        ],
+        "estados": {
+          "ejecucion": "error"
+        }
+      }
+    ]
+  }
+}

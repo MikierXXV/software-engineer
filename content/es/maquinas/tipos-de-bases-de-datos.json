@@ -1,0 +1,301 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Una consulta a la izquierda y cinco tipos de base de datos a la derecha: relacional, documentos, clave-valor, grafo y series temporales. Según la consulta elegida —por identificador, amigos de amigos o media por hora— unas familias la resuelven directamente y otras obligan a recorrerlo todo.",
+    "resolucion": "No hay una base de datos mejor: cada familia está optimizada para un tipo de pregunta. Se elige según las consultas que habrá que responder.",
+    "controles": [
+      {
+        "id": "consulta",
+        "etiqueta": "Consulta",
+        "opciones": [
+          {
+            "id": "id",
+            "etiqueta": "Por identificador"
+          },
+          {
+            "id": "amigos",
+            "etiqueta": "Amigos de amigos",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "consulta",
+                  "sub": "amigos de amigos"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "La pregunta: ¿quiénes son los amigos de los amigos de Ana? Depende de las relaciones, no de un dato suelto.",
+                  "activos": [
+                    "consulta"
+                  ]
+                },
+                {
+                  "texto": "En un grafo las relaciones son lo primero: se salta de Ana a sus amigos y de ahí a los suyos.",
+                  "mensajes": [
+                    {
+                      "de": "consulta",
+                      "a": "grafo",
+                      "etiqueta": "2 saltos"
+                    }
+                  ],
+                  "estados": {
+                    "grafo": "ok"
+                  },
+                  "sub": {
+                    "grafo": "sigue enlaces"
+                  }
+                },
+                {
+                  "texto": "En el relacional hay que unir la tabla de amistades consigo misma, y cada salto extra es otra unión. En clave-valor y series, no hay forma de preguntarlo.",
+                  "mensajes": [
+                    {
+                      "de": "consulta",
+                      "a": "rel",
+                      "etiqueta": "JOIN"
+                    }
+                  ],
+                  "estados": {
+                    "rel": "atenuado",
+                    "kv": "error",
+                    "serie": "error",
+                    "doc": "atenuado"
+                  },
+                  "sub": {
+                    "rel": "uniones",
+                    "kv": "recorre todo",
+                    "serie": "recorre todo",
+                    "doc": "anidado"
+                  }
+                },
+                {
+                  "texto": "Cuando lo importante son las conexiones, el grafo gana; para otras preguntas se paga el viaje.",
+                  "activos": [
+                    "grafo"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "hora",
+            "etiqueta": "Media por hora",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "consulta",
+                  "sub": "media por hora"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "La pregunta: temperatura media por hora durante un mes. Millones de lecturas ordenadas en el tiempo.",
+                  "activos": [
+                    "consulta"
+                  ]
+                },
+                {
+                  "texto": "Una base de series temporales guarda las lecturas por tiempo y agrupa por intervalo de forma nativa.",
+                  "mensajes": [
+                    {
+                      "de": "consulta",
+                      "a": "serie",
+                      "etiqueta": "por hora"
+                    }
+                  ],
+                  "estados": {
+                    "serie": "ok"
+                  },
+                  "sub": {
+                    "serie": "agrupa por tiempo"
+                  }
+                },
+                {
+                  "texto": "El relacional lo puede hacer, pero con tablas enormes y muchos índices. Clave-valor y grafo no están pensados para agregar.",
+                  "estados": {
+                    "rel": "atenuado",
+                    "kv": "error",
+                    "grafo": "error",
+                    "doc": "atenuado"
+                  },
+                  "sub": {
+                    "rel": "agrega, pero lento",
+                    "kv": "recorre todo",
+                    "grafo": "recorre todo",
+                    "doc": "agrega, pero lento"
+                  }
+                },
+                {
+                  "texto": "Cada familia es buena en lo suyo: aquí el patrón de acceso (tiempo + agregado) decide.",
+                  "activos": [
+                    "serie"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "proporcion": [
+      1.7777777777777777,
+      0.8333333333333334
+    ],
+    "elementos": [
+      {
+        "id": "consulta",
+        "x": 14,
+        "y": 50,
+        "etiqueta": "Consulta",
+        "sub": "usuario 42",
+        "rol": "acento",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "rel",
+        "x": 82,
+        "y": 10,
+        "etiqueta": "Relacional",
+        "movil": [
+          27,
+          30
+        ]
+      },
+      {
+        "id": "doc",
+        "x": 82,
+        "y": 30,
+        "etiqueta": "Documentos",
+        "movil": [
+          73,
+          30
+        ]
+      },
+      {
+        "id": "kv",
+        "x": 82,
+        "y": 50,
+        "etiqueta": "Clave-valor",
+        "movil": [
+          27,
+          54
+        ]
+      },
+      {
+        "id": "grafo",
+        "x": 82,
+        "y": 70,
+        "etiqueta": "Grafo",
+        "movil": [
+          73,
+          54
+        ]
+      },
+      {
+        "id": "serie",
+        "x": 82,
+        "y": 90,
+        "etiqueta": "Series temporales",
+        "movil": [
+          50,
+          78
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "consulta",
+        "a": "rel",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "consulta",
+        "a": "doc",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "consulta",
+        "a": "kv",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "consulta",
+        "a": "grafo",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "consulta",
+        "a": "serie",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "La pregunta es sencilla: dame el usuario 42. Hay un identificador y se quiere un solo registro.",
+        "activos": [
+          "consulta"
+        ]
+      },
+      {
+        "texto": "Clave-valor lo resuelve en un solo acceso directo por la clave. Es lo que mejor hace.",
+        "mensajes": [
+          {
+            "de": "consulta",
+            "a": "kv",
+            "etiqueta": "get(42)"
+          }
+        ],
+        "estados": {
+          "kv": "ok"
+        },
+        "sub": {
+          "kv": "acceso directo"
+        }
+      },
+      {
+        "texto": "Relacional y documentos también: un índice por id los lleva a la fila o al documento.",
+        "mensajes": [
+          {
+            "de": "consulta",
+            "a": "rel"
+          },
+          {
+            "de": "consulta",
+            "a": "doc"
+          }
+        ],
+        "estados": {
+          "rel": "ok",
+          "doc": "ok",
+          "kv": "ok"
+        },
+        "sub": {
+          "rel": "índice",
+          "doc": "índice"
+        }
+      },
+      {
+        "texto": "Grafo y series temporales no están pensados para esto: sin una estructura útil, tendrían que recorrerlo todo.",
+        "estados": {
+          "grafo": "error",
+          "serie": "error",
+          "rel": "ok",
+          "doc": "ok",
+          "kv": "ok"
+        },
+        "sub": {
+          "grafo": "recorre todo",
+          "serie": "recorre todo"
+        }
+      }
+    ]
+  }
+}

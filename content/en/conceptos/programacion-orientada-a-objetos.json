@@ -1,0 +1,178 @@
+{
+  "id": "programacion-orientada-a-objetos",
+  "familia_id": "diseno-software",
+  "orden": 12,
+  "simbolo": "POO",
+  "titulo": "Object-oriented programming: the four pillars",
+  "sinonimos": [
+    "OOP",
+    "programación orientada a objetos",
+    "object-oriented programming",
+    "encapsulation",
+    "encapsulación",
+    "encapsulamiento",
+    "abstraction",
+    "abstracción",
+    "inheritance",
+    "herencia",
+    "polymorphism",
+    "polimorfismo",
+    "class",
+    "clase",
+    "instance",
+    "instancia",
+    "object",
+    "objeto",
+    "getters and setters",
+    "getters y setters",
+    "Alan Kay",
+    "Smalltalk",
+    "Simula"
+  ],
+  "resumen": "Object-oriented programming groups data and methods into objects that manage their own state and collaborate by sending each other messages. It rests on four pillars: encapsulation, abstraction, inheritance and polymorphism, and its origin, from Simula 67 to Smalltalk, explains why its creator disputes that Java or C++ are really object-oriented.",
+  "idea": "Object orientation groups data and methods into objects that manage their own state, built on encapsulation, abstraction, inheritance and polymorphism.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A car with its own state",
+        "texto": "It accelerates, brakes and turns, and with that its speed and position change, but it can’t change the weather, which is another object with its own method. The **class** is the mold; each **instance**, a car with its own state.",
+        "icono": "caja"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "From procedural to objects",
+      "texto": "In the procedural style there are functions on one side and data on the other. An object groups attributes and methods that go together, and its functions act only on its own state. Which objects exist depends on the problem: modeling."
+    },
+    {
+      "titulo": "Class and instances",
+      "texto": "The class is the mold, an animal with an age and a method to grow older. Each instance has its own state: a twenty-two-year-old cat and a three-year-old dog share the logic, but each age is independent."
+    },
+    {
+      "titulo": "Encapsulation",
+      "texto": "Each object is responsible for its information: attributes aren’t touched from outside, only through its methods, which can validate the rules."
+    },
+    {
+      "titulo": "Abstraction",
+      "texto": "Thinking of the object for what it offers, not how it does it, like a black box: define its public interface well and hide the rest."
+    },
+    {
+      "titulo": "Inheritance and polymorphism",
+      "texto": "Child classes reuse and add (“is a”). Polymorphism treats objects of different classes through a common type: the same call runs each class’s own behavior, with no conditionals per type."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Encapsulating a balance and inheriting an animal",
+    "intro": "Two of the pillars in code: the **encapsulation** of a bank account and the **inheritance with polymorphism** of animals.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Encapsulation",
+        "codigo": "class Account {\n  private balance = 0\n  constructor(private limit: number) {}\n\n  deposit(amount: number) { this.balance += amount }\n  withdraw(amount: number) {\n    if (this.balance - amount < -this.limit) throw new Error(\"over the limit\")\n    this.balance -= amount\n  }\n  check() { return this.balance }            // the balance is only touched through methods\n}\n\nconst account = new Account(100)\naccount.deposit(50)\naccount.withdraw(120)\nconsole.log(account.check())                 // -70\n// account.balance = 1000000  → won't compile: it's private",
+        "nota": "The balance only changes through deposit or withdrawal, which prevent going past the limit. What matters is **restricting access** so the implementation can change."
+      },
+      {
+        "etiqueta": "Inheritance and polymorphism",
+        "codigo": "abstract class Animal {\n  constructor(protected age: number) {}\n  growOlder() { this.age += 1 }               // the logic is written once\n}\n\nclass Aquatic extends Animal {\n  swim() { return \"swims with fins\" }\n}\n\nabstract class Terrestrial extends Animal {\n  abstract walk(): string\n}\nclass Quadruped extends Terrestrial {\n  walk() { return \"walks on four legs\" }\n}\nclass Biped extends Terrestrial {\n  walk() { return \"walks on two legs\" }\n}\n\nfunction move(animal: Terrestrial) {\n  console.log(animal.walk())                  // calls walk without knowing which one it is\n}\nmove(new Quadruped(22))\nmove(new Biped(3))                            // a new type doesn't require touching move",
+        "nota": "The aging logic is written **once**; `move` calls `walk` without knowing which one it is, and types can be added without touching what is written."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the source’s examples (the bank account, the terrestrial and aquatic animal), but the lines are this site’s, not the video’s."
+  },
+  "error_tipico": {
+    "titulo": "Overusing inheritance",
+    "texto": "Use it with judgment: deep hierarchies become rigid and **composition** is often preferred. Try it in the machine: go through “Idea” from “Inheritance” to “Polymorphism” and see what is reused and what changes in each class."
+  },
+  "cuando": {
+    "si": [
+      "The problem is well described as **interacting components**, each with its own state.",
+      "You want to **change the implementation** without breaking whoever uses the object.",
+      "You want to add new types **without touching what is written** (polymorphism).",
+      "You are after the base on which **SOLID** and design patterns are built."
+    ],
+    "no": [
+      "The problem is mostly **transforming data** (a calculation, a chain of steps): pure functions usually do, without stateful objects."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Getters, setters and the black box",
+      "texto": "Getters and setters come from encapsulation, although what matters is restricting access. A phone is used through its buttons; a class that returns data shouldn’t reveal whether it gets it from SQL, a file or an API. In practice abstraction and encapsulation overlap."
+    },
+    {
+      "titulo": "The origin: from Simula to Smalltalk",
+      "texto": "In the 1970s, Alan Kay was looking for a way of programming that anyone could understand, inspired by cells that communicate through messages. Classes and objects already existed in Simula 67, by Dahl and Nygaard; what is distinctive of Smalltalk is message passing between autonomous objects."
+    },
+    {
+      "titulo": "Kay’s paradox",
+      "texto": "Kay coined the term and held that C++ and Java stray from his vision, with objects that are more data structures with functions attached. That is his stance: other schools define the paradigm differently."
+    }
+  ],
+  "puntos_clave": [
+    "An object groups attributes and methods; the class is the mold and each instance has its own state",
+    "Encapsulation: the state only changes through the object's methods, which can validate",
+    "Abstraction: the object as a black box with a public interface that hides the implementation",
+    "Inheritance: children reuse and add (“is a”), without abusing deep hierarchies",
+    "Polymorphism: the same call runs each class's own behavior, without conditionals by type",
+    "Classes and objects come from Simula 67; Kay coined the term and message passing is Smalltalk's hallmark"
+  ],
+  "matices": [
+    "Kay's statements are his opinion about what counts as object orientation; other schools define the paradigm differently. The best-known quote (“I made up the term object-oriented, and I can tell you I did not have C++ in mind”) is from his talk at the 1997 OOPSLA conference.",
+    "The video doesn't separate abstraction and information hiding, which in practice overlap with encapsulation.",
+    "The warning about deep hierarchies isn't in the video: it's an added nuance, which comes from the Gang of Four book (“favor object composition over class inheritance”)."
+  ],
+  "video": {
+    "id": "tTPeP5dVuA4",
+    "titulo": "4 PRINCIPIOS de la PROGRAMACIÓN ORIENTADA A OBJETOS",
+    "inicio": "01:03",
+    "segundos": 63,
+    "url": "https://www.youtube.com/watch?v=tTPeP5dVuA4&t=63s",
+    "que_cuenta": "Defines object, attribute, method and class with the example of the animal and its instances cat and dog.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Introducción"
+      },
+      {
+        "inicio": 167,
+        "titulo": "Encapsulación"
+      },
+      {
+        "inicio": 216,
+        "titulo": "Abstracción"
+      },
+      {
+        "inicio": 288,
+        "titulo": "Herencia"
+      },
+      {
+        "inicio": 363,
+        "titulo": "Polimorfismo"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "bQITKm7-63w",
+      "titulo": "¿Qué son los PARADIGMAS de PROGRAMACIÓN?  (Ingeniería Informática)"
+    },
+    {
+      "id": "GehWsIr6oFo",
+      "titulo": "Todos los Paradigmas de Programación, explicados en 14 minutos"
+    }
+  ],
+  "relacionados": [
+    "principios-solid",
+    "paradigmas-de-programacion",
+    "patrones-de-diseno",
+    "bridge"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A mold (Animal class) that generates several cards with different ages and their age button; a capsule with the attribute in the center and doors (methods) as the only entry; a black box with three interchangeable implementations; a class tree with inherited and own members in different colors; and a move function that receives animals whose animation changes by type.",
+    "interaccion": "The user creates instances, tries to change the balance from outside and sees that it only goes through the method, replaces the implementation behind the interface and adds a new type without touching the move function."
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "QvmjNtrFiuk",
+  "title": "Cómo Aprender a Programar Desde Cero | Curso Completo de Introducción a la Programación",
+  "description": "Aprende fundamentos de programación desde cero en solo 3 horas con un roadmap claro y práctico.\nConstruye una base sólida de lógica y aprende a resolver problemas como un programador real.\n\nDescárgate la ruta de aprendizaje en PDF aquí!\n👉 https://www.commitacademy.io/recursos/ruta-aprendizaje-fullstack?utm_source=youtube&utm_campaign=ruta-aprendizaje-fullstack-2025&utm_content=curso-fullstack-3horas\n\n📌 Timestamps\n00:00 Introducción\n00:44 Pensamiento Lógico\n10:26 Operaciones Booleanas\n17:11 Pseudocódigo y Diagramas\n23:28 Introducción a TypeScript\n25:47 Node y NVM\n30:05 Proyecto con NPM\n34:35 Tipos con TypeScript\n39:20 Introducción a Git\n41:46 Commits y cambios\n47:24 Repositorios Remotos\n53:09 Fichero .gitignore\n57:01 Ramas\n01:02:51 Merge y Conflictos\n01:10:37 Clonar repositorios\n01:12:53 Arquitectura aplicación moderna\n01:20:04 Frontend\n01:28:04 Backend\n01:35:36 Bases de Datos\n01:41:35 Validación de Datos\n01:46:51 Proyecto con tRPC\n01:55:13 Llamadas a tRPC\n02:00:47 tRPC Adapters\n02:04:15 Procedures en tRPC\n02:12:32 Añadiendo más procedures\n02:17:25 Introducción de Vue\n02:24:50 Completando funcionalidades\n02:30:37 Vue Router\n02:35:25 Base de datos con Supabase\n02:40:46 Usando SQL\n02:44:07 Despedida\n\n\n👾  Redes sociales 👾 \n► Twitter: https://twitter.com/bettatech\n► Instagram: https://www.instagram.com/betta_tech\n► Canal Secundario: https://www.youtube.com/channel/UCIngE8MfiNPKeLTl34P44OQ\n► Discord: https://discord.gg/Kdx5rJurBh\n\n✉️  CONTACTO PROFESIONAL:\n► Respuesta no garantizada: \nbettatechyt@gmail.com\n\n📚 LIBROS 📚 \nDesign Patterns \n► https://amzn.to/39XuQlq\nHead First Design Patterns \n► https://amzn.to/2uq6XUq\nRefactoring \n► https://amzn.to/2SQnf2c\nClean Architecture \n►  https://amzn.to/3bZVonJ\nClean Code \n► https://amzn.to/32WVKq3\nIntroduction to Algorithms \n► https://amzn.to/34SyVFP\nCracking the Coding Interview \n► https://amzn.to/2QkdwC6",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "Introducción"
+    },
+    {
+      "start": 44,
+      "title": "Pensamiento Lógico"
+    },
+    {
+      "start": 626,
+      "title": "Operaciones Booleanas"
+    },
+    {
+      "start": 1031,
+      "title": "Pseudocódigo y Diagramas"
+    },
+    {
+      "start": 1408,
+      "title": "Introducción a TypeScript"
+    },
+    {
+      "start": 1547,
+      "title": "Node y NVM"
+    },
+    {
+      "start": 1805,
+      "title": "Proyecto con NPM"
+    },
+    {
+      "start": 2075,
+      "title": "Tipos con TypeScript"
+    },
+    {
+      "start": 2360,
+      "title": "Introducción a Git"
+    },
+    {
+      "start": 2506,
+      "title": "Commits y cambios"
+    },
+    {
+      "start": 2844,
+      "title": "Repositorios Remotos"
+    },
+    {
+      "start": 3189,
+      "title": "Fichero .gitignore"
+    },
+    {
+      "start": 3421,
+      "title": "Ramas"
+    },
+    {
+      "start": 3771,
+      "title": "Merge y Conflictos"
+    },
+    {
+      "start": 4237,
+      "title": "Clonar repositorios"
+    },
+    {
+      "start": 4373,
+      "title": "Arquitectura aplicación moderna"
+    },
+    {
+      "start": 4804,
+      "title": "Frontend"
+    },
+    {
+      "start": 5284,
+      "title": "Backend"
+    },
+    {
+      "start": 5736,
+      "title": "Bases de Datos"
+    },
+    {
+      "start": 6095,
+      "title": "Validación de Datos"
+    },
+    {
+      "start": 6411,
+      "title": "Proyecto con tRPC"
+    },
+    {
+      "start": 6913,
+      "title": "Llamadas a tRPC"
+    },
+    {
+      "start": 7247,
+      "title": "tRPC Adapters"
+    },
+    {
+      "start": 7455,
+      "title": "Procedures en tRPC"
+    },
+    {
+      "start": 7952,
+      "title": "Añadiendo más procedures"
+    },
+    {
+      "start": 8245,
+      "title": "Introducción de Vue"
+    },
+    {
+      "start": 8690,
+      "title": "Completando funcionalidades"
+    },
+    {
+      "start": 9037,
+      "title": "Vue Router"
+    },
+    {
+      "start": 9325,
+      "title": "Base de datos con Supabase"
+    },
+    {
+      "start": 9646,
+      "title": "Usando SQL"
+    },
+    {
+      "start": 9847,
+      "title": "Despedida"
+    }
+  ],
+  "duration": 9855,
+  "upload_date": "2025-08-20",
+  "url": "https://www.youtube.com/watch?v=QvmjNtrFiuk",
+  "type": "video"
+}

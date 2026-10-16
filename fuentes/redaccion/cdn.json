@@ -1,0 +1,128 @@
+{
+  "simbolo": "CDN",
+  "sinonimos": [
+    "red de entrega de contenido",
+    "content delivery network",
+    "red de distribución de contenidos",
+    "nodos de borde",
+    "edge",
+    "punto de presencia",
+    "cloudflare",
+    "cloudfront",
+    "open connect",
+    "purga de caché",
+    "precarga",
+    "origen",
+    "latencia"
+  ],
+  "resumen": "Una CDN reparte copias del contenido que cambia poco por servidores situados cerca de los usuarios, para que la distancia física no encarezca cada petición. Solo se acude al origen cuando el nodo no tiene la copia, y a cambio hay que gestionar su actualización y aceptar un intermediario más.",
+  "desarrollo": "Aunque un sistema aguante mucho tráfico, la distancia sigue contando: si todo está en un centro de datos europeo, quien pide desde otro continente espera porque cada petición recorre miles de kilómetros. Una CDN lo atenúa con una idea emparentada con la caché: nodos en muchas regiones que guardan copias de lo más pedido. La primera persona de una zona provoca un viaje hasta el origen y el nodo se queda con el resultado; desde entonces, cualquiera de su entorno recibe la copia cercana. Gana quien consume y también el origen, que ve menos tráfico. Encaja con recursos estáticos —vídeo, imágenes, hojas de estilo, scripts— que muchas personas piden iguales. Cloudflare, CloudFront y las redes de los grandes proveedores de nube son opciones habituales.\n\nLa contrapartida es la misma de toda caché: cuando el original cambia, los nodos siguen sirviendo la copia vieja hasta que se purga o caduca, así que hace falta una estrategia para ello. Una variante evita incluso la espera inicial: en vez de reaccionar al primer usuario, se predice qué se verá, dónde y a qué hora, y se ordena a los nodos que descarguen antes los ficheros. Se paga con espacio y ancho de banda gastados en contenido que quizá nadie vea y con la dificultad de acertar.\n\nEn un servicio de vídeo suelen separarse dos mundos. Al pulsar reproducir, el backend consulta dónde está el título y devuelve la dirección de un nodo; el cliente descarga directamente de ahí. El control queda en la nube y el transporte masivo en la CDN, apoyada en un almacén de origen lento que guarda todo el catálogo en todas sus calidades. Pero la CDN también es un eslabón por el que pasa todo el tráfico: si falla, el origen puede estar sano y aun así los usuarios ven un error, y un sitio puede depender de una CDN aunque su alojamiento sea de otra empresa. Por eso conviene saber cómo desactivarla deprisa y apuntar al origen, asumiendo más carga.",
+  "idea": "Una CDN reparte copias del contenido que cambia poco por servidores cercanos a cada usuario, para que la distancia no encarezca cada petición.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "La tienda de la esquina",
+        "texto": "Ir siempre al almacén central, al otro lado del mundo, es lento. Una tienda en tu barrio guarda lo que más se pide: la primera vez que falta algo lo traen del almacén; después lo tienes a un paso. Si el fabricante cambia el producto, la tienda vende el viejo hasta que lo retiren.",
+        "icono": "tienda"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "La distancia sigue contando",
+      "texto": "Aunque el sistema aguante mucho tráfico, si todo está en un centro de datos europeo quien pide desde otro continente espera: cada petición recorre **miles de kilómetros**."
+    },
+    {
+      "titulo": "Nodos con copias",
+      "texto": "Una CDN pone nodos en muchas regiones que guardan copias de lo más pedido. Es una idea emparentada con la caché."
+    },
+    {
+      "titulo": "La primera petición va al origen",
+      "texto": "La primera persona de una zona provoca un viaje hasta el origen y el nodo se queda con el resultado."
+    },
+    {
+      "titulo": "Las siguientes salen del nodo",
+      "texto": "Desde entonces, cualquiera de su entorno recibe la **copia cercana**. Gana quien consume y gana el origen, que ve menos tráfico."
+    },
+    {
+      "titulo": "Recursos que todos piden igual",
+      "texto": "Encaja con recursos estáticos —vídeo, imágenes, hojas de estilo, scripts—. Cloudflare, CloudFront y las redes de los grandes proveedores de nube son opciones habituales."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Dos formas de llenar el nodo",
+    "intro": "Lo habitual es esperar a que alguien pida el fichero. Una variante evita incluso esa espera.",
+    "columnas": [
+      "Al primer usuario",
+      "Por adelantado"
+    ],
+    "filas": [
+      {
+        "criterio": "Cuándo se descarga",
+        "valores": [
+          "Cuando la primera persona de la zona pide el fichero",
+          "Antes de que nadie lo pida: se predice qué se verá, dónde y a qué hora, y se ordena a los nodos que lo descarguen"
+        ]
+      },
+      {
+        "criterio": "Lo que compra",
+        "valores": [
+          "Solo se guarda lo que alguien ha pedido",
+          "Evita incluso la espera inicial"
+        ]
+      },
+      {
+        "criterio": "Lo que sacrifica",
+        "valores": [
+          "La primera persona de cada zona espera el viaje largo hasta el origen",
+          "Espacio y ancho de banda gastados en contenido que quizá nadie vea, y la dificultad de acertar"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Olvidar que la copia se queda vieja",
+    "texto": "Cuando el original cambia, los nodos **siguen sirviendo la copia vieja** hasta que se purga o caduca, así que hace falta una estrategia para ello. Pruébalo en la máquina: en «Al publicar una versión nueva», elige «Sin purga»."
+  },
+  "cuando": {
+    "si": [
+      "Recursos **estáticos** —vídeo, imágenes, estilos, scripts— que muchas personas piden **iguales**.",
+      "Quien consume está **lejos** del centro de datos de origen.",
+      "Quieres que el origen **vea menos tráfico**."
+    ],
+    "no": [
+      "Es un **eslabón por el que pasa todo el tráfico**: si falla, el origen puede estar sano y los usuarios ver un error.",
+      "Un sitio puede depender de una CDN aunque su alojamiento sea de otra empresa.",
+      "Conviene saber **cómo desactivarla deprisa** y apuntar al origen, asumiendo más carga."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Un servicio de vídeo: control en la nube, transporte en la CDN",
+      "texto": "Al pulsar reproducir, el backend consulta dónde está el título y devuelve la dirección de un nodo; el cliente descarga directamente de ahí. El control queda en la nube y el transporte masivo en la CDN, apoyada en un almacén de origen lento que guarda todo el catálogo en todas sus calidades."
+    }
+  ],
+  "puntos_clave": [
+    "La latencia crece con la distancia; la CDN acerca copias al usuario",
+    "El nodo solo consulta al origen cuando no tiene el contenido",
+    "Va bien con contenido estático que cambia poco",
+    "Hay que purgar o dejar caducar las copias al publicar cambios",
+    "Se puede rellenar por adelantado según la demanda prevista, con coste de espacio",
+    "Es un intermediario: si cae, el origen queda aislado aunque funcione"
+  ],
+  "matices": [
+    "Una CDN no tiene «los mismos datos» que el origen: solo lo que se ha pedido o se ha precargado.",
+    "Lo que se cuenta de la infraestructura de Netflix o TikTok es una deducción del autor, y los vídeos tienen años.",
+    "El vídeo sobre la caída de Cloudflare se grabó durante la incidencia, antes de conocerse su causa oficial.",
+    "En la práctica un mismo producto suele hacer de CDN y de proxy de protección; la distinción técnica no es nítida."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un planisferio con un servidor de origen y varios nodos de CDN; un usuario lejano lanza peticiones y los trayectos se dibujan más largos o más cortos según pasen por una copia local o por el origen. Una reproducción de vídeo separa la consulta de ubicación de la descarga.",
+    "interaccion": "El usuario cambia de región, observa la primera petición lenta y las siguientes rápidas, publica una versión nueva con o sin purga para ver quién sigue recibiendo la vieja, y apaga la CDN para ver el efecto sobre el origen."
+  },
+  "omitido": []
+}

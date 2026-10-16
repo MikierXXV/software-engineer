@@ -1,0 +1,583 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Cinco ideas de la programación orientada a objetos, una por pestaña. Clase e instancias: un molde Animal genera objetos con su propio estado. Encapsulación: el saldo de una cuenta solo se modifica a través de un método que valida. Abstracción: el cliente usa una interfaz Almacén con tres implementaciones intercambiables. Herencia: Perro y Pájaro heredan de Animal lo común y añaden lo propio. Polimorfismo: una función mover funciona con cualquier animal, y un animal nuevo no la cambia.",
+    "resolucion": "Una clase es un molde, un objeto agrupa estado y comportamiento, y lo que se oculta o se generaliza es lo que permite cambiar una pieza sin que las demás se enteren.",
+    "controles": [
+      {
+        "id": "idea",
+        "etiqueta": "Idea",
+        "opciones": [
+          {
+            "id": "clase",
+            "etiqueta": "Clase e instancias",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "molde",
+                  "x": 16,
+                  "y": 50,
+                  "etiqueta": "Animal",
+                  "sub": "clase: edad, envejecer()",
+                  "rol": "acento"
+                },
+                {
+                  "id": "gato",
+                  "x": 84,
+                  "y": 16,
+                  "etiqueta": "Gato",
+                  "sub": "edad 2",
+                  "oculto": true
+                },
+                {
+                  "id": "perro",
+                  "x": 84,
+                  "y": 50,
+                  "etiqueta": "Perro",
+                  "sub": "edad 5",
+                  "oculto": true
+                },
+                {
+                  "id": "loro",
+                  "x": 84,
+                  "y": 84,
+                  "etiqueta": "Loro",
+                  "sub": "edad 1",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "molde",
+                  "a": "gato",
+                  "oculto": true
+                },
+                {
+                  "de": "molde",
+                  "a": "perro",
+                  "oculto": true
+                },
+                {
+                  "de": "molde",
+                  "a": "loro",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Una clase es un molde: describe qué datos tiene un animal y qué sabe hacer.",
+                  "activos": [
+                    "molde"
+                  ]
+                },
+                {
+                  "texto": "Cada new crea un objeto distinto a partir del molde, con su propio estado.",
+                  "muestra": [
+                    "gato",
+                    "perro",
+                    "loro",
+                    "molde>gato",
+                    "molde>perro",
+                    "molde>loro"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "molde",
+                      "a": "gato",
+                      "etiqueta": "new"
+                    },
+                    {
+                      "de": "molde",
+                      "a": "perro",
+                      "etiqueta": "new"
+                    },
+                    {
+                      "de": "molde",
+                      "a": "loro",
+                      "etiqueta": "new"
+                    }
+                  ]
+                },
+                {
+                  "texto": "envejecer() actúa sobre un objeto concreto: el perro cumple un año y los demás no cambian.",
+                  "mensajes": [
+                    {
+                      "de": "molde",
+                      "a": "perro",
+                      "etiqueta": "envejecer()"
+                    }
+                  ],
+                  "sub": {
+                    "perro": "edad 6"
+                  },
+                  "activos": [
+                    "perro"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "encapsulacion",
+            "etiqueta": "Encapsulación",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "cliente",
+                  "x": 12,
+                  "y": 50,
+                  "etiqueta": "Cliente"
+                },
+                {
+                  "id": "metodo",
+                  "x": 46,
+                  "y": 50,
+                  "etiqueta": "depositar()",
+                  "sub": "la única puerta"
+                },
+                {
+                  "id": "cuenta",
+                  "x": 84,
+                  "y": 50,
+                  "etiqueta": "Cuenta",
+                  "sub": "saldo 0 (privado)",
+                  "rol": "acento"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cliente",
+                  "a": "metodo"
+                },
+                {
+                  "de": "metodo",
+                  "a": "cuenta"
+                },
+                {
+                  "de": "cliente",
+                  "a": "cuenta",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "El saldo es un atributo privado: vive dentro de la cuenta.",
+                  "activos": [
+                    "cuenta"
+                  ]
+                },
+                {
+                  "texto": "Desde fuera no se puede escribir el saldo directamente: el acceso directo está cerrado.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "cuenta",
+                      "etiqueta": "saldo = 1e6"
+                    }
+                  ],
+                  "sub": {
+                    "cuenta": "✗ acceso denegado"
+                  },
+                  "estados": {
+                    "cuenta": "error"
+                  }
+                },
+                {
+                  "texto": "Solo se entra por un método, que decide qué es válido.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "metodo",
+                      "etiqueta": "50"
+                    },
+                    {
+                      "de": "metodo",
+                      "a": "cuenta",
+                      "etiqueta": "+50"
+                    }
+                  ],
+                  "sub": {
+                    "cuenta": "saldo 50 (privado)"
+                  }
+                },
+                {
+                  "texto": "El método rechaza lo que rompería la regla: un ingreso negativo no se aplica.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "metodo",
+                      "etiqueta": "-5"
+                    }
+                  ],
+                  "sub": {
+                    "metodo": "✗ rechazado",
+                    "cuenta": "saldo 50 (privado)"
+                  },
+                  "estados": {
+                    "metodo": "error"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "abstraccion",
+            "etiqueta": "Abstracción",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "usuario",
+                  "x": 12,
+                  "y": 50,
+                  "etiqueta": "Cliente",
+                  "rol": "acento"
+                },
+                {
+                  "id": "interfaz",
+                  "x": 46,
+                  "y": 50,
+                  "etiqueta": "Almacén",
+                  "sub": "guardar()"
+                },
+                {
+                  "id": "disco",
+                  "x": 86,
+                  "y": 16,
+                  "etiqueta": "Disco"
+                },
+                {
+                  "id": "nube",
+                  "x": 86,
+                  "y": 50,
+                  "etiqueta": "Nube"
+                },
+                {
+                  "id": "memoria",
+                  "x": 86,
+                  "y": 84,
+                  "etiqueta": "Memoria"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "usuario",
+                  "a": "interfaz"
+                },
+                {
+                  "de": "interfaz",
+                  "a": "disco",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                },
+                {
+                  "de": "interfaz",
+                  "a": "nube",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                },
+                {
+                  "de": "interfaz",
+                  "a": "memoria",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "El cliente solo ve una caja negra: guardar(). Lo que hay detrás no le importa.",
+                  "activos": [
+                    "usuario",
+                    "interfaz"
+                  ]
+                },
+                {
+                  "texto": "Detrás hay una implementación, el disco.",
+                  "mensajes": [
+                    {
+                      "de": "usuario",
+                      "a": "interfaz",
+                      "etiqueta": "guardar()"
+                    },
+                    {
+                      "de": "interfaz",
+                      "a": "disco"
+                    }
+                  ],
+                  "estados": {
+                    "nube": "atenuado",
+                    "memoria": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Se sustituye por la nube. El cliente no cambia ni una línea.",
+                  "mensajes": [
+                    {
+                      "de": "usuario",
+                      "a": "interfaz",
+                      "etiqueta": "guardar()"
+                    },
+                    {
+                      "de": "interfaz",
+                      "a": "nube"
+                    }
+                  ],
+                  "estados": {
+                    "disco": "atenuado",
+                    "memoria": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Y en las pruebas, por memoria: misma interfaz, otro comportamiento.",
+                  "mensajes": [
+                    {
+                      "de": "usuario",
+                      "a": "interfaz",
+                      "etiqueta": "guardar()"
+                    },
+                    {
+                      "de": "interfaz",
+                      "a": "memoria"
+                    }
+                  ],
+                  "estados": {
+                    "disco": "atenuado",
+                    "nube": "atenuado"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "herencia",
+            "etiqueta": "Herencia",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "animal",
+                  "x": 50,
+                  "y": 14,
+                  "etiqueta": "Animal",
+                  "sub": "comer(), edad",
+                  "rol": "acento"
+                },
+                {
+                  "id": "perro",
+                  "x": 24,
+                  "y": 70,
+                  "etiqueta": "Perro",
+                  "sub": "hereda lo común",
+                  "oculto": true
+                },
+                {
+                  "id": "pajaro",
+                  "x": 76,
+                  "y": 70,
+                  "etiqueta": "Pájaro",
+                  "sub": "hereda lo común",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "perro",
+                  "a": "animal",
+                  "oculto": true
+                },
+                {
+                  "de": "pajaro",
+                  "a": "animal",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "La clase base reúne lo que todos los animales comparten.",
+                  "activos": [
+                    "animal"
+                  ]
+                },
+                {
+                  "texto": "Perro y Pájaro heredan de Animal: ya saben comer y tienen edad sin escribirlo otra vez.",
+                  "muestra": [
+                    "perro",
+                    "pajaro",
+                    "perro>animal",
+                    "pajaro>animal"
+                  ],
+                  "activos": [
+                    "perro",
+                    "pajaro"
+                  ]
+                },
+                {
+                  "texto": "Cada subclase añade lo suyo: el perro ladra y el pájaro vuela.",
+                  "sub": {
+                    "perro": "propio: ladrar()",
+                    "pajaro": "propio: volar()"
+                  },
+                  "activos": [
+                    "perro",
+                    "pajaro"
+                  ]
+                },
+                {
+                  "texto": "Un cambio en Animal llega a las dos: es útil, pero también acopla a las subclases.",
+                  "mensajes": [
+                    {
+                      "de": "animal",
+                      "a": "perro"
+                    },
+                    {
+                      "de": "animal",
+                      "a": "pajaro"
+                    }
+                  ],
+                  "sub": {
+                    "animal": "comer() cambia"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "polimorfismo",
+            "etiqueta": "Polimorfismo",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "mover",
+                  "x": 14,
+                  "y": 50,
+                  "etiqueta": "mover(animal)",
+                  "sub": "una sola función",
+                  "rol": "acento",
+                  "movil": [
+                    50,
+                    10
+                  ]
+                },
+                {
+                  "id": "perro",
+                  "x": 86,
+                  "y": 14,
+                  "etiqueta": "Perro",
+                  "movil": [
+                    25,
+                    42
+                  ]
+                },
+                {
+                  "id": "pez",
+                  "x": 86,
+                  "y": 40,
+                  "etiqueta": "Pez",
+                  "movil": [
+                    75,
+                    42
+                  ]
+                },
+                {
+                  "id": "pajaro",
+                  "x": 86,
+                  "y": 66,
+                  "etiqueta": "Pájaro",
+                  "movil": [
+                    25,
+                    72
+                  ]
+                },
+                {
+                  "id": "serpiente",
+                  "x": 86,
+                  "y": 90,
+                  "etiqueta": "Serpiente",
+                  "sub": "tipo nuevo",
+                  "oculto": true,
+                  "movil": [
+                    75,
+                    72
+                  ]
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "mover",
+                  "a": "perro"
+                },
+                {
+                  "de": "mover",
+                  "a": "pez"
+                },
+                {
+                  "de": "mover",
+                  "a": "pajaro"
+                },
+                {
+                  "de": "mover",
+                  "a": "serpiente",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "La función mover recibe un animal cualquiera y le pide moverse.",
+                  "activos": [
+                    "mover"
+                  ]
+                },
+                {
+                  "texto": "Cada tipo responde a su manera: el perro corre, el pez nada, el pájaro vuela.",
+                  "mensajes": [
+                    {
+                      "de": "mover",
+                      "a": "perro",
+                      "etiqueta": "corre"
+                    },
+                    {
+                      "de": "mover",
+                      "a": "pez",
+                      "etiqueta": "nada"
+                    },
+                    {
+                      "de": "mover",
+                      "a": "pajaro",
+                      "etiqueta": "vuela"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Se añade un tipo nuevo, la serpiente: reptar es lo suyo.",
+                  "muestra": [
+                    "serpiente",
+                    "mover>serpiente"
+                  ],
+                  "activos": [
+                    "serpiente"
+                  ]
+                },
+                {
+                  "texto": "mover(animal) sigue igual: funciona con la serpiente sin tocarla.",
+                  "mensajes": [
+                    {
+                      "de": "mover",
+                      "a": "serpiente",
+                      "etiqueta": "repta"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [],
+    "pasos": [
+      {
+        "texto": "Elige una idea para verla funcionar."
+      }
+    ]
+  }
+}

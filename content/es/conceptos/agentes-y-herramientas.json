@@ -1,0 +1,153 @@
+{
+  "id": "agentes-y-herramientas",
+  "familia_id": "ia-agentes",
+  "orden": 6,
+  "simbolo": "Ag",
+  "titulo": "Agentes: el bucle de modelo y herramientas (y MCP)",
+  "sinonimos": [
+    "agente",
+    "agent",
+    "tools",
+    "herramientas",
+    "tool use",
+    "function calling",
+    "MCP",
+    "model context protocol",
+    "skills",
+    "REPL",
+    "bucle del agente"
+  ],
+  "resumen": "Un agente es un modelo dentro de un bucle que percibe, decide y actúa: el modelo no ejecuta nada, pide herramientas descritas en un catálogo y el programa que lo rodea las ejecuta y le devuelve el resultado. MCP y las skills son formas de ofrecerle esas capacidades.",
+  "idea": "Un agente es un modelo dentro de un bucle que observa, decide y actúa: el modelo no ejecuta nada, pide herramientas y el programa que lo rodea las ejecuta.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un bucle de videojuego",
+        "texto": "Por dentro hay **dos bucles anidados**, como el de un juego que lee la entrada, actualiza el mundo y dibuja.",
+        "icono": "bucle"
+      },
+      {
+        "titulo": "Señalar el martillo",
+        "texto": "El modelo **señala un martillo y pide que alguien lo use**: elige la herramienta, pero no la maneja.",
+        "icono": "engranaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Un chat solo genera texto",
+      "texto": "La persona escribe, el modelo responde y la conversación se reenvía. Un agente además observa su entorno, decide y actúa: lee ficheros, edita código, lanza pruebas."
+    },
+    {
+      "titulo": "Bucle exterior: tú",
+      "texto": "Lee lo que escribes, decide qué hacer, muestra la respuesta y espera de nuevo."
+    },
+    {
+      "titulo": "El modelo pide una herramienta",
+      "texto": "Recibe un catálogo con el nombre, la utilidad y los parámetros de cada herramienta, y devuelve una **petición estructurada**. Nunca ejecuta."
+    },
+    {
+      "titulo": "El programa la ejecuta",
+      "texto": "Ejecuta la herramienta y devuelve el resultado al modelo, que decide si necesita otra o ya puede contestar. Ese es el bucle interior."
+    },
+    {
+      "titulo": "Sin más peticiones, vuelve el control",
+      "texto": "Solo cuando el modelo no pide nada más se muestra la respuesta. Un núcleo así cabe en pocas decenas de líneas; lo demás son capas alrededor."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "El bucle interior, con y sin puerta",
+    "lenguaje": "ts",
+    "intro": "Un modelo simulado que pide leer un fichero. Lo importante: quien ejecuta es el programa, y entre la petición y la ejecución cabe una puerta de aprobación.",
+    "variantes": [
+      {
+        "etiqueta": "El bucle",
+        "codigo": "type Peticion = { herramienta: string; ruta: string }\ntype Respuesta = { texto: string } | { pide: Peticion }\n\n// El catálogo es lo único que el modelo conoce de cada herramienta.\nconst leerFichero = { nombre: \"leer_fichero\", descripcion: \"Devuelve el contenido de un fichero del proyecto\" }\n\n// Modelo simulado: primero pide una herramienta; con el resultado ya en la conversación, contesta.\nfunction modelo(mensajes: string[]): Respuesta {\n  return mensajes.length === 1\n    ? { pide: { herramienta: leerFichero.nombre, ruta: \"src/app.ts\" } }\n    : { texto: \"Ya lo he leído: app.ts arranca la aplicación.\" }\n}\n\n// Las herramientas las ejecuta el programa, nunca el modelo.\nfunction ejecutar(p: Peticion): string {\n  return \"contenido de \" + p.ruta\n}\n\nfunction turno(pregunta: string): string {\n  const mensajes = [pregunta]\n  for (;;) {                                  // bucle interior\n    const r = modelo(mensajes)\n    if (\"texto\" in r) return r.texto          // no pide nada más: vuelve el control\n    mensajes.push(ejecutar(r.pide))           // ejecuta y devuelve el resultado al modelo\n  }\n}\n\nconsole.log(turno(\"¿Qué hace app.ts?\"))",
+        "nota": "El modelo solo devuelve una petición; `ejecutar` es del programa."
+      },
+      {
+        "etiqueta": "Con aprobación",
+        "codigo": "type Peticion = { herramienta: string; ruta: string }\ntype Respuesta = { texto: string } | { pide: Peticion }\n\n// El catálogo es lo único que el modelo conoce de cada herramienta.\nconst leerFichero = { nombre: \"leer_fichero\", descripcion: \"Devuelve el contenido de un fichero del proyecto\" }\n\n// Modelo simulado: primero pide una herramienta; con el resultado ya en la conversación, contesta.\nfunction modelo(mensajes: string[]): Respuesta {\n  return mensajes.length === 1\n    ? { pide: { herramienta: leerFichero.nombre, ruta: \"src/app.ts\" } }\n    : { texto: \"Ya lo he leído: app.ts arranca la aplicación.\" }\n}\n\nfunction ejecutar(p: Peticion): string {\n  return \"contenido de \" + p.ruta\n}\n\nfunction aprobar(p: Peticion): boolean {\n  return p.ruta.startsWith(\"src/\")            // aquí iría la persona, o una regla\n}\n\nfunction turno(pregunta: string): string {\n  const mensajes = [pregunta]\n  for (;;) {\n    const r = modelo(mensajes)\n    if (\"texto\" in r) return r.texto\n    if (!aprobar(r.pide)) {                   // puerta de aprobación antes de actuar\n      mensajes.push(\"rechazada: busca otro camino\")\n      continue\n    }\n    mensajes.push(ejecutar(r.pide))\n  }\n}\n\nconsole.log(turno(\"¿Qué hace app.ts?\"))",
+        "nota": "Ese hueco entre pedir y ejecutar es el lugar natural para pedir permiso."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: es un mini-ejemplo de este sitio, no del vídeo; la fuente describe el bucle, no este código."
+  },
+  "error_tipico": {
+    "titulo": "Descripciones vagas y poder sin control",
+    "texto": "El modelo elige la herramienta a partir de su texto: una **descripción vaga** hace que no la use cuando debería. Y todo lo que lee y ejecuta llena el contexto, mientras que darle capacidad de actuar **amplía la superficie de ataque**."
+  },
+  "cuando": {
+    "si": [
+      "Quieres que el asistente **vea el proyecto entero** y trabaje dentro de él, y tú pasas a dirigir y revisar.",
+      "Necesitas datos vivos —el tiempo ahora— que un RAG, pensado para conocimiento estable, no cubre; se combinan.",
+      "Quieres conectarlo al editor para consultar errores que este ya detecta, como una clase inexistente, sin ejecutar las pruebas."
+    ],
+    "no": [
+      "Todo lo que el agente lee y ejecuta **llena el contexto**.",
+      "Dar capacidad de actuar exige **más control de seguridad**, no menos."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Skills: enseñar bajo demanda",
+      "texto": "Una skill enseña a hacer algo y se carga en el contexto solo cuando hace falta, en lugar de ocuparlo siempre."
+    },
+    {
+      "titulo": "MCP: un protocolo estándar",
+      "texto": "El Model Context Protocol estandariza cómo una aplicación con un modelo se conecta a herramientas y datos externos: un servidor MCP publica sus herramientas y cualquier cliente compatible las usa igual, sin integraciones a medida."
+    }
+  ],
+  "puntos_clave": [
+    "Un chat solo genera texto; un agente observa, decide y actúa en un bucle",
+    "Dos bucles: el exterior con la persona y el interior entre programa y modelo hasta que no pide más herramientas",
+    "El modelo solo pide usar una herramienta; el programa la ejecuta, y ahí va la aprobación",
+    "La descripción de cada herramienta decide si el modelo la elige bien",
+    "Las skills se cargan bajo demanda; MCP es el protocolo estándar para conectar herramientas",
+    "Más capacidad de actuar exige más control de contexto y de seguridad"
+  ],
+  "matices": [
+    "«Arnés» es terminología reciente: no hay una frontera acordada entre dónde acaba el arnés y dónde empieza el producto.",
+    "Que el chat para programar sea «ineficiente» es una valoración del autor, y los nombres de las herramientas cambian rápido.",
+    "La descripción de las skills corresponde a la implementación de una herramienta concreta; otros entornos las definen distinto.",
+    "La mejora de cinco a tres pasos con el editor conectado sale del caso de una sola empresa y no es generalizable."
+  ],
+  "video": {
+    "id": "2B9QTg_-nyc",
+    "titulo": "Construyo mi propio arnés de IA… y te enseño como hacer el tuyo",
+    "inicio": "02:35",
+    "segundos": 155,
+    "url": "https://www.youtube.com/watch?v=2B9QTg_-nyc&t=155s",
+    "que_cuenta": "Compara el bucle de un videojuego con el REPL y explica los dos niveles de bucle de un agente."
+  },
+  "tambien_en": [
+    {
+      "id": "MgtM_Ktuc5A",
+      "titulo": "Todo lo que necesitas saber sobre el desarrollo con IA"
+    },
+    {
+      "id": "kIbr5lN-2F8",
+      "titulo": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos"
+    },
+    {
+      "id": "XSFxZ5cf5xo",
+      "titulo": "La Nueva Forma de Programar (sin VibeCoding)"
+    }
+  ],
+  "relacionados": [
+    "llm-y-tokens",
+    "ventana-de-contexto",
+    "harness-engineering",
+    "patrones-agenticos",
+    "prompt-injection",
+    "humano-en-el-bucle"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos anillos concéntricos: el exterior con leer, evaluar, imprimir y repetir; el interior con las idas y vueltas entre el programa y el modelo, con una ficha que recorre el camino. Al lado, tres actores —modelo, arnés y máquina— con flechas numeradas para catálogo, petición, ejecución y resultado, y una puerta de aprobación en medio.",
+    "interaccion": "El usuario pone una tarea, aprueba o rechaza cada herramienta que el modelo pide y ve cómo el contador de contexto sube con cada acción; edita la descripción de una herramienta y comprueba si el modelo la elige."
+  }
+}

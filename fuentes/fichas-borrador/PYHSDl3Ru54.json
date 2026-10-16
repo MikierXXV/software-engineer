@@ -1,0 +1,136 @@
+{
+  "video": {
+    "id": "PYHSDl3Ru54",
+    "titulo": "Construí agentes de IA con mi API en OpenClaw (Aquí está cómo)",
+    "url": "https://www.youtube.com/watch?v=PYHSDl3Ru54",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "api-intermedia-para-agentes",
+      "titulo": "API intermedia: dar al agente solo lo que necesita ver",
+      "resumen": "En vez de conectar un agente de IA directamente a la base de datos, se le ofrece una API propia que expone únicamente datos seguros y filtrados, sin información personal.",
+      "desarrollo": "Un agente con acceso directo al correo o a una base de datos puede hacer daños reales; se han contado casos de personas que tuvieron que desconectarlo porque empezó a borrar mensajes que querían conservar. Además, enviar datos de clientes o alumnos a un modelo de un tercero plantea un problema de privacidad.\n\nLa alternativa que se muestra es colocar una capa intermedia. En el ejemplo, una academia en línea guarda en su base de datos nombres y correos de estudiantes, es decir, información personal identificable. Funciones serverless en la nube consultan esa base y publican una API pensada para el agente, que devuelve solo identificadores sin relación con la persona, el porcentaje de progreso, los capítulos de cada curso y la lista de cursos. El agente nunca ve el resto.\n\nEl diseño aplica el principio de mínimo privilegio: el que consume la información recibe lo imprescindible. Además, los puntos de entrada son de solo lectura, de modo que el agente no puede modificar nada en la academia. Con esa API pudo pedirse desde el móvil un resumen del estado de un curso, con cuántos alumnos van retrasados y qué laboratorios esperan corrección.",
+      "puntos_clave": [
+        "No conectar el agente directamente a la base de datos",
+        "La API intermedia decide qué datos se muestran",
+        "Evitar que los datos personales lleguen a modelos de terceros",
+        "Exponer solo operaciones de lectura",
+        "Aplicar el mínimo privilegio al consumidor"
+      ],
+      "cita_video": {
+        "inicio": "02:36",
+        "url": "https://www.youtube.com/watch?v=PYHSDl3Ru54&t=156s",
+        "que_cuenta": "Explica la arquitectura con funciones serverless que filtran los datos antes de dárselos al agente y por qué no se le da acceso a la base de datos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un flujo con la base de datos a la izquierda, una capa de filtrado en el centro y el agente a la derecha, con campos que se tachan al pasar.",
+        "interaccion": "La persona activa o desactiva campos en la API intermedia y ve qué datos personales llegarían al agente en cada configuración."
+      },
+      "relacionados": ["autenticacion-por-token-de-solo-lectura", "api-autodescubrible-para-llm"],
+      "avisos_rigor": ["El vídeo tiene un patrocinio de alojamiento; la elección del servidor no es relevante para el diseño de la API."]
+    },
+    {
+      "id": "autenticacion-por-token-de-solo-lectura",
+      "titulo": "Un token dedicado y endpoints de solo lectura",
+      "resumen": "Si el agente ya puede lanzar peticiones con las herramientas de su sistema, basta con darle un token propio para autenticarse y limitar la API a métodos de lectura.",
+      "desarrollo": "El servidor donde corre el agente es una máquina Linux con utilidades como curl, wget o bash, así que puede llamar a cualquier API sin que haya que montar servidores MCP ni skills muy específicas. Lo único que falta es una forma de identificarse. Por eso la API incluye un generador de tokens: se emite uno concreto para el agente y cada función comprueba que la petición lleva ese valor en la cabecera de autorización.\n\nEl autor reconoce que esa validación manual, comparando con una variable de entorno, es una prueba de concepto. Una opción mejor en AWS sería un autorizador de Lambda que centralice la comprobación. Las funcionalidades expuestas son laboratorios pendientes de corregir, dudas de usuarios por responder, resumen de progreso por curso y alumno, y listado de cursos con su identificador.\n\nTodo se define con infraestructura como código y los puntos de entrada usan solo el método GET. Eso es una garantía clara: aunque el agente se confunda o alguien consiga manipularlo con una instrucción maliciosa, la API no ofrece forma de escribir ni borrar nada.",
+      "puntos_clave": [
+        "El agente ya dispone de curl y utilidades de línea de comandos",
+        "Un token propio identifica al agente ante la API",
+        "Una validación por variable de entorno es solo prueba de concepto",
+        "Un autorizador centralizado sería la mejora natural",
+        "Solo métodos GET: el agente no puede modificar datos"
+      ],
+      "cita_video": {
+        "inicio": "09:23",
+        "url": "https://www.youtube.com/watch?v=PYHSDl3Ru54&t=563s",
+        "que_cuenta": "Justifica no usar MCP ni skills específicas, muestra el generador de tokens y los endpoints GET definidos con infraestructura como código."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una petición con cabecera de autorización que llega a un portero; con token válido pasa a un endpoint GET y sin él se rechaza.",
+        "interaccion": "La persona prueba peticiones con token correcto, incorrecto o con método de escritura, y ve cuáles se aceptan."
+      },
+      "relacionados": ["api-intermedia-para-agentes", "api-autodescubrible-para-llm"],
+      "avisos_rigor": ["El propio autor califica su autenticación como prueba de concepto pendiente de refactorizar; no debe tomarse como patrón de producción."]
+    },
+    {
+      "id": "hateoas-y-apis-autodescubribles",
+      "titulo": "HATEOAS: una API que se explica a sí misma",
+      "resumen": "En una API REST con hipermedia, cada recurso devuelve enlaces a las acciones siguientes, de modo que el cliente descubre qué puede hacer navegando en lugar de conocer de antemano todas las rutas.",
+      "desarrollo": "Imagina que pides la lista de usuarios y obtienes identificadores. Para ofrecer más detalle, la opción habitual sería rellenar cada elemento con nombre, correo y otros campos, pero eso obliga a devolver en la lista lo mismo que devolvería la consulta de un solo usuario. Con hipermedia, cada elemento incluye en su lugar un enlace con la dirección y el método para obtener el detalle.\n\nEl nombre del estándar, HATEOAS, significa hipermedia como motor del estado de la aplicación. La idea es que el cliente va iterando: llama, lee los enlaces de la respuesta y decide cuál seguir. Fue común al principio de REST y se perdió algo cuando llegaron los frameworks de frontend y alternativas como GraphQL.\n\nPara un modelo de lenguaje resulta muy natural, porque puede ir descubriendo rutas a partir de los resultados de cada llamada. Es una idea que se puede aplicar a un agente sin necesidad de reeducarlo cada vez que cambia la API.",
+      "puntos_clave": [
+        "Cada recurso incluye enlaces a lo que se puede hacer a continuación",
+        "Evita duplicar el detalle en las listas",
+        "El cliente descubre rutas navegando",
+        "Fue habitual en los inicios de REST y perdió presencia",
+        "Encaja bien con un modelo que itera sobre respuestas"
+      ],
+      "cita_video": {
+        "inicio": "12:27",
+        "url": "https://www.youtube.com/watch?v=PYHSDl3Ru54&t=747s",
+        "que_cuenta": "Explica HATEOAS con el ejemplo de una lista de usuarios con enlaces en vez de datos duplicados, y por qué encaja con un modelo de lenguaje."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una lista de usuarios con un enlace por cada uno; al seguirlo se abre el detalle y aparecen nuevos enlaces desde ahí.",
+        "interaccion": "La persona sigue enlaces de una respuesta a otra y ve el camino recorrido; puede comparar con la versión que incluye todos los datos en la lista."
+      },
+      "relacionados": ["api-autodescubrible-para-llm", "api-intermedia-para-agentes"],
+      "avisos_rigor": ["Presenta HATEOAS como habitual al inicio de REST; en la práctica muchas APIs se llaman REST sin implementar hipermedia."]
+    },
+    {
+      "id": "api-autodescubrible-para-llm",
+      "titulo": "Endpoint de discovery como documentación viva para el agente",
+      "resumen": "Una ruta raíz describe todas las funciones de la API, con enlaces, parámetros y autenticación, para que el agente la lea cuando haga falta y siempre vea la versión actual.",
+      "desarrollo": "El problema es cómo avisar al agente cada vez que se añade una funcionalidad sin copiarle documentación a mano. La solución del vídeo se inspira en la hipermedia: un endpoint llamado discovery en la raíz de la API devuelve una descripción general, la lista de rutas con su método, los parámetros esperados y una breve explicación de para qué sirve cada una. También indica cómo enviar la autenticación y qué respuestas pueden llegar.\n\nEs documentación viva. Cuando se añade una funcionalidad nueva, se incluye en ese endpoint y se pide al agente que lo consulte de nuevo. No hace falta guardar la documentación en su contexto ni repetirla. Se le puede preguntar que consulte discovery y explique qué puede ofrecer, y responde con la lista de cursos, el progreso sin datos personales, preguntas pendientes y laboratorios por revisar.\n\nUn beneficio añadido es la observabilidad. Como las llamadas llegan a funciones en la nube, se pueden revisar cuántas se hacen, cuánto tardan y qué coste de infraestructura supone mantener el agente, además del gasto en tokens.",
+      "puntos_clave": [
+        "Un endpoint raíz lista rutas, parámetros y autenticación",
+        "Sirve de documentación que siempre está al día",
+        "No hace falta reenviar documentación al agente tras cada cambio",
+        "El agente puede explicar qué ofrece la API tras consultarla",
+        "Las llamadas quedan registradas para medir coste y uso"
+      ],
+      "cita_video": {
+        "inicio": "14:32",
+        "url": "https://www.youtube.com/watch?v=PYHSDl3Ru54&t=872s",
+        "que_cuenta": "Muestra el endpoint discovery como documentación viva y la respuesta del agente cuando lo consulta, junto con la monitorización de llamadas."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un agente que consulta un documento raíz y ve aparecer un menú de rutas con sus parámetros; al añadir una ruta nueva el menú se actualiza.",
+        "interaccion": "La persona añade una función a la API y pide al agente que refresque; ve cómo aparece sin tocar el agente."
+      },
+      "relacionados": ["hateoas-y-apis-autodescubribles", "autenticacion-por-token-de-solo-lectura", "api-intermedia-para-agentes"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "modelo-de-respaldo",
+      "titulo": "Modelo de respaldo (fallback) para un agente",
+      "resumen": "Se configura un segundo modelo al que el agente recurre cuando el principal se queda sin cuota, está caído o falla.",
+      "desarrollo": "Un agente que depende de un único modelo se detiene si ese modelo no responde o se agotan los tokens de la suscripción. La solución es declarar una alternativa: si el modelo principal falla, el sistema pasa automáticamente al secundario y la conversación sigue.\n\nEn el ejemplo, el agente usa un modelo de código de OpenAI autenticado con la cuenta de suscripción, lo que evita gestionar claves de API aparte. En el panel de agentes se ve cuál está activo y puede elegirse el de respaldo. El autor menciona que podría probar otros modelos, aunque cree que el acceso a algunos desde esta herramienta está limitado.\n\nEs una práctica de resiliencia parecida a la de cualquier servicio con dependencias externas: mejor tener un plan B que depender de una única pieza. La elección del respaldo conviene hacerla pensando en coste y en capacidad, porque un modelo más débil puede dar resultados distintos.",
+      "puntos_clave": [
+        "Un único modelo es un punto de fallo",
+        "El respaldo entra si hay caída, falta de cuota o error",
+        "Se configura desde el panel del agente",
+        "Es resiliencia como la de cualquier dependencia externa",
+        "El respaldo puede ser más barato o menos capaz"
+      ],
+      "cita_video": {
+        "inicio": "06:47",
+        "url": "https://www.youtube.com/watch?v=PYHSDl3Ru54&t=407s",
+        "que_cuenta": "Define el modelo de respaldo con el caso de quedarse sin tokens o caída del modelo original, y lo ubica en el panel de agentes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos modelos conectados a un agente: el principal con un interruptor de fallo y el de respaldo que se activa cuando el primero cae.",
+        "interaccion": "La persona simula una caída o falta de cuota del modelo principal y ve cómo continúa la respuesta con el de respaldo."
+      },
+      "relacionados": ["api-intermedia-para-agentes"],
+      "avisos_rigor": ["Las afirmaciones sobre qué modelos se pueden usar desde la herramienta dependen de las condiciones de cada proveedor en ese momento y pueden haber cambiado."]
+    }
+  ]
+}

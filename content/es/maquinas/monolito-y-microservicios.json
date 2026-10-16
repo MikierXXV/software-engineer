@@ -1,0 +1,286 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Un cliente que hace un pedido. En el monolito, pedidos, pagos y stock viven en un solo bloque que se llaman con funciones y se despliega entero. En microservicios son tres servicios separados que hablan por red: se pueden escalar y desplegar por separado, pero la red puede fallar y los puntos de fallo se multiplican.",
+    "resolucion": "Microservicios no son «mejor monolito»: cambian llamadas a función por llamadas de red. Se ganan despliegues y escalado independientes y se pagan con complejidad distribuida.",
+    "controles": [
+      {
+        "id": "arq",
+        "etiqueta": "Arquitectura",
+        "opciones": [
+          {
+            "id": "mono",
+            "etiqueta": "Monolito"
+          },
+          {
+            "id": "micro",
+            "etiqueta": "Microservicios",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "mono",
+                  "oculto": true
+                },
+                {
+                  "id": "ped",
+                  "oculto": false
+                },
+                {
+                  "id": "pag",
+                  "oculto": false
+                },
+                {
+                  "id": "stk",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cliente",
+                  "a": "mono",
+                  "oculto": true
+                },
+                {
+                  "de": "mono",
+                  "a": "bd",
+                  "oculto": true
+                },
+                {
+                  "de": "cliente",
+                  "a": "ped",
+                  "oculto": false
+                },
+                {
+                  "de": "ped",
+                  "a": "pag",
+                  "oculto": false
+                },
+                {
+                  "de": "ped",
+                  "a": "stk",
+                  "oculto": false
+                },
+                {
+                  "de": "pag",
+                  "a": "bd",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Tres servicios independientes, cada uno con su código y su despliegue. Se hablan por red.",
+                  "activos": [
+                    "ped",
+                    "pag",
+                    "stk"
+                  ]
+                },
+                {
+                  "texto": "El pedido entra y Pedidos llama a Pagos y a Stock con peticiones de red, más lentas que una llamada a función.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "ped"
+                    },
+                    {
+                      "de": "ped",
+                      "a": "pag",
+                      "etiqueta": "cobrar"
+                    },
+                    {
+                      "de": "ped",
+                      "a": "stk",
+                      "etiqueta": "reservar"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Pagos se cae. La red puede fallar y ahora Pedidos tiene que decidir qué hacer: reintentar, esperar o abortar.",
+                  "estados": {
+                    "pag": "error",
+                    "ped": "atenuado"
+                  },
+                  "sub": {
+                    "pag": "caído",
+                    "ped": "espera respuesta…"
+                  }
+                },
+                {
+                  "texto": "Ventaja: si Pagos recibe mucha carga, se escala solo Pagos, sin tocar el resto.",
+                  "activos": [
+                    "pag"
+                  ],
+                  "sub": {
+                    "pag": "×3 copias"
+                  },
+                  "estados": {
+                    "pag": "ok"
+                  }
+                },
+                {
+                  "texto": "Cada servicio se despliega a su ritmo. A cambio hay muchas más conexiones y más cosas que pueden fallar.",
+                  "activos": [
+                    "ped",
+                    "pag",
+                    "stk"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Cliente",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "mono",
+        "x": 48,
+        "y": 50,
+        "etiqueta": "Monolito",
+        "sub": "pedidos + pagos + stock",
+        "rol": "acento",
+        "movil": [
+          50,
+          38
+        ]
+      },
+      {
+        "id": "ped",
+        "x": 40,
+        "y": 14,
+        "etiqueta": "Pedidos",
+        "rol": "acento",
+        "oculto": true,
+        "movil": [
+          50,
+          24
+        ]
+      },
+      {
+        "id": "pag",
+        "x": 54,
+        "y": 50,
+        "etiqueta": "Pagos",
+        "oculto": true,
+        "movil": [
+          22,
+          50
+        ]
+      },
+      {
+        "id": "stk",
+        "x": 40,
+        "y": 86,
+        "etiqueta": "Stock",
+        "oculto": true,
+        "movil": [
+          78,
+          50
+        ]
+      },
+      {
+        "id": "bd",
+        "tipo": "cilindro",
+        "x": 90,
+        "y": 50,
+        "etiqueta": "Base de datos",
+        "movil": [
+          50,
+          88
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "mono"
+      },
+      {
+        "de": "mono",
+        "a": "bd"
+      },
+      {
+        "de": "cliente",
+        "a": "ped",
+        "oculto": true
+      },
+      {
+        "de": "ped",
+        "a": "pag",
+        "oculto": true
+      },
+      {
+        "de": "ped",
+        "a": "stk",
+        "oculto": true
+      },
+      {
+        "de": "pag",
+        "a": "bd",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Un solo bloque contiene pedidos, pagos y stock, con una base de datos común.",
+        "activos": [
+          "mono",
+          "bd"
+        ]
+      },
+      {
+        "texto": "El pedido entra y el bloque resuelve todo con llamadas a función internas: rápidas y sin red.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "mono",
+            "etiqueta": "pedido"
+          },
+          {
+            "de": "mono",
+            "a": "bd",
+            "etiqueta": "guarda"
+          }
+        ],
+        "sub": {
+          "mono": "llamadas a función"
+        }
+      },
+      {
+        "texto": "Un fallo en el módulo de pagos puede tumbar el bloque entero: comparten proceso.",
+        "estados": {
+          "mono": "error"
+        },
+        "sub": {
+          "mono": "caído entero"
+        }
+      },
+      {
+        "texto": "Si solo los pagos reciben mucha carga, hay que duplicar el monolito entero.",
+        "activos": [
+          "mono"
+        ],
+        "sub": {
+          "mono": "×3 copias de todo"
+        }
+      },
+      {
+        "texto": "Un despliegue, un equipo, sin red entre piezas: sencillo mientras el sistema es pequeño. Prueba microservicios.",
+        "activos": [
+          "mono"
+        ]
+      }
+    ]
+  }
+}

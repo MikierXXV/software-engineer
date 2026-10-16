@@ -1,0 +1,136 @@
+{
+  "video": {
+    "id": "aVL3AObcb9M",
+    "titulo": "Pues un Monolito no es tan malo... ¿O Sí?",
+    "url": "https://www.youtube.com/watch?v=aVL3AObcb9M",
+    "canal": "BettaTech"
+  },
+  "familia": "arquitectura",
+  "conceptos": [
+    {
+      "id": "patron-strangler-fig",
+      "titulo": "Patrón Strangler Fig (higuera estranguladora)",
+      "resumen": "Migrar un sistema de forma incremental construyendo el nuevo alrededor del antiguo y redirigiendo el tráfico poco a poco, hasta que el viejo ya no recibe nada.",
+      "desarrollo": "El nombre viene de una analogía de Martin Fowler con un tipo de higuera que germina en la copa de otro árbol, desciende hasta el suelo y crece rodeando al árbol que la sostiene, hasta que este muere y queda solo la higuera. En software, el árbol original es el sistema que se quiere sustituir, por ejemplo un monolito, y la higuera es el sistema nuevo que se va levantando a su alrededor.\n\nEl proceso consiste en implementar funcionalidades nuevas, una a una, mientras el sistema original sigue sirviendo en producción. Una capa de entrada decide qué peticiones atiende el viejo y cuáles el nuevo. Cuando una pieza nueva está terminada y probada, se desvía hacia ella el tráfico correspondiente. Al final, cuando ya no llega nada al antiguo, se apaga.\n\nLa gran ventaja es evitar una migración a lo grande, arriesgada y larga, y poder retroceder si algo falla. Un ejemplo es pasar una API de Node alojada en un servidor dedicado a funciones serverless en la nube, endpoint a endpoint, sin interrumpir el servicio.",
+      "puntos_clave": [
+        "El sistema nuevo crece alrededor del antiguo",
+        "El tráfico se redirige de forma gradual, pieza a pieza",
+        "El antiguo sigue funcionando hasta que se prueba lo nuevo",
+        "Reduce el riesgo frente a una migración total de golpe",
+        "Se puede aplicar, por ejemplo, de un servidor dedicado a funciones serverless"
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=aVL3AObcb9M&t=62s",
+        "que_cuenta": "Describe la analogía de la higuera de Fowler y cuenta una migración real a la nube hecha con este patrón sin conocer su nombre."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un enrutador de entrada con dos destinos, monolito y servicios nuevos, y un conjunto de rutas que cambian de color al migrarse.",
+        "interaccion": "El usuario desplaza el tráfico de cada ruta del sistema viejo al nuevo con un control y ve cómo el monolito se va vaciando.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "descomponer-la-base-de-datos",
+        "migrar-a-microservicios-con-razones"
+      ],
+      "avisos_rigor": [
+        "El patrón se atribuye a Martin Fowler; el nombre del autor aparece distorsionado en la narración oral, pero la autoría es suya."
+      ]
+    },
+    {
+      "id": "descomponer-la-base-de-datos",
+      "titulo": "Descomponer la base de datos al migrar a microservicios",
+      "resumen": "Separar el código no basta si todos los servicios siguen atacando la misma base de datos. Existen varias técnicas, como las vistas, para aislar los datos sin crear una base por servicio.",
+      "desarrollo": "Es habitual partir el código en servicios con repositorio y despliegue propios y creer que ya se tienen microservicios, cuando todos leen y escriben en la misma base de datos con idénticos permisos. Entonces el problema ya no es dónde está el código, sino de quién son los datos y a qué accede cada pieza. Si el comportamiento que cambia el estado está repartido y el estado sigue siendo único, mantenerlo coherente se vuelve peligroso.\n\nEl libro de Sam Newman discute que no haga falta una base de datos independiente para cada microservicio. Una primera técnica son las vistas: una especie de tabla virtual que expone los datos ya preparados y limitados para cada consumidor. Si cambia la estructura interna en el monolito, basta con modificar la definición de la vista y los servicios externos no se enteran.\n\nOtras opciones son un servicio dedicado que medie en el acceso a los datos, de modo que nadie vaya directo a la base, o los mecanismos de sincronización de datos. La idea común es controlar qué ve cada servicio y quién es el dueño de cada dato.",
+      "puntos_clave": [
+        "Mover el código sin separar los datos deja un acoplamiento oculto",
+        "Todos los servicios con los mismos permisos son un riesgo",
+        "Una vista da a cada servicio solo lo que necesita",
+        "Se puede cambiar el esquema interno sin avisar a los consumidores",
+        "Alternativas: servicio intermedio o sincronización de datos"
+      ],
+      "cita_video": {
+        "inicio": "04:09",
+        "url": "https://www.youtube.com/watch?v=aVL3AObcb9M&t=249s",
+        "que_cuenta": "Muestra el problema de la base de datos compartida y presenta las vistas y otros patrones del capítulo sobre descomponerla."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una base de datos central, varias vistas como ventanas y microservicios conectados a cada ventana.",
+        "interaccion": "El usuario renombra una columna de la tabla base y ve que, sin vistas, los servicios fallan, y con vistas solo hay que ajustar la definición de la vista.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-strangler-fig",
+        "migrar-a-microservicios-con-razones"
+      ],
+      "avisos_rigor": [
+        "El vídeo califica de mito que cada microservicio deba tener su propia base de datos; es una postura matizada del libro, no un consenso, y muchos equipos aún lo exigen.",
+        "No se tratan los inconvenientes de las vistas, como el acoplamiento al mismo motor y a su rendimiento."
+      ]
+    },
+    {
+      "id": "migrar-a-microservicios-con-razones",
+      "titulo": "Migrar a microservicios solo por razones adecuadas",
+      "resumen": "Pasar de un monolito a microservicios cambia un problema local por uno distribuido, con fallos de red y disponibilidad. Hay que justificarlo con necesidades reales.",
+      "desarrollo": "La parte difícil de la migración no es la infraestructura, sino encontrar las fronteras con sentido dentro del sistema. Antes de dividir conviene analizar si hay partes que necesiten escalar de forma independiente o si el cambio aporta mejoras operativas concretas.\n\nSi se migra sin esa reflexión, un problema que se razonaba dentro de un solo programa, donde un editor señala todos los usos de una función, se transforma en un problema distribuido. Aparecen fallos de red, latencias, caídas parciales y dificultades para entender qué afecta a qué. El capítulo sobre los dolores crecientes lo resume con la idea de que más servicios traen más dolor.\n\nPor eso el autor del libro no vende los microservicios como solución universal. Su postura es adoptarlos si tienen sentido técnico o de organización, aceptando conscientemente los problemas que no existían en un monolito, y apoyarse en patrones que ayuden a gestionarlos.",
+      "puntos_clave": [
+        "Lo difícil es encontrar buenas fronteras, no desplegar",
+        "Preguntarse si hay partes que escalar por separado",
+        "Se cambia un problema local por uno distribuido",
+        "Aparecen fallos de red y de disponibilidad",
+        "Los microservicios no son una solución mágica"
+      ],
+      "cita_video": {
+        "inicio": "07:13",
+        "url": "https://www.youtube.com/watch?v=aVL3AObcb9M&t=433s",
+        "que_cuenta": "Insiste en que la migración debe tener razones y recoge el aviso del libro de que más servicios implican más dolor."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un monolito como un bloque con llamadas internas que se convierte en varios bloques unidos por líneas de red que pueden fallar.",
+        "interaccion": "El usuario separa módulos del bloque y activa fallos de red aleatorios, viendo cuántas llamadas antes seguras pasan a ser inciertas.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-strangler-fig",
+        "cambios-que-rompen-y-contratos"
+      ],
+      "avisos_rigor": [
+        "Se resume la opinión de un solo libro; no se aportan datos de organizaciones que hayan migrado ni comparaciones de coste."
+      ]
+    },
+    {
+      "id": "cambios-que-rompen-y-contratos",
+      "titulo": "Cambios que rompen compatibilidad y contratos entre servicios",
+      "resumen": "En una arquitectura distribuida nadie avisa de que cambiar un servicio rompe a sus consumidores. Los contratos tipados y las transiciones por etapas lo evitan.",
+      "desarrollo": "En un monolito, al cambiar una función el editor muestra todos los lugares donde se usa. Con servicios separados esa red desaparece: se puede modificar la respuesta de uno y hacer fallar a otros sin enterarse hasta producción. Es lo que se conoce como cambio que rompe compatibilidad.\n\nUna defensa es dar estructura y tipos al contrato de cada servicio, con un repositorio central donde se describen los datos esperados y devueltos. Si un cambio incumple el contrato de otro servicio, salta un error enseguida, en lugar de que el sistema se degrade con el tiempo.\n\nCuando el contrato debe cambiar de verdad, se recomienda hacerlo por etapas, dando información y tiempo a los equipos consumidores para adaptarse. Esto muestra que los microservicios exigen coordinación entre personas además de buena técnica. El mismo capítulo apunta otros costes: el reporting y los registros se complican y levantar en local decenas de piezas es mucho más pesado que ejecutar un monolito.",
+      "puntos_clave": [
+        "Sin el editor mostrando usos, los fallos aparecen en producción",
+        "Los contratos tipados detectan roturas pronto",
+        "Un repositorio central de definiciones sirve de referencia",
+        "Cambiar un contrato requiere etapas y comunicación",
+        "Otros costes: informes, registros y entorno local"
+      ],
+      "cita_video": {
+        "inicio": "08:44",
+        "url": "https://www.youtube.com/watch?v=aVL3AObcb9M&t=524s",
+        "que_cuenta": "Explica los breaking changes entre microservicios y las soluciones del libro, y menciona reporting y experiencia local."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un servicio proveedor con un contrato y tres consumidores conectados, con una validación entre ellos.",
+        "interaccion": "El usuario cambia un campo del proveedor; con contrato se marca en rojo qué consumidor se rompe y sin contrato no se ve hasta que falla.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "migrar-a-microservicios-con-razones",
+        "descomponer-la-base-de-datos"
+      ],
+      "avisos_rigor": [
+        "El vídeo no nombra herramientas concretas de contratos; son prácticas genéricas descritas de forma resumida."
+      ]
+    }
+  ]
+}

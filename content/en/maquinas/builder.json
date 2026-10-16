@@ -1,0 +1,181 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "On the left, the code that builds a house piece by piece by chaining builder calls; on the right, the house taking shape. In the alternative mode, a single constructor with many positional parameters where nobody knows what each value means. At the end, the validation in build() catches a missing required piece.",
+    "resolucion": "The builder separates constructing a complex object from its representation: pieces are named, optional ones can be left out, and validation happens at the end, not halfway through.",
+    "controles": [
+      {
+        "id": "estilo",
+        "etiqueta": "How it is built",
+        "opciones": [
+          {
+            "id": "builder",
+            "etiqueta": "With Builder"
+          },
+          {
+            "id": "largo",
+            "etiqueta": "Long constructor",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "codigo",
+                  "lineas": [
+                    "new House(2, 4, true,",
+                    "         false, null, 0)"
+                  ]
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A constructor with six parameters: the call is a row of unnamed values.",
+                  "resalta": {
+                    "codigo": [
+                      0,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "texto": "What is the 2? And the null? To find out you have to open the class and count positions.",
+                  "resalta": {
+                    "codigo": [
+                      0,
+                      1
+                    ]
+                  },
+                  "activos": [
+                    "codigo"
+                  ]
+                },
+                {
+                  "texto": "The first value is resolved: 2 doors.",
+                  "sub": {
+                    "casa": "doors 2"
+                  }
+                },
+                {
+                  "texto": "Two parameters of the same type get swapped by mistake and it still compiles: the house comes out wrong with no warning at all.",
+                  "sub": {
+                    "casa": "doors 2 · windows 4 · garage?"
+                  },
+                  "estados": {
+                    "casa": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "codigo",
+        "tipo": "codigo",
+        "x": 26,
+        "y": 50,
+        "etiqueta": "Code",
+        "lineas": [
+          "House.create()",
+          "  .doors(2)",
+          "  .windows(4)",
+          "  .garage()",
+          "  .build()"
+        ]
+      },
+      {
+        "id": "casa",
+        "x": 80,
+        "y": 50,
+        "etiqueta": "House",
+        "sub": "no pieces",
+        "rol": "acento"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "codigo",
+        "a": "casa",
+        "etiqueta": "build()"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "It starts with an empty house and the pieces are named one by one.",
+        "resalta": {
+          "codigo": [
+            0
+          ]
+        },
+        "activos": [
+          "codigo"
+        ]
+      },
+      {
+        "texto": "doors(2): the first piece, with a name of its own.",
+        "resalta": {
+          "codigo": [
+            1
+          ]
+        },
+        "sub": {
+          "casa": "2 doors"
+        }
+      },
+      {
+        "texto": "windows(4): the order of the calls doesn't matter.",
+        "resalta": {
+          "codigo": [
+            2
+          ]
+        },
+        "sub": {
+          "casa": "2 doors · 4 windows"
+        }
+      },
+      {
+        "texto": "garage() is optional: whoever doesn't want one simply doesn't call it.",
+        "resalta": {
+          "codigo": [
+            3
+          ]
+        },
+        "sub": {
+          "casa": "2 doors · 4 windows · garage"
+        }
+      },
+      {
+        "texto": "build() validates the whole and hands over the finished house.",
+        "resalta": {
+          "codigo": [
+            4
+          ]
+        },
+        "mensajes": [
+          {
+            "de": "codigo",
+            "a": "casa"
+          }
+        ],
+        "estados": {
+          "casa": "ok"
+        }
+      },
+      {
+        "texto": "If a required piece is missing, such as the roof, build() catches it and warns instead of handing over a half-built house.",
+        "resalta": {
+          "codigo": [
+            4
+          ]
+        },
+        "sub": {
+          "casa": "✗ roof missing"
+        },
+        "estados": {
+          "casa": "error"
+        }
+      }
+    ]
+  }
+}

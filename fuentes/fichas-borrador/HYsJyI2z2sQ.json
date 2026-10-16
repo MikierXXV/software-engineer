@@ -1,0 +1,65 @@
+{
+  "video": {
+    "id": "HYsJyI2z2sQ",
+    "titulo": "¿Qué hacen los PROGRAMADORES en NAVIDAD? | Advent of Code 2020 #1",
+    "url": "https://www.youtube.com/watch?v=HYsJyI2z2sQ",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "two-sum-con-conjunto",
+      "titulo": "Suma de dos números con un conjunto de complementos",
+      "resumen": "Para hallar dos valores de una lista que sumen un objetivo, se recorre la lista una sola vez guardando lo ya visto en un conjunto y preguntando si existe el número que falta. Pasa de coste cuadrático a lineal.",
+      "desarrollo": "El problema: dada una lista de gastos, encontrar dos cifras que sumen 2020. La solución ingenua compara cada número con todos los demás, lo que cuesta un número de pasos proporcional al cuadrado del tamaño de la lista. Hay una forma más inteligente de plantearlo.\n\nSi estás mirando el número x, la pareja que necesitas es exactamente 2020 − x, su complemento. En lugar de buscarlo recorriendo la lista, basta con preguntar a un conjunto (una tabla de hash) si ese valor ya apareció antes. Esa consulta es de coste constante. Por tanto, el algoritmo es: para cada número, calcula su complemento; si está en el conjunto, ya tienes la pareja; si no, añade el número actual al conjunto y continúa.\n\nAsí se hace un solo paso por la lista y el coste total crece de forma lineal. El truco general es cambiar tiempo por memoria: guardas lo visto para no tener que volver a buscarlo. Es un patrón muy repetido en entrevistas técnicas y sirve siempre que necesites localizar rápido «el elemento que completa a este».",
+      "puntos_clave": [
+        "El complemento de x es objetivo − x",
+        "Un conjunto basado en hash responde «¿ya lo vi?» en tiempo constante",
+        "Se recorre la lista una vez: el coste pasa de cuadrático a lineal",
+        "Se intercambia memoria extra por velocidad",
+        "El orden importa: se consulta primero y se inserta el número actual después"
+      ],
+      "cita_video": {
+        "inicio": "02:06",
+        "url": "https://www.youtube.com/watch?v=HYsJyI2z2sQ&t=126s",
+        "que_cuenta": "Plantea el enunciado de buscar dos números que sumen 2020 y construye la solución con un conjunto de valores visitados y el cálculo del complemento."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila de números y, debajo, un conjunto que se va llenando. En cada paso se resalta el número actual y su complemento calculado, que se busca en el conjunto.",
+        "interaccion": "El usuario cambia el objetivo y la lista y avanza paso a paso; ve cuántas comparaciones hace el método ingenuo frente al del conjunto.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["tabla-de-hash", "suma-de-tres-numeros"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "suma-de-tres-numeros",
+      "titulo": "Suma de tres números (3-sum) y fuerza bruta",
+      "resumen": "Encontrar tres valores que sumen un objetivo es más difícil que con dos: la solución directa son tres bucles anidados. El vídeo la usa y deja abierta la duda de si hay una mejor.",
+      "desarrollo": "En la segunda parte del reto se piden tres números que sumen 2020. Aquí el truco del conjunto ya no sirve tal cual, porque hay dos incógnitas libres. La solución más directa es probar todas las combinaciones con tres bucles anidados y comprobar la suma, además de asegurarse de que los tres índices sean distintos para no usar el mismo gasto dos veces.\n\nEse enfoque cuesta un número de pasos proporcional al cubo del tamaño de la lista. Para una entrada de unos cientos de líneas es perfectamente aceptable, y un reto de este tipo premia más acertar que optimizar.\n\nConviene saber, y el vídeo lo deja como duda, que existen mejoras conocidas: fijar un número y resolver el problema de dos con un conjunto, o ordenar la lista y avanzar con dos punteros, lo que baja el coste a cuadrático. Elegir fuerza bruta o algo más fino depende del tamaño de los datos.",
+      "puntos_clave": [
+        "Con tres números hay que combinar tres elementos distintos",
+        "Tres bucles anidados dan coste cúbico",
+        "Hay que evitar reutilizar el mismo elemento en una combinación",
+        "Fijar un número y aplicar la suma de dos baja el coste a cuadrático",
+        "Con entradas pequeñas la fuerza bruta es suficiente"
+      ],
+      "cita_video": {
+        "inicio": "04:12",
+        "url": "https://www.youtube.com/watch?v=HYsJyI2z2sQ&t=252s",
+        "que_cuenta": "Pasa a la segunda parte del problema con tres números y resuelve con tres bucles anidados, sin saber si existe una solución mucho mejor."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres cursores sobre una fila de números que recorren las combinaciones, con un contador de pasos y la suma actual.",
+        "interaccion": "El usuario elige el tamaño de la lista y alterna entre fuerza bruta y «fijar uno + conjunto»; ve cómo crece el número de pasos en cada caso.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["two-sum-con-conjunto"],
+      "avisos_rigor": [
+        "El autor duda en directo de si existe una solución mejor que los tres bucles y llega a decir que no sabe cómo hacerlo; sí la hay (coste cuadrático) y no debe darse por cerrado"
+      ]
+    }
+  ]
+}

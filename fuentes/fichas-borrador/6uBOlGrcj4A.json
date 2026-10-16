@@ -1,0 +1,119 @@
+{
+  "video": {
+    "id": "6uBOlGrcj4A",
+    "titulo": "¿Sabes lo que significa Refactorizar?",
+    "url": "https://www.youtube.com/watch?v=6uBOlGrcj4A",
+    "canal": "BettaTech"
+  },
+  "familia": "proceso",
+  "conceptos": [
+    {
+      "id": "refactorizacion",
+      "titulo": "Qué es refactorizar",
+      "resumen": "Reorganizar el diseño o la estructura interna del código sin alterar lo que hace de cara al exterior. Si cambia el comportamiento, ya no es refactorizar.",
+      "desarrollo": "Refactorizar tiene una definición estricta: modificar cómo está construido el código, su estructura o su diseño, de forma que quien lo utiliza no note ninguna diferencia. Puedes reescribir una función para que sea más legible, separarla en piezas o probar otro algoritmo; si las mismas entradas siguen dando las mismas salidas, es una refactorización.\n\nEse criterio es lo que la distingue de otras tareas. Corregir un fallo cambia el comportamiento (ahora hace algo distinto a lo que hacía), y añadir una funcionalidad también. Mezclar ambas cosas en el mismo cambio dificulta saber qué se ha roto, por eso conviene mantenerlas separadas: primero se ordena, luego se arregla o se amplía.\n\nLo difícil es saber con certeza que el comportamiento exterior no ha cambiado. Decirlo es fácil; comprobarlo sin una red de seguridad automática es arriesgado. De ahí la importancia de las pruebas, que el vídeo desarrolla después.",
+      "puntos_clave": [
+        "Cambia la estructura interna, no el comportamiento visible",
+        "Corregir errores o añadir funciones no es refactorizar",
+        "Conviene no mezclar refactor y cambios funcionales en un mismo paso",
+        "Es difícil garantizar a ojo que nada cambia",
+        "Se apoya en pruebas automáticas para comprobarlo"
+      ],
+      "cita_video": {
+        "inicio": "00:30",
+        "url": "https://www.youtube.com/watch?v=6uBOlGrcj4A&t=30s",
+        "que_cuenta": "Da la definición formal de refactorizar y lo separa de arreglar fallos o añadir funcionalidades."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una caja negra con entradas y salidas fijas y, dentro, un interior que se reorganiza; al lado, otra caja cuyo comportamiento cambia y se marca como «no es refactor».",
+        "interaccion": "El usuario elige un cambio de una lista (renombrar, extraer función, corregir bug, añadir campo) y lo clasifica; se le indica si es refactor y por qué.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["cuando-refactorizar", "tdd-y-refactor", "code-smells"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "cuando-refactorizar",
+      "titulo": "Cuándo conviene refactorizar",
+      "resumen": "Solo hay razones sólidas en dos casos: mejorar de forma notable el rendimiento o preparar el código para mantenerlo y ampliarlo con más facilidad. Hacerlo por moda o por gusto no compensa el riesgo.",
+      "desarrollo": "Toda refactorización conlleva un riesgo: al tocar la estructura es fácil introducir errores nuevos que no se ven a simple vista. Por eso hay que tener motivos para asumirlo. El autor defiende dos: una mejora apreciable de eficiencia, por ejemplo cambiar un algoritmo para dar los mismos resultados más rápido, y una reestructuración previa a algo que se avecina, para que añadir nuevas funciones o mantener el código sea más sencillo.\n\nQuedan fuera las razones estéticas, como querer adoptar una tendencia o no gustar el estilo de otra persona. Si un módulo funciona bien, su eficiencia es aceptable y no vas a ampliarlo, probablemente no vale la pena arriesgar.\n\nEs una postura prudente y bastante conservadora; otros autores consideran que pequeñas mejoras continuas (dejar el código algo más limpio cada vez que pasas por él) también son legítimas. Lo importante es que la decisión se tome con una razón explícita, no por inercia.",
+      "puntos_clave": [
+        "Cada refactor puede introducir errores nuevos",
+        "Razón válida 1: mejora notable de eficiencia",
+        "Razón válida 2: preparar el código para mantenerlo o ampliarlo",
+        "Las modas y los gustos personales no bastan",
+        "Si funciona, es eficiente y no se va a tocar, quizá no merece la pena"
+      ],
+      "cita_video": {
+        "inicio": "01:31",
+        "url": "https://www.youtube.com/watch?v=6uBOlGrcj4A&t=91s",
+        "que_cuenta": "Plantea cuándo tiene sentido refactorizar, las dos razones que el autor considera válidas y el riesgo de introducir nuevos errores."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una balanza que compara el beneficio esperado (rendimiento, mantenimiento futuro) con el riesgo de introducir errores.",
+        "interaccion": "El usuario marca el motivo del refactor y la cobertura de pruebas; la balanza se inclina a favor o en contra.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["refactorizacion", "tdd-y-refactor"],
+      "avisos_rigor": [
+        "Que solo existan esas dos razones válidas es opinión del autor («creo que»), no una regla general; hay otros enfoques que aceptan limpiezas pequeñas y continuas"
+      ]
+    },
+    {
+      "id": "tdd-y-refactor",
+      "titulo": "Pruebas y TDD como red de seguridad del refactor",
+      "resumen": "Con un conjunto de pruebas que pasan antes de empezar, cualquier prueba que falle tras el cambio avisa de que el comportamiento se ha roto. TDD aporta ese conjunto de pruebas de forma natural.",
+      "desarrollo": "La forma de refactorizar sin miedo es tener pruebas automáticas que describan el comportamiento esperado. En TDD se trabaja en tres fases, que el autor compara con ponerse tres sombreros. Primero el de quien prueba: se escriben las pruebas de lo que debe hacer el programa y, naturalmente, fallan (rojo). Luego el de quien construye: se escribe el código mínimo para que todas pasen (verde), sin preocuparse de que sea elegante.\n\nSolo entonces llega la tercera fase: refactorizar. Y se hace sobre un conjunto de pruebas en verde. Si tras reorganizar alguna se pone en rojo, el cambio ha roto algo y se detecta al instante. Una buena batería de pruebas hace que el software resista todos los cambios de estructura durante su vida.\n\nNo hace falta ser purista, y el autor admite que su versión más estricta es extrema. Pero adoptar el espíritu, esto es, no cambiar la estructura sin pruebas que la respalden, da mucha tranquilidad. El libro «Refactoring» de Martin Fowler (1999) recoge este enfoque.",
+      "puntos_clave": [
+        "Rojo: escribir pruebas que fallan",
+        "Verde: escribir el código justo para que pasen",
+        "Refactor: reorganizar con las pruebas en verde",
+        "Una prueba que se rompe delata un cambio de comportamiento",
+        "No hace falta el TDD más purista para aprovechar la idea"
+      ],
+      "cita_video": {
+        "inicio": "05:09",
+        "url": "https://www.youtube.com/watch?v=6uBOlGrcj4A&t=309s",
+        "que_cuenta": "Explica con la imagen de los tres sombreros cómo el ciclo de pruebas, código y refactor protege el comportamiento durante los cambios."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un ciclo de tres estados (rojo, verde, refactor) con un semáforo de pruebas que cambia de color.",
+        "interaccion": "El usuario ejecuta una refactorización «correcta» o una que rompe algo y ve cómo el semáforo pasa de verde a rojo en la prueba afectada.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["refactorizacion", "code-smells"],
+      "avisos_rigor": [
+        "El autor reconoce que el TDD estricto es discutible; no todo el mundo comparte la regla de no escribir código sin una prueba en rojo"
+      ]
+    },
+    {
+      "id": "code-smells",
+      "titulo": "Code smells (olores del código)",
+      "resumen": "Señales en el código que sugieren que conviene refactorizar, como la duplicación o las funciones con demasiados parámetros. Existen catálogos de olores y de las recetas para tratarlos.",
+      "desarrollo": "Un code smell no es un error sino un indicio de que algo en el diseño pide atención. El ejemplo más claro es el código repetido: la misma lógica copiada en varios sitios, que se arregla extrayéndola a una función compartida para que un cambio futuro se haga una sola vez.\n\nOtro olor frecuente es la función que ha ido acumulando responsabilidades y por ello recibe una lista larguísima de parámetros. La receta puede ser agrupar esos datos en un objeto o estructura propia, o dividir la función en varias más pequeñas y específicas. Otras recetas habituales son extraer un método, crear una clase nueva o trocear una clase que ha crecido demasiado.\n\nMuchos refactors son tan mecánicos que los editores modernos los hacen solos con un clic, como extraer una función a partir de un trozo seleccionado. Y existen herramientas de análisis estático, como SonarQube, que detectan olores automáticamente y sugieren qué refactorizar.",
+      "puntos_clave": [
+        "Un olor es un indicio de mal diseño, no un fallo en sí",
+        "Código duplicado: extraer a una función común",
+        "Muchos parámetros: agruparlos en un objeto o dividir la función",
+        "Los editores automatizan refactors sencillos",
+        "Herramientas como SonarQube detectan olores y proponen mejoras"
+      ],
+      "cita_video": {
+        "inicio": "08:13",
+        "url": "https://www.youtube.com/watch?v=6uBOlGrcj4A&t=493s",
+        "que_cuenta": "Presenta los code smells como forma de detectar cuándo refactorizar y da ejemplos de código duplicado y exceso de parámetros."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un fragmento de código esquemático con zonas resaltadas en las que aparece una etiqueta de olor y la receta de refactor asociada.",
+        "interaccion": "El usuario pulsa un olor, aplica la receta y ve el antes y el después del código, con el comportamiento intacto.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["refactorizacion", "tdd-y-refactor"],
+      "avisos_rigor": []
+    }
+  ]
+}

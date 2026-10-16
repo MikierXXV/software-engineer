@@ -1,0 +1,199 @@
+{
+  "video": {
+    "id": "2X50sKeBAcQ",
+    "titulo": "Los principios SOLID, ¡explicados!",
+    "url": "https://www.youtube.com/watch?v=2X50sKeBAcQ",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "responsabilidad-unica",
+      "titulo": "Principio de responsabilidad única (SRP)",
+      "resumen": "Cada clase debe encargarse de una sola parte del sistema, de modo que solo haya un motivo para modificarla.",
+      "desarrollo": "Los principios SOLID son cinco recomendaciones de diseño, difundidas sobre todo por Robert C. Martin, cuyo acrónimo propuso Michael Feathers. Persiguen que el código sea fácil de mantener, de extender y de leer. El primero, la responsabilidad única, pide que cada clase haga una cosa y la haga bien.\n\nImagina el registro de usuarios de una web. Si la clase que representa al usuario también decide cómo se cifra su contraseña, tiene dos responsabilidades: modelar los datos de la persona y aplicar un algoritmo criptográfico. Habría que tocarla tanto para añadir un atributo como para cambiar de algoritmo, cosas que no tienen nada que ver entre sí, y cada cambio arriesga romper la otra mitad.\n\nLa solución es sacar el cifrado a una clase propia. La clase del usuario se limita a delegarle esa tarea. Así cada pieza tiene una razón única de cambio, se puede probar por separado y se puede reutilizar. Una pista práctica: si al describir lo que hace una clase necesitas decir «y», quizá tenga más de una responsabilidad.",
+      "puntos_clave": [
+        "Una clase, una responsabilidad",
+        "Una razón única para modificarla",
+        "Ejemplo: separar el cifrado de contraseñas de la clase usuario",
+        "La clase original delega en la nueva",
+        "Mejora la prueba y la reutilización"
+      ],
+      "cita_video": {
+        "inicio": "01:35",
+        "url": "https://www.youtube.com/watch?v=2X50sKeBAcQ&t=95s",
+        "que_cuenta": "Introduce SOLID y explica el primer principio con el ejemplo del registro de usuarios y el cifrado."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una clase con dos bloques de código de colores distintos que se separa en dos clases conectadas por una flecha de delegación.",
+        "interaccion": "El usuario pide un cambio de atributo o de algoritmo y ve qué clases hay que modificar antes y después de dividir.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "abierto-cerrado",
+        "segregacion-de-interfaces"
+      ],
+      "avisos_rigor": [
+        "Se atribuye el acrónimo a Michael Feathers y la difusión a Robert C. Martin; es la versión habitual de la historia, aunque el vídeo la cuenta en tono informal."
+      ]
+    },
+    {
+      "id": "abierto-cerrado",
+      "titulo": "Principio abierto/cerrado (OCP)",
+      "resumen": "Una entidad debe estar abierta a la extensión y cerrada a la modificación: se añaden funciones con código nuevo, sin alterar el que ya funciona.",
+      "desarrollo": "El objetivo es proteger la funcionalidad existente. Si cada requisito nuevo obliga a editar código que ya funciona, aumenta la probabilidad de introducir errores. El principio pide diseñar para que lo nuevo se pueda añadir escribiendo código aparte.\n\nLos mecanismos que mejor encajan son la herencia y el polimorfismo. Supón una clase que calcula el área total de una lista de rectángulos multiplicando base por altura. Funciona hasta que se quieren incluir triángulos, cuya fórmula es otra. Habría que editar la clase para distinguir los casos, y lo mismo ocurriría con cada figura nueva.\n\nLa alternativa es definir una clase base Forma con una operación calcular área. La clase que suma ni siquiera necesita saber qué figura tiene delante: se limita a pedir el área a cada objeto. Añadir un círculo significa crear otra subclase, sin tocar el cálculo total. El diseño resulta más robusto y fácil de extender, aunque lograrlo requiere anticipar bien dónde está la variación.",
+      "puntos_clave": [
+        "Abierto a extender, cerrado a modificar",
+        "Añadir funciones con código nuevo, no editando el existente",
+        "Herencia y polimorfismo son las herramientas típicas",
+        "Ejemplo: una clase Forma con calcular área",
+        "Reduce el riesgo de romper lo que ya funciona"
+      ],
+      "cita_video": {
+        "inicio": "02:37",
+        "url": "https://www.youtube.com/watch?v=2X50sKeBAcQ&t=157s",
+        "que_cuenta": "Presenta el principio y lo ilustra con el cálculo de áreas de rectángulos y triángulos mediante polimorfismo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un calculador de áreas con un bloque de condicionales frente a una jerarquía de figuras que responden cada una a su manera.",
+        "interaccion": "El usuario añade una figura nueva y ve qué código hay que editar en cada diseño.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "responsabilidad-unica",
+        "sustitucion-de-liskov",
+        "inversion-de-dependencias"
+      ],
+      "avisos_rigor": [
+        "Aplicar herencia para cumplir este principio no es la única vía; la composición y las funciones como valores también sirven y a menudo son más simples."
+      ]
+    },
+    {
+      "id": "sustitucion-de-liskov",
+      "titulo": "Principio de sustitución de Liskov (LSP)",
+      "resumen": "Cualquier subclase debe poder usarse donde se espera la clase padre sin que el programa cambie de comportamiento ni falle.",
+      "desarrollo": "Está estrechamente ligado al polimorfismo. Si el código trabaja con un tipo base, debe poder recibir cualquiera de sus descendientes sin saber cuál es y sin comportarse distinto. Cuando un hijo rompe lo que el padre prometía, quien lo usa se ve obligado a comprobar de qué tipo es, y el beneficio del polimorfismo desaparece.\n\nEl ejemplo clásico son los patos. Una clase Pato define nadar, volar y graznar. Se quiere añadir un pato de goma, que nada y hace ruido pero no vuela. Si su método volar lanza un error, el sistema se comporta distinto según el pato, y habrá que añadir comprobaciones especiales. Dejar el método vacío tampoco es limpio, porque oculta que la acción no se realiza.\n\nLa salida es rediseñar. En lugar de heredar de Pato, el de goma implementa solo las capacidades que tiene, nadar y graznar, a través de interfaces separadas. Con ello se describe mejor lo que es cada cosa. El caso muestra la tensión entre herencia, que tiende a prometer demasiado, y diseño por componentes.",
+      "puntos_clave": [
+        "Un hijo debe poder sustituir al padre sin sorpresas",
+        "Si hay que comprobar el tipo concreto, algo falla",
+        "Ejemplo: el pato de goma que no puede volar",
+        "Lanzar error o dejar el método vacío son malas salidas",
+        "Solución: interfaces por capacidades"
+      ],
+      "cita_video": {
+        "inicio": "04:42",
+        "url": "https://www.youtube.com/watch?v=2X50sKeBAcQ&t=282s",
+        "que_cuenta": "Explica la sustitución con el ejemplo del pato de goma y propone separar las capacidades en interfaces."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un pato y un pato de goma que se enchufan en una función que llama a volar, con un aviso cuando la llamada falla.",
+        "interaccion": "El usuario sustituye el pato por el de goma y ve el fallo; después activa el diseño por interfaces y comprueba que la función solo acepta lo que puede volar.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "abierto-cerrado",
+        "segregacion-de-interfaces"
+      ],
+      "avisos_rigor": [
+        "La formulación original de Liskov se refiere a propiedades demostrables de los subtipos; el vídeo la simplifica a que el hijo pueda reemplazar al padre."
+      ]
+    },
+    {
+      "id": "segregacion-de-interfaces",
+      "titulo": "Principio de segregación de interfaces (ISP)",
+      "resumen": "Es preferible tener varias interfaces pequeñas y específicas que una grande, para que cada cliente dependa solo de lo que usa.",
+      "desarrollo": "El origen del principio se cuenta a través de un caso real en una fabricante de impresoras multifunción, donde Robert C. Martin trabajaba como consultor. La máquina imprimía, grapaba y enviaba faxes, y todo el software lo habían escrito ellos. Con el tiempo, cualquier cambio pequeño era más difícil de introducir y las compilaciones se volvían lentísimas.\n\nLa causa era una clase Job, que representaba un trabajo de impresión y había crecido hasta incluir lógica de impresión normal, de grapado y de fax. Muchas partes del sistema solo necesitaban una pequeña porción y, aun así, dependían de todo, de modo que cualquier cambio en cualquier trozo afectaba a todos.\n\nLa solución fue segregar: crear interfaces especializadas, una para grapar y otra para imprimir, y hacer que los clientes usaran esas interfaces en lugar de la clase completa, que dejó de ser pública. La idea resumida es preferir muchas clases o interfaces pequeñas y específicas a una gigante de la que cada uno usa un trozo.",
+      "puntos_clave": [
+        "Interfaces pequeñas y específicas para cada cliente",
+        "Un cliente no debe depender de métodos que no usa",
+        "Una clase gigante acopla partes sin relación",
+        "El caso de las impresoras multifunción dio origen al principio",
+        "Los cambios locales dejan de provocar efectos globales"
+      ],
+      "cita_video": {
+        "inicio": "06:14",
+        "url": "https://www.youtube.com/watch?v=2X50sKeBAcQ&t=374s",
+        "que_cuenta": "Cuenta el caso de las impresoras multifunción y cómo se resolvió dividiendo la clase Job en interfaces."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una clase grande con muchos métodos conectada a varios clientes, que se parte en interfaces con menos conexiones.",
+        "interaccion": "El usuario modifica un método y ve a cuántos clientes afecta antes y después de segregar.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "responsabilidad-unica",
+        "inversion-de-dependencias"
+      ],
+      "avisos_rigor": [
+        "La historia de las impresoras se cuenta de memoria y simplificada; la versión citada habitualmente habla de una clase que obligaba a recompilar todo ante cualquier cambio."
+      ]
+    },
+    {
+      "id": "inversion-de-dependencias",
+      "titulo": "Principio de inversión de dependencias (DIP)",
+      "resumen": "Los módulos de alto nivel no deben depender de los de bajo nivel; ambos deben depender de abstracciones, lo que reduce el acoplamiento.",
+      "desarrollo": "En un diseño típico, la lógica de negocio llama directamente a una implementación concreta, como una base de datos concreta. Entonces cambiar la base obliga a tocar la lógica. El principio invierte esa relación: el módulo de alto nivel define una interfaz abstracta que expresa lo que necesita, y el de bajo nivel la implementa.\n\nLa comunicación entre componentes pasa siempre por abstracciones. Así la lógica de negocio no sabe qué tecnología hay detrás, y es posible sustituir una implementación por otra sin que el resto lo note. El ejemplo del vídeo es pasar de una base de datos documental a una relacional sin cambiar ninguna otra parte, porque solo se escribe un nuevo adaptador de la interfaz.\n\nEste principio es la base de técnicas como la inyección de dependencias y facilita las pruebas, ya que se pueden insertar implementaciones falsas. No hay que confundirlo con inyectar dependencias en sí: el principio habla de la dirección de las dependencias en el diseño.",
+      "puntos_clave": [
+        "Alto nivel y bajo nivel dependen de interfaces",
+        "La abstracción pertenece a quien la necesita",
+        "Permite cambiar una implementación sin tocar el resto",
+        "Ejemplo: cambiar de base de datos de forma transparente",
+        "Facilita las pruebas con implementaciones sustitutas"
+      ],
+      "cita_video": {
+        "inicio": "08:49",
+        "url": "https://www.youtube.com/watch?v=2X50sKeBAcQ&t=529s",
+        "que_cuenta": "Define la inversión de dependencias y la ilustra con el cambio de motor de base de datos sin afectar al sistema."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un módulo de negocio conectado a una interfaz, con dos implementaciones intercambiables detrás, como bases de datos distintas.",
+        "interaccion": "El usuario cambia la implementación conectada y comprueba que el módulo de negocio funciona igual; con dependencia directa debe reescribirse.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "abierto-cerrado",
+        "segregacion-de-interfaces",
+        "usar-solid-con-medida"
+      ],
+      "avisos_rigor": [
+        "El vídeo habla de «reducir el desacople», cuando quiere decir reducir el acoplamiento; la idea es correcta pero el término está invertido en la narración."
+      ]
+    },
+    {
+      "id": "usar-solid-con-medida",
+      "titulo": "Usar SOLID como herramienta, no como dogma",
+      "resumen": "Los principios sirven para escribir mejor código; aplicarlos en exceso donde no hacen falta complica el sistema sin beneficio.",
+      "desarrollo": "SOLID es un conjunto de recomendaciones con un propósito claro: ayudar a escribir código mantenible. Si en un caso concreto su aplicación no mejora nada, no hay motivo para seguirlo a rajatabla. Un exceso de interfaces, clases y capas para un problema pequeño genera una complejidad que cuesta más de lo que ahorra.\n\nLa recomendación es evaluar cada principio frente al problema real. Un programa pequeño que no va a cambiar quizá no necesite abstracciones elaboradas. Uno que evoluciona mucho y lo tocan varios equipos se beneficiará mucho más. Se puede, por tanto, adoptar solo parte de los principios o ser flexible en su aplicación.\n\nEl criterio de fondo es el mismo que en cualquier otra técnica de diseño: las herramientas deben ser funcionales y servir a un fin, y se justifican por el problema que resuelven y no por ser una moda.",
+      "puntos_clave": [
+        "SOLID es un medio para mejorar el código",
+        "El exceso de abstracción complica sin aportar",
+        "Aplicar los principios según la necesidad real",
+        "Se puede adoptar solo una parte",
+        "Las herramientas se justifican por su utilidad"
+      ],
+      "cita_video": {
+        "inicio": "09:51",
+        "url": "https://www.youtube.com/watch?v=2X50sKeBAcQ&t=591s",
+        "que_cuenta": "Cierra recomendando no aplicar los principios de forma excesiva ni donde no haga falta."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una balanza entre complejidad añadida y beneficio de mantenimiento según el tamaño y el ritmo de cambio del proyecto.",
+        "interaccion": "El usuario ajusta el tamaño del proyecto y la frecuencia de cambios, y la balanza sugiere cuántos principios compensa aplicar.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "inversion-de-dependencias",
+        "responsabilidad-unica"
+      ],
+      "avisos_rigor": [
+        "Es una recomendación general del autor sin criterios medibles de cuándo parar."
+      ]
+    }
+  ]
+}

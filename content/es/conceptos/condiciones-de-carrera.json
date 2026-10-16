@@ -1,0 +1,160 @@
+{
+  "id": "condiciones-de-carrera",
+  "familia_id": "backend",
+  "orden": 5,
+  "simbolo": "Rc",
+  "titulo": "Condiciones de carrera y operaciones atómicas",
+  "sinonimos": [
+    "condición de carrera",
+    "race condition",
+    "operación atómica",
+    "atomicidad",
+    "actualización perdida",
+    "lost update",
+    "incremento atómico",
+    "concurrencia",
+    "peticiones obsoletas",
+    "AbortController"
+  ],
+  "resumen": "Una condición de carrera aparece cuando el resultado depende del orden en que se cruzan operaciones simultáneas. Incrementar leyendo y escribiendo en dos pasos pierde datos con tráfico concurrente; se arregla haciendo atómico el par lectura-escritura. En la interfaz ocurre algo parecido con respuestas que llegan en distinto orden.",
+  "idea": "El fallo no está en ninguna operación sino en su cruce: con un solo usuario no se ve y aparece con carga real, y solo ordenar las operaciones lo evita.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Dos personas, una pizarra",
+        "texto": "Las dos leen que el marcador vale 9, y cada una escribe 10. Se han sumado dos puntos y la pizarra solo avanza uno. Con un **turno** (solo una a la vez), no se pisan.",
+        "icono": "semaforo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Incrementar son dos pasos",
+      "texto": "Para sumar uno a un contador hay que leer el valor y escribir ese valor más uno."
+    },
+    {
+      "titulo": "Dos procesos se cruzan",
+      "texto": "Si ambos hacen el primer paso a la vez, ambos leen, por ejemplo, 9, y ambos escriben 10. Han pasado dos incrementos y el contador solo avanza uno."
+    },
+    {
+      "titulo": "Una actualización perdida",
+      "texto": "Ocurre justo cuando más tráfico hay. Nada falla por separado: el error está en el cruce entre los dos procesos."
+    },
+    {
+      "titulo": "Hacerlo atómico",
+      "texto": "Lectura y escritura como una unidad indivisible: ningún otro proceso puede colarse entre la lectura y la escritura, y los incrementos se ordenan uno tras otro."
+    },
+    {
+      "titulo": "Cómo, según el almacén",
+      "texto": "En SQL, un incremento que haga el propio motor (`UPDATE … SET n = n + 1`) o una transacción que bloquee la fila al leerla (`SELECT … FOR UPDATE`). En MongoDB, una actualización de un solo documento con `$inc` ya es atómica."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Un contador, y una búsqueda que llega tarde",
+    "lenguaje": "ts",
+    "intro": "El mismo patrón en dos sitios: un contador compartido y una interfaz con peticiones en vuelo.",
+    "variantes": [
+      {
+        "etiqueta": "Leer y escribir sueltos",
+        "codigo": "const almacen = { contador: 9 }\n\nasync function incrementar(): Promise<void> {\n  const leido = almacen.contador      // paso 1: leer\n  await Promise.resolve()             // aquí el otro proceso se cuela y lee también\n  almacen.contador = leido + 1        // paso 2: escribir el valor viejo + 1\n}\n\nasync function main(): Promise<void> {\n  await Promise.all([incrementar(), incrementar()])\n  console.log(almacen.contador)       // 10, no 11: se perdió un incremento\n}\nmain()",
+        "nota": "Dos incrementos y el contador solo avanza uno, **sin ningún error**."
+      },
+      {
+        "etiqueta": "Atómico",
+        "codigo": "const almacen = { contador: 9 }\n\n// Leer, sumar y escribir en un solo paso: no hay hueco por donde colarse\nfunction incrementar(): void {\n  almacen.contador += 1\n}\n\nincrementar()\nincrementar()\nconsole.log(almacen.contador)   // 11",
+        "nota": "En una base de datos es lo que consigue el incremento atómico: el motor encadena las operaciones."
+      },
+      {
+        "etiqueta": "Búsqueda obsoleta",
+        "codigo": "declare function pintar(datos: unknown): void\n\nlet enVuelo: AbortController | null = null\n\nasync function buscar(texto: string): Promise<void> {\n  enVuelo?.abort()                         // cancela la petición anterior\n  enVuelo = new AbortController()\n  try {\n    const res = await fetch(\"/buscar?q=\" + encodeURIComponent(texto), { signal: enVuelo.signal })\n    pintar(await res.json())\n  } catch (e) {\n    if ((e as Error).name !== \"AbortError\") throw e   // lo cancelado no se pinta\n  }\n}",
+        "nota": "Controla las peticiones en vuelo: cancela la anterior o ignora lo que ya no corresponde a la búsqueda actual."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: las líneas son de este sitio, no del vídeo. Reproducen los dos casos que describe la fuente (el contador y la búsqueda de la interfaz); el contador atómico es JavaScript de un solo hilo, no una base de datos."
+  },
+  "error_tipico": {
+    "titulo": "Respuestas que llegan en otro orden",
+    "texto": "Buscas «zapatos», lanzas una petición, cambias a «camisetas» y lanzas otra. Si la primera respuesta llega después de la segunda, la pantalla enseña zapatos para una búsqueda de camisetas. Las operaciones no terminan en el orden en que empiezan."
+  },
+  "cuando": {
+    "si": [
+      "Varios procesos **leen y escriben** el mismo dato.",
+      "En SQL: **incrementos atómicos** o transacciones que **bloqueen la fila** al leer.",
+      "En la interfaz: **cancelar** la petición anterior o **ignorar** lo que ya no corresponde."
+    ],
+    "no": [
+      "Un incremento en **dos pasos sueltos** con tráfico concurrente: pierde datos."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "No solo en bases de datos",
+      "texto": "Con hilos que comparten memoria pasa lo mismo: en Java o C, `contador++` también es leer y escribir, y dos hilos pueden perder un incremento. Se arregla con tipos atómicos o con un cerrojo. JavaScript corre en un solo hilo, por eso el `+=` del ejemplo no tiene hueco; sus carreras aparecen entre esperas, como la del `await`."
+    }
+  ],
+  "puntos_clave": [
+    "Incrementar implica leer y luego escribir: dos pasos que se pueden cruzar",
+    "Dos procesos que leen a la vez producen una actualización perdida",
+    "La solución es hacer atómico el par lectura-escritura",
+    "En SQL, con incrementos atómicos o bloqueando la fila; en MongoDB, las actualizaciones de un documento con $inc ya lo son",
+    "En la interfaz, las respuestas pueden llegar en distinto orden al de las peticiones",
+    "Hay que cancelar o ignorar las peticiones obsoletas"
+  ],
+  "matices": [
+    "El vídeo de frontend propone una «clave de idempotencia» para ignorar búsquedas antiguas; en rigor ese término designa otra cosa, y aquí lo apropiado sería un identificador de petición o cancelar con AbortController.",
+    "Los vídeos no tratan los niveles de aislamiento: con el habitual por defecto (lectura confirmada), leer en la aplicación y escribir después dentro de una transacción todavía puede perder una actualización."
+  ],
+  "video": {
+    "id": "Sc-rjCODBDY",
+    "titulo": "Problema REAL de DISEÑO de SISTEMAS (Visto en entrevista para posición de ingeniero de SOFTWARE)",
+    "inicio": "05:47",
+    "segundos": 347,
+    "url": "https://www.youtube.com/watch?v=Sc-rjCODBDY&t=347s",
+    "que_cuenta": "Explica con una línea de tiempo cómo se pierden incrementos y cómo la atomicidad lo evita.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Introducción"
+      },
+      {
+        "inicio": 112,
+        "titulo": "El Problema"
+      },
+      {
+        "inicio": 178,
+        "titulo": "Diseño inicial"
+      },
+      {
+        "inicio": 347,
+        "titulo": "Problema de concurrencia"
+      },
+      {
+        "inicio": 581,
+        "titulo": "Estimación de tamaño"
+      },
+      {
+        "inicio": 719,
+        "titulo": "Conclusión"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "Rla0IMxIlNc",
+      "titulo": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos"
+    }
+  ],
+  "relacionados": [
+    "transacciones-acid",
+    "idempotencia",
+    "event-loop",
+    "api-rest-y-metodos-http"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos líneas de tiempo de procesos que leen el mismo valor y escriben el mismo resultado, frente a una versión secuencial; debajo, una línea de tiempo con dos peticiones de búsqueda solapadas y lo que muestra la pantalla.",
+    "interaccion": "El usuario lanza varios incrementos simultáneos con y sin atomicidad y compara el contador final; en el segundo modo cambia el retraso de cada respuesta de búsqueda y activa o no la cancelación de la petición anterior."
+  }
+}

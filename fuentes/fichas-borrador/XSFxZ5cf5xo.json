@@ -1,0 +1,122 @@
+{
+  "video": {
+    "id": "XSFxZ5cf5xo",
+    "titulo": "La Nueva Forma de Programar (sin VibeCoding)",
+    "url": "https://www.youtube.com/watch?v=XSFxZ5cf5xo",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "ventana-de-contexto",
+      "titulo": "Ventana de contexto y compresión de contexto",
+      "resumen": "Un modelo de IA solo \"ve\" una cantidad limitada de tokens a la vez. Cuando se llena con información irrelevante, el agente tiende a resumirla y puede perder detalles importantes.",
+      "desarrollo": "Una buena imagen es el escritorio de una oficina. Al empezar el día solo hay una tarea y todo está claro, pero van llegando informes, correos y papeles ajenos al trabajo, hasta que no cabe nada más. La ventana de contexto es ese escritorio y cada documento es un conjunto de tokens. A diferencia de una memoria infinita, tiene un tamaño máximo.\n\nCuando se acerca al límite, las herramientas comprimen: sustituyen lo antiguo por un resumen. Es como mirar una pila de 70 facturas y quedarte solo con la idea de que son una pila de facturas. El riesgo es que el resumen elimine justo un matiz que importaba, por ejemplo que una función de cálculo de facturas solo aplicaba una regla si el usuario tenía el rol premium. Tras varias compresiones el agente actúa sin ese detalle.\n\nDe ahí que cuidar el contexto sea una habilidad profesional: darle lo imprescindible, evitar ruido, dividir el trabajo en tareas acotadas y apoyarse en documentos estables que se puedan volver a leer. Mantener ordenado el escritorio del agente mejora la calidad de lo que produce.",
+      "puntos_clave": [
+        "El contexto es una memoria de trabajo con límite de tokens",
+        "Lo que no cabe se resume o se descarta",
+        "La compresión puede eliminar detalles que eran decisivos",
+        "El ruido irrelevante empeora los resultados",
+        "Conviene mantener el contexto pequeño y bien dirigido"
+      ],
+      "cita_video": {
+        "inicio": "02:03",
+        "url": "https://www.youtube.com/watch?v=XSFxZ5cf5xo&t=123s",
+        "que_cuenta": "Explica con la metáfora del escritorio cómo se llena la ventana de contexto y qué es la compresión."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un escritorio con una barra de capacidad: cada mensaje o archivo añade una ficha; al desbordar, varias fichas se funden en un resumen más pequeño y alguna etiqueta clave desaparece.",
+        "interaccion": "El usuario añade fichas útiles e inútiles y observa en qué momento se comprime el contexto y cuáles de los detalles importantes sobreviven."
+      },
+      "relacionados": ["agentes-de-programacion", "spec-driven-development", "conexion-agente-editor-mcp"],
+      "avisos_rigor": [
+        "La analogía simplifica el funcionamiento real: cada herramienta compacta el contexto con su propia estrategia"
+      ]
+    },
+    {
+      "id": "agentes-de-programacion",
+      "titulo": "Agentes de IA frente a chat para programar",
+      "resumen": "Un agente de programación no solo responde preguntas: lee el código del proyecto, edita ficheros y ejecuta acciones, integrándose en el flujo de trabajo del desarrollador.",
+      "desarrollo": "Hace uno o dos años, usar IA para programar era pegar fragmentos en un chat y copiar las respuestas de vuelta. Eso obliga al desarrollador a hacer de intermediario y limita lo que el modelo puede ver. Un agente, en cambio, es un sistema que puede actuar: leer los ficheros del proyecto, escribir código nuevo, crear archivos y ejecutar comandos o pruebas, con herramientas como Claude Code u OpenCode.\n\nEsa capacidad cambia el tipo de trabajo, porque el agente hace en el repositorio lo mismo que haría una persona, y el programador pasa a dirigir y revisar. También trae un problema asociado: cuanto más lee y actúa, más contexto consume, y por eso se vuelve necesario gestionarlo. La diferencia entre usar la IA con método o dejarse llevar (lo que se llama vibe coding) está en tener estructura: especificaciones claras, tareas acotadas y comprobaciones.\n\nUsar agentes con provecho exige, por tanto, una base técnica sólida: sin saber qué se debe construir y cómo comprobarlo, no es posible dirigir ni evaluar lo que el agente produce.",
+      "puntos_clave": [
+        "El chat requiere copiar y pegar y ve poco del proyecto",
+        "El agente lee, escribe y ejecuta dentro del repositorio",
+        "Se integra en los flujos que ya usa el desarrollador",
+        "Más acciones implican más contexto que gestionar",
+        "Con método y fundamentos técnicos se obtienen mejores resultados que improvisando"
+      ],
+      "cita_video": {
+        "inicio": "01:32",
+        "url": "https://www.youtube.com/watch?v=XSFxZ5cf5xo&t=92s",
+        "que_cuenta": "Contrapone las herramientas de chat con agentes como Claude Code u OpenCode que operan sobre el código."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos flujos paralelos: en el de chat un humano copia y pega entre navegador y editor; en el del agente un bucle autónomo lee, edita y ejecuta sobre el repositorio.",
+        "interaccion": "El usuario lanza la misma tarea en los dos modos y compara el número de pasos manuales y el contexto consumido."
+      },
+      "relacionados": ["ventana-de-contexto", "spec-driven-development", "conexion-agente-editor-mcp"],
+      "avisos_rigor": [
+        "Se afirma que el chat para desarrollo es «bastante ineficiente»: es una valoración del autor",
+        "Los nombres de herramientas cambian rápido y su oferta puede haberse modificado"
+      ]
+    },
+    {
+      "id": "spec-driven-development",
+      "titulo": "Spec-driven development y sus tres niveles",
+      "resumen": "Es una forma de trabajar con IA en la que la especificación (requisitos y diseño) guía la generación del código. Se distinguen tres grados: spec-first, spec-anchored y spec-as-source.",
+      "desarrollo": "Una spec es un documento de requisitos que dice a la IA qué construir en cada momento. Puede parecer la documentación de siempre, y en parte lo es, pero el artículo que cita el vídeo, publicado en el blog de Martin Fowler, separa tres niveles de compromiso con ella.\n\nEn spec-first se escribe una especificación detallada antes de empezar y se delega la implementación en la IA; después, el documento se olvida. En spec-anchored la especificación se conserva tras la entrega y se actualiza junto con el código, de modo que sirve para evolucionar el producto. En spec-as-source la spec es el artefacto principal: el humano edita solo la documentación y el código se regenera siempre desde ella, sin tocarlo a mano.\n\nLas herramientas se reparten entre estos niveles. Kiro sigue el flujo clásico de historia de usuario, diseño y tareas, cercano al primero. Spec Kit de GitHub se vende como más ambicioso, aunque, según el artículo, genera una rama por cambio y en la práctica no mantiene la spec como fuente viva. Tessl sí marca el código generado como «no editar» para dejar al humano solo en la spec. Como cada herramienta define estos términos a su manera, conviene comprobar cómo trabaja realmente antes de adoptarla.",
+      "puntos_clave": [
+        "Una spec es documentación de requisitos pensada para guiar a la IA",
+        "Spec-first: se escribe una vez y luego se implementa",
+        "Spec-anchored: la spec se mantiene y evoluciona con el código",
+        "Spec-as-source: el humano solo edita la spec y el código se regenera",
+        "Las herramientas afirman niveles que no siempre cumplen en la práctica"
+      ],
+      "cita_video": {
+        "inicio": "04:07",
+        "url": "https://www.youtube.com/watch?v=XSFxZ5cf5xo&t=247s",
+        "que_cuenta": "Presenta el spec-driven development, sus tres niveles según un artículo y cómo encajan Kiro, Spec Kit y Tessl."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres carriles horizontales (spec-first, anchored, as-source) con las piezas spec y código; se marca qué se edita a mano y qué se genera en cada carril.",
+        "interaccion": "El usuario cambia un requisito y selecciona el nivel; ve si debe tocar el código, la spec o ambas, y si se regenera o no."
+      },
+      "relacionados": ["ventana-de-contexto", "agentes-de-programacion"],
+      "avisos_rigor": [
+        "Las definiciones de SDD son recientes y cambian según la fuente, como reconoce el propio vídeo",
+        "La caracterización de Spec Kit y Tessl depende del artículo citado y de versiones concretas que pueden haber evolucionado"
+      ]
+    },
+    {
+      "id": "conexion-agente-editor-mcp",
+      "titulo": "Conectar el agente al editor mediante MCP",
+      "resumen": "Con el protocolo MCP, un agente puede pedir al editor sus comprobaciones (como errores de símbolos inexistentes) sin ejecutar los tests, acortando el ciclo y ahorrando contexto.",
+      "desarrollo": "En un flujo habitual con IA, el agente escribe código, lanza las pruebas, ve que algo falla y lo corrige. Hay errores, sin embargo, que el editor ya detecta al instante: llamar a una clase o función que no existe aparece subrayado en rojo. El agente, sin acceso al editor, solo se entera cuando las pruebas fallan.\n\nEl caso que cuenta el vídeo es el de una empresa de viajes que conectó su agente (Codex) al IDE de JetBrains mediante MCP, un protocolo que permite a los modelos comunicarse con herramientas externas. Así el agente puede consultar la comprobación de cada fichero y descubrir de inmediato que un constructor pertenece a una clase que no existe en el SDK utilizado.\n\nEl efecto es doble: el ciclo pasa de cinco pasos a tres, y se gasta menos contexto porque no hace falta compilar, ejecutar y leer salidas largas de prueba. La idea general es útil fuera de ese caso concreto: aprovechar las capacidades que el entorno ya ofrece, en lugar de pedir a la IA que redescubra lo que una herramienta determinista sabe.",
+      "puntos_clave": [
+        "El editor detecta al instante errores que el agente no ve",
+        "MCP es un protocolo para conectar agentes con herramientas",
+        "Consultar el análisis del IDE evita ejecutar pruebas para ver fallos simples",
+        "El ciclo se acorta de cinco pasos a tres",
+        "También se reduce el contexto consumido"
+      ],
+      "cita_video": {
+        "inicio": "09:46",
+        "url": "https://www.youtube.com/watch?v=XSFxZ5cf5xo&t=586s",
+        "que_cuenta": "Muestra un caso real de conexión de un agente con el IDE mediante MCP para acortar el ciclo de desarrollo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos diagramas de flujo de cinco y tres pasos: escribir, ejecutar pruebas, leer error, corregir, repetir frente a escribir, consultar al IDE, corregir.",
+        "interaccion": "El usuario introduce un error (una clase inexistente) y cambia entre las dos conexiones para ver cuántos pasos y cuántos tokens se consumen hasta encontrarlo."
+      },
+      "relacionados": ["agentes-de-programacion", "ventana-de-contexto"],
+      "avisos_rigor": [
+        "Las cifras de cinco a tres pasos proceden de un caso de una sola empresa y no son generalizables",
+        "El nombre exacto del artículo y de la herramienta del IDE se citan de pasada en el vídeo"
+      ]
+    }
+  ]
+}

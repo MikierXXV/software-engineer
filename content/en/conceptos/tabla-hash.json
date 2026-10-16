@@ -1,0 +1,156 @@
+{
+  "id": "tabla-hash",
+  "familia_id": "fundamentos-cs",
+  "orden": 4,
+  "simbolo": "#",
+  "titulo": "Hash table",
+  "sinonimos": [
+    "hash table",
+    "tabla hash",
+    "hash map",
+    "dictionary",
+    "diccionario",
+    "map",
+    "mapa",
+    "set",
+    "conjunto",
+    "chaining",
+    "encadenamiento",
+    "buckets",
+    "two sum"
+  ],
+  "resumen": "A hash table associates keys with values and a function turns each key into the slot where it is stored, so searching, inserting and reading cost constant time on average. It depends on spreading the keys well and resolving collisions, normally with lists in each slot.",
+  "idea": "A hash function turns each key into the slot where it is stored, which is why a lookup costs, on average, the same with ten elements as with ten million.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A filing cabinet with numbered drawers",
+        "texto": "To store a person's file you apply a rule that, from their name, gives the drawer number; to retrieve it, the same rule takes you **straight there**, without opening the others.",
+        "icono": "datos"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Slots and a function",
+      "texto": "A set of slots (*buckets*) and a hash function that turns the key —a text, a number, an object— into an index."
+    },
+    {
+      "titulo": "Deterministic and uniform",
+      "texto": "The same key must always give the same index, and the spread must be uniform. In practice you reuse functions that are already well studied instead of inventing your own."
+    },
+    {
+      "titulo": "Collisions can't be avoided",
+      "texto": "There are more possible keys than slots, so two different keys will end up in the same one. It is unavoidable: the table has to live with it."
+    },
+    {
+      "titulo": "Chaining",
+      "texto": "The simplest strategy: a linked list in each slot. You compute the index and walk that short list comparing keys."
+    },
+    {
+      "titulo": "Average cost, not worst case",
+      "texto": "With a good spread the lists are short and the cost stays almost constant; with a bad spread it approaches **linear**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "A table with chaining, and what it is for",
+    "lenguaje": "ts",
+    "intro": "A minimal table with a list per slot, and the two interview patterns that follow from it: store what you have seen to look for the complement, and count occurrences.",
+    "variantes": [
+      {
+        "etiqueta": "Chaining",
+        "codigo": "class HashTable<V> {\n  private slots: Array<Array<[string, V]>>\n\n  constructor(private size = 8) {\n    this.slots = Array.from({ length: size }, () => [])\n  }\n\n  // Toy function: in practice you reuse functions that are already well studied\n  private hash(key: string): number {\n    let h = 0\n    for (const c of key) h = (h * 31 + c.charCodeAt(0)) % this.size\n    return h\n  }\n\n  set(key: string, value: V): void {\n    const chain = this.slots[this.hash(key)]   // goes straight to the slot\n    const pair = chain.find(([k]) => k === key)\n    if (pair) pair[1] = value\n    else chain.push([key, value])                // collision: added to the chain\n  }\n\n  get(key: string): V | undefined {\n    const chain = this.slots[this.hash(key)]\n    return chain.find(([k]) => k === key)?.[1]   // walks only that short list\n  }\n}",
+        "nota": "Two keys in the same slot **don't overwrite each other**: they share a chain."
+      },
+      {
+        "etiqueta": "Interview patterns",
+        "codigo": "// Two numbers that add up to a target: one pass, storing what has been seen\nfunction twoSum(numbers: number[], target: number): [number, number] | null {\n  const seen = new Map<number, number>()          // value → position\n  for (let i = 0; i < numbers.length; i++) {\n    const complement = target - numbers[i]\n    const j = seen.get(complement)\n    if (j !== undefined) return [j, i]\n    seen.set(numbers[i], i)\n  }\n  return null\n}\n\n// Count words: one counter per word\nfunction countWords(words: string[]): Map<string, number> {\n  const counts = new Map<string, number>()\n  for (const p of words) counts.set(p, (counts.get(p) ?? 0) + 1)\n  return counts\n}",
+        "nota": "Both go from **quadratic to linear**, trading memory for time."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: the lines are this site's, not the video's. They follow what the source describes (slots with lists, and the two interview patterns)."
+  },
+  "error_tipico": {
+    "titulo": "Expecting constant cost always",
+    "texto": "The promise is **average** constant cost, not worst case. A function that always returned zero would pile everything into one slot and the table would degenerate into a long list. Try it in the machine: pick “Poor (key length)”."
+  },
+  "cuando": {
+    "si": [
+      "A problem says **“search fast”**: think hash.",
+      "Finding two numbers that add up to a target, or **counting occurrences**, in a single pass.",
+      "Removing duplicates or knowing whether something **has already been seen**: a set is a hash table without values."
+    ],
+    "no": [
+      "If the function spreads badly or the table size is wrong: with many collisions the cost degrades to linear."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Other ways to resolve collisions",
+      "texto": "Chaining is not the only strategy: there are others, such as probing other free slots."
+    },
+    {
+      "titulo": "Dictionaries are hash tables",
+      "texto": "Most languages' dictionaries and maps —Python's `dict`, JavaScript's `Map`, Java's `HashMap`— are hash tables; others, like C++'s `std::map`, are ordered trees. Compared with an unsorted array, where you must check element by element, computing the index and looking at that slot costs the same with ten elements as with ten million."
+    },
+    {
+      "titulo": "The function, without a table",
+      "texto": "The same hash function is useful outside tables: to check file integrity or verify passwords **without storing them in plain text**. For passwords you use deliberately slow functions, such as bcrypt or Argon2, not the fast ones a table uses."
+    }
+  ],
+  "puntos_clave": [
+    "Associates keys with values through a hash function that gives a slot's index",
+    "Searching, inserting and reading cost constant time on average, not in the worst case",
+    "The function must be deterministic and spread uniformly",
+    "Collisions are unavoidable; chaining keeps a list per slot",
+    "Interview pattern: store what you've seen to look up the complement or count occurrences in a single pass"
+  ],
+  "matices": [
+    "When the table gets too full, it grows and rehashes every key: that operation is linear, but since it happens only now and then the cost per insertion stays constant on average (amortized).",
+    "Chaining isn't the only resolution strategy; the video leaves open addressing for another time."
+  ],
+  "video": {
+    "id": "LluB6jU-SwY",
+    "titulo": "¿Qué son las TABLAS de HASH? | Estructuras de Datos en Ingeniería Informática",
+    "inicio": "01:04",
+    "segundos": 64,
+    "url": "https://www.youtube.com/watch?v=LluB6jU-SwY&t=64s",
+    "que_cuenta": "Presents the hash table as a key-value associative structure that computes the index with a function and explains how elements are stored in slots."
+  },
+  "tambien_en": [
+    {
+      "id": "5k2DWMRTXMM",
+      "titulo": "6 ESTRUCTURAS de DATOS que todo INGENIERO debería CONOCER"
+    },
+    {
+      "id": "J1_UIf17p7I",
+      "titulo": "Algoritmos y Estructuras de Datos en el Mundo Real: La Paradoja del Cumpleaños"
+    },
+    {
+      "id": "HYsJyI2z2sQ",
+      "titulo": "¿Qué hacen los PROGRAMADORES en NAVIDAD? | Advent of Code 2020 #1"
+    },
+    {
+      "id": "MgMDhF8K3F4",
+      "titulo": "Prueba Técnica de ENTREVISTA para JUNIOR... ¡sin IF's ni BUCLES!"
+    },
+    {
+      "id": "HoT3y-L2t20",
+      "titulo": "Resuelvo un EJERCICIO REAL de ENTREVISTA TÉCNICA para posición de Ingeniero de Software"
+    }
+  ],
+  "relacionados": [
+    "funciones-hash-y-colisiones",
+    "arrays-y-listas-enlazadas",
+    "notacion-asintotica",
+    "tipos-de-bases-de-datos",
+    "modelado-por-patrones-de-acceso"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A row of numbered slots and, on the left, a list of names that pass through a “hash function” box to their slot; collisions form chains of nodes. A histogram compares a uniform function with one that concentrates everything.",
+    "interaccion": "The user inserts keys, chooses the function and the number of slots and sees the chains grow and the search cost; runs Two Sum step by step with the set of complements."
+  }
+}

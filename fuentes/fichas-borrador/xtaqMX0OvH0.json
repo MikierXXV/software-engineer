@@ -1,0 +1,202 @@
+{
+  "video": {
+    "id": "xtaqMX0OvH0",
+    "titulo": "Ya usas estos 5 Patrones de Diseño (aunque no sepas cómo se llaman)",
+    "url": "https://www.youtube.com/watch?v=xtaqMX0OvH0",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "patron-chain-of-responsibility",
+      "titulo": "Patrón Chain of Responsibility (cadena de responsabilidad)",
+      "resumen": "Una petición pasa por una secuencia de manejadores, y cada uno decide si la procesa, la modifica o la entrega al siguiente. Los middlewares web son su ejemplo cotidiano.",
+      "desarrollo": "Cuando varias comprobaciones o transformaciones deben aplicarse a una misma petición, se puede evitar una función gigante encadenando manejadores independientes. Cada uno recibe la petición, hace su trabajo y, si procede, la pasa al siguiente eslabón. Si alguno la rechaza, la cadena se corta y los demás ni se enteran.\n\nQuien haya usado Express o Flask ya lo conoce con otro nombre: los middlewares. Uno comprueba la autenticación, otro registra la llamada, otro valida el cuerpo, y cada uno invoca a next para continuar. El mismo esquema sirve para un sistema de permisos: en lugar de meter todos los requisitos en una única función, se coloca cada requisito en un eslabón y se deja que corten el paso al primero que falle antes de llegar a la base de datos.\n\nLa ventaja es poder añadir, quitar o reordenar eslabones sin tocar el resto. En lenguajes con funciones de primera clase y tipos se consigue algo parecido con una lista de funciones, sin necesidad del diagrama de clases clásico.",
+      "puntos_clave": [
+        "Varios manejadores enlazados procesan la misma petición",
+        "Cada eslabón decide si continúa o corta la cadena",
+        "Los middlewares de Express o Flask son una implementación",
+        "Útil para permisos y validaciones que pueden cortocircuitar",
+        "Permite añadir o reordenar pasos sin tocar los demás"
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=xtaqMX0OvH0&t=62s",
+        "que_cuenta": "Presenta el patrón con el ejemplo de los middlewares y lo aplica a un sistema de permisos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una petición como bola que atraviesa una fila de cajas (autenticación, permisos, validación, destino) donde puede quedar bloqueada.",
+        "interaccion": "El usuario activa o desactiva eslabones y reordena la cadena; ve dónde se detiene la petición según sus datos.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-state",
+        "criterio-al-aplicar-patrones"
+      ],
+      "avisos_rigor": [
+        "Se afirma que el middleware es exactamente este patrón; en la práctica muchos middlewares envuelven la siguiente llamada y se parecen más al patrón decorador."
+      ]
+    },
+    {
+      "id": "patron-composite",
+      "titulo": "Patrón Composite",
+      "resumen": "Permite tratar de igual forma un objeto individual y un conjunto de objetos organizados en árbol, de modo que el código cliente no distingue entre ellos.",
+      "desarrollo": "Muchos datos son jerárquicos: un enemigo de videojuego que lleva subordinados, una carpeta que contiene carpetas y ficheros. El patrón Composite propone que todos los nodos compartan una misma interfaz, de forma que un nodo hoja (sin hijos) y un nodo compuesto (con hijos) se manejen con las mismas llamadas.\n\nLa analogía de las muñecas rusas lo resume: al abrir una aparece otra, y así hasta llegar a una que ya no contiene nada. En un videojuego, un jefe puede generar secuaces y, si se le elimina, caen todos con él. El código que gestiona la partida invoca una operación sobre el jefe, y es el propio jefe quien la delega en sus descendientes.\n\nEl resultado es que el resto del programa se abstrae de la forma concreta de la jerarquía. Se pueden construir conjuntos de entidades, tratarlos como una unidad o por separado, y cambiar cómo se relacionan raíz e hijos sin reescribir la lógica general. La estructura resultante es un árbol que se procesa de forma recursiva.",
+      "puntos_clave": [
+        "Hojas y nodos compuestos comparten la misma interfaz",
+        "El procesamiento se delega de forma recursiva a los hijos",
+        "Ejemplos: jefes con secuaces en videojuegos, árboles de carpetas",
+        "El cliente no necesita saber la forma de la jerarquía",
+        "Se parece a las muñecas rusas anidadas"
+      ],
+      "cita_video": {
+        "inicio": "02:36",
+        "url": "https://www.youtube.com/watch?v=xtaqMX0OvH0&t=156s",
+        "que_cuenta": "Explica el patrón con un enemigo y sus secuaces y con la imagen de las muñecas rusas, e incluye una anécdota universitaria."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol con un jefe en la raíz, secuaces como hijos y hojas finales, con una acción que se propaga hacia abajo.",
+        "interaccion": "El usuario golpea al jefe o a un secuaz y ve cómo se propaga el daño; añade o quita nodos y observa que el código de golpear no cambia.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-flyweight",
+        "patron-prototype"
+      ],
+      "avisos_rigor": [
+        "El ejemplo de que al morir el jefe mueren sus secuaces depende de la decisión de diseño del juego, no es una propiedad del patrón."
+      ]
+    },
+    {
+      "id": "patron-prototype",
+      "titulo": "Patrón Prototype",
+      "resumen": "Los objetos se duplican llamando a una operación de clonado que ellos mismos implementan, sin que el código externo tenga que conocer o leer su estado interno.",
+      "desarrollo": "Para copiar un objeto de forma ingenua habría que crear uno nuevo y trasladarle uno a uno los valores del original. Eso obliga a conocer todos sus campos y falla en cuanto algunos son privados e inaccesibles desde fuera.\n\nEl patrón Prototype traslada la responsabilidad: el propio objeto expone una operación clonar que sabe construir una copia fiel de sí mismo. Quien necesita un duplicado la invoca sin saber de qué clase concreta se trata ni cómo está organizada por dentro. Esto desacopla el código que copia de las implementaciones y escala bien cuando existen muchas clases distintas.\n\nEs especialmente cómodo cuando crear un objeto desde cero es costoso o cuando se parte de una configuración ya preparada y solo se quieren pequeñas variaciones. A quien haya trabajado con JavaScript le sonará, porque el lenguaje basa su herencia en prototipos de objetos, aunque aquí el foco es la copia y no la cadena de herencia.",
+      "puntos_clave": [
+        "Copiar campo a campo exige conocer el interior del objeto",
+        "Los atributos privados impiden el copiado externo",
+        "El objeto implementa su propio método de clonado",
+        "El código que copia no depende de la clase concreta",
+        "Es un patrón sencillo de implementar"
+      ],
+      "cita_video": {
+        "inicio": "05:12",
+        "url": "https://www.youtube.com/watch?v=xtaqMX0OvH0&t=312s",
+        "que_cuenta": "Presenta el problema de duplicar objetos con atributos privados y la solución de un método de clonado."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un objeto con campos visibles y otros ocultos, y dos formas de copiarlo: desde fuera, que se deja campos, y con su método clonar.",
+        "interaccion": "El usuario añade un campo privado al objeto y ve que la copia externa lo pierde mientras que la copia por clonado sigue completa.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-composite",
+        "patron-flyweight"
+      ],
+      "avisos_rigor": [
+        "El vídeo no distingue entre copia superficial y profunda, que es la trampa habitual al implementar el clonado.",
+        "La relación con los prototipos de JavaScript se sugiere de pasada; son conceptos emparentados pero no equivalentes."
+      ]
+    },
+    {
+      "id": "patron-state",
+      "titulo": "Patrón State (máquina de estados con clases)",
+      "resumen": "Un objeto cambia su comportamiento según su estado interno delegando en una clase por cada estado, en lugar de acumular condicionales.",
+      "desarrollo": "Imagina una publicación de una red social que puede estar en borrador, privada o pública. Qué se puede hacer con ella depende de ese estado. La solución más inmediata es llenar las funciones de condicionales que preguntan por el estado antes de actuar, y eso se multiplica a medida que crecen las acciones y los estados.\n\nEl patrón State crea una clase por cada estado, y el objeto principal delega en la actual todo lo que depende de ella. Con ello se obtiene una máquina de estados: un grafo donde los nodos son los estados y las aristas las acciones que permiten pasar de uno a otro. Además, cada estado puede conocer a qué otros puede transitar; por ejemplo, el estado borrador puede ejecutar la acción de publicar y dejar la publicación en el estado público.\n\nSe gana claridad y control sobre las transiciones permitidas, y se evita la maraña de condicionales donde es fácil que se cuele una transición imposible. El coste es tener más clases, así que compensa cuando los estados son varios y complejos.",
+      "puntos_clave": [
+        "El comportamiento depende del estado interno del objeto",
+        "Se evita una cascada de if/else repetida en cada función",
+        "Una clase por estado, con la lógica delegada en ella",
+        "Equivale a una máquina de estados con transiciones explícitas",
+        "Rinde más cuanto más complejas sean las transiciones"
+      ],
+      "cita_video": {
+        "inicio": "06:15",
+        "url": "https://www.youtube.com/watch?v=xtaqMX0OvH0&t=375s",
+        "que_cuenta": "Resuelve con el patrón el caso de una publicación con estados borrador, privado y público y lo vincula con las máquinas de estados."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un grafo de tres estados con flechas etiquetadas por las acciones permitidas, junto al objeto que apunta al estado actual.",
+        "interaccion": "El usuario lanza acciones sobre la publicación; solo se pueden recorrer las aristas válidas y las demás se bloquean con un aviso.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-flyweight",
+        "patron-chain-of-responsibility",
+        "criterio-al-aplicar-patrones"
+      ],
+      "avisos_rigor": [
+        "Para máquinas de estados pequeñas, un enumerado con un par de condiciones puede ser más legible; el vídeo apenas discute este umbral."
+      ]
+    },
+    {
+      "id": "patron-flyweight",
+      "titulo": "Patrón Flyweight (peso mosca)",
+      "resumen": "Reduce la memoria compartiendo una única copia de los datos idénticos entre muchos objetos, que solo conservan por separado lo que les es propio.",
+      "desarrollo": "Pensemos en un sistema de partículas que dibuja chispas o humo. Cada partícula tiene posición, rotación, transparencia, tiempo de vida y una textura. Si hay millones, duplicar la textura en cada una desperdicia una cantidad de memoria enorme, y sin embargo todas usan la misma imagen.\n\nFlyweight separa dos clases de datos. Los intrínsecos, que son iguales para muchos objetos y se pueden compartir, se guardan una sola vez. Los extrínsecos, que son únicos de cada elemento, se mantienen en cada partícula junto con una referencia a lo compartido. En el caso de las chispas, la textura vive en un único sitio y cada partícula apunta a ella, mientras guarda su propia posición, giro y transparencia.\n\nEn esencia es una caché de datos inmutables compartidos. Gracias a ello es posible representar enormes cantidades de objetos pequeños sin agotar la memoria. Es un patrón que resulta difícil de comprender en abstracto y se aclara en cuanto se ve un caso real con muchas instancias casi idénticas.",
+      "puntos_clave": [
+        "Muchos objetos repiten datos idénticos que ocupan memoria",
+        "Lo compartible se almacena una sola vez",
+        "Lo propio de cada objeto sigue guardado en él",
+        "Cada objeto referencia lo compartido en lugar de copiarlo",
+        "Típico en sistemas de partículas de videojuegos"
+      ],
+      "cita_video": {
+        "inicio": "08:21",
+        "url": "https://www.youtube.com/watch?v=xtaqMX0OvH0&t=501s",
+        "que_cuenta": "Aclara el patrón con un sistema de partículas de chispas que comparten una sola textura."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Un sistema de partículas en pantalla con un contador de memoria que compara el consumo con una textura por partícula y con una textura compartida.",
+        "interaccion": "El usuario sube el número de partículas con un deslizador y alterna el modo compartido; ve cómo crece la memoria en cada caso.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-state",
+        "patron-prototype",
+        "criterio-al-aplicar-patrones"
+      ],
+      "avisos_rigor": [
+        "El ejemplo de millones de partículas funcionando sin problema es retórico; el rendimiento real depende del motor gráfico y del hardware."
+      ]
+    },
+    {
+      "id": "criterio-al-aplicar-patrones",
+      "titulo": "Aplicar patrones con criterio: entender el problema, combinar y no sobreingeniar",
+      "resumen": "Los patrones no se memorizan: se aprende qué problema resuelve cada uno, se combinan cuando conviene y se evita aplicarlos por inercia.",
+      "desarrollo": "Conocer el nombre de un patrón vale poco si no se reconoce la situación que lo pide. Lo importante es el problema que resuelve; así se sabe cuándo usarlo y cuándo estaría complicando el código sin necesidad, lo que se llama sobreingeniería.\n\nTambién conviene saber que la forma clásica con diagramas de clases no es la única. En lenguajes donde las funciones son valores y pueden tipificarse, un patrón como Strategy se reduce a pasar una función con el tipo adecuado. Eso no descarta el patrón: se ha entendido su intención y se aplica con herramientas más ligeras.\n\nPor último, los patrones se mezclan. En el sistema de partículas se puede combinar State con Flyweight para dar a cada partícula un pequeño estado, como vivo o muerto, que decida su color. En una cadena de middlewares se puede dar a cada eslabón un estado activo o inactivo que determine si actúa o deja pasar. La regla práctica: se usan solo cuando hay un problema real que lo justifique.",
+      "puntos_clave": [
+        "Se entienden los problemas, no se memorizan las estructuras",
+        "La sobreingeniería aparece al aplicar patrones por aplicarlos",
+        "Con funciones de primera clase, algunos patrones se simplifican",
+        "Los patrones se pueden combinar entre sí",
+        "Usar un patrón solo si hay un problema que lo pida"
+      ],
+      "cita_video": {
+        "inicio": "10:58",
+        "url": "https://www.youtube.com/watch?v=xtaqMX0OvH0&t=658s",
+        "que_cuenta": "Aconseja entender cuándo un patrón ayuda, cómo adaptarlo al lenguaje, cómo combinarlos y cómo evitar la sobreingeniería."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un pequeño tablero de problemas (cortar peticiones, jerarquías, copiar, estados, memoria) conectados con el patrón que los resuelve.",
+        "interaccion": "El usuario elige un problema y el tablero resalta el patrón adecuado y otros que podrían combinarse, con una nota sobre cuándo sobra.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "patron-chain-of-responsibility",
+        "patron-state",
+        "patron-flyweight"
+      ],
+      "avisos_rigor": [
+        "Parte del discurso sobre el movimiento en contra de la orientación a objetos es una impresión del autor, no un dato medido.",
+        "No se explica el patrón Strategy en el vídeo; se menciona solo como ejemplo de simplificación."
+      ]
+    }
+  ]
+}

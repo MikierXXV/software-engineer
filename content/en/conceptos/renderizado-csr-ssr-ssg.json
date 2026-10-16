@@ -1,0 +1,151 @@
+{
+  "id": "renderizado-csr-ssr-ssg",
+  "familia_id": "frontend",
+  "orden": 4,
+  "simbolo": "SSR",
+  "titulo": "Client, server or static rendering (CSR, SSR, SSG)",
+  "sinonimos": [
+    "CSR",
+    "SSR",
+    "SSG",
+    "client-side rendering",
+    "server-side rendering",
+    "static site generation",
+    "renderizado en cliente",
+    "renderizado en servidor",
+    "generación estática",
+    "Astro",
+    "time to interactive",
+    "tiempo hasta interactuar"
+  ],
+  "resumen": "A page's HTML can be composed in the browser (CSR), on the server on each request (SSR) or once when the site is built (SSG). It changes when something is seen and when it can be used, and the choice depends on how much the content varies.",
+  "puntos_clave": [
+    "Time to see something, frames per second and time to interactive are measured separately",
+    "CSR: the server sends minimal HTML and the browser builds the view with JavaScript",
+    "SSR: the server delivers the already composed HTML on each request",
+    "SSG: the HTML is generated once when building the site and the server just serves files",
+    "The choice depends on how dynamic the content is, and strategies can be combined in one project"
+  ],
+  "matices": [
+    "With SSR and SSG, if the page is interactive, the browser still has to download the JavaScript and attach it to the HTML (hydration): until then it shows but doesn't respond.",
+    "There are in-between variants, such as regenerating static pages every so often or when the data changes, which the video doesn't cover."
+  ],
+  "video": {
+    "id": "Rla0IMxIlNc",
+    "titulo": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+    "inicio": "13:56",
+    "segundos": 836,
+    "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=836s",
+    "que_cuenta": "Compares CSR, SSR and SSG by load and interactivity times and recommends exploring Astro."
+  },
+  "relacionados": [
+    "del-url-a-la-pagina",
+    "dom-y-dom-virtual",
+    "cdn",
+    "cache"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Three parallel timelines, one per strategy, that mark who works on each stretch (server or client) and when the page appears and when it becomes interactive.",
+    "interaccion": "The user adjusts the network speed and the device's power, and sees how each strategy's milestones shift; chooses a type of page and the tool proposes which fits."
+  },
+  "idea": "A page's HTML can be composed in the browser (CSR), on the server for every request (SSR) or once when the site is built (SSG). It changes when you see it and when you can use it.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Assemble it, cook it or have it ready",
+        "texto": "**CSR** is the assemble-at-the-table kit: it arrives right away, but putting it together takes a while. **SSR** is the dish cooked when you order it. **SSG** is the menu prepared in advance: it just has to be served.",
+        "icono": "receta"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "First, what to measure",
+      "texto": "A page can show something early and take long to answer a click. Time to see content, frames per second in animations and time to interact are measured separately."
+    },
+    {
+      "titulo": "CSR: the browser builds it",
+      "texto": "The server sends almost empty HTML and a JavaScript bundle that builds the view in the browser. Something shows up right away, even if it's a loading indicator."
+    },
+    {
+      "titulo": "SSR: the server composes it",
+      "texto": "The server composes the HTML on every request and delivers it ready-made. It responds a bit slower, but the page arrives complete and, with a cache in front, can be very fast."
+    },
+    {
+      "titulo": "SSG: made once",
+      "texto": "The HTML is produced just once when the site is built. After that the server only hands out files."
+    },
+    {
+      "titulo": "Choose, and combine",
+      "texto": "It depends on how dynamic the content is. Tools like Astro let you mix strategies within a single project, page by page."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Who builds the HTML, and when",
+    "intro": "Compare it in the machine with “Strategy”: the same browser and the same server, three splits.",
+    "columnas": [
+      "CSR",
+      "SSR",
+      "SSG"
+    ],
+    "filas": [
+      {
+        "criterio": "Who and when",
+        "valores": [
+          "The browser, when the page opens",
+          "The server, on every request",
+          "The build, before publishing"
+        ]
+      },
+      {
+        "criterio": "What shows first",
+        "valores": [
+          "Something right away, even if it's a loading indicator",
+          "The page arrives complete",
+          "The HTML is already made and served instantly"
+        ]
+      },
+      {
+        "criterio": "Being able to use it",
+        "valores": [
+          "Takes longer: the device still has to download and run a lot of code",
+          "A bit slower to respond; with a cache in front, very fast",
+          "The server only hands out files"
+        ]
+      },
+      {
+        "criterio": "Fits",
+        "valores": [
+          "Highly interactive apps behind a login, like a dashboard",
+          "Pages whose data changes per user or by the minute and must show early",
+          "Blogs, landing pages and documentation: the content doesn't depend on who visits"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Confusing seeing content with being able to use it",
+    "texto": "A page can appear early and take long to answer a click, or appear whole but late. Showing something early isn't being usable: **they are two different milestones**, which is why they are measured separately."
+  },
+  "cuando": {
+    "si": [
+      "**Client or server** for an area with personal, changing data.",
+      "**Static** for blogs or landing pages, whose content doesn't depend on who visits.",
+      "**Static** for a documentation page."
+    ],
+    "no": [
+      "There is no **winning** option: it depends on how dynamic the content is.",
+      "Seeing content and being able to interact are **two different milestones**."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Measure before deciding",
+      "texto": "The advantages depend on the network, the device and how much JavaScript is sent, so the sensible move is to measure the specific case rather than trust general rules. The video compares qualitatively."
+    }
+  ]
+}

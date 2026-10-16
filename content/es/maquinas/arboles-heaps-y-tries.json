@@ -1,0 +1,230 @@
+{
+  "mecanica": "arboles-vivos",
+  "tipo": "estructura",
+  "parametros": {
+    "bst": {
+      "inicial": [
+        50,
+        30,
+        70
+      ],
+      "reserva": [
+        35,
+        65,
+        10,
+        55,
+        25,
+        15
+      ],
+      "ordenados": [
+        75,
+        80,
+        85,
+        90,
+        95
+      ],
+      "ausente": 62
+    },
+    "heap": {
+      "inicial": [
+        3,
+        5,
+        4,
+        9,
+        8
+      ],
+      "reserva": [
+        6,
+        2,
+        7,
+        1,
+        3,
+        8
+      ]
+    },
+    "trie": {
+      "inicial": [
+        "casa",
+        "caso",
+        "pan"
+      ],
+      "reserva": [
+        "cal",
+        "pato",
+        "cama",
+        "pasta",
+        "cosa",
+        "calma"
+      ],
+      "prefijos": [
+        "ca",
+        "pa",
+        "c",
+        "cal"
+      ]
+    },
+    "guiones": {
+      "bst": [
+        {
+          "accion": "intro"
+        },
+        {
+          "accion": "insertar",
+          "arg": 20
+        },
+        {
+          "accion": "insertar",
+          "arg": 40
+        },
+        {
+          "accion": "insertar",
+          "arg": 60
+        },
+        {
+          "accion": "insertar",
+          "arg": 80
+        },
+        {
+          "accion": "insertar",
+          "arg": 45
+        },
+        {
+          "accion": "buscar",
+          "arg": 45
+        }
+      ],
+      "heap": [
+        {
+          "accion": "intro"
+        },
+        {
+          "accion": "insertar",
+          "arg": 1
+        },
+        {
+          "accion": "extraer"
+        },
+        {
+          "accion": "extraer"
+        }
+      ],
+      "trie": [
+        {
+          "accion": "intro"
+        },
+        {
+          "accion": "insertar",
+          "arg": "cal"
+        },
+        {
+          "accion": "insertar",
+          "arg": "pato"
+        },
+        {
+          "accion": "prefijo",
+          "arg": "ca"
+        },
+        {
+          "accion": "prefijo",
+          "arg": "pa"
+        }
+      ]
+    },
+    "alternativa": "Tres estructuras en el mismo lienzo, a elegir con un selector. Un árbol de búsqueda binaria, con los menores a la izquierda y los mayores a la derecha: una ficha baja desde la raíz comparando en cada nodo hasta colgar el número nuevo, y tocar un nodo lo busca; si los números llegan ya ordenados el árbol se degenera en una lista. Un heap de mínimos, dibujado como árbol y como array, donde el valor insertado sube intercambiándose con su padre y, al extraer la raíz, el último baja con su hijo menor. Y un trie de letras que crece al añadir palabras y, al tocar un nodo, muestra las palabras que cuelgan de ese prefijo. En modo reto la máquina se detiene en cada decisión y espera la respuesta. Debajo, medidores de nodos, altura y comparaciones.",
+    "resolucion": "Un árbol da caminos únicos: buscar es bajar. El heap deja el mínimo en la raíz y cuesta logaritmo insertar o extraer. El trie comparte prefijos, y por eso autocompleta.",
+    "rotulos": {
+      "ar_ctl_estructura": "Estructura",
+      "ar_op_bst": "Árbol de búsqueda",
+      "ar_op_heap": "Heap de mínimos",
+      "ar_op_trie": "Trie",
+      "ar_btn_insertar": "Insertar el siguiente",
+      "ar_btn_palabra": "Añadir la siguiente palabra",
+      "ar_btn_extraer": "Extraer el mínimo",
+      "ar_btn_buscar": "Buscar uno que no está",
+      "ar_btn_ordenados": "Que lleguen ya ordenados",
+      "ar_btn_prefijo": "Probar un prefijo",
+      "ar_btn_reto": "Reto: adivina qué pasa",
+      "ar_siguiente": "siguiente",
+      "ar_sin_mas_rotulo": "—",
+      "ar_ninguno": "—",
+      "ar_y": "y",
+      "ar_aria_siguiente_n": "Siguiente número: {v}. Pulsa para insertarlo",
+      "ar_aria_siguiente_p": "Siguiente palabra: {v}. Pulsa para añadirla",
+      "ar_aria_sin_mas": "No quedan elementos por insertar",
+      "ar_aria_nodo": "Nodo {v}. Pulsa para buscarlo",
+      "ar_aria_raiz": "Raíz del trie, prefijo vacío. Pulsa para ver todas las palabras",
+      "ar_aria_letra": "Letra {l}, prefijo «{p}». Pulsa para ver las palabras que cuelgan de aquí",
+      "ar_aria_letra_reto": "Letra {l}. Pulsa si crees que el prefijo acaba aquí",
+      "ar_aria_raiz_h": "Raíz del heap, el mínimo: {v}. Pulsa para extraerlo",
+      "ar_m_nodos": "Nodos",
+      "ar_m_altura": "Altura del árbol",
+      "ar_m_comps": "Comparaciones (última operación)",
+      "ar_m_cambios": "Intercambios",
+      "ar_m_niveles": "Niveles del árbol",
+      "ar_m_palabras": "Palabras",
+      "ar_m_letras": "Nodos (letras)",
+      "ar_m_ahorro": "Letras ahorradas al compartir prefijo",
+      "ar_lado_i": "izquierda",
+      "ar_lado_d": "derecha",
+      "ar_cmp_menor": "menor",
+      "ar_cmp_mayor": "mayor",
+      "ar_r_i": "Izquierda",
+      "ar_r_d": "Derecha",
+      "ar_r_sube": "Sube",
+      "ar_r_queda": "Se queda",
+      "ar_r_izq": "Izquierdo",
+      "ar_r_der": "Derecho",
+      "ar_sin_mas": "No quedan elementos por insertar. Prueba otra cosa o reinicia.",
+      "ar_reto_off": "Modo reto desactivado.",
+      "ar_intro_bst": "Un árbol de búsqueda: a la izquierda de cada nodo van los menores y a la derecha los mayores. Toca el número de la izquierda para **insertarlo** y mira por dónde baja; toca un nodo para **buscarlo**.",
+      "ar_intro_heap": "Un heap de mínimos: cada padre es menor o igual que sus hijos, así que el mínimo siempre está en la raíz. Debajo, el mismo heap guardado en un array. **Inserta** un número o **extrae** la raíz tocándola.",
+      "ar_intro_trie": "Un trie guarda las palabras letra a letra: las que empiezan igual comparten camino. Toca una letra para ver las palabras que cuelgan de ese **prefijo**. El doble anillo marca dónde acaba una palabra.",
+      "ar_reto_on_bst": "Modo **reto**: al insertar, en cada nodo tendrás que decir si el número baja a la izquierda o a la derecha.",
+      "ar_reto_on_heap": "Modo **reto**: al insertar, decidirás si el número sube; al extraer, con qué hijo baja el que ocupa la raíz.",
+      "ar_reto_on_trie": "Modo **reto**: «Probar un prefijo» te pedirá que toques el nodo donde acaba ese prefijo.",
+      "ar_b_raiz": "El **{v}** es el primero: se convierte en la raíz.",
+      "ar_b_compara": "Compara el **{v}** con el {n}: es {cmp}, así que baja por la **{lado}**.",
+      "ar_b_inserta": "El **{v}** cuelga como hijo de la {lado} del {p}, donde acaba el camino. Fueron {c} {c|comparación|comparaciones}.",
+      "ar_b_dup": "El **{v}** ya está en el árbol: no se vuelve a insertar.",
+      "ar_b_lleno": "El árbol de la demostración llega a {max} nodos. Reinicia para empezar de nuevo.",
+      "ar_b_vacio": "El árbol está vacío: no hay nada que buscar.",
+      "ar_b_busca": "Busca el **{v}**: sigue el camino único desde la raíz y lo encuentra en {c} {c|comparación|comparaciones}, no en las {n} de recorrerlo todo.",
+      "ar_b_busca_no": "Busca el **{v}**: sigue el camino y llega a un hueco. No está, y lo sabe tras {c} {c|comparación|comparaciones}.",
+      "ar_b_degenera": "Atención: el árbol ya es casi una lista (altura {h} para {n} nodos). Buscar cuesta lo que cuesta recorrerla.",
+      "ar_b_ordenados_on": "Ahora los números llegan **ya ordenados**, de menor a mayor: cada uno cuelga a la derecha del anterior. Insértalos y mira cómo crece la altura.",
+      "ar_b_ordenados_off": "Los números vuelven a llegar variados.",
+      "ar_b_reto_pregunta": "**Reto:** el {v} está en el nodo {n}. ¿Baja a la izquierda o a la derecha?",
+      "ar_b_reto_ok": "**¡Eso es!**",
+      "ar_b_reto_fallo": "**No:** el {v} es {cmp} que el {n}, así que baja por la {lado}.",
+      "ar_h_array": "El mismo heap, en un array",
+      "ar_h_minimo": "mínimo",
+      "ar_h_extraidos": "Extraídos:",
+      "ar_h_pone": "Inserta el **{v}** en el último hueco, la posición {i}.",
+      "ar_h_ok": "El {v} no es menor que su padre, {p}: el heap se cumple y no hay que mover nada.",
+      "ar_h_sube": "El {v} es menor que su padre {p}: se **intercambian** y el {v} sube.",
+      "ar_h_fin_ins": "Listo: el {v} ha subido {s} {s|nivel|niveles} y ya no es menor que su padre.",
+      "ar_h_saca": "Extrae la raíz, el **{v}**: el mínimo sale en un solo paso. El último elemento, el {u}, ocupa su sitio.",
+      "ar_h_baja": "El {v} es mayor que su hijo menor, el {h}: se **intercambian** y el {v} baja.",
+      "ar_h_fin_ext": "Heap restaurado con {s} {s|intercambio|intercambios}. Recorrió una sola rama.",
+      "ar_h_vacio": "El heap está vacío: no hay nada que extraer.",
+      "ar_h_lleno": "El heap de la demostración llega a {max} elementos. Extrae alguno o reinicia.",
+      "ar_h_reto_up": "**Reto:** el {v} se compara con su padre, el {p}. ¿Sube (se intercambian) o se queda?",
+      "ar_h_reto_down": "**Reto:** el {v} está en la raíz y sus hijos son {hijos}. ¿Con cuál se intercambia, o se queda?",
+      "ar_h_reto_ok": "**¡Eso es!**",
+      "ar_h_reto_fallo_sube": "**No: el {v} sí sube**, porque es menor que su padre {p}.",
+      "ar_h_reto_fallo_queda": "**No.**",
+      "ar_h_reto_fallo_queda_b": "**No: el {v} se queda**, porque ya no es mayor que ninguno de sus hijos.",
+      "ar_h_reto_fallo_hijo": "**No: el {v} baja con el {h}**, el menor de sus hijos. Así el que sube es siempre el más pequeño y la regla se mantiene.",
+      "ar_t_inserta": "Inserta «{w}»: reutiliza {r} {r|letra|letras} del camino que ya existía y crea {n} {n|nodo|nodos} nuevos.",
+      "ar_t_prefijo_marca": "«{w}» ya era un camino del trie: solo se marca su final.",
+      "ar_t_ya": "«{w}» ya estaba en el trie.",
+      "ar_t_prefijo": "El prefijo «{p}» lleva a un nodo del que cuelgan **{n} {n|palabra|palabras}**: {lista}.",
+      "ar_t_prefijo_vacio": "Sin prefijo, la raíz: cuelgan las **{n} palabras** del trie: {lista}.",
+      "ar_t_nada": "Ningún camino empieza por «{p}»: no hay sugerencias.",
+      "ar_t_sugerencias": "Sugerencias:",
+      "ar_t_reto_pregunta": "**Reto:** toca el nodo donde acaba el prefijo «{p}».",
+      "ar_t_reto_ok": "**¡Eso es!**",
+      "ar_t_reto_fallo": "**No:** el prefijo «{p}» acaba en el nodo resaltado."
+    }
+  }
+}

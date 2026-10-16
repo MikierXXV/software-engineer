@@ -1,0 +1,200 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A question, a store of chunked documents, a prompt and a model. The question searches for the most similar chunks, which are pasted into the prompt before it reaches the model. With few chunks retrieved the fact may be missing; with many, noise creeps in and distracts.",
+    "resolucion": "RAG does not train the model: on every question it puts in front of it the chunks of your documents that look most alike. Quality depends on retrieving just the right chunks.",
+    "controles": [
+      {
+        "id": "k",
+        "etiqueta": "Chunks retrieved",
+        "opciones": [
+          {
+            "id": "uno",
+            "etiqueta": "One (k = 1)"
+          },
+          {
+            "id": "cinco",
+            "etiqueta": "Five (k = 5)",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Documents are chunked and each chunk is turned into a vector stored in the index.",
+                  "activos": [
+                    "indice"
+                  ],
+                  "sub": {
+                    "indice": "200 chunks"
+                  }
+                },
+                {
+                  "texto": "The question arrives: “How many vacation days do I get?”. It is turned into a vector too.",
+                  "mensajes": [
+                    {
+                      "de": "pregunta",
+                      "a": "indice",
+                      "etiqueta": "search"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The five most similar chunks are retrieved. One has the fact; the other four talk about sick leave and holidays.",
+                  "mensajes": [
+                    {
+                      "de": "indice",
+                      "a": "prompt",
+                      "etiqueta": "5 chunks"
+                    }
+                  ],
+                  "sub": {
+                    "prompt": "question + 5 chunks"
+                  }
+                },
+                {
+                  "texto": "The model receives the fact surrounded by noise: it may get it right, but each extra chunk costs tokens and can distract.",
+                  "mensajes": [
+                    {
+                      "de": "prompt",
+                      "a": "modelo"
+                    }
+                  ],
+                  "estados": {
+                    "prompt": "atenuado"
+                  },
+                  "sub": {
+                    "modelo": "answers, with noise"
+                  }
+                },
+                {
+                  "texto": "More chunks raise the chance of including the fact (recall) and lower the share of useful chunks (precision).",
+                  "activos": [
+                    "prompt"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "pregunta",
+        "tipo": "ficha",
+        "x": 8,
+        "y": 50,
+        "etiqueta": "Question",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "indice",
+        "tipo": "cilindro",
+        "x": 36,
+        "y": 50,
+        "etiqueta": "Chunk store",
+        "sub": "not loaded",
+        "movil": [
+          50,
+          28
+        ]
+      },
+      {
+        "id": "prompt",
+        "x": 66,
+        "y": 50,
+        "etiqueta": "Prompt",
+        "sub": "just the question",
+        "movil": [
+          50,
+          52
+        ]
+      },
+      {
+        "id": "modelo",
+        "x": 92,
+        "y": 50,
+        "etiqueta": "Model",
+        "rol": "acento",
+        "movil": [
+          50,
+          78
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "pregunta",
+        "a": "indice"
+      },
+      {
+        "de": "indice",
+        "a": "prompt"
+      },
+      {
+        "de": "prompt",
+        "a": "modelo"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Documents are chunked and each chunk is turned into a vector stored in the index.",
+        "activos": [
+          "indice"
+        ],
+        "sub": {
+          "indice": "200 chunks"
+        }
+      },
+      {
+        "texto": "The question arrives: “How many vacation days do I get?”. It is turned into a vector too.",
+        "mensajes": [
+          {
+            "de": "pregunta",
+            "a": "indice",
+            "etiqueta": "search"
+          }
+        ]
+      },
+      {
+        "texto": "Only the single most similar chunk is retrieved. It is about public holidays, not vacation: the fact is missing.",
+        "mensajes": [
+          {
+            "de": "indice",
+            "a": "prompt",
+            "etiqueta": "1 chunk"
+          }
+        ],
+        "sub": {
+          "prompt": "question + 1 chunk"
+        }
+      },
+      {
+        "texto": "The model does not have the fact and answers with what it knows in general, or invents it.",
+        "mensajes": [
+          {
+            "de": "prompt",
+            "a": "modelo"
+          }
+        ],
+        "estados": {
+          "modelo": "error"
+        },
+        "sub": {
+          "modelo": "doubtful answer"
+        }
+      },
+      {
+        "texto": "Retrieving little is cheap but can leave out what matters (low recall). Try k = 5.",
+        "activos": [
+          "prompt"
+        ],
+        "estados": {
+          "modelo": "error"
+        }
+      }
+    ]
+  }
+}

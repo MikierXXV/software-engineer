@@ -1,0 +1,287 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A 10-point attack travels toward an enemy through layers added to it one by one: a helmet that subtracts 2 and armor that halves it. Each layer wraps the previous one and fulfills the same contract, and the order of the layers changes the final damage.",
+    "resolucion": "Each decorator wraps another object of the same type and adds behavior to it. They can be stacked and reordered without touching the enemy, but order matters.",
+    "controles": [
+      {
+        "id": "orden",
+        "etiqueta": "Outer layer",
+        "opciones": [
+          {
+            "id": "armadura",
+            "etiqueta": "Armor outside"
+          },
+          {
+            "id": "casco",
+            "etiqueta": "Helmet outside",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "With no decorators, the enemy takes all the damage: 10.",
+                  "mensajes": [
+                    {
+                      "de": "ataque",
+                      "a": "enemigo",
+                      "etiqueta": "10"
+                    }
+                  ],
+                  "sub": {
+                    "enemigo": "takes 10"
+                  }
+                },
+                {
+                  "texto": "The enemy is wrapped in armor: it fulfills the same interface and the attack notices no difference.",
+                  "muestra": [
+                    "armadura",
+                    "ataque>armadura",
+                    "armadura>enemigo"
+                  ],
+                  "oculta": [
+                    "ataque>enemigo"
+                  ],
+                  "activos": [
+                    "armadura"
+                  ]
+                },
+                {
+                  "texto": "The armor halves the damage: 10 becomes 5.",
+                  "mensajes": [
+                    {
+                      "de": "ataque",
+                      "a": "armadura",
+                      "etiqueta": "10"
+                    },
+                    {
+                      "de": "armadura",
+                      "a": "enemigo",
+                      "etiqueta": "5"
+                    }
+                  ],
+                  "sub": {
+                    "enemigo": "takes 5"
+                  }
+                },
+                {
+                  "texto": "A helmet is added on the outside: another layer, the same contract.",
+                  "muestra": [
+                    "casco",
+                    "ataque>casco",
+                    "casco>armadura"
+                  ],
+                  "oculta": [
+                    "ataque>armadura"
+                  ],
+                  "activos": [
+                    "casco"
+                  ]
+                },
+                {
+                  "texto": "First the helmet subtracts 2 (10 → 8) and then the armor halves it (8 → 4).",
+                  "mensajes": [
+                    {
+                      "de": "ataque",
+                      "a": "casco",
+                      "etiqueta": "10"
+                    },
+                    {
+                      "de": "casco",
+                      "a": "armadura",
+                      "etiqueta": "8"
+                    },
+                    {
+                      "de": "armadura",
+                      "a": "enemigo",
+                      "etiqueta": "4"
+                    }
+                  ],
+                  "sub": {
+                    "enemigo": "takes 4"
+                  }
+                },
+                {
+                  "texto": "Order matters: with the helmet outside the enemy takes 4; with the armor outside it took 3.",
+                  "activos": [
+                    "casco",
+                    "armadura"
+                  ]
+                }
+              ],
+              "elementos": [
+                {
+                  "id": "casco",
+                  "x": 32
+                },
+                {
+                  "id": "armadura",
+                  "x": 60
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "ataque",
+        "x": 8,
+        "y": 50,
+        "etiqueta": "Attack",
+        "sub": "damage 10"
+      },
+      {
+        "id": "armadura",
+        "x": 32,
+        "y": 50,
+        "etiqueta": "Armor",
+        "sub": "half",
+        "oculto": true
+      },
+      {
+        "id": "casco",
+        "x": 60,
+        "y": 50,
+        "etiqueta": "Helmet",
+        "sub": "minus 2",
+        "oculto": true
+      },
+      {
+        "id": "enemigo",
+        "x": 90,
+        "y": 50,
+        "etiqueta": "Enemy",
+        "sub": "health 20",
+        "rol": "acento"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "ataque",
+        "a": "enemigo"
+      },
+      {
+        "de": "ataque",
+        "a": "casco",
+        "oculto": true
+      },
+      {
+        "de": "casco",
+        "a": "enemigo",
+        "oculto": true
+      },
+      {
+        "de": "ataque",
+        "a": "armadura",
+        "oculto": true
+      },
+      {
+        "de": "armadura",
+        "a": "casco",
+        "oculto": true
+      },
+      {
+        "de": "armadura",
+        "a": "enemigo",
+        "oculto": true
+      },
+      {
+        "de": "casco",
+        "a": "armadura",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "With no decorators, the enemy takes all the damage: 10.",
+        "mensajes": [
+          {
+            "de": "ataque",
+            "a": "enemigo",
+            "etiqueta": "10"
+          }
+        ],
+        "sub": {
+          "enemigo": "takes 10"
+        }
+      },
+      {
+        "texto": "The enemy is wrapped in a helmet: it fulfills the same interface and the attack notices no difference.",
+        "muestra": [
+          "casco",
+          "ataque>casco",
+          "casco>enemigo"
+        ],
+        "oculta": [
+          "ataque>enemigo"
+        ],
+        "activos": [
+          "casco"
+        ]
+      },
+      {
+        "texto": "The helmet subtracts 2 from the damage passing through: 10 becomes 8.",
+        "mensajes": [
+          {
+            "de": "ataque",
+            "a": "casco",
+            "etiqueta": "10"
+          },
+          {
+            "de": "casco",
+            "a": "enemigo",
+            "etiqueta": "8"
+          }
+        ],
+        "sub": {
+          "enemigo": "takes 8"
+        }
+      },
+      {
+        "texto": "Armor is added on the outside: another layer, the same contract.",
+        "muestra": [
+          "armadura",
+          "ataque>armadura",
+          "armadura>casco"
+        ],
+        "oculta": [
+          "ataque>casco"
+        ],
+        "activos": [
+          "armadura"
+        ]
+      },
+      {
+        "texto": "First the armor halves it (10 → 5) and then the helmet subtracts (5 → 3).",
+        "mensajes": [
+          {
+            "de": "ataque",
+            "a": "armadura",
+            "etiqueta": "10"
+          },
+          {
+            "de": "armadura",
+            "a": "casco",
+            "etiqueta": "5"
+          },
+          {
+            "de": "casco",
+            "a": "enemigo",
+            "etiqueta": "3"
+          }
+        ],
+        "sub": {
+          "enemigo": "takes 3"
+        }
+      },
+      {
+        "texto": "Each layer transforms the value and passes it on. Change the order of the layers and see what happens.",
+        "activos": [
+          "armadura",
+          "casco"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Un grafo de commits: en la fila superior, la rama principal con los commits A, B y D; en la inferior, una rama que sale de B con los commits C y E. Al fusionarlas aparece un commit M con dos padres. Si las dos ramas han cambiado líneas distintas, Git las une solo; si cambiaron la misma línea, muestra un bloque de conflicto que hay que resolver a mano.",
+    "resolucion": "Una rama permite trabajar sin tocar la principal; el merge las une, y solo cuando las dos cambiaron lo mismo Git te pide que decidas.",
+    "controles": [
+      {
+        "id": "cambios",
+        "etiqueta": "Las dos ramas cambian",
+        "opciones": [
+          {
+            "id": "distintas",
+            "etiqueta": "Líneas distintas"
+          },
+          {
+            "id": "misma",
+            "etiqueta": "La misma línea",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "La rama principal tiene dos commits, A y B. Una rama es solo una línea de historial que parte de un commit.",
+                  "activos": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "texto": "Se crea una rama nueva desde B y se hace en ella el commit C. La principal no se toca.",
+                  "muestra": [
+                    "c",
+                    "b>c",
+                    "trama"
+                  ],
+                  "activos": [
+                    "c"
+                  ]
+                },
+                {
+                  "texto": "Mientras tanto la principal cambia en D la línea del precio a 10. La rama, en C y E, también cambiará esa misma línea.",
+                  "muestra": [
+                    "d",
+                    "b>d",
+                    "e",
+                    "c>e"
+                  ],
+                  "activos": [
+                    "d",
+                    "e"
+                  ]
+                },
+                {
+                  "texto": "Merge: las dos ramas cambiaron la misma línea de forma distinta. Git no decide por ti y deja marcado el conflicto.",
+                  "muestra": [
+                    "m",
+                    "d>m",
+                    "e>m",
+                    "conflicto"
+                  ],
+                  "estados": {
+                    "m": "error"
+                  },
+                  "resalta": {
+                    "conflicto": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4
+                    ]
+                  }
+                },
+                {
+                  "texto": "Se resuelve a mano: se elige una versión, se mezclan o se escribe otra, y se confirma el commit de merge.",
+                  "estados": {
+                    "m": "ok"
+                  },
+                  "resalta": {
+                    "conflicto": [
+                      1,
+                      3
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "a",
+        "x": 6,
+        "y": 22,
+        "etiqueta": "A",
+        "tipo": "circulo",
+        "movil": [
+          20,
+          6
+        ]
+      },
+      {
+        "id": "b",
+        "x": 24,
+        "y": 22,
+        "etiqueta": "B",
+        "tipo": "circulo",
+        "movil": [
+          20,
+          24
+        ]
+      },
+      {
+        "id": "d",
+        "x": 44,
+        "y": 22,
+        "etiqueta": "D",
+        "tipo": "circulo",
+        "oculto": true,
+        "movil": [
+          20,
+          42
+        ]
+      },
+      {
+        "id": "c",
+        "x": 36,
+        "y": 70,
+        "etiqueta": "C",
+        "tipo": "circulo",
+        "oculto": true,
+        "movil": [
+          75,
+          38
+        ]
+      },
+      {
+        "id": "e",
+        "x": 54,
+        "y": 70,
+        "etiqueta": "E",
+        "tipo": "circulo",
+        "oculto": true,
+        "movil": [
+          75,
+          56
+        ]
+      },
+      {
+        "id": "m",
+        "x": 74,
+        "y": 22,
+        "etiqueta": "M",
+        "tipo": "circulo",
+        "oculto": true,
+        "rol": "acento",
+        "movil": [
+          20,
+          64
+        ]
+      },
+      {
+        "id": "tmain",
+        "x": 6,
+        "y": 6,
+        "etiqueta": "rama principal",
+        "tipo": "texto",
+        "movil": [
+          50,
+          8
+        ]
+      },
+      {
+        "id": "trama",
+        "x": 36,
+        "y": 90,
+        "etiqueta": "rama nueva",
+        "tipo": "texto",
+        "oculto": true,
+        "movil": [
+          75,
+          72
+        ]
+      },
+      {
+        "id": "conflicto",
+        "x": 84,
+        "y": 70,
+        "etiqueta": "precio.txt",
+        "tipo": "codigo",
+        "oculto": true,
+        "lineas": [
+          "<<<<<<< main",
+          "precio = 10",
+          "=======",
+          "precio = 12",
+          ">>>>>>> rama"
+        ],
+        "movil": [
+          50,
+          88
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "a",
+        "a": "b"
+      },
+      {
+        "de": "b",
+        "a": "d",
+        "oculto": true
+      },
+      {
+        "de": "b",
+        "a": "c",
+        "oculto": true
+      },
+      {
+        "de": "c",
+        "a": "e",
+        "oculto": true
+      },
+      {
+        "de": "d",
+        "a": "m",
+        "oculto": true
+      },
+      {
+        "de": "e",
+        "a": "m",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "La rama principal tiene dos commits, A y B. Una rama es solo una línea de historial que parte de un commit.",
+        "activos": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "texto": "Se crea una rama nueva desde B y se hace en ella el commit C. La principal no se toca.",
+        "muestra": [
+          "c",
+          "b>c",
+          "trama"
+        ],
+        "activos": [
+          "c"
+        ]
+      },
+      {
+        "texto": "Mientras tanto la principal sigue avanzando, con el commit D. Ahora las dos líneas han divergido.",
+        "muestra": [
+          "d",
+          "b>d"
+        ],
+        "activos": [
+          "d"
+        ]
+      },
+      {
+        "texto": "La rama sigue con el commit E.",
+        "muestra": [
+          "e",
+          "c>e"
+        ],
+        "activos": [
+          "e"
+        ]
+      },
+      {
+        "texto": "Merge: cada rama tocó líneas distintas, así que Git las une solo y crea un commit M con dos padres.",
+        "muestra": [
+          "m",
+          "d>m",
+          "e>m"
+        ],
+        "mensajes": [
+          {
+            "de": "d",
+            "a": "m"
+          },
+          {
+            "de": "e",
+            "a": "m"
+          }
+        ],
+        "estados": {
+          "m": "ok"
+        }
+      }
+    ]
+  }
+}

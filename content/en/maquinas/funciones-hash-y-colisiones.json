@@ -1,0 +1,35 @@
+{
+  "mecanica": "curva-de-coste",
+  "tipo": "comparar",
+  "parametros": {
+    "modo": "cumpleanos",
+    "alternativa": "A curve that rises with the number of items spread at random over a fixed number of slots, showing the probability that at least two land in the same one. With 365 slots, the days of the year, the curve reaches 50% with only 23 people. The slot count can be switched to that of a 16-bit or 32-bit hash to see how many items are enough for a collision.",
+    "resolucion": "Collisions arrive long before the space is full: 50% shows up at about the square root of N items, because every pair is compared. That is why a 32-bit hash already collides at around 77,000 items, and why security needs long hashes.",
+    "espacios": [
+      {
+        "id": "dias",
+        "etiqueta": "365 (days of the year)",
+        "valor": 365
+      },
+      {
+        "id": "h16",
+        "etiqueta": "65,536 (16-bit hash)",
+        "valor": 65536
+      },
+      {
+        "id": "h32",
+        "etiqueta": "4,294,967,296 (32-bit hash)",
+        "valor": 4294967296
+      }
+    ],
+    "rotulos": {
+      "ctl_espacio": "Possible slots",
+      "ctl_n": "Items",
+      "eje_x": "Items spread",
+      "eje_y": "Collision prob.",
+      "s_prob": "Probability",
+      "n50": "50% at {n}",
+      "lec_cumple": "With {n} {n|item|items} spread at random over {N} slots, the chance that at least two coincide is {p}%. 50% is reached with just {n50}."
+    }
+  }
+}

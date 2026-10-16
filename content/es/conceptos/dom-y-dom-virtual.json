@@ -1,0 +1,126 @@
+{
+  "id": "dom-y-dom-virtual",
+  "familia_id": "frontend",
+  "orden": 2,
+  "simbolo": "DOM",
+  "titulo": "DOM y DOM virtual",
+  "sinonimos": [
+    "DOM",
+    "Document Object Model",
+    "virtual DOM",
+    "reconciliación",
+    "diffing",
+    "árbol de nodos",
+    "React",
+    "Vue"
+  ],
+  "resumen": "El DOM es la versión viva de la página que el navegador guarda en memoria como un árbol de nodos, y es lo que el código modifica, no el fichero HTML. Tocarlo a menudo es caro, así que frameworks como React o Vue trabajan primero sobre una copia ligera y aplican al DOM real solo lo que cambió.",
+  "idea": "El DOM es la versión viva de la página en memoria, y es lo que el código modifica, no el HTML. Tocarlo a menudo es caro; el DOM virtual junta cambios y escribe solo la diferencia.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Los planos y la casa levantada",
+        "texto": "El HTML son los **planos**; el DOM, la **casa levantada**. Puedes pintar una pared de la casa desde JavaScript, pero los planos del servidor siguen igual.",
+        "icono": "mapa"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "El HTML es texto",
+      "texto": "Un fichero HTML describe una estructura. Al interpretarlo, el navegador construye en memoria un árbol con un nodo por elemento: el **DOM**."
+    },
+    {
+      "titulo": "El código cambia el DOM",
+      "texto": "Desde JavaScript buscas un nodo, lo ocultas o le cambias el texto o el color, y la pantalla lo refleja. El archivo del servidor no cambia: esas modificaciones viven en el navegador."
+    },
+    {
+      "titulo": "Cambiar el DOM cuesta",
+      "texto": "En una aplicación interactiva el DOM cambia continuamente, y cada cambio puede obligar al navegador a recalcular posiciones y repintar. Cuanto mayor es la página, más cuesta."
+    },
+    {
+      "titulo": "Se cambia una copia ligera",
+      "texto": "React y Vue, entre otros, modifican una representación ligera en memoria: un árbol de objetos sin coste de pintado."
+    },
+    {
+      "titulo": "Se reconcilia",
+      "texto": "Cuando la copia se estabiliza, se compara con la anterior, se deduce qué nodos difieren y se escribe en el DOM real solo esa diferencia. Comparar y decidir se llama **reconciliación**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Tres cambios: directos o con copia ligera",
+    "lenguaje": "ts",
+    "intro": "El mismo texto de un elemento cambia tres veces seguidas. Cada variante es un programa completo que cuenta las escrituras al DOM real.",
+    "variantes": [
+      {
+        "etiqueta": "Directo al DOM",
+        "codigo": "const lista = document.createElement(\"ul\")\nfor (const nombre of [\"A\", \"B\", \"C\"]) {\n  const li = document.createElement(\"li\")\n  li.textContent = nombre\n  lista.append(li)\n}\n\nlet escrituras = 0\nfunction escribir(li: Element, texto: string): void {\n  li.textContent = texto\n  escrituras += 1                 // cada escritura puede obligar a recalcular y repintar\n}\n\nconst primero = lista.children[0]\nescribir(primero, \"A1\")\nescribir(primero, \"A2\")\nescribir(primero, \"A3\")\nconsole.log(escrituras)           // 3: tres escrituras en el DOM real",
+        "nota": "Cada cambio es una escritura real: tres escrituras."
+      },
+      {
+        "etiqueta": "Con copia ligera",
+        "codigo": "type Nodo = { texto: string }\n\nconst anterior: Nodo[] = [{ texto: \"A\" }, { texto: \"B\" }, { texto: \"C\" }]\nconst virtual: Nodo[] = anterior.map((n) => ({ ...n }))   // la copia ligera: solo objetos, nada que pintar\n\nconst lista = document.createElement(\"ul\")\nconst items = anterior.map((n) => {\n  const li = document.createElement(\"li\")\n  li.textContent = n.texto\n  lista.append(li)\n  return li\n})\n\nvirtual[0].texto = \"A1\"\nvirtual[0].texto = \"A2\"\nvirtual[0].texto = \"A3\"                                   // tres cambios, solo en memoria\n\nlet escrituras = 0\nfunction reconciliar(viejo: Nodo[], nuevo: Nodo[]): void {\n  nuevo.forEach((n, i) => {                               // comparar tiene su propio coste\n    if (n.texto !== viejo[i].texto) {\n      items[i].textContent = n.texto                      // solo se escribe lo que cambió\n      escrituras += 1\n    }\n  })\n}\n\nreconciliar(anterior, virtual)\nconsole.log(escrituras)                                   // 1: una sola escritura en el DOM real",
+        "nota": "Los cambios se anotan en la copia; al reconciliar solo se escribe la diferencia. La comparación tiene su propio coste."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: es un mini-ejemplo de este sitio, no del vídeo; no es el algoritmo real de React ni de Vue."
+  },
+  "error_tipico": {
+    "titulo": "Confundir el DOM con el archivo HTML",
+    "texto": "Se parecen, pero cambiar el DOM desde JavaScript **no toca el fichero del servidor**: las modificaciones se pierden al recargar. La distinción importa en cuanto la página deja de ser estática. Pruébalo en la máquina con «Cómo se aplican los cambios»."
+  },
+  "cuando": {
+    "si": [
+      "Una aplicación con **mucha interacción**, donde el DOM cambia continuamente.",
+      "Varios cambios que pueden **agruparse** en pocas escrituras."
+    ],
+    "no": [
+      "Comparar árboles **también cuesta**: no es una solución universal.",
+      "Hay enfoques sin DOM virtual: **Angular** detecta los cambios y actualiza el DOM de forma incremental."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Menos escrituras, sin estados intermedios",
+      "texto": "Varios cambios se agrupan en pocas escrituras, y así se evitan estados intermedios sin sentido."
+    },
+    {
+      "titulo": "Una estrategia entre varias",
+      "texto": "Conviene verlo como una estrategia entre varias, útil en unos casos y prescindible en otros: hay frameworks que logran buen rendimiento sin árbol virtual."
+    }
+  ],
+  "puntos_clave": [
+    "El HTML es un archivo; el DOM es su representación viva en memoria",
+    "El código cambia el DOM del navegador, no el fichero del servidor, y los cambios se pierden al recargar",
+    "Escribir muchos cambios sueltos en el DOM real es caro",
+    "El DOM virtual compara dos versiones de una copia ligera y aplica solo las diferencias",
+    "Angular no lo usa: actualiza el DOM de forma incremental"
+  ],
+  "matices": [
+    "El ejemplo cuenta escrituras como simplificación. El navegador ya agrupa varias escrituras seguidas antes de repintar; lo caro de verdad es intercalar lecturas de medidas entre escrituras, porque le obliga a recalcular cada vez.",
+    "El DOM virtual lo popularizó React a partir de 2013 y Vue lo adoptó después; otros, como Svelte o Solid, prescinden de él."
+  ],
+  "video": {
+    "id": "Rla0IMxIlNc",
+    "titulo": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+    "inicio": "03:37",
+    "segundos": 217,
+    "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=217s",
+    "que_cuenta": "Distingue el HTML como plano del DOM como estructura ya construida con la que se interactúa."
+  },
+  "relacionados": [
+    "del-url-a-la-pagina",
+    "event-loop",
+    "arboles-heaps-y-tries",
+    "renderizado-csr-ssr-ssg",
+    "observer"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos árboles, uno virtual y otro real, con los nodos que difieren resaltados y un contador de operaciones sobre el DOM real.",
+    "interaccion": "El usuario edita un texto o añade un elemento en el árbol virtual y compara cuántas escrituras necesita el DOM real si se aplican una a una o tras la reconciliación."
+  }
+}

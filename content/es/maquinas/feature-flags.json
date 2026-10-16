@@ -1,0 +1,281 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Los usuarios llegan a una bandera que reparte tráfico entre la versión vieja y la nueva, con un panel de errores junto a la nueva. La bandera se enciende por etapas —1 %, 10 %, 50 %, 100 %— vigilando los errores. Si la versión nueva funciona, se completa el lanzamiento; si falla, se apaga la bandera sin volver a desplegar y todos regresan a la vieja.",
+    "resolucion": "Un feature flag separa desplegar de lanzar: el código nuevo puede estar en producción sin verse, exponerse poco a poco y apagarse al instante; el coste es no olvidar retirar las banderas.",
+    "controles": [
+      {
+        "id": "nueva",
+        "etiqueta": "La versión nueva",
+        "opciones": [
+          {
+            "id": "bien",
+            "etiqueta": "Funciona"
+          },
+          {
+            "id": "mal",
+            "etiqueta": "Tiene un fallo",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "El código nuevo ya está desplegado en producción, pero la bandera está apagada: todos siguen viendo la versión vieja.",
+                  "activos": [
+                    "bandera"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "usuarios",
+                      "a": "bandera",
+                      "etiqueta": "todos"
+                    },
+                    {
+                      "de": "bandera",
+                      "a": "vieja",
+                      "etiqueta": "100 %"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Desplegar y lanzar son cosas distintas. Se enciende la bandera para el 1 % de los usuarios: es el canary.",
+                  "sub": {
+                    "bandera": "nueva: 1 %"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "bandera",
+                      "a": "nueva",
+                      "etiqueta": "1 %"
+                    },
+                    {
+                      "de": "bandera",
+                      "a": "vieja",
+                      "etiqueta": "99 %"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Se sube al 10 % y se vigila el panel de errores en cada etapa.",
+                  "sub": {
+                    "bandera": "nueva: 10 %"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "bandera",
+                      "a": "nueva",
+                      "etiqueta": "10 %"
+                    },
+                    {
+                      "de": "bandera",
+                      "a": "vieja",
+                      "etiqueta": "90 %"
+                    }
+                  ]
+                },
+                {
+                  "texto": "En el panel de errores aparece un pico justo en la versión nueva. Se detecta cuando afecta solo a una parte de los usuarios.",
+                  "estados": {
+                    "errores": "error",
+                    "nueva": "error"
+                  },
+                  "sub": {
+                    "errores": "pico ✗"
+                  }
+                },
+                {
+                  "texto": "Se apaga la bandera. No hace falta desplegar nada: la configuración cambia y todos vuelven a la versión vieja.",
+                  "sub": {
+                    "bandera": "nueva: 0 %"
+                  },
+                  "mensajes": [
+                    {
+                      "de": "bandera",
+                      "a": "vieja",
+                      "etiqueta": "100 %"
+                    }
+                  ],
+                  "estados": {
+                    "nueva": "atenuado",
+                    "errores": "atenuado"
+                  }
+                },
+                {
+                  "texto": "El fallo se arregla con calma, sin presión de producción, y se vuelve a empezar por el 1 %.",
+                  "activos": [
+                    "bandera"
+                  ],
+                  "estados": {
+                    "nueva": "atenuado",
+                    "errores": "atenuado"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "usuarios",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Usuarios"
+      },
+      {
+        "id": "bandera",
+        "x": 42,
+        "y": 50,
+        "etiqueta": "Bandera",
+        "sub": "nueva: 0 %",
+        "rol": "acento"
+      },
+      {
+        "id": "vieja",
+        "x": 86,
+        "y": 20,
+        "etiqueta": "Versión vieja"
+      },
+      {
+        "id": "nueva",
+        "x": 86,
+        "y": 80,
+        "etiqueta": "Versión nueva"
+      },
+      {
+        "id": "errores",
+        "x": 42,
+        "y": 88,
+        "etiqueta": "Errores",
+        "tipo": "cilindro",
+        "sub": "sin datos"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "usuarios",
+        "a": "bandera"
+      },
+      {
+        "de": "bandera",
+        "a": "vieja"
+      },
+      {
+        "de": "bandera",
+        "a": "nueva"
+      },
+      {
+        "de": "nueva",
+        "a": "errores",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El código nuevo ya está desplegado en producción, pero la bandera está apagada: todos siguen viendo la versión vieja.",
+        "activos": [
+          "bandera"
+        ],
+        "mensajes": [
+          {
+            "de": "usuarios",
+            "a": "bandera",
+            "etiqueta": "todos"
+          },
+          {
+            "de": "bandera",
+            "a": "vieja",
+            "etiqueta": "100 %"
+          }
+        ]
+      },
+      {
+        "texto": "Desplegar y lanzar son cosas distintas. Se enciende la bandera para el 1 % de los usuarios: es el canary.",
+        "sub": {
+          "bandera": "nueva: 1 %"
+        },
+        "mensajes": [
+          {
+            "de": "bandera",
+            "a": "nueva",
+            "etiqueta": "1 %"
+          },
+          {
+            "de": "bandera",
+            "a": "vieja",
+            "etiqueta": "99 %"
+          }
+        ]
+      },
+      {
+        "texto": "Se sube al 10 % y se vigila el panel de errores en cada etapa.",
+        "sub": {
+          "bandera": "nueva: 10 %"
+        },
+        "mensajes": [
+          {
+            "de": "bandera",
+            "a": "nueva",
+            "etiqueta": "10 %"
+          },
+          {
+            "de": "bandera",
+            "a": "vieja",
+            "etiqueta": "90 %"
+          }
+        ]
+      },
+      {
+        "texto": "Los errores siguen planos: la versión nueva se comporta. Se sube al 50 %.",
+        "sub": {
+          "bandera": "nueva: 50 %",
+          "errores": "estables"
+        },
+        "estados": {
+          "errores": "ok"
+        },
+        "mensajes": [
+          {
+            "de": "bandera",
+            "a": "nueva",
+            "etiqueta": "50 %"
+          },
+          {
+            "de": "bandera",
+            "a": "vieja",
+            "etiqueta": "50 %"
+          }
+        ]
+      },
+      {
+        "texto": "Al 100 %, la funcionalidad está lanzada para todos sin un solo despliegue más.",
+        "sub": {
+          "bandera": "nueva: 100 %"
+        },
+        "mensajes": [
+          {
+            "de": "bandera",
+            "a": "nueva",
+            "etiqueta": "100 %"
+          }
+        ],
+        "estados": {
+          "vieja": "atenuado"
+        }
+      },
+      {
+        "texto": "Una bandera terminada hay que retirarla: si se acumulan, el código se llena de caminos que ya nadie recorre.",
+        "activos": [
+          "bandera"
+        ],
+        "estados": {
+          "vieja": "atenuado"
+        },
+        "sub": {
+          "bandera": "retirar del código"
+        }
+      }
+    ]
+  }
+}

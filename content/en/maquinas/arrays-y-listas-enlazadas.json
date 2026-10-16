@@ -1,0 +1,103 @@
+{
+  "mecanica": "array-lista-viva",
+  "tipo": "estructura",
+  "parametros": {
+    "inicial": [
+      12,
+      7,
+      31,
+      4,
+      19
+    ],
+    "capacidad": 6,
+    "reserva": [
+      21,
+      8,
+      64,
+      33,
+      5,
+      77,
+      14,
+      90
+    ],
+    "guion": [
+      {
+        "accion": "intro"
+      },
+      {
+        "accion": "acceder",
+        "arg": 3
+      },
+      {
+        "accion": "insertar",
+        "arg": 2
+      },
+      {
+        "accion": "insertar",
+        "arg": 1
+      },
+      {
+        "accion": "borrar",
+        "arg": 0
+      }
+    ],
+    "alternativa": "Two structures holding the same values. On top, an array: a strip of numbered, contiguous cells with free slots at the end. Below, a linked list: loose nodes in different places joined by arrows, with the head marked. You pick an operation (insert, delete or access) and tap a position: in the array the cells shift one by one to open or close the gap, while in the list the nodes do not move and only the arrows change; on access, the array jumps to the cell and the list walks node by node from the head. Each structure counts its steps, and below you can compare the last operation and the running total. A full array copies everything to a zone twice as big. In challenge mode you must say beforehand which one will pay less.",
+    "resolucion": "The array reaches any position in one step but pays to insert or delete in the middle; the list swaps pointers but pays to reach the position. You choose by the operation that dominates.",
+    "rotulos": {
+      "al_ctl_modo": "Operation on tap",
+      "al_op_insertar": "Insert",
+      "al_op_borrar": "Delete",
+      "al_op_acceder": "Access",
+      "al_btn_reto": "Challenge: who wins?",
+      "al_t_array": "Array",
+      "al_t_lista": "Linked list",
+      "al_pasos": "{c} {c|step|steps}",
+      "al_cabeza_rotulo": "head",
+      "al_m_a_ult": "Array · last operation",
+      "al_m_l_ult": "List · last operation",
+      "al_m_a_tot": "Array · total",
+      "al_m_l_tot": "List · total",
+      "al_op_array": "Array",
+      "al_op_lista": "List",
+      "al_op_igual": "Equal",
+      "al_quien_gana": "Who pays less?",
+      "al_aria_insertar_a": "Array position {k}. Press to insert a value there",
+      "al_aria_borrar_a": "Array position {k}. Press to delete it",
+      "al_aria_acceder_a": "Array position {k}. Press to access it",
+      "al_aria_insertar_l": "Node {v}, list position {k}. Press to insert before it",
+      "al_aria_borrar_l": "Node {v}, list position {k}. Press to delete it",
+      "al_aria_acceder_l": "Node {v}, list position {k}. Press to access it",
+      "al_aria_nodo": "Node {v}",
+      "al_aria_op": "{o}",
+      "al_verbo_insertar": "insert at",
+      "al_verbo_borrar": "delete",
+      "al_verbo_acceder": "access",
+      "al_gana_a": "The array pays less.",
+      "al_gana_l": "The list pays less.",
+      "al_gana_e": "They pay the same.",
+      "al_intro": "An array of {cap} cells and a linked list with the same {n} values. Pick an operation and **tap a position** in either one: each counts the steps it costs.",
+      "al_modo_insertar": "Tapping a position now **inserts** a new value there. Tapping the first free array cell appends it at the end.",
+      "al_modo_borrar": "Tapping a position now **deletes** its value.",
+      "al_modo_acceder": "Tapping a position now **accesses** its value, changing nothing.",
+      "al_lleno": "The demo tops out at {max} elements: no room for more. Delete one or restart.",
+      "al_vacio": "There are no elements to operate on.",
+      "al_crece": "The array is full: it reserves a zone **twice** as big and copies its {n} {n|element|elements} one by one ({n} {n|step|steps}).",
+      "al_desplaza": "To open a gap at position {pos}, the array **shifts {k} {k|element|elements}** one cell to the right, starting with the last.",
+      "al_sin_desplaza": "Inserting at the end: the array has nothing to shift.",
+      "al_recorre": "The list cannot jump: it **walks {pos} {pos|node|nodes}** from the head to the one before position {pos}.",
+      "al_cabeza": "Inserting at the start: the list walks no nodes.",
+      "al_enlaza": "The list creates node **{v}** in a free spot and **changes 2 pointers**; no other node moves. Array: {ca} {ca|step|steps}. List: {cl} {cl|step|steps}.",
+      "al_borra": "The array deletes position {pos} and **shifts {k} {k|element|elements}** one cell to the left to close the gap.",
+      "al_cabeza_borra": "Deleting the first one: the list walks no nodes.",
+      "al_desenlaza": "The list removes node **{v}** by changing **one pointer**: the previous one now points to the next. Array: {ca} {ca|step|steps}. List: {cl} {cl|step|steps}.",
+      "al_acceso_ar": "The array **jumps straight** to position {pos}: one calculation, 1 step.",
+      "al_acceso_li_inicio": "The list has no formula that leads to position {pos}: it starts at the head and moves node by node.",
+      "al_acceso_li": "The list walks **{c} {c|node|nodes}** to position {pos}. Array: {ca} {ca|step|steps}. List: {cl} {cl|step|steps}.",
+      "al_reto_on": "**Challenge** mode: before each operation you will have to say which one pays fewer steps.",
+      "al_reto_off": "Challenge mode off.",
+      "al_reto_pregunta": "**Challenge:** you are about to {op} position {pos}. Which pays fewer steps: the array, the list, or the same? Choose.",
+      "al_reto_ok": "**That’s it!** {r}",
+      "al_reto_fallo": "**No.** {r}"
+    }
+  }
+}

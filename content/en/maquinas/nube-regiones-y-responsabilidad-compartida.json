@@ -1,0 +1,256 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "A region with three zones and a table saying who manages each layer. When zone A is switched off, an application that lived only in that zone goes down; one replicated across two zones keeps running. The table shows that with a virtual machine the user manages more layers than with a function.",
+    "resolucion": "The cloud is organized in regions and zones: replicating across zones is your decision. And the provider secures the infrastructure, but your data and your application remain your responsibility.",
+    "controles": [
+      {
+        "id": "despliegue",
+        "etiqueta": "Application",
+        "opciones": [
+          {
+            "id": "una",
+            "etiqueta": "In one zone"
+          },
+          {
+            "id": "dos",
+            "etiqueta": "Replicated across two zones",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "za",
+                  "sub": "app"
+                },
+                {
+                  "id": "zb",
+                  "sub": "app (copy)"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A region groups several zones, independent buildings with their own power and network.",
+                  "activos": [
+                    "region",
+                    "za",
+                    "zb",
+                    "zc"
+                  ]
+                },
+                {
+                  "texto": "The application is deployed in zone A and has a copy in zone B.",
+                  "activos": [
+                    "za",
+                    "zb"
+                  ]
+                },
+                {
+                  "texto": "Zone A goes dark: a power failure, say.",
+                  "estados": {
+                    "za": "error"
+                  },
+                  "sub": {
+                    "za": "off"
+                  }
+                },
+                {
+                  "texto": "The copy in zone B keeps serving. The service stays up.",
+                  "estados": {
+                    "za": "error",
+                    "zb": "ok"
+                  },
+                  "sub": {
+                    "za": "off",
+                    "zb": "serving"
+                  }
+                },
+                {
+                  "texto": "Replicating across zones is the user’s decision. Now the table: whose job is what.",
+                  "activos": [
+                    "resp"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "servicio",
+        "etiqueta": "Service type",
+        "opciones": [
+          {
+            "id": "vm",
+            "etiqueta": "Virtual machine"
+          },
+          {
+            "id": "fn",
+            "etiqueta": "Function",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "resp",
+                  "filas": [
+                    [
+                      "Data",
+                      "You"
+                    ],
+                    [
+                      "Application",
+                      "You"
+                    ],
+                    [
+                      "Operating system",
+                      "Provider"
+                    ],
+                    [
+                      "Hardware",
+                      "Provider"
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "region",
+        "x": 30,
+        "y": 12,
+        "etiqueta": "Region eu-west",
+        "rol": "acento",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "za",
+        "x": 10,
+        "y": 55,
+        "etiqueta": "Zone A",
+        "sub": "app",
+        "movil": [
+          20,
+          22
+        ]
+      },
+      {
+        "id": "zb",
+        "x": 30,
+        "y": 55,
+        "etiqueta": "Zone B",
+        "sub": "free",
+        "movil": [
+          50,
+          22
+        ]
+      },
+      {
+        "id": "zc",
+        "x": 50,
+        "y": 55,
+        "etiqueta": "Zone C",
+        "sub": "free",
+        "movil": [
+          80,
+          22
+        ]
+      },
+      {
+        "id": "resp",
+        "tipo": "tabla",
+        "x": 83,
+        "y": 48,
+        "etiqueta": "Who manages?",
+        "columnas": [
+          "Layer",
+          "Who"
+        ],
+        "filas": [
+          [
+            "Data",
+            "You"
+          ],
+          [
+            "Application",
+            "You"
+          ],
+          [
+            "Operating system",
+            "You"
+          ],
+          [
+            "Hardware",
+            "Provider"
+          ]
+        ],
+        "movil": [
+          50,
+          66
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "region",
+        "a": "za",
+        "tipo": "linea"
+      },
+      {
+        "de": "region",
+        "a": "zb",
+        "tipo": "linea"
+      },
+      {
+        "de": "region",
+        "a": "zc",
+        "tipo": "linea"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "A region groups several zones, independent buildings with their own power and network.",
+        "activos": [
+          "region",
+          "za",
+          "zb",
+          "zc"
+        ]
+      },
+      {
+        "texto": "The application is deployed only in zone A.",
+        "activos": [
+          "za"
+        ]
+      },
+      {
+        "texto": "Zone A goes dark: a power failure, say.",
+        "estados": {
+          "za": "error"
+        },
+        "sub": {
+          "za": "off"
+        }
+      },
+      {
+        "texto": "There is no other copy: the application is down until the zone returns. Zones B and C work, but empty.",
+        "estados": {
+          "za": "error"
+        },
+        "sub": {
+          "za": "app down"
+        }
+      },
+      {
+        "texto": "Availability across zones does not come for free: you have to replicate. Now the table: whose job is what.",
+        "activos": [
+          "resp"
+        ]
+      }
+    ]
+  }
+}

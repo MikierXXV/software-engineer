@@ -1,0 +1,281 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Una fila de tres puertas —formateador, linter y comprobación del mensaje— por las que pasa un commit hasta llegar al historial, con un fragmento de código a un lado. El formateador arregla el estilo solo; el linter detiene el commit por una variable sin usar; el mensaje mal formado lo rechaza; con todo correcto, el commit entra sin fricción.",
+    "resolucion": "Las comprobaciones antes del commit hacen que lo que incumple las reglas no entre en el historial; unas se arreglan solas y otras te paran a corregir.",
+    "controles": [
+      {
+        "id": "commit",
+        "etiqueta": "El commit lleva",
+        "opciones": [
+          {
+            "id": "fallos",
+            "etiqueta": "Varios fallos"
+          },
+          {
+            "id": "limpio",
+            "etiqueta": "Todo correcto",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Se intenta hacer commit. Antes de que se cree, el hook de Git lanza las comprobaciones, una tras otra.",
+                  "mensajes": [
+                    {
+                      "de": "dev",
+                      "a": "formato",
+                      "etiqueta": "git commit"
+                    }
+                  ]
+                },
+                {
+                  "texto": "El formateador no encuentra nada que cambiar.",
+                  "activos": [
+                    "formato"
+                  ],
+                  "estados": {
+                    "formato": "ok"
+                  }
+                },
+                {
+                  "texto": "El linter tampoco: no hay variables sin usar ni errores evidentes.",
+                  "mensajes": [
+                    {
+                      "de": "formato",
+                      "a": "lint"
+                    }
+                  ],
+                  "estados": {
+                    "formato": "ok",
+                    "lint": "ok"
+                  }
+                },
+                {
+                  "texto": "El mensaje «fix: corrige la suma» sigue la convención.",
+                  "mensajes": [
+                    {
+                      "de": "lint",
+                      "a": "mensaje",
+                      "etiqueta": "fix: …"
+                    }
+                  ],
+                  "estados": {
+                    "formato": "ok",
+                    "lint": "ok",
+                    "mensaje": "ok"
+                  }
+                },
+                {
+                  "texto": "Las tres puertas pasan: el commit entra en el historial sin fricción. Las comprobaciones solo estorban cuando algo falla.",
+                  "mensajes": [
+                    {
+                      "de": "mensaje",
+                      "a": "historial",
+                      "etiqueta": "commit"
+                    }
+                  ],
+                  "estados": {
+                    "formato": "ok",
+                    "lint": "ok",
+                    "mensaje": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "dev",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Tu commit",
+        "tipo": "ficha",
+        "movil": [
+          22,
+          6
+        ]
+      },
+      {
+        "id": "formato",
+        "x": 34,
+        "y": 50,
+        "etiqueta": "Formateador",
+        "sub": "estilo",
+        "movil": [
+          22,
+          28
+        ]
+      },
+      {
+        "id": "lint",
+        "x": 60,
+        "y": 50,
+        "etiqueta": "Linter",
+        "sub": "corrección",
+        "movil": [
+          22,
+          50
+        ]
+      },
+      {
+        "id": "mensaje",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Mensaje",
+        "sub": "convención",
+        "movil": [
+          22,
+          72
+        ]
+      },
+      {
+        "id": "historial",
+        "x": 86,
+        "y": 90,
+        "etiqueta": "Historial",
+        "tipo": "cilindro",
+        "movil": [
+          22,
+          94
+        ]
+      },
+      {
+        "id": "codigo",
+        "x": 34,
+        "y": 14,
+        "etiqueta": "app.ts",
+        "tipo": "codigo",
+        "lineas": [
+          "let  total = 1+2",
+          "const sinUsar = 0"
+        ],
+        "movil": [
+          66,
+          40
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "dev",
+        "a": "formato"
+      },
+      {
+        "de": "formato",
+        "a": "lint"
+      },
+      {
+        "de": "lint",
+        "a": "mensaje"
+      },
+      {
+        "de": "mensaje",
+        "a": "historial"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Se intenta hacer commit. Antes de que se cree, el hook de Git lanza las comprobaciones, una tras otra.",
+        "mensajes": [
+          {
+            "de": "dev",
+            "a": "formato",
+            "etiqueta": "git commit"
+          }
+        ]
+      },
+      {
+        "texto": "El formateador arregla el estilo solo: espacios, comillas, sangrías. No hay que decidir nada.",
+        "activos": [
+          "formato",
+          "codigo"
+        ],
+        "estados": {
+          "formato": "ok"
+        },
+        "resalta": {
+          "codigo": [
+            0
+          ]
+        }
+      },
+      {
+        "texto": "El linter revisa sin ejecutar el código y encuentra una variable sin usar. Esto no lo arregla solo: el commit se detiene.",
+        "mensajes": [
+          {
+            "de": "formato",
+            "a": "lint"
+          }
+        ],
+        "activos": [
+          "lint",
+          "codigo"
+        ],
+        "estados": {
+          "formato": "ok",
+          "lint": "error"
+        },
+        "resalta": {
+          "codigo": [
+            1
+          ]
+        }
+      },
+      {
+        "texto": "Se borra la variable y se reintenta: el linter ya no encuentra nada.",
+        "mensajes": [
+          {
+            "de": "formato",
+            "a": "lint"
+          }
+        ],
+        "activos": [
+          "lint"
+        ],
+        "estados": {
+          "formato": "ok",
+          "lint": "ok"
+        }
+      },
+      {
+        "texto": "Última puerta: el mensaje «arreglo cosas» incumple la convención. El commit se rechaza.",
+        "mensajes": [
+          {
+            "de": "lint",
+            "a": "mensaje",
+            "etiqueta": "«arreglo cosas»"
+          }
+        ],
+        "estados": {
+          "formato": "ok",
+          "lint": "ok",
+          "mensaje": "error"
+        },
+        "sub": {
+          "mensaje": "formato inválido"
+        }
+      },
+      {
+        "texto": "Con «fix: corrige la suma» el mensaje cumple. El commit entra en el historial, y la integración continua repite las mismas comprobaciones.",
+        "mensajes": [
+          {
+            "de": "mensaje",
+            "a": "historial",
+            "etiqueta": "commit"
+          }
+        ],
+        "estados": {
+          "formato": "ok",
+          "lint": "ok",
+          "mensaje": "ok"
+        },
+        "sub": {
+          "mensaje": "convención ✓"
+        }
+      }
+    ]
+  }
+}

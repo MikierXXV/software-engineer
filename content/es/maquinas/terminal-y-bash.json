@@ -1,0 +1,218 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "estructura",
+  "parametros": {
+    "alternativa": "Una terminal que recibe comandos y un árbol de carpetas cuyo nodo actual se ilumina. Con pwd, cd y mkdir se ve moverse el foco y aparecer una carpeta. En la otra opción, un script con shebang falla con «permiso denegado» hasta que chmod +x le da permiso de ejecución.",
+    "resolucion": "La terminal es una conversación con el sistema: siempre estás en algún directorio, y cada comando actúa desde ahí. Un script no se ejecuta hasta que tiene permiso de ejecución.",
+    "controles": [
+      {
+        "id": "caso",
+        "etiqueta": "Qué se prueba",
+        "opciones": [
+          {
+            "id": "nav",
+            "etiqueta": "Moverse y crear"
+          },
+          {
+            "id": "script",
+            "etiqueta": "Ejecutar un script",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "En la carpeta «proyectos» hay un script. Su primera línea es el shebang: #!/bin/bash, que dice con qué intérprete se ejecuta.",
+                  "activos": [
+                    "script"
+                  ],
+                  "sub": {
+                    "term": "$ cd proyectos"
+                  },
+                  "estados": {}
+                },
+                {
+                  "texto": "Se intenta ejecutar con ./script.sh.",
+                  "mensajes": [
+                    {
+                      "de": "term",
+                      "a": "script",
+                      "etiqueta": "./script.sh"
+                    }
+                  ],
+                  "sub": {
+                    "term": "$ ./script.sh"
+                  }
+                },
+                {
+                  "texto": "«Permiso denegado»: el fichero existe, pero no tiene permiso de ejecución.",
+                  "estados": {
+                    "script": "error",
+                    "term": "error"
+                  },
+                  "sub": {
+                    "term": "permiso denegado",
+                    "script": "sin permiso x"
+                  }
+                },
+                {
+                  "texto": "chmod +x script.sh le da el permiso de ejecución.",
+                  "mensajes": [
+                    {
+                      "de": "term",
+                      "a": "script",
+                      "etiqueta": "chmod +x"
+                    }
+                  ],
+                  "sub": {
+                    "term": "$ chmod +x script.sh",
+                    "script": "permiso x"
+                  },
+                  "estados": {
+                    "script": "ok"
+                  }
+                },
+                {
+                  "texto": "Ahora ./script.sh se ejecuta con el intérprete del shebang.",
+                  "mensajes": [
+                    {
+                      "de": "term",
+                      "a": "script",
+                      "etiqueta": "./script.sh"
+                    }
+                  ],
+                  "sub": {
+                    "term": "¡hola, mundo!"
+                  },
+                  "estados": {
+                    "script": "ok",
+                    "term": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "term",
+        "x": 14,
+        "y": 50,
+        "etiqueta": "Terminal",
+        "sub": "$ _",
+        "rol": "acento",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "casa",
+        "x": 58,
+        "y": 14,
+        "etiqueta": "~",
+        "sub": "carpeta personal",
+        "movil": [
+          50,
+          26
+        ]
+      },
+      {
+        "id": "proyectos",
+        "x": 58,
+        "y": 50,
+        "etiqueta": "proyectos",
+        "movil": [
+          30,
+          48
+        ]
+      },
+      {
+        "id": "docs",
+        "x": 90,
+        "y": 50,
+        "etiqueta": "docs",
+        "oculto": true,
+        "movil": [
+          80,
+          48
+        ]
+      },
+      {
+        "id": "script",
+        "x": 58,
+        "y": 86,
+        "etiqueta": "script.sh",
+        "movil": [
+          30,
+          72
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "term",
+        "a": "casa",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "casa",
+        "a": "proyectos",
+        "tipo": "linea"
+      },
+      {
+        "de": "proyectos",
+        "a": "docs",
+        "tipo": "linea",
+        "oculto": true
+      },
+      {
+        "de": "proyectos",
+        "a": "script",
+        "tipo": "linea"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "La terminal empieza en la carpeta personal (~). pwd dice dónde estás.",
+        "activos": [
+          "casa"
+        ],
+        "sub": {
+          "term": "$ pwd → ~"
+        }
+      },
+      {
+        "texto": "cd proyectos entra en esa carpeta: el directorio actual cambia y el foco baja un nivel.",
+        "activos": [
+          "proyectos"
+        ],
+        "sub": {
+          "term": "$ cd proyectos"
+        }
+      },
+      {
+        "texto": "mkdir docs crea una carpeta nueva dentro del directorio actual.",
+        "muestra": [
+          "docs",
+          "proyectos>docs"
+        ],
+        "activos": [
+          "docs"
+        ],
+        "sub": {
+          "term": "$ mkdir docs"
+        }
+      },
+      {
+        "texto": "cd .. sube un nivel: de vuelta en la carpeta personal. Cada comando actúa desde donde estés.",
+        "activos": [
+          "casa"
+        ],
+        "sub": {
+          "term": "$ cd .."
+        }
+      }
+    ]
+  }
+}

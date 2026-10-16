@@ -1,0 +1,167 @@
+{
+  "video": {
+    "id": "ElGlTv2A_bM",
+    "titulo": "Esto es lo que Aprendí Adaptando Claude Code para SDD",
+    "url": "https://www.youtube.com/watch?v=ElGlTv2A_bM",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "harness-engineering",
+      "titulo": "Harness engineering (el arnés del agente)",
+      "resumen": "Es la disciplina de rodear a un modelo de IA con el entorno, las reglas y los flujos que hacen que su trabajo sea fiable, en lugar de confiar solo en que el modelo sea mejor.",
+      "desarrollo": "Un modelo más potente no garantiza por sí solo mejor software. Lo que más pesa es el entorno donde trabaja: qué ficheros lee, qué pasos está obligado a seguir, cómo se comprueba su resultado. A ese conjunto se le llama arnés (harness), y diseñarlo es harness engineering.\n\nConviene distinguirlo de una metodología. Existen muchos flujos de trabajo conocidos: cascada, iterativo, desarrollo guiado por tests. El arnés es la maquinaria que automatiza uno de esos flujos con agentes de IA, de modo que cada etapa la realice un agente concreto y de forma repetible. Cambiar de metodología significa construir otro arnés, no cambiar de modelo.\n\nLo importante es que un arnés no es algo esotérico: se reduce a ficheros de texto con instrucciones, un fichero de entrada que dice por dónde empezar, y scripts de verificación que el agente debe ejecutar. Por eso es fácil de adaptar, incluso pidiéndole a la propia IA que modifique los agentes para acomodarlos a tu manera de trabajar.\n\nEl mensaje de fondo es que saber construir el propio arnés es más valioso que adoptar el de otra persona, porque cada equipo tiene sus convenciones y sus puntos débiles.",
+      "puntos_clave": [
+        "El entorno del modelo pesa más que la versión del modelo.",
+        "El arnés automatiza un flujo de trabajo existente con agentes.",
+        "Metodología (qué pasos) y arnés (cómo se imponen) son cosas distintas.",
+        "En esencia son ficheros de instrucciones y scripts de comprobación.",
+        "Conviene construir el propio en vez de copiar uno ajeno."
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=ElGlTv2A_bM&t=62s",
+        "que_cuenta": "Aclara la diferencia entre harness engineering como disciplina y los flujos de trabajo concretos que automatiza."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un modelo en el centro rodeado de capas: instrucciones, herramientas, memoria y verificación.",
+        "interaccion": "El usuario quita o añade capas y ve cómo cambia la probabilidad de que la salida sea correcta, con ejemplos de fallo por cada capa ausente.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["spec-driven-development", "arnes-multiagente-sdd"],
+      "avisos_rigor": ["La afirmación de que el arnés influye más que el modelo se apoya en la experiencia del autor, no en mediciones presentadas."]
+    },
+    {
+      "id": "spec-driven-development",
+      "titulo": "Spec-driven development (SDD)",
+      "resumen": "Flujo en el que primero se escribe una especificación y la IA genera el código a partir de ella, tratándola como fuente de verdad.",
+      "desarrollo": "En SDD el artefacto principal deja de ser el código y pasa a ser la especificación: una descripción de lo que el software debe hacer. Puede adoptar la forma de historias de usuario, requisitos del cliente o una notación más formal. La IA se encarga de traducirla a código, y después de comprobar que el resultado la cumple.\n\nLlevado al extremo, nadie tocaría el código; se editaría la especificación y se regeneraría, como si la IA fuera un compilador. Esa idea tiene matices, porque un modelo no es determinista como un compilador y dos ejecuciones pueden dar resultados distintos, lo que reabre discusiones sobre cuánto confiar en la regeneración.\n\nEl ciclo es: especificar, implementar, validar (por ejemplo con tests) y repetir. La calidad de la especificación decide la calidad del resultado, así que los requisitos vagos, típicos de los encargos de clientes, deben afinarse antes de pasarlos a la IA.\n\nSDD es un flujo concreto, no un sinónimo de arnés: se puede construir un arnés que lo implemente, igual que se podría construir otro para TDD.",
+      "puntos_clave": [
+        "La especificación es la fuente de verdad, no el código.",
+        "Ciclo: especificar, implementar, validar y repetir.",
+        "La IA actúa como transformador de especificación a código.",
+        "No determinismo del modelo: la analogía con un compilador es limitada.",
+        "Requisitos vagos dan código incorrecto; hay que afinarlos."
+      ],
+      "cita_video": {
+        "inicio": "02:03",
+        "url": "https://www.youtube.com/watch?v=ElGlTv2A_bM&t=123s",
+        "que_cuenta": "Define SDD como un flujo concreto y explica la idea de usar la especificación como origen del código."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un ciclo con tres nodos (spec, código, validación) y la spec resaltada como centro.",
+        "interaccion": "El usuario modifica un requisito y ve qué partes del código y de los tests quedan afectadas y deben regenerarse.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["harness-engineering", "notacion-ears"],
+      "avisos_rigor": ["SDD se presenta como una promesa que «revoluciona» el desarrollo; es un enfoque joven y su eficacia frente a otros flujos no se demuestra en el vídeo."]
+    },
+    {
+      "id": "arnes-multiagente-sdd",
+      "titulo": "Arnés multiagente: líder, autor de specs, implementador y revisor",
+      "resumen": "Se reparte el flujo SDD entre agentes especializados, coordinados por un agente orquestador que decide qué etapa lanzar según el estado de la tarea.",
+      "desarrollo": "Cada fase del desarrollo se asigna a un subagente con un rol definido. El autor de specs redacta la especificación en el formato pactado. El implementador escribe código siguiendo únicamente esa especificación. El revisor comprueba que el resultado pasa las pruebas, respeta el estilo y cumple lo especificado.\n\nUn agente líder (orquestador) no hace ese trabajo: lee el estado de las tareas y lanza la etapa que toca. Si una tarea está pendiente, llama al autor; si está aprobada, al implementador; si está implementada, al revisor. Sus reglas indican qué hacer en cada estado y cuándo detenerse.\n\nLa especialización tiene una ventaja: cada agente recibe solo el contexto de su cometido. El implementador no necesita la conversación previa con el autor, le basta con las tareas ya cerradas. Eso reduce ruido y evita que el contexto se degrade.\n\nEl montaje real es sencillo: un fichero Markdown por agente, un fichero de entrada que le dice a la herramienta que arranque como líder y un script que verifica el entorno y ejecuta los tests antes de empezar.",
+      "puntos_clave": [
+        "Roles: autor de specs, implementador, revisor y líder.",
+        "El líder orquesta según el estado de cada tarea.",
+        "Cada agente ve solo el contexto necesario para su rol.",
+        "Un script de verificación se ejecuta siempre antes de trabajar.",
+        "Todo se configura con ficheros de texto, fáciles de personalizar."
+      ],
+      "cita_video": {
+        "inicio": "04:41",
+        "url": "https://www.youtube.com/watch?v=ElGlTv2A_bM&t=281s",
+        "que_cuenta": "Presenta los cuatro agentes y cómo el líder los lanza según la etapa del trabajo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un tablero con columnas por estado de tarea y cuatro agentes que se activan al pasar la tarjeta de una a otra.",
+        "interaccion": "El usuario arrastra una tarea entre estados y ve qué agente despierta y qué ficheros lee o escribe.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["memoria-externa-de-agentes", "human-in-the-loop", "harness-engineering"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "memoria-externa-de-agentes",
+      "titulo": "Memoria externa y contexto curado",
+      "resumen": "El contexto de cada agente se guarda en ficheros fuera de la conversación, para poder retomar el trabajo y pasar a otro agente solo lo necesario.",
+      "desarrollo": "Los agentes pierden calidad cuando el contexto de una sesión larga se llena de detalles. La respuesta es sacar esa información a ficheros que viven en el repositorio. Hay dos niveles: una memoria de alto nivel, como una lista de tareas en JSON, que lee el líder, y una memoria por tarea, con los documentos de especificación que escribe el autor.\n\nEsto permite cancelar una sesión y retomarla sin empezar de cero, porque lo decidido está en disco y no en el historial del chat. También permite filtrar: cuando se aprueba una especificación, el implementador recibe los documentos ya depurados, no las dudas ni los intentos previos.\n\nLa especificación se divide en tres: requisitos (qué), diseño (qué ficheros, clases o funciones tocar) y tareas (pasos concretos). Cada documento afina al anterior hasta que el implementador sabe casi la línea a modificar. Un fichero de historial deja constancia de lo ocurrido.\n\nNada impide cambiar el soporte: la lista de tareas puede vivir en una herramienta de tickets accesible mediante un servidor MCP, y así compartirse con el equipo.",
+      "puntos_clave": [
+        "Sacar el contexto a ficheros evita que se degrade.",
+        "Memoria de proyecto (tareas) y memoria por tarea (spec).",
+        "Spec en tres documentos: requisitos, diseño y tareas.",
+        "El implementador recibe contexto mínimo y depurado.",
+        "El soporte puede cambiarse por un gestor de tickets vía MCP."
+      ],
+      "cita_video": {
+        "inicio": "06:47",
+        "url": "https://www.youtube.com/watch?v=ElGlTv2A_bM&t=407s",
+        "que_cuenta": "Explica la memoria externa en ficheros y cómo se pasa solo el contexto necesario de un agente a otro."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos ventanas de contexto, una saturada con todo el chat y otra con tres documentos curados, comparadas lado a lado.",
+        "interaccion": "El usuario añade mensajes a la conversación y observa cómo crece el ruido, frente al contexto fijo del enfoque basado en ficheros.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["arnes-multiagente-sdd", "notacion-ears"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "notacion-ears",
+      "titulo": "Notación EARS para requisitos",
+      "resumen": "Formato sencillo para escribir requisitos con la estructura «cuando ocurra X, el sistema debe Y», de modo que cada uno se convierta directamente en un test.",
+      "desarrollo": "EARS es una plantilla para redactar requisitos de forma breve y sin ambigüedad. La variante más usada liga un evento con una respuesta: cuando el usuario ejecuta un comando concreto, el sistema debe mostrar como máximo cinco notas en orden descendente. Otras variantes cubren condiciones permanentes, estados o comportamientos no deseados.\n\nSu utilidad en SDD es la trazabilidad. Una historia de usuario puede abarcar mucho comportamiento y exigir muchos tests; un requisito EARS describe una sola cosa verificable, de manera que se corresponde casi uno a uno con una prueba. El revisor puede entonces comprobar que cada requisito tiene su test y que éste pasa.\n\nEs una elección, no una obligación: se podría trabajar con historias de usuario con criterios de aceptación o con lenguaje natural. Lo importante es fijar un formato en la documentación del proyecto y exigir a los agentes que lo sigan.",
+      "puntos_clave": [
+        "Plantilla «cuando… el sistema debe…» para requisitos.",
+        "Cada requisito describe un comportamiento verificable.",
+        "Se traduce casi directamente en un test.",
+        "Facilita que el revisor compruebe cobertura de la spec.",
+        "Se puede sustituir por historias de usuario si se prefiere."
+      ],
+      "cita_video": {
+        "inicio": "13:00",
+        "url": "https://www.youtube.com/watch?v=ElGlTv2A_bM&t=780s",
+        "que_cuenta": "Introduce EARS con un ejemplo de requisito y explica por qué encaja con los tests."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una lista de requisitos con una flecha por cada uno hacia su test correspondiente.",
+        "interaccion": "El usuario edita un requisito y el test emparejado se marca como desfasado; si un requisito no tiene test, se destaca.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["spec-driven-development", "memoria-externa-de-agentes"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "human-in-the-loop",
+      "titulo": "Humano en el ciclo: aprobación de specs y revisión de tests",
+      "resumen": "El flujo se detiene en puntos de control donde una persona aprueba la especificación y revisa los tests antes de seguir.",
+      "desarrollo": "Automatizar no obliga a retirar a la persona. En este flujo la tarea pasa de pendiente a «spec lista» y el sistema se detiene hasta que alguien revisa los documentos de requisitos, diseño y tareas. Solo tras esa aprobación pasa a «en progreso» y se lanza el implementador.\n\nSe revisa en dos momentos: el diseño, para corregir decisiones antes de escribir código, y los tests, porque son la capa de validación que asegura que el agente construye lo correcto. Un test mal planteado da una falsa sensación de seguridad.\n\nEl argumento es que, si se delega por completo, se pierde el conocimiento del software que se está construyendo, y eso resulta peligroso a largo plazo. Las tareas triviales se pueden marcar para saltarse SDD, porque aplicarlo a todo sería excesivo.\n\nLos puntos de aprobación son configurables: se puede pedir un commit por tarea, una rama por especificación o una pull request al final.",
+      "puntos_clave": [
+        "La tarea espera aprobación humana tras la spec.",
+        "Dos revisiones: diseño y tests.",
+        "Los tests son la capa de validación; hay que leerlos.",
+        "No aplicar SDD a tareas triviales.",
+        "Se pueden añadir commits, ramas o PR en el protocolo."
+      ],
+      "cita_video": {
+        "inicio": "11:28",
+        "url": "https://www.youtube.com/watch?v=ElGlTv2A_bM&t=688s",
+        "que_cuenta": "Describe los estados de la tarea y el momento en que el agente se detiene a esperar la aprobación."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una línea de estados (pendiente, spec lista, en progreso, hecha) con compuertas de aprobación entre ellos.",
+        "interaccion": "El usuario aprueba o rechaza en cada compuerta y ve a qué estado vuelve la tarea.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["arnes-multiagente-sdd", "spec-driven-development"],
+      "avisos_rigor": ["La postura de mantener siempre a una persona en el ciclo es una opinión del autor, no una conclusión demostrada."]
+    }
+  ]
+}

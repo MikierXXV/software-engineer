@@ -1,0 +1,338 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 7Un árbol de búsqueda: a la izquierda de cada nodo van los menores y a la derecha los mayores. Toca el número de la izquierda para insertarlo y mira por dónde baja; toca un nodo para buscarlo.",
+    "med": "Nodos3 | Altura del árbol2 | Comparaciones (última operación)— | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 7Compara el 20 con el 50: es menor, así que baja por la izquierda.",
+    "med": "Nodos3 | Altura del árbol2 | Comparaciones (última operación)— | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 7Compara el 40 con el 50: es menor, así que baja por la izquierda.",
+    "med": "Nodos4 | Altura del árbol3 | Comparaciones (última operación)2 | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 7Compara el 60 con el 50: es mayor, así que baja por la derecha.",
+    "med": "Nodos5 | Altura del árbol3 | Comparaciones (última operación)2 | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 7Compara el 80 con el 50: es mayor, así que baja por la derecha.",
+    "med": "Nodos6 | Altura del árbol3 | Comparaciones (última operación)2 | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 7Compara el 45 con el 50: es menor, así que baja por la izquierda.",
+    "med": "Nodos7 | Altura del árbol3 | Comparaciones (última operación)2 | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 7El 45 cuelga como hijo de la derecha del 40, donde acaba el camino. Fueron 3 comparaciones.",
+    "med": "Nodos8 | Altura del árbol4 | Comparaciones (última operación)3 | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Árbol de búsqueda",
+    "Heap de mínimos",
+    "Trie",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Insertar el siguiente",
+    "Extraer el mínimo",
+    "Buscar uno que no está",
+    "Que lleguen ya ordenados",
+    "Probar un prefijo",
+    "Reto: adivina qué pasa"
+   ],
+   "medidores": [
+    "Nodos3",
+    "Altura del árbol2",
+    "Comparaciones (última operación)—",
+    "Comparaciones (última operación)—",
+    "Intercambios—",
+    "Niveles del árbol—",
+    "Palabras—",
+    "Nodos (letras)—",
+    "Letras ahorradas al compartir prefijo—"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Tres estructuras en el mismo lienzo, a elegir con un selector. Un árbol de búsqueda binaria, con los menores a la izquierda y los mayores a la derecha: una ficha baja desde la raíz comparando en cada nodo hasta colgar el número nuevo, y tocar un nodo lo busca; si los números llegan ya ordenados el á",
+   "total": 7
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 7A search tree: smaller values go to the left of each node, larger ones to the right. Tap the number on the left to insert it and watch where it goes down; tap a node to look it up.",
+    "med": "Nodes3 | Tree height2 | Comparisons (last operation)— | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 7Compares 20 with 50: it is smaller, so it goes down the left.",
+    "med": "Nodes3 | Tree height2 | Comparisons (last operation)— | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 7Compares 40 with 50: it is smaller, so it goes down the left.",
+    "med": "Nodes4 | Tree height3 | Comparisons (last operation)2 | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 7Compares 60 with 50: it is larger, so it goes down the right.",
+    "med": "Nodes5 | Tree height3 | Comparisons (last operation)2 | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 7Compares 80 with 50: it is larger, so it goes down the right.",
+    "med": "Nodes6 | Tree height3 | Comparisons (last operation)2 | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 7Compares 45 with 50: it is smaller, so it goes down the left.",
+    "med": "Nodes7 | Tree height3 | Comparisons (last operation)2 | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 745 hangs as the right child of 40, where the path ends. That took 3 comparisons.",
+    "med": "Nodes8 | Tree height4 | Comparisons (last operation)3 | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Search tree",
+    "Min-heap",
+    "Trie",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Insert the next one",
+    "Extract the minimum",
+    "Look up one that isn’t there",
+    "Make them arrive sorted",
+    "Try a prefix",
+    "Challenge: guess what happens"
+   ],
+   "medidores": [
+    "Nodes3",
+    "Tree height2",
+    "Comparisons (last operation)—",
+    "Comparisons (last operation)—",
+    "Swaps—",
+    "Tree levels—",
+    "Words—",
+    "Nodes (letters)—",
+    "Letters saved by sharing prefixes—"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Three structures on the same canvas, chosen with a selector. A binary search tree, with smaller values on the left and larger ones on the right: a token goes down from the root comparing at each node until the new number hangs, and tapping a node looks it up; if numbers arrive already sorted the tre",
+   "total": 7
+  },
+  "medInicial": []
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 7Un árbol de búsqueda: a la izquierda de cada nodo van los menores y a la derecha los mayores. Toca el número de la izquierda para insertarlo y mira por dónde baja; toca un nodo para buscarlo.",
+    "med": "Nodos3 | Altura del árbol2 | Comparaciones (última operación)— | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 7Compara el 20 con el 50: es menor, así que baja por la izquierda.",
+    "med": "Nodos3 | Altura del árbol2 | Comparaciones (última operación)— | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 7Compara el 40 con el 50: es menor, así que baja por la izquierda.",
+    "med": "Nodos4 | Altura del árbol3 | Comparaciones (última operación)2 | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 7Compara el 60 con el 50: es mayor, así que baja por la derecha.",
+    "med": "Nodos5 | Altura del árbol3 | Comparaciones (última operación)2 | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 7Compara el 80 con el 50: es mayor, así que baja por la derecha.",
+    "med": "Nodos6 | Altura del árbol3 | Comparaciones (última operación)2 | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 7Compara el 45 con el 50: es menor, así que baja por la izquierda.",
+    "med": "Nodos7 | Altura del árbol3 | Comparaciones (última operación)2 | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 7El 45 cuelga como hijo de la derecha del 40, donde acaba el camino. Fueron 3 comparaciones.",
+    "med": "Nodos8 | Altura del árbol4 | Comparaciones (última operación)3 | Comparaciones (última operación)— | Intercambios— | Niveles del árbol— | Palabras— | Nodos (letras)— | Letras ahorradas al compartir prefijo—",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Árbol de búsqueda",
+    "Heap de mínimos",
+    "Trie",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Insertar el siguiente",
+    "Extraer el mínimo",
+    "Buscar uno que no está",
+    "Que lleguen ya ordenados",
+    "Probar un prefijo",
+    "Reto: adivina qué pasa"
+   ],
+   "medidores": [
+    "Nodos3",
+    "Altura del árbol2",
+    "Comparaciones (última operación)—",
+    "Comparaciones (última operación)—",
+    "Intercambios—",
+    "Niveles del árbol—",
+    "Palabras—",
+    "Nodos (letras)—",
+    "Letras ahorradas al compartir prefijo—"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Tres estructuras en el mismo lienzo, a elegir con un selector. Un árbol de búsqueda binaria, con los menores a la izquierda y los mayores a la derecha: una ficha baja desde la raíz comparando en cada nodo hasta colgar el número nuevo, y tocar un nodo lo busca; si los números llegan ya ordenados el á",
+   "total": 7
+  },
+  "medInicial": []
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 7A search tree: smaller values go to the left of each node, larger ones to the right. Tap the number on the left to insert it and watch where it goes down; tap a node to look it up.",
+    "med": "Nodes3 | Tree height2 | Comparisons (last operation)— | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 7Compares 20 with 50: it is smaller, so it goes down the left.",
+    "med": "Nodes3 | Tree height2 | Comparisons (last operation)— | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 7Compares 40 with 50: it is smaller, so it goes down the left.",
+    "med": "Nodes4 | Tree height3 | Comparisons (last operation)2 | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 7Compares 60 with 50: it is larger, so it goes down the right.",
+    "med": "Nodes5 | Tree height3 | Comparisons (last operation)2 | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 7Compares 80 with 50: it is larger, so it goes down the right.",
+    "med": "Nodes6 | Tree height3 | Comparisons (last operation)2 | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 7Compares 45 with 50: it is smaller, so it goes down the left.",
+    "med": "Nodes7 | Tree height3 | Comparisons (last operation)2 | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 745 hangs as the right child of 40, where the path ends. That took 3 comparisons.",
+    "med": "Nodes8 | Tree height4 | Comparisons (last operation)3 | Comparisons (last operation)— | Swaps— | Tree levels— | Words— | Nodes (letters)— | Letters saved by sharing prefixes—",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Search tree",
+    "Min-heap",
+    "Trie",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Insert the next one",
+    "Extract the minimum",
+    "Look up one that isn’t there",
+    "Make them arrive sorted",
+    "Try a prefix",
+    "Challenge: guess what happens"
+   ],
+   "medidores": [
+    "Nodes3",
+    "Tree height2",
+    "Comparisons (last operation)—",
+    "Comparisons (last operation)—",
+    "Swaps—",
+    "Tree levels—",
+    "Words—",
+    "Nodes (letters)—",
+    "Letters saved by sharing prefixes—"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Three structures on the same canvas, chosen with a selector. A binary search tree, with smaller values on the left and larger ones on the right: a token goes down from the root comparing at each node until the new number hangs, and tapping a node looks it up; if numbers arrive already sorted the tre",
+   "total": 7
+  },
+  "medInicial": []
+ }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "observer",
+  "familia_id": "diseno-software",
+  "orden": 9,
+  "simbolo": "Ob",
+  "titulo": "Observer",
+  "sinonimos": [
+    "observer",
+    "observador",
+    "observable",
+    "pub/sub",
+    "publish subscribe",
+    "listener",
+    "event emitter",
+    "subscriber",
+    "suscriptor",
+    "RxJS",
+    "reactive programming",
+    "programación reactiva",
+    "events",
+    "eventos"
+  ],
+  "resumen": "Observer solves one-to-many communication: an observable object keeps a list of observers and notifies them every time it changes, knowing them only through a common interface. It is the basis of interface events and of reactive programming; you have to decide how the observer gets the new state and handle unsubscribing.",
+  "idea": "An object notifies everyone who has signed up each time it changes, knowing them only through a common interface.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A video channel",
+        "texto": "Its **state** is the published videos. Every time one goes up, it notifies its subscribers: the channel is the **observed subject** (the *observable*) and each subscriber is an **observer**. A follower can sign up or drop out whenever they want and the channel doesn't change a line.",
+        "icono": "canal"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The channel keeps the list",
+      "texto": "The observable maintains a collection, normally a list, with the registered observers."
+    },
+    {
+      "titulo": "Signing up and dropping out",
+      "texto": "It offers operations to **add** and **remove** observers."
+    },
+    {
+      "titulo": "Something changes: notify",
+      "texto": "A **notification** operation walks the list and notifies each one."
+    },
+    {
+      "titulo": "Each observer reacts",
+      "texto": "Observers implement an operation that is invoked when the notice arrives."
+    },
+    {
+      "titulo": "Everything against interfaces",
+      "texto": "Both sides are programmed against interfaces: the observable depends on no concrete class and new observers can be added **without modifying it**."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Notifying isn't enough: how does it find out the what?",
+    "intro": "If the recipient can't see what changed, the notice is useless. In the classic version the notification and reception methods **take no parameters**: the observer receives in its constructor a reference to the observable and, when notified, uses its public methods to query the current state, for example the title of the latest video. It is the **pull** model.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Pull (classic)",
+        "codigo": "interface Observer { update(): void }\ninterface Observable {\n  subscribe(o: Observer): void\n  unsubscribe(o: Observer): void\n  notify(): void\n}\n\nclass Channel implements Observable {\n  private subscribers: Observer[] = []\n  private latestVideo = \"\"\n\n  subscribe(o: Observer)    { this.subscribers.push(o) }\n  unsubscribe(o: Observer) { this.subscribers = this.subscribers.filter(s => s !== o) }\n  notify() { this.subscribers.forEach(s => s.update()) }\n\n  publish(title: string) {\n    this.latestVideo = title\n    this.notify()                  // the state has just changed\n  }\n  getLatestVideo() { return this.latestVideo }\n}\n\nclass Follower implements Observer {\n  constructor(private channel: Channel) {}\n  update() { console.log(this.channel.getLatestVideo()) }  // pulls the data\n}",
+        "nota": "**Flexibility** in exchange for **coupling**: querying gives the observer freedom, but ties it to the observable's interface."
+      },
+      {
+        "etiqueta": "Push (with data)",
+        "codigo": "interface Observer { update(title: string): void }\ninterface Observable {\n  subscribe(o: Observer): void\n  unsubscribe(o: Observer): void\n  notify(): void\n}\n\nclass Channel implements Observable {\n  private subscribers: Observer[] = []\n  private latestVideo = \"\"\n\n  subscribe(o: Observer)    { this.subscribers.push(o) }\n  unsubscribe(o: Observer) { this.subscribers = this.subscribers.filter(s => s !== o) }\n  notify() {\n    this.subscribers.forEach(s => s.update(this.latestVideo))  // the data travels in the notice\n  }\n\n  publish(title: string) {\n    this.latestVideo = title\n    this.notify()\n  }\n}\n\nclass Follower implements Observer {\n  update(title: string) { console.log(title) }   // no longer needs the channel\n}",
+        "nota": "**No queries** in exchange for **deciding what to send**. There are variants in which the notice carries the data or an event with the detail."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the implementation the source describes (two interfaces, a channel with its private list, publish calling notify), but the lines are this site's, not the video's."
+  },
+  "error_tipico": {
+    "titulo": "Forgetting to unsubscribe",
+    "texto": "An observer that leaves without saying so **keeps live references** in the observable's list and causes **memory leaks**. Try it in the machine: choose “Forgets to” and close a subscriber."
+  },
+  "cuando": {
+    "si": [
+      "Something changes and **other objects need to find out**.",
+      "The communication is **one-to-many**.",
+      "You want to add new observers **without touching the emitter**."
+    ],
+    "no": [
+      "Losing track of **who reacts to what**.",
+      "The **order** of notifications.",
+      "What happens if an observer **fails during the notice**.",
+      "Forgetting to unsubscribe (see “Typical mistake”)."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "In practice: it is rarely written by hand",
+      "texto": "Understanding the mechanics helps with the libraries that incorporate it: pressing a button and having another area of the screen update, Angular's and RxJS's observables, reactivity in general (which also adds streams and operators)."
+    }
+  ],
+  "puntos_clave": [
+    "One-to-many communication: the observable keeps the list of observers and notifies them",
+    "It offers subscribe, unsubscribe and notify; observers share an update interface",
+    "The emitter doesn't know who is listening, and observers can be added without modifying it",
+    "The observer queries the state (pull) or receives the data in the notice (push)",
+    "Unsubscribing must be managed to avoid orphan subscriptions and memory leaks"
+  ],
+  "matices": [
+    "Passing the observable to the observer's constructor is the classic method, but many languages prefer sending the data or an event in the notification.",
+    "Modern reactivity extends the pattern with streams and operators that aren't explained here; nor are an observer's failure or the order of notifications covered."
+  ],
+  "video": {
+    "id": "HFkZb1g8faA",
+    "titulo": "OBSERVER (El PATRÓN que lo ve TODO) | PATRONES de DISEÑO",
+    "inicio": "00:31",
+    "segundos": 31,
+    "url": "https://www.youtube.com/watch?v=HFkZb1g8faA&t=31s",
+    "que_cuenta": "Raises the problem of notifying changes and defines observable and observer with the video channel example.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Introducción"
+      },
+      {
+        "inicio": 36,
+        "titulo": "Teoría del patrón"
+      },
+      {
+        "inicio": 193,
+        "titulo": "Programando el patrón"
+      },
+      {
+        "inicio": 670,
+        "titulo": "Conclusión"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "rqOaZf4xMlI",
+      "titulo": "7 Patrones de Diseño que todo Programador Debería Conocer"
+    }
+  ],
+  "relacionados": [
+    "colas-y-eventos",
+    "strategy",
+    "patrones-de-diseno",
+    "dom-y-dom-virtual",
+    "websockets-y-tiempo-real"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A channel in the center with a list of subscribers around it and arrows going out to each when publishing; a timeline with the publish, notify and update calls, and a return arrow from the observer to the observable to query the state after the notice.",
+    "interaccion": "The user subscribes and unsubscribes observers, publishes a video and sees how notification happens in order; switches between pull and push and checks which observer is left orphaned if it doesn't unsubscribe."
+  }
+}

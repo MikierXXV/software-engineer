@@ -1,0 +1,207 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Two nodes holding a copy of the same data, joined by a link that gets cut. A write goes to one node and a read to the other. If availability is prioritized, the second node answers with the old value; if consistency is, it refuses the read. You cannot have both during the partition.",
+    "resolucion": "When the network splits you must choose: answer with possibly stale data (availability) or refuse to answer (consistency). Partitions cannot be ruled out.",
+    "controles": [
+      {
+        "id": "prioridad",
+        "etiqueta": "During the partition the system chooses",
+        "opciones": [
+          {
+            "id": "a",
+            "etiqueta": "Availability (AP)"
+          },
+          {
+            "id": "c",
+            "etiqueta": "Consistency (CP)",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Two nodes hold a copy of x = 1 and stay in sync through the link.",
+                  "activos": [
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "texto": "The link is cut: there is a partition. The nodes cannot talk to each other.",
+                  "oculta": [
+                    "a>b"
+                  ],
+                  "estados": {
+                    "a": "error",
+                    "b": "error"
+                  }
+                },
+                {
+                  "texto": "Someone writes x = 2 on node A. B does not find out.",
+                  "mensajes": [
+                    {
+                      "de": "escritor",
+                      "a": "a",
+                      "etiqueta": "x = 2"
+                    }
+                  ],
+                  "sub": {
+                    "a": "x = 2"
+                  },
+                  "oculta": [
+                    "a>b"
+                  ]
+                },
+                {
+                  "texto": "Someone else reads x on B. B knows it might be out of date and refuses the read.",
+                  "mensajes": [
+                    {
+                      "de": "lector",
+                      "a": "b",
+                      "etiqueta": "read x"
+                    }
+                  ],
+                  "sub": {
+                    "b": "refuses: unsure"
+                  },
+                  "estados": {
+                    "b": "error"
+                  },
+                  "oculta": [
+                    "a>b"
+                  ]
+                },
+                {
+                  "texto": "Consistent but not available: nobody gets a wrong value, but B does not answer until the link returns.",
+                  "activos": [
+                    "b"
+                  ],
+                  "estados": {
+                    "b": "error"
+                  },
+                  "oculta": [
+                    "a>b"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "escritor",
+        "tipo": "ficha",
+        "x": 8,
+        "y": 16,
+        "etiqueta": "Writes"
+      },
+      {
+        "id": "a",
+        "x": 30,
+        "y": 50,
+        "etiqueta": "Node A",
+        "sub": "x = 1",
+        "rol": "acento"
+      },
+      {
+        "id": "b",
+        "x": 74,
+        "y": 50,
+        "etiqueta": "Node B",
+        "sub": "x = 1"
+      },
+      {
+        "id": "lector",
+        "tipo": "ficha",
+        "x": 92,
+        "y": 86,
+        "etiqueta": "Reads"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "escritor",
+        "a": "a",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "a",
+        "a": "b",
+        "tipo": "doble"
+      },
+      {
+        "de": "lector",
+        "a": "b",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Two nodes hold a copy of x = 1 and stay in sync through the link.",
+        "activos": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "texto": "The link is cut: there is a partition. The nodes cannot talk to each other.",
+        "oculta": [
+          "a>b"
+        ],
+        "estados": {
+          "a": "error",
+          "b": "error"
+        }
+      },
+      {
+        "texto": "Someone writes x = 2 on node A. B does not find out.",
+        "mensajes": [
+          {
+            "de": "escritor",
+            "a": "a",
+            "etiqueta": "x = 2"
+          }
+        ],
+        "sub": {
+          "a": "x = 2"
+        },
+        "oculta": [
+          "a>b"
+        ]
+      },
+      {
+        "texto": "Someone else reads x on B. B answers with what it has: the old value.",
+        "mensajes": [
+          {
+            "de": "lector",
+            "a": "b",
+            "etiqueta": "read x"
+          },
+          {
+            "de": "b",
+            "a": "lector",
+            "etiqueta": "x = 1"
+          }
+        ],
+        "oculta": [
+          "a>b"
+        ]
+      },
+      {
+        "texto": "Available but not consistent: B always answers, even if sometimes with out-of-date data.",
+        "activos": [
+          "b"
+        ],
+        "estados": {
+          "b": "error"
+        },
+        "oculta": [
+          "a>b"
+        ]
+      }
+    ]
+  }
+}

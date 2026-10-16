@@ -1,0 +1,166 @@
+{
+  "id": "arrays-y-listas-enlazadas",
+  "familia_id": "fundamentos-cs",
+  "orden": 2,
+  "simbolo": "Arr",
+  "titulo": "Arrays and linked lists",
+  "sinonimos": [
+    "array",
+    "vector",
+    "linked list",
+    "lista enlazada",
+    "doubly linked list",
+    "lista doblemente enlazada",
+    "pointer",
+    "puntero",
+    "index access",
+    "acceso por índice",
+    "contiguity",
+    "contigüidad"
+  ],
+  "resumen": "Two ways of storing a sequence with opposite costs: the array lays it out contiguously in memory, with instant access by position but costly insertions in the middle; the linked list scatters nodes joined by pointers, with cheap insertions but access by traversal.",
+  "idea": "An array stores elements one after another and reads any position at once; a linked list scatters them and loses that access in exchange for cheap insertions.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Numbered lockers",
+        "texto": "An array is a wall of adjacent lockers: knowing where the first one is, you work out the tenth with a calculation, without opening the others.",
+        "icono": "caja"
+      },
+      {
+        "titulo": "A chain of clues",
+        "texto": "A linked list is a treasure hunt: each clue says where the next one is and you only know where it starts. To reach the tenth you go through the nine before it.",
+        "icono": "red"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Array: cells in a row",
+      "texto": "The address of the first one is known, so the address of element k comes from a direct calculation: reaching the second costs the same as reaching the ten-thousandth (**constant time**)."
+    },
+    {
+      "titulo": "Array: contiguity has a price",
+      "texto": "Inserting or deleting in the middle means shifting everything behind it. Growing needs a larger free block; if the neighboring space is taken, everything is copied elsewhere (**linear** cost)."
+    },
+    {
+      "titulo": "List: nodes with a pointer",
+      "texto": "Each node holds its data and a pointer to the next one (and to the previous one, in doubly linked lists). It can be anywhere: the structure only remembers where the first one is."
+    },
+    {
+      "titulo": "List: inserting is repointing",
+      "texto": "Inserting means creating the node and reassigning a couple of pointers; deleting means making the previous one point to the next."
+    },
+    {
+      "titulo": "List: accessing is walking",
+      "texto": "There is no formula that takes you to element k: you start at the head and advance node by node, at **linear** cost."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Array versus linked list",
+    "columnas": [
+      "Array",
+      "Linked list"
+    ],
+    "filas": [
+      {
+        "criterio": "Where the elements live",
+        "valores": [
+          "One after another in memory",
+          "Nodes anywhere, joined by pointers"
+        ]
+      },
+      {
+        "criterio": "Access position k",
+        "valores": [
+          "Constant time",
+          "Linear: you start at the head"
+        ]
+      },
+      {
+        "criterio": "Insert or delete in the middle",
+        "valores": [
+          "Shift everything behind it",
+          "Reassign a couple of pointers"
+        ]
+      },
+      {
+        "criterio": "Growing",
+        "valores": [
+          "A larger free block, or copy everything elsewhere",
+          "Create one more node"
+        ]
+      },
+      {
+        "criterio": "Wins when",
+        "valores": [
+          "Reads by position dominate",
+          "Insertions and deletions at an already located point dominate"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Thinking inserting into a list is free",
+    "texto": "List insertions are cheap **once the position has been found**, and finding it means walking the list: linear time. The list's “constant” forgets that earlier search."
+  },
+  "cuando": {
+    "si": [
+      "**Reads by position** dominate: array.",
+      "**Insertions and deletions** dominate at positions you already have at hand (the head, a node you've located): linked list.",
+      "You choose by **which operation dominates** the work, not by the “best” structure."
+    ],
+    "no": [
+      "**Array**, if you insert or delete a lot in the middle: things have to shift.",
+      "**List**, if you need to jump to specific positions: you have to walk it."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "Dynamic arrays: amortized cost",
+      "texto": "When they fill up, the dynamic arrays of modern languages multiply their capacity (doubling it, or growing it by 50%, depending on the language), so appending at the end is constant in amortized cost, even though the worst case is linear."
+    },
+    {
+      "titulo": "Hardware changes the math",
+      "texto": "On current hardware arrays make better use of the processor cache, and the poor locality of lists penalizes them more than simple analysis suggests."
+    }
+  ],
+  "puntos_clave": [
+    "Array: contiguous elements and direct index access in constant time",
+    "Inserting in the middle or growing an array forces shifting or copying elements",
+    "Linked list: scattered nodes connected by pointers (singly or doubly linked)",
+    "Inserting or deleting in a list only reassigns pointers, but accessing requires traversing it",
+    "You choose by which operation dominates; the cache favors arrays"
+  ],
+  "matices": [
+    "The comparison is asymptotic: with few elements, or when the cache matters, an array often wins even when inserting in the middle, and in practice linked lists are used far less than textbooks suggest.",
+    "In modern languages dynamic arrays have constant amortized cost when appending; the video describes the worst case."
+  ],
+  "video": {
+    "id": "iDHzQO2r3xo",
+    "titulo": "8 Estructuras de Datos que todo Programador Debería Conocer",
+    "inicio": "00:31",
+    "segundos": 31,
+    "url": "https://www.youtube.com/watch?v=iDHzQO2r3xo&t=31s",
+    "que_cuenta": "Contrasts arrays and linked lists with drawings of memory and pointers."
+  },
+  "tambien_en": [
+    {
+      "id": "5k2DWMRTXMM",
+      "titulo": "6 ESTRUCTURAS de DATOS que todo INGENIERO debería CONOCER"
+    }
+  ],
+  "relacionados": [
+    "pilas-y-colas",
+    "tabla-hash",
+    "notacion-asintotica",
+    "busqueda-binaria"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A strip of numbered memory cells with an array and, below it, scattered nodes joined with arrows. When inserting in the middle, the array's cells shift one by one while in the list only two pointers change; a counter counts steps.",
+    "interaccion": "The user inserts, deletes and accesses a position in both structures and compares the number of steps; sees how an array that runs out of room copies everything to another area."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "video": {
+    "id": "GGq6s7xhHzY",
+    "titulo": "SINGLETON | PATRONES de DISEÑO",
+    "url": "https://www.youtube.com/watch?v=GGq6s7xhHzY",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "patron-singleton",
+      "titulo": "Patrón Singleton: objetivo y usos",
+      "resumen": "Garantiza que una clase solo pueda tener un objeto y ofrece un punto de acceso global a él. Se distingue de simplemente «usar un solo objeto»: aquí el diseño impide crear más.",
+      "desarrollo": "Singleton resuelve una necesidad concreta: que sea imposible, no solo poco probable, que existan dos instancias de una clase. Es distinto de decidir por comodidad que en tu programa vas a crear un solo objeto; en ese caso nada te obliga a un patrón y basta con instanciarlo una vez y pasarlo a quien lo necesite.\n\nAdemás de limitar la cantidad, el patrón da acceso global: desde cualquier punto del programa se puede obtener esa única instancia sin que nadie tenga que pasarla de mano en mano.\n\nLos casos legítimos son pocos. El ejemplo que suele ponerse es el de un recurso que solo admite un acceso coordinado, como un archivo de registro al que no quieres que escriban varias instancias a la vez. Incluso ahí es discutible, porque según la arquitectura puede ser normal tener varios gestores. Por eso se dice que el patrón es sencillo de implementar pero se aplica con demasiada frecuencia donde no hace falta.",
+      "puntos_clave": [
+        "Asegura que no pueda existir más de una instancia de la clase",
+        "Da un punto de acceso global a esa instancia",
+        "No es lo mismo que crear un único objeto por conveniencia",
+        "Caso típico: recurso compartido como un archivo de registro",
+        "Muy fácil de implementar y a menudo mal usado"
+      ],
+      "cita_video": {
+        "inicio": "01:35",
+        "url": "https://www.youtube.com/watch?v=GGq6s7xhHzY&t=95s",
+        "que_cuenta": "Define el objetivo del Singleton, la diferencia entre querer una sola instancia e impedir que haya más, y los pocos casos donde se justifica."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Varios clientes (módulos del programa) conectados con flechas a un único objeto central, frente al caso de clientes que crean cada uno el suyo.",
+        "interaccion": "El usuario pulsa «crear instancia» desde distintos módulos; sin Singleton aparecen varias copias, con Singleton todos reciben la misma.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["implementacion-singleton", "criticas-singleton"],
+      "avisos_rigor": [
+        "El autor deja fuera a propósito la discusión de si es un patrón o un antipatrón y la remite a otro material"
+      ]
+    },
+    {
+      "id": "implementacion-singleton",
+      "titulo": "Cómo se implementa un Singleton",
+      "resumen": "Se hace privado el constructor y se expone un método estático que crea la instancia la primera vez y la devuelve en las siguientes llamadas.",
+      "desarrollo": "El truco está en quitar a los demás la posibilidad de construir objetos. Si el constructor es privado, solo el código de la propia clase puede invocarlo; cualquier intento de usar el operador de creación desde fuera falla al compilar.\n\nPara que alguien consiga la instancia hay un método público y estático, que suele llamarse getInstance o similar. Dentro de la clase hay también un atributo estático que guarda la única instancia. El método comprueba ese atributo: si está vacío, llama al constructor privado, guarda el resultado y lo devuelve; si ya hay algo, devuelve lo guardado.\n\nAl ser estático, el método pertenece a la clase y no a ningún objeto, así que es accesible desde cualquier parte, y de ahí proviene el acceso global. En esencia, lo que haces es encapsular la creación de objetos en una función que decide cuándo crear y cuándo reutilizar. Un detalle que el esquema básico omite: en programas con varios hilos hay que cuidar que dos hilos no creen la instancia a la vez.",
+      "puntos_clave": [
+        "Constructor privado: nadie fuera de la clase puede crear objetos",
+        "Atributo estático que guarda la instancia única",
+        "Método estático que crea la instancia al primer uso",
+        "Las siguientes llamadas devuelven la misma instancia",
+        "Con varios hilos hay que proteger la creación"
+      ],
+      "cita_video": {
+        "inicio": "04:11",
+        "url": "https://www.youtube.com/watch?v=GGq6s7xhHzY&t=251s",
+        "que_cuenta": "Explica paso a paso el truco del constructor privado y del método estático que comprueba si ya existe instancia."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Diagrama de una clase con un candado en el constructor, un campo estático y un método que decide entre crear o devolver.",
+        "interaccion": "El usuario llama varias veces al método de obtención; la primera vez se ve cómo se crea el objeto y las siguientes cómo se devuelve el mismo, con un identificador visible.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["patron-singleton", "criticas-singleton"],
+      "avisos_rigor": [
+        "El vídeo no cubre la concurrencia: en entornos multihilo la versión simple puede crear dos instancias"
+      ]
+    },
+    {
+      "id": "criticas-singleton",
+      "titulo": "Críticas al Singleton: estado global y pruebas",
+      "resumen": "Se le reprocha ser en el fondo una variable global disfrazada de clase, y que dificulta las pruebas unitarias porque no se puede sustituir fácilmente la instancia.",
+      "desarrollo": "Las buenas prácticas piden evitar el estado global, porque cualquier parte del código puede modificarlo y es difícil saber quién lo hizo. Singleton, al ofrecer un único objeto accesible desde todas partes, concentra ese mismo problema dentro de una clase: se oculta el acceso global, pero sigue habiendo dependencias invisibles.\n\nLa objeción más práctica es la de las pruebas unitarias. Al probar una pieza se quiere controlar con qué colaboradores trabaja, por ejemplo cambiando un gestor real por uno falso. Con un Singleton la clase siempre devuelve la misma instancia y el código que la usa la obtiene por sí mismo, así que no hay un punto limpio para sustituirla. Se acaba recurriendo a trucos o a herramientas que alteran las clases en ejecución.\n\nDe ahí que en realidad a menudo se necesiten al menos dos instancias: la real y la de las pruebas. Una alternativa habitual es crear un único objeto al arrancar la aplicación y pasarlo a quien lo necesite (inyección de dependencias).",
+      "puntos_clave": [
+        "Es esencialmente una variable global dentro de una clase",
+        "El estado global dificulta razonar sobre el programa",
+        "Complica las pruebas unitarias al no poder sustituir la instancia",
+        "Suelen hacer falta dos instancias: la real y la de test",
+        "Alternativa: crear un objeto y pasarlo como dependencia"
+      ],
+      "cita_video": {
+        "inicio": "06:48",
+        "url": "https://www.youtube.com/watch?v=GGq6s7xhHzY&t=408s",
+        "que_cuenta": "Resume qué hace el patrón y expone las críticas más conocidas: la similitud con una variable global y el problema que causa en los tests."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos esquemas de dependencias: uno donde varios módulos tiran de una caja global, y otro donde la dependencia se pasa por parámetro y puede cambiarse por un doble de pruebas.",
+        "interaccion": "El usuario intenta sustituir la dependencia por una falsa en cada esquema y ve que solo es sencillo cuando se inyecta.",
+        "por_que_3d": ""
+      },
+      "relacionados": ["patron-singleton", "implementacion-singleton"],
+      "avisos_rigor": [
+        "Es una opinión del autor, compartida por muchos pero no unánime, que el patrón complica las pruebas; hay quien lo defiende en usos acotados"
+      ]
+    }
+  ]
+}

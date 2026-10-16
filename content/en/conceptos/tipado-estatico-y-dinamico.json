@@ -1,0 +1,153 @@
+{
+  "id": "tipado-estatico-y-dinamico",
+  "familia_id": "fundamentos-cs",
+  "orden": 16,
+  "simbolo": "T:",
+  "titulo": "Static and dynamic typing",
+  "sinonimos": [
+    "static typing",
+    "tipado estático",
+    "dynamic typing",
+    "tipado dinámico",
+    "type system",
+    "sistema de tipos",
+    "TypeScript",
+    "type-driven design",
+    "diseño dirigido por tipos",
+    "types",
+    "tipos"
+  ],
+  "resumen": "Static typing checks types before running, at compile time; dynamic typing resolves them while it runs and an error only appears on reaching that line. Type-driven design takes the idea further: domain rules are written in the types so incorrect use doesn't even compile.",
+  "idea": "Static typing checks types before running and dynamic typing while running; type-driven design makes the incorrect not even compile.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Pieces that fit only one way",
+        "texto": "Instead of solving everything with conditionals inside functions, you define types as **pieces that only fit together in certain ways**: the incorrect use can't be assembled.",
+        "icono": "engranaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "A type system",
+      "texto": "It fixes which operations each kind of value allows: numbers are added, texts are concatenated. Languages differ in when they verify it."
+    },
+    {
+      "titulo": "Dynamic: assigned at runtime",
+      "texto": "JavaScript and Python do have types, but they travel with the values and are checked at runtime. There is no prior check: an error only shows up if the part of the code containing it runs."
+    },
+    {
+      "titulo": "Static: before running",
+      "texto": "In TypeScript, Rust or Go there is a prior compilation or transpilation stage where you are warned, before the program runs, that a text is being passed where a number is expected."
+    },
+    {
+      "titulo": "Type-driven design",
+      "texto": "Instead of using types only to describe the shape of objects, they are used to prevent incorrect uses: the business rules live inside the types."
+    },
+    {
+      "titulo": "The incorrect can't be written",
+      "texto": "If an incorrect use can't be written, no code is needed to handle it and no tests to verify it doesn't happen."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Dynamic versus static",
+    "columnas": [
+      "Dynamic",
+      "Static"
+    ],
+    "filas": [
+      {
+        "criterio": "When types are checked",
+        "valores": [
+          "While the program runs",
+          "Before running, at compilation or transpilation"
+        ]
+      },
+      {
+        "criterio": "Where a type error appears",
+        "valores": [
+          "Only if that part of the code runs, perhaps in front of a customer",
+          "When writing the code, before it runs"
+        ]
+      },
+      {
+        "criterio": "Examples",
+        "valores": [
+          "JavaScript, Python",
+          "TypeScript, Rust, Go"
+        ]
+      },
+      {
+        "criterio": "What it gives",
+        "valores": [
+          "Flexibility",
+          "Part of the verification work is done by the compiler"
+        ]
+      },
+      {
+        "criterio": "What it costs",
+        "valores": [
+          "Nothing guarantees what arrives through a parameter until it runs",
+          "You have to write the types"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Believing types prevent everything",
+    "texto": "Types only prevent the errors that have been expressed in them: **they don't make it impossible to get things wrong**. And, according to the video's author, if in TypeScript you end up writing the same tests as in a dynamic language, you may not be making the most of its type system."
+  },
+  "cuando": {
+    "si": [
+      "You want the error to show up **when writing**, not in front of a customer.",
+      "The domain rules can live in the **types**.",
+      "You want **less error handling** at runtime and fewer tests for forbidden uses."
+    ],
+    "no": [
+      "A short script or a throwaway prototype, where writing the types **costs more than it saves**."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "TypeScript needs transpiling",
+      "texto": "It is transpiled to JavaScript and takes advantage of that prior step to check the types."
+    },
+    {
+      "titulo": "Why many go back to types",
+      "texto": "Nothing guarantees that what arrives through a parameter is what you expect until it runs, and that is why many go back to static types with different tools, such as TypeScript or Python's type hints."
+    }
+  ],
+  "puntos_clave": [
+    "Static: types are checked at compile time; dynamic: they are resolved at runtime",
+    "JavaScript and Python do have types, but dynamic ones",
+    "The compilation stage lets you detect errors before running",
+    "Type-driven design: domain rules in the types, what is incorrect doesn't compile",
+    "Less runtime error handling and fewer tests verifying forbidden uses"
+  ],
+  "matices": [
+    "The classification simplifies: there are gradual systems, and static versus dynamic isn't the same as strict versus lax. Python is dynamic, yet `\"5\" + 1` raises an error; JavaScript silently turns it into `\"51\"`, and TypeScript accepts it because it's a valid concatenation.",
+    "That with TypeScript “you should have fewer tests” is the author's thesis: the title exaggerates, only the errors expressed in the types are avoided."
+  ],
+  "video": {
+    "id": "K--Lmy8qUCQ",
+    "titulo": "Si usas TYPESCRIPT, DEBERÍAS tener MENOS TESTS",
+    "inicio": "01:02",
+    "segundos": 62,
+    "url": "https://www.youtube.com/watch?v=K--Lmy8qUCQ&t=62s",
+    "que_cuenta": "Clarifies that JavaScript and Python don't lack types and contrasts when they are checked in each kind of language with compilation examples."
+  },
+  "relacionados": [
+    "compiladores-e-interpretes",
+    "maquinas-de-estado",
+    "piramide-de-testing",
+    "paradigmas-de-programacion"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two timelines with the compile and run moments and an error that is detected before running in one and at runtime in the other; a puzzle of typed pieces where invalid combinations don't fit and the compiler shows a warning.",
+    "interaccion": "The user writes a call with the wrong type and sees when it fails in each model; defines a stricter type and checks that the incorrect use can no longer be written."
+  }
+}

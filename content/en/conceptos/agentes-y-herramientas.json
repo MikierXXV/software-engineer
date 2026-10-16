@@ -1,0 +1,154 @@
+{
+  "id": "agentes-y-herramientas",
+  "familia_id": "ia-agentes",
+  "orden": 6,
+  "simbolo": "Ag",
+  "titulo": "Agents: the model-and-tools loop (and MCP)",
+  "sinonimos": [
+    "agent",
+    "agente",
+    "tools",
+    "herramientas",
+    "tool use",
+    "function calling",
+    "MCP",
+    "model context protocol",
+    "skills",
+    "REPL",
+    "agent loop",
+    "bucle del agente"
+  ],
+  "resumen": "An agent is a model inside a loop that perceives, decides and acts: the model executes nothing itself, it asks for tools described in a catalog, and the program around it runs them and hands the result back. MCP and skills are ways of offering it those capabilities.",
+  "idea": "An agent is a model inside a loop that observes, decides and acts: the model executes nothing, it asks for tools and the program around it runs them.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "A video-game loop",
+        "texto": "Inside there are **two nested loops**, like a game that reads input, updates the world and draws.",
+        "icono": "bucle"
+      },
+      {
+        "titulo": "Pointing at the hammer",
+        "texto": "The model **points at a hammer and asks someone to use it**: it picks the tool, but doesn't handle it.",
+        "icono": "engranaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "A chat only generates text",
+      "texto": "The person types, the model replies and the conversation is resent. An agent also observes its environment, decides and acts: it reads files, edits code, runs tests."
+    },
+    {
+      "titulo": "Outer loop: you",
+      "texto": "It reads what you type, decides what to do, shows the answer and waits again."
+    },
+    {
+      "titulo": "The model asks for a tool",
+      "texto": "It gets a catalog with each tool's name, purpose and parameters, and returns a **structured request**. It never executes."
+    },
+    {
+      "titulo": "The program runs it",
+      "texto": "It runs the tool and hands the result back to the model, which decides whether it needs another or can answer now. That's the inner loop."
+    },
+    {
+      "titulo": "No more requests, control returns",
+      "texto": "Only when the model asks for nothing else is the answer shown. A core like this fits in a few dozen lines; the rest is layers around it."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "The inner loop, with and without a gate",
+    "lenguaje": "ts",
+    "intro": "A simulated model that asks to read a file. The point: the program does the executing, and between the request and the execution there is room for an approval gate.",
+    "variantes": [
+      {
+        "etiqueta": "The loop",
+        "codigo": "type Request = { tool: string; path: string }\ntype Reply = { text: string } | { asks: Request }\n\n// The catalog is all the model knows about each tool.\nconst readFile = { name: \"read_file\", description: \"Returns the contents of a project file\" }\n\n// Simulated model: it first asks for a tool; once the result is in the conversation, it answers.\nfunction model(messages: string[]): Reply {\n  return messages.length === 1\n    ? { asks: { tool: readFile.name, path: \"src/app.ts\" } }\n    : { text: \"Done reading: app.ts starts the application.\" }\n}\n\n// The program runs the tools, never the model.\nfunction run(p: Request): string {\n  return \"contents of \" + p.path\n}\n\nfunction turn(question: string): string {\n  const messages = [question]\n  for (;;) {                                  // inner loop\n    const r = model(messages)\n    if (\"text\" in r) return r.text          // it asks for nothing more: control goes back\n    messages.push(run(r.asks))           // run it and hand the result back to the model\n  }\n}\n\nconsole.log(turn(\"What does app.ts do?\"))",
+        "nota": "The model only returns a request; `run` belongs to the program."
+      },
+      {
+        "etiqueta": "With approval",
+        "codigo": "type Request = { tool: string; path: string }\ntype Reply = { text: string } | { asks: Request }\n\n// The catalog is all the model knows about each tool.\nconst readFile = { name: \"read_file\", description: \"Returns the contents of a project file\" }\n\n// Simulated model: it first asks for a tool; once the result is in the conversation, it answers.\nfunction model(messages: string[]): Reply {\n  return messages.length === 1\n    ? { asks: { tool: readFile.name, path: \"src/app.ts\" } }\n    : { text: \"Done reading: app.ts starts the application.\" }\n}\n\nfunction run(p: Request): string {\n  return \"contents of \" + p.path\n}\n\nfunction approve(p: Request): boolean {\n  return p.path.startsWith(\"src/\")            // a person would go here, or a rule\n}\n\nfunction turn(question: string): string {\n  const messages = [question]\n  for (;;) {\n    const r = model(messages)\n    if (\"text\" in r) return r.text\n    if (!approve(r.asks)) {                   // approval gate before acting\n      messages.push(\"rejected: look for another way\")\n      continue\n    }\n    messages.push(run(r.asks))\n  }\n}\n\nconsole.log(turn(\"What does app.ts do?\"))",
+        "nota": "That gap between asking and running is the natural place to ask for permission."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: a mini-example from this site, not from the video; the source describes the loop, not this code."
+  },
+  "error_tipico": {
+    "titulo": "Vague descriptions and unchecked power",
+    "texto": "The model picks a tool from its text: a **vague description** means it won't use the tool when it should. And everything it reads and runs fills the context, while giving it the power to act **widens the attack surface**."
+  },
+  "cuando": {
+    "si": [
+      "You want the assistant to **see the whole project** and work inside it, while you direct and review.",
+      "You need live data —the weather right now— which a RAG, built for stable knowledge, doesn't cover; they combine.",
+      "You want to connect it to the editor to query errors it already detects, like a missing class, without running the tests."
+    ],
+    "no": [
+      "Everything the agent reads and runs **fills the context**.",
+      "Giving it the power to act demands **more security control**, not less."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Skills: teaching on demand",
+      "texto": "A skill teaches how to do something and is loaded into the context only when needed, instead of always taking up space."
+    },
+    {
+      "titulo": "MCP: a standard protocol",
+      "texto": "The Model Context Protocol standardizes how an application with a model connects to external tools and data: an MCP server publishes its tools and any compatible client uses them the same way, without custom integrations."
+    }
+  ],
+  "puntos_clave": [
+    "A chat only generates text; an agent observes, decides and acts in a loop",
+    "Two loops: the outer one with the person, and the inner one between program and model until it asks for no more tools",
+    "The model only asks to use a tool; the program runs it, and that's where approval goes",
+    "Each tool's description decides whether the model picks it correctly",
+    "Skills are loaded on demand; MCP is the standard protocol for connecting tools",
+    "More ability to act demands more control over context and security"
+  ],
+  "matices": [
+    "“Harness” is recent terminology: there is no agreed boundary between where the harness ends and the product begins.",
+    "Calling a chat “inefficient” for programming is the author's judgment, and tool names change fast.",
+    "The description of skills reflects the implementation of one particular tool; other environments define them differently.",
+    "The improvement from five steps to three with the editor connected comes from a single company's case and can't be generalized."
+  ],
+  "video": {
+    "id": "2B9QTg_-nyc",
+    "titulo": "Construyo mi propio arnés de IA… y te enseño como hacer el tuyo",
+    "inicio": "02:35",
+    "segundos": 155,
+    "url": "https://www.youtube.com/watch?v=2B9QTg_-nyc&t=155s",
+    "que_cuenta": "Compares a video game loop to the REPL and explains the two loop levels of an agent."
+  },
+  "tambien_en": [
+    {
+      "id": "MgtM_Ktuc5A",
+      "titulo": "Todo lo que necesitas saber sobre el desarrollo con IA"
+    },
+    {
+      "id": "kIbr5lN-2F8",
+      "titulo": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos"
+    },
+    {
+      "id": "XSFxZ5cf5xo",
+      "titulo": "La Nueva Forma de Programar (sin VibeCoding)"
+    }
+  ],
+  "relacionados": [
+    "llm-y-tokens",
+    "ventana-de-contexto",
+    "harness-engineering",
+    "patrones-agenticos",
+    "prompt-injection",
+    "humano-en-el-bucle"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two concentric rings: the outer one with read, evaluate, print and repeat; the inner one with the back-and-forth between program and model, with a token traveling the path. Beside them, three actors —model, harness and machine— with numbered arrows for catalog, request, execution and result, and an approval gate in the middle.",
+    "interaccion": "The user sets a task, approves or rejects each tool the model asks for and watches the context counter rise with every action; edits a tool's description and checks whether the model picks it."
+  }
+}

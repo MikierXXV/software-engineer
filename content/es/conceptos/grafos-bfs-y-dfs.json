@@ -1,0 +1,146 @@
+{
+  "id": "grafos-bfs-y-dfs",
+  "familia_id": "fundamentos-cs",
+  "orden": 7,
+  "simbolo": "Gr",
+  "titulo": "Grafos: representación, BFS, DFS y Dijkstra",
+  "sinonimos": [
+    "grafo",
+    "graph",
+    "BFS",
+    "DFS",
+    "búsqueda en anchura",
+    "búsqueda en profundidad",
+    "breadth-first search",
+    "depth-first search",
+    "Dijkstra",
+    "camino mínimo",
+    "shortest path",
+    "lista de adyacencia",
+    "matriz de adyacencia",
+    "nodos y aristas"
+  ],
+  "resumen": "Un grafo modela entidades y sus relaciones, y se guarda como lista o matriz de adyacencia según su densidad. Se recorre en anchura (con cola) o en profundidad (con pila) con coste O(V + E); BFS da el camino con menos saltos y Dijkstra generaliza a aristas con peso no negativo usando una cola de prioridad.",
+  "idea": "Un grafo modela relaciones; se recorre en profundidad con una pila o en anchura con una cola, y con pesos Dijkstra busca el camino más barato.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Las calles de un mapa",
+        "texto": "Los cruces son **nodos** y las calles que los unen, **aristas**: así navega un GPS. Lo mismo vale para amistades en una red social o dependencias entre módulos.",
+        "icono": "mapa"
+      },
+      {
+        "titulo": "Una onda que se expande",
+        "texto": "El recorrido en anchura avanza **nivel a nivel**: primero los vecinos del origen, luego los de estos, como una onda.",
+        "icono": "red"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Nodos unidos por aristas",
+      "texto": "Sirve para cualquier cosa con conexiones: amistades, calles de un mapa, dependencias entre módulos."
+    },
+    {
+      "titulo": "Guardarlo: matriz o lista",
+      "texto": "La matriz de adyacencia (tabla V por V) responde al instante si hay arista, pero en un grafo con pocas casi todo son ceros. La lista guarda solo los vecinos: ocupa poco en grafos dispersos."
+    },
+    {
+      "titulo": "Recorrer sin repetir",
+      "texto": "Se visitan los nodos alcanzables desde uno de partida con un conjunto de visitados; solo se alcanza su componente conexa. Con lista cuesta O(V + E)."
+    },
+    {
+      "titulo": "Profundidad y anchura",
+      "texto": "DFS sigue un camino hasta el fondo antes de retroceder (pila o recursión). BFS avanza nivel a nivel con una cola, marcando cada nodo al encolarlo."
+    },
+    {
+      "titulo": "Dijkstra: con pesos",
+      "texto": "Parte del origen con coste cero, guarda el mejor coste de cada nodo y da por definitivo el pendiente más barato. Usa una cola de prioridad y pesos no negativos."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Mismo grafo, otra estructura, otro orden",
+    "lenguaje": "ts",
+    "intro": "La lógica es casi la misma: cambiar la cola por una pila cambia el orden de exploración. El grafo es una lista de adyacencia.",
+    "variantes": [
+      {
+        "etiqueta": "BFS (cola)",
+        "codigo": "type Grafo = Map<string, string[]>   // lista de adyacencia\n\nfunction bfs(g: Grafo, origen: string): string[] {\n  const visitados = new Set<string>([origen])\n  const cola: string[] = [origen]\n  const orden: string[] = []\n  while (cola.length > 0) {\n    const v = cola.shift()!           // sale el que más lleva esperando\n    orden.push(v)\n    for (const vecino of g.get(v) ?? []) {\n      if (!visitados.has(vecino)) {\n        visitados.add(vecino)          // se marca al encolar\n        cola.push(vecino)\n      }\n    }\n  }\n  return orden\n}",
+        "nota": "Visita por distancia creciente en aristas: en un grafo **sin pesos**, da el camino con menos saltos. `shift()` se lee bien, pero en un array es lineal: con grafos grandes, una cola de verdad."
+      },
+      {
+        "etiqueta": "DFS (pila)",
+        "codigo": "type Grafo = Map<string, string[]>   // lista de adyacencia\n\nfunction dfs(g: Grafo, origen: string): string[] {\n  const visitados = new Set<string>()\n  const pila: string[] = [origen]\n  const orden: string[] = []\n  while (pila.length > 0) {\n    const v = pila.pop()!             // sale el último que entró\n    if (visitados.has(v)) continue\n    visitados.add(v)\n    orden.push(v)\n    for (const vecino of g.get(v) ?? []) {\n      if (!visitados.has(vecino)) pila.push(vecino)\n    }\n  }\n  return orden\n}",
+        "nota": "Sigue un camino hasta el fondo antes de volver. Encaja para detectar ciclos, ordenar dependencias o explorar todas las posibilidades."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: las líneas son de este sitio, no del vídeo. Siguen el esquema que describe la fuente (conjunto de visitados y pila o cola)."
+  },
+  "error_tipico": {
+    "titulo": "Contar saltos cuando hay pesos",
+    "texto": "BFS da el camino con menos saltos **solo en grafos sin pesos**. Si cruzar un río cuesta mucho más que andar por la llanura, contar saltos no basta: hace falta Dijkstra."
+  },
+  "cuando": {
+    "si": [
+      "**BFS**: el camino con menos saltos en un grafo sin pesos.",
+      "**DFS**: detectar ciclos, ordenar dependencias o explorar todas las posibilidades.",
+      "**Dijkstra**: rutas de GPS o movimiento de unidades en videojuegos."
+    ],
+    "no": [
+      "**Dijkstra** con pesos negativos: exige pesos no negativos.",
+      "**Matriz de adyacencia** en un grafo disperso: casi todo son ceros."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "El coste, con lista y con matriz",
+      "texto": "Hay una iteración por cada nodo accesible (V) y cada arista se examina un número constante de veces (E): O(V + E) con lista de adyacencia. Con matriz hay que leer una fila entera por nodo y pasa a O(V²); lo mismo ocurre en un grafo completo, donde E es del orden de V²."
+    }
+  ],
+  "puntos_clave": [
+    "Un grafo modela relaciones; lista de adyacencia para grafos dispersos y matriz para densos o consultas de arista",
+    "DFS usa una pila y baja hasta el fondo; BFS usa una cola y avanza por niveles",
+    "Ambos cuestan O(V + E) con lista de adyacencia y O(V²) con matriz",
+    "BFS da distancias mínimas en saltos solo en grafos sin pesos",
+    "Dijkstra busca el camino de menor coste con aristas de peso no negativo, expandiendo el nodo pendiente más barato"
+  ],
+  "matices": [
+    "Un vídeo dice que Dijkstra «usa BFS como base»: es cierto en espíritu —es un BFS en el que la cola simple pasa a ser una cola de prioridad—, pero ese cambio es justo lo que lo hace correcto con pesos.",
+    "El vídeo dice que BFS y DFS «dicen la distancia»: solo BFS, y solo en grafos sin pesos.",
+    "La restricción de pesos no negativos es la condición de validez de Dijkstra y no aparece en el vídeo original.",
+    "El análisis de coste es de peor caso y supone acceso constante al conjunto de visitados.",
+    "Los navegadores GPS reales no usan Dijkstra tal cual: emplean variantes como A estrella o jerarquías precalculadas sobre la misma idea, porque el mapa es demasiado grande."
+  ],
+  "video": {
+    "id": "_Yf8tneauJ8",
+    "titulo": "Algoritmos BFS y DFS (Recorridos en Grafos)",
+    "inicio": "00:30",
+    "segundos": 30,
+    "url": "https://www.youtube.com/watch?v=_Yf8tneauJ8&t=30s",
+    "que_cuenta": "Define qué es un grafo y contrapone el recorrido en profundidad al de anchura, y después repasa su código."
+  },
+  "tambien_en": [
+    {
+      "id": "eOow74IMTpc",
+      "titulo": "5 ALGORITMOS que DEBERÍAS (al menos) conocer"
+    },
+    {
+      "id": "iDHzQO2r3xo",
+      "titulo": "8 Estructuras de Datos que todo Programador Debería Conocer"
+    }
+  ],
+  "relacionados": [
+    "pilas-y-colas",
+    "arboles-heaps-y-tries",
+    "notacion-asintotica",
+    "recursividad",
+    "indexacion-geoespacial"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un grafo con nodos que se colorean según el orden de visita, con la pila o la cola dibujada al lado y ondas desde el origen; junto a él su lista y su matriz de adyacencia sincronizadas, un contador de operaciones y un mapa con terrenos de distinto coste donde Dijkstra expande una onda y traza el mejor camino.",
+    "interaccion": "El usuario elige el nodo de origen y alterna entre pila, cola y cola de prioridad para ver cómo cambia el orden, edita aristas y pesos y compara el número de operaciones con lista y con matriz."
+  }
+}

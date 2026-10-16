@@ -1,0 +1,234 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "A pay button, a server and a charge counter. The client presses pay, the network fails and it retries; without protection every attempt charges again. With an idempotency key the server records it and, on seeing the retry, returns what was already done without charging again.",
+    "resolucion": "Repeating an idempotent operation leaves the same result as doing it once. The key lets the server recognize the repeated attempt and return what was already done.",
+    "controles": [
+      {
+        "id": "clave",
+        "etiqueta": "Protection against repeats",
+        "opciones": [
+          {
+            "id": "sin",
+            "etiqueta": "No key"
+          },
+          {
+            "id": "con",
+            "etiqueta": "With idempotency key",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "registro",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "servidor",
+                  "a": "registro",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The client generates a unique key for this payment action: K-7.",
+                  "activos": [
+                    "boton"
+                  ],
+                  "sub": {
+                    "boton": "key K-7"
+                  }
+                },
+                {
+                  "texto": "First attempt: the server records K-7 in its registry and charges once.",
+                  "mensajes": [
+                    {
+                      "de": "boton",
+                      "a": "servidor",
+                      "etiqueta": "pay + K-7"
+                    },
+                    {
+                      "de": "servidor",
+                      "a": "registro",
+                      "etiqueta": "record K-7"
+                    },
+                    {
+                      "de": "servidor",
+                      "a": "saldo",
+                      "etiqueta": "charge"
+                    }
+                  ],
+                  "sub": {
+                    "saldo": "1 charge",
+                    "registro": "K-7"
+                  }
+                },
+                {
+                  "texto": "The response gets lost on the way. The client cannot tell whether it was charged and retries with the same key.",
+                  "mensajes": [
+                    {
+                      "de": "boton",
+                      "a": "servidor",
+                      "etiqueta": "pay + K-7"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The server sees K-7 is already in the registry: it executes nothing and returns the stored response.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "registro",
+                      "etiqueta": "K-7?"
+                    },
+                    {
+                      "de": "servidor",
+                      "a": "boton",
+                      "etiqueta": "already done"
+                    }
+                  ],
+                  "estados": {
+                    "saldo": "ok"
+                  }
+                },
+                {
+                  "texto": "Even if the client repeats ten times, there is only one charge. Retrying stops being a risk.",
+                  "activos": [
+                    "saldo"
+                  ],
+                  "estados": {
+                    "saldo": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "boton",
+        "x": 12,
+        "y": 50,
+        "etiqueta": "Pay button",
+        "sub": "no key",
+        "rol": "acento"
+      },
+      {
+        "id": "servidor",
+        "x": 50,
+        "y": 50,
+        "etiqueta": "Server"
+      },
+      {
+        "id": "registro",
+        "tipo": "cilindro",
+        "x": 86,
+        "y": 14,
+        "etiqueta": "Key registry",
+        "sub": "empty",
+        "oculto": true
+      },
+      {
+        "id": "saldo",
+        "x": 86,
+        "y": 86,
+        "etiqueta": "Charges",
+        "sub": "0 charges"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "boton",
+        "a": "servidor"
+      },
+      {
+        "de": "servidor",
+        "a": "registro",
+        "oculto": true
+      },
+      {
+        "de": "servidor",
+        "a": "saldo"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The client presses “Pay”. The server receives the request and charges.",
+        "mensajes": [
+          {
+            "de": "boton",
+            "a": "servidor",
+            "etiqueta": "pay"
+          },
+          {
+            "de": "servidor",
+            "a": "saldo",
+            "etiqueta": "charge"
+          }
+        ],
+        "sub": {
+          "saldo": "1 charge"
+        }
+      },
+      {
+        "texto": "The response is lost on the network. The client does not know whether it worked and retries.",
+        "mensajes": [
+          {
+            "de": "boton",
+            "a": "servidor",
+            "etiqueta": "retry"
+          }
+        ]
+      },
+      {
+        "texto": "The server cannot tell a retry from a new payment: it charges again.",
+        "mensajes": [
+          {
+            "de": "servidor",
+            "a": "saldo",
+            "etiqueta": "charge"
+          }
+        ],
+        "sub": {
+          "saldo": "2 charges"
+        },
+        "estados": {
+          "saldo": "error"
+        }
+      },
+      {
+        "texto": "One more double click and it is three charges. Every repeat has its own effect.",
+        "mensajes": [
+          {
+            "de": "boton",
+            "a": "servidor",
+            "etiqueta": "double click"
+          },
+          {
+            "de": "servidor",
+            "a": "saldo",
+            "etiqueta": "charge"
+          }
+        ],
+        "sub": {
+          "saldo": "3 charges"
+        },
+        "estados": {
+          "saldo": "error"
+        }
+      },
+      {
+        "texto": "The action is not idempotent: repeating it changes the result. Try the key option.",
+        "activos": [
+          "saldo"
+        ],
+        "estados": {
+          "saldo": "error"
+        }
+      }
+    ]
+  }
+}

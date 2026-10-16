@@ -1,0 +1,232 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Un fragmento de código fuente arriba y, debajo, una cadena de tres piezas: tokens, árbol de sintaxis y salida. Un compilador recorre todo el programa y genera un binario antes de ejecutar nada, de modo que un error en la tercera línea se detecta de entrada. Un intérprete ejecuta línea a línea y solo descubre ese mismo error al llegar a ella, con las dos primeras ya ejecutadas.",
+    "resolucion": "Ambos pasan por las mismas fases; la diferencia es cuándo se ejecuta: el compilador traduce todo antes y detecta los errores de golpe, el intérprete va ejecutando y los descubre al llegar.",
+    "controles": [
+      {
+        "id": "modo",
+        "etiqueta": "Cómo se ejecuta",
+        "opciones": [
+          {
+            "id": "compilado",
+            "etiqueta": "Compilado"
+          },
+          {
+            "id": "interpretado",
+            "etiqueta": "Interpretado",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "El código fuente es solo texto. Lo primero es partirlo en tokens: número, signo, nombre.",
+                  "mensajes": [
+                    {
+                      "de": "fuente",
+                      "a": "tokens",
+                      "etiqueta": "el texto"
+                    }
+                  ],
+                  "resalta": {
+                    "fuente": [
+                      0
+                    ]
+                  },
+                  "sub": {
+                    "tokens": "x  =  2  +  3  *  4"
+                  }
+                },
+                {
+                  "texto": "Según la gramática, los tokens forman un árbol de sintaxis: la multiplicación cuelga más abajo y se hace antes que la suma.",
+                  "mensajes": [
+                    {
+                      "de": "tokens",
+                      "a": "arbol",
+                      "etiqueta": "gramática"
+                    }
+                  ],
+                  "sub": {
+                    "arbol": "2 + (3 × 4)"
+                  }
+                },
+                {
+                  "texto": "El intérprete ejecuta la línea 1 sobre la marcha y deja el resultado, sin generar ningún binario.",
+                  "mensajes": [
+                    {
+                      "de": "arbol",
+                      "a": "salida",
+                      "etiqueta": "ejecuta línea 1"
+                    }
+                  ],
+                  "sub": {
+                    "salida": "x = 14"
+                  }
+                },
+                {
+                  "texto": "Sigue con la línea 2 sin problemas: cada línea se ejecuta en cuanto se lee.",
+                  "resalta": {
+                    "fuente": [
+                      1
+                    ]
+                  },
+                  "mensajes": [
+                    {
+                      "de": "arbol",
+                      "a": "salida",
+                      "etiqueta": "ejecuta línea 2"
+                    }
+                  ],
+                  "sub": {
+                    "salida": "imprime 14"
+                  }
+                },
+                {
+                  "texto": "La línea 3 tiene un error, pero solo se descubre al llegar a ella: las dos primeras ya se han ejecutado.",
+                  "resalta": {
+                    "fuente": [
+                      2
+                    ]
+                  },
+                  "estados": {
+                    "arbol": "error",
+                    "salida": "error"
+                  },
+                  "sub": {
+                    "salida": "falla en ejecución"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "fuente",
+        "x": 50,
+        "y": 14,
+        "etiqueta": "programa",
+        "tipo": "codigo",
+        "lineas": [
+          "x = 2 + 3 * 4",
+          "print(x)",
+          "print(y +)"
+        ],
+        "movil": [
+          50,
+          9
+        ]
+      },
+      {
+        "id": "tokens",
+        "x": 16,
+        "y": 62,
+        "etiqueta": "Tokens",
+        "sub": "sin partir",
+        "movil": [
+          50,
+          42
+        ]
+      },
+      {
+        "id": "arbol",
+        "x": 50,
+        "y": 62,
+        "etiqueta": "Árbol",
+        "sub": "sin construir",
+        "rol": "acento",
+        "movil": [
+          50,
+          62
+        ]
+      },
+      {
+        "id": "salida",
+        "x": 84,
+        "y": 62,
+        "etiqueta": "Salida",
+        "sub": "nada aún",
+        "movil": [
+          50,
+          84
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "fuente",
+        "a": "tokens"
+      },
+      {
+        "de": "tokens",
+        "a": "arbol"
+      },
+      {
+        "de": "arbol",
+        "a": "salida"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El código fuente es solo texto. Lo primero es partirlo en tokens: número, signo, nombre.",
+        "mensajes": [
+          {
+            "de": "fuente",
+            "a": "tokens",
+            "etiqueta": "el texto"
+          }
+        ],
+        "resalta": {
+          "fuente": [
+            0
+          ]
+        },
+        "sub": {
+          "tokens": "x  =  2  +  3  *  4"
+        }
+      },
+      {
+        "texto": "Según la gramática, los tokens forman un árbol de sintaxis: la multiplicación cuelga más abajo y se hace antes que la suma.",
+        "mensajes": [
+          {
+            "de": "tokens",
+            "a": "arbol",
+            "etiqueta": "gramática"
+          }
+        ],
+        "sub": {
+          "arbol": "2 + (3 × 4)"
+        }
+      },
+      {
+        "texto": "El compilador traduce todo el programa de una vez a código máquina y lo guarda en un binario.",
+        "mensajes": [
+          {
+            "de": "arbol",
+            "a": "salida",
+            "etiqueta": "genera todo"
+          }
+        ],
+        "sub": {
+          "salida": "binario listo"
+        }
+      },
+      {
+        "texto": "La línea 3 tiene un error. Se detecta ahora, antes de ejecutar nada: no sale ningún binario.",
+        "resalta": {
+          "fuente": [
+            2
+          ]
+        },
+        "estados": {
+          "arbol": "error",
+          "salida": "error"
+        },
+        "sub": {
+          "salida": "no se genera"
+        }
+      }
+    ]
+  }
+}

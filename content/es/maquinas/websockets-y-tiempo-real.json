@@ -1,0 +1,170 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Un cliente y un servidor. Con sondeo, el cliente pregunta cada pocos segundos y casi siempre recibe «nada nuevo», y un aviso tarda hasta un intervalo en llegar. Con WebSocket se abre una conexión permanente y el servidor empuja el aviso en cuanto existe.",
+    "resolucion": "El sondeo gasta peticiones para enterarse tarde; la conexión abierta avisa al instante. A cambio, hay que mantener conexiones vivas y saber en qué servidor está cada usuario.",
+    "controles": [
+      {
+        "id": "modo",
+        "etiqueta": "Cómo se entera el cliente",
+        "opciones": [
+          {
+            "id": "sondeo",
+            "etiqueta": "Sondeo (polling)"
+          },
+          {
+            "id": "ws",
+            "etiqueta": "WebSocket",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "cliente",
+                  "sub": "conexión abierta"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cliente",
+                  "a": "servidor",
+                  "tipo": "doble"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "El cliente pide mejorar la conexión HTTP a WebSocket. Es un único apretón de manos.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "servidor",
+                      "etiqueta": "upgrade"
+                    }
+                  ],
+                  "sub": {
+                    "servidor": "101: conexión abierta"
+                  }
+                },
+                {
+                  "texto": "La conexión queda abierta en los dos sentidos. No hay que preguntar nada más.",
+                  "activos": [
+                    "cliente",
+                    "servidor"
+                  ]
+                },
+                {
+                  "texto": "Llega un mensaje nuevo al servidor.",
+                  "activos": [
+                    "servidor"
+                  ],
+                  "sub": {
+                    "servidor": "mensaje nuevo"
+                  }
+                },
+                {
+                  "texto": "El servidor lo empuja al instante por la misma conexión, sin que nadie lo pida.",
+                  "mensajes": [
+                    {
+                      "de": "servidor",
+                      "a": "cliente",
+                      "etiqueta": "mensaje"
+                    }
+                  ],
+                  "sub": {
+                    "cliente": "lo recibe al momento"
+                  }
+                },
+                {
+                  "texto": "Dos peticiones en total para el mismo resultado, y sin retraso. El coste es mantener la conexión viva.",
+                  "activos": [
+                    "cliente"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 14,
+        "y": 50,
+        "etiqueta": "Cliente",
+        "sub": "cada 5 s pregunta",
+        "rol": "acento"
+      },
+      {
+        "id": "servidor",
+        "x": 80,
+        "y": 50,
+        "etiqueta": "Servidor",
+        "sub": "sin novedades"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "servidor"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El cliente pregunta: «¿hay algo nuevo?».",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "servidor",
+            "etiqueta": "¿algo nuevo?"
+          }
+        ]
+      },
+      {
+        "texto": "El servidor no tiene nada. Una respuesta casi vacía, pero la petición ya se ha gastado.",
+        "mensajes": [
+          {
+            "de": "servidor",
+            "a": "cliente",
+            "etiqueta": "nada"
+          }
+        ]
+      },
+      {
+        "texto": "Llega un mensaje nuevo al servidor justo después de la pregunta.",
+        "activos": [
+          "servidor"
+        ],
+        "sub": {
+          "servidor": "mensaje nuevo"
+        }
+      },
+      {
+        "texto": "El servidor no puede avisar: debe esperar a la siguiente pregunta, hasta 5 segundos después.",
+        "activos": [
+          "cliente"
+        ],
+        "estados": {
+          "servidor": "atenuado"
+        }
+      },
+      {
+        "texto": "Por fin pregunta y se entera. Muchas peticiones vacías y un retraso de hasta un intervalo.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "servidor",
+            "etiqueta": "¿algo nuevo?"
+          },
+          {
+            "de": "servidor",
+            "a": "cliente",
+            "etiqueta": "mensaje"
+          }
+        ],
+        "sub": {
+          "cliente": "se entera tarde"
+        }
+      }
+    ]
+  }
+}

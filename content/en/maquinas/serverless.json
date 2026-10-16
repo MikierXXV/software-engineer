@@ -1,0 +1,272 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A client making requests only at midday. With an always-on server you pay for all 24 hours even if hardly anyone uses it. With functions, a function starts only when a request arrives, runs and shuts down, and you pay per execution: at night the cost is zero.",
+    "resolucion": "Serverless does not mean no servers, but that you neither manage them nor pay for them idling. It pays off with irregular traffic; with constant load a server is usually cheaper.",
+    "controles": [
+      {
+        "id": "modelo",
+        "etiqueta": "How it is deployed",
+        "opciones": [
+          {
+            "id": "servidor",
+            "etiqueta": "Always-on server"
+          },
+          {
+            "id": "funcion",
+            "etiqueta": "Functions",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "servidor",
+                  "oculto": true
+                },
+                {
+                  "id": "f1",
+                  "oculto": false
+                },
+                {
+                  "id": "evento",
+                  "oculto": false
+                },
+                {
+                  "id": "coste",
+                  "sub": "no requests: 0"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cliente",
+                  "a": "servidor",
+                  "oculto": true
+                },
+                {
+                  "de": "cliente",
+                  "a": "evento",
+                  "oculto": false
+                },
+                {
+                  "de": "evento",
+                  "a": "f1",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "At night no request arrives. No function is running and nothing to pay for.",
+                  "activos": [
+                    "coste"
+                  ],
+                  "estados": {
+                    "coste": "ok",
+                    "f1": "atenuado"
+                  },
+                  "sub": {
+                    "f1": "off",
+                    "coste": "0"
+                  }
+                },
+                {
+                  "texto": "At midday a request arrives. The platform receives the event.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "evento",
+                      "etiqueta": "request"
+                    }
+                  ],
+                  "sub": {
+                    "f1": "off"
+                  },
+                  "estados": {
+                    "f1": "atenuado"
+                  }
+                },
+                {
+                  "texto": "A function starts just for that request. The first cold start takes a little longer.",
+                  "mensajes": [
+                    {
+                      "de": "evento",
+                      "a": "f1",
+                      "etiqueta": "start"
+                    }
+                  ],
+                  "sub": {
+                    "f1": "cold start"
+                  }
+                },
+                {
+                  "texto": "The function runs and replies. If a hundred requests arrive at once, a hundred copies start.",
+                  "mensajes": [
+                    {
+                      "de": "f1",
+                      "a": "cliente",
+                      "etiqueta": "response"
+                    }
+                  ],
+                  "sub": {
+                    "f1": "running"
+                  },
+                  "estados": {
+                    "f1": "ok"
+                  }
+                },
+                {
+                  "texto": "It shuts down when finished and only the execution time is billed.",
+                  "sub": {
+                    "f1": "off",
+                    "coste": "only what was used"
+                  },
+                  "estados": {
+                    "f1": "atenuado",
+                    "coste": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Client",
+        "sub": "only at midday",
+        "movil": [
+          50,
+          6
+        ]
+      },
+      {
+        "id": "servidor",
+        "x": 52,
+        "y": 50,
+        "etiqueta": "Server",
+        "sub": "on 24 h",
+        "rol": "acento",
+        "movil": [
+          50,
+          36
+        ]
+      },
+      {
+        "id": "evento",
+        "x": 40,
+        "y": 50,
+        "etiqueta": "Platform",
+        "sub": "receives events",
+        "oculto": true,
+        "movil": [
+          50,
+          30
+        ]
+      },
+      {
+        "id": "f1",
+        "x": 80,
+        "y": 50,
+        "etiqueta": "Function",
+        "sub": "off",
+        "rol": "acento",
+        "oculto": true,
+        "movil": [
+          50,
+          56
+        ]
+      },
+      {
+        "id": "coste",
+        "tipo": "texto",
+        "x": 52,
+        "y": 90,
+        "etiqueta": "Cost",
+        "sub": "fixed, always",
+        "movil": [
+          50,
+          90
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "servidor"
+      },
+      {
+        "de": "cliente",
+        "a": "evento",
+        "oculto": true
+      },
+      {
+        "de": "evento",
+        "a": "f1",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "At night hardly anyone uses the application, but the server stays on.",
+        "activos": [
+          "servidor"
+        ],
+        "estados": {
+          "servidor": "atenuado"
+        },
+        "sub": {
+          "servidor": "idle"
+        }
+      },
+      {
+        "texto": "At midday requests arrive and the server handles them.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "servidor",
+            "etiqueta": "request"
+          },
+          {
+            "de": "servidor",
+            "a": "cliente"
+          }
+        ],
+        "sub": {
+          "servidor": "working"
+        }
+      },
+      {
+        "texto": "If the peak exceeds its capacity, it falls over or must be sized for the worst moment.",
+        "estados": {
+          "servidor": "error"
+        },
+        "sub": {
+          "servidor": "overloaded"
+        }
+      },
+      {
+        "texto": "You pay for keeping it on 24 hours a day, used or not.",
+        "activos": [
+          "coste"
+        ],
+        "estados": {
+          "coste": "error"
+        },
+        "sub": {
+          "coste": "24 h paid"
+        }
+      },
+      {
+        "texto": "With irregular traffic that is wasted money. Try the functions option.",
+        "activos": [
+          "coste"
+        ],
+        "estados": {
+          "coste": "error"
+        }
+      }
+    ]
+  }
+}

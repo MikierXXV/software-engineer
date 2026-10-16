@@ -1,0 +1,194 @@
+{
+  "video": {
+    "id": "lBimeKh88OU",
+    "titulo": "Dame 30 Minutos y te enseño a implementar un RAG con Embeddings",
+    "url": "https://www.youtube.com/watch?v=lBimeKh88OU",
+    "canal": "BettaTech"
+  },
+  "familia": "ia-agentes",
+  "conceptos": [
+    {
+      "id": "rag-generacion-aumentada",
+      "titulo": "RAG: generación aumentada por recuperación",
+      "resumen": "Técnica que busca primero los documentos relevantes en una fuente externa y se los entrega al modelo como contexto para que responda con ellos.",
+      "desarrollo": "Un modelo de lenguaje responde con lo que lleva dentro y con lo que se le pone en el prompt. Si el conocimiento necesario está en tus propios documentos, el modelo no lo sabe. La solución ingenua es pegarlo todo en el prompt, pero no cabe o resulta caro. RAG (Retrieval Augmented Generation) resuelve esto en dos pasos: recuperar y generar.\n\nPrimero se toma la pregunta del usuario y se consulta una base de conocimiento para traer solo los fragmentos más relacionados. Después esos fragmentos se insertan en el prompt del sistema y el modelo genera la respuesta apoyándose en ellos. Piensa en un examen a libro abierto: el alumno no memoriza el temario, pero un ayudante le pasa las páginas pertinentes antes de contestar.\n\nUn caso concreto: un asistente de una plataforma de cursos que solo conocía la lección abierta no podía recomendar otras. Con RAG, ante una duda sobre funciones serverless, el sistema recupera las lecciones más cercanas a la duda y se las da al asistente, que puede sugerirlas. La calidad final depende casi por completo de que la recuperación acierte, por eso el resto de piezas (vectores, distancias, trozos, evaluación) existen para mejorar ese paso.",
+      "puntos_clave": [
+        "El modelo no conoce tus documentos privados ni recientes",
+        "Dos fases: recuperar documentos relevantes y generar con ellos como contexto",
+        "Los fragmentos recuperados se incluyen en el prompt del sistema",
+        "Permite recomendar o citar contenido fuera de lo que se está viendo",
+        "Si la recuperación falla, la respuesta también fallará"
+      ],
+      "cita_video": {
+        "inicio": "00:31",
+        "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=31s",
+        "que_cuenta": "Define RAG y explica la limitación del chat de una academia que solo conocía la lección actual."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un flujo con pregunta, buscador sobre un almacén de documentos, y un prompt que se va rellenando con los documentos recuperados antes de llegar al modelo.",
+        "interaccion": "El usuario escribe o elige una pregunta; se resaltan los documentos recuperados y se compara la respuesta con y sin contexto.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "embeddings-vectoriales",
+        "chunking-de-documentos",
+        "evaluacion-de-recuperacion"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "embeddings-vectoriales",
+      "titulo": "Embeddings y modelos de embedding",
+      "resumen": "Un embedding convierte un texto en una lista de números que lo sitúa en un espacio donde los contenidos parecidos quedan cerca.",
+      "desarrollo": "Para comparar significados con una máquina hay que pasar de palabras a números. Un modelo de embedding, entrenado para eso, recibe un texto y devuelve un vector de cientos o miles de componentes. Imagina un mapa: los textos sobre bases de datos se agrupan en una zona y los de funciones serverless en otra. Con dos dimensiones se dibuja fácil, aunque en la realidad se usan muchísimas.\n\nPara buscar, se convierte también la pregunta en vector con el mismo modelo y se piden los documentos que queden dentro de cierto radio. La palabra clave es mismo modelo: vectores de modelos distintos no son comparables, igual que medir una cosa en metros y otra en pulgadas. Además cada modelo produce un número fijo de dimensiones (por ejemplo 1024 frente a 1536), de modo que los vectores de modelos diferentes no caben en la misma columna.\n\nHay que guardar cada vector junto al identificador de su documento de origen, para poder volver del punto cercano al texto que debe entregarse. Por eso se suele usar una tabla por modelo y se conserva la relación con el documento.",
+      "puntos_clave": [
+        "Un embedding es un vector numérico que representa el significado de un texto",
+        "Textos cercanos en significado quedan cerca en el espacio",
+        "La pregunta se convierte con el mismo modelo que los documentos",
+        "Cada modelo tiene un número fijo de dimensiones",
+        "Hay que enlazar cada vector con su documento original"
+      ],
+      "cita_video": {
+        "inicio": "03:35",
+        "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=215s",
+        "que_cuenta": "Presenta la idea de colocar documentos en un espacio de varias dimensiones y qué piezas hacen falta para montarlo."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Un plano 2D con puntos de documentos agrupados por tema y un punto de consulta que se coloca entre ellos con un círculo de radio ajustable.",
+        "interaccion": "El usuario arrastra el punto de la consulta o cambia el radio y ve qué documentos quedan dentro y se recuperan.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "rag-generacion-aumentada",
+        "metricas-de-distancia",
+        "busqueda-vectorial-pgvector"
+      ],
+      "avisos_rigor": [
+        "El plano de dos dimensiones es solo una ilustración: los embeddings reales tienen cientos o miles de dimensiones."
+      ]
+    },
+    {
+      "id": "metricas-de-distancia",
+      "titulo": "Métricas de distancia: euclídea, Manhattan y coseno",
+      "resumen": "Una distancia es una función que mide cuán cerca están dos puntos, y la elegida define qué significa parecido en la búsqueda.",
+      "desarrollo": "Decidir qué documentos están cerca exige fijar cómo se mide la cercanía. La distancia euclídea es la línea recta: se restan coordenadas, se elevan al cuadrado, se suman y se saca la raíz. Entre los puntos (0,1) y (2,3) sale algo más de 2,8. La distancia Manhattan, en cambio, suma las diferencias absolutas por cada eje, como quien recorre calles en cuadrícula: entre esos mismos puntos da 4.\n\nLos resultados no coinciden, y ambas son medidas legítimas. Por eso, en búsqueda vectorial, cambiar la métrica puede alterar el orden de los resultados. Una tercera muy usada con texto es la distancia coseno, que compara la dirección de los vectores en lugar de su separación absoluta. Se parte de la similitud coseno (producto escalar dividido entre el producto de las longitudes) y la distancia es uno menos ese valor; y suele funcionar bien para captar parecido semántico, de modo que términos como médico y enfermero queden próximos aunque se escriban distinto.\n\nNo existe una métrica universalmente mejor. Lo sensato es probar varias con tus datos y comparar resultados con un conjunto de preguntas de prueba.",
+      "puntos_clave": [
+        "La distancia euclídea (L2) es la línea recta entre puntos",
+        "Manhattan (L1) suma diferencias por eje, como en una cuadrícula de calles",
+        "Coseno compara la dirección de los vectores y es habitual con texto",
+        "Cambiar la métrica cambia el ranking de resultados",
+        "Conviene elegirla probando con datos reales"
+      ],
+      "cita_video": {
+        "inicio": "06:27",
+        "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=387s",
+        "que_cuenta": "Calcula a mano las distancias euclídea y Manhattan con un mapa de Barcelona y menciona la de coseno."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Una cuadrícula con dos puntos y su camino: línea recta, escalera de calles o ángulo entre vectores desde el origen, con el valor calculado visible.",
+        "interaccion": "El usuario arrastra los puntos y alterna la métrica; cambian el valor numérico y el círculo de vecinos dentro de un radio.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "embeddings-vectoriales",
+        "busqueda-vectorial-pgvector"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "busqueda-vectorial-pgvector",
+      "titulo": "Búsqueda vectorial con pgvector e indexado automático",
+      "resumen": "pgvector añade a PostgreSQL columnas de tipo vector y operadores de distancia, y un proceso periódico mantiene los embeddings al día.",
+      "desarrollo": "Para guardar y consultar embeddings no hace falta una base de datos nueva si ya usas PostgreSQL: la extensión pgvector permite declarar una columna vectorial con un número fijo de dimensiones y ordenar por distancia dentro de una consulta SQL normal. Existen operadores propios para euclídea, Manhattan, producto interior o coseno, y se usan como si fuesen un menor que o un mayor que.\n\nUna consulta típica convierte la pregunta en vector con el modelo elegido, filtra por contenido publicado, ordena por distancia y se queda con los N más cercanos (por ejemplo cuatro) que además estén por debajo de un umbral. Ese umbral es el radio del círculo de la intuición geométrica.\n\nHay que mantener los vectores actualizados cuando cambian los documentos. Una solución limpia es un proceso programado que, cada pocos minutos, revisa un estado de indexación por documento; guarda un hash del contenido para detectar cambios, y regenera los embeddings de los pendientes con cada modelo activo, por lotes. Así subir o editar contenido no exige ninguna acción manual, y se puede forzar un reindexado marcando el documento como pendiente.",
+      "puntos_clave": [
+        "pgvector da tipo vector y operadores de distancia en PostgreSQL",
+        "La dimensión de la columna debe coincidir con la del modelo",
+        "La consulta ordena por distancia y limita por umbral y número de resultados",
+        "Un hash del contenido detecta qué documentos hay que reindexar",
+        "Un proceso periódico por lotes automatiza la actualización"
+      ],
+      "cita_video": {
+        "inicio": "10:23",
+        "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=623s",
+        "que_cuenta": "Muestra cómo guarda los vectores en una tabla con pgvector, la consulta de cercanía y la función programada de indexado."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Diagrama con documentos, modelo de embedding, tabla de vectores y consulta; un reloj dispara el indexado de los documentos marcados como pendientes.",
+        "interaccion": "El usuario edita un documento y observa cómo cambia su hash, pasa a pendiente y se reindexa en el siguiente ciclo del temporizador.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "embeddings-vectoriales",
+        "metricas-de-distancia",
+        "chunking-de-documentos"
+      ],
+      "avisos_rigor": [
+        "El vídeo describe una implementación concreta sobre AWS; los intervalos y tamaños de lote son decisiones del autor, no estándares."
+      ]
+    },
+    {
+      "id": "chunking-de-documentos",
+      "titulo": "Chunking: dividir documentos en trozos con solapamiento",
+      "resumen": "Se parte cada documento largo en fragmentos antes de generar embeddings, para que cada vector represente un solo tema.",
+      "desarrollo": "Si se genera un único embedding para un documento que trata varios asuntos, el vector resultante es una mezcla difusa y se pierde precisión. El chunking divide el texto en trozos más pequeños y cada uno recibe su propio vector, asociado al documento de origen. Una consulta puede así quedar muy cerca de un fragmento teórico y lejos de otro práctico, y aun así devolver la lección correcta.\n\nLos trozos suelen solaparse un poco: el final de uno coincide con el inicio del siguiente. Así, una idea que cae justo en la frontera no se rompe y la consulta puede acertar con ambos fragmentos, conservando contexto compartido.\n\nExisten varias formas de cortar. Una es por número de tokens, que da trozos de tamaño similar salvo el último. Otra es respetar la estructura, por ejemplo un fragmento por cada sección bajo un título en markdown. No hay una receta única; tamaño, solapamiento y criterio de corte son parámetros que se ajustan midiendo cómo afectan a la calidad de la recuperación.",
+      "puntos_clave": [
+        "Un vector por documento entero diluye temas distintos",
+        "Cada trozo tiene su vector y apunta a su documento de origen",
+        "El solapamiento evita perder ideas en las fronteras",
+        "Se puede cortar por tokens o por secciones del documento",
+        "El tamaño y el criterio se ajustan con pruebas"
+      ],
+      "cita_video": {
+        "inicio": "21:51",
+        "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=1311s",
+        "que_cuenta": "Explica con un dibujo cómo se parten las lecciones en trozos solapados y las alternativas de corte."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un documento largo con secciones de colores que se corta en barras solapadas; cada barra genera un punto en un mapa vectorial.",
+        "interaccion": "Controles de tamaño de trozo y solapamiento; el usuario lanza una consulta y ve qué trozos y qué documento se recuperan.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "embeddings-vectoriales",
+        "busqueda-vectorial-pgvector",
+        "evaluacion-de-recuperacion"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "evaluacion-de-recuperacion",
+      "titulo": "Evaluación de la recuperación: recall y precisión",
+      "resumen": "Un conjunto de preguntas con la respuesta esperada permite medir si un sistema RAG recupera lo correcto y comparar configuraciones.",
+      "desarrollo": "Cambiar de modelo, de métrica o de tamaño de fragmento cambia lo que se recupera, y probar con unas cuantas preguntas a ojo no basta. La alternativa es construir un conjunto de pruebas: preguntas guardadas junto con los documentos que deberían aparecer. Se ejecuta todo el conjunto contra el sistema y se comparan los resultados reales con los esperados.\n\nDos medidas básicas sirven de guía. El recall indica qué parte de los documentos esperados aparece realmente entre los recuperados. La precisión indica qué parte de lo recuperado era pertinente, y lo que le falta hasta el cien por cien son falsos positivos. Con ambas se ve si una configuración recupera más aciertos o más ruido, y se registra cada ejecución con el modelo y los parámetros usados.\n\nEl conjunto de pruebas se debe alimentar con el tiempo, incluso con la opinión de los usuarios: un botón que permita marcar qué lección resolvió su duda genera datos reales. Así la mejora del sistema deja de ser intuición y pasa a ser un bucle de medir, cambiar y volver a medir.",
+      "puntos_clave": [
+        "Se guarda cada pregunta con los documentos que debería devolver",
+        "El recall mide cuántos de los esperados se recuperan",
+        "La precisión mide cuánto de lo devuelto era pertinente",
+        "Permite comparar modelos, métricas y tamaños de fragmento",
+        "El feedback de usuarios enriquece el conjunto de pruebas"
+      ],
+      "cita_video": {
+        "inicio": "25:51",
+        "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=1551s",
+        "que_cuenta": "Enseña un panel de evaluación con juego de pruebas, métricas de recall y precisión, y ideas para mejorarlo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos conjuntos superpuestos, documentos esperados y documentos recuperados, con la intersección resaltada y los porcentajes de recall y precisión calculados.",
+        "interaccion": "El usuario cambia el umbral de distancia o el número de resultados y observa cómo suben o bajan recall y precisión.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "rag-generacion-aumentada",
+        "metricas-de-distancia",
+        "chunking-de-documentos"
+      ],
+      "avisos_rigor": []
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "simbolo": "Pir",
+  "sinonimos": [
+    "pirámide de testing",
+    "pirámide de pruebas",
+    "test pyramid",
+    "pruebas unitarias",
+    "pruebas de integración",
+    "pruebas de extremo a extremo",
+    "e2e",
+    "unit tests",
+    "mock",
+    "mocks",
+    "testcontainers",
+    "trofeo de pruebas",
+    "camino feliz",
+    "caja negra"
+  ],
+  "resumen": "Las pruebas automáticas sustituyen a la comprobación manual y se clasifican por alcance: unitarias (una función), de integración (varias piezas juntas) y de extremo a extremo (la aplicación completa con un navegador). La pirámide propone muchas unitarias en la base y pocas de extremo a extremo arriba, por coste y velocidad. Es una heurística, y hay quien prefiere probar por la API y con dependencias reales.",
+  "desarrollo": "La primera prueba que todos hacemos es manual: abrir el navegador y comprobar a mano. No escala, porque cada cambio obliga a repetir comprobaciones viejas y gasta tiempo que una máquina podría ahorrar. Las pruebas automáticas convierten esos pasos en un programa que se ejecuta solo. Según qué ejerciten, se distinguen tres niveles. Las unitarias verifican una unidad de trabajo, normalmente una función: si a una suma le das uno y dos, debe devolver tres. Están muy pegadas al código y son rápidas. Las de integración comprueban que varias piezas colaboran, como una función que consulta una base de datos, llama a una web o lee un fichero. Las de extremo a extremo levantan la aplicación y un navegador y actúan como una persona, pulsando botones. Cada tipo apunta a una capa distinta y no se sustituyen entre sí; las herramientas dependen del lenguaje.\n\nLa pirámide de testing ordena esos niveles por coste. Las unitarias son baratas y rápidas, así que deben ser la mayoría. Las de integración necesitan simulaciones o incluso bases de datos y son más lentas, así que se escriben menos. Las de extremo a extremo son las más lentas y por tanto las menos numerosas. Visualmente, una base ancha de unitarias. Sirve para no acabar con una suite tan lenta que nadie quiere ejecutarla: un exceso de pruebas de extremo a extremo hace habitual esperar minutos u horas, y eso desincentiva lanzarlas a menudo. Pero es una heurística, no una ley, y la proporción exacta depende del sistema. Hay alternativas, como el trofeo de pruebas, que da más peso a la integración.\n\nUn tema relacionado es cómo se aísla una dependencia. Para probar una función que lee usuarios de una base de datos sin tenerla a mano, se sustituye por una falsa que devuelve datos controlados: un mock. Suele aprovechar el polimorfismo, de modo que la real y la falsa cumplen la misma interfaz y el código no distingue cuál usa. Es práctica muy extendida porque evita montar infraestructura. La alternativa es que la propia prueba arranque la base real en un contenedor, vacía, la rellene con lo necesario y la deseche; hay bibliotecas pensadas para ello. Sus defensores señalan que mantener una simulación obliga a actualizarla cada vez que cambia lo simulado y da una seguridad falsa, porque pasa contra algo que quizá se comporta distinto. El precio es la velocidad y algo más de preparación.\n\nEl mismo autor propone también probar el sistema desde fuera, llamando a los endpoints como lo haría un cliente. Las pruebas unitarias están muy acopladas a la estructura interna: si una refactorización elimina una función, hay que reescribir sus pruebas, aunque a quien usa la API no le importe cómo está organizada por dentro. Una prueba que crea un usuario llamando a una ruta y lo comprueba con otra permite cambiar controladores o toda la arquitectura sin tocarla. El conjunto resulta más pequeño y estable y se centra en lo que no puede fallar. La idea útil es valorar las pruebas por su capacidad de proteger el comportamiento visible, no por su cantidad.",
+  "idea": "Las pruebas automáticas sustituyen a la comprobación manual y se clasifican por alcance. La pirámide propone muchas unitarias en la base y pocas de extremo a extremo arriba.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Una pirámide: base ancha, punta fina",
+        "texto": "Abajo, **muchas unitarias**, baratas y rápidas. Arriba, **pocas de extremo a extremo**, las más lentas.",
+        "icono": "capas"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "La prueba manual no escala",
+      "texto": "Abrir el navegador y comprobar a mano obliga a repetir comprobaciones viejas con cada cambio, y gasta tiempo que una máquina podría ahorrar."
+    },
+    {
+      "titulo": "Se automatiza en un programa",
+      "texto": "Las pruebas automáticas convierten esos pasos en un programa que se ejecuta solo."
+    },
+    {
+      "titulo": "Tres niveles según lo que ejercitan",
+      "texto": "Unitarias (una función), de integración (varias piezas) y de extremo a extremo (la aplicación con un navegador). Cada una apunta a una capa distinta y no se sustituyen."
+    },
+    {
+      "titulo": "Se ordenan por coste",
+      "texto": "Las baratas y rápidas, la mayoría; las lentas, las menos: una base ancha de unitarias."
+    },
+    {
+      "titulo": "Para no ahogarse en la espera",
+      "texto": "Con demasiadas de extremo a extremo se espera minutos u horas, y eso desincentiva lanzarlas a menudo."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Los tres niveles",
+    "columnas": [
+      "Unitaria",
+      "Integración",
+      "Extremo a extremo"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué prueba",
+        "valores": [
+          "Una unidad de trabajo, normalmente una función: a una suma le das uno y dos y debe devolver tres",
+          "Que varias piezas colaboran: una función que consulta una base de datos, llama a una web o lee un fichero",
+          "Levanta la aplicación y un navegador y actúa como una persona, pulsando botones"
+        ]
+      },
+      {
+        "criterio": "Velocidad y coste",
+        "valores": [
+          "Muy pegada al código, rápida y barata",
+          "Necesita simulaciones o incluso bases de datos: más lenta",
+          "La más lenta"
+        ]
+      },
+      {
+        "criterio": "Cuántas",
+        "valores": [
+          "La mayoría",
+          "Menos",
+          "Las menos"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Tomar la pirámide por una ley",
+    "texto": "Es una **heurística**, no una ley, y la proporción exacta depende del sistema. Hay alternativas, como el trofeo de pruebas, que da más peso a la integración."
+  },
+  "cuando": {
+    "si": [
+      "Quieres que la suite siga siendo **rápida** y se ejecute a menudo.",
+      "Quieres cubrir cada capa: cada tipo de prueba apunta a una distinta.",
+      "Quieres valorar las pruebas por su capacidad de **proteger el comportamiento visible**, no por su cantidad."
+    ],
+    "no": [
+      "Definir «unitaria» como una función es una simplificación: algunas escuelas la entienden como un comportamiento o un módulo.",
+      "Preferir contenedores a mocks y probar por la API son opiniones del autor; muchos equipos defienden los mocks."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Mock o base real en un contenedor",
+      "texto": "Un mock es una dependencia falsa que cumple la misma interfaz (polimorfismo) y evita montar infraestructura. La alternativa: la prueba arranca la base real en un contenedor, la rellena y la desecha. Sus defensores dicen que una simulación hay que mantenerla y da falsa seguridad; el precio es velocidad y preparación."
+    },
+    {
+      "titulo": "Probar el sistema desde fuera",
+      "texto": "Llamar a los endpoints como un cliente. Las unitarias se acoplan a la estructura interna: si una refactorización elimina una función, hay que reescribir sus pruebas. Una que crea un usuario por una ruta y lo comprueba con otra permite cambiar controladores o la arquitectura entera sin tocarla."
+    }
+  ],
+  "puntos_clave": [
+    "La prueba manual no escala; la automática convierte esos pasos en un programa",
+    "Unitaria: una función, rápida; integración: varias piezas o sistemas externos; extremo a extremo: usuario simulado con navegador",
+    "La pirámide pide muchas unitarias y pocas de extremo a extremo, por coste y velocidad",
+    "Es una heurística de coste, no una regla fija",
+    "Un mock simula una dependencia; la alternativa es levantar la real en un contenedor, con más fiabilidad y menos velocidad",
+    "Probar por los endpoints permite refactorizar sin reescribir las pruebas"
+  ],
+  "matices": [
+    "La pirámide la popularizó Mike Cohn en «Succeeding with Agile» (2009). El trofeo de pruebas, que da más peso a la integración, lo propuso Kent C. Dodds; el vídeo no lo nombra.",
+    "El vídeo no cubre el coste en tiempo y recursos de integración continua al levantar contenedores en cada ejecución, ni que probar por la API funciona peor en bibliotecas sin interfaz externa clara."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una pirámide de tres niveles con barras de tiempo de ejecución por nivel, junto a tres círculos concéntricos (función, módulo con dependencias, aplicación con navegador) que señalan qué abarca cada prueba. Debajo, una API como caja con endpoints visibles y una estructura interna oculta que cambia, con pruebas que solo tocan los endpoints.",
+    "interaccion": "El usuario ajusta cuántas pruebas hay en cada nivel y ve cómo crece el tiempo total de ejecución; refactoriza la estructura interna y comprueba qué pruebas se rompen en una suite acoplada y cuáles resisten por la API."
+  },
+  "omitido": []
+}

@@ -1,0 +1,159 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Three levels of tests stacked: at the top end-to-end tests, few and slow; in the middle integration tests; at the bottom unit tests, many and very fast. With the pyramid split the whole suite takes a few minutes; with the inverted split, the ice-cream cone, it takes hours. The figures are examples.",
+    "resolucion": "The higher up, the more each test costs to run and maintain. That is why a wide base of small, fast tests is best, with a few large tests that check only the essentials.",
+    "controles": [
+      {
+        "id": "reparto",
+        "etiqueta": "How the tests are split",
+        "opciones": [
+          {
+            "id": "piramide",
+            "etiqueta": "Pyramid"
+          },
+          {
+            "id": "cono",
+            "etiqueta": "Ice-cream cone",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "e2e",
+                  "w": 84,
+                  "sub": "200 tests · 2 min each"
+                },
+                {
+                  "id": "integ",
+                  "w": 60,
+                  "sub": "40 tests · 20 s each"
+                },
+                {
+                  "id": "unit",
+                  "w": 36,
+                  "sub": "10 tests · 5 ms each"
+                },
+                {
+                  "id": "total",
+                  "sub": "≈ 7 hours, and they often fail for no reason"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "In the cone, most are end-to-end tests: slow and fragile.",
+                  "activos": [
+                    "e2e"
+                  ]
+                },
+                {
+                  "texto": "Few integration tests and almost no unit tests.",
+                  "activos": [
+                    "integ",
+                    "unit"
+                  ]
+                },
+                {
+                  "texto": "Every change means waiting hours, and when one fails it is hard to find out why.",
+                  "activos": [
+                    "total"
+                  ],
+                  "estados": {
+                    "e2e": "error"
+                  }
+                },
+                {
+                  "texto": "With so many slow tests, the team ends up not running them, and the reason for having them is lost.",
+                  "estados": {
+                    "e2e": "error",
+                    "total": "error"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "e2e",
+        "x": 50,
+        "y": 16,
+        "w": 36,
+        "etiqueta": "End-to-end",
+        "sub": "10 tests · 2 min each",
+        "movil": [
+          50,
+          16
+        ]
+      },
+      {
+        "id": "integ",
+        "x": 50,
+        "y": 42,
+        "w": 60,
+        "etiqueta": "Integration",
+        "sub": "40 tests · 20 s each",
+        "movil": [
+          50,
+          42
+        ]
+      },
+      {
+        "id": "unit",
+        "x": 50,
+        "y": 68,
+        "w": 84,
+        "etiqueta": "Unit",
+        "sub": "200 tests · 5 ms each",
+        "movil": [
+          50,
+          68
+        ]
+      },
+      {
+        "id": "total",
+        "x": 50,
+        "y": 92,
+        "w": 90,
+        "etiqueta": "Full suite",
+        "sub": "≈ 21 minutes, most of it at the top",
+        "rol": "acento",
+        "movil": [
+          50,
+          92
+        ]
+      }
+    ],
+    "enlaces": [],
+    "pasos": [
+      {
+        "texto": "The base is many unit tests: they check one isolated piece and take milliseconds.",
+        "activos": [
+          "unit"
+        ]
+      },
+      {
+        "texto": "In the middle, integration tests: fewer, they check pieces working together and take seconds.",
+        "activos": [
+          "integ"
+        ]
+      },
+      {
+        "texto": "At the top, end-to-end tests: few, they run through the whole application and take minutes.",
+        "activos": [
+          "e2e"
+        ]
+      },
+      {
+        "texto": "The whole suite fits in a few minutes and almost every test gives a quick answer.",
+        "activos": [
+          "total"
+        ],
+        "estados": {
+          "total": "ok"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Una fila con quien llama, una barrera de autenticación, una de autorización y el recurso, un pedido. La autenticación averigua quién es; la autorización comprueba qué puede hacer. Un anónimo se detiene en la primera con un 401; Ana entra a su pedido; y si Ana pide el pedido de Luis pasa la primera pero se detiene en la segunda con un 403.",
+    "resolucion": "Autenticación y autorización son preguntas distintas y en ese orden: saber quién eres (401) no equivale a poder tocar un dato (403).",
+    "controles": [
+      {
+        "id": "caso",
+        "etiqueta": "Quién llama y qué pide",
+        "opciones": [
+          {
+            "id": "ana",
+            "etiqueta": "Ana, su pedido"
+          },
+          {
+            "id": "ajeno",
+            "etiqueta": "Ana, el de Luis",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Ana pide su propio pedido y envía sus credenciales con la petición.",
+                  "mensajes": [
+                    {
+                      "de": "quien",
+                      "a": "authn",
+                      "etiqueta": "petición + clave"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Autenticación: comprueba quién es. Las credenciales valen, así que la identidad es Ana. Aún no se sabe qué puede hacer.",
+                  "activos": [
+                    "authn"
+                  ],
+                  "estados": {
+                    "authn": "ok"
+                  },
+                  "sub": {
+                    "authn": "identidad: Ana"
+                  }
+                },
+                {
+                  "texto": "Ana pide ahora el pedido de Luis. La autenticación no cambia: sigue siendo Ana, y eso no basta.",
+                  "mensajes": [
+                    {
+                      "de": "authn",
+                      "a": "authz",
+                      "etiqueta": "Ana → pedido 2"
+                    }
+                  ],
+                  "activos": [
+                    "authz"
+                  ],
+                  "estados": {
+                    "authn": "ok"
+                  }
+                },
+                {
+                  "texto": "Autorización: el pedido 2 es de Luis y Ana no tiene permiso. Se corta con 403: sabemos quién eres, pero no puedes.",
+                  "estados": {
+                    "authn": "ok",
+                    "authz": "error"
+                  },
+                  "sub": {
+                    "authz": "Ana: pedido 2 ✗"
+                  }
+                },
+                {
+                  "texto": "Sin esta comprobación de propiedad, cualquier usuario identificado podría leer los datos de otro: es el agujero clásico.",
+                  "activos": [
+                    "authz",
+                    "pedido"
+                  ],
+                  "estados": {
+                    "authn": "ok",
+                    "authz": "error"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "anonimo",
+            "etiqueta": "Un anónimo",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Un visitante anónimo pide el pedido 1 sin enviar credenciales.",
+                  "mensajes": [
+                    {
+                      "de": "quien",
+                      "a": "authn",
+                      "etiqueta": "petición"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Autenticación: no hay identidad que comprobar. Se corta con 401: no sé quién eres.",
+                  "activos": [
+                    "authn"
+                  ],
+                  "estados": {
+                    "authn": "error",
+                    "authz": "atenuado",
+                    "pedido": "atenuado"
+                  },
+                  "sub": {
+                    "authn": "sin identidad"
+                  }
+                },
+                {
+                  "texto": "La autorización ni se consulta: sin saber quién pide, no hay nada que permitir.",
+                  "estados": {
+                    "authn": "error",
+                    "authz": "atenuado",
+                    "pedido": "atenuado"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "quien",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Quien llama",
+        "tipo": "ficha"
+      },
+      {
+        "id": "authn",
+        "x": 36,
+        "y": 50,
+        "etiqueta": "Autenticación",
+        "sub": "¿quién eres?",
+        "rol": "acento"
+      },
+      {
+        "id": "authz",
+        "x": 63,
+        "y": 50,
+        "etiqueta": "Autorización",
+        "sub": "¿qué puedes?",
+        "rol": "acento"
+      },
+      {
+        "id": "pedido",
+        "x": 90,
+        "y": 50,
+        "etiqueta": "Pedido",
+        "tipo": "cilindro",
+        "sub": "datos"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "quien",
+        "a": "authn"
+      },
+      {
+        "de": "authn",
+        "a": "authz"
+      },
+      {
+        "de": "authz",
+        "a": "pedido"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Ana pide su propio pedido y envía sus credenciales con la petición.",
+        "mensajes": [
+          {
+            "de": "quien",
+            "a": "authn",
+            "etiqueta": "petición + clave"
+          }
+        ]
+      },
+      {
+        "texto": "Autenticación: comprueba quién es. Las credenciales valen, así que la identidad es Ana. Aún no se sabe qué puede hacer.",
+        "activos": [
+          "authn"
+        ],
+        "estados": {
+          "authn": "ok"
+        },
+        "sub": {
+          "authn": "identidad: Ana"
+        }
+      },
+      {
+        "texto": "Autorización: consulta los permisos. El pedido 1 es de Ana, así que puede leerlo.",
+        "mensajes": [
+          {
+            "de": "authn",
+            "a": "authz",
+            "etiqueta": "Ana → pedido 1"
+          }
+        ],
+        "activos": [
+          "authz"
+        ],
+        "estados": {
+          "authn": "ok",
+          "authz": "ok"
+        },
+        "sub": {
+          "authz": "Ana: pedido 1 ✓"
+        }
+      },
+      {
+        "texto": "Pasa las dos barreras y llega al recurso: respuesta 200 con el pedido de Ana.",
+        "mensajes": [
+          {
+            "de": "authz",
+            "a": "pedido",
+            "etiqueta": "lee pedido 1"
+          }
+        ],
+        "estados": {
+          "authn": "ok",
+          "authz": "ok"
+        }
+      }
+    ]
+  }
+}

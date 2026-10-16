@@ -1,0 +1,301 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A query on the left and five database types on the right: relational, document, key-value, graph and time series. Depending on the chosen query —by identifier, friends of friends or hourly average— some families answer it directly and others must scan everything.",
+    "resolucion": "There is no best database: each family is optimized for a kind of question. You choose according to the queries you will have to answer.",
+    "controles": [
+      {
+        "id": "consulta",
+        "etiqueta": "Query",
+        "opciones": [
+          {
+            "id": "id",
+            "etiqueta": "By identifier"
+          },
+          {
+            "id": "amigos",
+            "etiqueta": "Friends of friends",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "consulta",
+                  "sub": "friends of friends"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The question: who are the friends of Ana’s friends? It depends on relationships, not on a single record.",
+                  "activos": [
+                    "consulta"
+                  ]
+                },
+                {
+                  "texto": "In a graph, relationships come first: you hop from Ana to her friends and from there to theirs.",
+                  "mensajes": [
+                    {
+                      "de": "consulta",
+                      "a": "grafo",
+                      "etiqueta": "2 hops"
+                    }
+                  ],
+                  "estados": {
+                    "grafo": "ok"
+                  },
+                  "sub": {
+                    "grafo": "follows links"
+                  }
+                },
+                {
+                  "texto": "In relational you join the friendships table with itself, and each extra hop is another join. In key-value and time series there is no way to ask it.",
+                  "mensajes": [
+                    {
+                      "de": "consulta",
+                      "a": "rel",
+                      "etiqueta": "JOIN"
+                    }
+                  ],
+                  "estados": {
+                    "rel": "atenuado",
+                    "kv": "error",
+                    "serie": "error",
+                    "doc": "atenuado"
+                  },
+                  "sub": {
+                    "rel": "joins",
+                    "kv": "scans all",
+                    "serie": "scans all",
+                    "doc": "nested"
+                  }
+                },
+                {
+                  "texto": "When connections are what matter, the graph wins; for other questions you pay for the trip.",
+                  "activos": [
+                    "grafo"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "hora",
+            "etiqueta": "Hourly average",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "consulta",
+                  "sub": "hourly average"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The question: average temperature per hour over a month. Millions of readings ordered in time.",
+                  "activos": [
+                    "consulta"
+                  ]
+                },
+                {
+                  "texto": "A time-series database stores readings by time and groups by interval natively.",
+                  "mensajes": [
+                    {
+                      "de": "consulta",
+                      "a": "serie",
+                      "etiqueta": "per hour"
+                    }
+                  ],
+                  "estados": {
+                    "serie": "ok"
+                  },
+                  "sub": {
+                    "serie": "groups by time"
+                  }
+                },
+                {
+                  "texto": "Relational can do it, but with huge tables and lots of indexes. Key-value and graph are not designed for aggregating.",
+                  "estados": {
+                    "rel": "atenuado",
+                    "kv": "error",
+                    "grafo": "error",
+                    "doc": "atenuado"
+                  },
+                  "sub": {
+                    "rel": "aggregates, but slow",
+                    "kv": "scans all",
+                    "grafo": "scans all",
+                    "doc": "aggregates, but slow"
+                  }
+                },
+                {
+                  "texto": "Each family is good at its own thing: here the access pattern (time plus aggregate) decides.",
+                  "activos": [
+                    "serie"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "proporcion": [
+      1.7777777777777777,
+      0.8333333333333334
+    ],
+    "elementos": [
+      {
+        "id": "consulta",
+        "x": 14,
+        "y": 50,
+        "etiqueta": "Query",
+        "sub": "user 42",
+        "rol": "acento",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "rel",
+        "x": 82,
+        "y": 10,
+        "etiqueta": "Relational",
+        "movil": [
+          27,
+          30
+        ]
+      },
+      {
+        "id": "doc",
+        "x": 82,
+        "y": 30,
+        "etiqueta": "Documents",
+        "movil": [
+          73,
+          30
+        ]
+      },
+      {
+        "id": "kv",
+        "x": 82,
+        "y": 50,
+        "etiqueta": "Key-value",
+        "movil": [
+          27,
+          54
+        ]
+      },
+      {
+        "id": "grafo",
+        "x": 82,
+        "y": 70,
+        "etiqueta": "Graph",
+        "movil": [
+          73,
+          54
+        ]
+      },
+      {
+        "id": "serie",
+        "x": 82,
+        "y": 90,
+        "etiqueta": "Time series",
+        "movil": [
+          50,
+          78
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "consulta",
+        "a": "rel",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "consulta",
+        "a": "doc",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "consulta",
+        "a": "kv",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "consulta",
+        "a": "grafo",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "consulta",
+        "a": "serie",
+        "tipo": "linea",
+        "estilo": "punteado"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The question is simple: give me user 42. There is an identifier and a single record is wanted.",
+        "activos": [
+          "consulta"
+        ]
+      },
+      {
+        "texto": "Key-value answers it with one direct access by key. It is what it does best.",
+        "mensajes": [
+          {
+            "de": "consulta",
+            "a": "kv",
+            "etiqueta": "get(42)"
+          }
+        ],
+        "estados": {
+          "kv": "ok"
+        },
+        "sub": {
+          "kv": "direct access"
+        }
+      },
+      {
+        "texto": "Relational and documents do too: an index on id takes them to the row or the document.",
+        "mensajes": [
+          {
+            "de": "consulta",
+            "a": "rel"
+          },
+          {
+            "de": "consulta",
+            "a": "doc"
+          }
+        ],
+        "estados": {
+          "rel": "ok",
+          "doc": "ok",
+          "kv": "ok"
+        },
+        "sub": {
+          "rel": "index",
+          "doc": "index"
+        }
+      },
+      {
+        "texto": "Graph and time series are not designed for this: without a useful structure they would have to scan everything.",
+        "estados": {
+          "grafo": "error",
+          "serie": "error",
+          "rel": "ok",
+          "doc": "ok",
+          "kv": "ok"
+        },
+        "sub": {
+          "grafo": "scans all",
+          "serie": "scans all"
+        }
+      }
+    ]
+  }
+}

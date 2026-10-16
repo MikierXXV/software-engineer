@@ -1,0 +1,107 @@
+{
+  "video": {
+    "id": "GehWsIr6oFo",
+    "titulo": "Todos los Paradigmas de Programación, explicados en 14 minutos",
+    "url": "https://www.youtube.com/watch?v=GehWsIr6oFo",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "church-y-turing-dos-modelos-de-computo",
+      "titulo": "Church y Turing: dos formas de definir qué es calcular",
+      "resumen": "El cálculo lambda de Church y la máquina de Turing son dos modelos distintos que describen lo mismo: lo que se puede computar. De ellos descienden la programación funcional y la imperativa.",
+      "desarrollo": "Desde principios del siglo XX las matemáticas arrastraban una crisis de fundamentos: habían aparecido paradojas en la teoría de conjuntos y se buscaba una base formal sólida. En ese clima, Alonzo Church y Alan Turing intentaron responder a una misma pregunta: qué significa calcular algo.\n\nChurch lo resolvió con un sistema puramente matemático, el cálculo lambda, donde calcular consiste en aplicar funciones y sustituir símbolos. Turing propuso una máquina abstracta con una cinta infinita sobre la que se lee y escribe, desplazando una posición activa, lo que se parece bastante más a un ordenador real. Aunque partían de ideas opuestas, ambos modelos resultaron equivalentes en poder expresivo, y ambos llevaron a concluir que existen problemas que ningún procedimiento general puede decidir, como el problema de la parada.\n\nEsa equivalencia explica la expresión «completo en Turing»: cualquier lenguaje que alcance ese nivel resuelve exactamente la misma clase de problemas. La diferencia entre las dos escuelas no es de capacidad sino de estilo, y de ella se desprende la primera gran bifurcación: la rama funcional heredera de Church y la rama imperativa heredera de Turing.",
+      "puntos_clave": [
+        "Church: cálculo lambda, funciones y sustitución de símbolos",
+        "Turing: máquina con cinta infinita y estado",
+        "Ambos modelos tienen el mismo poder de cómputo",
+        "Ambos demuestran que hay problemas indecidibles, como el de la parada",
+        "De Church salen los lenguajes funcionales; de Turing, los imperativos"
+      ],
+      "cita_video": {
+        "inicio": "02:04",
+        "url": "https://www.youtube.com/watch?v=GehWsIr6oFo&t=124s",
+        "que_cuenta": "Presenta a Church y Turing como respuestas distintas a la crisis de fundamentos y las vincula con las dos grandes ramas de lenguajes."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos paneles paralelos que calculan la misma suma: a la izquierda reducciones lambda paso a paso, a la derecha una cinta que se lee y se escribe.",
+        "interaccion": "El usuario avanza ambos cálculos y comprueba que terminan en el mismo resultado por caminos distintos.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "origen-del-paradigma-logico-prolog",
+        "origen-de-la-orientacion-a-objetos"
+      ],
+      "avisos_rigor": [
+        "Se afirma que este resultado es el origen del problema P versus NP; la relación es lejana, pues P vs NP trata de eficiencia y no de decidibilidad.",
+        "Se atribuye a ambos la misma conclusión sobre el problema de decisión; técnicamente Church y Turing lo demostraron cada uno con su modelo y en artículos separados."
+      ]
+    },
+    {
+      "id": "origen-del-paradigma-logico-prolog",
+      "titulo": "El paradigma lógico y el nacimiento de Prolog",
+      "resumen": "Prolog surgió para procesar lenguaje natural, separando los hechos y reglas de la forma de resolverlos. Se pregunta al programa y este deduce la respuesta.",
+      "desarrollo": "A finales de los sesenta, quienes investigaban el procesamiento del lenguaje natural chocaban con un problema: las frases humanas expresan relaciones, no secuencias de pasos. Dada una oración como «Juan dio un libro a María», una persona deduce quién da, qué se da y quién recibe, pero no hay una receta paso a paso que se programe cómodamente en un lenguaje imperativo.\n\nLa solución vino de combinar ese trabajo con una estrategia de Robert Kowalski, que dividía la programación en dos mitades: por un lado los hechos y las reglas, y por otro el mecanismo que busca soluciones, basado en retroceso (backtracking) para explorar alternativas. De ahí nació Prolog en 1972, creado en Marsella por Alain Colmerauer y Philippe Roussel.\n\nCon Prolog se anotan hechos, como que Juan engendró a María y María a Ana, y se añade una regla de parentesco: alguien es abuelo de otra persona cuando hay una persona intermedia que es hija suya y progenitora de la segunda. Con eso se consulta de quién es abuelo Juan y el sistema deduce a Ana. Este estilo se usó en la inteligencia artificial simbólica de la época, con ontologías y motores de reglas, bastante alejada de las redes neuronales actuales.",
+      "puntos_clave": [
+        "El lenguaje natural expresa relaciones, no pasos secuenciales",
+        "Kowalski separa la lógica (hechos y reglas) de la resolución",
+        "La búsqueda usa retroceso para probar alternativas",
+        "Prolog aparece en 1972 como lenguaje de paradigma lógico",
+        "Alimentó la IA simbólica de reglas y ontologías"
+      ],
+      "cita_video": {
+        "inicio": "05:44",
+        "url": "https://www.youtube.com/watch?v=GehWsIr6oFo&t=344s",
+        "que_cuenta": "Explica el problema del lenguaje natural, la aportación de Kowalski y cómo se declara un abuelo en Prolog."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de búsqueda para la consulta «¿de quién es abuelo Juan?» que muestra cómo se prueban reglas y se retrocede cuando una rama falla.",
+        "interaccion": "El usuario añade hechos y ve cómo aparecen o desaparecen respuestas, y puede recorrer la búsqueda paso a paso.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "church-y-turing-dos-modelos-de-computo",
+        "origen-de-la-orientacion-a-objetos"
+      ],
+      "avisos_rigor": [
+        "El vídeo coloca a Prolog bajo la rama funcional de la taxonomía de Van Roy; es una lectura de ese diagrama y no una filiación histórica directa.",
+        "Los nombres de los investigadores se pronuncian de forma imprecisa en la narración; conviene contrastarlos antes de citarlos."
+      ]
+    },
+    {
+      "id": "origen-de-la-orientacion-a-objetos",
+      "titulo": "Alan Kay y el origen de la orientación a objetos",
+      "resumen": "Alan Kay acuñó el término «orientación a objetos» y lo plasmó en Smalltalk para hacer los programas grandes más comprensibles y capaces de modelar la realidad. Su creador no consideraba que C++ o Java siguieran su idea.",
+      "desarrollo": "Mientras la programación imperativa crecía en la industria, los programas largos escritos en lenguajes como C se volvían difíciles de mantener y de razonar. Alan Kay, con formación tanto en matemáticas como en biología molecular, buscó un enfoque más humano: que las personas entendieran a las máquinas, no solo que las máquinas se entendieran entre sí.\n\nSu grupo de investigación gozaba de libertad para investigar sin presiones comerciales, y allí surgió Smalltalk. En él todo son objetos que se envían mensajes. Las clases y los objetos ya existían en Simula 67, de Dahl y Nygaard, que Kay tomó como inspiración; lo propio de Smalltalk es llevar el paso de mensajes al centro. La meta era un lenguaje expresivo, legible y apto para representar el mundo real.\n\nLa historia tiene una paradoja. Kay sostenía que lenguajes como C++ y Java se alejan de su visión y que sus objetos son más bien estructuras de datos con funciones añadidas; llegó a decir que C++ no estaba en su mente cuando acuñó el término. Para él, lo esencial era el paso de mensajes entre objetos autónomos. Esto matiza la idea de que Java o TypeScript sean la plasmación directa de aquel paradigma.",
+      "puntos_clave": [
+        "Los programas imperativos grandes eran difíciles de mantener",
+        "Smalltalk introduce clases, objetos y mensajes",
+        "Objetivo: un lenguaje legible que modele la vida real",
+        "Kay rechaza que C++ o Java sean realmente orientados a objetos",
+        "Lo esencial para Kay es el paso de mensajes entre objetos"
+      ],
+      "cita_video": {
+        "inicio": "11:28",
+        "url": "https://www.youtube.com/watch?v=GehWsIr6oFo&t=688s",
+        "que_cuenta": "Cuenta cómo nació Smalltalk y por qué su autor discrepa de la orientación a objetos de C++ y Java."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un conjunto de objetos como cajas que se envían mensajes con flechas, frente a una estructura de datos con funciones pegadas al lado.",
+        "interaccion": "El usuario envía un mensaje a un objeto y ve cómo este decide qué hacer; compara con llamar a una función que manipula datos expuestos.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "church-y-turing-dos-modelos-de-computo",
+        "origen-del-paradigma-logico-prolog"
+      ],
+      "avisos_rigor": [
+        "Las declaraciones de Kay son una opinión de su autor sobre qué cuenta como orientación a objetos, y el vídeo las presenta como la postura fiel; otras escuelas definen el paradigma de forma distinta.",
+        "El vídeo atribuye una cita a 1997 sin dar la referencia exacta."
+      ]
+    }
+  ]
+}

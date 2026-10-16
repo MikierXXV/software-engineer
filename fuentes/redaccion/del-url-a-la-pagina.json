@@ -1,0 +1,125 @@
+{
+  "simbolo": "URL",
+  "sinonimos": [
+    "DNS",
+    "resolución de nombres",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "motor de renderizado",
+    "ruta crítica de renderizado",
+    "navegador"
+  ],
+  "resumen": "Desde que se escribe una dirección hasta que aparece la página, el navegador averigua qué servidor responde, descarga el documento y sus recursos y los convierte en imagen. Tres lenguajes se reparten el trabajo: HTML para la estructura, CSS para el aspecto y JavaScript para el comportamiento.",
+  "desarrollo": "Cuando escribes una dirección, el navegador aún no sabe a qué máquina preguntar. Primero consulta el sistema de nombres de dominio (DNS), que funciona como una agenda: traduce un nombre legible en la dirección IP del servidor. Con esa dirección pide el documento HTML, lo lee de arriba abajo y, a medida que encuentra referencias a hojas de estilo, scripts e imágenes, las solicita también. Cuando tiene lo necesario, el motor de renderizado calcula dónde va cada cosa y la dibuja en pantalla.\n\nEl trabajo no termina al pintar: la página sigue viva y tiene que reaccionar a clics, a pulsaciones de teclado y a animaciones. Para eso se reparten los papeles tres lenguajes. HTML es el plano del edificio: dice que hay una cabecera, un menú y una zona central. CSS es el acabado: colores, tamaños, separaciones y posiciones. Mantenerlos aparte permite vestir el mismo plano con aspectos muy distintos sin tocar su contenido. JavaScript es lo que se mueve: detecta que alguien ha pulsado un botón y decide qué ocurre, por ejemplo abrir un formulario o lanzar algo cuando vence un temporizador.\n\nConocer este recorrido sirve sobre todo para diagnosticar. Una página que no carga puede fallar al resolver el nombre, al descargar un recurso, al interpretar los estilos o al ejecutar el código; quien solo conoce herramientas y no la secuencia no sabe en qué fase buscar. Las piezas siguientes de la familia (el DOM, el bucle de eventos y las estrategias de renderizado) detallan lo que aquí aparece solo como una línea.",
+  "idea": "Al escribir una dirección, el navegador resuelve el nombre con el DNS, descarga el HTML y sus recursos y dibuja la página; conocer la secuencia ayuda a ver dónde falla.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Plano, acabado y mecanismos",
+        "texto": "**HTML** es el plano del edificio: una cabecera, un menú, una zona central. **CSS** es el acabado: colores, tamaños y posiciones. **JavaScript** es lo que se mueve: detecta que alguien pulsa un botón y decide qué ocurre.",
+        "icono": "fabrica"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Primero, el nombre",
+      "texto": "El navegador aún no sabe a qué máquina preguntar. Consulta el sistema de nombres de dominio (**DNS**), que funciona como una agenda: traduce un nombre legible en la **dirección IP** del servidor."
+    },
+    {
+      "titulo": "Pide el HTML y lo que cita",
+      "texto": "Con esa dirección pide el documento HTML, lo lee de arriba abajo y, a medida que encuentra hojas de estilo, scripts e imágenes, las solicita también."
+    },
+    {
+      "titulo": "Se calcula y se dibuja",
+      "texto": "Cuando tiene lo necesario, el motor de renderizado calcula dónde va cada cosa y la dibuja en pantalla."
+    },
+    {
+      "titulo": "La página sigue viva",
+      "texto": "El trabajo no termina al pintar: tiene que reaccionar a clics, pulsaciones de teclado y animaciones. Para eso se reparten los papeles tres lenguajes."
+    },
+    {
+      "titulo": "Cada fase puede fallar",
+      "texto": "Una página que no carga puede fallar al resolver el nombre, al descargar un recurso, al interpretar los estilos o al ejecutar el código."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Tres lenguajes, tres papeles",
+    "columnas": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "filas": [
+      {
+        "criterio": "Es como",
+        "valores": [
+          "El plano del edificio",
+          "El acabado",
+          "Lo que se mueve"
+        ]
+      },
+      {
+        "criterio": "Dice",
+        "valores": [
+          "Que hay una cabecera, un menú y una zona central",
+          "Colores, tamaños, separaciones y posiciones",
+          "Qué ocurre cuando alguien pulsa un botón o vence un temporizador"
+        ]
+      },
+      {
+        "criterio": "Ejemplo",
+        "valores": [
+          "La estructura de la página",
+          "Un modo oscuro: el mismo HTML con otras reglas de color",
+          "Abrir un formulario o lanzar algo al vencer un temporizador"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Conocer herramientas, no la secuencia",
+    "texto": "Quien solo conoce herramientas y no el recorrido **no sabe en qué fase buscar** cuando algo falla: nombre, descarga, estilos o código. Pruébalo en la máquina: «Qué falla» → «DNS»."
+  },
+  "cuando": {
+    "si": [
+      "Una página no carga y quieres saber **en qué fase** mirar.",
+      "Quieres que el mismo HTML se vista con otro aspecto: separa estilo y estructura."
+    ],
+    "no": [
+      "Es una vista simplificada: entre la IP y el pintado hay más pasos, como la conexión, el cifrado y las cachés.",
+      "El orden real no es estrictamente lineal: el navegador pide recursos mientras aún interpreta el documento."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Por qué separar estilo y estructura",
+      "texto": "Mantener HTML y CSS aparte permite vestir el mismo plano con aspectos muy distintos sin tocar su contenido."
+    },
+    {
+      "titulo": "Lo que viene después",
+      "texto": "Las piezas siguientes de la familia —el DOM, el bucle de eventos y las estrategias de renderizado— detallan lo que aquí aparece solo como una línea."
+    }
+  ],
+  "puntos_clave": [
+    "El DNS convierte el nombre del sitio en la IP del servidor al que se pregunta",
+    "El navegador descarga el HTML, pide los recursos que cita y los renderiza",
+    "HTML describe la estructura; CSS, el aspecto; JavaScript, el comportamiento",
+    "Separar estilo y estructura permite reutilizar el mismo HTML con otra apariencia",
+    "Saber en qué fase del recorrido falla algo es lo que distingue entender de usar herramientas"
+  ],
+  "matices": [
+    "El DNS rara vez se consulta desde cero: el sistema y el navegador guardan las respuestas un tiempo, y por eso un cambio de DNS tarda en notarse.",
+    "«Se calcula y se dibuja» agrupa varias fases —construir el DOM y los estilos, calcular la disposición y pintar— que el vídeo no separa."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una línea temporal con las fases DNS, descarga del HTML, carga de recursos, renderizado e interacción, cada una con su duración sobre una barra.",
+    "interaccion": "El usuario hace fallar una fase (nombre sin resolver, hoja de estilo ausente, script con error) y ve qué parte de la página se rompe y en qué punto de la línea se detiene todo."
+  },
+  "omitido": []
+}

@@ -1,0 +1,583 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Five ideas of object-oriented programming, one per tab. Class and instances: an Animal mold produces objects with their own state. Encapsulation: an account's balance can only be changed through a method that validates. Abstraction: the client uses a Storage interface with three interchangeable implementations. Inheritance: Dog and Bird inherit what's common from Animal and add their own. Polymorphism: a move function works with any animal, and a new animal doesn't change it.",
+    "resolucion": "A class is a mold, an object groups state and behavior, and what is hidden or generalized is what lets you change one piece without the others noticing.",
+    "controles": [
+      {
+        "id": "idea",
+        "etiqueta": "Idea",
+        "opciones": [
+          {
+            "id": "clase",
+            "etiqueta": "Class and instances",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "molde",
+                  "x": 16,
+                  "y": 50,
+                  "etiqueta": "Animal",
+                  "sub": "class: age, ageUp()",
+                  "rol": "acento"
+                },
+                {
+                  "id": "gato",
+                  "x": 84,
+                  "y": 16,
+                  "etiqueta": "Cat",
+                  "sub": "age 2",
+                  "oculto": true
+                },
+                {
+                  "id": "perro",
+                  "x": 84,
+                  "y": 50,
+                  "etiqueta": "Dog",
+                  "sub": "age 5",
+                  "oculto": true
+                },
+                {
+                  "id": "loro",
+                  "x": 84,
+                  "y": 84,
+                  "etiqueta": "Parrot",
+                  "sub": "age 1",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "molde",
+                  "a": "gato",
+                  "oculto": true
+                },
+                {
+                  "de": "molde",
+                  "a": "perro",
+                  "oculto": true
+                },
+                {
+                  "de": "molde",
+                  "a": "loro",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "A class is a mold: it describes what data an animal has and what it can do.",
+                  "activos": [
+                    "molde"
+                  ]
+                },
+                {
+                  "texto": "Each new creates a distinct object from the mold, with its own state.",
+                  "muestra": [
+                    "gato",
+                    "perro",
+                    "loro",
+                    "molde>gato",
+                    "molde>perro",
+                    "molde>loro"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "molde",
+                      "a": "gato",
+                      "etiqueta": "new"
+                    },
+                    {
+                      "de": "molde",
+                      "a": "perro",
+                      "etiqueta": "new"
+                    },
+                    {
+                      "de": "molde",
+                      "a": "loro",
+                      "etiqueta": "new"
+                    }
+                  ]
+                },
+                {
+                  "texto": "ageUp() acts on a specific object: the dog turns a year older and the others don't change.",
+                  "mensajes": [
+                    {
+                      "de": "molde",
+                      "a": "perro",
+                      "etiqueta": "ageUp()"
+                    }
+                  ],
+                  "sub": {
+                    "perro": "age 6"
+                  },
+                  "activos": [
+                    "perro"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "encapsulacion",
+            "etiqueta": "Encapsulation",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "cliente",
+                  "x": 12,
+                  "y": 50,
+                  "etiqueta": "Client"
+                },
+                {
+                  "id": "metodo",
+                  "x": 46,
+                  "y": 50,
+                  "etiqueta": "deposit()",
+                  "sub": "the only door"
+                },
+                {
+                  "id": "cuenta",
+                  "x": 84,
+                  "y": 50,
+                  "etiqueta": "Account",
+                  "sub": "balance 0 (private)",
+                  "rol": "acento"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cliente",
+                  "a": "metodo"
+                },
+                {
+                  "de": "metodo",
+                  "a": "cuenta"
+                },
+                {
+                  "de": "cliente",
+                  "a": "cuenta",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The balance is a private attribute: it lives inside the account.",
+                  "activos": [
+                    "cuenta"
+                  ]
+                },
+                {
+                  "texto": "From outside you can't write the balance directly: direct access is closed.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "cuenta",
+                      "etiqueta": "balance = 1e6"
+                    }
+                  ],
+                  "sub": {
+                    "cuenta": "✗ access denied"
+                  },
+                  "estados": {
+                    "cuenta": "error"
+                  }
+                },
+                {
+                  "texto": "You can only get in through a method, which decides what is valid.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "metodo",
+                      "etiqueta": "50"
+                    },
+                    {
+                      "de": "metodo",
+                      "a": "cuenta",
+                      "etiqueta": "+50"
+                    }
+                  ],
+                  "sub": {
+                    "cuenta": "balance 50 (private)"
+                  }
+                },
+                {
+                  "texto": "The method rejects whatever would break the rule: a negative deposit isn't applied.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "metodo",
+                      "etiqueta": "-5"
+                    }
+                  ],
+                  "sub": {
+                    "metodo": "✗ rejected",
+                    "cuenta": "balance 50 (private)"
+                  },
+                  "estados": {
+                    "metodo": "error"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "abstraccion",
+            "etiqueta": "Abstraction",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "usuario",
+                  "x": 12,
+                  "y": 50,
+                  "etiqueta": "Client",
+                  "rol": "acento"
+                },
+                {
+                  "id": "interfaz",
+                  "x": 46,
+                  "y": 50,
+                  "etiqueta": "Storage",
+                  "sub": "save()"
+                },
+                {
+                  "id": "disco",
+                  "x": 86,
+                  "y": 16,
+                  "etiqueta": "Disk"
+                },
+                {
+                  "id": "nube",
+                  "x": 86,
+                  "y": 50,
+                  "etiqueta": "Cloud"
+                },
+                {
+                  "id": "memoria",
+                  "x": 86,
+                  "y": 84,
+                  "etiqueta": "Memory"
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "usuario",
+                  "a": "interfaz"
+                },
+                {
+                  "de": "interfaz",
+                  "a": "disco",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                },
+                {
+                  "de": "interfaz",
+                  "a": "nube",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                },
+                {
+                  "de": "interfaz",
+                  "a": "memoria",
+                  "tipo": "linea",
+                  "estilo": "punteado"
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The client only sees a black box: save(). What's behind it doesn't matter to it.",
+                  "activos": [
+                    "usuario",
+                    "interfaz"
+                  ]
+                },
+                {
+                  "texto": "Behind it there is one implementation, the disk.",
+                  "mensajes": [
+                    {
+                      "de": "usuario",
+                      "a": "interfaz",
+                      "etiqueta": "save()"
+                    },
+                    {
+                      "de": "interfaz",
+                      "a": "disco"
+                    }
+                  ],
+                  "estados": {
+                    "nube": "atenuado",
+                    "memoria": "atenuado"
+                  }
+                },
+                {
+                  "texto": "It is replaced by the cloud. The client doesn't change a single line.",
+                  "mensajes": [
+                    {
+                      "de": "usuario",
+                      "a": "interfaz",
+                      "etiqueta": "save()"
+                    },
+                    {
+                      "de": "interfaz",
+                      "a": "nube"
+                    }
+                  ],
+                  "estados": {
+                    "disco": "atenuado",
+                    "memoria": "atenuado"
+                  }
+                },
+                {
+                  "texto": "And in tests, by memory: same interface, different behavior.",
+                  "mensajes": [
+                    {
+                      "de": "usuario",
+                      "a": "interfaz",
+                      "etiqueta": "save()"
+                    },
+                    {
+                      "de": "interfaz",
+                      "a": "memoria"
+                    }
+                  ],
+                  "estados": {
+                    "disco": "atenuado",
+                    "nube": "atenuado"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "herencia",
+            "etiqueta": "Inheritance",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "animal",
+                  "x": 50,
+                  "y": 14,
+                  "etiqueta": "Animal",
+                  "sub": "eat(), age",
+                  "rol": "acento"
+                },
+                {
+                  "id": "perro",
+                  "x": 24,
+                  "y": 70,
+                  "etiqueta": "Dog",
+                  "sub": "inherits what's common",
+                  "oculto": true
+                },
+                {
+                  "id": "pajaro",
+                  "x": 76,
+                  "y": 70,
+                  "etiqueta": "Bird",
+                  "sub": "inherits what's common",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "perro",
+                  "a": "animal",
+                  "oculto": true
+                },
+                {
+                  "de": "pajaro",
+                  "a": "animal",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The base class gathers what all animals share.",
+                  "activos": [
+                    "animal"
+                  ]
+                },
+                {
+                  "texto": "Dog and Bird inherit from Animal: they already know how to eat and have an age without writing it again.",
+                  "muestra": [
+                    "perro",
+                    "pajaro",
+                    "perro>animal",
+                    "pajaro>animal"
+                  ],
+                  "activos": [
+                    "perro",
+                    "pajaro"
+                  ]
+                },
+                {
+                  "texto": "Each subclass adds its own: the dog barks and the bird flies.",
+                  "sub": {
+                    "perro": "own: bark()",
+                    "pajaro": "own: fly()"
+                  },
+                  "activos": [
+                    "perro",
+                    "pajaro"
+                  ]
+                },
+                {
+                  "texto": "A change in Animal reaches both: it's useful, but it also couples the subclasses.",
+                  "mensajes": [
+                    {
+                      "de": "animal",
+                      "a": "perro"
+                    },
+                    {
+                      "de": "animal",
+                      "a": "pajaro"
+                    }
+                  ],
+                  "sub": {
+                    "animal": "eat() changes"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "polimorfismo",
+            "etiqueta": "Polymorphism",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "mover",
+                  "x": 14,
+                  "y": 50,
+                  "etiqueta": "move(animal)",
+                  "sub": "a single function",
+                  "rol": "acento",
+                  "movil": [
+                    50,
+                    10
+                  ]
+                },
+                {
+                  "id": "perro",
+                  "x": 86,
+                  "y": 14,
+                  "etiqueta": "Dog",
+                  "movil": [
+                    25,
+                    42
+                  ]
+                },
+                {
+                  "id": "pez",
+                  "x": 86,
+                  "y": 40,
+                  "etiqueta": "Fish",
+                  "movil": [
+                    75,
+                    42
+                  ]
+                },
+                {
+                  "id": "pajaro",
+                  "x": 86,
+                  "y": 66,
+                  "etiqueta": "Bird",
+                  "movil": [
+                    25,
+                    72
+                  ]
+                },
+                {
+                  "id": "serpiente",
+                  "x": 86,
+                  "y": 90,
+                  "etiqueta": "Snake",
+                  "sub": "new type",
+                  "oculto": true,
+                  "movil": [
+                    75,
+                    72
+                  ]
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "mover",
+                  "a": "perro"
+                },
+                {
+                  "de": "mover",
+                  "a": "pez"
+                },
+                {
+                  "de": "mover",
+                  "a": "pajaro"
+                },
+                {
+                  "de": "mover",
+                  "a": "serpiente",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The move function receives any animal and asks it to move.",
+                  "activos": [
+                    "mover"
+                  ]
+                },
+                {
+                  "texto": "Each type responds in its own way: the dog runs, the fish swims, the bird flies.",
+                  "mensajes": [
+                    {
+                      "de": "mover",
+                      "a": "perro",
+                      "etiqueta": "runs"
+                    },
+                    {
+                      "de": "mover",
+                      "a": "pez",
+                      "etiqueta": "swims"
+                    },
+                    {
+                      "de": "mover",
+                      "a": "pajaro",
+                      "etiqueta": "flies"
+                    }
+                  ]
+                },
+                {
+                  "texto": "A new type is added, the snake: slithering is its thing.",
+                  "muestra": [
+                    "serpiente",
+                    "mover>serpiente"
+                  ],
+                  "activos": [
+                    "serpiente"
+                  ]
+                },
+                {
+                  "texto": "move(animal) stays the same: it works with the snake without touching it.",
+                  "mensajes": [
+                    {
+                      "de": "mover",
+                      "a": "serpiente",
+                      "etiqueta": "slithers"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [],
+    "pasos": [
+      {
+        "texto": "Choose an idea to see it work."
+      }
+    ]
+  }
+}

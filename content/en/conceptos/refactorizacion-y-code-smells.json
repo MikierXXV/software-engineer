@@ -1,0 +1,148 @@
+{
+  "id": "refactorizacion-y-code-smells",
+  "familia_id": "diseno-software",
+  "orden": 13,
+  "simbolo": "Rf",
+  "titulo": "Refactoring and code smells",
+  "sinonimos": [
+    "refactoring",
+    "refactorizar",
+    "code smell",
+    "olor de código",
+    "olores del código",
+    "dead code",
+    "código muerto",
+    "god class",
+    "clase Dios",
+    "primitive obsession",
+    "obsesión por los primitivos",
+    "long parameter list",
+    "lista de parámetros larga",
+    "SonarQube",
+    "technical debt",
+    "deuda técnica"
+  ],
+  "resumen": "Refactoring is changing the code's internal structure without altering its visible behavior, backed by tests and without mixing it with fixes or new features. Code smells are hints, not errors, that it is worth doing: duplication, long parameter lists, primitives instead of domain objects, dead code and giant classes.",
+  "idea": "Refactoring changes the code’s internal structure without changing its visible behavior; code smells are hints that it’s worth doing.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Tidying the workshop",
+        "texto": "The same pieces leave through the door as always, but now you know where each tool is. If you also change what you make, you are no longer tidying: you are **fixing or extending**.",
+        "icono": "caja"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "What refactoring is",
+      "texto": "Changing how the code is built —its structure or design— so that whoever uses it notices no difference: the same inputs give the same outputs."
+    },
+    {
+      "titulo": "What it is not",
+      "texto": "Fixing a bug or adding a feature changes behavior. Mixing it into the same change makes it hard to know what broke: first tidy, then fix or extend."
+    },
+    {
+      "titulo": "Tests as a net",
+      "texto": "The hard part is knowing for sure that nothing changed. Checking by eye is risky, so it leans on automated tests; even so, every refactoring carries the risk of new bugs."
+    },
+    {
+      "titulo": "Spotting the smell",
+      "texto": "A code smell is a surface symptom of a deeper structural problem: the program may work and still be hard to read, change or extend."
+    },
+    {
+      "titulo": "Apply the recipe",
+      "texto": "Each smell usually has a known recipe, and editors automate mechanical refactors, like extracting a function from a selected chunk."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "From five mute numbers to named objects",
+    "intro": "Two smells at once: a **long parameter list** and **primitive obsession**. The visible behavior is the same before and after.",
+    "lenguaje": "ts",
+    "variantes": [
+      {
+        "etiqueta": "Before",
+        "codigo": "function finalPrice(\n  amount: number, currency: string, discount: number, vat: number, round: boolean,\n): string {\n  const total = amount * (1 - discount) * (1 + vat)\n  const result = round ? Math.round(total * 100) / 100 : total\n  return result + \" \" + currency\n}\n\n// Euros or dollars? What is each number? Nobody knows without opening the function.\nconsole.log(finalPrice(19.99, \"EUR\", 0.1, 0.21, true))",
+        "nota": "It works, but the call **doesn’t explain itself** and money is a loose number."
+      },
+      {
+        "etiqueta": "After",
+        "codigo": "class Money {                                    // domain object\n  constructor(readonly amount: number, readonly currency: string) {}\n  times(factor: number) { return new Money(this.amount * factor, this.currency) }\n  rounded() { return new Money(Math.round(this.amount * 100) / 100, this.currency) }\n  text() { return this.amount + \" \" + this.currency }\n}\n\ninterface Adjustments { discount: number; vat: number; round: boolean }   // one concept, one object\n\nfunction finalPrice(base: Money, adjustments: Adjustments): string {\n  const total = base.times((1 - adjustments.discount) * (1 + adjustments.vat))\n  return (adjustments.round ? total.rounded() : total).text()\n}\n\n// Same output as before; adding an adjustment is adding a field, without changing the signature.\nconsole.log(finalPrice(new Money(19.99, \"EUR\"), { discount: 0.1, vat: 0.21, round: true }))",
+        "nota": "A `Money` object concentrates the rules and the adjustments travel together. Better still, a **mature library**."
+      }
+    ],
+    "aviso_codigo": "Illustrative code: it follows the smells the source describes (too many parameters, primitives instead of domain), but the lines are this site’s, not the video’s."
+  },
+  "error_tipico": {
+    "titulo": "Mixing refactoring with fixes",
+    "texto": "If you tidy and fix in the same change, you no longer know what broke. **First tidy, then fix or extend.** Try it in the machine: “This is not a refactor” shows a change that does alter behavior."
+  },
+  "cuando": {
+    "si": [
+      "A **notable performance improvement** is within reach.",
+      "You are preparing the code to **maintain and extend it**.",
+      "You have **automated tests** that warn you if something changed.",
+      "A tool like **SonarQube** detects smells, can be configured and comments on them in a pull request."
+    ],
+    "no": [
+      "Just for **fashion or taste**: it carries the risk of new bugs.",
+      "Mixed with **fixes or new features**.",
+      "In a **throwaway proof of concept**, smells admit exceptions."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Duplication and too many parameters",
+      "texto": "Duplicated code is extracted into a shared function so a future change is made once. A long parameter list means the function does too much, and is split, or that several parameters talk about the same concept, and are grouped into an object."
+    },
+    {
+      "titulo": "Primitive obsession",
+      "texto": "Storing money as a loose decimal fails: not all currencies have the same decimals, floating point brings rounding and comparison problems, and a number doesn’t say whether it is euros or dollars. A Money object with amount and currency concentrates the rules."
+    },
+    {
+      "titulo": "Dead code and the God class",
+      "texto": "Dead code —unused functions, branches that can no longer be reached, commented-out chunks— confuses, and is deleted because version control lets you recover it. The God class is recognized because its purpose is hard to explain in a sentence, and it is split by topic."
+    }
+  ],
+  "puntos_clave": [
+    "Refactoring changes the internal structure, not the visible behavior; fixing or extending isn't refactoring",
+    "Don't mix refactoring and functional changes, and lean on automated tests to check",
+    "A smell is a hint of bad design, not an error, and admits exceptions",
+    "Duplication, excess parameters, primitives instead of domain, dead code and giant classes",
+    "Editors and tools like SonarQube detect and automate part of the work"
+  ],
+  "matices": [
+    "That there are only two valid reasons to refactor is the author's opinion (“I think”); other approaches accept small, continual cleanups.",
+    "Some guides propose fixed thresholds, like five parameters, which the video doesn't defend as mandatory.",
+    "The video grants primitives that they take less memory; that's true in general, but the difference depends on the language and rarely outweighs the bugs a dedicated type prevents.",
+    "The connection of the God class with single responsibility is an addition: the video doesn't name it."
+  ],
+  "video": {
+    "id": "6uBOlGrcj4A",
+    "titulo": "¿Sabes lo que significa Refactorizar?",
+    "inicio": "00:30",
+    "segundos": 30,
+    "url": "https://www.youtube.com/watch?v=6uBOlGrcj4A&t=30s",
+    "que_cuenta": "Gives the formal definition of refactoring and separates it from fixing bugs or adding features."
+  },
+  "tambien_en": [
+    {
+      "id": "vd1jVajZZ3M",
+      "titulo": "4 razones por las que tu código APESTA"
+    }
+  ],
+  "relacionados": [
+    "tdd",
+    "principios-solid",
+    "calidad-automatica-del-codigo",
+    "piramide-de-testing"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A black box with fixed inputs and outputs whose inside gets reorganized, next to another whose behavior changes and is marked “not a refactor”; a code fragment with smell markers and the recipe for each, a ten-argument call that gets grouped into an object, a sum of euros and yen with a rounding error versus a Money type, and a God class that splits into three single-colored blocks.",
+    "interaccion": "The user applies a recipe to each smell and a test suite verifies the output doesn't change; if the behavior changes, the change is marked as not a refactor."
+  }
+}

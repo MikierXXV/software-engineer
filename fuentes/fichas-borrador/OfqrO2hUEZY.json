@@ -1,0 +1,111 @@
+{
+  "video": {
+    "id": "OfqrO2hUEZY",
+    "titulo": "El ALGORITMO de Búsqueda que todo desarrollador DEBERÍA CONOCER",
+    "url": "https://www.youtube.com/watch?v=OfqrO2hUEZY",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "busqueda-lineal",
+      "titulo": "Búsqueda lineal y su coste",
+      "resumen": "Recorrer los elementos uno a uno hasta dar con el buscado; es el punto de partida y su coste crece en proporción al tamaño de la colección.",
+      "desarrollo": "La forma más natural de localizar un valor en un array es empezar por el primer elemento, compararlo con el objetivo y pasar al siguiente mientras no coincida. Si el vector es `[4, 1, 3, 5, 2, 6]` y buscamos el 6, hay que mirar las seis posiciones antes de encontrarlo.\n\nComo no hay ninguna garantía sobre dónde está el dato, el peor caso es que esté al final o que ni siquiera exista, y entonces se examina toda la estructura. Por eso se dice que el coste es lineal: si el array duplica su tamaño, el trabajo máximo también se duplica. En notación asintótica, O(n).\n\nParece que no hay manera de mejorar eso, y en un conjunto desordenado es cierto: cualquier posición puede esconder el dato. Lo interesante es que, si sabemos algo más sobre cómo están colocados los valores, el panorama cambia por completo, y de ahí nace la búsqueda binaria.",
+      "puntos_clave": [
+        "Compara el objetivo con cada elemento en orden.",
+        "En el peor caso revisa toda la colección.",
+        "Su coste es lineal respecto al número de elementos.",
+        "Funciona con datos en cualquier orden.",
+        "Es la referencia con la que se compara la búsqueda binaria."
+      ],
+      "cita_video": {
+        "inicio": "01:31",
+        "url": "https://www.youtube.com/watch?v=OfqrO2hUEZY&t=91s",
+        "que_cuenta": "Recorre con un vector pequeño cómo funciona la búsqueda normal y por qué en el peor caso toca mirar todo."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Fila de casillas con un cursor que avanza una a una y un contador de comparaciones.",
+        "interaccion": "El usuario elige el valor buscado y ve cuántas comparaciones hacen falta según su posición."
+      },
+      "relacionados": ["busqueda-binaria", "notacion-big-o"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "busqueda-binaria",
+      "titulo": "Búsqueda binaria",
+      "resumen": "Algoritmo que localiza un valor en una colección ordenada y accesible por índice descartando la mitad de los candidatos en cada paso, con coste logarítmico.",
+      "desarrollo": "Hay dos requisitos. La estructura debe permitir saltar directamente a cualquier posición por su índice, algo que un array ofrece y una lista enlazada no. Y debe estar ordenada, algo que a primera vista parece un detalle pero lo cambia todo.\n\nLa intuición viene de buscar la página 859 en un libro de 2000 páginas. Nadie las pasa una a una: se abre por la mitad, se ve que se ha llegado a la 1020 y se sabe que la buscada queda antes, de modo que toda la segunda mitad se descarta. Se repite el gesto con la mitad restante.\n\nEl algoritmo formaliza eso: mira el elemento central; si es el buscado, termina. Si el objetivo es menor, continúa con la parte izquierda; si es mayor, con la derecha (hay que saber si el orden es creciente o decreciente para decidir bien). Al partir el problema por la mitad cada vez, el número de pasos crece con el logaritmo del tamaño: un millón de elementos se resuelve en unos veinte pasos.",
+      "puntos_clave": [
+        "Exige datos ordenados y acceso por índice.",
+        "Compara con el elemento central y descarta la mitad que no sirve.",
+        "Hay que conocer el sentido del orden (creciente o decreciente).",
+        "Su coste es logarítmico, mucho menor que el lineal.",
+        "Puede implementarse con recursión o con un bucle."
+      ],
+      "cita_video": {
+        "inicio": "03:03",
+        "url": "https://www.youtube.com/watch?v=OfqrO2hUEZY&t=183s",
+        "que_cuenta": "Introduce la búsqueda binaria con la analogía del libro de 2000 páginas y explica la regla de descartar la mitad."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fila ordenada de números donde un rango se estrecha paso a paso, tachando la mitad descartada y resaltando el punto medio.",
+        "interaccion": "El usuario escoge el objetivo y avanza paso a paso, comparando el número de pasos con una búsqueda lineal."
+      },
+      "relacionados": ["busqueda-lineal", "busqueda-binaria-recursiva", "busqueda-binaria-iterativa", "notacion-big-o"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "busqueda-binaria-recursiva",
+      "titulo": "Búsqueda binaria recursiva",
+      "resumen": "Implementación en la que la función se llama a sí misma con un rango más pequeño hasta encontrar el valor o agotar el rango.",
+      "desarrollo": "La función recibe el array, un índice izquierdo, un índice derecho y el objetivo. Estos índices delimitan el bloque donde aún se busca; en la primera llamada abarcan todo el array. Si el índice derecho queda por debajo del izquierdo, los límites se han cruzado, lo que significa que el valor no existe y se devuelve un valor centinela como -1. Ese es un primer caso base.\n\nSi aún hay rango, se calcula el punto medio como `izquierda + (derecha - izquierda) / 2`. Esta forma evita desbordamientos con índices grandes. Si el elemento de esa posición es el objetivo, se devuelve el índice: segundo caso base.\n\nEn los casos recursivos, si el valor central es mayor que el objetivo, se llama de nuevo con el mismo `izquierda` y con `derecha = medio - 1`. Si es menor, se mantiene `derecha` y se usa `izquierda = medio + 1`. El `±1` es importante porque el medio ya se comprobó. Con un array que contiene el 101 en la quinta posición, el resultado devuelto es el índice 4.",
+      "puntos_clave": [
+        "Parámetros: array, izquierda, derecha y objetivo.",
+        "Si los índices se cruzan, no está: devuelve -1.",
+        "El punto medio se calcula sin riesgo de desbordamiento.",
+        "Si el central es mayor, se recorta por la derecha (medio - 1).",
+        "Si es menor, se recorta por la izquierda (medio + 1)."
+      ],
+      "cita_video": {
+        "inicio": "08:15",
+        "url": "https://www.youtube.com/watch?v=OfqrO2hUEZY&t=495s",
+        "que_cuenta": "Programa en C++ la versión recursiva mostrando casos base y llamadas con el rango recortado."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Pila de llamadas a la izquierda y el array a la derecha, con los límites izquierda y derecha como marcadores móviles.",
+        "interaccion": "El usuario avanza llamada a llamada y ve cómo se apilan los marcos y se mueven los límites."
+      },
+      "relacionados": ["busqueda-binaria", "busqueda-binaria-iterativa", "recursividad"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "busqueda-binaria-iterativa",
+      "titulo": "Búsqueda binaria iterativa",
+      "resumen": "Versión que sustituye las llamadas recursivas por un bucle while que mueve los límites hasta encontrar el valor o cruzarse.",
+      "desarrollo": "La lógica es la misma que en la recursiva, pero el estado (los dos límites) vive en variables que se actualizan dentro de un bucle. La condición de seguir es que el índice izquierdo no supere al derecho; mientras sea así, aún queda un rango sin descartar.\n\nEn cada vuelta se calcula el punto medio y se compara su valor con el objetivo. Si coincide, se devuelve el índice. Si el valor central es menor que el objetivo, sabemos que todo lo anterior sobra y se adelanta el límite izquierdo a `medio + 1`. Si es mayor, se retrasa el derecho a `medio - 1`.\n\nSi el bucle termina sin haber devuelto nada, los límites se cruzaron y el elemento no está, así que se devuelve -1. La versión iterativa evita el coste de la pila de llamadas, lo que la hace una opción habitual en producción, y con el mismo array devuelve el mismo resultado que la recursiva.",
+      "puntos_clave": [
+        "Un bucle while reemplaza a la recursión.",
+        "Mientras izquierda ≤ derecha, aún hay rango por revisar.",
+        "Si el central es menor que el objetivo, izquierda = medio + 1.",
+        "Si es mayor, derecha = medio - 1.",
+        "Sin pila de llamadas y con el mismo resultado."
+      ],
+      "cita_video": {
+        "inicio": "13:55",
+        "url": "https://www.youtube.com/watch?v=OfqrO2hUEZY&t=835s",
+        "que_cuenta": "Convierte la versión recursiva en un bucle y comprueba que devuelve el mismo índice."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "El mismo array con dos marcadores que se acercan en cada iteración y una tabla con los valores de izquierda, derecha y medio.",
+        "interaccion": "El usuario ejecuta iteración a iteración y cambia el objetivo, incluido uno que no existe."
+      },
+      "relacionados": ["busqueda-binaria", "busqueda-binaria-recursiva"],
+      "avisos_rigor": []
+    }
+  ]
+}

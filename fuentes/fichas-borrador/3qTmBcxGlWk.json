@@ -1,0 +1,182 @@
+{
+  "video": {
+    "id": "3qTmBcxGlWk",
+    "titulo": "Las PIEZAS FUNDAMENTALES de la PROGRAMACIÓN ORIENTADA A OBJETOS",
+    "url": "https://www.youtube.com/watch?v=3qTmBcxGlWk",
+    "canal": "BettaTech"
+  },
+  "familia": "diseno-software",
+  "conceptos": [
+    {
+      "id": "que-es-un-patron-de-diseno",
+      "titulo": "Qué es un patrón de diseño",
+      "resumen": "Descripción reutilizable de un problema frecuente en el software junto con una forma general de resolverlo, independiente del lenguaje.",
+      "desarrollo": "Un patrón de diseño es una receta: nombra un problema que aparece una y otra vez y propone una estructura probada para resolverlo. La idea viene de la arquitectura de edificios, donde elementos como el arco o el puente se combinan para vencer cargas u obstáculos y construir soluciones más grandes.\n\nEn software ocurre algo parecido. A lo largo de los años, los mismos problemas han salido en proyectos de lo más diversos y se han resuelto de maneras parecidas. Como son lo bastante generales, valen igual para el front-end que para el back-end y para distintos lenguajes; cada equipo decide cómo implementarlos.\n\nSuelen describirse con diagramas de clases, por ejemplo en UML, que muestran las clases y sus relaciones. Un patrón no es código para copiar, sino un esquema que se adapta. También tiene costes: usarlo sin necesidad añade complejidad, así que conviene conocer el problema que resuelve y las consecuencias de aplicarlo.",
+      "puntos_clave": [
+        "Es un problema recurrente más una solución general.",
+        "Se inspira en elementos reutilizables de la arquitectura.",
+        "No depende de un lenguaje ni de una capa concreta.",
+        "Se describe con diagramas de clases, normalmente UML.",
+        "Aplicarlo sin necesidad añade complejidad."
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=3qTmBcxGlWk&t=62s",
+        "que_cuenta": "Define patrón de diseño con la analogía de la arquitectura y explica por qué son soluciones generales."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un diagrama de clases genérico en el centro, con varios lenguajes y capas alrededor que lo implementan de formas distintas.",
+        "interaccion": "El usuario elige un lenguaje y ve la misma estructura de clases con su sintaxis propia."
+      },
+      "relacionados": [
+        "clasificacion-de-patrones",
+        "factory-method",
+        "patron-strategy"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "clasificacion-de-patrones",
+      "titulo": "Familias de patrones: creacionales, estructurales y de comportamiento",
+      "resumen": "Los patrones clásicos se agrupan en tres familias según resuelvan cómo crear objetos, cómo relacionarlos o cómo repartir responsabilidades entre ellos.",
+      "desarrollo": "La clasificación habitual distingue tres campos. Los patrones creacionales se ocupan de cómo se crean los objetos y ayudan a evitar cadenas interminables de condicionales para decidir qué clase instanciar o a simplificar construcciones complicadas.\n\nLos estructurales organizan las relaciones entre objetos y clases: cómo se componen, cómo se envuelven o cómo se comunican las piezas para formar estructuras mayores.\n\nLos de comportamiento reparten responsabilidades y definen cómo colaboran los objetos y cómo se reutilizan algoritmos. Para ubicarse, conviene preguntarse qué problema se tiene: ¿me cuesta crear algo?, ¿cómo conecto estas piezas?, ¿cómo cambio o reparto el comportamiento? La respuesta indica la familia donde buscar. En el vídeo se usa un videojuego como hilo conductor, con enemigos, mapas y entidades.",
+      "puntos_clave": [
+        "Creacionales: cómo se instancian los objetos.",
+        "Estructurales: cómo se relacionan y componen.",
+        "De comportamiento: cómo se reparten tareas y algoritmos.",
+        "Identificar el tipo de problema orienta la elección del patrón.",
+        "Un videojuego sirve de ejemplo común."
+      ],
+      "cita_video": {
+        "inicio": "02:37",
+        "url": "https://www.youtube.com/watch?v=3qTmBcxGlWk&t=157s",
+        "que_cuenta": "Presenta las tres grandes familias de patrones y el tipo de problema de cada una."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres columnas, una por familia, con tarjetas de patrones y el problema típico que atacan.",
+        "interaccion": "El usuario describe un problema eligiendo una opción y se resalta la familia y los patrones candidatos."
+      },
+      "relacionados": [
+        "que-es-un-patron-de-diseno",
+        "factory-method",
+        "composite",
+        "patron-strategy"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "factory-method",
+      "titulo": "Factory (creacional)",
+      "resumen": "Centraliza la decisión de qué clase concreta instanciar para que añadir o quitar variantes no obligue a tocar muchas partes del código.",
+      "desarrollo": "En un videojuego los enemigos aparecen al azar en el mapa, y tanto el tipo como la posición se deciden mientras se ejecuta. Todos heredan de una clase base Enemigo, pero si cada zona del código tiene su propia lógica para elegir qué subclase crear, se acumulan condicionales repetidos.\n\nEl problema aparece al evolucionar: para añadir un nuevo enemigo hay que modificar muchos puntos, y lo mismo para eliminar uno. Con el patrón Factory, la elección vive en un único lugar, una fábrica, a la que el resto del código le pide un enemigo sin saber de qué tipo es.\n\nAsí, incorporar un nuevo tipo significa tocar la fábrica y escribir la clase, no recorrer todo el proyecto. El resultado es un diseño más fácil de mantener y de probar, porque el código cliente depende de la abstracción y no de las subclases concretas.",
+      "puntos_clave": [
+        "Evita condicionales dispersos para escoger la clase.",
+        "La lógica de creación se concentra en un solo lugar.",
+        "Añadir o quitar tipos afecta a muy pocos ficheros.",
+        "El cliente depende de la clase base, no de las concretas.",
+        "Es un patrón creacional."
+      ],
+      "cita_video": {
+        "inicio": "03:08",
+        "url": "https://www.youtube.com/watch?v=3qTmBcxGlWk&t=188s",
+        "que_cuenta": "Plantea el problema de escoger entre muchos tipos de enemigo y lo resuelve con el patrón factory."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una fábrica que recibe peticiones y devuelve distintos enemigos, frente a un código con condicionales repartidos.",
+        "interaccion": "El usuario añade un enemigo nuevo y ve cuántos puntos hay que cambiar con y sin fábrica."
+      },
+      "relacionados": [
+        "builder",
+        "clasificacion-de-patrones"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "builder",
+      "titulo": "Builder (creacional)",
+      "resumen": "Separa la construcción paso a paso de un objeto complejo de su representación final, para evitar constructores con muchos parámetros.",
+      "desarrollo": "Algunos objetos son difíciles de crear. En el videojuego, el mapa de un nivel necesita muchos parámetros: tamaño, terreno, enemigos, objetos. Un constructor con todos ellos es largo, propenso a errores y difícil de leer.\n\nEl patrón Builder introduce un objeto constructor con métodos para configurar cada aspecto por separado, en el orden que convenga, y una operación final que devuelve el mapa completo. Quien lo utiliza solo indica lo que le interesa y deja que el constructor haga el resto.\n\nAdemás de mejorar la legibilidad, permite crear variantes del mismo objeto con distintos procesos de construcción y validar el conjunto al terminar. Es especialmente útil cuando hay muchas partes opcionales.",
+      "puntos_clave": [
+        "Construye objetos complejos por pasos.",
+        "Evita constructores con listas largas de parámetros.",
+        "Un método final entrega el objeto terminado.",
+        "Facilita las partes opcionales y las variantes.",
+        "Hace el código de creación más legible."
+      ],
+      "cita_video": {
+        "inicio": "04:10",
+        "url": "https://www.youtube.com/watch?v=3qTmBcxGlWk&t=250s",
+        "que_cuenta": "Muestra el caso de un mapa de nivel difícil de construir como motivación para el patrón builder."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mapa de juego que se va montando por capas cuando se invocan los pasos del builder.",
+        "interaccion": "El usuario activa pasos opcionales (terreno, enemigos, objetos) y obtiene un mapa distinto."
+      },
+      "relacionados": [
+        "factory-method",
+        "clasificacion-de-patrones"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "composite",
+      "titulo": "Composite (estructural)",
+      "resumen": "Permite tratar una entidad y un grupo de entidades de la misma forma, organizándolas en una estructura de árbol recursiva.",
+      "desarrollo": "En un videojuego existe un bucle principal que, en cada vuelta, llama a la función de actualizar de todas las entidades: enemigos, personajes no jugadores, potenciadores. Ahora imagina un enemigo jefe que genera pequeños esbirros. Esos esbirros también son entidades que hay que actualizar, pero además su vida depende de la de su creador: si el jefe muere, ellos también.\n\nAñadirlos a la lista global de entidades no resuelve esa dependencia. El patrón Composite ofrece otra organización: cada entidad puede contener otras entidades, de forma recursiva. El bucle solo llama a actualizar en las entidades de nivel superior, y cada una se encarga de actualizar a las suyas.\n\nLa ventaja es que el código cliente no distingue entre un elemento simple y un conjunto: ambos cumplen la misma interfaz. Es el patrón de los árboles, como las carpetas con ficheros o los menús con submenús.",
+      "puntos_clave": [
+        "Organiza elementos en un árbol de contenedores y hojas.",
+        "Trata de igual manera un objeto simple y un grupo.",
+        "En el ejemplo, los hijos dependen del padre (decisión del juego, no del patrón).",
+        "Cada nodo propaga la operación a sus hijos.",
+        "Aparece en jerarquías como carpetas o menús."
+      ],
+      "cita_video": {
+        "inicio": "04:41",
+        "url": "https://www.youtube.com/watch?v=3qTmBcxGlWk&t=281s",
+        "que_cuenta": "Plantea el caso de un enemigo que crea esbirros dependientes y lo resuelve con el patrón composite."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un árbol de entidades con un jefe y sus esbirros colgando de él, y una pulsación del bucle del juego recorriendo los nodos.",
+        "interaccion": "El usuario elimina al jefe y ve cómo desaparecen también sus esbirros."
+      },
+      "relacionados": [
+        "clasificacion-de-patrones",
+        "patron-strategy"
+      ],
+      "avisos_rigor": []
+    },
+    {
+      "id": "patron-strategy",
+      "titulo": "Strategy (comportamiento)",
+      "resumen": "Separa el comportamiento intercambiable, como la forma de atacar, de las clases que lo usan para reutilizarlo sin duplicar código.",
+      "desarrollo": "Cada enemigo ataca de una manera: unos corren hacia ti y otros disparan proyectiles desde lejos. Programar el ataque dentro de cada tipo de enemigo parece sencillo, pero deja el comportamiento pegado a la clase.\n\nSi se añade un enemigo nuevo, más grande y con más vida, que quiere atacar igual que el primero, la tentación es copiar el código. Esa duplicación es el síntoma que Strategy corrige. Se define una interfaz de comportamiento de ataque y se crean implementaciones, como atacar cuerpo a cuerpo o atacar a distancia. Cada enemigo recibe la que le toca y le delega la acción.\n\nAsí se pueden combinar libremente enemigos y comportamientos, y hasta cambiar el ataque de un enemigo en plena partida. El patrón responde al principio de preferir composición a herencia: en vez de heredar un comportamiento, lo tiene como pieza sustituible.",
+      "puntos_clave": [
+        "Desacopla el comportamiento de la clase que lo utiliza.",
+        "Evita duplicar código entre tipos parecidos.",
+        "Cada estrategia implementa una interfaz común.",
+        "Permite combinar y cambiar comportamientos.",
+        "Es un patrón de comportamiento."
+      ],
+      "cita_video": {
+        "inicio": "06:13",
+        "url": "https://www.youtube.com/watch?v=3qTmBcxGlWk&t=373s",
+        "que_cuenta": "Muestra cómo evitar duplicar el patrón de ataque entre enemigos con el patrón estrategia."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Enemigos de distintos tamaños con una ranura donde se enchufa un comportamiento de ataque.",
+        "interaccion": "El usuario arrastra un comportamiento a un enemigo y ve cómo cambia su forma de atacar."
+      },
+      "relacionados": [
+        "clasificacion-de-patrones",
+        "composite"
+      ],
+      "avisos_rigor": []
+    }
+  ]
+}

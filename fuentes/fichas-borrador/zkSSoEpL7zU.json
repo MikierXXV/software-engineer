@@ -1,0 +1,122 @@
+{
+  "video": {
+    "id": "zkSSoEpL7zU",
+    "titulo": "Cloudflare, AWS… ¿Por qué se cae medio Internet?",
+    "url": "https://www.youtube.com/watch?v=zkSSoEpL7zU",
+    "canal": "BettaTech"
+  },
+  "familia": "cloud-devops",
+  "conceptos": [
+    {
+      "id": "cdn",
+      "titulo": "CDN: red de distribución de contenidos",
+      "resumen": "Una CDN coloca servidores intermedios cerca de los usuarios que guardan en caché las respuestas de tu servidor, reduciendo la distancia física y la latencia. Si la CDN falla, el sitio puede quedar inaccesible aunque tu servidor funcione.",
+      "desarrollo": "La señal tarda más cuanto más lejos viaja. Si tu servidor está en Irlanda o en Estados Unidos y el usuario en España, cada petición cruza una distancia considerable. Una CDN resuelve esto situando puntos de presencia en muchas ubicaciones del mundo. Cuando un usuario pide una página, la CDN de su zona la busca en su caché; si no la tiene, la solicita al servidor origen, la guarda y la devuelve. Las siguientes personas de esa región reciben la copia local, mucho más rápida.\n\nEl precio es un nuevo eslabón en la cadena. La CDN es un intermediario por el que pasa todo el tráfico. Si ese eslabón se cae, las peticiones no llegan al origen, aunque este esté perfectamente sano. Eso fue lo que ocurrió en la caída de Cloudflare: los servidores de muchas webs funcionaban, pero el usuario veía un error porque el proxy intermedio había fallado.\n\nPor eso es útil saber cómo se configura la CDN en tu proyecto: si puedes desactivarla rápidamente y apuntar el tráfico directamente al origen, asumes más carga en tus servidores pero mantienes el servicio.",
+      "puntos_clave": [
+        "Reduce la latencia acercando copias en caché al usuario",
+        "Pide al origen solo cuando no tiene el contenido guardado",
+        "Es un intermediario obligatorio: si cae, el origen queda aislado",
+        "Un sitio puede depender de una CDN aunque su alojamiento sea de otro proveedor",
+        "Conviene poder desactivarla con rapidez"
+      ],
+      "cita_video": {
+        "inicio": "01:02",
+        "url": "https://www.youtube.com/watch?v=zkSSoEpL7zU&t=62s",
+        "que_cuenta": "Explica por qué se usa una CDN, cómo cachea cerca del usuario y por qué su caída afecta a webs con servidores sanos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mapa simplificado con un servidor origen lejano, nodos de CDN repartidos y usuarios; los viajes de las peticiones se dibujan con distinta longitud según pasen o no por la caché.",
+        "interaccion": "El usuario mueve la ubicación del servidor, activa o desactiva la caché y apaga la CDN para ver cómo cambia el tiempo de respuesta y qué pasa cuando el intermediario cae."
+      },
+      "relacionados": ["proxy-inverso-y-filtrado", "resiliencia-ante-caidas-de-proveedor"],
+      "avisos_rigor": [
+        "El vídeo se grabó durante la incidencia y aún no existía el análisis oficial de causa; la causa concreta del fallo no se conocía",
+        "Los datos de horarios y estado proceden de la página de estado en ese momento"
+      ]
+    },
+    {
+      "id": "proxy-inverso-y-filtrado",
+      "titulo": "Proxy inverso para filtrar tráfico y ataques",
+      "resumen": "Un proxy situado delante del servidor puede inspeccionar y filtrar las peticiones, por ejemplo bloqueando ataques de denegación de servicio, antes de que lleguen al origen.",
+      "desarrollo": "Además de acelerar, muchos servicios se colocan delante de una web para protegerla. Un proxy inverso recibe todo el tráfico en nombre del servidor real, decide qué es legítimo y reenvía solo eso. Si miles de bots intentan saturar el servidor con un ataque de denegación de servicio, el proxy absorbe y descarta ese tráfico y deja pasar el de usuarios reales.\n\nEl objetivo es distinto al de la CDN, que busca velocidad y distribución global, aunque comparten la ubicación en la cadena y suelen ofrecerlos las mismas empresas. Esa coincidencia explica por qué una sola avería puede afectar a funciones muy diferentes.\n\nLa consecuencia práctica es que el proxy se convierte en un punto crítico del sistema. Si queda fuera de servicio, también falla todo lo que tiene detrás, incluso productos que no usan esa empresa como alojamiento. Incluso hubo aplicaciones, como pantallas de pedido de restaurantes, que dependían de una interfaz web tras el proxy y dejaron de funcionar.",
+      "puntos_clave": [
+        "Recibe el tráfico en lugar del servidor real y reenvía solo lo legítimo",
+        "Sirve para frenar ataques de denegación de servicio y bots",
+        "Persigue seguridad, no velocidad, aunque comparte posición con la CDN",
+        "Es un punto único de fallo si no hay alternativa",
+        "Afecta a productos que ni siquiera usan el proveedor como alojamiento"
+      ],
+      "cita_video": {
+        "inicio": "03:36",
+        "url": "https://www.youtube.com/watch?v=zkSSoEpL7zU&t=216s",
+        "que_cuenta": "Distingue el papel de proxy de filtrado frente al de CDN y explica cómo contribuye a la caída generalizada."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un embudo con un escudo entre muchos clientes y un servidor: los puntos rojos (bots) se descartan y los verdes (usuarios) pasan.",
+        "interaccion": "El usuario sube la cantidad de bots y alterna el proxy entre activado y caído para ver el servidor saturado o aislado."
+      },
+      "relacionados": ["cdn", "resiliencia-ante-caidas-de-proveedor"],
+      "avisos_rigor": [
+        "El vídeo no distingue técnicamente CDN de proxy inverso con rigor, y en la práctica un mismo producto hace ambas cosas"
+      ]
+    },
+    {
+      "id": "dns-y-fallo-en-cascada",
+      "titulo": "DNS y fallos en cascada en una nube",
+      "resumen": "El DNS traduce nombres de dominio a direcciones IP. En una gran nube, muchos servicios internos dependen de él y de una base de datos de apoyo, de modo que un fallo se propaga a otros servicios.",
+      "desarrollo": "Un DNS es una tabla que asocia un nombre, como el de un sitio web, con la dirección IP donde está alojado. Gracias a esa capa intermedia se pueden cambiar o añadir servidores sin modificar el dominio, y repartir la carga entre varias direcciones.\n\nSegún el informe posterior de la caída de Amazon Web Services de octubre, el problema nació en DynamoDB, una base de datos clave-valor muy rápida que sustenta, entre otros, los registros DNS de servicios internos en la región del norte de Virginia. Al fallar, otros servicios que consultan esos nombres dejaron de funcionar: la gestión de servidores EC2, los balanceadores de carga y muchos otros, como colas o flujos de datos.\n\nEs un ejemplo clásico de fallo en cascada: los componentes se apoyan unos en otros, y cuando uno básico se rompe, arrastra a todos los que lo usan. La región europea notó menos el problema porque es común alojarse en Irlanda y no en Virginia, lo que muestra el valor de elegir bien dónde se despliega.",
+      "puntos_clave": [
+        "El DNS traduce nombres a IP y permite cambiar servidores sin cambiar el dominio",
+        "Los servicios internos de la nube también usan DNS",
+        "Un fallo en un componente básico se propaga a los dependientes",
+        "La región donde despliegas determina cuánto te afecta",
+        "Los informes posteriores (postmortem) detallan la cadena de causas"
+      ],
+      "cita_video": {
+        "inicio": "05:39",
+        "url": "https://www.youtube.com/watch?v=zkSSoEpL7zU&t=339s",
+        "que_cuenta": "Repasa el postmortem de la caída de AWS: DynamoDB, DNS, EC2 y balanceadores afectados en cascada."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un grafo de dependencias entre servicios (base de datos, DNS, servidores, balanceadores, colas) con aristas dirigidas.",
+        "interaccion": "El usuario hace clic en un nodo para marcarlo como caído y ve en rojo, paso a paso, todo lo que depende de él."
+      },
+      "relacionados": ["cdn", "resiliencia-ante-caidas-de-proveedor"],
+      "avisos_rigor": [
+        "La explicación del DNS está muy simplificada («dicho a lo bruto» según el propio autor)",
+        "La atribución de la causa a DynamoDB procede de lo que cuenta el vídeo sobre el informe de AWS; conviene contrastar con el informe oficial"
+      ]
+    },
+    {
+      "id": "resiliencia-ante-caidas-de-proveedor",
+      "titulo": "Mitigar la dependencia de un único proveedor",
+      "resumen": "Pocas empresas concentran la infraestructura de internet. Para reducir el impacto de sus caídas conviene poder desactivar su CDN, tener alternativas de proveedor y mantener un mínimo de infraestructura en otra región.",
+      "desarrollo": "La infraestructura global se ha centralizado en unas pocas empresas, como Google Cloud, Amazon Web Services o Cloudflare, porque desplegar centros de datos y redes de distribución cuesta enormes cantidades. Además, unos servicios se apoyan en otros, de forma que contratar un producto de un proveedor pequeño puede traer una dependencia oculta de uno grande.\n\nPara protegerse hay varias medidas con coste creciente. La más sencilla es poder activar y desactivar el proxy o la CDN de forma rápida: se asume más carga en el origen, pero los usuarios siguen entrando. Otra es conocer lo suficiente cómo funcionan estas piezas para poder cambiar a otro proveedor de CDN. Y en una nube, mantener un mínimo de infraestructura en otra región y poder redirigir el DNS hacia ella cuando falla la principal.\n\nNo siempre vale la pena. Si el producto puede esperar unas horas a que el proveedor se recupere, la redundancia total puede costar más que el daño. La decisión es económica: comparar el coste de la caída con el de mantener alternativas.",
+      "puntos_clave": [
+        "La infraestructura de internet está concentrada en pocos proveedores",
+        "Los proveedores pequeños pueden depender de los grandes por debajo",
+        "Poder desactivar la CDN o el proxy rápidamente es la medida más barata",
+        "Tener otra región o proveedor listo permite redirigir el DNS",
+        "La redundancia solo compensa si la caída cuesta más que mantenerla"
+      ],
+      "cita_video": {
+        "inicio": "08:13",
+        "url": "https://www.youtube.com/watch?v=zkSSoEpL7zU&t=493s",
+        "que_cuenta": "Aborda la centralización de internet y ofrece consejos para mitigar caídas de CDN y de región."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un esquema con dos rutas hacia el origen: una por el proveedor principal y otra de reserva, con un conmutador y un indicador de coste frente a tiempo de caída.",
+        "interaccion": "El usuario tira el proveedor principal y decide si conmutar a la ruta de reserva; ve el tiempo de caída y el coste acumulado en cada escenario."
+      },
+      "relacionados": ["cdn", "proxy-inverso-y-filtrado", "dns-y-fallo-en-cascada"],
+      "avisos_rigor": [
+        "La frase de que AWS tiene «una o dos caídas gordas al año» es una estimación a ojo, no una estadística",
+        "Que el proveedor «no volverá a caerse en unos meses» es una broma del autor, no una garantía"
+      ]
+    }
+  ]
+}

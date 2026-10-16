@@ -1,0 +1,179 @@
+{
+  "id": "rag",
+  "familia_id": "ia-agentes",
+  "orden": 5,
+  "simbolo": "RAG",
+  "titulo": "RAG: retrieval-augmented generation",
+  "sinonimos": [
+    "retrieval augmented generation",
+    "generación aumentada por recuperación",
+    "chunking",
+    "fragments",
+    "fragmentos",
+    "recall",
+    "precision",
+    "precisión",
+    "retrieval evaluation",
+    "evaluación de recuperación",
+    "semantic search",
+    "búsqueda semántica"
+  ],
+  "resumen": "RAG answers with knowledge the model doesn't have: it first retrieves from your own base the fragments most related to the question and then gives them as context for generating. Quality depends on retrieving well, so documents are cut into chunks and measured with recall and precision.",
+  "idea": "RAG answers with knowledge the model does not have: it retrieves from your base the fragments most relevant to the question and gives them as context to generate the answer.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "An open-book exam",
+        "texto": "The model does not memorize the syllabus, but someone **hands it the right pages** before it answers.",
+        "icono": "libro"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The model does not know your documents",
+      "texto": "It answers with what it learned and what it receives in the prompt. Pasting all your documents into it does not fit or costs a fortune."
+    },
+    {
+      "titulo": "Documents are chunked",
+      "texto": "They are cut before computing vectors: one per document mixes topics and gets blurry. Chunks overlap a little so an idea at the border is not split."
+    },
+    {
+      "titulo": "Vectorized and stored",
+      "texto": "With embeddings, every chunk becomes a vector and is stored in the knowledge base."
+    },
+    {
+      "titulo": "On a question, retrieve",
+      "texto": "The question also becomes a vector and a knowledge base is queried to bring back **only the most relevant fragments**: the **closest** ones."
+    },
+    {
+      "titulo": "Put in the prompt, then generate",
+      "texto": "The fragments are inserted into the system prompt and the model answers relying on them."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Recall versus precision",
+    "intro": "To improve without guessing you need a test set: saved questions with the documents that should appear. Two things are measured with it, and they pull in opposite directions.",
+    "columnas": [
+      "Recall",
+      "Precision"
+    ],
+    "filas": [
+      {
+        "criterio": "What it measures",
+        "valores": [
+          "What share of the expected documents is retrieved",
+          "What share of what was retrieved was relevant"
+        ]
+      },
+      {
+        "criterio": "What it lacks",
+        "valores": [
+          "Documents that should have come out and did not",
+          "False positives: retrieved items that are no use"
+        ]
+      },
+      {
+        "criterio": "When retrieving more chunks",
+        "valores": [
+          "Tends to rise: the fact is more likely to be included",
+          "Tends to fall: more noise comes in"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Tuning without measuring, on dirty data",
+    "texto": "If retrieval fails, the answer fails. And **no tuning fixes a messy store**: duplicates and expired documents must be cleaned first. Try it in the machine: with “One (k = 1)” the only retrieved chunk does not have the fact."
+  },
+  "cuando": {
+    "si": [
+      "What the model needs is in **your documents**.",
+      "Pasting all the documents into the prompt **does not fit** or costs a fortune.",
+      "You can measure retrieval with questions and expected documents."
+    ],
+    "no": [
+      "**Keyword** search over many documents brings junk, such as an obsolete procedure with the same words.",
+      "How many fragments to return (the five closest or all those under a distance) **adds or loses noise**."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "How to cut the chunks",
+      "texto": "They are cut by token count or respecting the structure, for example one section per heading. Size and criterion are tuned by measuring."
+    },
+    {
+      "titulo": "What gets compared with the test set",
+      "texto": "With it, models, metrics and chunk sizes are compared, and it is fed with real user feedback."
+    }
+  ],
+  "puntos_clave": [
+    "The model doesn't know your private or recent documents: RAG brings them to it when asked",
+    "Two phases: retrieve the relevant fragments and generate the answer with them in the context",
+    "Each document is cut into overlapping chunks; size and criterion are tuned by measuring",
+    "Recall (how many of the expected appear) and precision (how much of what is returned is useful) guide improvement",
+    "If retrieval fails, the answer fails; clean data is a prerequisite"
+  ],
+  "matices": [
+    "One of the videos presents embeddings and vector databases as what works best; hybrid search, with text and vectors, is also common and the best option depends on the case."
+  ],
+  "video": {
+    "id": "lBimeKh88OU",
+    "titulo": "Dame 30 Minutos y te enseño a implementar un RAG con Embeddings",
+    "inicio": "00:31",
+    "segundos": 31,
+    "url": "https://www.youtube.com/watch?v=lBimeKh88OU&t=31s",
+    "que_cuenta": "Defines RAG and explains the limitation of an academy's chat that only knew the current lesson.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Fundamentos de RAG y limitaciones de IA"
+      },
+      {
+        "inicio": 215,
+        "titulo": "Conceptos de Embeddings y Vectores"
+      },
+      {
+        "inicio": 387,
+        "titulo": "Matemáticas de la Distancia (L1, L2 y Coseno)"
+      },
+      {
+        "inicio": 623,
+        "titulo": "Implementación Técnica con PG Vector"
+      },
+      {
+        "inicio": 923,
+        "titulo": "Automatización del Indexado con AWS Lambda"
+      },
+      {
+        "inicio": 1311,
+        "titulo": "Estrategias de Chunking y Contexto"
+      },
+      {
+        "inicio": 1551,
+        "titulo": "Evaluación y Mejora Continua del Sistema"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "kIbr5lN-2F8",
+      "titulo": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos"
+    }
+  ],
+  "relacionados": [
+    "embeddings",
+    "ventana-de-contexto",
+    "agentes-y-herramientas",
+    "ai-gateway",
+    "llm-y-tokens"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A flow with a question, a store of chunked documents and a prompt that gets filled with the retrieved fragments before reaching the model; below, two overlapping sets —expected and retrieved— with recall and precision.",
+    "interaccion": "The user changes the chunk size and overlap and the number of results and sees what is retrieved and how recall and precision move."
+  }
+}

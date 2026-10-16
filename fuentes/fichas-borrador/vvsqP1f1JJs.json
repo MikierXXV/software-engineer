@@ -1,0 +1,143 @@
+{
+  "video": {
+    "id": "vvsqP1f1JJs",
+    "titulo": "5 Bases de Datos que DEBERÍAS CONOCER (como Ingeniero de Software)",
+    "url": "https://www.youtube.com/watch?v=vvsqP1f1JJs",
+    "canal": "BettaTech"
+  },
+  "familia": "bases-de-datos",
+  "conceptos": [
+    {
+      "id": "bases-de-datos-relacionales",
+      "titulo": "Bases de datos relacionales",
+      "resumen": "Organizan los datos en tablas con estructura fija y relaciones entre ellas mediante claves foráneas, lo que garantiza consistencia. Son la opción general más segura.",
+      "desarrollo": "En una base de datos relacional cada tabla representa un tipo de entidad y cada fila una instancia concreta. Una tabla de usuarios, por ejemplo, tiene una fila por persona y una columna por atributo. Las relaciones entre entidades se expresan con claves foráneas: una columna que solo admite identificadores que existen en otra tabla.\n\nEsa restricción es lo que da consistencia. Si se intenta borrar un registro al que otro hace referencia, el motor lo detecta y puede rechazar la operación o propagarla de forma controlada, según se haya configurado. Esa garantía la proporciona la propia base de datos, no la aplicación.\n\nSirven para la mayoría de casos generales, y el autor, aun habiendo trabajado mucho con alternativas no relacionales, concluye que muchas veces lo más práctico es la opción tradicional. MySQL y PostgreSQL son los ejemplos más conocidos. Su punto fuerte es el dato estructurado con relaciones claras; si la forma de los datos cambia mucho o el volumen es extremo, otras familias pueden encajar mejor.",
+      "puntos_clave": [
+        "Datos en tablas: una entidad por tabla, una instancia por fila",
+        "Las relaciones se definen con claves foráneas",
+        "La base de datos impone la consistencia entre tablas",
+        "Cubren la mayoría de casos de uso generales",
+        "Ejemplos: MySQL y PostgreSQL"
+      ],
+      "cita_video": {
+        "inicio": "02:02",
+        "url": "https://www.youtube.com/watch?v=vvsqP1f1JJs&t=122s",
+        "que_cuenta": "Presenta las bases relacionales, sus tablas y claves foráneas y la consistencia que ofrecen."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos tablas (usuarios y pedidos) unidas por una línea de clave foránea, con las filas relacionadas resaltadas.",
+        "interaccion": "El usuario intenta borrar un usuario que tiene pedidos y ve cómo la base de datos rechaza el borrado o lo propaga según la regla elegida."
+      },
+      "relacionados": ["bases-de-datos-clave-valor", "bases-de-datos-de-documentos"],
+      "avisos_rigor": [
+        "El vídeo critica la división SQL frente a NoSQL por demasiado simple; es una opinión del autor, aunque muy extendida",
+        "La preferencia por lo tradicional es una valoración basada en su experiencia"
+      ]
+    },
+    {
+      "id": "bases-de-datos-clave-valor",
+      "titulo": "Bases de datos clave-valor",
+      "resumen": "Almacenan pares clave-valor y se acceden por la clave. Su estructura simplísima las hace muy rápidas en lectura, por lo que se usan para cachés y datos de acceso inmediato.",
+      "desarrollo": "Una base clave-valor es, en esencia, un diccionario gigante: se guarda un valor bajo una clave y se recupera pidiendo esa clave. No hay esquemas ni relaciones, y precisamente esa sencillez permite un rendimiento de lectura muy alto.\n\nEse perfil encaja con usos donde la latencia es crítica, como las cachés que guardan el resultado de una consulta costosa o los datos de sesión. Redis es el ejemplo más conocido, aunque no es el único. Hay un tópico que conviene matizar: aunque muchas veces se asocian con almacenamiento en memoria, existen opciones que persisten en disco.\n\nSus límites aparecen cuando se necesita guardar información más rica o buscar por algo distinto de la clave. Si solo se puede acceder por clave, buscar por otro atributo implica recorrerlo todo o mantener índices a mano. Entonces conviene mirar a las bases de documentos.",
+      "puntos_clave": [
+        "Estructura de diccionario: clave a valor",
+        "Lecturas muy rápidas por su simplicidad",
+        "Típicas en cachés y datos que se necesitan al instante",
+        "No todas guardan en memoria: algunas persisten en disco",
+        "Limitadas para consultas complejas o por atributos"
+      ],
+      "cita_video": {
+        "inicio": "04:04",
+        "url": "https://www.youtube.com/watch?v=vvsqP1f1JJs&t=244s",
+        "que_cuenta": "Describe las bases clave-valor, su velocidad de lectura, el uso como caché y sus límites."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un mapa de cajas con etiqueta de clave y contenido, y un cursor que accede de forma directa a una de ellas.",
+        "interaccion": "El usuario pide una clave y ve la lectura inmediata; luego intenta buscar por un atributo del valor y comprueba que debe recorrer todas las entradas."
+      },
+      "relacionados": ["bases-de-datos-relacionales", "bases-de-datos-de-documentos"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "bases-de-datos-de-documentos",
+      "titulo": "Bases de datos de documentos",
+      "resumen": "Guardan documentos estructurados (por ejemplo JSON) y permiten consultar por sus atributos. Son muy flexibles para prototipar, a costa de gestionar a mano las relaciones y la consistencia.",
+      "desarrollo": "Un documento es un conjunto de información estructurada en un formato como JSON, YAML o XML. A diferencia de lo que ocurre con las clave-valor, aquí la base de datos entiende el contenido y permite consultar por atributos individuales de los documentos, con herramientas de búsqueda bastante avanzadas.\n\nLa flexibilidad es su gran virtud: dos documentos de la misma colección no tienen por qué tener los mismos campos, lo que acelera el prototipado y las pruebas de concepto. MongoDB es la más popular y CouchDB una alternativa.\n\nEl coste es que la responsabilidad pasa a la aplicación. No hay claves foráneas que impidan borrar un documento que otro referencia, así que programadores y programadoras deben controlar esos casos. Los esquemas más heterogéneos exigen disciplina para mantener la integridad. Se eligen cuando la forma de los datos varía o cuando importa más la velocidad de desarrollo que las garantías relacionales.",
+      "puntos_clave": [
+        "Guardan documentos en formatos como JSON",
+        "Se consulta por atributos del documento",
+        "El esquema es flexible y heterogéneo",
+        "Relaciones y consistencia dependen de la aplicación",
+        "Muy adecuadas para prototipos y pruebas de concepto"
+      ],
+      "cita_video": {
+        "inicio": "05:03",
+        "url": "https://www.youtube.com/watch?v=vvsqP1f1JJs&t=303s",
+        "que_cuenta": "Explica qué son las bases de documentos, sus consultas avanzadas y sus dificultades con relaciones y consistencia."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una colección de tarjetas JSON con campos distintos y un panel de consulta que filtra por un atributo.",
+        "interaccion": "El usuario añade campos a un documento, consulta por un atributo y prueba a borrar un documento referenciado para ver cómo la base de datos no lo impide."
+      },
+      "relacionados": ["bases-de-datos-clave-valor", "bases-de-datos-relacionales"],
+      "avisos_rigor": [
+        "Se afirma que son «buenas para pruebas de concepto»: es una recomendación del autor, no una regla"
+      ]
+    },
+    {
+      "id": "bases-de-datos-de-grafos",
+      "titulo": "Bases de datos de grafos",
+      "resumen": "Almacenan nodos y relaciones y ofrecen algoritmos de grafos como búsqueda de caminos. Encajan en redes de usuarios, rutas o mapas.",
+      "desarrollo": "Un grafo es una estructura formada por nodos conectados por aristas, ideal para modelar relaciones complejas: quién conoce a quién en una red social, o cómo se conectan los puntos de un mapa. Las bases de grafos están diseñadas para guardar este tipo de datos y recorrerlos con eficiencia.\n\nAdemás del almacenamiento, ofrecen algoritmos típicos, como hallar el camino más corto entre dos nodos o calcular árboles de expansión. Preguntas como a cuántos saltos están dos personas serían muy costosas en tablas, pero en un grafo son naturales.\n\nHay productos específicos como Neo4j, y otros multimodelo como ArangoDB, que combina grafos con documentos y clave-valor. Se usan cuando las relaciones son lo importante del dato, no tanto los atributos individuales.",
+      "puntos_clave": [
+        "Modelan nodos y relaciones entre ellos",
+        "Útiles para redes sociales, rutas y mapas",
+        "Incluyen algoritmos como camino mínimo y árboles de expansión",
+        "Existen especializadas (Neo4j) y multimodelo (ArangoDB)",
+        "Convienen cuando importan más las relaciones que los atributos"
+      ],
+      "cita_video": {
+        "inicio": "06:22",
+        "url": "https://www.youtube.com/watch?v=vvsqP1f1JJs&t=382s",
+        "que_cuenta": "Presenta las bases de datos de grafos, sus algoritmos y ejemplos como Neo4j y ArangoDB."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una red de personas como nodos con aristas de amistad y una consulta que ilumina el camino más corto entre dos de ellas.",
+        "interaccion": "El usuario selecciona dos nodos y ve el camino más corto; añade o quita conexiones y observa cómo cambia."
+      },
+      "relacionados": ["bases-de-datos-relacionales", "bases-de-datos-de-series-temporales"],
+      "avisos_rigor": []
+    },
+    {
+      "id": "bases-de-datos-de-series-temporales",
+      "titulo": "Bases de datos de series temporales",
+      "resumen": "Están especializadas en datos que varían con el tiempo, como métricas de monitorización. Ingieren muchas mediciones y ofrecen consultas temporales como medias por intervalo.",
+      "desarrollo": "Cuando se mide el uso de CPU de un servidor cada segundo, se genera un flujo continuo de puntos con marca de tiempo. Una base de series temporales (time series) está pensada para ese patrón: absorber grandes volúmenes de puntos de una misma métrica y consultarlos por tiempo.\n\nOfrecen operaciones de análisis temporal propias: promedios por ventana de tiempo, valores máximos en un periodo o comparaciones entre intervalos. Son la base de muchas herramientas de monitorización de infraestructura, que dibujan gráficas de métricas a lo largo del tiempo.\n\nInfluxDB es una opción de código abierto y Timestream es una propuesta propietaria de Amazon Web Services. Su especialización las hace excelentes para ese caso, pero no son la mejor opción para datos generales sin dimensión temporal.",
+      "puntos_clave": [
+        "Pensadas para datos con marca de tiempo",
+        "Soportan alta ingesta de puntos de una métrica",
+        "Consultas por intervalos, medias y agregaciones temporales",
+        "Base de herramientas de monitorización",
+        "Ejemplos: InfluxDB y Amazon Timestream"
+      ],
+      "cita_video": {
+        "inicio": "07:02",
+        "url": "https://www.youtube.com/watch?v=vvsqP1f1JJs&t=422s",
+        "que_cuenta": "Introduce las bases de series temporales, su uso en monitorización y ejemplos concretos."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una gráfica de uso de CPU con miles de puntos y una ventana móvil que calcula la media por intervalo.",
+        "interaccion": "El usuario cambia el tamaño del intervalo y ve cómo la curva suavizada se recalcula a partir de los puntos originales."
+      },
+      "relacionados": ["bases-de-datos-de-grafos", "bases-de-datos-clave-valor"],
+      "avisos_rigor": [
+        "Los productos citados (Timestream, InfluxDB) pueden haber cambiado de oferta y de posicionamiento desde que se grabó"
+      ]
+    }
+  ]
+}

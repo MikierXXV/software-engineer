@@ -1,0 +1,226 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "ciclo",
+  "parametros": {
+    "alternativa": "The life cycle of an order as a state machine: Pending, Paid, Shipped and Delivered, with arrows only for the allowed transitions and a marker showing the current state. An action with no arrow from the current state is rejected. In the alternative mode, the states are distinct types and the wrong call can't even be written: the error is caught at compile time.",
+    "resolucion": "A state machine makes explicit what can happen at each moment. What has no arrow isn't a strange exception: it is impossible by construction, and the sooner it is caught, the better.",
+    "controles": [
+      {
+        "id": "deteccion",
+        "etiqueta": "When the error is caught",
+        "opciones": [
+          {
+            "id": "ejecucion",
+            "etiqueta": "At runtime"
+          },
+          {
+            "id": "tipos",
+            "etiqueta": "At compile time (types)",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Each state is a distinct type: a PendingOrder only has the pay() method.",
+                  "activos": [
+                    "pend"
+                  ]
+                },
+                {
+                  "texto": "pay() returns a PaidOrder: the order “becomes” another type.",
+                  "mensajes": [
+                    {
+                      "de": "pend",
+                      "a": "pag"
+                    }
+                  ],
+                  "mueve": {
+                    "marca": [
+                      38,
+                      14
+                    ]
+                  },
+                  "activos": [
+                    "pag"
+                  ]
+                },
+                {
+                  "texto": "Writing deliver() on a paid order doesn't compile: that method doesn't exist on that type.",
+                  "sub": {
+                    "pag": "✗ doesn't compile"
+                  },
+                  "estados": {
+                    "pag": "error"
+                  }
+                },
+                {
+                  "texto": "ship() does exist on PaidOrder and returns a ShippedOrder.",
+                  "mensajes": [
+                    {
+                      "de": "pag",
+                      "a": "env"
+                    }
+                  ],
+                  "mueve": {
+                    "marca": [
+                      64,
+                      14
+                    ]
+                  },
+                  "activos": [
+                    "env"
+                  ],
+                  "sub": {
+                    "pag": ""
+                  }
+                },
+                {
+                  "texto": "The error never reaches production: it is caught before anything runs.",
+                  "mensajes": [
+                    {
+                      "de": "env",
+                      "a": "ent"
+                    }
+                  ],
+                  "mueve": {
+                    "marca": [
+                      90,
+                      14
+                    ]
+                  },
+                  "activos": [
+                    "ent"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "marca",
+        "tipo": "ficha",
+        "x": 12,
+        "y": 14,
+        "etiqueta": "▶ current",
+        "rol": "acento"
+      },
+      {
+        "id": "pend",
+        "x": 12,
+        "y": 55,
+        "etiqueta": "Pending"
+      },
+      {
+        "id": "pag",
+        "x": 38,
+        "y": 55,
+        "etiqueta": "Paid"
+      },
+      {
+        "id": "env",
+        "x": 64,
+        "y": 55,
+        "etiqueta": "Shipped"
+      },
+      {
+        "id": "ent",
+        "x": 90,
+        "y": 55,
+        "etiqueta": "Delivered",
+        "sub": "final"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "pend",
+        "a": "pag",
+        "etiqueta": "pay"
+      },
+      {
+        "de": "pag",
+        "a": "env",
+        "etiqueta": "ship"
+      },
+      {
+        "de": "env",
+        "a": "ent",
+        "etiqueta": "deliver"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "The order is in the initial state: Pending. It can only be paid.",
+        "activos": [
+          "pend"
+        ]
+      },
+      {
+        "texto": "pay(): there is an arrow from Pending, so the order moves to Paid.",
+        "mensajes": [
+          {
+            "de": "pend",
+            "a": "pag"
+          }
+        ],
+        "mueve": {
+          "marca": [
+            38,
+            14
+          ]
+        },
+        "activos": [
+          "pag"
+        ]
+      },
+      {
+        "texto": "deliver() while Paid: there is no arrow. The action is rejected and the state doesn't change.",
+        "sub": {
+          "pag": "✗ deliver() rejected"
+        },
+        "estados": {
+          "pag": "error"
+        }
+      },
+      {
+        "texto": "ship(): there is an arrow. The order moves to Shipped.",
+        "mensajes": [
+          {
+            "de": "pag",
+            "a": "env"
+          }
+        ],
+        "mueve": {
+          "marca": [
+            64,
+            14
+          ]
+        },
+        "activos": [
+          "env"
+        ],
+        "sub": {
+          "pag": ""
+        }
+      },
+      {
+        "texto": "deliver(): it reaches the final state. No arrow leaves from here.",
+        "mensajes": [
+          {
+            "de": "env",
+            "a": "ent"
+          }
+        ],
+        "mueve": {
+          "marca": [
+            90,
+            14
+          ]
+        },
+        "activos": [
+          "ent"
+        ]
+      }
+    ]
+  }
+}

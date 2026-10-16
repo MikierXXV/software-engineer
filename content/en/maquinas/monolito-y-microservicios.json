@@ -1,0 +1,286 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "A client placing an order. In the monolith, orders, payments and stock live in one block that call each other as functions and deploy as a whole. In microservices they are three separate services talking over the network: they can be scaled and deployed separately, but the network can fail and the failure points multiply.",
+    "resolucion": "Microservices are not a “better monolith”: they swap function calls for network calls. You gain independent deployment and scaling and pay with distributed complexity.",
+    "controles": [
+      {
+        "id": "arq",
+        "etiqueta": "Architecture",
+        "opciones": [
+          {
+            "id": "mono",
+            "etiqueta": "Monolith"
+          },
+          {
+            "id": "micro",
+            "etiqueta": "Microservices",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "mono",
+                  "oculto": true
+                },
+                {
+                  "id": "ped",
+                  "oculto": false
+                },
+                {
+                  "id": "pag",
+                  "oculto": false
+                },
+                {
+                  "id": "stk",
+                  "oculto": false
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "cliente",
+                  "a": "mono",
+                  "oculto": true
+                },
+                {
+                  "de": "mono",
+                  "a": "bd",
+                  "oculto": true
+                },
+                {
+                  "de": "cliente",
+                  "a": "ped",
+                  "oculto": false
+                },
+                {
+                  "de": "ped",
+                  "a": "pag",
+                  "oculto": false
+                },
+                {
+                  "de": "ped",
+                  "a": "stk",
+                  "oculto": false
+                },
+                {
+                  "de": "pag",
+                  "a": "bd",
+                  "oculto": false
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "Three independent services, each with its own code and deployment. They talk over the network.",
+                  "activos": [
+                    "ped",
+                    "pag",
+                    "stk"
+                  ]
+                },
+                {
+                  "texto": "The order comes in and Orders calls Payments and Stock with network requests, slower than a function call.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "ped"
+                    },
+                    {
+                      "de": "ped",
+                      "a": "pag",
+                      "etiqueta": "charge"
+                    },
+                    {
+                      "de": "ped",
+                      "a": "stk",
+                      "etiqueta": "reserve"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Payments goes down. The network can fail and now Orders has to decide what to do: retry, wait or give up.",
+                  "estados": {
+                    "pag": "error",
+                    "ped": "atenuado"
+                  },
+                  "sub": {
+                    "pag": "down",
+                    "ped": "waiting for reply…"
+                  }
+                },
+                {
+                  "texto": "Advantage: if Payments gets heavy load, only Payments is scaled, leaving the rest untouched.",
+                  "activos": [
+                    "pag"
+                  ],
+                  "sub": {
+                    "pag": "×3 copies"
+                  },
+                  "estados": {
+                    "pag": "ok"
+                  }
+                },
+                {
+                  "texto": "Each service deploys at its own pace. In exchange there are many more connections and more things that can fail.",
+                  "activos": [
+                    "ped",
+                    "pag",
+                    "stk"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Client",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "mono",
+        "x": 48,
+        "y": 50,
+        "etiqueta": "Monolith",
+        "sub": "orders + payments + stock",
+        "rol": "acento",
+        "movil": [
+          50,
+          38
+        ]
+      },
+      {
+        "id": "ped",
+        "x": 40,
+        "y": 14,
+        "etiqueta": "Pedidos",
+        "rol": "acento",
+        "oculto": true,
+        "movil": [
+          50,
+          24
+        ]
+      },
+      {
+        "id": "pag",
+        "x": 54,
+        "y": 50,
+        "etiqueta": "Pagos",
+        "oculto": true,
+        "movil": [
+          22,
+          50
+        ]
+      },
+      {
+        "id": "stk",
+        "x": 40,
+        "y": 86,
+        "etiqueta": "Stock",
+        "oculto": true,
+        "movil": [
+          78,
+          50
+        ]
+      },
+      {
+        "id": "bd",
+        "tipo": "cilindro",
+        "x": 90,
+        "y": 50,
+        "etiqueta": "Database",
+        "movil": [
+          50,
+          88
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "mono"
+      },
+      {
+        "de": "mono",
+        "a": "bd"
+      },
+      {
+        "de": "cliente",
+        "a": "ped",
+        "oculto": true
+      },
+      {
+        "de": "ped",
+        "a": "pag",
+        "oculto": true
+      },
+      {
+        "de": "ped",
+        "a": "stk",
+        "oculto": true
+      },
+      {
+        "de": "pag",
+        "a": "bd",
+        "oculto": true
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "A single block contains orders, payments and stock, with one shared database.",
+        "activos": [
+          "mono",
+          "bd"
+        ]
+      },
+      {
+        "texto": "The order comes in and the block handles everything with internal function calls: fast and with no network.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "mono",
+            "etiqueta": "order"
+          },
+          {
+            "de": "mono",
+            "a": "bd",
+            "etiqueta": "save"
+          }
+        ],
+        "sub": {
+          "mono": "function calls"
+        }
+      },
+      {
+        "texto": "A bug in the payments module can bring the whole block down: they share a process.",
+        "estados": {
+          "mono": "error"
+        },
+        "sub": {
+          "mono": "entirely down"
+        }
+      },
+      {
+        "texto": "If only payments get heavy load, the whole monolith has to be duplicated.",
+        "activos": [
+          "mono"
+        ],
+        "sub": {
+          "mono": "×3 copies of everything"
+        }
+      },
+      {
+        "texto": "One deployment, one team, no network between pieces: simple while the system is small. Try microservices.",
+        "activos": [
+          "mono"
+        ]
+      }
+    ]
+  }
+}

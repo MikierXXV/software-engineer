@@ -1,0 +1,168 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Dos procesos, A y B, y un contador compartido que vale 5. Si leen y escriben por separado, los dos leen 5 y los dos escriben 6, y el contador acaba en 6 en lugar de 7. Con una operación atómica, A pasa de 5 a 6 y B de 6 a 7 sin poder intercalarse.",
+    "resolucion": "Cuando el resultado depende del orden en que se cruzan operaciones simultáneas, se pierden datos. La salida es que leer y escribir sea una sola operación indivisible.",
+    "controles": [
+      {
+        "id": "incremento",
+        "etiqueta": "El incremento es",
+        "opciones": [
+          {
+            "id": "suelto",
+            "etiqueta": "Leer y escribir sueltos"
+          },
+          {
+            "id": "atomico",
+            "etiqueta": "Atómico",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "El contador vale 5. Dos procesos quieren sumarle 1 a la vez, y deberían dejarlo en 7.",
+                  "activos": [
+                    "contador"
+                  ]
+                },
+                {
+                  "texto": "Ahora el incremento es una sola operación atómica: leer, sumar y escribir no se pueden separar.",
+                  "activos": [
+                    "contador"
+                  ],
+                  "sub": {
+                    "contador": "valor: 5 · atómico"
+                  }
+                },
+                {
+                  "texto": "A entra primero: el contador pasa de 5 a 6 sin que nadie pueda intercalarse. B espera su turno.",
+                  "mensajes": [
+                    {
+                      "de": "a",
+                      "a": "contador",
+                      "etiqueta": "+1"
+                    }
+                  ],
+                  "sub": {
+                    "contador": "valor: 6"
+                  },
+                  "estados": {
+                    "b": "atenuado"
+                  }
+                },
+                {
+                  "texto": "B entra después y parte de 6, el valor real.",
+                  "mensajes": [
+                    {
+                      "de": "b",
+                      "a": "contador",
+                      "etiqueta": "+1"
+                    }
+                  ],
+                  "sub": {
+                    "contador": "valor: 7"
+                  },
+                  "estados": {
+                    "a": "atenuado"
+                  }
+                },
+                {
+                  "texto": "Resultado: 7, el correcto, pase lo que pase con el orden. El arreglo es hacer atómico el par lectura-escritura.",
+                  "estados": {
+                    "contador": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "a",
+        "x": 14,
+        "y": 18,
+        "etiqueta": "Proceso A"
+      },
+      {
+        "id": "b",
+        "x": 14,
+        "y": 82,
+        "etiqueta": "Proceso B"
+      },
+      {
+        "id": "contador",
+        "x": 78,
+        "y": 50,
+        "etiqueta": "Contador",
+        "tipo": "cilindro",
+        "sub": "valor: 5",
+        "rol": "acento"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "a",
+        "a": "contador",
+        "tipo": "doble"
+      },
+      {
+        "de": "b",
+        "a": "contador",
+        "tipo": "doble"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "El contador vale 5. Dos procesos quieren sumarle 1 a la vez, y deberían dejarlo en 7.",
+        "activos": [
+          "contador"
+        ]
+      },
+      {
+        "texto": "Ambos leen el valor antes de que ninguno escriba: los dos ven 5.",
+        "mensajes": [
+          {
+            "de": "contador",
+            "a": "a",
+            "etiqueta": "lee 5"
+          },
+          {
+            "de": "contador",
+            "a": "b",
+            "etiqueta": "lee 5"
+          }
+        ]
+      },
+      {
+        "texto": "A calcula 5 + 1 y escribe 6.",
+        "mensajes": [
+          {
+            "de": "a",
+            "a": "contador",
+            "etiqueta": "escribe 6"
+          }
+        ],
+        "sub": {
+          "contador": "valor: 6"
+        }
+      },
+      {
+        "texto": "B también calcula con su 5 viejo y escribe 6, pisando lo de A.",
+        "mensajes": [
+          {
+            "de": "b",
+            "a": "contador",
+            "etiqueta": "escribe 6"
+          }
+        ]
+      },
+      {
+        "texto": "Resultado: 6 en lugar de 7. Se perdió un incremento, sin ningún error. Solo ocurre con tráfico concurrente, y por eso cuesta reproducirlo.",
+        "estados": {
+          "contador": "error"
+        }
+      }
+    ]
+  }
+}

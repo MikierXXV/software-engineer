@@ -1,0 +1,169 @@
+{
+  "id": "cdn",
+  "familia_id": "arquitectura",
+  "orden": 4,
+  "simbolo": "CDN",
+  "titulo": "CDN: content delivery network",
+  "sinonimos": [
+    "content delivery network",
+    "red de entrega de contenido",
+    "red de distribución de contenidos",
+    "edge nodes",
+    "nodos de borde",
+    "edge",
+    "point of presence",
+    "punto de presencia",
+    "cloudflare",
+    "cloudfront",
+    "open connect",
+    "cache purge",
+    "purga de caché",
+    "prefetching",
+    "precarga",
+    "origin",
+    "origen",
+    "latency",
+    "latencia"
+  ],
+  "resumen": "A CDN spreads copies of content that changes little across servers located near users, so physical distance doesn't make every request more expensive. The origin is only consulted when the node doesn't have the copy, and in exchange you have to manage its updating and accept one more intermediary.",
+  "idea": "A CDN spreads copies of rarely-changing content across servers close to each user, so distance does not make every request more expensive.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The corner shop",
+        "texto": "Always going to the central warehouse, on the other side of the world, is slow. A shop in your neighborhood stocks what is asked for most: the first time something is missing they fetch it from the warehouse; after that it is a step away. If the manufacturer changes the product, the shop keeps selling the old one until it is withdrawn.",
+        "icono": "tienda"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Distance still counts",
+      "texto": "Even if a system handles a lot of traffic, if everything sits in a European data center, someone asking from another continent waits: every request travels **thousands of kilometers**."
+    },
+    {
+      "titulo": "Nodes with copies",
+      "texto": "A CDN puts nodes in many regions that keep copies of the most requested content. It is an idea related to the cache."
+    },
+    {
+      "titulo": "The first request goes to the origin",
+      "texto": "The first person in a region triggers a trip to the origin and the node keeps the result."
+    },
+    {
+      "titulo": "The next ones come from the node",
+      "texto": "From then on, anyone nearby gets the **nearby copy**. The consumer wins, and so does the origin, which sees less traffic."
+    },
+    {
+      "titulo": "Resources everyone asks for alike",
+      "texto": "It suits static resources —video, images, stylesheets, scripts—. Cloudflare, CloudFront and the networks of the big cloud providers are common options."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Two ways to fill the node",
+    "intro": "The usual way is to wait until someone asks for the file. A variant avoids even that wait.",
+    "columnas": [
+      "On first request",
+      "In advance"
+    ],
+    "filas": [
+      {
+        "criterio": "When it is downloaded",
+        "valores": [
+          "When the first person in the region asks for the file",
+          "Before anyone asks: what will be watched, where and when is predicted, and nodes are told to download it"
+        ]
+      },
+      {
+        "criterio": "What it buys",
+        "valores": [
+          "Only what someone has asked for is stored",
+          "Avoids even the initial wait"
+        ]
+      },
+      {
+        "criterio": "What it sacrifices",
+        "valores": [
+          "The first person in each region waits for the long trip to the origin",
+          "Space and bandwidth spent on content that perhaps nobody will watch, and the difficulty of guessing right"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Forgetting the copy goes stale",
+    "texto": "When the original changes, the nodes **keep serving the old copy** until it is purged or expires, so a strategy for that is needed. Try it in the machine: under “On publishing a new version”, choose “No purge”."
+  },
+  "cuando": {
+    "si": [
+      "**Static** resources —video, images, styles, scripts— that many people request **identically**.",
+      "The consumer is **far** from the origin data center.",
+      "You want the origin to **see less traffic**."
+    ],
+    "no": [
+      "It is a **link all traffic passes through**: if it fails, the origin may be healthy and users still see an error.",
+      "A site can depend on a CDN even if its hosting is from another company.",
+      "Know **how to switch it off quickly** and point at the origin, accepting more load."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "A video service: control in the cloud, transport in the CDN",
+      "texto": "When you press play, the backend looks up where the title is and returns the address of a node; the client downloads directly from there. Control stays in the cloud and bulk transport in the CDN, backed by a slow origin store that keeps the whole catalog in all its qualities."
+    }
+  ],
+  "puntos_clave": [
+    "Latency grows with distance; the CDN brings copies closer to the user",
+    "The node only queries the origin when it doesn't have the content",
+    "It suits static content that changes little",
+    "Copies must be purged or left to expire when publishing changes",
+    "It can be filled in advance according to expected demand, at a cost in space",
+    "It is an intermediary: if it goes down, the origin is cut off even if it works"
+  ],
+  "matices": [
+    "A CDN doesn't have “the same data” as the origin: only what has been requested or preloaded.",
+    "What is said about Netflix's or TikTok's infrastructure is the author's deduction, and the videos are years old.",
+    "The video about the Cloudflare outage was recorded during the incident, before its official cause was known.",
+    "In practice one product often acts as both CDN and protection proxy; the technical distinction isn't sharp."
+  ],
+  "video": {
+    "id": "2nEiIG-xca4",
+    "titulo": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+    "inicio": "12:55",
+    "segundos": 775,
+    "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=775s",
+    "que_cuenta": "Explains the problem of distance and presents the CDN with the example of movie distribution."
+  },
+  "tambien_en": [
+    {
+      "id": "dbLQ_0Ivg4U",
+      "titulo": "El Diseño de Sistemas era Difícil hasta que Aprendí Esto"
+    },
+    {
+      "id": "8OcPdAbSKMU",
+      "titulo": "La INFRAESTRUCTURA detrás de TikTok"
+    },
+    {
+      "id": "aQVImBSxxQc",
+      "titulo": "La Tecnología Global de Netflix"
+    },
+    {
+      "id": "zkSSoEpL7zU",
+      "titulo": "Cloudflare, AWS… ¿Por qué se cae medio Internet?"
+    }
+  ],
+  "relacionados": [
+    "cache",
+    "almacenamiento-de-objetos",
+    "circuit-breaker-y-fallos-en-cascada",
+    "nube-regiones-y-responsabilidad-compartida",
+    "escalado-horizontal-y-balanceo"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A world map with an origin server and several CDN nodes; a distant user fires requests and the routes are drawn longer or shorter depending on whether they pass through a local copy or the origin. A video playback separates the location lookup from the download.",
+    "interaccion": "The user changes region, observes the slow first request and the fast later ones, publishes a new version with or without purging to see who keeps receiving the old one, and turns off the CDN to see the effect on the origin."
+  }
+}

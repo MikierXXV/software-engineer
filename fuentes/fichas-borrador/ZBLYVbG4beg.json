@@ -1,0 +1,105 @@
+{
+  "video": {
+    "id": "ZBLYVbG4beg",
+    "titulo": "¡Por fin! El cambio de HTTP que todos necesitamos",
+    "url": "https://www.youtube.com/watch?v=ZBLYVbG4beg",
+    "canal": "BettaTech"
+  },
+  "familia": "backend",
+  "conceptos": [
+    {
+      "id": "metodos-http",
+      "titulo": "Métodos (verbos) HTTP y recursos",
+      "resumen": "Los métodos HTTP indican qué acción se pide sobre un recurso identificado por una URL. Son la base sobre la que se diseñan las APIs REST.",
+      "desarrollo": "En HTTP cada petición lleva un método que expresa la intención del cliente respecto a un recurso, que normalmente es una URL. GET sirve para leer, POST para crear o enviar información nueva, PUT para colocar el contenido completo de un recurso, PATCH para modificarlo parcialmente y DELETE para borrarlo. Hay además métodos más técnicos: HEAD funciona como un GET pero devuelve solo las cabeceras, CONNECT abre un túnel entre cliente y servidor, TRACE comprueba que un mensaje va y vuelve, y OPTIONS pregunta qué métodos admite el recurso; este último es el que suele aparecer en las comprobaciones previas de CORS.\n\nEl diseño de una API REST aprovecha esta correspondencia: la URL nombra el recurso (por ejemplo la colección de usuarios) y el verbo dice qué se hace con él. Un GET sobre esa colección la lista y un POST sobre la misma ruta crea un elemento nuevo.\n\nConviene recordar que es un estándar de convención, no una limitación técnica: herramientas construidas encima de HTTP, como tRPC o GraphQL, usan solo GET y POST porque tienen otra filosofía. Pero al apartarse del estándar se pierden las suposiciones que navegadores, cachés e intermediarios hacen sobre cada verbo, y de ahí viene la tensión que explica el método QUERY.",
+      "puntos_clave": [
+        "El método expresa la acción y la URL identifica el recurso",
+        "GET lee, POST crea, PUT reemplaza, PATCH modifica en parte, DELETE elimina",
+        "HEAD, CONNECT, TRACE y OPTIONS son métodos más técnicos de apoyo",
+        "REST encaja de forma natural con verbos sobre recursos",
+        "Se puede usar HTTP de otra forma, pero se pierden garantías estándar"
+      ],
+      "cita_video": {
+        "inicio": "02:08",
+        "url": "https://www.youtube.com/watch?v=ZBLYVbG4beg&t=128s",
+        "que_cuenta": "Repasa cada método HTTP y para qué sirve, y cómo se asocian a recursos al diseñar APIs."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una tabla interactiva de verbos frente a una colección de usuarios: cada fila muestra la petición y cómo cambia la lista en el servidor.",
+        "interaccion": "El usuario lanza GET, POST, PUT, PATCH o DELETE sobre la colección o un elemento y ve cómo se actualiza la lista y qué responde el servidor."
+      },
+      "relacionados": [
+        "propiedades-metodos-http",
+        "metodo-http-query"
+      ],
+      "avisos_rigor": [
+        "La descripción de PUT y POST es simplificada: la diferencia real está en la idempotencia y en quién decide la URL del recurso creado"
+      ]
+    },
+    {
+      "id": "propiedades-metodos-http",
+      "titulo": "Seguridad, idempotencia y cacheabilidad de los métodos",
+      "resumen": "Cada método HTTP tiene garantías formales: si es seguro (no modifica nada), idempotente (repetirlo da el mismo efecto) y cacheable. Navegadores e intermediarios se apoyan en ellas.",
+      "desarrollo": "La documentación del protocolo describe cada método con varias propiedades: si admite cuerpo en la petición, si lo admite en la respuesta, y si es seguro, idempotente y cacheable. Idempotente significa que repetir la misma llamada varias veces produce el mismo resultado: pedir la lista de usuarios tres veces devuelve lo mismo mientras nadie la modifique entre medias. Seguro quiere decir que la operación no cambia el estado del servidor.\n\nEsas garantías no son decorativas, porque el navegador y las capas intermedias actúan en base a ellas. Como un GET es idempotente y seguro, un navegador puede guardar su respuesta en caché y evitar volver al servidor; también puede reintentarlo con tranquilidad si se corta la conexión. Un POST, en cambio, no ofrece ninguna de las tres propiedades en general, así que nadie lo cachea ni lo reintenta sin avisar.\n\nPor eso elegir un verbo equivocado tiene un coste real. Si usas POST para consultar datos porque necesitas enviar un cuerpo, renuncias a la caché y a los reintentos automáticos, aunque la consulta sea inocua. El estándar tampoco define un cuerpo para GET, así que la información de filtrado tiene que viajar en la URL.",
+      "puntos_clave": [
+        "Idempotente: repetir la petición no cambia el resultado esperado",
+        "Seguro: la operación no modifica el estado del servidor",
+        "GET es seguro, idempotente y cacheable, y no define cuerpo de petición",
+        "POST admite cuerpo pero no es idempotente ni cacheable por defecto",
+        "Los clientes y las cachés toman decisiones basadas en estas propiedades"
+      ],
+      "cita_video": {
+        "inicio": "06:47",
+        "url": "https://www.youtube.com/watch?v=ZBLYVbG4beg&t=407s",
+        "que_cuenta": "Compara en la documentación de MDN las propiedades de GET y POST y explica qué asume el navegador de cada una."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Un navegador, una caché y un servidor en fila; las peticiones GET repetidas se detienen en la caché y las POST atraviesan hasta el servidor.",
+        "interaccion": "El usuario envía la misma petición varias veces con GET o con POST y compara cuántas llegan realmente al servidor."
+      },
+      "relacionados": [
+        "metodos-http",
+        "metodo-http-query"
+      ],
+      "avisos_rigor": [
+        "La cacheabilidad de POST es discutible: el estándar la permite en casos muy concretos, pero en la práctica casi nunca se aprovecha",
+        "El límite de unos 2000 caracteres en la URL es orientativo y depende del navegador y del servidor"
+      ]
+    },
+    {
+      "id": "metodo-http-query",
+      "titulo": "El método QUERY: consultas con cuerpo",
+      "resumen": "QUERY es un nuevo método HTTP definido en el RFC 10008 (junio de 2026) que combina lo mejor de GET y POST: es seguro, idempotente y cacheable como GET, pero permite enviar un cuerpo con los filtros de la consulta.",
+      "desarrollo": "El problema es conocido: para filtrar una colección con GET, los criterios se codifican en la URL como parámetros de consulta. Cuando los filtros crecen, la URL se alarga hasta toparse con los límites prácticos de longitud, y se vuelve difícil de leer. La salida habitual es usar POST con los filtros en el cuerpo, pero entonces la consulta deja de ser idempotente y cacheable ante los ojos de cualquier intermediario.\n\nQUERY ocupa el hueco intermedio. Se define como una operación de solo lectura, con las mismas garantías que GET, pero con un cuerpo en la petición donde viaja la descripción de lo que se busca. Así se pueden mandar filtros complejos, estructurados en JSON, sin deformar la semántica del protocolo.\n\nLa adopción llevará tiempo. Algunos frameworks del lado servidor, como .NET 10, ya lo reconocen, pero según el vídeo el fetch de los navegadores aún no lo emite y faltan soporte de caché, de intermediarios y de muchos frameworks, por lo que una API pública debe seguir ofreciendo una alternativa con POST. También habrá que incluirlo en las cabeceras de CORS que enumeran los métodos permitidos. Librerías como tRPC, que hoy empaquetan los filtros en la URL de un GET, podrían simplificar su implementación interna.",
+      "puntos_clave": [
+        "Resuelve filtros largos que no caben bien en la URL de un GET",
+        "Es seguro, idempotente y cacheable, pero admite cuerpo",
+        "Evita usar POST para consultas y perder las garantías de lectura",
+        "El soporte en clientes es aún incompleto: fetch no lo envía todavía",
+        "Hay que mantener una alternativa con POST y añadirlo a la configuración de CORS"
+      ],
+      "cita_video": {
+        "inicio": "10:26",
+        "url": "https://www.youtube.com/watch?v=ZBLYVbG4beg&t=626s",
+        "que_cuenta": "Presenta el nuevo método QUERY del RFC, sus propiedades y las consecuencias para herramientas y servidores."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Tres tarjetas lado a lado (GET, POST, QUERY) con casillas de cuerpo, seguro, idempotente y cacheable que se marcan según el método, y una petición de ejemplo con muchos filtros.",
+        "interaccion": "El usuario añade filtros a una consulta y cambia de método; con GET ve cómo crece la URL hasta superar el límite y con QUERY comprueba que los filtros pasan al cuerpo."
+      },
+      "relacionados": [
+        "metodos-http",
+        "propiedades-metodos-http"
+      ],
+      "avisos_rigor": [
+        "El vídeo dice «100008» y «1008»; el identificador correcto es RFC 10008 (The HTTP QUERY Method, junio de 2026, Standards Track): https://www.rfc-editor.org/info/rfc10008",
+        "El estado del RFC (propuesta o estándar publicado) y el soporte de .NET 10 y de fetch pueden haber cambiado desde que se grabó",
+        "La idea de que tRPC adoptará QUERY es una conjetura del autor, no un plan anunciado",
+        "Que fetch no pueda enviar QUERY es afirmación del vídeo: la especificación de fetch admite métodos arbitrarios salvo CONNECT, TRACE y TRACK (con preflight CORS); lo que falta es soporte de caché, intermediarios y servidores."
+      ]
+    }
+  ]
+}

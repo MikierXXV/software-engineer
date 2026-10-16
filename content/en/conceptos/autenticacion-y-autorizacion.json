@@ -1,0 +1,170 @@
+{
+  "id": "autenticacion-y-autorizacion",
+  "familia_id": "backend",
+  "orden": 3,
+  "simbolo": "Au",
+  "titulo": "Authentication and authorization",
+  "sinonimos": [
+    "authentication",
+    "autenticación",
+    "authorization",
+    "autorización",
+    "authn",
+    "authz",
+    "login",
+    "inicio de sesión",
+    "token",
+    "JWT",
+    "OAuth",
+    "401",
+    "403",
+    "permissions",
+    "permisos",
+    "roles",
+    "access control",
+    "control de acceso"
+  ],
+  "resumen": "Authentication finds out who you are; authorization decides what you can do once identified. They are different questions, and confusing them is a classic source of holes: the system knowing who you are doesn't mean it lets you touch someone else's data.",
+  "video": {
+    "id": "l3HJsXA-Fa4",
+    "titulo": "Todo lo que necesitas saber del Desarrollo Backend en 29 minutos",
+    "inicio": "11:23",
+    "segundos": 683,
+    "url": "https://www.youtube.com/watch?v=l3HJsXA-Fa4&t=683s",
+    "que_cuenta": "Separates the two concepts with the analogy of two doormen at a restaurant's door."
+  },
+  "tambien_en": [
+    {
+      "id": "8d4YarXk-ws",
+      "titulo": "Replicando el ALGORITMO de TINDER 🔥| Fullstack Development"
+    }
+  ],
+  "relacionados": [
+    "iam-y-minimo-privilegio",
+    "api-rest-y-metodos-http",
+    "prompt-injection"
+  ],
+  "idea": "Authentication finds out who you are; authorization decides what you can do once identified. They are two different questions, and the second needs the first.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "A building's front desk",
+        "texto": "First they ask you to identify yourself; then your badge only opens the doors that are yours, and each door checks it again. Them **knowing who you are** doesn't mean they let you **into any office**.",
+        "icono": "llave"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Two questions that get mixed up",
+      "texto": "When someone calls a backend, two questions come up: one about identity and one about permission. They are answered in that order, each with its own check."
+    },
+    {
+      "titulo": "Identity",
+      "texto": "From what they present —credentials, a token—, which user is it? If that can't be established, they **don't get in**."
+    },
+    {
+      "titulo": "Permission",
+      "texto": "Once the user and the context are known, can they run this action on this resource? On a blog, any identified user can create posts, but **only the author can delete their own**."
+    },
+    {
+      "titulo": "Where each one is required",
+      "texto": "In an app with accounts, most endpoints require authentication; login and sign-up, necessarily, don't. Authorization is decided endpoint by endpoint, by role, ownership of the data or specific permissions."
+    },
+    {
+      "titulo": "Two different responses",
+      "texto": "Not identified versus identified but not allowed: they map to two responses, **401** and **403**. Authorization is checked on every operation, not just at the front door."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Authentication versus authorization",
+    "columnas": [
+      "Authentication",
+      "Authorization"
+    ],
+    "filas": [
+      {
+        "criterio": "The question",
+        "valores": [
+          "Who are you?",
+          "Can you do this, on this resource?"
+        ]
+      },
+      {
+        "criterio": "Based on",
+        "valores": [
+          "What you present: credentials, a token",
+          "Role, ownership of the data or specific permissions"
+        ]
+      },
+      {
+        "criterio": "Where it's required",
+        "valores": [
+          "On most endpoints; never on login or sign-up",
+          "Endpoint by endpoint, on every operation"
+        ]
+      },
+      {
+        "criterio": "If it fails",
+        "valores": [
+          "401: not identified",
+          "403: identified, but not allowed"
+        ]
+      },
+      {
+        "criterio": "The blog example",
+        "valores": [
+          "You are Ana",
+          "Ana can delete her post, not Luis's"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Believing the interface protects you",
+    "texto": "A client can skip the screen: the check is **always done on the server**. A prototype without those pieces lets anyone act on behalf of anyone. Try it in the machine: “Who calls and what for” → “Ana, Luis’s order”."
+  },
+  "cuando": {
+    "si": [
+      "An endpoint touches a specific person's data: require identity and check ownership.",
+      "Roles do different things: decide the permission **on every endpoint**.",
+      "An AI agent acts in your system: give it the **minimum permissions** it needs."
+    ],
+    "no": [
+      "Login and sign-up are public by definition: they don't require authentication.",
+      "A weak check lets people act on other people's data.",
+      "The interface is not a barrier: the rules are enforced on the server."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "How identity is established",
+      "texto": "An identity system is needed, for example with signed tokens or OAuth. They are only named here: how they work and which to choose is left out."
+    },
+    {
+      "titulo": "Integrity rules on the server",
+      "texto": "The server must enforce rules even if the interface doesn't offer them, such as preventing someone from rating themselves or repeating the same action on the same person."
+    }
+  ],
+  "puntos_clave": [
+    "Authenticating is identifying the user; authorizing is checking their permissions",
+    "Authorization needs identity first",
+    "Login and sign-up are the endpoints that don't require authentication",
+    "Permissions depend on the role, the resource and the context, and are checked on every operation",
+    "A weak check lets someone act on other people's data",
+    "The interface doesn't protect: rules are enforced on the server"
+  ],
+  "matices": [
+    "JWT and OAuth are mentioned only in passing as examples; the videos don't explain how they work or which to choose.",
+    "Mapping these to 401 and 403 is the HTTP convention, not something the videos establish. Mind the name: 401 is called “Unauthorized”, although it means “not authenticated”.",
+    "Some APIs deliberately answer 404 instead of 403, so as not to reveal that someone else's resource exists."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Two barriers in series: first an identity check and then a table of permissions; the request stops at one or the other with a different reason, 401 or 403.",
+    "interaccion": "The user chooses who is calling (anonymous, Ana, Luis, administrator) and on which resource, and sees which barrier it stops at; edits the permissions table and checks what happens when the ownership check is missing."
+  }
+}

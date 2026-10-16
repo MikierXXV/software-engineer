@@ -1,0 +1,185 @@
+{
+  "id": "serverless",
+  "familia_id": "cloud-devops",
+  "orden": 4,
+  "simbolo": "Fn",
+  "titulo": "Serverless: on-demand functions",
+  "sinonimos": [
+    "serverless",
+    "sin servidor",
+    "functions as a service",
+    "funciones como servicio",
+    "FaaS",
+    "Lambda",
+    "API Gateway",
+    "cold start",
+    "arranque en frío",
+    "Step Functions",
+    "Fargate"
+  ],
+  "resumen": "Serverless is delegating server management to the provider: you hand over code in the form of functions that run when an event triggers them, and you pay by use. It is a way of deploying, not an architecture, and it has trade-offs such as cold start and a cost that can grow a lot with constant traffic or with services that charge per step. It fits short tasks with irregular spikes.",
+  "puntos_clave": [
+    "Serverless: the code still runs on servers, but you don't manage them",
+    "A function is a piece of logic with its own scale and its own cost",
+    "The trigger is separate from the function and can be of many types",
+    "An HTTP entry gateway routes verbs and paths to functions or other destinations",
+    "Architecture and deployment are different decisions: serverless isn't the same as microservices",
+    "Look at cold start and the billing model before deciding"
+  ],
+  "matices": [
+    "The roughly 90% saving in the Prime Video case is the company's own figure, for a service with a very heavy, continuous load: it doesn't carry over to any project.",
+    "The per-transition price of the flow service (about 2.5 cents per thousand in standard workflows) is as of the video's date and may have changed.",
+    "That a function scales faster than any other service depends on concurrency limits and configuration."
+  ],
+  "video": {
+    "id": "aU_g_cOia1E",
+    "titulo": "Curso Completo de Introducción a AWS (Jornadas Cloud 2026)",
+    "inicio": "1:56:05",
+    "segundos": 6965,
+    "url": "https://www.youtube.com/watch?v=aU_g_cOia1E&t=6965s",
+    "que_cuenta": "Defines serverless, shows real functions from the example app, compares one function per endpoint with a single server and connects routes with triggers.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Día 1"
+      },
+      {
+        "inicio": 5961,
+        "titulo": "Día 2"
+      },
+      {
+        "inicio": 11083,
+        "titulo": "Día 3"
+      }
+    ]
+  },
+  "tambien_en": [
+    {
+      "id": "q3YQy1lJutw",
+      "titulo": "Cada Patrón de Arquitectura Explicado en 18 Minutos"
+    },
+    {
+      "id": "FhQfG-Q4wL4",
+      "titulo": "Yo no entendía AWS hasta ver esto"
+    },
+    {
+      "id": "RPEM2Kx5-JE",
+      "titulo": "¿Amazon deja los MICROSERVICIOS?"
+    }
+  ],
+  "relacionados": [
+    "contenedores-docker",
+    "monolito-y-microservicios",
+    "colas-y-eventos",
+    "nube-regiones-y-responsabilidad-compartida",
+    "escalado-horizontal-y-balanceo"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A load chart across the day with two endpoints, one constant and one with a single spike, comparing a shared server with two separate functions and showing the cost of each option. Beside it, a two-axis matrix (monolith or microservices; server or functions) with examples in each cell.",
+    "interaccion": "The user changes the traffic pattern (constant, spiky, almost none) and sees how server cost moves against function cost until they cross; places a project on the matrix and checks that architecture and deployment are chosen separately."
+  },
+  "idea": "Serverless doesn’t mean “no servers” but not managing them: you hand over functions an event triggers and pay for use, which pays off with uneven traffic.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Taxi versus your own car",
+        "texto": "With your own car you pay insurance, parking and upkeep even when it sits idle. In a taxi you pay for the ride: ideal if you travel now and then, and expensive if you use it all day.",
+        "icono": "camion"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "You don't manage them",
+      "texto": "There are servers, but no operating system, patching or sizing on your plate. You hand over a function, a handler that receives an event and returns a response, and the provider decides where and when to run it."
+    },
+    {
+      "titulo": "A trigger activates it",
+      "texto": "The function doesn't know who calls it. A trigger activates it: an HTTP request, a file arriving in a store, a scheduled task, a message in a queue or a change in a database."
+    },
+    {
+      "titulo": "A front door",
+      "texto": "For the web case, a reverse proxy sits in front: you declare verbs and routes, and each points to a function, a traditional server or another service. The browser knows a single address."
+    },
+    {
+      "titulo": "Each function, its own scale and cost",
+      "texto": "If one entry point gets thousands of notifications a minute and another produces a daily report, as separate functions they grow and are billed separately instead of competing for the same resources."
+    },
+    {
+      "titulo": "You pay for use",
+      "texto": "Not for a running server. With sharp peaks and long gaps it pays off; with constant, high traffic an always-on server is usually cheaper."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Always-on server versus functions",
+    "intro": "Compare them in the machine with “How it is deployed”: the client only sends requests at noon.",
+    "columnas": [
+      "Always-on server",
+      "Functions"
+    ],
+    "filas": [
+      {
+        "criterio": "What you pay for",
+        "valores": [
+          "All 24 hours, even if almost nobody uses it",
+          "Each execution: at night, with no requests, the cost is zero"
+        ]
+      },
+      {
+        "criterio": "Constant, high traffic",
+        "valores": [
+          "Usually cheaper",
+          "Can end up costing more"
+        ]
+      },
+      {
+        "criterio": "First call after idle",
+        "valores": [
+          "The server is already running",
+          "Slower: the environment has to be prepared (cold start). Providers have been mitigating it"
+        ]
+      },
+      {
+        "criterio": "Fits",
+        "valores": [
+          "Long processes and heavy data, in a continuous container",
+          "Short tasks with low CPU and little shared state"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Looking at the price per run and not at how each service charges",
+    "texto": "A workflow-orchestration service that models the steps as a state machine charges per transition: a large load with many steps per task **blows up the bill without warning**. Before adopting a managed service find out whether it charges per call, per transition or per hour, and estimate future volume."
+  },
+  "cuando": {
+    "si": [
+      "**Short** tasks with low CPU and little shared state.",
+      "Traffic with **sharp peaks and long gaps**: paying only for use pays off.",
+      "Pieces that need to **scale and be billed separately**."
+    ],
+    "no": [
+      "**Constant, high** traffic: an always-on server is usually cheaper.",
+      "Long processes with heavy data: a continuous container fits better.",
+      "When you can't tolerate the **cold start** of the first call."
+    ],
+    "no_titulo": "cuando_no"
+  },
+  "detalles": [
+    {
+      "titulo": "Architecture and deployment are separate decisions",
+      "texto": "Architecture says how the code is organized; deployment, where it runs. A monolith can be published as a single function, and microservices can run in containers on your own server. Serverless does not equal microservices."
+    },
+    {
+      "titulo": "One function per endpoint?",
+      "texto": "It's a common recommendation, not an obligation: some teams prefer a single function with internal routing for simplicity and to cut cold starts. In real projects the routes are written as infrastructure as code."
+    },
+    {
+      "titulo": "The Prime Video case",
+      "texto": "“Serverless is always more expensive” is a generalization: it depends on volume and usage pattern. In 2023, Prime Video explained that it had moved a service from orchestrated functions to a single process in containers, mainly for cost and scaling limits. What counts is understanding the why, not copying someone else's architecture."
+    }
+  ]
+}

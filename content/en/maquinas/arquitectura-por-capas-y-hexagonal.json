@@ -1,0 +1,247 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Three layers —controller, business and repository— drawn in a row with the database at the end: the request goes down and the answer comes up, and swapping the database means touching several. In the hexagonal option the domain sits in the center and the API, command-line and database adapters plug in around it; swapping the database or adding an entry point touches a single adapter.",
+    "resolucion": "Layers separate responsibilities; hexagonal goes further and makes everything depend on the domain, so changing an edge does not force changes in the center.",
+    "controles": [
+      {
+        "id": "arq",
+        "etiqueta": "Architecture",
+        "opciones": [
+          {
+            "id": "capas",
+            "etiqueta": "Layered"
+          },
+          {
+            "id": "hex",
+            "etiqueta": "Hexagonal",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "a",
+                  "x": 14,
+                  "y": 22,
+                  "etiqueta": "API adapter"
+                },
+                {
+                  "id": "n",
+                  "x": 50,
+                  "y": 50,
+                  "etiqueta": "Domain",
+                  "sub": "business rules",
+                  "rol": "acento"
+                },
+                {
+                  "id": "r",
+                  "x": 86,
+                  "y": 22,
+                  "etiqueta": "DB adapter"
+                },
+                {
+                  "id": "bd",
+                  "x": 86,
+                  "y": 80,
+                  "etiqueta": "Database"
+                },
+                {
+                  "id": "cli",
+                  "x": 14,
+                  "y": 80,
+                  "etiqueta": "Command line",
+                  "oculto": true
+                }
+              ],
+              "enlaces": [
+                {
+                  "de": "n",
+                  "a": "r",
+                  "quitar": true
+                },
+                {
+                  "de": "r",
+                  "a": "n"
+                },
+                {
+                  "de": "cli",
+                  "a": "n",
+                  "oculto": true
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "The domain, holding the business rules, sits in the center and depends on nothing: everything else depends on it.",
+                  "activos": [
+                    "n"
+                  ]
+                },
+                {
+                  "texto": "A request arrives through an input adapter, the API, and is translated into the domain’s language.",
+                  "mensajes": [
+                    {
+                      "de": "a",
+                      "a": "n",
+                      "etiqueta": "request"
+                    }
+                  ]
+                },
+                {
+                  "texto": "To save, the domain uses a port; the database adapter fulfills it. It can be swapped without touching the domain.",
+                  "mensajes": [
+                    {
+                      "de": "n",
+                      "a": "r",
+                      "etiqueta": "save"
+                    },
+                    {
+                      "de": "r",
+                      "a": "bd",
+                      "etiqueta": "SQL"
+                    }
+                  ]
+                },
+                {
+                  "texto": "Changing the database: only its adapter is rewritten. The domain and the API stay as they were.",
+                  "estados": {
+                    "r": "error",
+                    "n": "ok",
+                    "a": "ok"
+                  },
+                  "sub": {
+                    "bd": "another database"
+                  }
+                },
+                {
+                  "texto": "Adding a command line is one more adapter plugged into the same domain, changing nothing that exists.",
+                  "muestra": [
+                    "cli",
+                    "cli>n"
+                  ],
+                  "activos": [
+                    "cli"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "cli",
+                      "a": "n",
+                      "etiqueta": "command"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "a",
+        "x": 14,
+        "y": 50,
+        "etiqueta": "Controlador",
+        "sub": "talks to the outside"
+      },
+      {
+        "id": "n",
+        "x": 50,
+        "y": 50,
+        "etiqueta": "Negocio",
+        "sub": "rules",
+        "rol": "acento"
+      },
+      {
+        "id": "r",
+        "x": 86,
+        "y": 50,
+        "etiqueta": "Repositorio",
+        "sub": "reaches data"
+      },
+      {
+        "id": "bd",
+        "x": 86,
+        "y": 86,
+        "etiqueta": "Database",
+        "tipo": "cilindro"
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "a",
+        "a": "n",
+        "tipo": "doble"
+      },
+      {
+        "de": "n",
+        "a": "r",
+        "tipo": "doble"
+      },
+      {
+        "de": "r",
+        "a": "bd",
+        "tipo": "doble"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "A request enters through the controller, which only talks to the outside world.",
+        "activos": [
+          "a"
+        ],
+        "mensajes": [
+          {
+            "de": "a",
+            "a": "n",
+            "etiqueta": "request"
+          }
+        ]
+      },
+      {
+        "texto": "The business layer applies the rules and asks the repository, the only one that knows the database, for the data.",
+        "mensajes": [
+          {
+            "de": "n",
+            "a": "r",
+            "etiqueta": "get data"
+          },
+          {
+            "de": "r",
+            "a": "bd",
+            "etiqueta": "SQL"
+          }
+        ]
+      },
+      {
+        "texto": "The answer climbs back up, layer by layer. Each layer knows only the one below it.",
+        "mensajes": [
+          {
+            "de": "r",
+            "a": "n",
+            "etiqueta": "data"
+          },
+          {
+            "de": "n",
+            "a": "a",
+            "etiqueta": "result"
+          }
+        ]
+      },
+      {
+        "texto": "Changing the database: the repository is rewritten, and because business depends on it, it is often touched too.",
+        "estados": {
+          "r": "error",
+          "n": "error"
+        },
+        "sub": {
+          "bd": "another database"
+        }
+      },
+      {
+        "texto": "Adding a new entry point, such as a command line, forces you to duplicate or bend the controller.",
+        "estados": {
+          "a": "error"
+        }
+      }
+    ]
+  }
+}

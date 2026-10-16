@@ -1,0 +1,193 @@
+{
+  "id": "calidad-automatica-del-codigo",
+  "familia_id": "herramientas",
+  "orden": 3,
+  "simbolo": "Lint",
+  "titulo": "Linters, formateadores y hooks antes del commit",
+  "sinonimos": [
+    "linter",
+    "ESLint",
+    "Prettier",
+    "formateador",
+    "Husky",
+    "git hooks",
+    "pre-commit",
+    "commitlint",
+    "Conventional Commits",
+    "análisis estático",
+    "calidad de código"
+  ],
+  "resumen": "Un formateador unifica el estilo, un linter revisa la corrección sin ejecutar el código y un hook de Git los lanza antes de cada commit para que lo que incumple las reglas no entre en el historial. Se completa con una convención para los mensajes de commit y con las mismas comprobaciones en integración continua.",
+  "idea": "Un formateador unifica el estilo, un linter revisa la corrección y un hook de Git los lanza antes de cada commit para que lo que incumple las reglas no entre en el historial.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Un portero en la puerta del historial",
+        "texto": "Antes de dejar pasar un commit, el portero lo **formatea y lo revisa**. Si algo incumple las reglas y no puede arreglarlo, no entra.",
+        "icono": "escudo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Cada persona escribe a su manera",
+      "texto": "Dónde va la llave, cuántos espacios, cuándo cortar una línea: mezcladas, dificultan la lectura y llenan las revisiones de ruido y discusiones."
+    },
+    {
+      "titulo": "Prettier unifica el estilo",
+      "texto": "Lee el código y lo reescribe con reglas fijas: el resultado es el mismo lo escriba quien lo escriba."
+    },
+    {
+      "titulo": "ESLint revisa sin ejecutar",
+      "texto": "Señala una variable que nunca se usa, un `any` que desactiva las comprobaciones de TypeScript o un uso sospechoso de una función."
+    },
+    {
+      "titulo": "Un hook lo lanza antes del commit",
+      "texto": "Si el comando termina con error, Git cancela la operación. Husky declara los hooks en el proyecto para que todos los tengan."
+    },
+    {
+      "titulo": "Otro filtro cuida el mensaje",
+      "texto": "Conventional Commits da forma al mensaje y commitlint la hace cumplir."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Prettier frente a ESLint",
+    "intro": "La división práctica: Prettier para la estética, ESLint para la corrección y la calidad.",
+    "columnas": [
+      "Prettier",
+      "ESLint"
+    ],
+    "filas": [
+      {
+        "criterio": "De qué se ocupa",
+        "valores": [
+          "Solo de la estética; no detecta fallos de lógica",
+          "De la corrección y la calidad"
+        ]
+      },
+      {
+        "criterio": "Qué hace",
+        "valores": [
+          "Reescribe el código con reglas fijas: sangrías, saltos de línea y puntuación",
+          "Analiza el código sin ejecutarlo y aplica un conjunto de reglas"
+        ]
+      },
+      {
+        "criterio": "Configuración",
+        "valores": [
+          "Un fichero de opciones mínimo, que puede incluso dejarse vacío",
+          "Un asistente crea el fichero; se amplía con otros conjuntos de reglas, como el que apaga las que chocan con Prettier"
+        ]
+      },
+      {
+        "criterio": "Cuando encuentra algo",
+        "valores": [
+          "Lo reescribe",
+          "Corrige solo una parte; el resto se muestra como avisos o errores"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Fiarse solo del hook local",
+    "texto": "Un hook local **se puede saltar**. Por eso las mismas comprobaciones se repiten en el servidor de integración continua."
+  },
+  "cuando": {
+    "si": [
+      "Quieres que el código quede igual **lo escriba quien lo escriba**.",
+      "Quieres cazar variables sin usar o usos de `any` **antes** de que entren en el historial.",
+      "Quieres generar un registro de cambios o decidir la siguiente versión leyendo los mensajes."
+    ],
+    "no": [
+      "Prettier **no detecta errores de lógica**: solo se ocupa de la estética.",
+      "Las herramientas se ejecutan sobre el código propio, no sobre las dependencias."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Qué hace el hook previo al commit",
+      "texto": "Ejecuta Prettier y ESLint con autocorrección. Si ESLint encuentra algo que no puede arreglar, el commit se rechaza; si todo va bien, el código queda formateado y el commit se completa."
+    },
+    {
+      "titulo": "Conventional Commits",
+      "texto": "Estructura con un tipo (feat, fix), un ámbito opcional, una descripción breve y un cuerpo si hace falta. Al ser predecible, también la leen las máquinas. Una convención que depende de la memoria acaba incumpliéndose, así que commitlint la verifica."
+    }
+  ],
+  "puntos_clave": [
+    "Prettier reescribe el código con un estilo uniforme y no detecta errores de lógica",
+    "ESLint analiza sin ejecutar y detecta variables sin usar, usos de any y otras malas prácticas",
+    "Un hook previo al commit ejecuta ambos y rechaza el commit si queda un error sin arreglar",
+    "Husky declara los hooks en el proyecto para compartirlos con el equipo",
+    "Conventional Commits da forma al mensaje y commitlint la hace cumplir; permite generar changelogs y versiones",
+    "Un hook local es saltable: se refuerza en la integración continua"
+  ],
+  "matices": [
+    "La configuración de Husky mostrada en el vídeo, con package.json, es de una versión anterior; las recientes organizan los hooks en ficheros dentro de una carpeta propia.",
+    "Prettier y ESLint son las herramientas del ecosistema JavaScript y TypeScript que usa el vídeo; otros lenguajes tienen las suyas."
+  ],
+  "video": {
+    "id": "PG4q3zEkzw0",
+    "titulo": "¡SE ACABARON las discusiones de ESTILO en el CÓDIGO!",
+    "inicio": "15:40",
+    "segundos": 940,
+    "url": "https://www.youtube.com/watch?v=PG4q3zEkzw0&t=940s",
+    "que_cuenta": "Configura el hook previo al commit con Prettier y ESLint y muestra un commit rechazado y otro aceptado.",
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Introducción"
+      },
+      {
+        "inicio": 142,
+        "titulo": "La sorpresa del vídeo"
+      },
+      {
+        "inicio": 269,
+        "titulo": "Conventional Commits"
+      },
+      {
+        "inicio": 390,
+        "titulo": "Husky"
+      },
+      {
+        "inicio": 685,
+        "titulo": "Prettier"
+      },
+      {
+        "inicio": 760,
+        "titulo": "ESLint"
+      },
+      {
+        "inicio": 821,
+        "titulo": "Configurando Prettier + ESLint"
+      },
+      {
+        "inicio": 891,
+        "titulo": "Realizando pruebas"
+      },
+      {
+        "inicio": 926,
+        "titulo": "Analizando ANTES del COMMIT"
+      },
+      {
+        "inicio": 1023,
+        "titulo": "Conclusiones finales"
+      }
+    ]
+  },
+  "relacionados": [
+    "git-ramas-y-merge",
+    "devops-y-ci-cd",
+    "refactorizacion-y-code-smells",
+    "compiladores-e-interpretes",
+    "harness-engineering"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un embudo con los pasos de un commit (formateo, linter y mensaje) que termina en aceptado o rechazado, junto a un fragmento de código con las líneas incumplidas subrayadas.",
+    "interaccion": "El usuario escribe código con un fallo de estilo, una variable sin usar y un mensaje mal formado, intenta hacer commit y ve en qué compuerta se detiene cada problema y cuáles se arreglan solos."
+  }
+}

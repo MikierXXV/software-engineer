@@ -1,0 +1,150 @@
+{
+  "id": "renderizado-csr-ssr-ssg",
+  "familia_id": "frontend",
+  "orden": 4,
+  "simbolo": "SSR",
+  "titulo": "Renderizado en cliente, servidor o estático (CSR, SSR, SSG)",
+  "sinonimos": [
+    "CSR",
+    "SSR",
+    "SSG",
+    "client-side rendering",
+    "server-side rendering",
+    "static site generation",
+    "renderizado en cliente",
+    "renderizado en servidor",
+    "generación estática",
+    "Astro",
+    "tiempo hasta interactuar"
+  ],
+  "resumen": "El HTML de una página puede componerse en el navegador (CSR), en el servidor en cada petición (SSR) o una vez al construir el sitio (SSG). Cambia cuándo se ve algo y cuándo se puede usar, y la elección depende de cuánto varía el contenido.",
+  "idea": "El HTML puede componerse en el navegador (CSR), en el servidor a cada petición (SSR) o una vez al construir el sitio (SSG). Cambia cuándo se ve la página y cuándo se puede usar.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Montar, cocinar o tenerlo hecho",
+        "texto": "**CSR** es el kit para montar en la mesa: te lo dan enseguida, pero montarlo lleva su rato. **SSR** es el plato cocinado al pedirlo. **SSG** es el menú preparado de antemano: solo hay que servirlo.",
+        "icono": "receta"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Primero, qué medir",
+      "texto": "Una página puede mostrar algo pronto y tardar en responder a un clic. Se miden por separado el tiempo hasta ver contenido, los fotogramas por segundo en las animaciones y el tiempo hasta poder interactuar."
+    },
+    {
+      "titulo": "CSR: lo construye el navegador",
+      "texto": "El servidor envía un HTML casi vacío y un paquete de JavaScript que construye la vista en el navegador. Se ve algo enseguida, aunque sea un indicador de carga."
+    },
+    {
+      "titulo": "SSR: lo compone el servidor",
+      "texto": "El servidor compone el HTML en cada petición y lo entrega ya hecho. Responde algo más despacio, pero la página llega completa y, con una caché por delante, puede ser muy rápida."
+    },
+    {
+      "titulo": "SSG: se hace una vez",
+      "texto": "El HTML se produce una sola vez al construir el sitio. Después el servidor se limita a entregar ficheros."
+    },
+    {
+      "titulo": "Elegir, y combinar",
+      "texto": "Depende de lo dinámico que sea el contenido. Herramientas como Astro permiten mezclar estrategias dentro de un mismo proyecto, página a página."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Quién construye el HTML, y cuándo",
+    "intro": "Compáralo en la máquina con «Estrategia»: el mismo navegador y el mismo servidor, tres repartos.",
+    "columnas": [
+      "CSR",
+      "SSR",
+      "SSG"
+    ],
+    "filas": [
+      {
+        "criterio": "Quién y cuándo",
+        "valores": [
+          "El navegador, al abrir la página",
+          "El servidor, a cada petición",
+          "El build, antes de publicar"
+        ]
+      },
+      {
+        "criterio": "Qué se ve primero",
+        "valores": [
+          "Algo enseguida, aunque sea un indicador de carga",
+          "La página llega completa",
+          "El HTML ya está hecho y se sirve al instante"
+        ]
+      },
+      {
+        "criterio": "Poder usarla",
+        "valores": [
+          "Tarda más: el dispositivo aún tiene que descargar y ejecutar mucho código",
+          "Algo más lento al responder; con una caché por delante, muy rápida",
+          "El servidor solo entrega ficheros"
+        ]
+      },
+      {
+        "criterio": "Encaja con",
+        "valores": [
+          "Aplicaciones muy interactivas tras iniciar sesión, como un panel",
+          "Páginas con datos que cambian por usuario o al minuto y que deben verse pronto",
+          "Blogs, páginas de presentación y documentación: el contenido no depende de quién entra"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Confundir ver contenido con poder usarlo",
+    "texto": "Una página puede aparecer pronto y tardar en responder a un clic, o aparecer entera y con retraso. Mostrar algo pronto no es poder usarla: **son dos hitos distintos**, y por eso se miden por separado."
+  },
+  "cuando": {
+    "si": [
+      "**Cliente o servidor** para una zona con datos personales y cambiantes.",
+      "**Estático** para blogs o páginas de presentación, cuyo contenido no depende de quién entra.",
+      "**Estático** para una página de documentación."
+    ],
+    "no": [
+      "No hay una opción **ganadora**: depende de lo dinámico que sea el contenido.",
+      "Ver contenido y poder interactuar son **dos hitos distintos**."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Mide antes de decidir",
+      "texto": "Las ventajas dependen de la red, del dispositivo y de cuánto JavaScript se envíe, de modo que lo sensato es medir en el caso concreto en lugar de fiarse de reglas generales. El vídeo compara de forma cualitativa."
+    }
+  ],
+  "puntos_clave": [
+    "Se miden por separado el tiempo hasta ver algo, los fotogramas por segundo y el tiempo hasta poder interactuar",
+    "CSR: el servidor manda un HTML mínimo y el navegador construye la vista con JavaScript",
+    "SSR: el servidor entrega el HTML ya compuesto en cada petición",
+    "SSG: el HTML se genera una vez al construir el sitio y el servidor solo sirve ficheros",
+    "La elección depende de lo dinámico que sea el contenido, y se puede combinar en un mismo proyecto"
+  ],
+  "matices": [
+    "Con SSR y SSG, si la página es interactiva, el navegador aún tiene que descargar el JavaScript y engancharlo al HTML (hidratación): hasta entonces se ve, pero no responde.",
+    "Hay variantes intermedias, como regenerar páginas estáticas cada cierto tiempo o al cambiar los datos, que el vídeo no trata."
+  ],
+  "video": {
+    "id": "Rla0IMxIlNc",
+    "titulo": "Todo lo que Necesitas saber del Desarrollo Frontend en 19 minutos",
+    "inicio": "13:56",
+    "segundos": 836,
+    "url": "https://www.youtube.com/watch?v=Rla0IMxIlNc&t=836s",
+    "que_cuenta": "Compara CSR, SSR y SSG según los tiempos de carga e interactividad y recomienda explorar Astro."
+  },
+  "relacionados": [
+    "del-url-a-la-pagina",
+    "dom-y-dom-virtual",
+    "cdn",
+    "cache"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Tres cronogramas en paralelo, uno por estrategia, que marcan quién trabaja en cada tramo (servidor o cliente) y cuándo aparece la página y cuándo se vuelve interactiva.",
+    "interaccion": "El usuario ajusta la velocidad de la red y la potencia del dispositivo, y ve cómo se desplazan los hitos de cada estrategia; elige un tipo de página y la herramienta propone cuál encaja."
+  }
+}

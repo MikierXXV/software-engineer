@@ -1,0 +1,1092 @@
+{
+ "es-claro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 16Calculamos fib(5) sin memoria: cada llamada se hace como si fuera la primera. Mira cuántas veces se repiten los mismos nodos.",
+    "med": "Recursión ingenua0 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 16fib(5) es nuevo: llama a fib(4) y a fib(3).",
+    "med": "Recursión ingenua1 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 16fib(4) es nuevo: llama a fib(3) y a fib(2).",
+    "med": "Recursión ingenua2 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 16fib(3) es nuevo: llama a fib(2) y a fib(1).",
+    "med": "Recursión ingenua3 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 16fib(2) es nuevo: llama a fib(1) y a fib(0).",
+    "med": "Recursión ingenua4 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 16fib(1) es un caso base: devuelve 1 directamente.",
+    "med": "Recursión ingenua5 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 16fib(0) es un caso base: devuelve 0 directamente.",
+    "med": "Recursión ingenua6 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 16fib(1) es un caso base: devuelve 1 directamente.",
+    "med": "Recursión ingenua7 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 16fib(2) ya se calculó antes y se vuelve a calcular entero: llama otra vez a fib(1) y fib(0).",
+    "med": "Recursión ingenua8 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Paso 10 de 16fib(1) es un caso base: devuelve 1 directamente.",
+    "med": "Recursión ingenua9 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 11,
+    "estado": "Paso 11 de 16fib(0) es un caso base: devuelve 0 directamente.",
+    "med": "Recursión ingenua10 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 12,
+    "estado": "Paso 12 de 16fib(3) ya se calculó antes y se vuelve a calcular entero: llama otra vez a fib(2) y fib(1).",
+    "med": "Recursión ingenua11 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 13,
+    "estado": "Paso 13 de 16fib(2) ya se calculó antes y se vuelve a calcular entero: llama otra vez a fib(1) y fib(0).",
+    "med": "Recursión ingenua12 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 14,
+    "estado": "Paso 14 de 16fib(1) es un caso base: devuelve 1 directamente.",
+    "med": "Recursión ingenua13 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 15,
+    "estado": "Paso 15 de 16fib(0) es un caso base: devuelve 0 directamente.",
+    "med": "Recursión ingenua14 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   },
+   {
+    "i": 16,
+    "estado": "Paso 16 de 16fib(1) es un caso base: devuelve 1 directamente. Fin: 15 llamadas para calcular fib(5). Las de borde discontinuo repiten trabajo ya hecho.",
+    "med": "Recursión ingenua15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Recursión ingenua",
+    "Con memoización",
+    "Tabla ascendente",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Calcular el siguiente",
+    "Reto: ¿qué casilla se reutiliza?"
+   ],
+   "medidores": [
+    "Recursión ingenua0 de 15 llamadas",
+    "Con memoización—",
+    "Tabla ascendente—"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "El cálculo de Fibonacci de tres formas sobre un mismo dibujo. Arriba, el árbol completo de llamadas de la recursión ingenua: los nodos que se calculan llevan relleno, los que repiten un valor ya calculado tienen el borde discontinuo y los que no llegan a ejecutarse quedan como fantasmas. Debajo, una",
+   "total": 16
+  },
+  "medInicial": []
+ },
+ "en-oscuro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 16We compute fib(5) with no memory: every call runs as if it were the first. Watch how often the same nodes repeat.",
+    "med": "Naive recursion0 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 16fib(5) is new: it calls fib(4) and fib(3).",
+    "med": "Naive recursion1 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 16fib(4) is new: it calls fib(3) and fib(2).",
+    "med": "Naive recursion2 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 16fib(3) is new: it calls fib(2) and fib(1).",
+    "med": "Naive recursion3 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 16fib(2) is new: it calls fib(1) and fib(0).",
+    "med": "Naive recursion4 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 16fib(1) is a base case: it returns 1 directly.",
+    "med": "Naive recursion5 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 16fib(0) is a base case: it returns 0 directly.",
+    "med": "Naive recursion6 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 16fib(1) is a base case: it returns 1 directly.",
+    "med": "Naive recursion7 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 16fib(2) was already computed before and is computed all over again: it calls fib(1) and fib(0) once more.",
+    "med": "Naive recursion8 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 10,
+    "estado": "Step 10 of 16fib(1) is a base case: it returns 1 directly.",
+    "med": "Naive recursion9 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 11,
+    "estado": "Step 11 of 16fib(0) is a base case: it returns 0 directly.",
+    "med": "Naive recursion10 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 12,
+    "estado": "Step 12 of 16fib(3) was already computed before and is computed all over again: it calls fib(2) and fib(1) once more.",
+    "med": "Naive recursion11 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 13,
+    "estado": "Step 13 of 16fib(2) was already computed before and is computed all over again: it calls fib(1) and fib(0) once more.",
+    "med": "Naive recursion12 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 14,
+    "estado": "Step 14 of 16fib(1) is a base case: it returns 1 directly.",
+    "med": "Naive recursion13 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 15,
+    "estado": "Step 15 of 16fib(0) is a base case: it returns 0 directly.",
+    "med": "Naive recursion14 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   },
+   {
+    "i": 16,
+    "estado": "Step 16 of 16fib(1) is a base case: it returns 1 directly. Done: 15 calls to compute fib(5). The dashed ones repeat work already done.",
+    "med": "Naive recursion15 calls | With memoization— | Bottom-up table—",
+    "problemas": [
+     "táctil<24 Go to step 1 of 16 17x24",
+     "táctil<24 Go to step 2 of 16 17x24",
+     "táctil<24 Go to step 3 of 16 17x24",
+     "táctil<24 Go to step 4 of 16 17x24",
+     "táctil<24 Go to step 5 of 16 17x24",
+     "táctil<24 Go to step 6 of 16 17x24",
+     "táctil<24 Go to step 7 of 16 17x24",
+     "táctil<24 Go to step 8 of 16 17x24",
+     "táctil<24 Go to step 9 of 16 17x24",
+     "táctil<24 Go to step 10 of 16 17x24",
+     "táctil<24 Go to step 11 of 16 17x24",
+     "táctil<24 Go to step 12 of 16 17x24",
+     "táctil<24 Go to step 13 of 16 17x24",
+     "táctil<24 Go to step 14 of 16 17x24",
+     "táctil<24 Go to step 15 of 16 17x24",
+     "táctil<24 Go to step 16 of 16 17x24"
+    ]
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Naive recursion",
+    "With memoization",
+    "Bottom-up table",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Compute the next one",
+    "Challenge: which cell is reused?"
+   ],
+   "medidores": [
+    "Naive recursion0 of 15 calls",
+    "With memoization—",
+    "Bottom-up table—"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Fibonacci computed three ways on a single drawing. At the top, the full call tree of naive recursion: nodes that get computed are filled, those that repeat an already computed value have a dashed border, and those that never run stay as ghosts. Below, a row of cells: the memory of the memoized versi",
+   "total": 16
+  },
+  "medInicial": [
+   "táctil<24 Go to step 1 of 16 17x24",
+   "táctil<24 Go to step 2 of 16 17x24",
+   "táctil<24 Go to step 3 of 16 17x24",
+   "táctil<24 Go to step 4 of 16 17x24",
+   "táctil<24 Go to step 5 of 16 17x24",
+   "táctil<24 Go to step 6 of 16 17x24",
+   "táctil<24 Go to step 7 of 16 17x24",
+   "táctil<24 Go to step 8 of 16 17x24",
+   "táctil<24 Go to step 9 of 16 17x24",
+   "táctil<24 Go to step 10 of 16 17x24",
+   "táctil<24 Go to step 11 of 16 17x24",
+   "táctil<24 Go to step 12 of 16 17x24",
+   "táctil<24 Go to step 13 of 16 17x24",
+   "táctil<24 Go to step 14 of 16 17x24",
+   "táctil<24 Go to step 15 of 16 17x24",
+   "táctil<24 Go to step 16 of 16 17x24"
+  ]
+ },
+ "es-claro-390": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Paso 1 de 16Calculamos fib(5) sin memoria: cada llamada se hace como si fuera la primera. Mira cuántas veces se repiten los mismos nodos.",
+    "med": "Recursión ingenua0 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 2,
+    "estado": "Paso 2 de 16fib(5) es nuevo: llama a fib(4) y a fib(3).",
+    "med": "Recursión ingenua1 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 3,
+    "estado": "Paso 3 de 16fib(4) es nuevo: llama a fib(3) y a fib(2).",
+    "med": "Recursión ingenua2 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 4,
+    "estado": "Paso 4 de 16fib(3) es nuevo: llama a fib(2) y a fib(1).",
+    "med": "Recursión ingenua3 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 5,
+    "estado": "Paso 5 de 16fib(2) es nuevo: llama a fib(1) y a fib(0).",
+    "med": "Recursión ingenua4 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 6,
+    "estado": "Paso 6 de 16fib(1) es un caso base: devuelve 1 directamente.",
+    "med": "Recursión ingenua5 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 7,
+    "estado": "Paso 7 de 16fib(0) es un caso base: devuelve 0 directamente.",
+    "med": "Recursión ingenua6 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 8,
+    "estado": "Paso 8 de 16fib(1) es un caso base: devuelve 1 directamente.",
+    "med": "Recursión ingenua7 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 9,
+    "estado": "Paso 9 de 16fib(2) ya se calculó antes y se vuelve a calcular entero: llama otra vez a fib(1) y fib(0).",
+    "med": "Recursión ingenua8 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 10,
+    "estado": "Paso 10 de 16fib(1) es un caso base: devuelve 1 directamente.",
+    "med": "Recursión ingenua9 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 11,
+    "estado": "Paso 11 de 16fib(0) es un caso base: devuelve 0 directamente.",
+    "med": "Recursión ingenua10 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 12,
+    "estado": "Paso 12 de 16fib(3) ya se calculó antes y se vuelve a calcular entero: llama otra vez a fib(2) y fib(1).",
+    "med": "Recursión ingenua11 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 13,
+    "estado": "Paso 13 de 16fib(2) ya se calculó antes y se vuelve a calcular entero: llama otra vez a fib(1) y fib(0).",
+    "med": "Recursión ingenua12 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 14,
+    "estado": "Paso 14 de 16fib(1) es un caso base: devuelve 1 directamente.",
+    "med": "Recursión ingenua13 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 15,
+    "estado": "Paso 15 de 16fib(0) es un caso base: devuelve 0 directamente.",
+    "med": "Recursión ingenua14 de 15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   },
+   {
+    "i": 16,
+    "estado": "Paso 16 de 16fib(1) es un caso base: devuelve 1 directamente. Fin: 15 llamadas para calcular fib(5). Las de borde discontinuo repiten trabajo ya hecho.",
+    "med": "Recursión ingenua15 llamadas | Con memoización— | Tabla ascendente—",
+    "problemas": [
+     "táctil<24 Ir al paso 1 de 16 17x24",
+     "táctil<24 Ir al paso 2 de 16 17x24",
+     "táctil<24 Ir al paso 3 de 16 17x24",
+     "táctil<24 Ir al paso 4 de 16 17x24",
+     "táctil<24 Ir al paso 5 de 16 17x24",
+     "táctil<24 Ir al paso 6 de 16 17x24",
+     "táctil<24 Ir al paso 7 de 16 17x24",
+     "táctil<24 Ir al paso 8 de 16 17x24",
+     "táctil<24 Ir al paso 9 de 16 17x24",
+     "táctil<24 Ir al paso 10 de 16 17x24",
+     "táctil<24 Ir al paso 11 de 16 17x24",
+     "táctil<24 Ir al paso 12 de 16 17x24",
+     "táctil<24 Ir al paso 13 de 16 17x24",
+     "táctil<24 Ir al paso 14 de 16 17x24",
+     "táctil<24 Ir al paso 15 de 16 17x24",
+     "táctil<24 Ir al paso 16 de 16 17x24"
+    ]
+   }
+  ],
+  "info": {
+   "lang": "es",
+   "tema": "claro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Recursión ingenua",
+    "Con memoización",
+    "Tabla ascendente",
+    "Reproducir",
+    "Paso anterior",
+    "Paso",
+    "Reiniciar",
+    "Calcular el siguiente",
+    "Reto: ¿qué casilla se reutiliza?"
+   ],
+   "medidores": [
+    "Recursión ingenua0 de 15 llamadas",
+    "Con memoización—",
+    "Tabla ascendente—"
+   ],
+   "lienzoAria": "Visualización interactiva. Flechas para cambiar de paso, espacio para reproducir.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "El cálculo de Fibonacci de tres formas sobre un mismo dibujo. Arriba, el árbol completo de llamadas de la recursión ingenua: los nodos que se calculan llevan relleno, los que repiten un valor ya calculado tienen el borde discontinuo y los que no llegan a ejecutarse quedan como fantasmas. Debajo, una",
+   "total": 16
+  },
+  "medInicial": [
+   "táctil<24 Ir al paso 1 de 16 17x24",
+   "táctil<24 Ir al paso 2 de 16 17x24",
+   "táctil<24 Ir al paso 3 de 16 17x24",
+   "táctil<24 Ir al paso 4 de 16 17x24",
+   "táctil<24 Ir al paso 5 de 16 17x24",
+   "táctil<24 Ir al paso 6 de 16 17x24",
+   "táctil<24 Ir al paso 7 de 16 17x24",
+   "táctil<24 Ir al paso 8 de 16 17x24",
+   "táctil<24 Ir al paso 9 de 16 17x24",
+   "táctil<24 Ir al paso 10 de 16 17x24",
+   "táctil<24 Ir al paso 11 de 16 17x24",
+   "táctil<24 Ir al paso 12 de 16 17x24",
+   "táctil<24 Ir al paso 13 de 16 17x24",
+   "táctil<24 Ir al paso 14 de 16 17x24",
+   "táctil<24 Ir al paso 15 de 16 17x24",
+   "táctil<24 Ir al paso 16 de 16 17x24"
+  ]
+ },
+ "en-oscuro-1440": {
+  "errs": [],
+  "pasos": [
+   {
+    "i": 1,
+    "estado": "Step 1 of 16We compute fib(5) with no memory: every call runs as if it were the first. Watch how often the same nodes repeat.",
+    "med": "Naive recursion0 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 2,
+    "estado": "Step 2 of 16fib(5) is new: it calls fib(4) and fib(3).",
+    "med": "Naive recursion1 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 3,
+    "estado": "Step 3 of 16fib(4) is new: it calls fib(3) and fib(2).",
+    "med": "Naive recursion2 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 4,
+    "estado": "Step 4 of 16fib(3) is new: it calls fib(2) and fib(1).",
+    "med": "Naive recursion3 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 5,
+    "estado": "Step 5 of 16fib(2) is new: it calls fib(1) and fib(0).",
+    "med": "Naive recursion4 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 6,
+    "estado": "Step 6 of 16fib(1) is a base case: it returns 1 directly.",
+    "med": "Naive recursion5 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 7,
+    "estado": "Step 7 of 16fib(0) is a base case: it returns 0 directly.",
+    "med": "Naive recursion6 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 8,
+    "estado": "Step 8 of 16fib(1) is a base case: it returns 1 directly.",
+    "med": "Naive recursion7 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 9,
+    "estado": "Step 9 of 16fib(2) was already computed before and is computed all over again: it calls fib(1) and fib(0) once more.",
+    "med": "Naive recursion8 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 10,
+    "estado": "Step 10 of 16fib(1) is a base case: it returns 1 directly.",
+    "med": "Naive recursion9 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 11,
+    "estado": "Step 11 of 16fib(0) is a base case: it returns 0 directly.",
+    "med": "Naive recursion10 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 12,
+    "estado": "Step 12 of 16fib(3) was already computed before and is computed all over again: it calls fib(2) and fib(1) once more.",
+    "med": "Naive recursion11 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 13,
+    "estado": "Step 13 of 16fib(2) was already computed before and is computed all over again: it calls fib(1) and fib(0) once more.",
+    "med": "Naive recursion12 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 14,
+    "estado": "Step 14 of 16fib(1) is a base case: it returns 1 directly.",
+    "med": "Naive recursion13 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 15,
+    "estado": "Step 15 of 16fib(0) is a base case: it returns 0 directly.",
+    "med": "Naive recursion14 of 15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   },
+   {
+    "i": 16,
+    "estado": "Step 16 of 16fib(1) is a base case: it returns 1 directly. Done: 15 calls to compute fib(5). The dashed ones repeat work already done.",
+    "med": "Naive recursion15 calls | With memoization— | Bottom-up table—",
+    "problemas": []
+   }
+  ],
+  "info": {
+   "lang": "en",
+   "tema": "oscuro",
+   "h1": "¿Qué quieres ver funcionar?",
+   "btns": [
+    "Naive recursion",
+    "With memoization",
+    "Bottom-up table",
+    "Play",
+    "Previous step",
+    "Step",
+    "Restart",
+    "Compute the next one",
+    "Challenge: which cell is reused?"
+   ],
+   "medidores": [
+    "Naive recursion0 of 15 calls",
+    "With memoization—",
+    "Bottom-up table—"
+   ],
+   "lienzoAria": "Interactive visualization. Arrow keys change step, space plays.",
+   "estadoRole": "status",
+   "live": "polite",
+   "alt": "Fibonacci computed three ways on a single drawing. At the top, the full call tree of naive recursion: nodes that get computed are filled, those that repeat an already computed value have a dashed border, and those that never run stay as ghosts. Below, a row of cells: the memory of the memoized versi",
+   "total": 16
+  },
+  "medInicial": []
+ }
+}

@@ -1,0 +1,175 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Cuatro casos de refactorización, cada uno con una conjunto de pruebas que vigila que el comportamiento no cambia. Una clase que lo hace todo se parte en tres; una llamada con muchos parámetros se agrupa en un objeto; una suma de dinero con decimales se sustituye por un tipo Dinero; y un cambio que altera el resultado se marca como «no es un refactor» porque las pruebas fallan.",
+    "resolucion": "Refactorizar es cambiar la estructura sin cambiar el comportamiento, y lo que lo garantiza son las pruebas. Si el resultado cambia, no es un refactor: es otra cosa.",
+    "controles": [
+      {
+        "id": "olor",
+        "etiqueta": "Olor",
+        "opciones": [
+          {
+            "id": "dios",
+            "etiqueta": "Clase Dios",
+            "parche": {
+              "elementos": [
+                {"id":"antes","x":18,"y":40,"etiqueta":"Gestor","sub":"pedidos, pagos y correos","rol":"acento"},
+                {"id":"pruebas","tipo":"caja","x":50,"y":86,"etiqueta":"Pruebas","sub":"sin ejecutar"},
+                {"id":"d1","x":84,"y":14,"etiqueta":"Pedidos","oculto":true},
+                {"id":"d2","x":84,"y":42,"etiqueta":"Pagos","oculto":true},
+                {"id":"d3","x":84,"y":70,"etiqueta":"Correos","oculto":true}
+              ],
+              "enlaces": [{"de":"antes","a":"d1","oculto":true},{"de":"antes","a":"d2","oculto":true},{"de":"antes","a":"d3","oculto":true}],
+              "pasos": [
+                {
+                  "texto": "Una clase lo hace todo: pedidos, pagos y correos. Cualquier cambio la toca entera.",
+                  "activos": ["antes"],
+                  "estados": {"antes":"error"}
+                },
+                {
+                  "texto": "Antes de tocar nada, las pruebas dicen que el comportamiento actual es correcto.",
+                  "sub": {"pruebas":"verdes ✓"},
+                  "estados": {"pruebas":"ok"}
+                },
+                {
+                  "texto": "Receta: extraer clase. Cada responsabilidad pasa a su propia clase.",
+                  "muestra": ["d1","d2","d3","antes>d1","antes>d2","antes>d3"],
+                  "sub": {"antes":"solo coordina"},
+                  "activos": ["d1","d2","d3"]
+                },
+                {
+                  "texto": "Las mismas pruebas siguen verdes: el resultado es idéntico y la estructura, mejor.",
+                  "sub": {"pruebas":"verdes ✓"},
+                  "estados": {"pruebas":"ok"}
+                }
+              ]
+            }
+          },
+          {
+            "id": "parametros",
+            "etiqueta": "Muchos parámetros",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "antes",
+                  "tipo": "codigo",
+                  "x": 25,
+                  "y": 40,
+                  "etiqueta": "Antes",
+                  "lineas": ["enviar(calle, num, piso,","       cp, ciudad, pais)"]
+                },
+                {"id":"pruebas","tipo":"caja","x":50,"y":86,"etiqueta":"Pruebas","sub":"sin ejecutar"},
+                {"id":"despues","tipo":"codigo","x":75,"y":40,"etiqueta":"Después","lineas":["enviar(direccion)"],"oculto":true}
+              ],
+              "enlaces": [{"de":"antes","a":"despues","oculto":true,"etiqueta":"agrupar"}],
+              "pasos": [
+                {
+                  "texto": "Seis parámetros seguidos: fácil confundir el orden y difícil de leer.",
+                  "resalta": {"antes":[0,1]},
+                  "estados": {"antes":"error"}
+                },
+                {"texto":"Las pruebas confirman que hoy el envío funciona.","sub":{"pruebas":"verdes ✓"},"estados":{"pruebas":"ok"}},
+                {
+                  "texto": "Receta: introducir un objeto de parámetros. Los datos de la dirección viajan juntos.",
+                  "muestra": ["despues","antes>despues"],
+                  "resalta": {"despues":[0]},
+                  "activos": ["despues"]
+                },
+                {
+                  "texto": "Mismo comportamiento y las mismas pruebas en verde, con una llamada que se lee de un vistazo.",
+                  "sub": {"pruebas":"verdes ✓"},
+                  "estados": {"pruebas":"ok"}
+                }
+              ]
+            }
+          },
+          {
+            "id": "dinero",
+            "etiqueta": "Obsesión por primitivos",
+            "parche": {
+              "elementos": [
+                {"id":"antes","tipo":"codigo","x":25,"y":40,"etiqueta":"Antes","lineas":["0.1 + 0.2","// 0.30000000000000004"]},
+                {"id":"pruebas","tipo":"caja","x":50,"y":86,"etiqueta":"Pruebas","sub":"sin ejecutar"},
+                {
+                  "id": "despues",
+                  "tipo": "codigo",
+                  "x": 75,
+                  "y": 40,
+                  "etiqueta": "Después",
+                  "lineas": ["Dinero(10) + Dinero(20)","// Dinero(30) céntimos"],
+                  "oculto": true
+                }
+              ],
+              "enlaces": [{"de":"antes","a":"despues","oculto":true,"etiqueta":"tipo propio"}],
+              "pasos": [
+                {
+                  "texto": "El dinero guardado como número decimal arrastra errores de redondeo.",
+                  "resalta": {"antes":[1]},
+                  "estados": {"antes":"error"}
+                },
+                {
+                  "texto": "Las pruebas con importes redondos pasan y esconden el problema.",
+                  "sub": {"pruebas":"verdes ✓"},
+                  "estados": {"pruebas":"ok"}
+                },
+                {
+                  "texto": "Receta: sustituir el primitivo por un tipo Dinero que guarda céntimos enteros.",
+                  "muestra": ["despues","antes>despues"],
+                  "resalta": {"despues":[0,1]},
+                  "activos": ["despues"]
+                },
+                {
+                  "texto": "El resultado es el mismo para los casos que importaban, y el error de redondeo ya no cabe.",
+                  "sub": {"pruebas":"verdes ✓"},
+                  "estados": {"pruebas":"ok"}
+                }
+              ]
+            }
+          },
+          {
+            "id": "norefactor",
+            "etiqueta": "Esto no es refactor",
+            "parche": {
+              "elementos": [
+                {"id":"antes","tipo":"codigo","x":25,"y":40,"etiqueta":"Antes","lineas":["precio = base * 1.21","// con IVA"]},
+                {"id":"pruebas","tipo":"caja","x":50,"y":86,"etiqueta":"Pruebas","sub":"sin ejecutar"},
+                {
+                  "id": "despues",
+                  "tipo": "codigo",
+                  "x": 75,
+                  "y": 40,
+                  "etiqueta": "Después",
+                  "lineas": ["precio = base * 1.10","// con otro IVA"],
+                  "oculto": true
+                }
+              ],
+              "enlaces": [{"de":"antes","a":"despues","oculto":true,"etiqueta":"cambia"}],
+              "pasos": [
+                {
+                  "texto": "Un cálculo de precio con IVA, y pruebas que lo comprueban.",
+                  "sub": {"pruebas":"verdes ✓"},
+                  "estados": {"pruebas":"ok"}
+                },
+                {
+                  "texto": "Alguien «limpia» el código y de paso cambia el porcentaje.",
+                  "muestra": ["despues","antes>despues"],
+                  "resalta": {"despues":[0]},
+                  "activos": ["despues"]
+                },
+                {"texto":"Las pruebas fallan: el comportamiento ha cambiado.","sub":{"pruebas":"rojas ✗"},"estados":{"pruebas":"error"}},
+                {
+                  "texto": "Eso no es un refactor, es un cambio de funcionalidad. Se hace aparte y se anuncia como tal.",
+                  "activos": ["despues","pruebas"],
+                  "estados": {"pruebas":"error"}
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [],
+    "pasos": [{"texto":"Elige un olor para verlo."}]
+  }
+}

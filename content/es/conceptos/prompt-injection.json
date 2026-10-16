@@ -1,0 +1,132 @@
+{
+  "id": "prompt-injection",
+  "familia_id": "ia-agentes",
+  "orden": 11,
+  "simbolo": "Inj",
+  "titulo": "Prompt injection y mínimo privilegio para agentes",
+  "sinonimos": [
+    "prompt injection",
+    "inyección de prompt",
+    "mínimo privilegio",
+    "least privilege",
+    "OWASP LLM",
+    "API de solo lectura",
+    "agente seguro",
+    "token del agente"
+  ],
+  "resumen": "Si un modelo puede ejecutar acciones, un texto malicioso colado en cualquier entrada puede ordenárselas. No hay una línea de código que arreglar: se defiende con aprobación humana en lo sensible y con mínimo privilegio, dándole una API intermedia de solo lectura con un token propio y solo los datos imprescindibles.",
+  "idea": "Si un modelo puede ejecutar acciones, un texto malicioso colado en cualquier entrada puede ordenárselas. Se defiende con aprobación humana y mínimo privilegio.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Una ventanilla, no la llave del archivo",
+        "texto": "No le das al agente la llave del archivo: le pasas por una **ventanilla** solo lo que necesita ver, y la ventanilla solo deja mirar.",
+        "icono": "llave"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Alguien escribe una orden para la IA",
+      "texto": "Por ejemplo en un formulario: que borre las peticiones de los últimos seis meses."
+    },
+    {
+      "titulo": "No pasa nada… todavía",
+      "texto": "El texto acaba en un registro. En ese momento nadie nota nada."
+    },
+    {
+      "titulo": "Un sistema automático lo lee",
+      "texto": "Más tarde, para diagnosticar errores. Si tiene herramientas con acceso a datos, puede **obedecer la orden oculta** sin que nadie lo note."
+    },
+    {
+      "titulo": "No hay una línea que arreglar",
+      "texto": "Una inyección SQL se corta separando datos y código; para un modelo todo es texto y no hay separación fiable. Y la IA ya está en monitorización, tickets o correo: el riesgo es cualquier punto donde pueda actuar."
+    },
+    {
+      "titulo": "Se defiende limitando",
+      "texto": "Aprobación humana antes de lo delicado y mínimo privilegio: una API intermedia de solo lectura, con los datos imprescindibles."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Lo que ve el agente: lo imprescindible",
+    "lenguaje": "ts",
+    "intro": "Mínimo privilegio aplicado a quien consume la información: una capa que filtra los campos y un punto de entrada de solo lectura con token propio.",
+    "variantes": [
+      {
+        "etiqueta": "Filtrar campos",
+        "codigo": "type Alumno = { id: string; nombre: string; correo: string; progreso: number; cursos: string[] }\ntype VistaParaElAgente = { id: string; progreso: number; cursos: string[] }\n\n// La capa intermedia publica solo lo imprescindible: sin nombre ni correo.\nfunction paraElAgente(a: Alumno): VistaParaElAgente {\n  return { id: a.id, progreso: a.progreso, cursos: a.cursos }\n}\n\nconst alumnos: Alumno[] = [\n  { id: \"a-17\", nombre: \"Marta\", correo: \"marta@ejemplo.com\", progreso: 60, cursos: [\"Algoritmos\"] },\n]\n\nconsole.log(alumnos.map(paraElAgente))      // [{ id: 'a-17', progreso: 60, cursos: ['Algoritmos'] }]",
+        "nota": "El agente recibe identificador, progreso y cursos; nunca nombres ni correos."
+      },
+      {
+        "etiqueta": "Solo lectura y token",
+        "codigo": "type Alumno = { id: string; nombre: string; correo: string; progreso: number; cursos: string[] }\ntype VistaParaElAgente = { id: string; progreso: number; cursos: string[] }\n\n// La capa intermedia publica solo lo imprescindible: sin nombre ni correo.\nfunction paraElAgente(a: Alumno): VistaParaElAgente {\n  return { id: a.id, progreso: a.progreso, cursos: a.cursos }\n}\n\ntype Peticion = { metodo: string; autorizacion?: string }\ntype RespuestaApi = { estado: number; cuerpo?: VistaParaElAgente[] }\n\nfunction manejar(p: Peticion, tokenDelAgente: string, alumnos: Alumno[]): RespuestaApi {\n  if (p.metodo !== \"GET\") return { estado: 405 }                       // solo lectura: aunque el agente se equivoque, no hay forma de escribir ni borrar\n  if (p.autorizacion !== \"Bearer \" + tokenDelAgente) return { estado: 401 }   // el agente se identifica con un token propio\n  return { estado: 200, cuerpo: alumnos.map(paraElAgente) }\n}\n\nconst alumnos: Alumno[] = [\n  { id: \"a-17\", nombre: \"Marta\", correo: \"marta@ejemplo.com\", progreso: 60, cursos: [\"Algoritmos\"] },\n]\n\nconsole.log(manejar({ metodo: \"DELETE\" }, \"secreto\", alumnos))         // { estado: 405 }\nconsole.log(manejar({ metodo: \"GET\", autorizacion: \"Bearer secreto\" }, \"secreto\", alumnos))",
+        "nota": "Un método que no sea GET o un token incorrecto no llegan a los datos."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: es un mini-ejemplo de este sitio, no del vídeo; la fuente describe la API intermedia, no este código."
+  },
+  "error_tipico": {
+    "titulo": "Conectar el agente directo a los datos",
+    "texto": "Conectarlo directamente al correo o a una base de datos puede causar **daños reales** y supone enviar datos de clientes al proveedor del modelo. Una capa intermedia evita ambas cosas."
+  },
+  "cuando": {
+    "si": [
+      "Tu agente lee **entradas externas**: formularios, registros, tickets, correo.",
+      "Puede ejecutar acciones delicadas: exige **aprobación humana** antes.",
+      "Necesita datos: dale una **API intermedia** de solo lectura con los campos imprescindibles."
+    ],
+    "no": [
+      "La aprobación no es desconfiar del modelo: una entrada externa **puede estar manipulándolo**.",
+      "Comparar el token con una variable de entorno es solo una prueba de concepto; un autorizador centralizado sería la mejora natural."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "OWASP Top 10 para modelos de lenguaje",
+      "texto": "La lista de riesgos de OWASP para aplicaciones con modelos de lenguaje pone este en primer lugar, junto a otros como la fuga de información o el envenenamiento de datos."
+    },
+    {
+      "titulo": "Un token propio para el agente",
+      "texto": "Se emite para él y se comprueba en la cabecera de autorización de cada petición. Basta, porque el agente ya dispone de utilidades como curl."
+    }
+  ],
+  "puntos_clave": [
+    "Una entrada externa puede contener órdenes para el modelo y activarse mucho después, por ejemplo desde un registro",
+    "No hay un único punto de código vulnerable: la superficie es cualquier lugar donde la IA pueda actuar",
+    "Aprobación humana obligatoria antes de acciones sensibles o destructivas",
+    "Dar al agente una API intermedia con solo los datos necesarios, sin información personal",
+    "Endpoints de solo lectura y un token propio para el agente"
+  ],
+  "matices": [
+    "El ejemplo del borrado a través de un registro se cita como caso visto en un artículo, sin fuente concreta: trátalo como ilustración.",
+    "Hay mitigaciones parciales —marcar qué texto es externo, filtrar entradas, pedir al modelo que desconfíe—, pero ninguna es fiable por sí sola: por eso la defensa de fondo es limitar lo que el agente puede hacer."
+  ],
+  "video": {
+    "id": "kIbr5lN-2F8",
+    "titulo": "Todo lo que Necesitas Saber sobre la Ingenieria de IA en 26 minutos",
+    "inicio": "21:44",
+    "segundos": 1304,
+    "url": "https://www.youtube.com/watch?v=kIbr5lN-2F8&t=1304s",
+    "que_cuenta": "Describe el riesgo de dar herramientas a la IA, un ejemplo de ataque que pasa por un registro, y la validación humana con la guía OWASP."
+  },
+  "tambien_en": [
+    {
+      "id": "PYHSDl3Ru54",
+      "titulo": "Construí agentes de IA con mi API en OpenClaw (Aquí está cómo)"
+    }
+  ],
+  "relacionados": [
+    "agentes-y-herramientas",
+    "humano-en-el-bucle",
+    "iam-y-minimo-privilegio",
+    "autenticacion-y-autorizacion"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una línea de tiempo con un formulario, un archivo de registro y un agente que lo lee, con la orden maliciosa viajando hasta una herramienta peligrosa. Después, un flujo con la base de datos a la izquierda, una capa de filtrado en el centro y el agente a la derecha, con campos que se tachan al pasar y un portero que exige token.",
+    "interaccion": "El usuario inyecta una orden en el formulario y activa o quita la aprobación humana y la API de solo lectura para ver cuándo se ejecuta el borrado y cuándo queda bloqueado."
+  }
+}

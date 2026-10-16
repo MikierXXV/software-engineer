@@ -1,0 +1,153 @@
+{
+  "id": "p-vs-np",
+  "familia_id": "fundamentos-cs",
+  "orden": 12,
+  "simbolo": "P≟NP",
+  "titulo": "P contra NP",
+  "sinonimos": [
+    "P versus NP",
+    "P vs NP",
+    "NP-completo",
+    "NP-complete",
+    "problema del milenio",
+    "viajante",
+    "travelling salesman",
+    "tiempo polinomial",
+    "fuerza bruta",
+    "poda",
+    "branch and bound",
+    "optimización"
+  ],
+  "resumen": "P son los problemas que se resuelven en tiempo polinomial y NP los que se pueden verificar en tiempo polinomial, como un sudoku. Nadie sabe si ambas clases coinciden. Mientras tanto, los problemas de optimización duros se atacan construyendo soluciones parciales y podando ramas, con o sin garantía del óptimo.",
+  "idea": "P son los problemas que se resuelven en tiempo polinomial y NP los que se verifican en tiempo polinomial; nadie sabe si coinciden.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un sudoku",
+        "texto": "Con el tablero relleno basta revisar filas, columnas y cajas; encontrar la solución desde cero en versiones grandes es **mucho más difícil**. Esa asimetría entre comprobar y descubrir es lo interesante.",
+        "icono": "examen"
+      },
+      {
+        "titulo": "Un árbol de soluciones parciales",
+        "texto": "En vez de probar todas las combinaciones, se construye la solución paso a paso y se **poda** la rama que ya no puede ganar.",
+        "icono": "arbol"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "P: tiempo polinomial",
+      "texto": "El esfuerzo crece como el tamaño elevado a una potencia fija, como n² o n³: razonable frente al crecimiento exponencial, donde cada elemento extra multiplica el tiempo."
+    },
+    {
+      "titulo": "NP: se verifica",
+      "texto": "Si alguien da una solución, se puede comprobar en tiempo polinomial."
+    },
+    {
+      "titulo": "P está dentro de NP",
+      "texto": "Todo problema de P está en NP, porque se puede verificar resolviéndolo de nuevo. Lo que no se sabe es lo contrario."
+    },
+    {
+      "titulo": "Los NP-completos",
+      "texto": "Los más duros de NP: cualquier otro de la clase se puede traducir a ellos en tiempo polinomial, así que resolver uno deprisa los resolvería todos. El viajante, en su versión de decisión, es uno."
+    },
+    {
+      "titulo": "Mientras tanto: construir y podar",
+      "texto": "En optimización se forma un árbol de soluciones parciales y se poda: si una rama ya cuesta más que la mejor conocida, no se sigue."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "P, NP y NP-completos",
+    "columnas": [
+      "P",
+      "NP",
+      "NP-completos"
+    ],
+    "filas": [
+      {
+        "criterio": "Se caracteriza por",
+        "valores": [
+          "Resolver en tiempo polinomial",
+          "Verificar en tiempo polinomial",
+          "Ser los más duros de NP: todos los demás se reducen a ellos"
+        ]
+      },
+      {
+        "criterio": "Ejemplo",
+        "valores": [
+          "Calcular el determinante de una matriz cuadrada",
+          "Comprobar un sudoku relleno",
+          "El viajante, en su versión de decisión"
+        ]
+      },
+      {
+        "criterio": "Relación",
+        "valores": [
+          "Contenida en NP",
+          "Contiene a P; si NP está contenida en P es la pregunta abierta",
+          "Están dentro de NP"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Confundir poda exacta con heurística",
+    "texto": "Una poda **exacta** conserva la garantía del óptimo. Una basada en un criterio aproximado puede descartar la rama ganadora a cambio de dar una buena solución en un tiempo razonable."
+  },
+  "cuando": {
+    "si": [
+      "Un problema es fácil de **comprobar** y difícil de resolver: sospecha de NP.",
+      "Optimización dura: **construye soluciones parciales y poda**.",
+      "Te basta una buena solución en tiempo razonable: poda por criterio **aproximado**."
+    ],
+    "no": [
+      "La poda aproximada, si necesitas la **garantía del óptimo**.",
+      "La fuerza bruta: las combinaciones **explotan**."
+    ]
+  },
+  "detalles": [
+    {
+      "titulo": "La pregunta de un millón de dólares",
+      "texto": "Saber si P = NP es uno de los siete problemas del milenio y su resolución se premia con un millón de dólares. Si fueran iguales, el viajante tendría en teoría un algoritmo polinomial; pero una demostración podría ser no constructiva, probar que existe sin decir cuál es."
+    }
+  ],
+  "puntos_clave": [
+    "P: se resuelve en tiempo polinomial; NP: se verifica en tiempo polinomial",
+    "P está contenida en NP; si la inclusión inversa es cierta es la pregunta abierta, premiada con un millón de dólares",
+    "Los NP-completos son los más duros de NP; el viajante, en su versión de decisión, es uno",
+    "Una demostración de P = NP podría ser no constructiva y no dar el algoritmo",
+    "En optimización: fuerza bruta, árbol de soluciones parciales y poda; la poda heurística puede perder el óptimo"
+  ],
+  "matices": [
+    "La explicación es informal: el enunciado riguroso define NP con máquinas de Turing no deterministas, equivalente a la idea de «verificar en tiempo polinomial» que se usa aquí.",
+    "La pregunta sigue abierta, pero la mayoría de los especialistas cree que P ≠ NP: décadas de intentos no han dado un algoritmo polinomial para ningún NP-completo.",
+    "Que P = NP «cambiaría el mundo» no se desarrolla: no debe darse por cerrado.",
+    "El vídeo presenta la poda como método general sin separar la poda exacta (branch and bound), que garantiza el óptimo, de la heurística."
+  ],
+  "video": {
+    "id": "tBBfsM_0hrE",
+    "titulo": "El PROBLEMA más DIFÍCIL de la INFORMÁTICA",
+    "inicio": "02:02",
+    "segundos": 122,
+    "url": "https://www.youtube.com/watch?v=tBBfsM_0hrE&t=122s",
+    "que_cuenta": "Plantea la pregunta de P versus NP, su premio y sus implicaciones, incluida la posibilidad de una prueba no constructiva."
+  },
+  "tambien_en": [
+    {
+      "id": "eOow74IMTpc",
+      "titulo": "5 ALGORITMOS que DEBERÍAS (al menos) conocer"
+    }
+  ],
+  "relacionados": [
+    "notacion-asintotica",
+    "programacion-dinamica",
+    "grafos-bfs-y-dfs"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos diagramas de Venn, uno con P dentro de NP y otro con ambos círculos coincidiendo, con el viajante en la zona más dura; un sudoku con una columna «comprobar» que se ilumina enseguida y otra «resolver» con un contador de intentos; y un árbol de decisiones con las ramas descartadas atenuadas.",
+    "interaccion": "El usuario rellena un sudoku y compara el coste de verificar con el de resolver; ajusta el criterio de poda en un árbol y ve cuántas ramas se ahorran y si se pierde el óptimo."
+  }
+}

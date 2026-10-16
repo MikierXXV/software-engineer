@@ -1,0 +1,124 @@
+{
+  "simbolo": "ACID",
+  "sinonimos": [
+    "ACID",
+    "transacción",
+    "atomicidad",
+    "consistencia",
+    "aislamiento",
+    "durabilidad",
+    "actualización perdida",
+    "lectura sucia",
+    "niveles de aislamiento",
+    "commit",
+    "rollback"
+  ],
+  "resumen": "Una transacción agrupa varias operaciones para que se traten como una sola: o se aplican todas o ninguna. ACID resume las cuatro garantías que ofrece una base relacional sobre ella: atomicidad, consistencia, aislamiento y durabilidad. Cada garantía tiene un coste en rendimiento.",
+  "desarrollo": "Algunas acciones de negocio exigen varias escrituras: crear una publicación y marcarla como pública, o restar de una cuenta y sumar en otra. Si algo falla a mitad, el sistema quedaría en un estado absurdo. Una transacción envuelve esos pasos y la base garantiza que se aplican todos o ninguno. Eso es la atomicidad. La consistencia añade que los datos terminan siempre en un estado válido según las reglas y los vínculos del modelo.\n\nEl aislamiento protege frente a otras transacciones que corren a la vez. Imagina dos ingresos simultáneos de 1.000 en una cuenta con 10.000: las dos leen 10.000, cada una calcula 11.000 y escribe ese valor. Se han ingresado 2.000 pero el saldo refleja solo 1.000. Es la anomalía llamada actualización perdida. Hay otras: la lectura sucia, que ve datos aún no confirmados; la lectura no repetible, en la que releer una fila da otro valor; y la lectura fantasma, en la que aparecen filas nuevas entre dos consultas. Los motores las evitan con niveles de aislamiento y con bloqueos o versiones de los datos, a costa de velocidad cuando hay mucha escritura concurrente.\n\nLa durabilidad asegura que, una vez confirmada, la transacción sobrevive aunque el sistema se caiga justo después. Las bases relacionales como PostgreSQL o MySQL (con InnoDB) cumplen ACID por diseño, y de ahí su fiabilidad para dinero o inventario. Conviene recordar que no son garantías gratuitas, y que las bases distribuidas a menudo relajan alguna para ganar escala, como muestra el teorema CAP.",
+  "idea": "Una transacción agrupa varias operaciones para que se traten como una sola, y ACID resume las cuatro garantías de la base: atomicidad, consistencia, aislamiento y durabilidad.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Una transferencia entre cuentas",
+        "texto": "Restar de una cuenta y sumar en otra son dos escrituras. Si algo falla a mitad, el dinero habría desaparecido y el sistema quedaría en un **estado absurdo**. La transacción las envuelve: se hacen las dos o ninguna.",
+        "icono": "trueque"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Atomicidad",
+      "texto": "La transacción envuelve varias escrituras y la base garantiza que se aplican **todas o ninguna**."
+    },
+    {
+      "titulo": "Consistencia",
+      "texto": "Los datos terminan siempre en un estado **válido** según las reglas y los vínculos del modelo."
+    },
+    {
+      "titulo": "Aislamiento",
+      "texto": "Protege frente a otras transacciones que corren a la vez. Los motores lo logran con niveles de aislamiento y con bloqueos o versiones de los datos."
+    },
+    {
+      "titulo": "Durabilidad",
+      "texto": "Una vez confirmada, la transacción **sobrevive** aunque el sistema se caiga justo después."
+    },
+    {
+      "titulo": "Las garantías no son gratis",
+      "texto": "PostgreSQL y MySQL (con InnoDB, su motor por defecto) cumplen ACID por diseño. Las bases distribuidas a menudo relajan alguna para ganar escala, como muestra el teorema CAP."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Dos ingresos de 1.000 a la vez",
+    "intro": "Una cuenta con 10.000 recibe dos ingresos simultáneos de 1.000. En la máquina las cifras son otras (saldo 100, ingresos de 50 y 30), pero el patrón es el mismo.",
+    "columnas": [
+      "Sin aislamiento",
+      "Con aislamiento"
+    ],
+    "filas": [
+      {
+        "criterio": "Qué leen",
+        "valores": [
+          "Las dos leen 10.000",
+          "La segunda espera a que la primera confirme y entonces lee 11.000"
+        ]
+      },
+      {
+        "criterio": "Qué escriben",
+        "valores": [
+          "Cada una calcula 11.000 y escribe ese valor",
+          "La segunda calcula 12.000 y lo escribe"
+        ]
+      },
+      {
+        "criterio": "Saldo final",
+        "valores": [
+          "11.000: se han ingresado 2.000, pero el saldo refleja solo 1.000",
+          "12.000: cuentan los dos ingresos"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Confundir actualización perdida con lectura sucia",
+    "texto": "Los dos ingresos que se pisan son una **actualización perdida**: las dos leen el mismo saldo y la última en escribir borra a la otra. La **lectura sucia** es otra anomalía: ve datos aún no confirmados. Pruébalo en la máquina: «Qué se prueba» → «Sin aislamiento»."
+  },
+  "cuando": {
+    "si": [
+      "Dinero o inventario: datos donde un resultado a medias es **inaceptable**.",
+      "Una acción de negocio exige **varias escrituras** que deben aplicarse todas o ninguna.",
+      "Varias transacciones escriben **a la vez** sobre los mismos datos."
+    ],
+    "no": [
+      "Cada garantía **cuesta rendimiento**: más aislamiento suele implicar bloqueos o esperas, y menos velocidad.",
+      "Con mucha escritura concurrente, esa pérdida de velocidad se nota más.",
+      "Las bases distribuidas a menudo **relajan alguna** garantía para ganar escala."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Otras anomalías del aislamiento",
+      "texto": "**Lectura sucia**: ve datos aún no confirmados. **Lectura no repetible**: releer una fila da otro valor. **Lectura fantasma**: aparecen filas nuevas entre dos consultas. Los motores las evitan con niveles de aislamiento y bloqueos; el comportamiento concreto varía según el motor."
+    }
+  ],
+  "puntos_clave": [
+    "Una transacción es un conjunto de operaciones que se trata como una unidad",
+    "Atomicidad: se aplican todas las operaciones o ninguna",
+    "Consistencia: los datos nunca quedan en un estado que viole las reglas del modelo",
+    "Aislamiento: las transacciones concurrentes no se pisan; su ausencia produce actualizaciones perdidas y lecturas sucias",
+    "Durabilidad: lo confirmado persiste aunque el sistema falle",
+    "Más aislamiento suele implicar bloqueos o esperas, y menos rendimiento"
+  ],
+  "matices": [
+    "El ejemplo de los dos ingresos es una actualización perdida, no una lectura sucia: son anomalías distintas.",
+    "Los niveles de aislamiento se presentan de forma muy general; el comportamiento concreto varía según el motor."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Dos líneas de tiempo paralelas de transacciones que leen y escriben un saldo, mostrando cómo se pierde un ingreso cuando se solapan.",
+    "interaccion": "El usuario activa o desactiva el aislamiento y fuerza un fallo a mitad de una transferencia, y ve en cada caso el saldo final y si la operación se deshace entera."
+  },
+  "omitido": []
+}

@@ -1,0 +1,106 @@
+{
+  "video": {
+    "id": "Rdcv7tJGAtU",
+    "titulo": "¿Por qué BITCOIN consume tanta ENERGÍA? ¡Veamos la alternativa!",
+    "url": "https://www.youtube.com/watch?v=Rdcv7tJGAtU",
+    "canal": "BettaTech"
+  },
+  "familia": "fundamentos-cs",
+  "conceptos": [
+    {
+      "id": "prueba-de-trabajo",
+      "titulo": "Prueba de trabajo (proof of work) y minería",
+      "resumen": "Mecanismo por el que los mineros compiten por resolver un problema criptográfico costoso de encontrar pero trivial de comprobar. Ese gasto de cómputo es lo que protege la cadena de bloques y explica su consumo energético.",
+      "desarrollo": "Para añadir un bloque de transacciones a la cadena, alguien debe demostrar que ha invertido trabajo. El problema consiste en encontrar un valor que, combinado con los datos del bloque, produzca un hash con cierta característica. Como las funciones de hash no se pueden invertir, la única vía es probar valores una y otra vez: fuerza bruta. Pero comprobar una solución ya hallada es inmediato, basta calcular un único hash.\n\nEsta asimetría (difícil de producir, fácil de verificar) no nació con las criptomonedas. Se ideó como peaje contra el correo basura: un remitente tenía que resolver un pequeño reto antes de mandar un mensaje y adjuntaba la solución en la cabecera. A un usuario normal le costaba unos segundos; a quien quería enviar millones de mensajes le resultaba ruinoso. El receptor comprobaba el sello automáticamente, con un único hash.\n\nEn Bitcoin la idea se traslada a una carrera: todos los mineros buscan la solución a la vez y solo el primero se queda el bloque. Cuanta más potencia de cálculo se tiene, más probabilidades de ganar, así que todos invierten en más hardware y más electricidad aunque solo uno gane cada vez. Esa competición es la causa del enorme gasto energético y de la escasez de tarjetas gráficas.",
+      "puntos_clave": [
+        "Minar es validar bloques de transacciones resolviendo un reto criptográfico",
+        "Encontrar la solución exige fuerza bruta; verificarla es instantáneo",
+        "Nació como medida contra el spam en el correo electrónico",
+        "Gana el primero, así que todos gastan energía aunque solo uno cobre",
+        "Más potencia de cálculo implica más probabilidad de ganar"
+      ],
+      "cita_video": {
+        "inicio": "01:00",
+        "url": "https://www.youtube.com/watch?v=Rdcv7tJGAtU&t=60s",
+        "que_cuenta": "Explica qué es la minería como carrera, qué es la prueba de trabajo y su origen como filtro anti-spam basado en un hash difícil de encontrar y fácil de comprobar."
+      },
+      "visualizacion": {
+        "tecnica": "canvas",
+        "idea": "Una carrera de varios mineros que prueban valores aleatorios hasta que alguien da con un hash que empieza por ceros; un panel muestra el consumo acumulado de todos.",
+        "interaccion": "El usuario ajusta la dificultad (nº de ceros) y el número de mineros; observa cuántos intentos hacen falta y cuánto trabajo total se desperdicia aunque solo gane uno.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "prueba-de-participacion",
+        "ataque-del-51"
+      ],
+      "avisos_rigor": [
+        "Las cifras de consumo y el estado de Ethereum corresponden al momento de grabación (2021); Ethereum ya pasó a prueba de participación tras el vídeo"
+      ]
+    },
+    {
+      "id": "ataque-del-51",
+      "titulo": "El ataque del 51 %",
+      "resumen": "Quien controle más de la mitad del poder de cómputo de una red de prueba de trabajo puede validar bloques a su conveniencia y manipular el registro.",
+      "desarrollo": "En una cadena de bloques gobierna la mayoría: la versión del registro que respalda más trabajo acumulado es la que se acepta. Si una persona o un grupo coordinado reúne más de la mitad de la potencia de cálculo de la red, puede ganar casi todas las carreras de minería y, con ello, decidir qué bloques entran y cuáles se reescriben, por ejemplo para gastar dos veces las mismas monedas.\n\nEste riesgo no es puramente teórico en la práctica, porque los mineros pequeños se agrupan en pools que unen su potencia y se reparten las ganancias. Si unos pocos pools concentran gran parte del cálculo, la distancia al 51 % se acorta aunque ningún individuo lo tenga por sí solo.\n\nEl control de la mayoría no equivale a poder destruir todo: el atacante no puede inventar monedas a voluntad ni firmar por otros. Pero sí puede censurar transacciones y reordenar recientes, lo que socava la confianza en el sistema.",
+      "puntos_clave": [
+        "La cadena aceptada es la que acumula más trabajo",
+        "Con más del 50 % del cómputo se puede decidir qué bloques se validan",
+        "Permite reescribir historia reciente y repetir gastos",
+        "Los pools de minería concentran potencia y acercan ese umbral",
+        "No permite robar monedas ajenas ni falsificar firmas"
+      ],
+      "cita_video": {
+        "inicio": "04:41",
+        "url": "https://www.youtube.com/watch?v=Rdcv7tJGAtU&t=281s",
+        "que_cuenta": "Señala el problema del 51 % como segunda crítica a la prueba de trabajo y apunta que los pools lo hacen menos remoto."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Dos ramas de una cadena de bloques compitiendo, con una barra que reparte la potencia de cálculo entre mineros honestos y un atacante.",
+        "interaccion": "El usuario arrastra el porcentaje del atacante; por debajo del 50 % su rama casi nunca prevalece y por encima gana y sustituye la cadena honesta.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "prueba-de-trabajo",
+        "prueba-de-participacion"
+      ],
+      "avisos_rigor": [
+        "El autor sugiere que estamos cerca del 51 % por culpa de los pools, pero no aporta cifras; conviene contrastarlo con datos actuales de reparto de hash rate"
+      ]
+    },
+    {
+      "id": "prueba-de-participacion",
+      "titulo": "Prueba de participación (proof of stake)",
+      "resumen": "Alternativa a la prueba de trabajo donde un único validador, elegido según la cantidad de monedas que bloquea como garantía, valida el bloque. Reduce mucho el gasto energético.",
+      "desarrollo": "Con la prueba de participación ya no compite toda la red: antes de cada bloque se selecciona a un nodo para que lo valide, y solo él calcula. De pasar a que todos trabajen a que trabaje uno se desprende el ahorro de energía.\n\nLa clave es cómo elegir al validador. Se hace con una lotería ponderada: quien mantiene bloqueada más cantidad de tokens (su stake) tiene más posibilidades, con un componente aleatorio para que no gane siempre el mismo. El stake funciona como fianza, porque quien valide mal arriesga perderla.\n\nEl ataque de mayoría también cambia. Ya no hay que acumular el 51 % del cómputo sino el 51 % de las monedas en juego. Se argumenta que quien posee tanto tiene más interés en que la red funcione, pues su fortuna depende del valor de la moneda. Aun así no es un sistema sin inconvenientes: la selección del validador es un problema delicado, y hay quien teme que el dinero concentrado se traduzca en poder concentrado.",
+      "puntos_clave": [
+        "Un solo nodo elegido valida cada bloque, no toda la red",
+        "Reduce el consumo de energía en órdenes de magnitud",
+        "La probabilidad de ser elegido crece con las monedas bloqueadas",
+        "Interviene un factor aleatorio en la elección",
+        "La mayoría necesaria pasa a ser de monedas, no de cómputo"
+      ],
+      "cita_video": {
+        "inicio": "05:43",
+        "url": "https://www.youtube.com/watch?v=Rdcv7tJGAtU&t=343s",
+        "que_cuenta": "Presenta la prueba de participación como alternativa, cómo se elige al validador por tokens bloqueados y cómo cambia el riesgo del 51 %."
+      },
+      "visualizacion": {
+        "tecnica": "svg",
+        "idea": "Una rueda de lotería dividida en sectores proporcionales a lo que cada participante tiene bloqueado, junto a un contador de energía comparado con la carrera de minería.",
+        "interaccion": "El usuario cambia las monedas bloqueadas de cada participante y gira la rueda varias veces para ver cómo se reparte quién valida.",
+        "por_que_3d": ""
+      },
+      "relacionados": [
+        "prueba-de-trabajo",
+        "ataque-del-51"
+      ],
+      "avisos_rigor": [
+        "La reducción del 99,9 % es la cifra prometida en el vídeo para Ethereum, sin fuente citada; el autor advierte además que pasar Bitcoin a PoS es muy complejo",
+        "El vídeo habla de Ethereum como «en proceso de cambio»; es información de 2021 y ya está desactualizada",
+        "En Ethereum (que pasó a prueba de participación en septiembre de 2022) cada bloque lo propone un validador, pero lo atestigua un comité de validadores; «un solo nodo valida» es una simplificación."
+      ]
+    }
+  ]
+}

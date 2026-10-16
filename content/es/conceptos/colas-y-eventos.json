@@ -1,0 +1,193 @@
+{
+  "id": "colas-y-eventos",
+  "familia_id": "arquitectura",
+  "orden": 5,
+  "simbolo": "Q",
+  "titulo": "Colas de mensajes y arquitectura de eventos",
+  "sinonimos": [
+    "cola de mensajes",
+    "message queue",
+    "asíncrono",
+    "síncrono",
+    "eventos",
+    "event-driven",
+    "arquitectura dirigida por eventos",
+    "kafka",
+    "sqs",
+    "sns",
+    "eventbridge",
+    "pub/sub",
+    "publicación y suscripción",
+    "workers",
+    "productor y consumidor",
+    "topic",
+    "fan-out",
+    "lotes",
+    "batching",
+    "pipeline"
+  ],
+  "resumen": "Una cola guarda trabajo pendiente para que otros procesos lo tomen a su ritmo, de modo que un pico de peticiones se convierte en espera y no en caída. Con eventos, quien produce publica lo ocurrido sin saber quién escucha. El precio es un sistema más complejo y respuestas que dejan de ser inmediatas.",
+  "idea": "Una cola guarda el trabajo pendiente para que otros lo tomen a su ritmo: el pico se vuelve espera. Con eventos, quien produce publica lo ocurrido sin saber quién escucha.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "La ventanilla con turno",
+        "texto": "Sin turno, si todas las ventanillas están ocupadas te dicen «vuelva otro día». Con un **número de turno** te anotan, esperas y te llaman cuando alguien queda libre. Abrir más ventanillas acorta la espera.",
+        "icono": "fila"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Síncrono frente a asíncrono",
+      "texto": "En uno síncrono, quien pide espera la respuesta. En uno asíncrono la petición se acepta y el resultado llega **después**, como un informe que te llegará por correo. Vale entre dos piezas cualesquiera, no solo de cara al usuario."
+    },
+    {
+      "titulo": "La cola de mensajes",
+      "texto": "Las órdenes se apilan según llegan y procesos trabajadores (**workers**) las toman cuando quedan libres. Si generar un PDF es costoso y todos los servidores están ocupados, sin cola hay un error de saturación; con ella, se espera."
+    },
+    {
+      "titulo": "Se regula con trabajadores",
+      "texto": "La velocidad de consumo depende del número de trabajadores: **más trabajadores, cola más corta**."
+    },
+    {
+      "titulo": "Del mensaje al evento",
+      "texto": "Un evento describe algo que ocurrió, con sus datos, y se publica en un **tema** (topic) de un bus o de una plataforma como Kafka. Los servicios interesados se suscriben y reaccionan; el productor no sabe cuántos hay."
+    },
+    {
+      "titulo": "Cada fase por separado",
+      "texto": "Subir un vídeo puede disparar versiones en varias calidades, el registro de metadatos y el aviso a la distribución, sin que nadie llame a nadie a mano. Añadir un consumidor no obliga a tocar al productor."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Sin cola y con cola, ante un pico",
+    "intro": "En la máquina cambia el modo («Cómo se atiende»): llega un pico de peticiones a un servicio que solo atiende unas pocas a la vez.",
+    "columnas": [
+      "Síncrono, sin cola",
+      "Asíncrono, con cola"
+    ],
+    "filas": [
+      {
+        "criterio": "Quien pide",
+        "valores": [
+          "Espera la respuesta",
+          "Recibe un «aceptado» y el resultado llega después"
+        ]
+      },
+      {
+        "criterio": "Si todo está ocupado",
+        "valores": [
+          "Recibe un error de saturación",
+          "Espera en la cola"
+        ]
+      },
+      {
+        "criterio": "Cómo se acorta la espera",
+        "valores": [
+          "No hay espera que acortar: o se atiende o falla",
+          "Con más trabajadores, la cola se vacía antes"
+        ]
+      },
+      {
+        "criterio": "Qué cuesta",
+        "valores": [
+          "Nada extra, pero el pico se convierte en caída",
+          "Devolver el resultado, mostrar estados intermedios y asumir consistencia diferida"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Añadir una cola sin diseñar la vuelta",
+    "texto": "El coste es doble: hay que pensar cómo **devolver el resultado** —un correo, una notificación, un panel donde consultar el estado— y mostrar estados intermedios. Además el sistema ya no ofrece siempre el último dato ni procesa de inmediato."
+  },
+  "cuando": {
+    "si": [
+      "Llegan picos y prefieres que se conviertan en **espera**, no en caída.",
+      "Una acción es costosa y no hace falta responder al instante.",
+      "Varios servicios deben reaccionar a lo mismo: publica un **evento** y que se suscriban."
+    ],
+    "no": [
+      "Más piezas significan más complejidad: añádela solo cuando resuelve un problema real.",
+      "Hay que razonar con **consistencia diferida**: no siempre se ve el último dato.",
+      "Una cola no es infinita: si durante mucho tiempo entra más de lo que se consume, crece sin freno y la espera también."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Agrupar en lotes",
+      "texto": "En lugar de enviar cada elemento al destino en cuanto nace, un servicio de ingesta los junta en paquetes y frena si el destino indica que no da abasto: muchos motores rinden mejor con pocas peticiones grandes que con muchas pequeñas."
+    },
+    {
+      "titulo": "En AWS",
+      "texto": "SQS es la cola que amortigua, SNS difunde un mensaje a varios destinos y EventBridge actúa como bus de eventos."
+    },
+    {
+      "titulo": "Flujos continuos",
+      "texto": "Los WebSockets cubren otra necesidad, la de flujos continuos como la posición de un conductor, y a menudo desembocan en un bus de este tipo."
+    }
+  ],
+  "puntos_clave": [
+    "Síncrono espera bloqueado; asíncrono responde más tarde",
+    "La cola absorbe picos: los trabajadores consumen a un ritmo que se controla",
+    "Hay que diseñar cómo entregar el resultado y mostrar el estado",
+    "Agrupar en lotes y frenar según el destino evita ahogar un servicio",
+    "Un evento dice qué ocurrió; el productor publica sin conocer a los consumidores",
+    "Más piezas significan más complejidad y consistencia diferida"
+  ],
+  "matices": [
+    "Kafka y SQS no son equivalentes: uno es un registro de eventos y el otro una cola gestionada, con garantías distintas.",
+    "Los formatos de evento y las cifras de peticiones por segundo de Twitter, Uber o Netflix son suposiciones del autor.",
+    "Los vídeos no detallan las garantías de entrega (al menos una vez, orden, duplicados); conviene tenerlas en cuenta junto con la idempotencia."
+  ],
+  "video": {
+    "id": "2nEiIG-xca4",
+    "titulo": "Todo lo que necesitas saber sobre diseño de sistemas en 24 minutos",
+    "inicio": "14:28",
+    "segundos": 868,
+    "url": "https://www.youtube.com/watch?v=2nEiIG-xca4&t=868s",
+    "que_cuenta": "Contrasta síncrono y asíncrono con el ejemplo del informe en PDF y presenta las colas con trabajadores."
+  },
+  "tambien_en": [
+    {
+      "id": "dbLQ_0Ivg4U",
+      "titulo": "El Diseño de Sistemas era Difícil hasta que Aprendí Esto"
+    },
+    {
+      "id": "waHk1grLR5U",
+      "titulo": "¿Cómo funciona la infraestructura de Twitter? Detrás de la red social de Elon Musk"
+    },
+    {
+      "id": "s0zSaM-oeZM",
+      "titulo": "El SECRETO mejor guardado de UBER"
+    },
+    {
+      "id": "FhQfG-Q4wL4",
+      "titulo": "Yo no entendía AWS hasta ver esto"
+    },
+    {
+      "id": "aQVImBSxxQc",
+      "titulo": "La Tecnología Global de Netflix"
+    },
+    {
+      "id": "8OcPdAbSKMU",
+      "titulo": "La INFRAESTRUCTURA detrás de TikTok"
+    }
+  ],
+  "relacionados": [
+    "observer",
+    "cqrs",
+    "serverless",
+    "monolito-y-microservicios",
+    "diseno-de-sistemas",
+    "idempotencia"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Una tubería con peticiones que entran por un lado, se acumulan en una cola y salen hacia un grupo de trabajadores; un indicador muestra el estado de cada petición y la longitud de la cola. Un segundo modo muestra un bus de eventos con varios suscriptores.",
+    "interaccion": "El usuario lanza un pico de peticiones, cambia el número de trabajadores y el tamaño del lote, y compara el modo síncrono (errores por saturación) con el asíncrono (espera); añade suscriptores a un tema sin tocar al productor."
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "humano-en-el-bucle",
+  "familia_id": "ia-agentes",
+  "orden": 10,
+  "simbolo": "HIL",
+  "titulo": "Human in the loop (and on the loop)",
+  "sinonimos": [
+    "human in the loop",
+    "human on the loop",
+    "humano en el bucle",
+    "human approval",
+    "aprobación humana",
+    "checkpoints",
+    "puntos de control",
+    "human review",
+    "revisión humana"
+  ],
+  "resumen": "With a human in the loop, a person intervenes at every step; with a human on the loop they design and monitor the flow and intervene only at milestones, such as approving a specification or reviewing the tests. The more autonomy the system is given, the more limits and review are needed.",
+  "idea": "With a human in the loop, a person steps in at every step; on the loop, they design and watch the flow and step in only at milestones such as approving a specification.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "The autopilot",
+        "texto": "If the pilot had to confirm every course correction, they would be **in the loop**. The usual thing is to be **on** it: they program the route, watch the instruments and take control at set moments, such as takeoff and landing.",
+        "icono": "persona"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "The task starts as pending",
+      "texto": "It moves to “specification ready” and the system **stops** until someone reviews the requirements, design and task documents."
+    },
+    {
+      "titulo": "Only then, “in progress”",
+      "texto": "After the review, the implementer is launched."
+    },
+    {
+      "titulo": "First review point: the design",
+      "texto": "It lets you correct decisions **before** writing code."
+    },
+    {
+      "titulo": "Second point: the tests",
+      "texto": "They are the layer that ensures the right thing is built; a badly framed test gives false security."
+    },
+    {
+      "titulo": "The points are configurable",
+      "texto": "For example, one commit per task, one branch per specification or a pull request at the end."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "In the loop versus on the loop",
+    "intro": "They are two degrees of autonomy, and neither is better in general.",
+    "columnas": [
+      "In the loop",
+      "On the loop"
+    ],
+    "filas": [
+      {
+        "criterio": "Where the person is",
+        "valores": [
+          "Inside every turn: reviews, corrects and signs off continuously",
+          "One level up: defines the flow, sets rules and checkpoints and watches how it works"
+        ]
+      },
+      {
+        "criterio": "When they step in",
+        "valores": [
+          "At every step",
+          "Only at specific moments"
+        ]
+      },
+      {
+        "criterio": "Example",
+        "valores": [
+          "Chatting with an assistant",
+          "Approving a specification or reviewing the tests"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Delegating everything",
+    "texto": "If everything is delegated, you **lose knowledge** of the software being built, which is dangerous in the long run. Decisions about what the system should do remain a human responsibility, even if the AI does the detailed work."
+  },
+  "cuando": {
+    "si": [
+      "You want the AI to do the detail while **you keep the decisions** about what the system should do.",
+      "You want to correct the design **before** there is code.",
+      "You want to check the tests, which are the validation of the agent's work."
+    ],
+    "no": [
+      "Trivial tasks can skip the process: applying it to everything would be overkill.",
+      "More autonomy demands **more limits**, stop criteria and review."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "New labels for old ideas",
+      "texto": "“In the loop” and “on the loop” are new labels for old ideas from automation and supervised systems."
+    },
+    {
+      "titulo": "A variant with an expanded specification",
+      "texto": "It starts from a short specification written by hand that an agent expands by asking and debating —“is this date validated with a pattern or as a real date?”— until it gets a version with more cases. There are approval gates on the expanded one and on its translation to a formal format."
+    }
+  ],
+  "puntos_clave": [
+    "In the loop: the person takes part in every step; on the loop: designs and monitors the flow",
+    "The person steps in at specific milestones, such as approving the specification before implementing",
+    "The design and the tests are reviewed, which are the validation of the agent's work",
+    "More autonomy demands more limits, stopping criteria and review",
+    "Delegating completely loses knowledge of the software being built"
+  ],
+  "matices": [
+    "Always keeping a person in the cycle is the author's stance, not a demonstrated conclusion.",
+    "The flow with an expanded specification is attributed in the video to Robert C. Martin from a social media post with no link; what is shown is the author's reproduction, not the original system."
+  ],
+  "video": {
+    "id": "18FeGXyB-sI",
+    "titulo": "¿Qué es esto del Loop Engineering?",
+    "inicio": "07:45",
+    "segundos": 465,
+    "url": "https://www.youtube.com/watch?v=18FeGXyB-sI&t=465s",
+    "que_cuenta": "Explains the terms in the loop and on the loop as new labels for already known ideas."
+  },
+  "tambien_en": [
+    {
+      "id": "ElGlTv2A_bM",
+      "titulo": "Esto es lo que Aprendí Adaptando Claude Code para SDD"
+    },
+    {
+      "id": "PoXC6XcVa1M",
+      "titulo": "Implemento el sistema de Agentes de Uncle Bob, te lo muestro"
+    }
+  ],
+  "relacionados": [
+    "patrones-agenticos",
+    "spec-driven-development",
+    "prompt-injection",
+    "agentes-y-herramientas"
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "A line of states (pending, specification ready, in progress, done) with approval gates between them, and two versions of the cycle: with the person inside each turn and with the person outside, next to the flow design. A specification of a few lines grows into a list of cases when passing through the agent.",
+    "interaccion": "The user switches between in and on the loop, approves or rejects at each gate and sees how much the flow stalls and what slips through when a gate is removed."
+  }
+}

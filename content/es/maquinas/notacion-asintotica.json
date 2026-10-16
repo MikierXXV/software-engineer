@@ -1,0 +1,26 @@
+{
+  "mecanica": "curva-de-coste",
+  "tipo": "comparar",
+  "parametros": {
+    "modo": "notacion",
+    "alternativa": "Una gráfica con el tamaño de la entrada en horizontal y las operaciones en vertical. Se dibujan las curvas de coste constante, logarítmico, lineal, n log n y cuadrático; un deslizador marca un tamaño n y lee el valor de cada curva. Además, la función f(n) = 2n + 30 se compara con c por n: con una constante c mayor que dos, c por n acaba quedando por encima de f desde un punto x cero, y por eso f es de orden lineal.",
+    "resolucion": "La notación asintótica ignora constantes y mira cómo crece el coste con el tamaño. Que f sea O(n) significa que, con una constante c adecuada, c·n acaba por encima de f a partir de cierto tamaño; las constantes no cambian la familia.",
+    "rotulos": {
+      "ctl_n": "Tamaño n",
+      "ctl_c": "Constante c",
+      "eje_x": "Tamaño de la entrada (n)",
+      "eje_y": "Operaciones",
+      "s_cuad": "n²",
+      "s_nlog": "n log n",
+      "s_lin": "n",
+      "s_log": "log n",
+      "s_uno": "1",
+      "s_f": "f(n)",
+      "s_cota": "{c}·n",
+      "x0": "x₀ = {x0}",
+      "lec_valores": "Con n = {n}: la constante cuesta {uno}, log n {log}, n {lin}, n log n {nlog} y n² {cuad} operaciones.",
+      "lec_cota": "Con c = {c}, c·n supera a f(n) = 2n + 30 desde n = {x0}: f es O(n).",
+      "lec_cota_nunca": "Con c = {c}, c·n nunca supera a f(n) = 2n + 30: sube la constante por encima de 2."
+    }
+  }
+}

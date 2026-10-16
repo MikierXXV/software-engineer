@@ -1,0 +1,119 @@
+{
+  "simbolo": "Cov",
+  "sinonimos": [
+    "cobertura de código",
+    "code coverage",
+    "mutation testing",
+    "pruebas de mutación",
+    "mutante",
+    "mutante superviviente",
+    "complejidad ciclomática",
+    "CRAP",
+    "camino feliz",
+    "calidad de las pruebas"
+  ],
+  "resumen": "La cobertura mide qué líneas ejecutan las pruebas, no si comprueban algo útil: un cien por cien puede convivir con código erróneo. El mutation testing la completa alterando el código a propósito y viendo si algún test lo detecta; los mutantes que sobreviven señalan huecos. CRAP combina cobertura y complejidad ciclomática para estimar el riesgo de cambiar una función.",
+  "desarrollo": "La cobertura se calcula ejecutando las pruebas y registrando por qué líneas pasa la ejecución. Parece una métrica excelente: si todo el código se ejecuta en alguna prueba, estará probado. Pero ejecutar no es verificar. Imagina una función de suma que debería devolver la suma de dos números pero está mal escrita y siempre devuelve tres. Una prueba que le pasa uno y dos y espera tres pasa, y la función queda cubierta al cien por cien pese a ser incorrecta. Por eso la cobertura es una pista, no un objetivo: vale más un setenta u ochenta por ciento con pruebas bien pensadas que un cien con pruebas vacías. El riesgo crece con la IA, que abarata generar cientos de pruebas que suben el porcentaje sin comprobar nada relevante. El tiempo se invierte mejor decidiendo qué probar.\n\nEsa idea lleva a una forma distinta de plantear las pruebas. En lugar de usarlas para confirmar que algo funciona, se usan para asegurar que no se rompe. Piensa en una tienda en línea: el camino feliz es elegir un producto, añadirlo al carrito y pagar, pero a lo largo del camino hay muchos puntos de fallo, como que se añada otro producto, que el carrito muestre una cantidad errónea o que se cobre un precio distinto del mostrado. Esos son los errores que merecen una prueba. Comprobar que la compra funciona es lo mínimo; lo valioso es verificar que cada cosa que podría salir mal no sale mal. Así las pruebas reducen la incertidumbre ante cambios futuros, como un airbag. Con asistentes de programación pesa aún más, porque las pruebas son el contrato con el que se verifica lo que genera la IA, y una persona debe diseñarlas y revisarlas.\n\nEl mutation testing automatiza la comprobación intuitiva que muchos hacen a mano: con todo en verde, cambiar una condición o borrar una línea para ver si algún test protesta. Una herramienta genera copias del programa con pequeñas modificaciones, llamadas mutantes, como convertir un mayor o igual en mayor, un igual en distinto, un y en un o, un más en un menos o un verdadero en falso. Tras cada una se ejecuta la batería. Si alguna prueba falla, el mutante muere, que es lo deseable. Si todas pasan, el mutante sobrevive y revela un comportamiento sin verificar, así que hay que añadir una prueba que lo detecte. La proporción de mutantes muertos mide la calidad de las pruebas con más honestidad que la cobertura sola. En flujos con agentes, la ejecución corre a cargo de herramientas externas propias de cada lenguaje; el agente las lanza, interpreta qué mutantes sobrevivieron y pasa un informe para reforzar los tests.\n\nOtra medida complementaria es la complejidad ciclomática, que cuenta los caminos independientes de ejecución: cada condición y cada bucle añaden una bifurcación, y un if dentro de otro multiplica las rutas. Cuantas más ramas, más difícil de entender y de probar. La métrica CRAP, de change risk anti-patterns, la combina con la cobertura en una fórmula que penaliza mucho el código complejo sin pruebas y poco el complejo bien cubierto. Se puede mejorar por dos vías, probando más o refactorizando para simplificar, lo que evita optimizar a ciegas una sola cifra.",
+  "idea": "La cobertura mide qué líneas ejecutan las pruebas, no si comprueban algo. El mutation testing altera el código a propósito y mira si algún test lo detecta.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Un airbag",
+        "texto": "Las pruebas no están para confirmar que algo funciona, sino para asegurar que **no se rompe**: reducen la incertidumbre ante cambios futuros, como un airbag.",
+        "icono": "escudo"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "La cobertura registra por dónde pasa",
+      "texto": "Se ejecutan las pruebas y se anotan las líneas por las que pasa la ejecución."
+    },
+    {
+      "titulo": "Ejecutar no es verificar",
+      "texto": "Una suma que siempre devuelve tres queda cubierta al 100 % con una prueba que pasa uno y dos y espera tres."
+    },
+    {
+      "titulo": "Se piensa qué puede fallar",
+      "texto": "En una tienda en línea no basta comprobar que comprar funciona: otro producto añadido, una cantidad errónea, un precio distinto del mostrado."
+    },
+    {
+      "titulo": "Mutation testing: se altera el código",
+      "texto": "Una herramienta genera copias con pequeños cambios, los mutantes: un ≥ pasa a >, un + a un −, un verdadero a falso. Tras cada una se ejecuta la batería."
+    },
+    {
+      "titulo": "Mutante muerto o superviviente",
+      "texto": "Si una prueba falla, el mutante muere. Si todas pasan, sobrevive: hay un comportamiento sin verificar y toca añadir una prueba que lo detecte."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "codigo",
+    "titulo": "Cobertura total, y aun así incorrecta",
+    "lenguaje": "ts",
+    "intro": "Dos mini-programas: una función errónea con la cobertura al máximo y un mutante que sobrevive hasta que se añade la prueba que falta.",
+    "variantes": [
+      {
+        "etiqueta": "Cobertura 100 %",
+        "codigo": "// Debería sumar, pero está mal escrita: siempre devuelve 3.\nfunction sumar(_a: number, _b: number): number {\n  return 3\n}\n\n// Esta prueba recorre todas las líneas de la función: cobertura del 100 %…\nif (sumar(1, 2) !== 3) throw new Error(\"falla\")\nconsole.log(\"✓ pasa, y la función sigue siendo incorrecta\")",
+        "nota": "La prueba pasa y no comprueba nada útil: ejecutar no es verificar."
+      },
+      {
+        "etiqueta": "Un mutante",
+        "codigo": "type Funcion = (edad: number) => boolean\n\nconst original: Funcion = (edad) => edad >= 18\nconst mutante: Funcion = (edad) => edad > 18      // mutación: >= pasa a >\n\nfunction bateria(f: Funcion): boolean {\n  return f(30) === true && f(5) === false         // las pruebas que ya tenemos\n}\n\nfunction bateriaConLimite(f: Funcion): boolean {\n  return bateria(f) && f(18) === true             // la prueba nueva, justo en el borde\n}\n\nconsole.log(\"mutante contra las pruebas actuales:\", bateria(mutante) ? \"sobrevive\" : \"muere\")\nconsole.log(\"mutante contra la prueba nueva:\", bateriaConLimite(mutante) ? \"sobrevive\" : \"muere\")\nconsole.log(\"el original sigue pasando:\", bateriaConLimite(original))",
+        "nota": "El mutante sobrevive hasta que hay una prueba en el borde; entonces muere."
+      }
+    ],
+    "aviso_codigo": "Código ilustrativo: es un mini-ejemplo de este sitio, no del vídeo; las herramientas reales de mutación son propias de cada lenguaje."
+  },
+  "error_tipico": {
+    "titulo": "Perseguir el 100 %",
+    "texto": "La cobertura es una pista, no un objetivo: vale más un setenta u ochenta por ciento con pruebas bien pensadas que un cien con pruebas vacías. La IA lo agrava: abarata generar cientos de pruebas que suben el porcentaje sin comprobar nada relevante."
+  },
+  "cuando": {
+    "si": [
+      "Quieres saber si tus pruebas **comprueban algo**, no solo si ejecutan líneas.",
+      "Usas asistentes de programación: las pruebas son el **contrato** con el que se verifica lo que genera la IA.",
+      "Quieres estimar el riesgo de cambiar una función con la métrica **CRAP**."
+    ],
+    "no": [
+      "La cobertura de líneas es solo una métrica; existen otras, como las de ramas y las de mutaciones.",
+      "Las herramientas de mutación son propias de cada lenguaje; el agente las lanza e interpreta los mutantes que sobreviven."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Primero lo que puede fallar",
+      "texto": "El camino feliz —elegir un producto, añadirlo al carrito y pagar— es lo mínimo; lo valioso es verificar cada cosa que podría salir mal. Una persona debe diseñar y revisar esas pruebas."
+    },
+    {
+      "titulo": "Los mutantes miden las pruebas",
+      "texto": "Es la comprobación intuitiva de cambiar una condición o borrar una línea con todo en verde, automatizada. La proporción de mutantes muertos mide la calidad de las pruebas con más honestidad que la cobertura sola."
+    },
+    {
+      "titulo": "Complejidad ciclomática y CRAP",
+      "texto": "La complejidad ciclomática cuenta los caminos independientes: cada condición y cada bucle añaden una bifurcación. CRAP (change risk anti-patterns) la combina con la cobertura y penaliza mucho el código complejo sin pruebas. Se mejora probando más o simplificando."
+    }
+  ],
+  "puntos_clave": [
+    "La cobertura mide qué líneas se ejecutan, no si el resultado se comprueba",
+    "Una función errónea puede tener cobertura total y prueba en verde",
+    "Conviene pensar primero en lo que puede fallar: el camino feliz es solo lo mínimo",
+    "Mutation testing: se alteran condiciones y valores y se comprueba si algún test falla",
+    "Mutante muerto: un test lo detectó; mutante superviviente: hay un comportamiento sin verificar",
+    "CRAP combina cobertura y complejidad ciclomática para estimar el riesgo de modificar una función"
+  ],
+  "matices": [
+    "Las cifras de setenta y ochenta por ciento son un ejemplo, no un umbral recomendado; los umbrales de complejidad también son convenciones, no reglas universales.",
+    "CRAP se calcula como complejidad² × (1 − cobertura)³ + complejidad: con cobertura total se queda en la complejidad, y sin pruebas crece con su cuadrado.",
+    "Que escribir primero el código y luego las pruebas sea mala práctica es una crítica del autor, no un estudio.",
+    "El script de mutaciones de la demostración está hecho para un proyecto en Python; en otro lenguaje hay que usar herramientas equivalentes."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un fragmento de código con sus líneas coloreadas según se ejecuten, junto a la prueba y un medidor de cobertura; debajo, el mismo fragmento con un operador resaltado que cambia en cada mutante y una fila de tests que se ponen verdes o rojos. Un diagrama de flujo con las ramas de una función y un valor de riesgo CRAP completa el panel.",
+    "interaccion": "El usuario escribe una prueba sin aserción y ve la cobertura al cien por cien mientras el mutante sobrevive; añade una comprobación real y comprueba que el mutante muere; añade condiciones anidadas y ve subir la complejidad y el riesgo."
+  },
+  "omitido": []
+}

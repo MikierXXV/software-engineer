@@ -1,0 +1,221 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "flujo",
+  "parametros": {
+    "alternativa": "Un manager que gobierna dos workers, cada uno con réplicas de una aplicación, y un cliente que envía peticiones. Si un worker se apaga, el manager detecta que faltan réplicas y las vuelve a lanzar en el otro. En la otra opción, al subir la carga el orquestador aumenta el número de réplicas y reparte el tráfico.",
+    "resolucion": "Un orquestador mantiene el estado deseado («quiero 3 réplicas»): si algo se cae o crece la carga, compara lo que hay con lo que se pidió y corrige solo.",
+    "controles": [
+      {
+        "id": "caso",
+        "etiqueta": "Qué ocurre",
+        "opciones": [
+          {
+            "id": "caida",
+            "etiqueta": "Se cae un worker"
+          },
+          {
+            "id": "carga",
+            "etiqueta": "Sube la carga",
+            "parche": {
+              "pasos": [
+                {
+                  "texto": "Estado deseado: 3 réplicas. El manager las ha repartido entre los dos workers.",
+                  "activos": [
+                    "mgr"
+                  ]
+                },
+                {
+                  "texto": "Las peticiones llegan y se reparten entre las réplicas disponibles.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "w1"
+                    },
+                    {
+                      "de": "cliente",
+                      "a": "w2"
+                    }
+                  ],
+                  "sub": {
+                    "w1": "A, B · reparto"
+                  }
+                },
+                {
+                  "texto": "Sube la carga: las réplicas están al límite. Una regla de escalado pide ahora 6.",
+                  "estados": {
+                    "w1": "error",
+                    "w2": "error"
+                  },
+                  "sub": {
+                    "mgr": "deseado: 6"
+                  }
+                },
+                {
+                  "texto": "El manager ordena lanzar tres réplicas más, repartidas entre los workers.",
+                  "mensajes": [
+                    {
+                      "de": "mgr",
+                      "a": "w1",
+                      "etiqueta": "+ réplicas"
+                    },
+                    {
+                      "de": "mgr",
+                      "a": "w2",
+                      "etiqueta": "+ réplicas"
+                    }
+                  ],
+                  "sub": {
+                    "w1": "A, B, D, E",
+                    "w2": "C, F"
+                  }
+                },
+                {
+                  "texto": "Con el doble de réplicas, el tráfico se reparte y los workers salen del límite.",
+                  "mensajes": [
+                    {
+                      "de": "cliente",
+                      "a": "w1"
+                    },
+                    {
+                      "de": "cliente",
+                      "a": "w2"
+                    }
+                  ],
+                  "estados": {
+                    "w1": "ok",
+                    "w2": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "cliente",
+        "x": 8,
+        "y": 50,
+        "etiqueta": "Cliente",
+        "movil": [
+          50,
+          5
+        ]
+      },
+      {
+        "id": "mgr",
+        "x": 42,
+        "y": 50,
+        "etiqueta": "Manager",
+        "sub": "deseado: 3",
+        "rol": "acento",
+        "movil": [
+          50,
+          32
+        ]
+      },
+      {
+        "id": "w1",
+        "x": 84,
+        "y": 20,
+        "etiqueta": "Worker 1",
+        "sub": "réplicas A, B",
+        "movil": [
+          24,
+          68
+        ]
+      },
+      {
+        "id": "w2",
+        "x": 84,
+        "y": 80,
+        "etiqueta": "Worker 2",
+        "sub": "réplica C",
+        "movil": [
+          76,
+          68
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "cliente",
+        "a": "mgr",
+        "tipo": "linea",
+        "estilo": "punteado"
+      },
+      {
+        "de": "mgr",
+        "a": "w1",
+        "tipo": "linea"
+      },
+      {
+        "de": "mgr",
+        "a": "w2",
+        "tipo": "linea"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "Estado deseado: 3 réplicas. El manager las ha repartido entre los dos workers.",
+        "activos": [
+          "mgr"
+        ]
+      },
+      {
+        "texto": "Las peticiones llegan y se reparten entre las réplicas.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "w1"
+          },
+          {
+            "de": "cliente",
+            "a": "w2"
+          }
+        ]
+      },
+      {
+        "texto": "El Worker 2 se apaga. La réplica C desaparece: hay 2 donde se pidieron 3.",
+        "estados": {
+          "w2": "error"
+        },
+        "sub": {
+          "w2": "caído",
+          "mgr": "hay 2 de 3"
+        }
+      },
+      {
+        "texto": "El manager compara lo que hay con lo deseado y relanza la réplica C en el Worker 1.",
+        "mensajes": [
+          {
+            "de": "mgr",
+            "a": "w1",
+            "etiqueta": "lanza C"
+          }
+        ],
+        "estados": {
+          "w2": "atenuado"
+        },
+        "sub": {
+          "w1": "A, B, C",
+          "mgr": "hay 3 de 3"
+        }
+      },
+      {
+        "texto": "El tráfico sigue sirviéndose desde el Worker 1 sin que nadie intervenga a mano.",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "a": "w1"
+          }
+        ],
+        "estados": {
+          "w1": "ok",
+          "w2": "atenuado"
+        }
+      }
+    ]
+  }
+}

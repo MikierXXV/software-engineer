@@ -1,0 +1,139 @@
+{
+  "simbolo": "Agl",
+  "sinonimos": [
+    "cascada",
+    "waterfall",
+    "metodologías ágiles",
+    "agile",
+    "Extreme Programming",
+    "XP",
+    "Kanban",
+    "iteraciones",
+    "programación en pareja",
+    "pair programming",
+    "entrega incremental"
+  ],
+  "resumen": "La cascada divide el proyecto en fases secuenciales sin avanzar hasta cerrar la anterior; encaja cuando los requisitos son estables y conocidos. Las metodologías ágiles, como Scrum, Kanban o Extreme Programming, trabajan en iteraciones cortas que entregan valor y se validan con el cliente. Ninguna garantiza el éxito: se elige según la duración, la estabilidad de los requisitos y la participación del cliente.",
+  "desarrollo": "El modelo en cascada organiza el proyecto en etapas encadenadas: se recogen y analizan los requisitos, se diseña, se programa, se prueba, se lanza y empieza el mantenimiento. No se pasa a la siguiente sin haber terminado por completo la anterior. Nació en la fabricación de productos físicos, donde tenía sentido: una vez que se empieza a producir, cambiar el diseño es carísimo, y por eso hay que estar seguro antes. Llevado al software, donde cambiar es mucho más barato, esa rigidez es un problema. Un fallo de diseño o un requisito mal entendido que aparece en las pruebas o en producción obliga a retroceder, con el consiguiente sobrecoste. Aun así, no es inútil: funciona bien con requisitos estables y claros desde el principio.\n\nLas metodologías ágiles parten del planteamiento contrario. Trocean el proyecto en bloques incrementales, y cada iteración incorpora lo imprescindible para que el producto funcione y deja el resto para después. La imagen clásica es pasar de un patinete a una bici, a una moto y por fin a un coche, aprovechando cada paso. Al cerrar cada iteración el cliente prueba y opina, y si el rumbo era erróneo, se reorganiza sin haber gastado esfuerzo en todo lo previsto. Su punto débil es la retroalimentación: si el cliente no prueba las versiones, el equipo no sabe si acierta y lo que hace es una cascada disfrazada. Scrum y Kanban son marcos ágiles habituales.\n\nExtreme Programming, o XP, es otro: un conjunto de valores, principios y prácticas cuyo eje es acortar al máximo el ciclo entre escribir algo y ver cómo reacciona quien lo usa. Entrega porciones pequeñas, probadas y funcionales, y recibe comentarios con mucha frecuencia, hasta el punto de reducir los ciclos a horas. Una idea que repite es que no hay que aplicarlo entero: es un recetario del que se eligen las prácticas que sirven, y es el equipo quien moldea la metodología. Un ejemplo es la programación en pareja, con dos personas en la misma tarea; si a alguien le resta bienestar o rendimiento, se ajusta, por ejemplo permitiéndole tareas en solitario. Las prácticas se evalúan por su efecto en el equipo concreto.\n\nElegir no es dogma. Las metodologías son herramientas, no garantías, y un equipo profesional y bien coordinado puede sacar adelante un proyecto en cascada mientras que uno desorganizado fracasa también con prácticas ágiles; pesa más la gente que el método. Aun así hay criterios útiles: la duración del proyecto, la volatilidad de los requisitos y que el cliente pueda dar feedback de verdad. Para un trabajo breve con enunciado cerrado, las fases difíciles ya vienen resueltas y una cascada sencilla es más práctica. Para un proyecto largo con un cliente que aún no sabe bien qué necesita, la incertidumbre es parte del trabajo y compensa un enfoque ágil.",
+  "idea": "La cascada avanza por fases sin volver atrás; lo ágil trabaja en iteraciones cortas que el cliente valida. Ninguna garantiza el éxito: se elige según el proyecto.",
+  "analogia": {
+    "origen": "fuente",
+    "items": [
+      {
+        "titulo": "Del patinete al coche",
+        "texto": "La imagen clásica de lo ágil: pasar de un patinete a una bici, a una moto y por fin a un coche, **aprovechando cada paso**. En cada uno ya te mueves.",
+        "icono": "camion"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Cascada: etapas encadenadas",
+      "texto": "Requisitos, diseño, programación, pruebas, lanzamiento y mantenimiento. No se pasa a la siguiente sin terminar por completo la anterior."
+    },
+    {
+      "titulo": "Nació en la fabricación",
+      "texto": "Allí tenía sentido: una vez que se empieza a producir, cambiar el diseño es carísimo. En software cambiar es mucho más barato, y esa rigidez es un problema."
+    },
+    {
+      "titulo": "Ágil: bloques incrementales",
+      "texto": "Cada iteración incorpora lo imprescindible para que el producto funcione y deja el resto para después."
+    },
+    {
+      "titulo": "El cliente prueba al cerrar",
+      "texto": "Si el rumbo era erróneo, se reorganiza sin haber gastado esfuerzo en todo lo previsto."
+    },
+    {
+      "titulo": "Se elige según el contexto",
+      "texto": "Duración del proyecto, estabilidad de los requisitos y que el cliente pueda dar feedback de verdad."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Cascada frente a ágil",
+    "columnas": [
+      "Cascada",
+      "Ágil"
+    ],
+    "filas": [
+      {
+        "criterio": "Cómo organiza el proyecto",
+        "valores": [
+          "Fases secuenciales: no se avanza sin cerrar la anterior",
+          "Bloques incrementales, cada uno con lo imprescindible"
+        ]
+      },
+      {
+        "criterio": "Un error o cambio tardío",
+        "valores": [
+          "Un fallo de diseño o un requisito mal entendido que aparece en pruebas o producción obliga a retroceder, con sobrecoste",
+          "El cliente prueba y opina en cada cierre; si el rumbo era erróneo, se reorganiza"
+        ]
+      },
+      {
+        "criterio": "Cuándo encaja",
+        "valores": [
+          "Requisitos estables y claros desde el principio; un trabajo breve con enunciado cerrado",
+          "Un proyecto largo con un cliente que aún no sabe bien qué necesita"
+        ]
+      },
+      {
+        "criterio": "Su punto débil",
+        "valores": [
+          "La rigidez, llevada al software",
+          "Sin feedback del cliente es una cascada disfrazada"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Una cascada disfrazada",
+    "texto": "Si el cliente no prueba las versiones, el equipo no sabe si acierta y lo que hace es una **cascada disfrazada**. Esa retroalimentación es el punto débil de lo ágil."
+  },
+  "cuando": {
+    "si": [
+      "Cascada: requisitos **estables y claros** desde el principio, o un trabajo breve con enunciado cerrado.",
+      "Ágil: un proyecto largo con un cliente que aún **no sabe bien qué necesita**.",
+      "Ágil: el cliente puede dar **feedback de verdad** en cada iteración."
+    ],
+    "no": [
+      "Las metodologías son herramientas, no garantías: pesa más la gente que el método.",
+      "La descripción de la cascada es una versión simplificada: muchos proyectos reales incluyen iteraciones y revisiones."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Scrum, Kanban y XP",
+      "texto": "Scrum y Kanban son marcos ágiles habituales. Extreme Programming (XP) es otro: valores, principios y prácticas para acortar al máximo el ciclo entre escribir algo y ver cómo reacciona quien lo usa, con porciones pequeñas, probadas y funcionales y ciclos de hasta horas."
+    },
+    {
+      "titulo": "XP se adopta práctica a práctica",
+      "texto": "No hay que aplicarlo entero: es un recetario del que se eligen las prácticas que sirven, y el equipo moldea la metodología. Con la programación en pareja, si a alguien le resta bienestar o rendimiento, se ajusta, por ejemplo con tareas en solitario."
+    },
+    {
+      "titulo": "La gente pesa más que el método",
+      "texto": "Un equipo profesional y bien coordinado puede sacar adelante un proyecto en cascada, y uno desorganizado fracasa también con prácticas ágiles."
+    }
+  ],
+  "puntos_clave": [
+    "Cascada: fases secuenciales, sin avanzar hasta cerrar la anterior; viene de la fabricación",
+    "Los errores detectados tarde en cascada obligan a retroceder y salen caros",
+    "Ágil: iteraciones cortas con lo esencial para que el producto sirva, validadas por el cliente",
+    "Sin feedback del cliente, lo ágil se vuelve una cascada encubierta",
+    "XP lleva el ciclo corto al extremo y se adopta práctica a práctica, según el equipo",
+    "Se elige según duración, estabilidad de los requisitos y disponibilidad del cliente"
+  ],
+  "matices": [
+    "El origen en la fabricación es el que da el vídeo. En software, la cascada se suele atribuir a un artículo de Winston Royce de 1970 que, precisamente, advertía de sus riesgos y proponía volver atrás e iterar.",
+    "La imagen del patinete que se convierte en coche es de Henrik Kniberg, que la usa para explicar el producto mínimo viable.",
+    "Que el autor recomiende cascada para trabajos universitarios es una opinión basada en su experiencia, no una regla general.",
+    "El vídeo de XP es una entrevista informal en la que la entrevistada dice no haber leído el libro de referencia: es experiencia personal y no una definición autorizada, y la anécdota de la programación en pareja no es evidencia general."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Cinco bloques escalonados en cascada con flechas de retroceso que aparecen al encontrar un error, junto a un ciclo de iteraciones que producen versiones cada vez más completas con el cliente probando en cada vuelta. Debajo, un árbol de decisión con preguntas sobre duración, estabilidad de requisitos y feedback del cliente.",
+    "interaccion": "El usuario introduce un fallo de requisitos en distintas fases y compara cuánto cuesta retroceder en cascada y en iteraciones; responde las preguntas del árbol para su proyecto y ve qué enfoque encaja."
+  },
+  "omitido": []
+}

@@ -1,0 +1,48 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "Tres niveles de pruebas apilados: arriba las de extremo a extremo, pocas y lentas; en medio las de integración; abajo las unitarias, muchas y muy rápidas. Con el reparto en pirámide la suite entera tarda unos minutos; con el reparto invertido, el cono de helado, tarda horas. Las cifras son de ejemplo.",
+    "resolucion": "Cuanto más arriba, más cuesta ejecutar y mantener cada prueba. Por eso conviene una base ancha de pruebas pequeñas y rápidas, y pocas pruebas grandes que comprueben lo imprescindible.",
+    "controles": [
+      {
+        "id": "reparto",
+        "etiqueta": "Reparto de las pruebas",
+        "opciones": [
+          { "id": "piramide", "etiqueta": "Pirámide" },
+          {
+            "id": "cono",
+            "etiqueta": "Cono de helado",
+            "parche": {
+              "elementos": [
+                { "id": "e2e", "w": 84, "sub": "200 pruebas · 2 min cada una" },
+                { "id": "integ", "w": 60, "sub": "40 pruebas · 20 s cada una" },
+                { "id": "unit", "w": 36, "sub": "10 pruebas · 5 ms cada una" },
+                { "id": "total", "sub": "≈ 7 horas, y a menudo fallan sin motivo" }
+              ],
+              "pasos": [
+                { "texto": "En el cono, la mayoría son pruebas de extremo a extremo: lentas y frágiles.", "activos": ["e2e"] },
+                { "texto": "Pocas pruebas de integración y casi ninguna unitaria.", "activos": ["integ", "unit"] },
+                { "texto": "Cada cambio obliga a esperar horas, y cuando una falla cuesta mucho encontrar por qué.", "activos": ["total"], "estados": { "e2e": "error" } },
+                { "texto": "Con tanta prueba lenta, el equipo acaba dejando de ejecutarlas, y se pierde el motivo de tenerlas.", "estados": { "e2e": "error", "total": "error" } }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      { "id": "e2e", "x": 50, "y": 16, "w": 36, "etiqueta": "Extremo a extremo", "sub": "10 pruebas · 2 min cada una", "movil": [50, 16] },
+      { "id": "integ", "x": 50, "y": 42, "w": 60, "etiqueta": "Integración", "sub": "40 pruebas · 20 s cada una", "movil": [50, 42] },
+      { "id": "unit", "x": 50, "y": 68, "w": 84, "etiqueta": "Unitarias", "sub": "200 pruebas · 5 ms cada una", "movil": [50, 68] },
+      { "id": "total", "x": 50, "y": 92, "w": 90, "etiqueta": "Suite completa", "sub": "≈ 21 minutos, la mayoría en la cima", "rol": "acento", "movil": [50, 92] }
+    ],
+    "enlaces": [],
+    "pasos": [
+      { "texto": "La base son muchas pruebas unitarias: comprueban una pieza aislada y tardan milisegundos.", "activos": ["unit"] },
+      { "texto": "En medio, las de integración: menos, comprueban piezas trabajando juntas y tardan segundos.", "activos": ["integ"] },
+      { "texto": "Arriba, las de extremo a extremo: pocas, recorren la aplicación entera y tardan minutos.", "activos": ["e2e"] },
+      { "texto": "La suite entera cabe en unos minutos y casi todas las pruebas dan respuesta rápida.", "activos": ["total"], "estados": { "total": "ok" } }
+    ]
+  }
+}

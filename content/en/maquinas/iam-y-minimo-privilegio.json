@@ -1,0 +1,232 @@
+{
+  "mecanica": "diagrama",
+  "tipo": "comparar",
+  "parametros": {
+    "alternativa": "An upload service on the left, a policy in the middle and two buckets on the right, photos and invoices. The service stores a photo and the policy allows it. Then someone compromises it and tries to read the invoices: with a wildcard policy it goes through and everything leaks; with least privilege, which only allows storing on photos, it is denied.",
+    "resolucion": "Everything is denied except what a policy allows: giving each piece only what it needs reduces what is lost when one piece is compromised.",
+    "controles": [
+      {
+        "id": "politica",
+        "etiqueta": "The policy",
+        "opciones": [
+          {
+            "id": "ancha",
+            "etiqueta": "Wildcard (all)"
+          },
+          {
+            "id": "minima",
+            "etiqueta": "Least privilege",
+            "parche": {
+              "elementos": [
+                {
+                  "id": "politica",
+                  "x": 48,
+                  "y": 50,
+                  "etiqueta": "Policy",
+                  "tipo": "codigo",
+                  "lineas": [
+                    "permitir s3:PutObject",
+                    "en  fotos"
+                  ]
+                }
+              ],
+              "pasos": [
+                {
+                  "texto": "An upload service only needs to store photos. Every request it makes is evaluated: who asks, which action, on which resource.",
+                  "activos": [
+                    "app"
+                  ]
+                },
+                {
+                  "texto": "Everything is denied unless a policy allows it. The policy decides each request.",
+                  "activos": [
+                    "politica"
+                  ],
+                  "mensajes": [
+                    {
+                      "de": "app",
+                      "a": "politica",
+                      "etiqueta": "PutObject photos"
+                    }
+                  ]
+                },
+                {
+                  "texto": "The request to store a photo is allowed and reaches the photos bucket.",
+                  "mensajes": [
+                    {
+                      "de": "politica",
+                      "a": "fotos",
+                      "etiqueta": "PutObject"
+                    }
+                  ],
+                  "estados": {
+                    "fotos": "ok"
+                  }
+                },
+                {
+                  "texto": "Now someone compromises the service and tries to read the invoices, which have nothing to do with its job.",
+                  "mensajes": [
+                    {
+                      "de": "app",
+                      "a": "politica",
+                      "etiqueta": "GetObject invoices"
+                    }
+                  ],
+                  "estados": {
+                    "fotos": "atenuado"
+                  }
+                },
+                {
+                  "texto": "The policy only allowed PutObject on photos. This request is allowed nowhere, so it is denied.",
+                  "estados": {
+                    "politica": "ok",
+                    "facturas": "atenuado"
+                  },
+                  "sub": {
+                    "facturas": "protected ✓"
+                  }
+                },
+                {
+                  "texto": "The damage from a breach is limited to what the service could already do. An explicit deny would also beat any permission, and temporary roles expire by themselves.",
+                  "activos": [
+                    "politica"
+                  ],
+                  "estados": {
+                    "politica": "ok"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "elementos": [
+      {
+        "id": "app",
+        "x": 10,
+        "y": 50,
+        "etiqueta": "Upload service",
+        "movil": [
+          50,
+          8
+        ]
+      },
+      {
+        "id": "politica",
+        "x": 48,
+        "y": 50,
+        "etiqueta": "Policy",
+        "tipo": "codigo",
+        "rol": "acento",
+        "lineas": [
+          "permitir s3:*",
+          "en  *"
+        ],
+        "movil": [
+          50,
+          34
+        ]
+      },
+      {
+        "id": "fotos",
+        "x": 88,
+        "y": 22,
+        "etiqueta": "Photos",
+        "tipo": "cilindro",
+        "movil": [
+          26,
+          68
+        ]
+      },
+      {
+        "id": "facturas",
+        "x": 88,
+        "y": 78,
+        "etiqueta": "Invoices",
+        "tipo": "cilindro",
+        "movil": [
+          76,
+          68
+        ]
+      }
+    ],
+    "enlaces": [
+      {
+        "de": "app",
+        "a": "politica"
+      },
+      {
+        "de": "politica",
+        "a": "fotos"
+      },
+      {
+        "de": "politica",
+        "a": "facturas"
+      }
+    ],
+    "pasos": [
+      {
+        "texto": "An upload service only needs to store photos. Every request it makes is evaluated: who asks, which action, on which resource.",
+        "activos": [
+          "app"
+        ]
+      },
+      {
+        "texto": "Everything is denied unless a policy allows it. The policy decides each request.",
+        "activos": [
+          "politica"
+        ],
+        "mensajes": [
+          {
+            "de": "app",
+            "a": "politica",
+            "etiqueta": "PutObject photos"
+          }
+        ]
+      },
+      {
+        "texto": "The request to store a photo is allowed and reaches the photos bucket.",
+        "mensajes": [
+          {
+            "de": "politica",
+            "a": "fotos",
+            "etiqueta": "PutObject"
+          }
+        ],
+        "estados": {
+          "fotos": "ok"
+        }
+      },
+      {
+        "texto": "Now someone compromises the service and tries to read the invoices, which have nothing to do with its job.",
+        "mensajes": [
+          {
+            "de": "app",
+            "a": "politica",
+            "etiqueta": "GetObject invoices"
+          }
+        ],
+        "estados": {
+          "fotos": "atenuado"
+        }
+      },
+      {
+        "texto": "The policy says “allow everything on everything”: the read goes through. The damage of one breach now reaches everything the account holds.",
+        "mensajes": [
+          {
+            "de": "politica",
+            "a": "facturas",
+            "etiqueta": "GetObject"
+          }
+        ],
+        "estados": {
+          "facturas": "error"
+        },
+        "sub": {
+          "facturas": "leaked ✗"
+        }
+      }
+    ]
+  }
+}

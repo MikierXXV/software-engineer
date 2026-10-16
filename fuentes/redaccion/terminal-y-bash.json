@@ -1,0 +1,146 @@
+{
+  "simbolo": "sh",
+  "sinonimos": [
+    "terminal",
+    "consola",
+    "shell",
+    "Bash",
+    "línea de comandos",
+    "CLI",
+    "shebang",
+    "chmod",
+    "script",
+    "ls",
+    "cd",
+    "rm"
+  ],
+  "resumen": "La terminal es el programa con el que se da órdenes al sistema operativo escribiendo texto: moverse entre carpetas, crear y borrar ficheros, o guardar una lista de comandos en un script de Bash. Todo se interpreta respecto al directorio actual, y rm no tiene papelera.",
+  "desarrollo": "En lugar de abrir carpetas con el ratón, en la terminal se escriben órdenes. Lo primero que conviene tener presente es el directorio actual, que suele verse en el indicador de la línea de comandos: cada comando se interpreta respecto a ese lugar. Con ls se listan ficheros y carpetas (con una opción se ven también los ocultos), mkdir crea una carpeta, touch un fichero vacío y cd entra en un directorio. Hay dos entradas especiales: el punto es el directorio actual y los dos puntos seguidos, su padre, que es la forma de subir un nivel. Con cd .. y cd / se recorre todo el árbol hasta la raíz. El tabulador autocompleta rutas y enseña las opciones si hay varias, y cat imprime el contenido de un fichero. Para editarlo existen vim, potente pero áspero al principio, y nano, más amable porque muestra sus atajos.\n\nLos comandos que se teclean están en un lenguaje, Bash, y se pueden guardar en un fichero para repetirlos. La primera línea de un script suele ser el shebang: una almohadilla y un signo de exclamación seguidos de la ruta del intérprete, que indica con qué programa debe leerse el resto. Un fichero recién creado es solo texto y el sistema se niega a ejecutarlo, con un error de permiso denegado. Con chmod +x se le concede el permiso de ejecución y se lanza con ./nombre, donde el punto y barra señala que está en la carpeta actual. Un script de pocas líneas que crea una carpeta, entra y genera un fichero muestra que un programa es una lista de órdenes, y es la base para automatizar tareas repetidas.\n\nRm borra ficheros y, con la opción recursiva, carpetas enteras. La advertencia importante es que no existe papelera: lo que se elimina con rm desaparece de forma definitiva, así que hay que releer el comando, sobre todo si lleva comodines. Para trabajar con comodidad, la flecha arriba recupera comandos anteriores, clear despeja la vista sin perder lo previo (sigue accesible con el scroll) y man abre el manual de un comando, del que se sale con q.",
+  "puntos_clave": [
+    "Cada comando se interpreta respecto al directorio actual; . es el actual y .. su padre",
+    "ls lista, mkdir crea carpetas, touch crea ficheros vacíos, cd cambia de directorio, cat muestra un fichero",
+    "El tabulador autocompleta y la flecha arriba recupera comandos anteriores",
+    "Un script de Bash es un fichero de comandos con un shebang en la primera línea",
+    "Sin permiso de ejecución el sistema lo rechaza; chmod +x lo concede y se lanza con ./",
+    "rm no manda a la papelera: el borrado es definitivo"
+  ],
+  "matices": [
+    "Que rm no tenga papelera es lo estándar en Linux y macOS; hay utilidades que mueven a la papelera, pero hay que instalarlas.",
+    "Bash es uno de varios intérpretes: macOS usa zsh por defecto desde 2019, y casi todo lo de aquí funciona igual en él."
+  ],
+  "maquina": {
+    "tecnica": "svg",
+    "idea": "Un árbol de carpetas junto a una terminal simulada, con el nodo del directorio actual resaltado; cada comando mueve el foco o añade y quita nodos.",
+    "interaccion": "El usuario escribe comandos básicos en la terminal simulada y ve cambiar el árbol; añade un shebang a un script, intenta ejecutarlo, recibe permiso denegado y lo resuelve con chmod +x."
+  },
+  "idea": "La terminal es la forma de dar órdenes al sistema escribiendo texto: siempre estás en un directorio, cada comando actúa desde ahí y un script es una lista de órdenes guardada.",
+  "analogia": {
+    "origen": "editorial",
+    "items": [
+      {
+        "titulo": "Una conversación por escrito",
+        "texto": "En vez de abrir carpetas con el ratón, le escribes al sistema lo que quieres y él responde. Como en cualquier conversación importa **dónde estás**: «tráeme eso» significa algo distinto en la cocina que en el garaje.",
+        "icono": "mensaje"
+      }
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Siempre estás en un directorio",
+      "texto": "Lo primero es el directorio actual, que suele verse en el indicador de la línea de comandos. Cada comando se interpreta respecto a ese lugar."
+    },
+    {
+      "titulo": "Moverte y crear",
+      "texto": "`ls` lista, `mkdir` crea una carpeta, `touch` un fichero vacío y `cd` entra en un directorio. El punto es el directorio actual y los dos puntos seguidos, su padre."
+    },
+    {
+      "titulo": "Un script es una lista de órdenes",
+      "texto": "Los comandos están en un lenguaje, Bash, y se pueden guardar en un fichero. La primera línea suele ser el shebang: una almohadilla y un signo de exclamación seguidos de la ruta del intérprete."
+    },
+    {
+      "titulo": "Sin permiso, no se ejecuta",
+      "texto": "Un fichero recién creado es solo texto: el sistema se niega con «permiso denegado». `chmod +x` le concede el permiso de ejecución."
+    },
+    {
+      "titulo": "Lanzarlo con ./",
+      "texto": "Se ejecuta con `./nombre`, donde el punto y barra señala que está en la carpeta actual. Es la base para automatizar tareas repetidas."
+    }
+  ],
+  "ejemplo": {
+    "tipo": "comparativa",
+    "titulo": "Los comandos del día a día",
+    "intro": "Cada uno actúa desde el directorio actual. Pruébalo en la máquina con «Qué se prueba».",
+    "columnas": [
+      "Qué hace",
+      "Ojo con"
+    ],
+    "filas": [
+      {
+        "criterio": "`ls`",
+        "valores": [
+          "Lista ficheros y carpetas",
+          "Con una opción se ven también los ocultos"
+        ]
+      },
+      {
+        "criterio": "`mkdir` y `touch`",
+        "valores": [
+          "Crean una carpeta y un fichero vacío",
+          "Lo hacen en el directorio actual"
+        ]
+      },
+      {
+        "criterio": "`cd`",
+        "valores": [
+          "Entra en un directorio",
+          "`cd ..` sube un nivel y `cd /` va a la raíz"
+        ]
+      },
+      {
+        "criterio": "`cat`",
+        "valores": [
+          "Imprime el contenido de un fichero",
+          "Para editarlo hay vim, potente pero áspero al principio, y nano, más amable porque muestra sus atajos"
+        ]
+      },
+      {
+        "criterio": "`rm`",
+        "valores": [
+          "Borra ficheros y, con la opción recursiva, carpetas enteras",
+          "No hay papelera: relee el comando, sobre todo si lleva comodines"
+        ]
+      }
+    ]
+  },
+  "error_tipico": {
+    "titulo": "Dar por hecho que rm tiene papelera",
+    "texto": "`rm` no manda nada a la papelera: lo que borras desaparece de forma **definitiva**. Relee el comando antes de lanzarlo, sobre todo si lleva comodines."
+  },
+  "cuando": {
+    "si": [
+      "Quieres **repetir** una lista de órdenes: un programa es eso.",
+      "Quieres **automatizar** una tarea repetida con un script de pocas líneas."
+    ],
+    "no": [
+      "`rm` **no tiene papelera**: el borrado es definitivo.",
+      "Los ejemplos del vídeo son de **macOS**; en Windows los comandos y las rutas equivalentes difieren.",
+      "Solo se explica el permiso de ejecución del **propietario**: el sistema de permisos tiene más detalle."
+    ],
+    "no_titulo": "ojo_con"
+  },
+  "detalles": [
+    {
+      "titulo": "Para trabajar con comodidad",
+      "texto": "El tabulador autocompleta rutas y enseña las opciones si hay varias. La flecha arriba recupera comandos anteriores. `clear` despeja la vista; en muchos terminales lo previo sigue accesible con el scroll. `man` abre el manual de un comando, del que se sale con q."
+    },
+    {
+      "titulo": "Un script de ejemplo",
+      "texto": "Uno de pocas líneas que crea una carpeta, entra y genera un fichero muestra que un programa es una lista de órdenes."
+    },
+    {
+      "titulo": "Si ya borraste algo",
+      "texto": "En algunos sistemas hay herramientas para recuperar ficheros borrados, pero no es algo con lo que contar."
+    }
+  ],
+  "omitido": []
+}
