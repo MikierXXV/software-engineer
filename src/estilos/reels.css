@@ -1,0 +1,147 @@
+/* Reels: carrusel de la portada, fachadas de la página #/reels, botón y diálogo del concepto. */
+
+.reel__enlace { display: inline-flex; align-items: center; gap: var(--e1); min-height: var(--alto-ui); font-size: var(--t-sm); font-weight: var(--peso-medio); }
+
+/* El ▶, siempre sobre el póster: colores fijos en los dos temas. */
+.reel__play { display: grid; place-items: center; width: var(--alto-ui); height: var(--alto-ui); border-radius: 50%; background: var(--reel-velo); color: var(--reel-sobre); }
+.reel__play svg { width: 60%; height: 60%; }
+
+/* ---- marcas fuera de las vistas de reels ---- */
+.card-reel { display: inline-flex; align-items: center; gap: var(--e1); }
+.enlace-reels { display: inline-flex; align-items: center; min-height: var(--alto-ui); margin-block: -4px; padding-inline: var(--e2); font-size: var(--t-sm); font-weight: var(--peso-medio); color: var(--texto); text-decoration: none; }
+.enlace-reels:hover { text-decoration: underline; }
+/* En móvil estrecho el enlace no cabe junto al nombre a su tamaño: se aprieta la cabecera. */
+@media (max-width: 399px) {
+  .top-in:has(.enlace-reels) { gap: var(--e2); padding-inline: var(--e3); }
+  .top-in:has(.enlace-reels) .logo { font-size: var(--t-md); }
+  .enlace-reels { justify-content: center; min-width: var(--alto-ui); padding-inline: 0; }
+}
+/* A 320 px no cabe de ninguna forma: quedan el enlace del pie y «Ver todos los reels». */
+@media (max-width: 359px) { .enlace-reels { display: none; } }
+
+/* ---- carrusel ---- */
+.carrusel { margin-bottom: var(--e6); }
+.carrusel__cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--e1) var(--e4); margin-bottom: var(--e3); }
+.carrusel__cab h2 { font-size: var(--t-lg); }
+.carrusel__cab p { margin-top: var(--e1); font-size: var(--t-sm); color: var(--texto-secundario); }
+.carrusel__cuenta { text-align: center; font-size: var(--t-xs); font-variant-numeric: tabular-nums; color: var(--texto-secundario); }
+.car { position: relative; }
+
+/* Deslizado nativo: scroll-snap + overflow-x, sin manejadores táctiles. */
+.pista {
+  --w: var(--reel-ancho-movil);
+  display: flex; gap: var(--e4); overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
+  padding: var(--e1) calc(50% - var(--w) / 2) var(--e2);
+}
+.pista::-webkit-scrollbar { display: none; }
+.pista:focus-visible { outline-offset: -2px; }
+/* relative: el texto .oculto (absoluto) de sus enlaces se queda dentro de la pista; si no, se medía
+   respecto a .car, fuera del recorte del scroll, y ensanchaba la página en escritorio. */
+.slide { position: relative; flex: none; width: var(--w); scroll-snap-align: center; scroll-snap-stop: always; }
+/* Las de los lados se atenúan por la imagen, no por el texto: así el contraste no se pierde. */
+.slide .marco { transform: scale(0.94); transition: transform var(--m-rapido) var(--curva-suave); }
+.slide.on .marco { transform: none; }
+.slide:not(.on) .marco img { opacity: 0.5; }
+
+.marco { position: relative; aspect-ratio: var(--reel-proporcion); overflow: hidden; border-radius: var(--radio-grande); border: 1px solid var(--separador); background: var(--reel-fondo); cursor: pointer; }
+.marco img, .marco video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.marco video { opacity: 0; transition: opacity var(--m-rapido); }
+.slide.on .marco video { opacity: 1; }
+.slide.on.parado .marco video { opacity: 0; }
+.slide__prog { position: absolute; inset: auto 0 0 0; height: var(--e1); }
+.slide__prog i { display: block; height: 100%; width: 0; background: var(--acento); }
+.slide__num { position: absolute; left: var(--e2); top: var(--e2); z-index: 2; padding: var(--e1) var(--e2); border-radius: var(--radio-pildora); font: var(--peso-semibold) var(--t-xs)/1.2 var(--fuente-mono); color: var(--reel-sobre); background: var(--reel-velo); }
+.slide__snd {
+  position: absolute; right: var(--e2); bottom: var(--e3); z-index: 2; display: none; align-items: center; gap: var(--e2);
+  min-height: var(--alto-ui); padding: 0 var(--e3); white-space: nowrap; border: 0; border-radius: var(--radio-pildora);
+  font-size: var(--t-xs); font-weight: var(--peso-semibold); color: var(--reel-sobre); background: var(--reel-velo);
+}
+.slide.on .slide__snd { display: inline-flex; }
+.slide__snd[aria-pressed='true'] { background: var(--reel-sobre); color: var(--reel-fondo); }
+.slide__snd > span { display: inline-flex; }
+/* ▶ visible solo si no se está reproduciendo. Toda la imagen es pulsable, pero el icono va a la
+   esquina (como en la fachada): en el centro tapaba lo que cuenta la miniatura. */
+.slide__play { position: absolute; inset: 0; z-index: 1; display: none; place-items: end start; border: 0; padding: var(--e3); background: transparent; }
+.slide.on.parado .slide__play { display: grid; }
+
+/* Centrado, como la diapositiva y el «n de N» de debajo: alineado a la izquierda el contador parecía torcido. */
+.slide__info { padding-top: var(--e3); text-align: center; visibility: hidden; }
+.slide.on .slide__info { visibility: visible; }
+.slide__fam { display: inline-flex; align-items: center; gap: var(--e2); font-size: var(--t-xs); color: var(--texto-secundario); }
+.slide__info h3 { font-size: var(--t-md); }
+/* El título es un enlace: objetivo táctil de alto completo, no solo el de la línea de texto. */
+.slide__info h3 a { display: inline-flex; align-items: center; min-height: var(--alto-ui); color: var(--texto); text-decoration: none; }
+.slide__info .reel__enlace { justify-content: center; }
+.slide__info h3 a:hover { text-decoration: underline; }
+
+.flecha {
+  position: absolute; top: calc(var(--reel-ancho) * 8 / 9); z-index: 3; display: none; place-items: center;
+  width: var(--alto-ui); height: var(--alto-ui); border-radius: 50%;
+  border: 1px solid var(--borde-interactivo); background: var(--fondo-elevado); color: var(--texto);
+}
+.flecha--p { left: calc(50% - var(--reel-ancho) / 2 - var(--e16)); }
+.flecha--n { right: calc(50% - var(--reel-ancho) / 2 - var(--e16)); }
+@media (min-width: 720px) {
+  .pista { --w: var(--reel-ancho); gap: var(--e6); }
+}
+@media (hover: hover) and (min-width: 720px) {
+  .flecha { display: grid; }
+  .pista { gap: var(--e24); }
+}
+/* Móvil en horizontal: vídeo bajo y título al lado. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .carrusel__cab p { display: none; }
+  .pista { --w: min(80vw, 29rem); }
+  .slide { display: grid; grid-template-columns: auto 1fr; gap: var(--e4); align-items: center; }
+  .marco { height: min(70vh, 16rem); }
+  .slide__info { padding: 0; }
+  .slide__num { display: none; }
+  .slide__snd > span[data-snd-tx] { display: none; }
+  .flecha { display: none; }
+}
+
+/* ---- fachada y vídeo ---- */
+.reel__pantalla { position: relative; aspect-ratio: var(--reel-proporcion); overflow: hidden; border-radius: var(--radio-grande); border: 1px solid var(--separador); background: var(--reel-fondo); width: min(100%, var(--reel-ancho), calc(78svh * 9 / 16)); }
+.reel__fachada, .reel__video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.reel__fachada { padding: 0; border: 0; background: transparent; }
+.reel__fachada img { width: 100%; height: 100%; object-fit: cover; }
+.reel__fachada:focus-visible { outline-offset: -4px; }
+.reel__video { object-fit: contain; }
+.reel__fachada .reel__play { position: absolute; left: var(--e2); bottom: var(--e2); }
+.reel__duracion { position: absolute; right: var(--e2); bottom: var(--e2); padding: var(--e1) var(--e2); border-radius: var(--radio-pequeno); font-size: var(--t-xs); font-variant-numeric: tabular-nums; color: var(--reel-sobre); background: var(--reel-velo); }
+
+/* ---- página Reels ---- */
+.reels-rejilla { list-style: none; padding: 0; display: grid; gap: var(--e10) var(--e6); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--reel-ancho)), 1fr)); }
+.reel { margin: 0 auto; width: min(100%, var(--reel-ancho)); }
+.reel__titulo { margin-top: var(--e3); font-size: var(--t-md); }
+.reel figcaption > .reel__enlace { display: flex; }
+.reel__detalles { font-size: var(--t-sm); line-height: 1.6; }
+.reel__detalles summary { min-height: var(--alto-ui); padding-block: var(--e3); cursor: pointer; color: var(--enlace); }
+.reel__rotulo { margin-top: var(--e4); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.07em; color: var(--texto-secundario); }
+.reel__transcripcion { margin: var(--e2) 0 0; padding-left: 1.25rem; }
+.reel__cambiar { min-height: var(--alto-ui); }
+
+/* ---- cabecera del concepto ---- */
+.reel-boton { display: inline-flex; align-items: center; gap: var(--e3); padding: var(--e2) var(--e4) var(--e2) var(--e2); border: 1px solid var(--separador); border-radius: var(--radio-grande); background: var(--fondo-elevado); text-align: left; }
+.reel-boton:hover { border-color: var(--borde-interactivo); }
+.reel-boton__poster { position: relative; display: grid; place-items: center; width: var(--reel-ancho-mini); aspect-ratio: var(--reel-proporcion); overflow: hidden; border-radius: var(--radio-medio); background: var(--reel-fondo); }
+.reel-boton__poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel-boton__poster .reel__play { position: relative; width: var(--e8); height: var(--e8); }
+.reel-boton__texto { display: grid; gap: var(--e1); }
+.reel-boton__texto span { font-size: var(--t-xs); color: var(--texto-secundario); }
+
+/* ---- diálogo ---- */
+.reel-dialogo { margin: auto; padding: 0; border: 0; max-width: 100vw; max-height: 100svh; overflow: visible; background: transparent; color: var(--texto); }
+.reel-dialogo::backdrop { background: var(--reel-velo); }
+.reel-dialogo__marco { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--e4); width: min(94vw, 44rem); max-height: 96svh; overflow-y: auto; padding: var(--e16) var(--e4) var(--e4); border: 1px solid var(--separador); border-radius: var(--radio-grande); background: var(--fondo); }
+.reel-dialogo .reel__pantalla { flex: none; width: min(100%, 20rem, calc(76svh * 9 / 16)); }
+.reel-dialogo__texto { width: 100%; min-width: 0; }
+.reel-dialogo__texto .reel__titulo { margin-top: 0; }
+.reel-dialogo__cerrar { position: absolute; right: var(--e2); top: var(--e2); z-index: 1; display: grid; place-items: center; width: var(--alto-ui); height: var(--alto-ui); border: 1px solid var(--separador); border-radius: 50%; background: var(--fondo-elevado); color: var(--texto); }
+@media (min-width: 720px) {
+  .reel-dialogo__marco { flex-direction: row; align-items: flex-start; padding: var(--e6); }
+  /* La columna de texto mide lo que el vídeo (min(20rem, 76svh·9/16) de ancho en 9:16) y desplaza por
+     dentro; la transcripción va abierta (reel.ts) para que no quede media tarjeta vacía a la derecha. */
+  .reel-dialogo__texto { flex: 1; align-self: stretch; max-height: min(calc(20rem * 16 / 9), 76svh); overflow-y: auto; padding-top: var(--e12); }
+}

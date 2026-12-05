@@ -1,5 +1,5 @@
 /**
- * App de conceptos: la Tabla (portada con buscador y filtros), la página de concepto y las rutas de estudio.
+ * App de conceptos: la Tabla (portada con buscador y filtros), la página de concepto, las rutas de estudio y los reels.
  *
  * Una sola página que se repinta al cambiar la ruta del fragmento. La portada de index.html no se
  * reemplaza, solo se le cambia el texto: es lo único que se pinta antes de ejecutar JavaScript y
@@ -16,16 +16,20 @@
 import './estilos/sitio.css';
 import './estilos/app.css';
 import {
-  CONCEPTOS, FAMILIAS, RUTAS, cargarConcepto, conceptoPorId, familiaPorId, puntuar, rutaPorId,
+  CONCEPTOS, FAMILIAS, REELS, RUTAS, cargarConcepto, conceptoPorId, familiaPorId, puntuar, reelDeConcepto, rutaPorId,
   type Concepto, type ConceptoIndice,
 } from './app/contenido';
 import { acentoDe } from './app/acento';
+import { con, escapar } from './app/html';
 import { activarBloques, bloquesHtml, conBloques, entradasBloques, ideaHtml } from './app/bloques';
 import { alCambiarRuta, enlace, rutaActual, type RutaActual } from './app/rutas';
 import { alCambiarTema, cambiarTema, temaActual } from './app/tema';
 import { t } from './app/textos';
 import { registrarAcentos } from './vis/lenguaje';
 import { montarMaquina, type Montaje } from './vis/montaje';
+import { desmontarCarrusel, ponerCarrusel } from './reels/carrusel';
+import { paginaReels } from './reels/pagina';
+import { activarReels, botonesReel, soltarReels } from './reels/reel';
 
 registrarAcentos(Object.fromEntries(FAMILIAS.map((f) => [f.id, f.color_acento])));
 
@@ -36,12 +40,6 @@ const sitio = document.querySelector<HTMLElement>('#app')!;
 /** Conceptos por familia que enseña la portada en «Todas»; con cualquier filtro se ven todos. */
 const POR_FAMILIA = 4;
 
-const escapar = (s: string): string =>
-  s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-const con = (plantilla: string, datos: Record<string, string | number>): string =>
-  plantilla
-    .replace(/\{(\w+)\|([^|}]*)\|([^|}]*)\}/g, (_, k: string, uno: string, otros: string) => (Number(datos[k]) === 1 ? uno : otros))
-    .replace(/\{(\w+)\}/g, (_, k: string) => String(datos[k] ?? ''));
 const parrafos = (texto: string): string => texto.split('\n\n').map((p) => `<p>${escapar(p)}</p>`).join('');
 /** La primera frase del resumen: es lo que enseña la tarjeta, sin texto nuevo en el contenido. */
 const primeraFrase = (s: string): string => s.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s;
@@ -72,6 +70,7 @@ function cabecera(): string {
     <header class="top"><div class="top-in">
       <a class="logo" href="${enlace({ vista: 'portada' })}">${escapar(t('sitio.titulo'))}</a>
       <div class="top-der">
+        ${REELS.length ? `<a class="enlace-reels" href="${enlace({ vista: 'reels' })}">${escapar(t('reels.menu'))}</a>` : ''}
         <button type="button" class="btn-buscar" data-accion="buscar" aria-label="${escapar(t('portada.buscar_boton'))}" aria-keyshortcuts="Control+K Meta+K">
           ${ico('lupa')}<span class="solo-esc">${escapar(t('portada.buscar_boton'))}</span><kbd class="solo-esc" aria-hidden="true">${MAC ? '⌘K' : 'Ctrl K'}</kbd>
         </button>
@@ -106,6 +105,7 @@ function pie(): string {
           <h2 id="pie-explorar">${escapar(t('pie.explorar'))}</h2>
           <ul>
             <li><a href="${enlace({ vista: 'portada' })}">${escapar(t('pie.todos'))}</a></li>
+            ${REELS.length ? `<li><a href="${enlace({ vista: 'reels' })}">${escapar(t('reels.menu'))}</a></li>` : ''}
             <li><button type="button" class="pie-btn" data-accion="buscar">${escapar(t('portada.buscar'))}</button></li>
           </ul>
         </nav>
@@ -148,7 +148,7 @@ function tarjeta(c: ConceptoIndice, ruta?: string): string {
         <span class="card-cuerpo">
           <span class="card-tit">${escapar(c.titulo)}</span>
           <span class="card-res">${escapar(primeraFrase(c.resumen))}</span>
-          ${tipo ? `<span class="card-tipo"><i aria-hidden="true">${PICTOGRAMA[tipo]}</i>${escapar(t(`tipos.${tipo}`))}</span>` : ''}
+          ${tipo ? `<span class="card-tipo"><i aria-hidden="true">${PICTOGRAMA[tipo]}</i>${escapar(t(`tipos.${tipo}`))}${reelDeConcepto(c.id) ? `<span class="card-reel"><i aria-hidden="true">▶</i>${escapar(t('reels.marca'))}</span>` : ''}</span>` : ''}
         </span>
         <span class="card-flecha" aria-hidden="true">${ico('siguiente')}</span>
       </a>
@@ -169,6 +169,7 @@ const opcion = (valor: string, glifo: string, texto: string): string => `
 /** La cáscara de la portada: se arma una vez y los filtros solo rellenan lo de dentro. */
 function armarPortada(): void {
   sitio.innerHTML = `
+    <div id="reels-hueco"></div>
     <div class="herr-centinela" id="herr-centinela" aria-hidden="true"></div>
     <div class="herr" id="herr">
       <div class="barra">
@@ -287,6 +288,14 @@ function rellenarPortada(ruta: RutaActual): void {
   if (q) lista.sort((a, b) => b.p - a.p);
   const n = lista.length;
   const sinFiltro = !q && !familia && !tipo;
+
+  // El carrusel solo en la portada limpia: quien filtra quiere la Tabla. Está encima del buscador,
+  // así que al ponerlo o quitarlo se compensa el scroll para que lo que se miraba no salte.
+  const herr = sitio.querySelector<HTMLElement>('#herr')!;
+  const centinela = sitio.querySelector<HTMLElement>('#herr-centinela')!;
+  const antes = centinela.getBoundingClientRect().top;
+  ponerCarrusel(sitio.querySelector<HTMLElement>('#reels-hueco')!, sinFiltro);
+  if (antes < cabeceraEl.offsetHeight + herr.offsetHeight) scrollBy(0, centinela.getBoundingClientRect().top - antes);
 
   // Franja de familias: el contador es lo que se vería al pulsar (respeta tipo y búsqueda).
   const cuentaFam = (id: string) => puntuados.filter((x) => deTipo(x.c) && x.c.familia_id === id).length;
@@ -416,6 +425,10 @@ async function pintarConcepto(ruta: RutaActual): Promise<void> {
   portadaEl.hidden = true;
   const tipo = idx.tipo && PICTOGRAMA[idx.tipo] ? idx.tipo : '';
   const relacionados = c.relacionados.map((id) => conceptoPorId(id)).filter((x): x is ConceptoIndice => !!x);
+  // Con reel, la cabecera es suya y el vídeo fuente baja al final como sugerencia.
+  const reel = reelDeConcepto(c.id);
+  const botonVideo = (texto: string): string =>
+    `<a class="btn sec video" href="${escapar(c.video.url)}" target="_blank" rel="noopener">${ico('externo')}<span>${escapar(texto)}</span><span class="oculto"> ${escapar(t('concepto.abre_fuera'))}</span></a>`;
 
   // El esqueleto es fijo: migas → cabecera → máquina → qué estás viendo → explicación → puntos →
   // matices → relacionados → fuente → ruta.
@@ -449,9 +462,7 @@ async function pintarConcepto(ruta: RutaActual): Promise<void> {
           <h1>${escapar(c.titulo)}</h1>
           ${conBloques(c) ? '' : `<p class="resumen">${escapar(c.resumen)}</p>`}
           ${ideaHtml(c)}
-          <div class="cab-acc">
-            <a class="btn sec video" href="${escapar(c.video.url)}" target="_blank" rel="noopener">${ico('externo')}<span>${escapar(t('concepto.ver_video'))}</span><span class="oculto"> ${escapar(t('concepto.abre_fuera'))}</span></a>
-          </div>
+          <div class="cab-acc">${reel ? botonesReel(reel) : botonVideo(t('concepto.ver_video'))}</div>
         </header>
         <section class="maq" id="maquina" aria-labelledby="h-maquina">
           <div class="maq-cab"><h2 id="h-maquina">${escapar(t('concepto.maquina'))}</h2></div>
@@ -465,7 +476,10 @@ async function pintarConcepto(ruta: RutaActual): Promise<void> {
           <ul class="lista">${c.matices.map((m) => `<li>${escapar(m)}</li>`).join('')}</ul></section>` : ''}`}
         ${relacionados.length ? `<section id="relacionados" class="bloque"><h2>${escapar(t('concepto.relacionados'))}</h2>
           <ul class="rejilla rel">${relacionados.map((r) => tarjeta(r, ruta.ruta)).join('')}</ul></section>` : ''}
-        <p class="fuente">${escapar(con(t('concepto.fuente'), { titulo: c.video.titulo }))}</p>
+        ${reel ? `<section class="bloque mas-fondo" aria-labelledby="h-mas-fondo"><h2 id="h-mas-fondo">${escapar(t('reels.mas_fondo'))}</h2>
+          <p>${botonVideo(t('reels.video_fuente'))}</p>
+          <p class="fuente">${escapar(con(t('reels.fuente_titulo'), { titulo: c.video.titulo }))}</p></section>`
+      : `<p class="fuente">${escapar(con(t('concepto.fuente'), { titulo: c.video.titulo }))}</p>`}
         ${c.tambien_en?.length ? `<p class="fuente">${escapar(t('concepto.tambien'))}: ${c.tambien_en.map((v) => escapar(v.titulo)).join(' · ')}</p>` : ''}
         ${pagerRuta(c, ruta.ruta)}
       </article>
@@ -498,14 +512,31 @@ function pintarRuta(ruta: RutaActual): void {
     ${pie()}`;
 }
 
+/* ------------------------------------------------------------------ reels -- */
+
+function pintarReels(): void {
+  if (!REELS.length) { location.hash = enlace({ vista: 'portada' }); return; }
+  document.title = `${t('reels.titulo')} · ${t('sitio.titulo')}`;
+  ponerPortada(t('reels.titulo'), t('reels.pagina_sub'));
+  sitio.innerHTML = `
+    <nav class="migas" aria-label="${escapar(t('concepto.migas'))}">
+      <a href="${enlace({ vista: 'portada' })}">${ico('atras')}<span>${escapar(t('ruta.volver'))}</span></a></nav>
+    ${paginaReels()}
+    ${pie()}`;
+}
+
 /* ----------------------------------------------------------------- pintar -- */
 
 function pintar(): void {
   const ruta = rutaActual();
   if (!cabeceraEl.firstElementChild) cabeceraEl.innerHTML = cabecera();
   if (ruta.vista !== 'concepto') soltarMaquina();
+  // Ningún vídeo sobrevive a un cambio de pantalla.
+  soltarReels(sitio);
+  if (ruta.vista !== 'portada') desmontarCarrusel();
   if (ruta.vista === 'concepto') void pintarConcepto(ruta);
   else if (ruta.vista === 'ruta') pintarRuta(ruta);
+  else if (ruta.vista === 'reels') pintarReels();
   else { document.title = t('sitio.titulo'); pintarPortada(ruta); }
 }
 
@@ -513,6 +544,9 @@ function pintar(): void {
 function alTema(): void {
   cabeceraEl.innerHTML = cabecera();
   const ruta = rutaActual();
+  // Los reels tampoco se repintan al cambiar de tema (se cortaría el vídeo): solo cambian de acento.
+  sitio.querySelectorAll<HTMLElement>('[data-familia]').forEach((e) => e.style.setProperty('--acento', acentoDe(e.dataset.familia!)));
+  if (ruta.vista === 'reels') return;
   if (ruta.vista !== 'concepto') { pintar(); return; }
   const idx = conceptoPorId(ruta.id ?? '');
   const art = sitio.querySelector<HTMLElement>('.concepto');
@@ -540,6 +574,7 @@ addEventListener('keydown', (e) => {
   else if (e.key === '/' && !escribiendo && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); void abrirBuscador(); }
 });
 alCambiarTema(alTema);
+activarReels();
 
 /**
  * Filtrar no devuelve la página arriba: la posición se conserva, salvo que los resultados hayan

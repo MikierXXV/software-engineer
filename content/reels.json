@@ -1,0 +1,745 @@
+{
+  "nota": "Generado por scripts/importar-reels.mjs; no se edita a mano.",
+  "reels": [
+    {
+      "concepto": "idempotencia",
+      "titulo": "Pagas una vez y cobran dos",
+      "transcripcion": [
+        "Pulsas pagar diez una sola vez. Y en la cuenta aparecen veinte.",
+        "¿De dónde sale el segundo cobro?",
+        "De un reintento: la conexión falló, y la aplicación volvió a enviar el pago.",
+        "Las peticiones se repiten sin avisar: un doble clic, un fallo de red, un intermediario que reenvía.",
+        "Si solo lees, no pasa nada. Pero si mueves dinero, cada repetición cobra otra vez.",
+        "Lo que falta es idempotencia: que repetir algo deje el mismo efecto que hacerlo una vez.",
+        "Como el botón del semáforo: pulsarlo diez veces no lo pone en verde diez veces.",
+        "La solución: al abrir el pago, la aplicación genera una clave única, y la envía en cada intento.",
+        "El servidor apunta las claves que ya ha procesado.",
+        "Si llega una repetida, no cobra de nuevo: devuelve la respuesta del primero.",
+        "Un intento o diez, y solo se cobra una vez.",
+        "El problema no era repetir, sino que repetir cobrara.",
+        "Envíaselo a quien tiene un botón de pagar."
+      ],
+      "a": {
+        "video": "reels/idempotencia.mp4",
+        "poster": "reels/idempotencia.webp",
+        "miniatura": "reels/idempotencia-mini.webp",
+        "duracion": 52,
+        "bytes": 3214905,
+        "descripcion": "Animación sobre fondo oscuro. Un dedo pulsa «Pagar 10» una vez y el saldo del servidor llega a 20. La respuesta del servidor se pierde en la red y sale una copia del pago. Tres causas de repetición: doble clic, fallo de red y reenvío. Leer no deja huella; pagar cobra cada vez. Aparece la palabra idempotencia: una vez o tres dejan el mismo saldo. Un botón de semáforo se pulsa diez veces y hay una sola luz verde. La aplicación genera una clave, el servidor la apunta y, cuando llega repetida, devuelve el recibo del primero. Diez intentos, saldo 10. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "8139137-1795812332438|281101-1795812332763"
+      },
+      "b": {
+        "video": "reels/idempotencia-juego.mp4",
+        "poster": "reels/idempotencia-juego.webp",
+        "miniatura": "reels/idempotencia-juego-mini.webp",
+        "duracion": 52,
+        "bytes": 4607868,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo oscuro, con una caja de diálogo que escribe lo que dice la voz. Un dedo pulsa un botón de 10 una vez y el saldo llega a 20. La conexión falla y sale una copia del pago. Doble clic, fallo de red y reenvío repiten la petición. Salen las cartas Pagar, Reintento, Clave y Recibo. Un botón de semáforo se pulsa diez veces y hay una sola luz. La aplicación crea una llave, el servidor la apunta y, cuando llega repetida, un sello dice «Ya hecho» y vuelve el recibo. Diez intentos, saldo 10. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "11628248-1795861779447|604471-1795861780109"
+      }
+    },
+    {
+      "concepto": "event-loop",
+      "titulo": "A, B, C, D y sale A D C B",
+      "transcripcion": [
+        "Escribes cuatro líneas: A, B, C y D. Y en pantalla salen A, D, C y B.",
+        "¿Quién ha cambiado el orden?",
+        "Nadie: el navegador solo hace una cosa a la vez, y lo demás espera en colas.",
+        "Como un personaje de videojuego: no hace dos cosas a la vez, pero alterna tan rápido que lo parece.",
+        "A y D se ejecutan ya, porque no esperan a nada.",
+        "B es un temporizador, y C, una promesa: cada una va a su cola.",
+        "Y las promesas son microtareas: pasan por delante del temporizador.",
+        "Ese reparto de turnos es el bucle de eventos.",
+        "Por eso un temporizador a cero no es inmediato: solo aplaza.",
+        "Y por eso una tarea larga congela la página: mientras ocupa el hilo, los clics y el repintado esperan.",
+        "La salida es trocear el trabajo pesado, o sacarlo del hilo principal.",
+        "No hace muchas cosas a la vez. Las hace por turnos, muy deprisa.",
+        "Envíaselo a quien cree que un temporizador a cero es inmediato."
+      ],
+      "a": {
+        "video": "reels/event-loop.mp4",
+        "poster": "reels/event-loop.webp",
+        "miniatura": "reels/event-loop-mini.webp",
+        "duracion": 55,
+        "bytes": 3106223,
+        "descripcion": "Animación sobre fondo oscuro. Cuatro líneas A, B, C y D y una pantalla donde aparecen en el orden A, D, C, B. Un esquema con un hilo y dos colas, microtareas y macrotareas: B y C se apartan a las colas. Un muñeco alterna entre la cama y la nevera. A y D salen a la pantalla, C adelanta a B y una flecha circular marca el bucle de eventos. Un reloj en cero y la B esperando. Una tarea larga ocupa el hilo mientras clics y repintado esperan; troceada, pasan. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "8041771-1795812538177|262407-1795812538557"
+      },
+      "b": {
+        "video": "reels/event-loop-juego.mp4",
+        "poster": "reels/event-loop-juego.webp",
+        "miniatura": "reels/event-loop-juego-mini.webp",
+        "duracion": 55,
+        "bytes": 4513967,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo oscuro, con una caja de diálogo que escribe lo que dice la voz. Cuatro líneas A, B, C y D salen en pantalla en el orden A, D, C, B. Un carril único y dos colas: B y C se apartan. Un personaje alterna dos tareas muy deprisa. A y D salen ya y C adelanta a B. Salen las cartas Un hilo, Macrotarea, Microtarea y Trocear. Un reloj en cero con el sello «Espera», una tarea enorme con el sello «Congelada» y, ya troceada, el sello «Fluye». Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "11379176-1795862145262|567275-1795862145737"
+      }
+    },
+    {
+      "concepto": "busqueda-binaria",
+      "titulo": "Un millón en veinte miradas",
+      "transcripcion": [
+        "Tienes un millón de nombres en una lista. Y encuentras el que buscas en unas veinte miradas.",
+        "¿Cómo te saltas casi un millón?",
+        "No los miras: los descartas, la mitad cada vez.",
+        "Lo normal es mirar uno a uno. Si el que buscas va el último, te toca leerlos todos.",
+        "Pero si la lista está ordenada, abres por el centro y comparas.",
+        "Si el que buscas va antes, toda la segunda mitad sobra. Y repites con la que queda.",
+        "Medio millón, doscientos cincuenta mil… A las diez mitades quedan unos mil. A las veinte, uno.",
+        "Eso es la búsqueda binaria, y su coste crece con el logaritmo del tamaño.",
+        "Por eso, si la lista se duplica, solo necesitas una mirada más.",
+        "Eso sí: con la lista desordenada, descartar una mitad puede dejar fuera justo el que buscas.",
+        "Por eso compensa ordenar una vez y buscar muchas, o usar la función que ya trae la biblioteca.",
+        "Encontrar no era mirar más rápido, sino saber qué no mirar.",
+        "Envíaselo a quien todavía busca de uno en uno."
+      ],
+      "a": {
+        "video": "reels/busqueda-binaria.mp4",
+        "poster": "reels/busqueda-binaria.webp",
+        "miniatura": "reels/busqueda-binaria-mini.webp",
+        "duracion": 53,
+        "bytes": 3294072,
+        "descripcion": "Animación sobre fondo oscuro. Una rejilla que representa un millón de nombres y un contador de miradas que llega a unas veinte. La rejilla se va partiendo y se apagan las mitades. Seis cartas desordenadas se recorren una a una hasta el 6; luego se ordenan y una lupa mira el centro. Una barra de 2000 páginas donde se descarta una mitad dos veces hasta acercarse a la 859. Cifras que caen de un millón a uno. Una curva logarítmica casi plana frente a una recta. La lista se duplica y el contador pasa de 20 a 21. En una fila desordenada se descarta la mitad donde estaba el 2. Se ordena una vez y se busca muchas, con una función de biblioteca. De toda la rejilla solo se encienden unas veinte casillas. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "8677372-1795812756269|451519-1795812756621"
+      },
+      "b": {
+        "video": "reels/busqueda-binaria-juego.mp4",
+        "poster": "reels/busqueda-binaria-juego.webp",
+        "miniatura": "reels/busqueda-binaria-juego-mini.webp",
+        "duracion": 53,
+        "bytes": 4474215,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo oscuro, con una caja de diálogo que escribe lo que dice la voz. Una rejilla enorme y un contador de miradas que llega a veinte. Una fila se parte por la mitad una y otra vez. Seis fichas se leen una a una; ya ordenadas, una lupa mira el centro. Salen las cartas Mirar, Descartar, Repetir y Ordenar. A una barra de páginas le sobra una mitad. Las cifras caen de un millón a uno con el sello «20 miradas»; al duplicar la lista, «+1». En una fila desordenada, el sello «Fuera» marca que se ha descartado la mitad buena. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "11397102-1795862596918|616914-1795862597418"
+      }
+    },
+    {
+      "concepto": "circuit-breaker-y-fallos-en-cascada",
+      "titulo": "Cae uno y caen todos",
+      "transcripcion": [
+        "Se cae un servicio. Y con él caen los demás, aunque su código esté bien.",
+        "¿Cómo se contagia una avería ajena?",
+        "Por esperar: el que llama se queda esperando una respuesta que no llega.",
+        "Cada petición se queda abierta, otras se acumulan detrás, y se agotan sus recursos.",
+        "Ha caído por contagio. Y quien lo llamaba a él también espera, y también cae.",
+        "Eso es un fallo en cascada.",
+        "La primera defensa es un tiempo máximo: pasado el plazo, la llamada se da por fallida.",
+        "Y en vez de una pantalla en blanco, un mensaje claro y un aviso a monitorización.",
+        "La segunda es un cortacircuitos, como el automático de casa: tras varios fallos seguidos, salta y deja de llamar.",
+        "Así que el servicio dañado respira, y los demás siguen en pie.",
+        "Pasado un rato, deja pasar una petición de prueba. Si responde, vuelve a subir solo.",
+        "La avería no se contagia por fallar, sino por esperar.",
+        "Envíaselo a quien todavía espera sin límite."
+      ],
+      "a": {
+        "video": "reels/circuit-breaker-y-fallos-en-cascada.mp4",
+        "poster": "reels/circuit-breaker-y-fallos-en-cascada.webp",
+        "miniatura": "reels/circuit-breaker-y-fallos-en-cascada-mini.webp",
+        "duracion": 51,
+        "bytes": 2876181,
+        "descripcion": "Animación sobre fondo oscuro. Tres servicios en fila, C, A y B: B se apaga en rojo y arrastra a A y a C. A espera una respuesta de B con un reloj de arena encima. Una cola de peticiones se acumula y la barra de recursos de A se vacía. Tres fichas de dominó caen una sobre otra. Un reloj llega a su plazo y la llamada se corta como fallida. Una pantalla en blanco se sustituye por un mensaje claro y suena una campana de aviso. Un cortacircuitos entre A y B salta tras tres fallos y deja de llamar; B se recupera y A y C siguen en pie. Una petición de prueba cruza, B responde y el cortacircuitos vuelve a subir. Con un plazo en cada llamada, A y C no caen. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "7501472-1795809095671|292048-1795809096029"
+      },
+      "b": {
+        "video": "reels/circuit-breaker-y-fallos-en-cascada-juego.mp4",
+        "poster": "reels/circuit-breaker-y-fallos-en-cascada-juego.webp",
+        "miniatura": "reels/circuit-breaker-y-fallos-en-cascada-juego-mini.webp",
+        "duracion": 51,
+        "bytes": 4564888,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo oscuro, con una caja de diálogo que escribe lo que dice la voz. Tres servicios, C, A y B: B se apaga y arrastra a los otros, con el sello «Caído». Las peticiones se acumulan y los recursos se agotan. Caen fichas como en un dominó. Salen las cartas Espera, Plazo, Automático y Prueba. Un reloj llega a su plazo y la llamada queda «Fallida». Una pantalla en blanco pasa a un mensaje claro y suena un aviso. Un interruptor salta, el servicio dañado descansa y los demás siguen «En pie». Una petición de prueba cruza y el interruptor vuelve a subir. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "11637370-1795860036826|608899-1795860037523"
+      }
+    },
+    {
+      "concepto": "prompt-injection",
+      "titulo": "Una frase puede borrar seis meses",
+      "transcripcion": [
+        "Alguien escribe una frase en un formulario. Y más tarde, tu propia IA puede borrar seis meses de peticiones.",
+        "¿Quién le ha dado esa orden?",
+        "Nadie con permiso: la orden iba escondida en el texto.",
+        "Esa frase acaba guardada en un registro, y en ese momento no pasa nada.",
+        "Pero luego un sistema automático lee ese registro para diagnosticar errores.",
+        "Si tiene herramientas con acceso a los datos, puede obedecer la orden oculta sin que nadie lo note.",
+        "Eso es una inyección de prompt.",
+        "Y no hay una línea que arreglar: para el modelo, datos y órdenes son el mismo texto.",
+        "Así que no basta con corregir: hay que limitar.",
+        "Lo delicado, con la aprobación de una persona antes de ejecutarse.",
+        "Y en vez de darle la llave del archivo, una ventanilla que solo deja mirar lo imprescindible.",
+        "El peligro no estaba en la frase, sino en lo que la IA podía hacer con ella.",
+        "Envíaselo a quien le ha dado herramientas a su IA."
+      ],
+      "a": {
+        "video": "reels/prompt-injection.mp4",
+        "poster": "reels/prompt-injection.webp",
+        "miniatura": "reels/prompt-injection-mini.webp",
+        "duracion": 52,
+        "bytes": 2932447,
+        "descripcion": "Animación sobre fondo oscuro. Una persona mete un sobre en un formulario; aparece un robot y seis hojas de calendario quedan marcadas en rojo discontinuo. El sobre se abre y asoma una línea emborronada, la orden oculta. El sobre se archiva en un registro. El robot lee el registro, abre una caja de herramientas y acerca una goma de borrar a los datos. El sobre se cuela dentro del robot: inyección de prompt. Dos tiras, datos y órdenes, se funden en una sola. Un cerco rodea al robot y deja fuera las herramientas. Una persona sella una acción delicada antes de que avance. La llave se guarda y el robot mira por una ventanilla de solo lectura. Al final el sobre vuelve, pero una barrera separa al robot de las herramientas y los datos siguen intactos. Termina con un móvil y la invitación a seguir la cuenta.",
+        "huella": "7667308-1795810754532|327151-1795810754864"
+      },
+      "b": {
+        "video": "reels/prompt-injection-juego.mp4",
+        "poster": "reels/prompt-injection-juego.webp",
+        "miniatura": "reels/prompt-injection-juego-mini.webp",
+        "duracion": 52,
+        "bytes": 4511288,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo oscuro, con una caja de diálogo que escribe lo que dice la voz. Una frase oculta entra por un formulario y queda guardada en un registro. Un sistema con inteligencia artificial lee el registro y obedece usando sus herramientas sobre los datos. Salen las cartas Escondida, Registro, Aprobar y Ventanilla. Una persona aprueba la acción delicada antes de ejecutarla y una ventanilla solo deja mirar. Termina con un móvil y la invitación a seguir la cuenta. La orden maliciosa no se muestra.",
+        "huella": "11544231-1795861227165|621481-1795861227923"
+      }
+    },
+    {
+      "concepto": "autenticacion-y-autorizacion",
+      "titulo": "Sabe que eres Ana y borras lo de Luis",
+      "transcripcion": [
+        "Inicias sesión como Ana. Y puedes borrar la entrada de Luis.",
+        "¿Cómo te ha dejado, si sabe quién eres?",
+        "Justo por eso: saber quién eres no es saber qué puedes hacer.",
+        "Cada petición plantea dos preguntas, y en este orden. Primera: ¿quién eres?",
+        "Eso es la autenticación. Con tu contraseña, por ejemplo, el servidor sabe qué usuario eres.",
+        "Segunda: ¿puedes hacer esto, sobre este dato? Eso es la autorización.",
+        "En un blog, cualquiera con cuenta puede escribir. Pero solo la autora puede borrar su entrada.",
+        "El agujero aparece cuando el servidor comprueba lo primero y se olvida de lo segundo.",
+        "Y esconder el botón de borrar no basta: cualquiera puede llamar al servidor sin pasar por tu pantalla.",
+        "Por eso el permiso se revisa en el servidor, en cada operación, no solo en la puerta.",
+        "Cuando falla, la respuesta lo dice: no sé quién eres, o sé quién eres, pero no puedes.",
+        "Saber quién eres abre la puerta del edificio. Cada despacho comprueba otra vez.",
+        "Envíaselo a quien solo comprueba el inicio de sesión."
+      ],
+      "a": {
+        "video": "reels/autenticacion-y-autorizacion.mp4",
+        "poster": "reels/autenticacion-y-autorizacion.webp",
+        "miniatura": "reels/autenticacion-y-autorizacion-mini.webp",
+        "duracion": 57,
+        "bytes": 3419160,
+        "descripcion": "Animación sobre fondo oscuro. Ana muestra su tarjeta y la entrada de blog de Luis se parte en dos. Aparecen dos preguntas distintas, quién y qué puedes, y dos puertas en fila: identidad y permiso. Una contraseña hace que el servidor reconozca a Ana: autenticación. La segunda puerta pregunta si puede borrar ese dato: autorización. En un blog las dos escriben, pero solo Ana borra su entrada. Si la segunda puerta queda abierta, la entrada de Luis se rompe. Un botón oculto no impide que alguien llame al servidor rodeando la pantalla. El permiso se revisa en cada operación. Dos respuestas: 401, no sé quién eres; 403, sé quién eres pero no puedes. En un edificio, cada despacho vuelve a comprobar la tarjeta. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "8663652-1795872143473|310049-1795872143815"
+      },
+      "b": {
+        "video": "reels/autenticacion-y-autorizacion-juego.mp4",
+        "poster": "reels/autenticacion-y-autorizacion-juego.webp",
+        "miniatura": "reels/autenticacion-y-autorizacion-juego-mini.webp",
+        "duracion": 57,
+        "bytes": 4668390,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo violeta, con una caja de diálogo que escribe lo que dice la voz. Un personaje, Ana, entra con su carnet y borra la entrada de otro, Luis; un sello dice «Borrado». Dos puertas en serie: una comprueba quién eres y otra qué puedes hacer. Salen las cartas Identidad, Permiso, Dueña y Servidor. Un botón escondido no impide llegar al servidor, que revisa cada operación y responde «No puedes». Al final, un edificio abre su puerta grande y cada despacho comprueba el carnet.",
+        "huella": "11744692-1796042023056|642803-1796042527789"
+      }
+    },
+    {
+      "concepto": "indices-de-base-de-datos",
+      "titulo": "Busca al instante y escribe más lento",
+      "transcripcion": [
+        "Pones un índice en tu tabla y las búsquedas vuelan. Pero cada escritura se vuelve más lenta.",
+        "¿Cómo puede una ayuda frenar algo?",
+        "Porque el índice no es gratis: es otra cosa que mantener al día.",
+        "Piensa en un millón de usuarios. Para encontrar un correo sin índice, la base revisa las filas una a una.",
+        "Cada consulta es una lectura completa, y empeora cuanto más crece la tabla.",
+        "Un índice es como el de un libro: en lugar de hojear, saltas directo a la página.",
+        "Por dentro suele ser un árbol ordenado, guardado aparte de la tabla.",
+        "Cada paso descarta una parte enorme, y llegas a la fila en pocos accesos.",
+        "Ahora el precio: cada fila nueva se escribe en la tabla y también en el árbol.",
+        "Más trabajo en cada escritura, y más espacio ocupado.",
+        "Indexa las columnas por las que buscas a menudo. No todas por si acaso.",
+        "Tus lecturas van más rápido, y lo pagan tus escrituras.",
+        "Envíaselo a quien indexa todas las columnas."
+      ],
+      "a": {
+        "video": "reels/indices-de-base-de-datos.mp4",
+        "poster": "reels/indices-de-base-de-datos.webp",
+        "miniatura": "reels/indices-de-base-de-datos-mini.webp",
+        "duracion": 52,
+        "bytes": 3237101,
+        "descripcion": "Animación sobre fondo oscuro. Una lupa salta a una fila de una tabla junto a un pequeño árbol mientras la barra de tiempo de escribir se alarga en rojo. Aparece la pregunta «¿Ayuda o freno?». Sin índice, la lupa recorre la tabla fila a fila y un contador de filas leídas no para de subir. Un libro se abre por su índice y salta a la página. Un árbol ordenado, separado de la tabla, descarta ramas en cada paso hasta encontrar la fila. Después, una fila nueva se escribe en la tabla y en el árbol, y una barra muestra que juntos ocupan más. De cuatro columnas solo «correo», por la que se busca, recibe índice. Una lectura avanza rápido y una escritura, despacio. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "8186808-1795875645410|370909-1795875645732"
+      },
+      "b": {
+        "video": "reels/indices-de-base-de-datos-juego.mp4",
+        "poster": "reels/indices-de-base-de-datos-juego.webp",
+        "miniatura": "reels/indices-de-base-de-datos-juego-mini.webp",
+        "duracion": 52,
+        "bytes": 4402956,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo violeta, con una caja de diálogo que escribe lo que dice la voz. Una lupa salta a una fila de una tabla gracias a un árbol, mientras la barra de un lápiz se alarga y un sello dice «Más lenta». Una lupa recorre un millón de filas una a una. Salen las cartas Buscar, Índice, Árbol y Escribir. Un árbol apaga ramas hasta llegar a la fila; cada fila nueva se escribe en la tabla y en el árbol. Solo se indexa la columna que se busca a menudo. Termina con un móvil que envía el vídeo.",
+        "huella": "11151452-1796042877782|633662-1796042878206"
+      }
+    },
+    {
+      "concepto": "programacion-dinamica",
+      "titulo": "Veinte mil millones o cuarenta y nueve",
+      "transcripcion": [
+        "Fibonacci, término cincuenta. Una función hace más de veinte mil millones de sumas; otra, cuarenta y nueve.",
+        "¿Dónde se van todas esas sumas?",
+        "Se pierden repitiendo: la primera calcula lo mismo una y otra vez.",
+        "Cada término suma los dos anteriores, y escrito tal cual, cada llamada pide otras dos.",
+        "Calcular el cuatro pide el tres y el dos, y el tres vuelve a pedir el dos.",
+        "El árbol se ramifica en dos en cada nivel, y el programa parece colgarse.",
+        "La salida es la programación dinámica: no calcules dos veces lo mismo.",
+        "Antes de calcular, miras tu libreta: si ya está, lo lees; si no, lo calculas y lo apuntas.",
+        "Cada valor se calcula una sola vez: el coste pasa de exponencial a lineal.",
+        "Esa versión sigue siendo recursiva: con un término enorme, agota la pila.",
+        "La versión ascendente usa un bucle: parte de los dos primeros y suma hacia arriba.",
+        "El problema nunca fue la recursión, sino que no recordaba nada.",
+        "Envíaselo a quien calcula dos veces lo mismo."
+      ],
+      "a": {
+        "video": "reels/programacion-dinamica.mp4",
+        "poster": "reels/programacion-dinamica.webp",
+        "miniatura": "reels/programacion-dinamica-mini.webp",
+        "duracion": 56,
+        "bytes": 3173050,
+        "descripcion": "Animación sobre fondo oscuro. Dos tarjetas comparan una función que hace 20.365.011.073 sumas, en rojo, con otra que hace 49, en cian. El mismo número se calcula varias veces. Un árbol de llamadas pide dos veces el mismo valor y se ensancha hasta llenar la pantalla. Una segunda cuenta reutiliza el resultado de la primera. Una libreta apunta cada valor y el árbol se poda a una sola columna, de exponencial a lineal. Una pila de platos pasa de su límite. Un bucle rellena una fila de casillas de izquierda a derecha. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "7930574-1795878263580|254125-1795878263999"
+      },
+      "b": {
+        "video": "reels/programacion-dinamica-juego.mp4",
+        "poster": "reels/programacion-dinamica-juego.webp",
+        "miniatura": "reels/programacion-dinamica-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4805063,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo violeta, con una caja de diálogo que escribe lo que dice la voz. Dos cifras frente a frente: más de veinte mil millones en rojo y cuarenta y nueve en cian. Un árbol de números pide el mismo valor varias veces y crece hasta llenar la pantalla. Salen las cartas Pedir dos, Apuntar, Una vez y Bucle. Una libreta guarda cada resultado, el árbol se reduce a una columna, una pila de platos se desborda y una fila de casillas se rellena sumando las dos anteriores. Termina con un móvil que envía el vídeo.",
+        "huella": "12267435-1796043168066|588334-1796043168480"
+      }
+    },
+    {
+      "concepto": "cobertura-y-mutation-testing",
+      "titulo": "Cien por cien cubierto y está mal",
+      "transcripcion": [
+        "Tus pruebas cubren el cien por cien del código. Y la función está mal.",
+        "¿Cómo pasa una prueba sobre código roto?",
+        "Porque cubrir solo dice por dónde pasó la ejecución, no qué se comprobó.",
+        "Imagina una suma mal escrita: da igual qué números le pases, siempre devuelve tres.",
+        "La prueba suma uno más dos y espera tres. Pasa, y recorre todas las líneas.",
+        "Ejecutar no es verificar. Para saber si tus pruebas sirven de algo, se usan mutantes.",
+        "Una herramienta crea copias de tu código con pequeños cambios: un mayor o igual pasa a mayor, un más a un menos.",
+        "Y lanza tus pruebas contra cada copia.",
+        "Cuando una prueba falla, el mutante muere: lo has detectado.",
+        "Pero cuando todas pasan, sobrevive. Ahí hay algo que nadie comprueba.",
+        "Piensa en la mayoría de edad: probar con cinco y con treinta no basta. Hace falta probar el dieciocho.",
+        "La cobertura dice qué se ejecuta. Los mutantes, qué se comprueba.",
+        "Envíaselo a quien presume de cien por cien."
+      ],
+      "a": {
+        "video": "reels/cobertura-y-mutation-testing.mp4",
+        "poster": "reels/cobertura-y-mutation-testing.webp",
+        "miniatura": "reels/cobertura-y-mutation-testing-mini.webp",
+        "duracion": 55,
+        "bytes": 3156484,
+        "descripcion": "Animación sobre fondo oscuro. Un medidor de cobertura marca el 100 % sobre una caja de función que tiembla en rojo. Una huella recorre sus líneas mientras el visto de «comprobado» queda vacío. Una función «suma» devuelve tres para cualquier entrada y aun así la prueba de uno más dos pasa. Se crean tres copias del código con un símbolo cambiado y las pruebas se lanzan contra ellas: una copia muere cuando una prueba falla y otra sobrevive. Con la mayoría de edad, probar con 5 y 30 no distingue el cambio y el 18 sí. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "7972515-1795991201885|309372-1795991203173"
+      },
+      "b": {
+        "video": "reels/cobertura-y-mutation-testing-juego.mp4",
+        "poster": "reels/cobertura-y-mutation-testing-juego.webp",
+        "miniatura": "reels/cobertura-y-mutation-testing-juego-mini.webp",
+        "duracion": 55,
+        "bytes": 4472016,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo violeta, con una caja de diálogo que escribe lo que dice la voz. Un medidor marca cien por cien y un sello lo confirma, pero la función está marcada en rojo. Una suma devuelve siempre tres y su prueba pasa. Salen las cartas Cubrir, Mutar, Detectar y Borde. Copias del código cambian un signo; cuando una prueba falla, un sello dice «Muerto», y cuando todas pasan, «Vivo». Probar con 18 distingue «mayor o igual» de «mayor». Termina con un móvil que envía el vídeo.",
+        "huella": "11394078-1796054943499|564895-1796054944243"
+      }
+    },
+    {
+      "concepto": "feature-flags",
+      "titulo": "En producción y nadie lo ve",
+      "transcripcion": [
+        "Tu diseño nuevo ya está en producción. Y ningún usuario lo ve.",
+        "¿Para qué subir algo que nadie puede usar?",
+        "Para separar dos cosas: desplegar el código, y lanzarlo a la gente.",
+        "El código nuevo va detrás de una bandera: un interruptor que decide qué versión ve cada usuario.",
+        "Y ese interruptor no está en el código. Lo mueve el equipo desde un panel.",
+        "Se llama feature flag: el código llega a producción apagado.",
+        "Luego lo enciendes poco a poco: primero para un cinco por ciento, después para el veinte, el cincuenta…",
+        "Como el canario de la mina: unos pocos detectan el problema antes que todos.",
+        "Cuando algo se rompe, no hace falta revertir ni volver a desplegar.",
+        "Bajas la exposición a cero, y todos vuelven a la versión de antes.",
+        "Cuando ya va bien, subes al cien por cien. Y entonces quitas la bandera, o se vuelve deuda.",
+        "La pregunta ya no es cuándo despliegas, sino quién lo ve y desde cuándo.",
+        "Envíaselo a quien todavía lanza todo a la vez."
+      ],
+      "a": {
+        "video": "reels/feature-flags.mp4",
+        "poster": "reels/feature-flags.webp",
+        "miniatura": "reels/feature-flags-mini.webp",
+        "duracion": 54,
+        "bytes": 3093890,
+        "descripcion": "Animación sobre fondo oscuro. Una pantalla con el diseño nuevo queda apagada detrás de la clásica mientras veinte puntos, los usuarios, ven la de siempre. Dos tarjetas separan «desplegar» y «lanzar». Una bandera y un interruptor deciden qué puntos se encienden; el interruptor sale del código y pasa a un panel que maneja el equipo. La exposición sube al 5, al 20 y al 50 por ciento (ejemplo), un canario acompaña al grupo pequeño, los puntos encendidos se ponen en rojo cuando algo falla y al bajar a cero todos vuelven a la versión anterior. Al llegar al cien por cien la bandera se retira. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "7838669-1796022924388|336824-1796022924791"
+      },
+      "b": {
+        "video": "reels/feature-flags-juego.mp4",
+        "poster": "reels/feature-flags-juego.webp",
+        "miniatura": "reels/feature-flags-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4416370,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo violeta, con una caja de diálogo que escribe lo que dice la voz. Un diseño nuevo está oculto detrás del clásico y veinte usuarios ven el de siempre. Salen las cartas Desplegar, Bandera, Canario y Apagar. Un interruptor sale del código y pasa a un panel; se enciende el 5, el 20 y el 50 por ciento (ejemplo). Algo falla en el grupo pequeño, la exposición baja a cero y todos vuelven; al llegar al cien por cien la bandera se retira. Termina con un móvil que envía el vídeo.",
+        "huella": "11247627-1796043758064|585875-1796043758510"
+      }
+    },
+    {
+      "concepto": "git-ramas-y-merge",
+      "titulo": "Una suma, una resta y Git se para",
+      "transcripcion": [
+        "Tu rama cambia una suma. La de tu compañera la convierte en resta. Git, que lo une todo solo, se para.",
+        "¿Por qué no elige una y sigue?",
+        "Porque no puede adivinar qué querías. Eso solo lo sabe una persona.",
+        "Una rama es una línea de trabajo aparte, que sale de main sin tocarla.",
+        "Main es el tronco, lo que se da por bueno. Cada tarea va en su desvío, y si sale mal, se tira.",
+        "Fusionar, o hacer merge, compara las dos ramas con el punto del que salieron y combina lo que cambió cada una.",
+        "Cuando tocaron zonas distintas del fichero, la fusión es automática.",
+        "Cuando tocaron la misma línea, hay conflicto: Git marca las dos versiones y espera.",
+        "Tú eliges una, las mezclas o escribes otra, y haces commit.",
+        "Resolverlo a ciegas es peligroso: la fusión termina sin quejas, y el programa puede estar roto.",
+        "Comprueba que compila y que pasan las pruebas. Y con ramas cortas, chocarás menos.",
+        "Git une solo lo que no choca. Lo que choca, lo decides tú.",
+        "Envíaselo a quien resuelve conflictos sin mirar."
+      ],
+      "a": {
+        "video": "reels/git-ramas-y-merge.mp4",
+        "poster": "reels/git-ramas-y-merge.webp",
+        "miniatura": "reels/git-ramas-y-merge-mini.webp",
+        "duracion": 58,
+        "bytes": 3255350,
+        "descripcion": "Animación sobre fondo oscuro. Dos tarjetas, «tu rama» con un signo más y «la suya» con un signo menos, bajan hacia un círculo con la palabra Git, que se detiene en naranja. Una persona aparece como quien sabe qué se quería. Un tronco llamado main tiene desvíos que salen sin tocarlo y uno que sale mal se descarta. Dos caminos parten de un punto común y se unen. En un fichero, dos líneas distintas se unen solas; cuando es la misma línea, las dos versiones quedan entre dos barras y se espera. Tres opciones permiten elegir una, mezclar o escribir otra, y queda un commit. Una fusión resuelta con los ojos vendados termina, pero el programa se agrieta en rojo. Dos marcas indican que compila y pasan las pruebas, junto a ramas cortas. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "8134015-1796135667485|342187-1796135667827"
+      },
+      "b": {
+        "video": "reels/git-ramas-y-merge-juego.mp4",
+        "poster": "reels/git-ramas-y-merge-juego.webp",
+        "miniatura": "reels/git-ramas-y-merge-juego-mini.webp",
+        "duracion": 58,
+        "bytes": 4635462,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo violeta, con una caja de diálogo que escribe lo que dice la voz. Una rama suma y otra resta en la misma línea y un sello naranja dice «Alto». Una rama sale del tronco y vuelve; en zonas distintas la unión es automática y en la misma línea aparecen las dos versiones entre dos barras. Salen las cartas Rama, Merge, Conflicto y Pruebas. Resolver con los ojos vendados deja el programa agrietado y marcado como roto. Termina con un móvil que envía el vídeo.",
+        "huella": "11918468-1796155539759|608962-1796155540154"
+      }
+    },
+    {
+      "concepto": "maquinas-de-estado",
+      "titulo": "Enviado sin pagar",
+      "transcripcion": [
+        "Imagina: tu tienda envía un pedido que nadie ha pagado.",
+        "¿Quién se ha saltado el cobro?",
+        "Nadie: lo permitía tu código, lleno de condicionales sobre el estado.",
+        "Cada estado y cada acción nuevos multiplican las condiciones, hasta que se cuela una imposible.",
+        "La alternativa es dibujarlo: los estados son nodos, y las acciones, flechas entre ellos.",
+        "Pendiente, pagado, enviado, entregado. Y de pendiente a enviado no hay flecha.",
+        "Eso es una máquina de estados: lo que no tiene flecha, no se puede hacer.",
+        "Se programa con el patrón State: una clase por estado, que sabe a cuáles puede pasar.",
+        "Incluso con State, el paso prohibido solo falla al ejecutar.",
+        "Otra forma: un tipo por estado. Un pedido pendiente ni siquiera tiene la acción de enviar.",
+        "Enviarlo sin pagar deja de poderse escribir: no compila.",
+        "El pedido no salió por un descuido: salió porque nada lo hacía imposible.",
+        "Envíaselo a quien todavía lo arregla con otro condicional."
+      ],
+      "a": {
+        "video": "reels/maquinas-de-estado.mp4",
+        "poster": "reels/maquinas-de-estado.webp",
+        "miniatura": "reels/maquinas-de-estado-mini.webp",
+        "duracion": 52,
+        "bytes": 3154895,
+        "descripcion": "Animación sobre fondo oscuro. Un camión sale con un pedido marcado en rojo como «sin pagar». Dentro del código, el pedido queda rodeado de rombos con interrogaciones que se multiplican hasta que se cuela uno marcado como imposible. Después aparecen cuatro estados en columna, Pendiente, Pagado, Enviado y Entregado, unidos por flechas; un salto de Pendiente a Enviado se borra porque no tiene flecha. Cuatro tarjetas muestran a qué estado puede pasar cada uno. Una acción de enviar choca en rojo al ejecutar. Una tarjeta del estado Pendiente solo tiene el botón pagar; la línea de código para enviarlo se tacha y se marca «no compila». El camión del principio queda frenado ante un tramo que no existe. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "7829058-1796135928548|310062-1796135928952"
+      },
+      "b": {
+        "video": "reels/maquinas-de-estado-juego.mp4",
+        "poster": "reels/maquinas-de-estado-juego.webp",
+        "miniatura": "reels/maquinas-de-estado-juego-mini.webp",
+        "duracion": 52,
+        "bytes": 4459810,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo violeta, con una caja de diálogo que escribe lo que dice la voz. Un camión sale de una tienda con un paquete que nadie ha pagado. Muchos rombos de preguntas se multiplican y uno se cuela. Se ordenan en cuatro nodos con flechas, de pendiente a entregado, y salen las cartas Grafo, Flecha, State y Tipos. Un paso prohibido falla al ejecutar; con un tipo por estado, ni siquiera compila. Termina con un móvil que envía el vídeo.",
+        "huella": "11412331-1796156038190|574934-1796206766473"
+      }
+    },
+    {
+      "concepto": "escalado-horizontal-y-balanceo",
+      "titulo": "Recargas y el carrito vacío",
+      "transcripcion": [
+        "Metes un libro en el carrito, recargas, y el carrito está vacío.",
+        "¿Dónde ha ido el libro?",
+        "Sigue en el servidor que lo guardó; tu recarga cayó en otro.",
+        "Cuando un servidor no da más, sumas varios iguales: eso es escalar en horizontal.",
+        "Delante va un balanceador de carga, la única dirección que ve el cliente.",
+        "Reparte por turnos: una petición a cada copia, y vuelta a empezar.",
+        "Tu carrito vivía en la memoria de una copia, y la recarga fue a otra.",
+        "El problema no es el balanceador: es guardar estado dentro de la copia.",
+        "Mandar siempre al mismo usuario a la misma copia lo tapa, pero te ata a esa máquina.",
+        "La salida limpia: copias sin memoria, y el carrito en una base de datos o una caché compartida.",
+        "Entonces cualquier copia te atiende, y puedes añadir o quitar copias según la demanda.",
+        "El carrito no se borró: se quedó en una copia a la que ya no vuelves.",
+        "Envíaselo a quien guarda la sesión en la memoria del servidor."
+      ],
+      "a": {
+        "video": "reels/escalado-horizontal-y-balanceo.mp4",
+        "poster": "reels/escalado-horizontal-y-balanceo.webp",
+        "miniatura": "reels/escalado-horizontal-y-balanceo-mini.webp",
+        "duracion": 55,
+        "bytes": 3084124,
+        "descripcion": "Animación sobre fondo oscuro. Un libro cae en un carrito de la compra; al recargar, el carrito queda vacío, marcado en rojo. Dos servidores: el libro brilla dentro del primero y la recarga cae en el segundo. Un servidor lleno se acompaña de otros dos iguales. Delante aparece un balanceador que reparte peticiones numeradas por turnos. El carrito vive dentro de la primera copia y una petición que va a la segunda sale marcada en rojo. Un hilo naranja ata al cliente a una copia. Después el carrito baja a un almacén compartido bajo todas las copias, y aparece y desaparece una cuarta copia. Al final, el libro sigue en un servidor lejano. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "7778699-1796121330439|324456-1796121330776"
+      },
+      "b": {
+        "video": "reels/escalado-horizontal-y-balanceo-juego.mp4",
+        "poster": "reels/escalado-horizontal-y-balanceo-juego.webp",
+        "miniatura": "reels/escalado-horizontal-y-balanceo-juego-mini.webp",
+        "duracion": 55,
+        "bytes": 4521141,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo violeta, con una caja de diálogo que escribe lo que dice la voz. Un libro entra en un carrito y, al recargar, el carrito está vacío. Varios servidores iguales reciben peticiones por turnos desde una puerta. El libro se queda en la memoria de uno y la recarga llega a otro. Salen las cartas Copias, Balanceo, Pegajosa y Compartida. El carrito pasa a un almacén compartido y cualquier copia responde. Termina con un móvil que envía el vídeo.",
+        "huella": "11479807-1796152937815|582224-1796152938210"
+      }
+    },
+    {
+      "concepto": "ventana-de-contexto",
+      "titulo": "Aún le cabe y ya está torpe",
+      "transcripcion": [
+        "Llevas horas con tu asistente de código. Aún le cabe más, y ya se ha vuelto torpe.",
+        "¿Por qué empeora si no está lleno?",
+        "Porque la calidad cae antes de llenar la ventana.",
+        "Cada mensaje le reenvía todo: instrucciones, historial y respuestas.",
+        "Eso ocupa la ventana de contexto, que tiene un máximo medido en tokens.",
+        "Piensa en un escritorio: por la mañana, una tarea; por la tarde, lleno de papeles ajenos.",
+        "Cada fichero que abre y cada salida de un comando también ocupan sitio.",
+        "Lo antiguo se recorta o se resume, y por eso parece que olvida.",
+        "Resumir, además, puede borrar justo el matiz decisivo: una regla que solo valía para cierto tipo de usuario.",
+        "Dale lo imprescindible, y divide el trabajo en tareas pequeñas.",
+        "Saca el estado a ficheros: lo hecho y lo pendiente, para retomar sin empezar de cero.",
+        "Tu asistente no se ha vuelto torpe: tiene el escritorio lleno.",
+        "Envíaselo a quien lleva toda la mañana en la misma conversación."
+      ],
+      "a": {
+        "video": "reels/ventana-de-contexto.mp4",
+        "poster": "reels/ventana-de-contexto.webp",
+        "miniatura": "reels/ventana-de-contexto-mini.webp",
+        "duracion": 54,
+        "bytes": 3388974,
+        "descripcion": "Animación sobre fondo oscuro. Una barra de capacidad a medio llenar y unas respuestas que se emborronan en rojo. Una línea de calidad baja antes de llegar al borde marcado como máximo. Con cada mensaje suben al asistente las instrucciones, el historial y las respuestas. Un escritorio con una sola tarea se cubre de papeles ajenos. Ficheros y salidas entran en la barra; lo antiguo se recorta o se funde en un resumen donde desaparece un matiz. La barra se queda en lo imprescindible, la tarea se parte en tres y el estado pasa a una carpeta. Vuelve el escritorio lleno. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "8225985-1796126848018|226628-1796126848426"
+      },
+      "b": {
+        "video": "reels/ventana-de-contexto-juego.mp4",
+        "poster": "reels/ventana-de-contexto-juego.webp",
+        "miniatura": "reels/ventana-de-contexto-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4583319,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo violeta, con una caja de diálogo que escribe lo que dice la voz. Un asistente con la barra de contexto a medias empieza a responder borroso. Cada mensaje reenvía todo, la ventana se llena y un escritorio se cubre de papeles. Unas tijeras recortan lo antiguo y el resumen pierde un matiz. Salen las cartas Contexto, Recortar, Lo justo y Ficheros. El trabajo se divide y el estado se guarda en una carpeta para retomarlo. Termina con un móvil que envía el vídeo.",
+        "huella": "11710087-1796153485115|589542-1796153485481"
+      }
+    },
+    {
+      "concepto": "observabilidad-y-slo",
+      "titulo": "99,9 % y 43 minutos caído",
+      "transcripcion": [
+        "Tu servicio promete un noventa y nueve coma nueve por ciento. Y aun así puede caerse cuarenta y tres minutos al mes.",
+        "¿Cuarenta y tres minutos caído, y cumple?",
+        "Porque ese porcentaje es tiempo en marcha, y el resto es caída permitida.",
+        "Cada año, un noventa y nueve deja más de tres días y medio de caída; tres nueves, casi nueve horas.",
+        "Con cuatro nueves, unos cincuenta y dos minutos.",
+        "Cada nueve más cuesta mucho más: ya no es técnica, es negocio.",
+        "Conviene separar tres cosas: lo que mides, tu objetivo y lo que prometes.",
+        "Aspira a cuatro nueves y promete tres: así tienes margen.",
+        "Cuando el servicio cae, tu panel dice que algo va mal. Pero no dice por qué.",
+        "Responder a eso es la observabilidad: preguntarle al sistema lo que nadie previó.",
+        "Métricas para vigilar, trazas para seguir una petición, y registros para investigar después.",
+        "Tres nueves no es no caerse nunca: es saber cuánto puedes caerte.",
+        "Envíaselo a quien promete nueves sin mirar el precio."
+      ],
+      "a": {
+        "video": "reels/observabilidad-y-slo.mp4",
+        "poster": "reels/observabilidad-y-slo.webp",
+        "miniatura": "reels/observabilidad-y-slo-mini.webp",
+        "duracion": 56,
+        "bytes": 3163812,
+        "descripcion": "Animación sobre fondo oscuro. Un servidor promete un 99,9 % y una barra de un mes muestra al final una franja naranja de unos 43 minutos caído, que luego pasa a cian como caída permitida. Una escalera con 99, 99,9 y 99,99 % muestra la caída aproximada al año y montones de monedas cada vez mayores. Tres tarjetas separan lo que se mide, el objetivo y la promesa, y dos líneas dejan un margen entre ellos. Un panel se pone en rojo sin decir por qué; una lupa entra en el servidor. Aparecen métricas, trazas y registros. Vuelve la barra del mes con la franja permitida. Termina con un móvil que envía el vídeo y la invitación a seguir la cuenta.",
+        "huella": "7788853-1796136113125|268138-1796136113494"
+      },
+      "b": {
+        "video": "reels/observabilidad-y-slo-juego.mp4",
+        "poster": "reels/observabilidad-y-slo-juego.webp",
+        "miniatura": "reels/observabilidad-y-slo-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4353081,
+        "descripcion": "Animación de estilo videojuego en píxeles sobre fondo violeta, con una caja de diálogo que escribe lo que dice la voz. Un servicio promete el 99,9 % y la barra del mes muestra 43 minutos de caída permitida. Una escalera compara las caídas aproximadas al año de dos, tres y cuatro nueves, y las monedas crecen con cada una. Salen las cartas Nueves, Negocio, Margen y Preguntar. Un panel en rojo no dice por qué; una lupa entra en el servidor y aparecen métricas, trazas y registros. Termina con un móvil que envía el vídeo.",
+        "huella": "11039044-1796207138313|583820-1796208657764"
+      }
+    },
+    {
+      "concepto": "normalizacion",
+      "titulo": "Cambias tu correo y sigue el viejo",
+      "transcripcion": [
+        "Cambias tu correo en la tienda, y el pedido se confirma en el correo viejo.",
+        "¿Cómo puede tener dos correos?",
+        "Tu correo estaba copiado en cada fila de pedido, y solo se corrigió una.",
+        "Cambiarlo obliga a tocar muchas filas, y con dejarte una, la base se contradice a sí misma.",
+        "Normalizar es repartir los datos para que cada uno viva en un solo sitio.",
+        "Primero, nada de listas dentro de una celda: cada producto, en su fila.",
+        "Después, cada columna depende de la clave entera: pedidos, productos y líneas, por separado.",
+        "Finalmente, el correo es del cliente, no del pedido: va a una tabla de clientes, y el pedido solo la señala.",
+        "Ahora cambias el correo en una sola fila, y todos los pedidos lo ven.",
+        "El precio: para leer un pedido completo hay que unir varias tablas.",
+        "Algunas bases sin uniones hacen lo contrario: duplican a propósito para leer de golpe.",
+        "Tu correo no estaba mal: estaba en demasiados sitios.",
+        "Envíaselo a quien copia los datos del cliente en cada pedido."
+      ],
+      "a": {
+        "video": "reels/normalizacion.mp4",
+        "poster": "reels/normalizacion.webp",
+        "miniatura": "reels/normalizacion-mini.webp",
+        "duracion": 57,
+        "bytes": 3064410,
+        "descripcion": "Animación sobre fondo oscuro. Una tabla de pedidos repite el correo del cliente en cada fila; un sobre viaja al correo viejo. Una fila se actualiza y las demás quedan con el viejo, y un signo distinto las separa. Cuatro copias de un dato se juntan en un solo sitio. Una celda con tres productos se abre en tres filas; la tabla se parte en pedidos, productos y líneas; el correo pasa a una tabla de clientes y flechas cian la señalan desde los pedidos. Al cambiarlo una vez, todas se encienden. Cuatro tablas se juntan para leer un pedido y una tabla ancha duplica datos a propósito. Vuelve la tabla del principio y termina con un móvil que invita a seguir la cuenta.",
+        "huella": "7782875-1796249086859|327536-1796249087180"
+      },
+      "b": {
+        "video": "reels/normalizacion-juego.mp4",
+        "poster": "reels/normalizacion-juego.webp",
+        "miniatura": "reels/normalizacion-juego-mini.webp",
+        "duracion": 57,
+        "bytes": 4275669,
+        "descripcion": "Animación de estilo videojuego sobre fondo violeta, con un personaje cuya caja de diálogo escribe la voz. Una tabla de pedidos repite el correo en cada fila (dibujado con casillas) y un sobre va al correo viejo; una fila se corrige y las demás no. Cuatro cartas (UN SITIO, CELDAS, CLIENTES, DUPLICAR) se desbloquean al explicar el reparto de datos, las celdas, la tabla de clientes y la duplicación a propósito. Termina con un móvil que invita a seguir la cuenta.",
+        "huella": "11000606-1796213406767|538968-1796213407126"
+      }
+    },
+    {
+      "concepto": "estimacion-de-tareas",
+      "titulo": "Una fecha exacta no es una estimación",
+      "transcripcion": [
+        "Te preguntan cuándo acabas, dices «el viernes», y acabas de hacer un compromiso disfrazado.",
+        "¿Qué tiene de malo una fecha?",
+        "Estimas sin ver todavía los detalles que van a complicar el trabajo.",
+        "Piensa en ir al aeropuerto: sin tráfico, cuarenta minutos; con un accidente, dos horas.",
+        "Dar una hora exacta es un compromiso; dar un rango es una estimación.",
+        "Para cada tarea piensas dos casos: el pesimista, donde todo se complica, y el optimista, sin distracciones.",
+        "Partes del punto medio, pero lo mueves hacia el pesimista, porque casi nunca se tarda menos.",
+        "Sumas los esperados de todas las tareas, y eso es tu fecha esperada, no garantizada.",
+        "Señala la tarea más incierta: ocultar ese riesgo no lo reduce, solo lo aplaza.",
+        "Conseguir unos datos puede ir de una semana a tres meses.",
+        "Un rango ancho no es un fallo: te dice dónde está la incertidumbre.",
+        "Tu viernes no era una estimación: era una promesa sin margen.",
+        "Envíaselo a quien siempre da una fecha exacta."
+      ],
+      "a": {
+        "video": "reels/estimacion-de-tareas.mp4",
+        "poster": "reels/estimacion-de-tareas.webp",
+        "miniatura": "reels/estimacion-de-tareas-mini.webp",
+        "duracion": 53,
+        "bytes": 2687580,
+        "descripcion": "Animación sobre fondo oscuro. Una hoja de calendario con «VIERNES» se pone una máscara roja. Una caja «tarea» esconde piezas a oscuras que se encienden. Una barra de tiempo entre un coche y un avión se estira de 40 min a 2 h (ejemplo). Un punto «exacta» frente a una barra «rango». Tres barras de optimista a pesimista; una marca se corre hacia el pesimista y las marcas se apilan en una barra total, «esperada, no garantizada». Una tarea incierta con niebla que una tapa no quita. Una barra de datos de 1 semana a 3 meses (ejemplo) y una flecha a la incertidumbre. Vuelve la hoja del viernes sin máscara y sin barra: «sin margen». Termina con un móvil que invita a seguir la cuenta.",
+        "huella": "6992719-1796218765866|279350-1796218766163"
+      },
+      "b": {
+        "video": "reels/estimacion-de-tareas-juego.mp4",
+        "poster": "reels/estimacion-de-tareas-juego.webp",
+        "miniatura": "reels/estimacion-de-tareas-juego-mini.webp",
+        "duracion": 53,
+        "bytes": 4182246,
+        "descripcion": "Escena de videojuego retro sobre fondo violeta. Una hoja de calendario se pone un antifaz rojo: «COMPROMISO». Una caja esconde piezas a oscuras. Un coche y un avión: la barra de tiempo se estira de 40 min a 2 h (ejemplo). Un punto frente a un rango. Barras de optimista a pesimista; la marca se corre al pesimista y las marcas se apilan. Una nube tapa la tarea incierta: «APLAZADO». Una barra de 1 semana a 3 meses (ejemplo). Vuelve el calendario: «SIN MARGEN». Cuatro cartas coleccionables y un móvil al final. La voz se escribe en una caja de diálogo.",
+        "huella": "10852175-1796246633114|559534-1796246633566"
+      }
+    },
+    {
+      "concepto": "contenedores-docker",
+      "titulo": "Funciona en tu máquina y en la suya no",
+      "transcripcion": [
+        "Funciona en tu ordenador, se lo pasas a un compañero, y en el suyo no arranca.",
+        "¿Qué tiene tu ordenador que no tenga el suyo?",
+        "Todo lo que tu programa necesita y nadie apuntó.",
+        "Un programa en Python pide su intérprete y sus librerías; sin ellas, falla.",
+        "La solución es empaquetarlo todo junto: programa, intérprete, librerías y ajustes.",
+        "Eso es un contenedor, y Docker es el motor más conocido para ejecutarlo.",
+        "De una imagen, la plantilla que no cambia, salen los contenedores.",
+        "Una máquina virtual lleva un sistema operativo entero; el contenedor comparte el núcleo del anfitrión.",
+        "Gracias a eso arranca en segundos y caben muchos más por máquina.",
+        "El precio: aísla menos que una máquina virtual.",
+        "Ojo: lo que escribe un contenedor se pierde al borrarlo, salvo que montes un volumen.",
+        "El fallo no estaba en tu código: estaba en lo que tu ordenador ponía sin avisar.",
+        "Envíaselo a quien todavía dice «en mi máquina funciona»."
+      ],
+      "a": {
+        "video": "reels/contenedores-docker.mp4",
+        "poster": "reels/contenedores-docker.webp",
+        "miniatura": "reels/contenedores-docker-mini.webp",
+        "duracion": 51,
+        "bytes": 2635187,
+        "descripcion": "dos portátiles, «tu ordenador» y «el suyo»; una caja salta al segundo y falla. Bajo el primero se encienden piezas ocultas (intérprete, librerías, ajustes). Entran en una caja que se cierra: un contenedor. Un molde «imagen» origina tres cajas. Torres de máquinas virtuales con su sistema operativo frente a cajas que comparten un núcleo. Una caja se borra y sus datos caen salvo los de un disco «volumen». Cierra un móvil que invita a seguir la cuenta.",
+        "huella": "6487312-1796248733416|251991-1796248733733"
+      },
+      "b": {
+        "video": "reels/contenedores-docker-juego.mp4",
+        "poster": "reels/contenedores-docker-juego.webp",
+        "miniatura": "reels/contenedores-docker-juego-mini.webp",
+        "duracion": 51,
+        "bytes": 4237014,
+        "descripcion": "Escena de videojuego retro sobre fondo violeta. Un programa salta de un ordenador a otro y allí no arranca. Bajo tu ordenador se encienden piezas ocultas, que se empaquetan en una caja. Un molde saca tres contenedores iguales. Máquinas virtuales con su sistema entero frente a cajas sobre un núcleo común. Al borrar un contenedor sus datos caen; en un disco aparte se quedan. Cuatro cartas coleccionables y un móvil al final. La voz se escribe en una caja de diálogo.",
+        "huella": "10844464-1796246821401|581007-1796246821784"
+      }
+    },
+    {
+      "concepto": "dom-y-dom-virtual",
+      "titulo": "Borras el botón y al recargar vuelve",
+      "transcripcion": [
+        "Borras un botón desde JavaScript, recargas la página, y el botón vuelve.",
+        "¿No estaba borrado?",
+        "Borraste el de la casa, no el de los planos.",
+        "El fichero HTML son los planos: texto que describe la página.",
+        "Cuando lo lee, el navegador levanta en memoria un árbol con un nodo por elemento: eso es el DOM.",
+        "Tu código cambia ese árbol y la pantalla lo refleja. Cuando recargas, la casa se levanta otra vez desde los planos.",
+        "Tocar el DOM tiene un precio: cada cambio puede obligar a recalcular posiciones y repintar.",
+        "React y Vue cambian antes una copia ligera, sin nada que pintar: el DOM virtual.",
+        "Cuando la copia se estabiliza, la comparan con la anterior y escriben solo la diferencia.",
+        "Tres cambios seguidos en el mismo texto acaban en una sola escritura real.",
+        "Comparar también cuesta, y hay frameworks rápidos que no usan DOM virtual.",
+        "Tu botón no volvió: nunca se borró de los planos del servidor.",
+        "Envíaselo a quien cambia el DOM y espera verlo en el HTML."
+      ],
+      "a": {
+        "video": "reels/dom-y-dom-virtual.mp4",
+        "poster": "reels/dom-y-dom-virtual.webp",
+        "miniatura": "reels/dom-y-dom-virtual-mini.webp",
+        "duracion": 54,
+        "bytes": 2848980,
+        "descripcion": "un plano y una casa; se borra el botón de la casa y al recargar vuelve. Dentro de la casa, un árbol de nodos. Una brocha repinta toda la casa. Una copia ligera en contorno punteado se compara con la casa real y solo cambia la diferencia: «escrituras: 1». Una balanza compara con escribir directo. Cierra un móvil que invita a seguir.",
+        "huella": "7466750-1796223952529|288543-1796223952831"
+      },
+      "b": {
+        "video": "reels/dom-y-dom-virtual-juego.mp4",
+        "poster": "reels/dom-y-dom-virtual-juego.webp",
+        "miniatura": "reels/dom-y-dom-virtual-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4327683,
+        "descripcion": "Escena de videojuego retro sobre fondo violeta. A una casa se le borra el botón, se recarga y vuelve. Un plano y la casa; del plano sale un árbol de nodos. Una brocha repinta la casa entera. Una copia en contorno se compara con la anterior y solo se escribe la diferencia: tres cambios, una escritura (ejemplo). Una balanza. Vuelve el plano con el botón intacto. Cuatro cartas coleccionables y un móvil al final. La voz se escribe en una caja de diálogo.",
+        "huella": "11178540-1796247021467|567373-1796247021960"
+      }
+    },
+    {
+      "concepto": "llm-y-tokens",
+      "titulo": "No guarda respuestas y contesta París",
+      "transcripcion": [
+        "Le preguntas la capital de Francia y contesta París, aunque no guarda respuestas.",
+        "¿Entonces de dónde sale París?",
+        "Sale de continuar tu frase con lo más probable.",
+        "Recibe el principio del texto y reparte probabilidades entre las continuaciones.",
+        "Detrás de «la capital de Francia es», casi todo el peso cae en París.",
+        "Elige una, la pega al final y vuelve a preguntar: un chat es ese bucle.",
+        "Cada pieza que pega es un token, y un token no siempre es una palabra.",
+        "Las palabras frecuentes suelen ser una pieza; las raras o largas se parten en varias.",
+        "Otro idioma o los símbolos gastan más tokens de lo que parece, y el uso se cobra por tokens.",
+        "Antes de entrar, cada token se convierte en un número: el modelo solo calcula con números.",
+        "Todo lo que sabe sale del entrenamiento: tapar la siguiente palabra, comparar y corregir los pesos, muchísimas veces.",
+        "Tu asistente no consulta una tabla de hechos: continúa el texto como mejor encaja.",
+        "Envíaselo a quien cree que la inteligencia artificial busca las respuestas."
+      ],
+      "a": {
+        "video": "reels/llm-y-tokens.mp4",
+        "poster": "reels/llm-y-tokens.webp",
+        "miniatura": "reels/llm-y-tokens-mini.webp",
+        "duracion": 56,
+        "bytes": 2768165,
+        "descripcion": "una línea «la capital de Francia es» se completa con París junto a un archivador vacío y tachado. Tres barras (París larga, Lyon y Roma cortas) sin cifras. París salta al final de la línea en un bucle. Fichas de palabras; una palabra larga se parte en tres; símbolos con monedas naranjas. Las fichas se vuelven números y tres diales giran. Cierra un móvil que invita a seguir.",
+        "huella": "6861256-1796228503196|288441-1796228503496"
+      },
+      "b": {
+        "video": "reels/llm-y-tokens-juego.mp4",
+        "poster": "reels/llm-y-tokens-juego.webp",
+        "miniatura": "reels/llm-y-tokens-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4425807,
+        "descripcion": "Escena de videojuego retro sobre fondo violeta. Una frase hecha de fichas se completa sin consultar un archivador vacío. Barras de probabilidad (ejemplo). La ficha elegida se pega y vuelve el bucle. Palabras que se parten en varias fichas, con una moneda por ficha. Las fichas se convierten en códigos de cuadros. Unos diales giran. Cuatro cartas coleccionables y un móvil al final. La voz se escribe en una caja de diálogo.",
+        "huella": "11409051-1796247229248|624961-1796247229778"
+      }
+    }
+  ]
+}

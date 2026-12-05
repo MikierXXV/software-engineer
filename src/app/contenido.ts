@@ -72,6 +72,25 @@ export interface ConceptoIndice {
   tipo: string | null;
 }
 
+/** Una versión de un reel: la principal (`a`) o la de juego (`b`). Las rutas son relativas a public/. */
+export interface VersionReel {
+  video: string;
+  poster: string;
+  miniatura: string;
+  duracion: number;
+  bytes: number;
+  descripcion: string;
+}
+
+/** Las dos versiones comparten voz, así que título y transcripción son uno. */
+export interface Reel {
+  concepto: string;
+  titulo: string;
+  transcripcion: string[];
+  a: VersionReel;
+  b?: VersionReel;
+}
+
 export interface Ruta {
   id: string;
   nombre: string;
@@ -100,6 +119,12 @@ export const CONCEPTOS: ConceptoIndice[] = (Object.entries(ficherosIndices)
   .sort((a, b) => ordenFamilia(a.familia_id) - ordenFamilia(b.familia_id) || a.orden - b.orden);
 
 export const conceptoPorId = (id: string): ConceptoIndice | undefined => CONCEPTOS.find((c) => c.id === id);
+
+const ficheroReels = import.meta.glob<{ default: { reels: Reel[] } }>('../../content/reels.json', { eager: true });
+/** Los reels están en español: en otro idioma no hay ninguno. Salen en el orden de la Tabla. */
+const manifiesto = idioma() === 'es' ? Object.values(ficheroReels)[0]?.default.reels ?? [] : [];
+export const REELS: Reel[] = CONCEPTOS.flatMap((c) => manifiesto.find((r) => r.concepto === c.id) ?? []);
+export const reelDeConcepto = (id: string): Reel | undefined => REELS.find((r) => r.concepto === id);
 
 /** La ficha completa de un concepto, bajo demanda. */
 export async function cargarConcepto(id: string): Promise<Concepto | undefined> {

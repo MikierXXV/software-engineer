@@ -2,6 +2,8 @@ node_modules/
 dist/
 capturas/
 .vite/
+# Reels transcodificados por `npm run importar-reels`; solo public/reels/ (los aprobados) se versiona.
+.cache/
 *.local
 .DS_Store
 

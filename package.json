@@ -14,7 +14,7 @@
     "modelo": "node scripts/optimizar-modelo.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "validar": "node scripts/componer-conceptos.mjs --todos && node scripts/componer-indices.mjs && node scripts/validar-maquinas.mjs --todos && node scripts/validar-contenido.mjs --completo && node scripts/validar-cobertura.mjs && node scripts/validar-codigo.mjs && node scripts/validar-enlaces.mjs && node scripts/check-contraste.mjs && node scripts/check-idiomas.mjs",
+    "validar": "node scripts/componer-conceptos.mjs --todos && node scripts/componer-indices.mjs && node scripts/validar-maquinas.mjs --todos && node scripts/validar-contenido.mjs --completo && node scripts/validar-cobertura.mjs && node scripts/validar-codigo.mjs && node scripts/validar-enlaces.mjs && node scripts/validar-reels.mjs && node scripts/check-contraste.mjs && node scripts/check-idiomas.mjs",
     "validar:contenido": "node scripts/validar-contenido.mjs",
     "validar:cobertura": "node scripts/validar-cobertura.mjs",
     "validar:codigo": "node scripts/validar-codigo.mjs",
@@ -23,6 +23,8 @@
     "validar:maquinas:todas": "node scripts/validar-maquinas.mjs --todos",
     "validar:idiomas": "node scripts/check-idiomas.mjs",
     "componer": "node scripts/componer-conceptos.mjs",
+    "importar-reels": "node scripts/importar-reels.mjs",
+    "validar:reels": "node scripts/validar-reels.mjs",
     "verificar": "npm run build"
   },
   "devDependencies": {

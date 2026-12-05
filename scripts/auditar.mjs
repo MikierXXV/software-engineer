@@ -312,6 +312,42 @@ for (const escenario of P.escenarios) {
   }
 }
 
+/*
+ * Cuánto MP4 se pide solo por abrir cada ruta. Con pantalla táctil emulada, que es donde los datos
+ * se pagan: ahí el carrusel no descarga nada hasta el primer toque (en escritorio arranca solo, a
+ * propósito). Se recorre la página entera porque el scroll tampoco puede pedirlo.
+ */
+if (P.reels_bytes_video_en_carga !== undefined) {
+  console.log('\n── vídeo pedido al cargar (táctil) ─────────');
+  const navegador = await chromium.launch();
+  for (const ruta of P.rutas ?? ['']) {
+    const contexto = await navegador.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+    const pagina = await contexto.newPage();
+    const pedidos = new Map();
+    pagina.on('request', (p) => { if (/\.mp4($|\?)/i.test(p.url())) pedidos.set(p, 1); });
+    pagina.on('response', (respuesta) => {
+      const p = respuesta.request();
+      if (pedidos.has(p)) pedidos.set(p, Number(respuesta.headers()['content-length']) || 1);
+    });
+    await pagina.goto(`${BASE}${ruta}`, { waitUntil: 'networkidle', timeout: 60000 });
+    await pagina.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight) {
+        window.scrollTo(0, y);
+        await new Promise((fin) => setTimeout(fin, 80));
+      }
+    });
+    await pagina.waitForTimeout(800);
+    const bytes = [...pedidos.values()].reduce((a, b) => a + b, 0);
+    const nombre = ruta || '(portada)';
+    console.log(`  ${nombre.padEnd(40)} ${String(bytes).padStart(8)} B  (${pedidos.size} peticiones)`);
+    if (bytes > P.reels_bytes_video_en_carga) {
+      fallos.push(`${nombre} pide ${bytes} bytes de MP4 al cargar, presupuesto ${P.reels_bytes_video_en_carga}.`);
+    }
+    await contexto.close();
+  }
+  await navegador.close();
+}
+
 if (fallos.length) {
   console.error(`\n${fallos.length} presupuesto(s) incumplido(s):\n`);
   for (const f of fallos) console.error(`  ✗ ${f}`);

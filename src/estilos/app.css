@@ -15,7 +15,7 @@
 .top { background: var(--fondo); border-bottom: 1px solid var(--separador); }
 .top-in { max-width: 70rem; margin: auto; height: var(--alto-cabecera); padding-inline: var(--e4); display: flex; align-items: center; justify-content: space-between; }
 @media (min-width: 720px) { .top-in { padding-inline: var(--e6); } }
-.logo { font: var(--peso-medio) 1.25rem/1 var(--fuente-titulo); color: var(--texto); text-decoration: none; letter-spacing: -0.01em; }
+.logo { font: var(--peso-medio) 1.25rem/1 var(--fuente-titulo); color: var(--texto); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
 .top-der { display: flex; gap: var(--e2); }
 .btn-buscar, .btn-icono {
   height: 36px; border: 1px solid var(--separador); background: var(--fondo-elevado); border-radius: var(--radio-medio);
@@ -64,6 +64,13 @@ main#sitio { max-width: 70rem; margin: 0 auto; padding: 0 var(--e4) var(--e8); }
 .btn-filtros { flex: none; height: var(--alto-ui); display: inline-flex; align-items: center; gap: var(--e2); padding: 0 var(--e4); border: 1px solid var(--separador); background: var(--fondo-elevado); border-radius: var(--radio-grande); font-size: var(--t-sm); font-weight: var(--peso-medio); color: var(--texto); }
 .btn-filtros:hover { border-color: var(--borde-interactivo); }
 .btn-filtros[aria-expanded='true'] { border-color: var(--texto); }
+/* En móvil estrecho «Filtros» se queda en el icono (el nombre sigue para el lector) y el texto de
+   ejemplo del buscador cabe entero. */
+@media (max-width: 479px) {
+  .btn-filtros { justify-content: center; min-width: var(--alto-ui); padding-inline: var(--e3); }
+  .buscar input::placeholder { font-size: var(--t-sm); }
+  .btn-filtros > span:not(.insignia) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .insignia { min-width: 20px; height: 20px; border-radius: var(--radio-pildora); background: var(--accion); color: var(--sobre-accion); font-size: var(--t-xs); font-weight: var(--peso-semibold); display: grid; place-items: center; padding-inline: 5px; }
 
 .rail-wrap { position: relative; margin-top: var(--e3); }
@@ -228,7 +235,7 @@ main#sitio { max-width: 70rem; margin: 0 auto; padding: 0 var(--e4) var(--e8); }
 .tag i { font-style: normal; font-family: var(--fuente-mono); }
 .cab h1 { font: var(--peso-medio) var(--t-xl)/1.1 var(--fuente-titulo); letter-spacing: -0.02em; text-wrap: balance; }
 .resumen { margin-top: var(--e4); font-size: var(--t-md); line-height: 1.55; color: var(--texto-secundario); max-width: var(--medida); }
-.cab-acc { margin-top: var(--e5); display: flex; gap: var(--e3); }
+.cab-acc { margin-top: var(--e5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3); }
 .bloque { margin-top: var(--e12); scroll-margin-top: 80px; }
 .bloque h2 { font: var(--peso-medio) var(--t-lg)/1.2 var(--fuente-titulo); letter-spacing: -0.01em; margin-bottom: var(--e4); }
 .bloque p { max-width: var(--medida); }
@@ -243,6 +250,8 @@ main#sitio { max-width: 70rem; margin: 0 auto; padding: 0 var(--e4) var(--e8); }
 .lista li::marker { color: var(--acento); }
 .fuente { margin-top: var(--e12); font-size: var(--t-xs); color: var(--texto-secundario); max-width: var(--medida); }
 .fuente + .fuente { margin-top: var(--e1); }
+.mas-fondo .fuente { margin-top: var(--e3); }
+.mas-fondo + .fuente { margin-top: var(--e3); }
 .pager { margin-top: var(--e8); padding-top: var(--e6); border-top: 1px solid var(--separador); }
 .pager-ruta { font-size: var(--t-xs); color: var(--texto-secundario); margin-bottom: var(--e3); }
 .pager-ruta a { color: inherit; }

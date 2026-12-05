@@ -134,6 +134,16 @@
   --trazo-enfasis: 3px;
   --vis-atenuado: 0.35;
 
+  /* ---- reels (vídeo vertical) ---- */
+  --reel-proporcion: 9 / 16;
+  --reel-ancho: 17.5rem;                  /* diapositiva del carrusel y columna de la página */
+  --reel-ancho-movil: min(60vw, 14rem);   /* más estrecha: la Tabla no puede quedar lejísimos */
+  --reel-ancho-mini: 4.5rem;              /* póster del botón de la cabecera del concepto */
+  /* Sobre el vídeo y su póster, que son oscuros en los dos temas, los colores son fijos. */
+  --reel-fondo: #000000;
+  --reel-sobre: #F4F4F7;
+  --reel-velo: rgba(11, 11, 15, 0.82);
+
   /* ---- escenografía ---- */
   --entrada-desplazamiento: 20px;
   --entrada-desenfoque: 8px;

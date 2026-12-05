@@ -12,9 +12,10 @@ en el canal BettaTech. Vite + TypeScript estricto, sin framework. Se publica en 
 3. **Las máquinas se declaran, no se programan.** Una máquina es una mecánica de `src/vis/mecanicas/`
    más sus parámetros en JSON. Los controles (parámetros, pista de pasos, Reproducir/Paso/Reiniciar,
    espacio y flechas) son comunes y viven en `src/vis/controles.ts`: una mecánica no los reinventa.
-4. **Sin minutos y casi sin BettaTech en la interfaz.** El vídeo es un único «Ver el vídeo ↗» en la
-   cabecera del concepto (la URL puede llevar `&t=`; el minuto no se muestra en ninguna parte).
-   BettaTech aparece dos veces: la línea «Fuente: BettaTech, «título»» al final del concepto y el pie.
+4. **Sin minutos y casi sin BettaTech en la interfaz.** Sin reel, el vídeo es un único «Ver el vídeo ↗»
+   en la cabecera del concepto; **con reel**, la cabecera es del reel y el vídeo de BettaTech va al final
+   como sugerencia («Para ir más a fondo»). La URL puede llevar `&t=`; el minuto no se muestra en ninguna
+   parte. BettaTech aparece dos veces: al final del concepto (línea «Fuente:» o ese enlace) y en el pie.
 5. **Los valores de diseño salen de los tokens.** `design/tokens.json` y `tokens.css`; nada de
    `2.3rem` sueltos. Dos temas (claro y oscuro) y un acento por familia en cada uno.
 6. **Las comprobaciones bloquean el despliegue.** Un aviso que no bloquea acaba ignorándose.
@@ -28,6 +29,9 @@ en el canal BettaTech. Vite + TypeScript estricto, sin framework. Se publica en 
 | `content/<idioma>/familias.json` | Las 10 familias y sus **dos** acentos (claro y oscuro). |
 | `content/<idioma>/rutas.json` | Las rutas de aprendizaje. |
 | `content/<idioma>/ui.json` | Todo el texto de interfaz. |
+| `fuentes/reels.json` | Reels: `aprobados` (ids de concepto, solo esos se publican) y la carpeta de cada uno en videos-cortos. Añadir uno: meter el id y `npm run importar-reels` (ffmpeg). |
+| `content/reels.json` · `public/reels/` | Generados por `importar-reels.mjs`; los vigila `validar-reels.mjs`. Solo en español. |
+| `src/reels/` | Reel (fachada y diálogo), carrusel de la portada y página `#/reels`; port de mentalista. |
 | `content/indices/*.json` | Índice ligero para la portada y la paleta. Generado por `componer-indices.mjs`. |
 | `content/reglas.json` | Qué valida `validar-contenido.mjs`. **Se edita esto, no el guion.** |
 | `src/main.ts` | Portada (cáscara + filtros), concepto, rutas y cabecera. |
