@@ -307,7 +307,14 @@ function rellenarPortada(ruta: RutaActual): void {
       <a class="chip" style="--acento: ${acentoDe(f.id)}" href="${base(f.id)}" ${familia === f.id ? 'aria-current="true"' : ''}>
         <span class="punto" aria-hidden="true"></span><span>${escapar(f.nombre)}</span><span class="chip-n">${cuentaFam(f.id)}</span></a>`),
   ].join('');
-  rail.querySelector<HTMLElement>('[aria-current="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  // Centra el chip activo moviendo solo la franja: scrollIntoView bajaba también la página cuando
+  // la franja quedaba bajo el pliegue (con el carrusel encima, en móvil).
+  const activo = rail.querySelector<HTMLElement>('[aria-current="true"]');
+  if (activo) {
+    const caja = rail.getBoundingClientRect();
+    const chip = activo.getBoundingClientRect();
+    rail.scrollLeft += chip.left + chip.width / 2 - (caja.left + caja.width / 2);
+  }
 
   // Panel de tipos, con lo que daría cada uno.
   const cuentaTipo = (tp: string) => puntuados.filter((x) => deFamilia(x.c) && x.c.tipo === tp).length;
