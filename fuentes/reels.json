@@ -20,7 +20,12 @@
     "estimacion-de-tareas",
     "contenedores-docker",
     "dom-y-dom-virtual",
-    "llm-y-tokens"
+    "llm-y-tokens",
+    "api-rest-y-metodos-http",
+    "monolito-y-microservicios",
+    "programacion-orientada-a-objetos",
+    "rag",
+    "recursividad"
   ],
   "carpetas": {
     "condiciones-de-carrera": "se-condiciones-de-carrera",
@@ -43,6 +48,11 @@
     "estimacion-de-tareas": "se-estimacion-de-tareas",
     "contenedores-docker": "se-contenedores-docker",
     "dom-y-dom-virtual": "se-dom-y-dom-virtual",
-    "llm-y-tokens": "se-llm-y-tokens"
+    "llm-y-tokens": "se-llm-y-tokens",
+    "api-rest-y-metodos-http": "se-api-rest-y-metodos-http",
+    "monolito-y-microservicios": "se-monolito-y-microservicios",
+    "programacion-orientada-a-objetos": "se-programacion-orientada-a-objetos",
+    "rag": "se-rag",
+    "recursividad": "se-recursividad"
   }
 }

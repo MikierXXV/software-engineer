@@ -740,6 +740,191 @@
         "descripcion": "Escena de videojuego retro sobre fondo violeta. Una frase hecha de fichas se completa sin consultar un archivador vacío. Barras de probabilidad (ejemplo). La ficha elegida se pega y vuelve el bucle. Palabras que se parten en varias fichas, con una moneda por ficha. Las fichas se convierten en códigos de cuadros. Unos diales giran. Cuatro cartas coleccionables y un móvil al final. La voz se escribe en una caja de diálogo.",
         "huella": "11409051-1796247229248|624961-1796247229778"
       }
+    },
+    {
+      "concepto": "api-rest-y-metodos-http",
+      "titulo": "Pulsas borrar y el servidor ni se entera",
+      "transcripcion": [
+        "Pulsas borrar dos veces, y la segunda petición ni siquiera llega al servidor.",
+        "¿Quién la ha contestado por el camino?",
+        "Una caché, porque tu botón de borrar usaba un método pensado solo para leer.",
+        "Una API es un contrato: dice qué puedes pedir a un sistema, cómo pedirlo y qué te devuelve.",
+        "Dentro de REST, la dirección nombra un recurso y el método dice qué haces con él.",
+        "GET lee, POST crea, PUT reemplaza, PATCH cambia una parte y DELETE borra.",
+        "Cada método trae promesas en las que otros confían.",
+        "Seguro: no cambia nada. Idempotente: repetirlo deja el mismo efecto.",
+        "Cacheable: su respuesta se puede guardar y reutilizar.",
+        "Navegadores y cachés se apoyan en esas promesas para guardar respuestas o reintentar.",
+        "Borrar con GET les promete que es inofensivo, así que pueden contestar sin preguntar al servidor.",
+        "Elegir el método no es cuestión de estilo: es lo que el resto de la red cree que estás haciendo.",
+        "Envíaselo a quien todavía borra cosas con GET."
+      ],
+      "a": {
+        "video": "reels/api-rest-y-metodos-http.mp4",
+        "poster": "reels/api-rest-y-metodos-http.webp",
+        "miniatura": "reels/api-rest-y-metodos-http-mini.webp",
+        "duracion": 59,
+        "bytes": 2883401,
+        "descripcion": "Animación sobre fondo oscuro. Tres cajas en fila: navegador, caché y servidor. Dos sobres con «GET» salen del navegador; el primero llega al servidor y el segundo se detiene en la caché, que devuelve una copia. Una carta con tres renglones representa el contrato de la API. El texto «GET /usuarios» muestra el método y el recurso. Cinco tarjetas (GET, POST, PUT, PATCH, DELETE) se encienden una a una y tres sellos se llenan: seguro, idempotente y cacheable. Una caché guarda copias y una flecha circular muestra el reintento. Vuelve la fila de tres cajas con un sobre «GET» que lleva el sello «seguro» en coral. Cierre con el móvil que envía el vídeo.",
+        "huella": "7498507-1796572137995|323029-1796572138322"
+      },
+      "b": {
+        "video": "reels/api-rest-y-metodos-http-juego.mp4",
+        "poster": "reels/api-rest-y-metodos-http-juego.webp",
+        "miniatura": "reels/api-rest-y-metodos-http-juego-mini.webp",
+        "duracion": 59,
+        "bytes": 4356744,
+        "descripcion": "Animación sobre fondo oscuro. Tres cajas en fila: navegador, caché y servidor. Dos sobres con «GET» salen del navegador; el primero llega al servidor y el segundo se detiene en la caché, que devuelve una copia. Una carta con tres renglones representa el contrato de la API. El texto «GET /usuarios» muestra el método y el recurso. Cinco tarjetas (GET, POST, PUT, PATCH, DELETE) se encienden una a una y tres sellos se llenan: seguro, idempotente y cacheable. Una caché guarda copias y una flecha circular muestra el reintento. Vuelve la fila de tres cajas con un sobre «GET» que lleva el sello «seguro» en coral. Cierre con el móvil que envía el vídeo.",
+        "huella": "11338868-1796572377809|582086-1796572378308"
+      }
+    },
+    {
+      "concepto": "monolito-y-microservicios",
+      "titulo": "Lo partes en diez y sigue siendo uno",
+      "transcripcion": [
+        "Partes tu aplicación en diez servicios, y un cambio en una tabla los rompe a todos.",
+        "¿No eran independientes?",
+        "Separaste el código, pero todos siguen leyendo la misma base de datos.",
+        "Un monolito no es una sola carpeta: es un programa que se publica entero.",
+        "Cambias una sola línea y vuelves a desplegarlo todo.",
+        "Cuando el equipo crece, muchas personas se pisan en el mismo repositorio.",
+        "Los microservicios lo trocean: cada servicio con su equipo, su ritmo y su despliegue.",
+        "Además, se escala solo la parte que recibe carga, no la aplicación entera.",
+        "El precio: lo que era una llamada a función ahora viaja por la red, y a veces falla.",
+        "Queda una trampa: con la misma base y los mismos permisos, el acoplamiento sigue ahí, escondido.",
+        "Un equipo pequeño suele estar mejor con un monolito modular: un solo despliegue, con fronteras claras.",
+        "Partir el código es fácil; lo difícil es decidir de quién es cada dato.",
+        "Envíaselo a quien quiere microservicios desde el primer día."
+      ],
+      "a": {
+        "video": "reels/monolito-y-microservicios.mp4",
+        "poster": "reels/monolito-y-microservicios.webp",
+        "miniatura": "reels/monolito-y-microservicios-mini.webp",
+        "duracion": 53,
+        "bytes": 2718324,
+        "descripcion": "Animación sobre fondo oscuro. Un bloque se parte en diez cajas en dos filas; una tabla cambia y las diez se ponen en coral. Una base de datos única con hilos a las diez cajas. Vuelve el bloque único: una línea se enciende y el bloque entero sube, y se llena de personas que se pisan. Se trocea en diez cajas, cada una con su persona; una se triplica; entre cajas hay líneas de red y una se corta. Los hilos a la base única vuelven a verse en coral. Un bloque con divisiones internas nítidas en cian. La base se reparte en trozos bajo cada caja. Final con el móvil que envía el vídeo.",
+        "huella": "6822284-1796572809295|262856-1796572809573"
+      },
+      "b": {
+        "video": "reels/monolito-y-microservicios-juego.mp4",
+        "poster": "reels/monolito-y-microservicios-juego.webp",
+        "miniatura": "reels/monolito-y-microservicios-juego-mini.webp",
+        "duracion": 53,
+        "bytes": 4082588,
+        "descripcion": "Animación sobre fondo oscuro. Un bloque se parte en diez cajas en dos filas; una tabla cambia y las diez se ponen en coral. Una base de datos única con hilos a las diez cajas. Vuelve el bloque único: una línea se enciende y el bloque entero sube, y se llena de personas que se pisan. Se trocea en diez cajas, cada una con su persona; una se triplica; entre cajas hay líneas de red y una se corta. Los hilos a la base única vuelven a verse en coral. Un bloque con divisiones internas nítidas en cian. La base se reparte en trozos bajo cada caja. Final con el móvil que envía el vídeo.",
+        "huella": "10659742-1796567992749|551290-1796567993363"
+      }
+    },
+    {
+      "concepto": "programacion-orientada-a-objetos",
+      "titulo": "Inventó el término y no pensaba en C++",
+      "transcripcion": [
+        "Alan Kay inventó el término «orientado a objetos», y dijo que no tenía C++ en mente.",
+        "¿Qué tenía él en mente?",
+        "Objetos que guardan su propio estado y se hablan con mensajes, como células.",
+        "Cada objeto junta unos datos y las funciones que actúan sobre ellos.",
+        "La clase es el molde; cada instancia, un objeto con su propio estado.",
+        "Un gato de veintidós años y un perro de tres comparten la lógica, pero no la edad.",
+        "Encima se levantan cuatro pilares.",
+        "Encapsulación: el saldo de una cuenta solo cambia por sus métodos, que lo validan.",
+        "Abstracción: usas un móvil por sus botones, sin saber qué hay dentro.",
+        "Herencia: una clase hija reutiliza el código de la madre. Polimorfismo: la misma llamada hace lo propio de cada clase.",
+        "Cuidado con las jerarquías profundas: se vuelven rígidas, y muchas veces conviene más componer.",
+        "Qué cuenta como objetos sigue en discusión: lo de Kay es su postura, no una ley.",
+        "Envíaselo a quien piensa que orientar a objetos es solo escribir clases."
+      ],
+      "a": {
+        "video": "reels/programacion-orientada-a-objetos.mp4",
+        "poster": "reels/programacion-orientada-a-objetos.webp",
+        "miniatura": "reels/programacion-orientada-a-objetos-mini.webp",
+        "duracion": 53,
+        "bytes": 2700628,
+        "descripcion": "Animación sobre fondo oscuro. Aparece el término «orientado a objetos» con la firma de Alan Kay y 1997, y una ficha «C++» se aparta. Dos células se pasan un sobre. Una caja junta datos y métodos. Un molde «Animal» estampa dos huecos que se llenan con un gato de 22 y un perro de 3, con el mismo botón «envejecer». Cuatro columnas se levantan. Una cápsula con «saldo» solo se abre por sus métodos. Un móvil se usa por sus botones. Un árbol de clases reparte «andar» en dos animales que andan distinto. Una jerarquía alta se agrieta y, al lado, piezas se encajan. Las células vuelven y un móvil invita a seguir la cuenta.",
+        "huella": "6923152-1796507080931|287837-1796507081274"
+      },
+      "b": {
+        "video": "reels/programacion-orientada-a-objetos-juego.mp4",
+        "poster": "reels/programacion-orientada-a-objetos-juego.webp",
+        "miniatura": "reels/programacion-orientada-a-objetos-juego-mini.webp",
+        "duracion": 53,
+        "bytes": 4174869,
+        "descripcion": "Animación sobre fondo oscuro. Aparece el término «orientado a objetos» con la firma de Alan Kay y 1997, y una ficha «C++» se aparta. Dos células se pasan un sobre. Una caja junta datos y métodos. Un molde «Animal» estampa dos huecos que se llenan con un gato de 22 y un perro de 3, con el mismo botón «envejecer». Cuatro columnas se levantan. Una cápsula con «saldo» solo se abre por sus métodos. Un móvil se usa por sus botones. Un árbol de clases reparte «andar» en dos animales que andan distinto. Una jerarquía alta se agrieta y, al lado, piezas se encajan. Las células vuelven y un móvil invita a seguir la cuenta.",
+        "huella": "10915619-1796514919793|553311-1796514920163"
+      }
+    },
+    {
+      "concepto": "rag",
+      "titulo": "No conoce tus documentos y responde con ellos",
+      "transcripcion": [
+        "El modelo nunca ha leído los documentos de tu empresa, y aun así contesta con ellos.",
+        "¿De dónde lo ha sacado?",
+        "Alguien le pasó las páginas adecuadas justo antes de contestar, como en un examen a libro abierto.",
+        "Eso es RAG: primero recuperar y después generar.",
+        "No caben todos tus documentos en la pregunta, o sale carísimo.",
+        "Primero se cortan en trozos, solapados un poco para no partir una idea por la mitad.",
+        "Cada trozo se convierte en un vector, una lista de números, y se guarda.",
+        "Tu pregunta también se convierte en vector, y se traen los trozos más cercanos.",
+        "Esos pocos trozos entran en el prompt, y el modelo responde apoyándose en ellos.",
+        "Cuando la búsqueda falla, la respuesta falla, y ningún prompt arregla un almacén lleno de duplicados.",
+        "Mide la búsqueda: cuánto de lo que necesitabas trae y cuánto de lo que trae sirve.",
+        "El modelo pone la redacción; tus datos, limpios y bien buscados, ponen el contenido.",
+        "Envíaselo a quien cree que la IA se ha leído su empresa."
+      ],
+      "a": {
+        "video": "reels/rag.mp4",
+        "poster": "reels/rag.webp",
+        "miniatura": "reels/rag-mini.webp",
+        "duracion": 56,
+        "bytes": 2795256,
+        "descripcion": "Animación sobre fondo oscuro. Una caja con los ojos cerrados (el modelo) y un archivador; una página va del archivador al modelo. Una mano le acerca dos páginas y aparece un libro abierto. Una página se corta en tres franjas solapadas, que se vuelven puntos en un plano; la pregunta es un punto naranja y los tres más cercanos se encienden en cian. Los trozos entran en una hoja «prompt» y el modelo responde. Cuando la búsqueda falla, se encienden puntos equivocados en coral y el archivador tiene copias repetidas. Dos círculos que se solapan, «esperados» y «recuperados», explican recall y precisión. Final con el móvil que envía el vídeo.",
+        "huella": "6887922-1796553963396|274450-1796553963695"
+      },
+      "b": {
+        "video": "reels/rag-juego.mp4",
+        "poster": "reels/rag-juego.webp",
+        "miniatura": "reels/rag-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4223398,
+        "descripcion": "Animación sobre fondo oscuro. Una caja con los ojos cerrados (el modelo) y un archivador; una página va del archivador al modelo. Una mano le acerca dos páginas y aparece un libro abierto. Una página se corta en tres franjas solapadas, que se vuelven puntos en un plano; la pregunta es un punto naranja y los tres más cercanos se encienden en cian. Los trozos entran en una hoja «prompt» y el modelo responde. Cuando la búsqueda falla, se encienden puntos equivocados en coral y el archivador tiene copias repetidas. Dos círculos que se solapan, «esperados» y «recuperados», explican recall y precisión. Final con el móvil que envía el vídeo.",
+        "huella": "10906685-1796572614646|587478-1796572614997"
+      }
+    },
+    {
+      "concepto": "recursividad",
+      "titulo": "Se llama a sí misma y no se cuelga",
+      "transcripcion": [
+        "Una función que, para resolver su problema, se llama a sí misma, y aun así termina.",
+        "¿Qué impide que se llame para siempre?",
+        "Un caso base: una pregunta tan pequeña que se responde sin llamar a nadie.",
+        "Piensa en el factorial de cinco: es cinco por el factorial de cuatro.",
+        "Cada llamada pide la misma cuenta con un número menos, hasta llegar a cero.",
+        "Cero es el caso base: vale uno, y ahí se corta la cadena.",
+        "Entonces la respuesta sube multiplicando, llamada a llamada, hasta ciento veinte.",
+        "Mientras tanto, cada llamada espera en la pila, como platos apilados, con sus variables y su vuelta.",
+        "Olvida el caso base y los platos no paran de subir.",
+        "La pila tiene un tamaño máximo: se llena y el programa cae por desbordamiento.",
+        "La recursión hace lo mismo que un bucle: a menudo se lee mejor, pero suele ir algo más lenta.",
+        "Toda recursión lleva dos ramas: la que se acerca y la que se detiene.",
+        "Envíaselo a quien todavía no entiende el factorial."
+      ],
+      "a": {
+        "video": "reels/recursividad.mp4",
+        "poster": "reels/recursividad.webp",
+        "miniatura": "reels/recursividad-mini.webp",
+        "duracion": 56,
+        "bytes": 2752790,
+        "descripcion": "Animación sobre fondo oscuro. Una caja con una flecha que sale de ella y vuelve a ella. Una caja pequeña y vacía es el caso base. Seis cajas encajadas, de 5 a 0, se abren una dentro de otra; la del 0 devuelve 1 y los resultados suben hasta 120. Las cajas pasan a platos apilados que, sin caso base, cruzan la línea de tamaño máximo y caen en rojo. Una pila y un bucle lado a lado. Dos ramas: una hacia la caja pequeña, otra que se detiene. Al final, un móvil que envía el vídeo.",
+        "huella": "6657177-1796517273540|274030-1796517273846"
+      },
+      "b": {
+        "video": "reels/recursividad-juego.mp4",
+        "poster": "reels/recursividad-juego.webp",
+        "miniatura": "reels/recursividad-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4167107,
+        "descripcion": "Animación sobre fondo oscuro. Una caja con una flecha que sale de ella y vuelve a ella. Una caja pequeña y vacía es el caso base. Seis cajas encajadas, de 5 a 0, se abren una dentro de otra; la del 0 devuelve 1 y los resultados suben hasta 120. Las cajas pasan a platos apilados que, sin caso base, cruzan la línea de tamaño máximo y caen en rojo. Una pila y un bucle lado a lado. Dos ramas: una hacia la caja pequeña, otra que se detiene. Al final, un móvil que envía el vídeo.",
+        "huella": "10715545-1796521046835|575014-1796521047198"
+      }
     }
   ]
 }
