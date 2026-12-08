@@ -925,6 +925,191 @@
         "descripcion": "Animación sobre fondo oscuro. Una caja con una flecha que sale de ella y vuelve a ella. Una caja pequeña y vacía es el caso base. Seis cajas encajadas, de 5 a 0, se abren una dentro de otra; la del 0 devuelve 1 y los resultados suben hasta 120. Las cajas pasan a platos apilados que, sin caso base, cruzan la línea de tamaño máximo y caen en rojo. Una pila y un bucle lado a lado. Dos ramas: una hacia la caja pequeña, otra que se detiene. Al final, un móvil que envía el vídeo.",
         "huella": "10715545-1796521046835|575014-1796521047198"
       }
+    },
+    {
+      "concepto": "singleton",
+      "titulo": "Garantiza que haya uno y tus pruebas necesitan dos",
+      "transcripcion": [
+        "Este patrón garantiza que solo exista un objeto de su clase, y tus pruebas a menudo necesitan dos.",
+        "¿Para qué querrías dos?",
+        "Uno real y otro falso, que no toque tu base de datos mientras pruebas.",
+        "Ese patrón es el Singleton: una sola instancia, y acceso desde cualquier parte.",
+        "Cierra el constructor para que nadie más lo cree, y un método devuelve siempre el mismo.",
+        "Piensa en el libro de registro de un edificio: hay uno y cualquiera puede escribir en él.",
+        "Cuando algo falla, nadie sabe quién cambió qué.",
+        "Para muchos, es una variable global con disfraz de clase, y las dependencias quedan ocultas.",
+        "Cada clase lo pide por su cuenta, así que en las pruebas no hay un sitio limpio donde cambiarlo.",
+        "La alternativa habitual: crearlo una vez al arrancar y pasarlo a quien lo necesite.",
+        "Mirando la firma se ve qué necesita, y en la prueba le pasas el falso.",
+        "Tener uno solo se defiende cuando dos serían un fallo, como en una conexión; el acceso global, mucho menos.",
+        "Envíaselo a quien usa singletons para todo."
+      ],
+      "a": {
+        "video": "reels/singleton.mp4",
+        "poster": "reels/singleton.webp",
+        "miniatura": "reels/singleton-mini.webp",
+        "duracion": 57,
+        "bytes": 2783073,
+        "descripcion": "Animación sobre fondo oscuro. Una caja con un «1»; una prueba pide dos huecos y el segundo se pone en rojo. Aparecen «real» y «falso», y una caja central con un candado naranja rodeada de clases que la alcanzan con flechas. Un libro de registro en conserjería que varias manos escriben; una línea tachada sin firma; la palabra «global» en rojo. Una caja madre entrega la misma instancia a tres clases. Una conexión única con candado cian. Final con el móvil que envía el vídeo.",
+        "huella": "7016328-1796732459693|280693-1796732460823"
+      },
+      "b": {
+        "video": "reels/singleton-juego.mp4",
+        "poster": "reels/singleton-juego.webp",
+        "miniatura": "reels/singleton-juego-mini.webp",
+        "duracion": 57,
+        "bytes": 4279064,
+        "descripcion": "Animación de cartas pixel sobre fondo oscuro. Una prueba pide dos huecos y el segundo se pone en rojo. Aparecen las cartas de candado, registro, global y pasarlo, con sellos «DOS», «OCULTAS» y «SE VE». Una caja madre entrega la misma instancia a tres clases. Una conexión única con candado cian. Final con el móvil que envía el vídeo.",
+        "huella": "11260437-1796732858511|587473-1796732859378"
+      }
+    },
+    {
+      "concepto": "embeddings",
+      "titulo": "Misma pregunta y otro resultado",
+      "transcripcion": [
+        "Haces la misma pregunta, cambias una sola regla, y el documento más parecido puede ser otro.",
+        "¿Qué regla has cambiado?",
+        "Cómo se mide la cercanía: buscar por significado es medir distancias.",
+        "Cada texto se convierte en un vector, una lista de cientos o miles de números: su embedding.",
+        "Piensa en un mapa: los textos de bases de datos quedan juntos, y los de funciones sin servidor, en otra zona.",
+        "Coche y automóvil quedan cerca aunque sean palabras distintas.",
+        "Tu pregunta pasa por el mismo modelo, cae en el mapa, y se traen los textos más próximos.",
+        "Tres formas de medir cerca: la línea recta, las calles en cuadrícula y el ángulo entre dos flechas.",
+        "Cambia la regla y el orden puede darse la vuelta: el primero cae al segundo puesto.",
+        "Mezclar modelos es el error caro: cada modelo construye su propio mapa, y sus vectores no se pueden comparar.",
+        "Documentos y pregunta, siempre con el mismo modelo.",
+        "Ninguna medida gana siempre: pruébalas con preguntas reales antes de elegir.",
+        "Envíaselo a quien todavía busca por palabras exactas."
+      ],
+      "a": {
+        "video": "reels/embeddings.mp4",
+        "poster": "reels/embeddings.webp",
+        "miniatura": "reels/embeddings-mini.webp",
+        "duracion": 56,
+        "bytes": 2773967,
+        "descripcion": "Animación sobre fondo oscuro. Un plano con un punto de pregunta naranja y tres documentos, A, B y C; primero se enciende A y luego C. Una regla de medir entre la pregunta y un documento. Una hoja que se convierte en una tira de números y luego en un punto. Dos nubes de puntos, «bases de datos» y «funciones sin servidor». «Coche» y «automóvil», dos puntos pegados. La pregunta pasa por el modelo y cae en el mapa, y un círculo recoge a los más próximos. Tres formas de medir: recta, escalera y ángulo. Un podio que se reordena. Dos mapas de dos modelos con la flecha entre ellos tachada en rojo. Final con el móvil que envía el vídeo.",
+        "huella": "6814050-1796723417893|215674-1796723418150"
+      },
+      "b": {
+        "video": "reels/embeddings-juego.mp4",
+        "poster": "reels/embeddings-juego.webp",
+        "miniatura": "reels/embeddings-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4296845,
+        "descripcion": "Animación de estilo videojuego retro sobre fondo violeta, con una caja de diálogo abajo donde un personaje dice el texto. Un plano con un punto de pregunta naranja y tres documentos, A, B y C; primero gana A y luego C. Una regla entre la pregunta y un documento, con el sello «CERCA». Una hoja que se vuelve una tira de barras y luego un punto (carta «VECTOR»). Dos grupos de puntos en un mapa (carta «MAPA»). Dos puntos pegados dentro de un círculo. La pregunta pasa por una caja con ojos y cae en el mapa. Tres formas de medir: recta, escalera y ángulo (carta «REGLAS»). Un podio que se reordena, con el sello «REORDENA». Dos mapas con la flecha entre ellos tachada en rojo y el sello «NO COMPARA». Documentos y pregunta entran en la misma caja (carta «UN MODELO»). Final con el móvil que envía el vídeo.",
+        "huella": "11188374-1796733018103|638469-1796733018739"
+      }
+    },
+    {
+      "concepto": "renderizado-csr-ssr-ssg",
+      "titulo": "Ya la ves y no puedes usarla",
+      "transcripcion": [
+        "La página ya se ve entera, pulsas el botón, y no pasa nada.",
+        "¿Se ha colgado?",
+        "Todavía no ha terminado: verla y poder usarla son dos momentos distintos, y se miden por separado.",
+        "Todo depende de quién construye el HTML, y cuándo.",
+        "Primera opción: el navegador recibe una página casi vacía y un paquete de código que la monta.",
+        "Enseguida ves algo, aunque sea un indicador de carga, pero poder usarla tarda más.",
+        "Segunda opción: el servidor compone la página en cada visita y te la manda hecha.",
+        "El servidor tarda algo más, pero la página llega completa.",
+        "Tercera opción: la página se fabrica una sola vez, al publicar el sitio, y el servidor solo entrega ficheros.",
+        "Aunque llegue hecha, una página con botones aún tiene que descargar su código y engancharlo: hasta entonces, se ve y no responde.",
+        "Ninguna gana siempre: depende de cuánto cambia el contenido.",
+        "Panel privado, en el navegador; datos de cada usuario, en el servidor; blog, hecho de antemano.",
+        "Envíaselo a quien cree que ver la página es poder usarla."
+      ],
+      "a": {
+        "video": "reels/renderizado-csr-ssr-ssg.mp4",
+        "poster": "reels/renderizado-csr-ssr-ssg.webp",
+        "miniatura": "reels/renderizado-csr-ssr-ssg-mini.webp",
+        "duracion": 57,
+        "bytes": 2952240,
+        "descripcion": "Animación sobre fondo oscuro. Un móvil con una página y un botón; una mano pulsa y nada cambia: el botón se pone en coral. Aparecen un ojo («ver») y una mano («usar») separados, y el ojo se queda en cian. Tres líneas de tiempo, una por estrategia (CSR, SSR y SSG), con quién trabaja en cada tramo (navegador o servidor): en cada una, un ojo marca cuándo se ve la página y una mano cuándo se puede usar, y un tramo naranja las separa en SSR y SSG. Tres iconos (panel, usuario, blog) van a su línea. Final con el móvil que envía el vídeo.",
+        "huella": "7487383-1796733270323|259991-1796733270980"
+      },
+      "b": {
+        "video": "reels/renderizado-csr-ssr-ssg-juego.mp4",
+        "poster": "reels/renderizado-csr-ssr-ssg-juego.webp",
+        "miniatura": "reels/renderizado-csr-ssr-ssg-juego-mini.webp",
+        "duracion": 57,
+        "bytes": 4239694,
+        "descripcion": "Juego retro de cartas sobre fondo violeta con rayos. Cuatro cartas (NAVEGADOR, SERVIDOR, ANTEMANO, ENGANCHE) van a su casilla con el contador «CARTAS n/4», y tres sellos: NO RESPONDE, DOS MOMENTOS y SIN GANADOR. Un móvil con una página y un botón que no responde; un ojo («ver») y una mano («usar») separados; tres líneas de tiempo según quién monta la página y cuándo. Final con el móvil que envía el vídeo.",
+        "huella": "11270526-1796723863276|549065-1796723863580"
+      }
+    },
+    {
+      "concepto": "serverless",
+      "titulo": "De noche pagas cero y puede salir más caro",
+      "transcripcion": [
+        "Toda la noche sin visitas, y pagas cero; con tráfico constante y alto, puede costarte más que un servidor encendido.",
+        "¿Cómo puede ser las dos cosas?",
+        "Porque pagas por uso, no por tener la máquina encendida.",
+        "Eso es serverless: hay servidores, pero no los gestionas tú.",
+        "Entregas una función, y la despierta un evento, como una petición o un mensaje.",
+        "Piensa en un taxi: el coche propio lo pagas aunque esté aparcado.",
+        "Moverte de vez en cuando en taxi sale barato; todo el día, caro.",
+        "Cuando una función lleva rato parada, la primera llamada tarda más: hay que preparar el entorno.",
+        "La trampa está en cómo cobra cada servicio.",
+        "Hay servicios que coordinan pasos y cobran por cada transición: con muchos pasos por tarea, la factura se dispara sin avisar.",
+        "Antes de elegir, mira si cobra por llamada, por paso o por hora, y estima tu volumen.",
+        "Encaja con tareas cortas y tráfico a picos; con carga constante y alta, un servidor encendido suele salir más barato.",
+        "Envíaselo a quien cree que serverless es gratis."
+      ],
+      "a": {
+        "video": "reels/serverless.mp4",
+        "poster": "reels/serverless.webp",
+        "miniatura": "reels/serverless-mini.webp",
+        "duracion": 54,
+        "bytes": 2651078,
+        "descripcion": "Animación sobre fondo oscuro. Un medidor a cero de noche y, con tráfico constante, el mismo medidor por encima de la línea de un servidor encendido. Un contador que solo avanza con cada petición. Tres servidores detrás de una cortina. Una caja dormida que se enciende cuando llega un sobre. Un coche aparcado con su contador corriendo frente a un taxi parado. Dos curvas de coste que se cruzan. Una caja que tarda en arrancar. Cuatro pasos encadenados que hacen subir la factura. Tres formas de cobrar: por llamada, por paso o por hora. Final con el móvil que envía el vídeo.",
+        "huella": "6535808-1796733523433|282967-1796733523979"
+      },
+      "b": {
+        "video": "reels/serverless-juego.mp4",
+        "poster": "reels/serverless-juego.webp",
+        "miniatura": "reels/serverless-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4147163,
+        "descripcion": "Juego retro de cartas sobre fondo violeta con rayos. Cuatro cartas (POR USO, FUNCIÓN, TAXI, EN FRÍO) van a su casilla con el contador «CARTAS n/4», y tres sellos: CERO, FACTURA y ESTIMA. Un medidor a cero de noche y, con tráfico constante, el mismo medidor por encima de la línea de un servidor encendido. Un contador que solo avanza con cada petición. Tres servidores detrás de una cortina. Una caja dormida que se enciende cuando llega un sobre. Un coche aparcado con su contador corriendo frente a un taxi parado. Dos curvas de coste que se cruzan. Una caja que tarda en arrancar. Cuatro pasos encadenados que hacen subir la factura. Tres formas de cobrar: por llamada, por paso o por hora. Final con el móvil que envía el vídeo.",
+        "huella": "10936627-1796739075743|626500-1796739076135"
+      }
+    },
+    {
+      "concepto": "tabla-hash",
+      "titulo": "Diez o diez millones y tarda lo mismo",
+      "transcripcion": [
+        "Buscar un nombre entre diez fichas o entre diez millones tarda, de media, lo mismo.",
+        "¿Cómo puede no depender del tamaño?",
+        "Porque no busca: calcula dónde está.",
+        "Piensa en un archivador: una regla convierte cada nombre en el número de su cajón, y vas directo.",
+        "Esa regla es la función de hash, y los cajones son las casillas de la tabla.",
+        "Cada clave da siempre la misma casilla, y una buena función las reparte por igual.",
+        "Tarde o temprano, dos nombres caen en el mismo cajón: hay más claves posibles que casillas.",
+        "Nada se pisa: los dos comparten una lista corta, y al buscar se recorre solo esa.",
+        "Imagina una función mala, que lo manda todo al mismo cajón.",
+        "Esa lista crece sin parar, y buscar vuelve a ser revisar elemento a elemento.",
+        "La promesa era de media, nunca del peor caso: depende de que la función reparta bien.",
+        "Cuando un problema pide buscar rápido, o saber si algo ya lo has visto, piensa en un hash: cambias memoria por tiempo.",
+        "Envíaselo a quien prepara entrevistas técnicas."
+      ],
+      "a": {
+        "video": "reels/tabla-hash.mp4",
+        "poster": "reels/tabla-hash.webp",
+        "miniatura": "reels/tabla-hash-mini.webp",
+        "duracion": 58,
+        "bytes": 3072668,
+        "descripcion": "Animación sobre fondo oscuro. Dos montones, uno pequeño y otro enorme, con un reloj igual sobre cada uno. Un nombre entra en una caja «función» y sale un número, que abre un cajón de una fila de ocho casillas numeradas. Dos nombres caen en el mismo cajón, colgados uno detrás de otro. Una función mala manda todos los nombres al cajón 0 y la lista se alarga hacia abajo. Una balanza compara memoria y tiempo. Final con el móvil que envía el vídeo.",
+        "huella": "7674207-1796690827528|370191-1796690827873"
+      },
+      "b": {
+        "video": "reels/tabla-hash-juego.mp4",
+        "poster": "reels/tabla-hash-juego.webp",
+        "miniatura": "reels/tabla-hash-juego-mini.webp",
+        "duracion": 58,
+        "bytes": 4315527,
+        "descripcion": "Juego retro de cartas sobre fondo violeta con rayos. Cuatro cartas (CAJÓN, HASH, COLISIÓN, CADENA) van a su casilla con el contador «CARTAS n/4». Dos montones de fichas, uno pequeño y otro enorme, con el mismo tiempo. Un nombre cae en un cajón de una fila de ocho casillas; dos nombres caen en la misma casilla; una función mala manda todos los nombres a la casilla 0 y la cadena crece hacia abajo. Un punto por casilla para la media. Balanza memoria y tiempo. Final con el móvil que envía el vídeo.",
+        "huella": "11395146-1796691063378|636753-1796691063706"
+      }
     }
   ]
 }

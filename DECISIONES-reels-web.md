@@ -105,6 +105,8 @@ Lo que **cambia** al portarlo (reglas del proyecto, no negociables):
 - **LCP de la portada**: hoy lo marca el título/la rejilla. El carrusel no puede empeorarlo: el póster de la primera diapositiva
   es un webp de ~30 KB con `width/height` puestos (CLS 0); ningún MP4 se pide al cargar (en táctil, ni al hacer scroll hasta el
   primer toque). Presupuesto nuevo en `presupuestos.json`: **`reels_bytes_video_en_carga: 0`** y **`reels_total_mb: 100`**.
+- **Tope total, historial**: 100 → 200 MB al publicar A y juego (lotes 1-5, 177 MB) → **300 MB** con el lote 6 (2026-12-08,
+  límite fijado por Migue). Lo comprueba `scripts/validar-reels.mjs` con `reels_total_mb` de `presupuestos.json`.
 
 ## 5. Diseño de los tres sitios
 

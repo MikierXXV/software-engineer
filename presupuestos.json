@@ -19,8 +19,8 @@
   "three_no_bloquea_pintado": true,
   "$comment_three": "Exigir que Three.js NO se pida en la carga inicial sería incorrecto si el sitio tiene una escena en la portada: entonces se pide, y con razón. Lo que hay que exigir es que no bloquee el primer pintado.",
   "reels_video_mb": 6.5,
-  "reels_total_mb": 200,
-  "$comment_reels": "Reels (content/reels.json): tope por vídeo y de la suma. Son hasta 21 conceptos × 2 versiones (A y juego) × ~3,5 MB ≈ 150 MB; el margen hasta 200 es para retoques. Lo mira scripts/validar-reels.mjs.",
+  "reels_total_mb": 300,
+  "$comment_reels": "Reels (content/reels.json): tope por vídeo y de la suma. Lotes 1-5 = 25 conceptos × 2 versiones (A y juego) = 177 MB; el lote 6 añade 5 más (10 vídeos). Tope subido de 200 a 300 en el lote 6 (2026-12-08). Lo mira scripts/validar-reels.mjs.",
   "reels_bytes_video_en_carga": 0,
   "$comment_reels_carga": "Ningún MP4 se pide al cargar una ruta: el vídeo no existe hasta que se pulsa (o, en el carrusel de escritorio, hasta que la diapositiva arranca sola; auditar mide con pantalla táctil emulada o antes de eso). Lo mira scripts/auditar.mjs.",
   "escenarios": [

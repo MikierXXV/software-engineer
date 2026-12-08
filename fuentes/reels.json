@@ -25,7 +25,12 @@
     "monolito-y-microservicios",
     "programacion-orientada-a-objetos",
     "rag",
-    "recursividad"
+    "recursividad",
+    "singleton",
+    "embeddings",
+    "renderizado-csr-ssr-ssg",
+    "serverless",
+    "tabla-hash"
   ],
   "carpetas": {
     "condiciones-de-carrera": "se-condiciones-de-carrera",
@@ -53,6 +58,11 @@
     "monolito-y-microservicios": "se-monolito-y-microservicios",
     "programacion-orientada-a-objetos": "se-programacion-orientada-a-objetos",
     "rag": "se-rag",
-    "recursividad": "se-recursividad"
+    "recursividad": "se-recursividad",
+    "singleton": "se-singleton",
+    "embeddings": "se-embeddings",
+    "renderizado-csr-ssr-ssg": "se-renderizado",
+    "serverless": "se-serverless",
+    "tabla-hash": "se-tabla-hash"
   }
 }
