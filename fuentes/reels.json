@@ -30,7 +30,12 @@
     "embeddings",
     "renderizado-csr-ssr-ssg",
     "serverless",
-    "tabla-hash"
+    "tabla-hash",
+    "cache",
+    "teorema-cap",
+    "tdd",
+    "principios-solid",
+    "calidad-automatica-del-codigo"
   ],
   "carpetas": {
     "condiciones-de-carrera": "se-condiciones-de-carrera",
@@ -63,6 +68,11 @@
     "embeddings": "se-embeddings",
     "renderizado-csr-ssr-ssg": "se-renderizado",
     "serverless": "se-serverless",
-    "tabla-hash": "se-tabla-hash"
+    "tabla-hash": "se-tabla-hash",
+    "cache": "se-cache",
+    "teorema-cap": "se-teorema-cap",
+    "tdd": "se-tdd",
+    "principios-solid": "se-principios-solid",
+    "calidad-automatica-del-codigo": "se-calidad-automatica"
   }
 }

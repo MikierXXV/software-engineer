@@ -77,7 +77,7 @@ function transcodificar(mp4, destino, segundos) {
     '-vf', 'scale=720:1280:flags=lanczos,format=yuv420p',
     '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high',
     // Dos hilos: la máquina comparte memoria con los renders de videos-cortos.
-    '-threads', '2',
+    '-threads', process.env.VIDEOS_FFMPEG_HILOS || '2',
     '-crf', '23', '-maxrate', `${videoKbps}k`, '-bufsize', `${videoKbps * 2}k`,
     '-c:a', 'aac', '-b:a', `${AUDIO_KBPS}k`, '-ac', '2',
     // El índice al principio: el navegador empieza a reproducir sin descargarlo entero.

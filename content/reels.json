@@ -1110,6 +1110,191 @@
         "descripcion": "Juego retro de cartas sobre fondo violeta con rayos. Cuatro cartas (CAJÓN, HASH, COLISIÓN, CADENA) van a su casilla con el contador «CARTAS n/4». Dos montones de fichas, uno pequeño y otro enorme, con el mismo tiempo. Un nombre cae en un cajón de una fila de ocho casillas; dos nombres caen en la misma casilla; una función mala manda todos los nombres a la casilla 0 y la cadena crece hacia abajo. Un punto por casilla para la media. Balanza memoria y tiempo. Final con el móvil que envía el vídeo.",
         "huella": "11395146-1796691063378|636753-1796691063706"
       }
+    },
+    {
+      "concepto": "cache",
+      "titulo": "Añades una caché y apenas acierta",
+      "transcripcion": [
+        "Pones una caché para ir más rápido, y casi nunca acierta.",
+        "¿Por qué falla tanto?",
+        "Porque tus datos cambian sin parar, y cada cambio tira la copia guardada.",
+        "Una caché guarda en un sitio rápido lo que ya leíste, para no volver a pedirlo.",
+        "Piensa en la nevera: abrirla es inmediato, y mientras la leche siga buena, no vas al súper.",
+        "Cuando lo que buscas está dentro, es un acierto; cuando no está, toca ir a la fuente.",
+        "Lo difícil no es guardar, sino saber cuándo una copia deja de valer.",
+        "Puedes borrarla cada vez que se escribe el dato: siempre fresca, pero quien escribe tiene que conocer la caché.",
+        "También puedes dejar que caduque tras un plazo: es más simple, pero durante ese rato se lee un dato viejo.",
+        "Con escrituras constantes, la copia se tira casi a cada paso: aporta poco y añade complejidad.",
+        "Por eso, antes de montarla, mide cuánto se lee frente a cuánto se escribe.",
+        "Brilla con muchas lecturas y pocas escrituras, como el nombre de un usuario.",
+        "Envíaselo a quien le pone una caché a todo."
+      ],
+      "a": {
+        "video": "reels/cache.mp4",
+        "poster": "reels/cache.webp",
+        "miniatura": "reels/cache-mini.webp",
+        "duracion": 60,
+        "bytes": 3276760,
+        "descripcion": "Animación sobre fondo oscuro. Una persona, una nevera y un supermercado lejano: tres peticiones pasan de largo la nevera y un contador marca tres fallos. Un lápiz escribe en el supermercado y cada vez la copia de la nevera cae a la papelera. Una lectura deja una copia en la nevera. La nevera abierta con un cartón de leche. Una flecha corta a la nevera (acierto) y una larga al supermercado (fallo). La fecha de la leche con un signo de pregunta. Borrar al escribir, con un hilo del lápiz a la nevera. Caducar por tiempo, con un reloj de arena. Con escrituras sin parar, la nevera se vacía y el contador se queda bajo. Una balanza de lecturas y escrituras que se inclina hacia las lecturas, y la nevera acierta tres veces. Final con el móvil que envía el vídeo.",
+        "huella": "8039216-1796780065424|328757-1796780065697"
+      },
+      "b": {
+        "video": "reels/cache-juego.mp4",
+        "poster": "reels/cache-juego.webp",
+        "miniatura": "reels/cache-juego-mini.webp",
+        "duracion": 60,
+        "bytes": 4717540,
+        "descripcion": "Animación sobre fondo oscuro. Una persona, una nevera y un supermercado lejano: tres peticiones pasan de largo la nevera y un contador marca tres fallos. Un lápiz escribe en el supermercado y cada vez la copia de la nevera cae a la papelera. Una lectura deja una copia en la nevera. La nevera abierta con un cartón de leche. Una flecha corta a la nevera (acierto) y una larga al supermercado (fallo). La fecha de la leche con un signo de pregunta. Borrar al escribir, con un hilo del lápiz a la nevera. Caducar por tiempo, con un reloj de arena. Con escrituras sin parar, la nevera se vacía y el contador se queda bajo. Una balanza de lecturas y escrituras que se inclina hacia las lecturas, y la nevera acierta tres veces. Abajo, una caja de diálogo con la narración; arriba, cuatro casillas que se llenan con las cartas NEVERA, ACIERTO, BORRAR y CADUCAR. Final con el móvil que envía el vídeo.",
+        "huella": "12280233-1796782440547|609769-1796782440859"
+      }
+    },
+    {
+      "concepto": "teorema-cap",
+      "titulo": "Elige dos de tres y una no es opcional",
+      "transcripcion": [
+        "Te dicen que elijas dos de tres propiedades, y resulta que una de las tres no es opcional.",
+        "¿Cuál no puedes soltar?",
+        "Seguir en pie cuando se corta la red entre tus máquinas: en un sistema real, los cortes ocurren.",
+        "Imagina tu dato copiado en dos servidores, y la conexión entre ellos se corta.",
+        "Cambias tu foto de perfil en el primero, y el segundo no se entera.",
+        "Ahora un amigo pregunta al segundo, y el sistema tiene que elegir.",
+        "Puede responder con lo que tiene, y tu amigo ve la foto vieja durante un rato.",
+        "También puede negarse, como un banco que rechaza la operación antes que mostrar un saldo desfasado.",
+        "Ese dilema es el teorema de consistencia, disponibilidad y tolerancia a particiones.",
+        "Esa elección solo se impone mientras dura el corte: el resto del tiempo puedes tenerlo todo.",
+        "Las bases relacionales suelen elegir la consistencia, y muchas de las otras, contestar siempre.",
+        "La pregunta útil es qué prefieres cuando la red falla: un dato viejo o un no.",
+        "Envíaselo a quien todavía elige dos de tres."
+      ],
+      "a": {
+        "video": "reels/teorema-cap.mp4",
+        "poster": "reels/teorema-cap.webp",
+        "miniatura": "reels/teorema-cap-mini.webp",
+        "duracion": 57,
+        "bytes": 2896317,
+        "descripcion": "Animación sobre fondo oscuro. Un triángulo con tres vértices: dos se marcan y el tercero se queda fijo con un candado naranja. Dos servidores con el mismo avatar y un enlace que se parte en rojo. En el primero el avatar se pone gafas; el segundo no se entera. Un amigo pregunta al segundo servidor y el camino se bifurca en dos flechas naranjas: por una recibe el avatar viejo («RESPONDE»); por la otra, la ventanilla de un banco se cierra («SE NIEGA»). Vuelve el triángulo con consistencia, disponibilidad y tolerancia a particiones y la sigla CAP. El enlace se repara, los avatares se igualan y el triángulo se pone en cian. Dos columnas: una tabla bajo «SE NIEGA» y un documento bajo «RESPONDE», con «suelen». Las dos salidas, lado a lado y en naranja. Final con el móvil que envía el vídeo.",
+        "huella": "7398313-1796779854652|321895-1796779854916"
+      },
+      "b": {
+        "video": "reels/teorema-cap-juego.mp4",
+        "poster": "reels/teorema-cap-juego.webp",
+        "miniatura": "reels/teorema-cap-juego-mini.webp",
+        "duracion": 57,
+        "bytes": 4427158,
+        "descripcion": "Animación sobre fondo oscuro. Un triángulo con tres vértices: dos se marcan y el tercero se queda fijo con un candado naranja. Dos servidores con el mismo avatar y un enlace que se parte en rojo. En el primero el avatar se pone gafas; el segundo no se entera. Un amigo pregunta al segundo servidor y el camino se bifurca en dos flechas naranjas: por una recibe el avatar viejo («RESPONDE»); por la otra, la ventanilla de un banco se cierra («SE NIEGA»). Vuelve el triángulo y sus tres vértices se encienden en cian. El enlace se repara, los avatares se igualan y el triángulo se pone en cian. Dos columnas: una tabla bajo «SE NIEGA» y un documento bajo «RESPONDE», con «suelen». Las dos salidas, lado a lado y en naranja. Abajo, una caja de diálogo con la narración; arriba, cuatro casillas que se llenan con las cartas CORTE, FOTO VIEJA, BANCO y TRIÁNGULO. Final con el móvil que envía el vídeo.",
+        "huella": "11581384-1796811328419|639351-1796811328753"
+      }
+    },
+    {
+      "concepto": "tdd",
+      "titulo": "Escribes la prueba y quieres que falle",
+      "transcripcion": [
+        "Escribes una prueba antes que el código, y lo primero que quieres es verla fallar.",
+        "¿Por qué quieres que falle?",
+        "Porque describe algo que tu programa todavía no hace.",
+        "Esto es el desarrollo guiado por pruebas: un ciclo de rojo, verde y refactor.",
+        "Piensa en tres sombreros: con el primero escribes lo que el programa debe hacer, y la prueba falla.",
+        "Con el segundo escribes el código mínimo para que pase, aunque no quede elegante.",
+        "Solo entonces te pones el tercero y ordenas el código, con todas las pruebas en verde.",
+        "Cuando un cambio rompe algo probado, una prueba se pone en rojo al instante.",
+        "Ese es su valor: cambias la estructura sin miedo a cambiar lo que hace.",
+        "Cada vuelta del ciclo es diminuta: una prueba pequeña y el código justo.",
+        "Lo difícil es el hábito: resistir la tentación de saltarte los pasitos e ir directo al código.",
+        "Su versión estricta se discute, y los estudios dan resultados mixtos; aun así, no tocar la estructura sin pruebas ya da mucha tranquilidad.",
+        "Envíaselo a quien siempre deja las pruebas para el final."
+      ],
+      "a": {
+        "video": "reels/tdd.mp4",
+        "poster": "reels/tdd.webp",
+        "miniatura": "reels/tdd-mini.webp",
+        "duracion": 59,
+        "bytes": 3130205,
+        "descripcion": "Animación sobre fondo oscuro. Una tarjeta de prueba delante de un hueco vacío y un semáforo de dos estados que se pone en ✗ ROJO. Dentro del hueco, un contorno discontinuo de lo que aún no existe. Un ciclo de tres flechas con ROJO, VERDE y REFACTOR, y «TDD». Una figura se pone tres sombreros por turnos: con el primero la prueba falla; con el segundo, unas piezas torcidas llenan el hueco y el semáforo pasa a ✓ VERDE; con el tercero, las piezas se ordenan sin cambiar el contorno. Una pieza mal movida pone el semáforo en rojo y, al volver, en verde. Un ciclo pequeño que deja una pieza en cada vuelta. Una flecha naranja que se salta los pasos. Una balanza con «estricto» y «flexible» y, al final, el bloque en verde. Final con el móvil que envía el vídeo.",
+        "huella": "8007175-1796783141796|308487-1796783142086"
+      },
+      "b": {
+        "video": "reels/tdd-juego.mp4",
+        "poster": "reels/tdd-juego.webp",
+        "miniatura": "reels/tdd-juego-mini.webp",
+        "duracion": 59,
+        "bytes": 4614283,
+        "descripcion": "Animación sobre fondo oscuro. Una tarjeta de prueba delante de un hueco vacío y un semáforo de dos estados que se pone en ✗ ROJO. Dentro del hueco, un contorno discontinuo de lo que aún no existe. Un ciclo de tres flechas con ROJO, VERDE y REFACTOR, y un ciclo que se enciende. Una figura se pone tres sombreros por turnos: con el primero la prueba falla; con el segundo, unas piezas torcidas llenan el hueco y el semáforo pasa a ✓ VERDE; con el tercero, las piezas se ordenan sin cambiar el contorno. Una pieza mal movida pone el semáforo en rojo y, al volver, en verde. Un ciclo pequeño que deja una pieza en cada vuelta. Una flecha naranja que se salta los pasos. Una balanza que duda entre un ciclo estricto y uno flexible y, al final, el bloque en verde. Abajo, una caja de diálogo con la narración; arriba, cuatro casillas que se llenan con las cartas SOMBRERO, MÍNIMO, ORDENAR y ALARMA. Final con el móvil que envía el vídeo.",
+        "huella": "11984495-1796811753469|600123-1796811753815"
+      }
+    },
+    {
+      "concepto": "principios-solid",
+      "titulo": "Cambias el cifrado y arriesgas el registro",
+      "transcripcion": [
+        "Solo querías cambiar cómo se cifra una contraseña, y estás tocando el registro de usuarios.",
+        "¿Qué hace el cifrado ahí dentro?",
+        "Nada que deba: esa clase hace dos cosas, y cada cambio arriesga la otra mitad.",
+        "Una clase, una responsabilidad: sacas el cifrado aparte y el usuario le delega.",
+        "La pista es sencilla: cuando al describir una clase necesitas decir «y», hace dos cosas.",
+        "Responsabilidad única: el primero de los cinco principios SOLID.",
+        "Abierto a extender: para admitir triángulos, añades código nuevo en vez de editar el que suma áreas de rectángulos.",
+        "Sustitución: cualquier hijo vale donde se espera al padre, y un pato de goma que no vuela, no.",
+        "Interfaces pequeñas, para que nadie dependa de un fax que no usa.",
+        "Inversión de dependencias: cambiar de base de datos es escribir un adaptador, no rehacer tu lógica.",
+        "La trampa es el dogma: capas de más en un problema pequeño cuestan más de lo que ahorran.",
+        "Son herramientas, no reglas: compensan más cuanto más cambia tu programa.",
+        "Envíaselo a quien tiene una clase que lo hace todo."
+      ],
+      "a": {
+        "video": "reels/principios-solid.mp4",
+        "poster": "reels/principios-solid.webp",
+        "miniatura": "reels/principios-solid-mini.webp",
+        "duracion": 57,
+        "bytes": 2927251,
+        "descripcion": "Animación sobre fondo oscuro. - Una caja «Usuario» con dos mitades, unas líneas de formulario y un candado. Al tocar el candado, la mitad del registro tiembla en rojo y una grieta parte la caja. - Después, dos cajas, «Usuario» y «Cifrado», con una flecha «delega». La frase «Usuario y cifrado» lleva la «y» resaltada. - Una fila de casillas S·O·L·I·D se enciende letra a letra, con una imagen por letra: - una pieza «triángulo» que se añade junto a «suma áreas»; - un pato que encaja en su hueco y un pato de goma que no despega; - una impresora, un fax y una grapadora que se separan; - un adaptador entre la «lógica» y una base de datos nueva. - Al final, una torre de capas sobre un problema pequeño y una curva de «cambios» que sube.",
+        "huella": "7358031-1796814197582|268388-1796814197835"
+      },
+      "b": {
+        "video": "reels/principios-solid-juego.mp4",
+        "poster": "reels/principios-solid-juego.webp",
+        "miniatura": "reels/principios-solid-juego-mini.webp",
+        "duracion": 57,
+        "bytes": 4313912,
+        "descripcion": "Animación en pixel-art sobre fondo oscuro, con la voz escrita en una caja de diálogo. - Una clase con dos mitades, unas líneas de formulario y un candado. Al tocar el candado, la mitad del registro tiembla en rojo y una grieta parte la clase. - Después, dos cajas con una flecha de delegación, y un sello «Y». - Una fila de casillas S·O·L·I·D se enciende letra a letra, con una imagen por letra: - un triángulo que se añade junto a una caja de rectángulos; - un pato que encaja en su hueco y un pato de goma que no despega; - una impresora, un fax y una grapadora que se separan; - un adaptador que cambia una base de datos por otra. - Cuatro cartas (APARTE, EXTENDER, PATO y ADAPTADOR) vuelan a sus casillas. - Al final, una torre de capas sobre un problema diminuto con el sello DOGMA y una curva que sube.",
+        "huella": "11183725-1796814869480|563237-1796814869768"
+      }
+    },
+    {
+      "concepto": "calidad-automatica-del-codigo",
+      "titulo": "Un portero en cada commit y se lo pueden saltar",
+      "transcripcion": [
+        "Pones un portero que revisa cada commit antes de que entre, y aun así se lo pueden saltar.",
+        "¿Entonces para qué lo quieres?",
+        "Para que lo que incumple las reglas no llegue a tu historial.",
+        "Cada persona escribe a su manera, y las revisiones se llenan de ruido.",
+        "Primero, un formateador reescribe el código con reglas fijas: queda igual lo escriba quien lo escriba.",
+        "Después, un linter lo revisa sin ejecutarlo y señala una variable que nunca usas.",
+        "Un hook de Git los lanza antes de cada commit, y si queda un error sin arreglar, lo rechaza.",
+        "Hasta el mensaje tiene su filtro: una convención le da forma y otra herramienta la hace cumplir.",
+        "Ese portero vive en tu máquina, y un hook local se puede saltar.",
+        "Por eso las mismas comprobaciones se repiten en el servidor de integración continua.",
+        "Recuerda que el formateador solo cuida el aspecto: un fallo de lógica no lo detecta.",
+        "El hook te avisa pronto, y la integración continua comprueba lo mismo para todo el equipo.",
+        "Envíaselo a quien todavía discute por espacios y llaves."
+      ],
+      "a": {
+        "video": "reels/calidad-automatica-del-codigo.mp4",
+        "poster": "reels/calidad-automatica-del-codigo.webp",
+        "miniatura": "reels/calidad-automatica-del-codigo-mini.webp",
+        "duracion": 58,
+        "bytes": 3015159,
+        "descripcion": "Animación sobre fondo oscuro. - Una puerta con un portero delante de una pila de commits, el «historial». Un sobre salta por encima de la puerta, en rojo. Otro sobre, tachado, rebota. - Tres fragmentos de código con sangrías distintas y globos de comentario. Un rodillo los deja iguales, «FORMATEADOR». - Una lupa subraya una línea, «LINTER». - El portero con el rodillo y la lupa rechaza un sobre con error, «HOOK». Un sobre grande encaja en una plantilla de dos huecos, «MENSAJE». - La puerta dentro de un portátil y un rodeo por el que pasa un sobre. Un servidor con la misma puerta se enciende, «INTEGRACIÓN CONTINUA». - Un fragmento bien alineado con un «+» marcado: el formato no ve la lógica. - Al final, sobres de varias personas pasan por la puerta del servidor.",
+        "huella": "7442672-1796813175363|316932-1796813175647"
+      },
+      "b": {
+        "video": "reels/calidad-automatica-del-codigo-juego.mp4",
+        "poster": "reels/calidad-automatica-del-codigo-juego.webp",
+        "miniatura": "reels/calidad-automatica-del-codigo-juego-mini.webp",
+        "duracion": 58,
+        "bytes": 4394071,
+        "descripcion": "Animación en pixel-art sobre fondo oscuro, con la voz en una caja de diálogo abajo. - Una puerta con un portero delante de una pila de commits. Un sobre salta por encima, en rojo, con el sello «SE SALTA». Otro sobre, tachado, rebota. - Tres fragmentos de código desiguales con globos de comentario. Un rodillo los deja iguales (carta RODILLO). - Una lupa subraya una línea (carta LUPA). - El portero con el rodillo y la lupa rechaza un sobre con error (carta PORTERO, sello «RECHAZADO»). Un sobre grande rellena sus dos huecos. - La puerta dentro de un portátil y un rodeo por el que pasa un sobre. Un servidor con la misma puerta (carta SERVIDOR, sello «SE REPITE»). - Un fragmento bien alineado con un «+» marcado: el formato no ve la lógica. - Al final, sobres de tres personas llegan al servidor.",
+        "huella": "11420122-1796813915017|619622-1796813915347"
+      }
     }
   ]
 }
