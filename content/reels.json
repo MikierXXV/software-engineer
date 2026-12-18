@@ -1295,6 +1295,376 @@
         "descripcion": "Animación en pixel-art sobre fondo oscuro, con la voz en una caja de diálogo abajo. - Una puerta con un portero delante de una pila de commits. Un sobre salta por encima, en rojo, con el sello «SE SALTA». Otro sobre, tachado, rebota. - Tres fragmentos de código desiguales con globos de comentario. Un rodillo los deja iguales (carta RODILLO). - Una lupa subraya una línea (carta LUPA). - El portero con el rodillo y la lupa rechaza un sobre con error (carta PORTERO, sello «RECHAZADO»). Un sobre grande rellena sus dos huecos. - La puerta dentro de un portátil y un rodeo por el que pasa un sobre. Un servidor con la misma puerta (carta SERVIDOR, sello «SE REPITE»). - Un fragmento bien alineado con un «+» marcado: el formato no ve la lógica. - Al final, sobres de tres personas llegan al servidor.",
         "huella": "11420122-1796813915017|619622-1796813915347"
       }
+    },
+    {
+      "concepto": "transacciones-acid",
+      "titulo": "Haces una transferencia y el dinero desaparece",
+      "transcripcion": [
+        "Haces una transferencia, se cae el servidor a mitad, y el dinero desaparece.",
+        "¿Dónde se ha ido?",
+        "Restar de tu cuenta y sumar en la de tu amigo son dos escrituras distintas, y solo llegó la primera.",
+        "Una transacción las envuelve, para que la base de datos las trate como una sola operación indivisible.",
+        "Atomicidad: se hacen las dos, o no se hace ninguna.",
+        "Es la primera de las cuatro garantías que ofrecen las bases de datos relacionales clásicas.",
+        "Consistencia: los datos terminan siempre en un estado válido según sus reglas.",
+        "Aislamiento: te protege de otras transacciones que leen y escriben los mismos datos a la vez.",
+        "Durabilidad: una vez confirmada, sobrevive aunque el sistema se caiga justo después.",
+        "Ninguna de las cuatro sale gratis: cada garantía cuesta rendimiento.",
+        "Por eso muchas bases de datos distribuidas relajan alguna de ellas para poder crecer más.",
+        "Cuando varias escrituras deben ir juntas, como cuando mueves dinero o inventario, la transacción no es opcional.",
+        "Envíaselo a quien mueve dinero sin transacciones."
+      ],
+      "a": {
+        "video": "reels/transacciones-acid.mp4",
+        "poster": "reels/transacciones-acid.webp",
+        "miniatura": "reels/transacciones-acid-mini.webp",
+        "duracion": 54,
+        "bytes": 2952301,
+        "descripcion": "Animación sobre fondo oscuro. Dos huchas unidas por una flecha: una moneda sale de la primera, el servidor del centro se apaga a mitad de camino y la moneda se desvanece. Dos tarjetas, una de restar que llegó y otra de sumar que no. Un sobre se cierra sobre las dos y, cuando el servidor falla, las dos vuelven atrás juntas. Cuatro casillas, A, C, I y D, se encienden una a una: una tabla que cumple su regla, dos sobres que se cruzan por carriles separados y una tarjeta confirmada que sigue en el disco aunque el servidor se apague. Una balanza con las cuatro casillas en un plato y un velocímetro que baja en el otro, varias bases repartidas con una casilla apagada en cada una, y un sobre que guarda dinero e inventario juntos. Termina con un móvil que dice «Sígueme».",
+        "huella": "7427735-1797411708255|330471-1797411708460"
+      },
+      "b": {
+        "video": "reels/transacciones-acid-juego.mp4",
+        "poster": "reels/transacciones-acid-juego.webp",
+        "miniatura": "reels/transacciones-acid-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4311148,
+        "descripcion": "Animación de videojuego en pixel-art sobre fondo violeta. Dos huchas unidas por una flecha: una moneda sale de la primera, el servidor del centro se apaga a mitad de camino y la moneda se deshace en píxeles. Dos tarjetas, una que llegó y otra que no. Un sobre se cierra sobre las dos y, cuando el servidor falla, las dos vuelven atrás juntas. Cuatro cartas se van llenando: SOBRE, VÁLIDO, CARRILES y GUARDADA, con una tabla que cumple su regla, dos sobres en carriles separados y una moneda que sigue en el disco. Una balanza con las cuatro garantías y un velocímetro que baja, tres bases repartidas con una casilla apagada en cada una, y un sobre con dinero e inventario. Termina con un móvil que dice «Sígueme».",
+        "huella": "11248936-1797545287065|652493-1797545287331"
+      }
+    },
+    {
+      "concepto": "observer",
+      "titulo": "Cierras la ventana y sigue recibiendo avisos",
+      "transcripcion": [
+        "Cierras una ventana de tu aplicación, y sigue recibiendo avisos y ocupando memoria.",
+        "¿Por qué no se ha ido?",
+        "Porque se apuntó a una lista de avisos, y nunca se dio de baja al marcharse.",
+        "Ese es el patrón observador: un objeto avisa a muchos otros cada vez que cambia su estado.",
+        "Piensa en un canal de vídeos: cada vez que sube uno, avisa a sus suscriptores.",
+        "El canal guarda una lista, y ofrece dos operaciones: apuntarse y borrarse.",
+        "Cuando algo cambia, recorre la lista y avisa a cada observador.",
+        "Solo los conoce por una interfaz común, así que admite observadores nuevos sin tocar el canal.",
+        "Avisar no basta: el observador tiene que saber qué cambió, y en la versión clásica se lo pregunta al canal.",
+        "Quien se marcha sin borrarse deja una referencia viva en la lista.",
+        "Nadie la libera nunca, y la memoria crece con cada ventana que abres y cierras.",
+        "Este patrón está detrás de los eventos de cualquier interfaz gráfica y de la programación reactiva.",
+        "Envíaselo a quien se apunta a todo y nunca se da de baja."
+      ],
+      "a": {
+        "video": "reels/observer.mp4",
+        "poster": "reels/observer.webp",
+        "miniatura": "reels/observer-mini.webp",
+        "duracion": 54,
+        "bytes": 3015484,
+        "descripcion": "Animación sobre fondo oscuro sobre el patrón observador: una ventana que se cierra pero sigue recibiendo avisos, una lista de interesados a la que un emisor notifica uno a uno, una interfaz común, la baja de un suscriptor y una fuga de memoria cuando nadie se da de baja. Termina con un móvil que dice «Sígueme».",
+        "huella": "7629859-1797413047781|349781-1797413047975"
+      },
+      "b": {
+        "video": "reels/observer-juego.mp4",
+        "poster": "reels/observer-juego.webp",
+        "miniatura": "reels/observer-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4291706,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro sobre el patrón observador: una ventana que se cierra pero sigue recibiendo avisos, una lista de interesados a la que un emisor notifica uno a uno, una interfaz común, la baja de un suscriptor y una fuga de memoria cuando nadie se da de baja. Termina con un móvil que dice «Sígueme».",
+        "huella": "11002637-1797545556456|603349-1797545556691"
+      }
+    },
+    {
+      "concepto": "colas-y-eventos",
+      "titulo": "Llega un pico y el servicio se cae",
+      "transcripcion": [
+        "Llega un pico de peticiones, todos los servidores están ocupados, y el servicio devuelve error.",
+        "¿Hacen falta más servidores?",
+        "Muchas veces basta con una cola: el trabajo pendiente espera, en lugar de fallar.",
+        "Piensa en una ventanilla: sin turno, si todo está ocupado, te dicen que vuelvas otro día.",
+        "Con un número de turno te anotan, esperas, y te llaman cuando alguien queda libre.",
+        "Una cola de mensajes hace eso: guarda las órdenes según llegan.",
+        "Procesos trabajadores las van tomando cuando quedan libres, cada uno a su ritmo.",
+        "Con más trabajadores, la cola es más corta: así se regula la espera.",
+        "Con eventos se va más allá: quien produce publica lo que ocurrió, sin saber quién lo escucha ni cuántos son.",
+        "Todo tiene un precio: el sistema es más complejo, y la respuesta ya no es inmediata.",
+        "Hay que diseñar la vuelta: un correo, una notificación o un panel con el estado.",
+        "Generar un informe pesado es el caso típico: aceptas el pedido al momento y lo entregas después.",
+        "Envíaselo a quien añade servidores cada vez que llega un pico."
+      ],
+      "a": {
+        "video": "reels/colas-y-eventos.mp4",
+        "poster": "reels/colas-y-eventos.webp",
+        "miniatura": "reels/colas-y-eventos-mini.webp",
+        "duracion": 56,
+        "bytes": 2985806,
+        "descripcion": "Animación sobre fondo oscuro: un pico de peticiones que rebotan contra tres servidores ocupados, una fila que las hace esperar, una máquina de turnos, trabajadores que toman tareas cuando quedan libres, un evento publicado que leen varios y tres formas de avisar del resultado. Termina con un móvil que dice «Sígueme».",
+        "huella": "7393058-1797516087626|318637-1797516087814"
+      },
+      "b": {
+        "video": "reels/colas-y-eventos-juego.mp4",
+        "poster": "reels/colas-y-eventos-juego.webp",
+        "miniatura": "reels/colas-y-eventos-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4430076,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: un pico de peticiones que rebotan contra tres servidores ocupados, una fila que las hace esperar, una máquina de turnos, trabajadores que toman tareas cuando quedan libres, un evento publicado que leen varios y tres formas de avisar del resultado. Termina con un móvil que dice «Sígueme».",
+        "huella": "11504174-1797523956413|650679-1797523956634"
+      }
+    },
+    {
+      "concepto": "notacion-asintotica",
+      "titulo": "Diez veces más datos y cien veces más lento",
+      "transcripcion": [
+        "Multiplicas por diez los datos, y tu programa tarda cien veces más.",
+        "¿Cómo puede crecer tanto?",
+        "Porque dentro hay un bucle que compara cada elemento con todos los demás.",
+        "La notación asintótica mide justo eso: cómo crece el coste cuando crece la entrada.",
+        "Cuenta operaciones y no segundos, porque el reloj depende del procesador de cada máquina.",
+        "Cada bucle deja su forma: un recorrido simple da una recta, y dos anidados, una parábola.",
+        "Comparar cien palabras entre sí son unas cinco mil comparaciones; con un millón, cientos de miles de millones.",
+        "Las constantes se ignoran: que un paso valga uno o tres solo inclina la curva.",
+        "Entonces entran tres letras: la O pone un techo, omega un suelo, y theta el ritmo exacto.",
+        "Muchas veces se dice O grande cuando en realidad se quiere decir theta.",
+        "Además, el coste cambia según los datos: mejor caso, caso medio y peor caso.",
+        "Con pocos datos, un algoritmo cuadrático puede ganar; con muchos, manda la forma de la curva.",
+        "Envíaselo a quien cronometra su código para saber si escala."
+      ],
+      "a": {
+        "video": "reels/notacion-asintotica.mp4",
+        "poster": "reels/notacion-asintotica.webp",
+        "miniatura": "reels/notacion-asintotica-mini.webp",
+        "duracion": 56,
+        "bytes": 3101448,
+        "descripcion": "Animación sobre fondo oscuro: diez fichas pasan a cien y un reloj de arena se dispara; cada ficha se une con todas; una recta y una parábola en un mismo gráfico; un techo, un suelo y un canal alrededor de una curva; mejor, medio y peor caso al buscar en una lista. Termina con un móvil que dice «Sígueme».",
+        "huella": "7779850-1797419326412|438770-1797419326630"
+      },
+      "b": {
+        "video": "reels/notacion-asintotica-juego.mp4",
+        "poster": "reels/notacion-asintotica-juego.webp",
+        "miniatura": "reels/notacion-asintotica-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4558067,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: diez fichas pasan a cien y un reloj de arena se dispara; cada ficha se une con todas; una recta y una parábola en un mismo gráfico; un techo, un suelo y un canal alrededor de una curva; mejor, medio y peor caso al buscar en una lista. Termina con un móvil que dice «Sígueme».",
+        "huella": "11801823-1797415441153|662086-1797415441385"
+      }
+    },
+    {
+      "concepto": "algoritmos-de-ordenacion",
+      "titulo": "Ya estaba ordenada y tarda muchísimo",
+      "transcripcion": [
+        "Pasas a quicksort una lista que ya estaba ordenada, y se vuelve lentísimo.",
+        "¿Cómo puede costarle más?",
+        "Porque cuando el pivote es siempre el último, cada paso solo aparta un elemento.",
+        "Quicksort elige un pivote y reparte: los menores a un lado, los mayores al otro.",
+        "Como en una fila: eliges a alguien de referencia, y los más bajos van a su izquierda.",
+        "Después repite lo mismo en cada lado, hasta que los trozos son tan pequeños que ya están ordenados.",
+        "Con buenos pivotes es rapidísimo; con pivotes siempre extremos, el coste crece al cuadrado.",
+        "Por eso se elige el pivote al azar, o la mediana de unos pocos valores.",
+        "Merge sort ataca desde el otro lado: parte la lista en mitades, hasta trozos de uno.",
+        "Luego fusiona: compara las cabezas de dos montones ordenados y se lleva la menor.",
+        "Nunca cae al cuadrado, pero necesita memoria extra del tamaño de la lista.",
+        "Esa misma mezcla usan las bases de datos cuando los datos no caben en memoria.",
+        "Envíaselo a quien cree que una lista ordenada siempre es el caso fácil."
+      ],
+      "a": {
+        "video": "reels/algoritmos-de-ordenacion.mp4",
+        "poster": "reels/algoritmos-de-ordenacion.webp",
+        "miniatura": "reels/algoritmos-de-ordenacion-mini.webp",
+        "duracion": 56,
+        "bytes": 3013915,
+        "descripcion": "Animación sobre fondo oscuro: una lista ya ordenada que dispara el contador de pasos; barras repartidas a los lados de un pivote; un árbol de divisiones; dos curvas de coste; dos montones ordenados que se fusionan y un fichero grande que se mezcla por trozos. Termina con un móvil que dice «Sígueme».",
+        "huella": "7375977-1797518668514|307161-1797518668694"
+      },
+      "b": {
+        "video": "reels/algoritmos-de-ordenacion-juego.mp4",
+        "poster": "reels/algoritmos-de-ordenacion-juego.webp",
+        "miniatura": "reels/algoritmos-de-ordenacion-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4400674,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: una lista ya ordenada que dispara el contador de pasos; barras repartidas a los lados de un pivote; un árbol de divisiones; dos curvas de coste; dos montones ordenados que se fusionan y un fichero grande que se mezcla por trozos. Termina con un móvil que dice «Sígueme».",
+        "huella": "11483121-1797524811236|561869-1797524811452"
+      }
+    },
+    {
+      "concepto": "websockets-y-tiempo-real",
+      "titulo": "Preguntas cada segundo y casi siempre es que no",
+      "transcripcion": [
+        "Tu chat pregunta al servidor cada segundo si hay mensajes, y casi siempre la respuesta es no.",
+        "¿Por qué pregunta tanto?",
+        "Porque con HTTP clásico solo empieza el cliente: el servidor responde, pero nunca habla primero.",
+        "Sondear así obliga a elegir: preguntar poco y enterarte tarde, o mucho y gastar batería.",
+        "Es como bajar al buzón cada pocos minutos para encontrarlo casi siempre vacío y volver a subir.",
+        "Un WebSocket cambia las reglas: es una conexión que se queda abierta.",
+        "Empieza como una petición normal y se convierte en una llamada que no se cuelga.",
+        "Desde ahí, cualquiera de los dos extremos habla cuando tiene algo que decir.",
+        "Escribes un mensaje, viaja por tu conexión, y el servidor lo reenvía por la de tu contacto.",
+        "Tiene un precio: cada conexión abierta ocupa memoria en el servidor, aunque nadie hable.",
+        "Con millones de usuarios repartidos entre máquinas, hay que saber en cuál está conectado cada uno.",
+        "Cuando solo habla el servidor, a veces bastan eventos enviados sobre HTTP.",
+        "Envíaselo a quien sigue preguntando cada segundo."
+      ],
+      "a": {
+        "video": "reels/websockets-y-tiempo-real.mp4",
+        "poster": "reels/websockets-y-tiempo-real.webp",
+        "miniatura": "reels/websockets-y-tiempo-real-mini.webp",
+        "duracion": 54,
+        "bytes": 2903877,
+        "descripcion": "Animación sobre fondo oscuro: un móvil pregunta una y otra vez a un servidor y casi siempre recibe un no; un buzón vacío; un cable que se queda tendido entre los dos y por el que hablan ambos; un mensaje que el servidor reenvía a otro móvil; una barra de memoria que se llena con muchas conexiones. Termina con un móvil que dice «Sígueme».",
+        "huella": "7287585-1797415183994|329047-1797415184200"
+      },
+      "b": {
+        "video": "reels/websockets-y-tiempo-real-juego.mp4",
+        "poster": "reels/websockets-y-tiempo-real-juego.webp",
+        "miniatura": "reels/websockets-y-tiempo-real-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4363280,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: un móvil pregunta una y otra vez a un servidor y casi siempre recibe un no; un buzón vacío; un cable que se queda tendido entre los dos y por el que hablan ambos; un mensaje que el servidor reenvía a otro móvil; una barra de memoria que se llena con muchas conexiones. Termina con un móvil que dice «Sígueme».",
+        "huella": "11301356-1797415685776|650067-1797415686014"
+      }
+    },
+    {
+      "concepto": "devops-y-ci-cd",
+      "titulo": "Contratas a un experto y el muro sigue ahí",
+      "transcripcion": [
+        "Contratas a un experto en DevOps, y los fallos siguen sin dueño.",
+        "¿Qué ha fallado entonces?",
+        "Porque DevOps no es un puesto: es quitar el muro entre quien programa y quien opera.",
+        "Cuando algo se rompe, cada lado del muro intenta demostrar que la culpa es del otro equipo.",
+        "Con DevOps, quien escribe el código también lo despliega y lo mantiene.",
+        "Tampoco se busca un culpable: se pregunta cómo pudo llegar a producción algo sin probar.",
+        "Integración continua: cada cambio entra en la rama principal solo tras pasar pruebas automáticas.",
+        "Despliegue continuo: cada cambio integrado se publica en producción sin que nadie pulse un botón.",
+        "Es una meta, no un punto de partida: exige muchas pruebas y controles previos.",
+        "Entre medias está la entrega continua: todo queda listo para publicar, y una persona decide cuándo.",
+        "Además, cuanto antes se caza un error, más barato suele salir arreglarlo, y por eso las pruebas se adelantan.",
+        "Instalar herramientas nuevas sin cambiar hábitos no mejora nada: el muro sigue ahí.",
+        "Envíaselo a quien cree que DevOps es un puesto de trabajo."
+      ],
+      "a": {
+        "video": "reels/devops-y-ci-cd.mp4",
+        "poster": "reels/devops-y-ci-cd.webp",
+        "miniatura": "reels/devops-y-ci-cd-mini.webp",
+        "duracion": 57,
+        "bytes": 3090236,
+        "descripcion": "Animación sobre fondo oscuro: un muro entre quien programa y quien opera, con un fallo que rebota de un lado a otro; el muro cae y un solo peón lleva el cambio hasta producción; una cinta con arcos de pruebas, un botón y una meta. Termina con un móvil que dice «Sígueme».",
+        "huella": "7586208-1797514896633|322195-1797514896835"
+      },
+      "b": {
+        "video": "reels/devops-y-ci-cd-juego.mp4",
+        "poster": "reels/devops-y-ci-cd-juego.webp",
+        "miniatura": "reels/devops-y-ci-cd-juego-mini.webp",
+        "duracion": 57,
+        "bytes": 4536498,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: un muro entre quien programa y quien opera, con un fallo que rebota de un lado a otro; el muro cae y un solo peón lleva el cambio hasta producción; una cinta con arcos de pruebas, un botón y una meta. Termina con un móvil que dice «Sígueme».",
+        "huella": "11893055-1797545015408|624288-1797545015642"
+      }
+    },
+    {
+      "concepto": "scrum",
+      "titulo": "Se llama Master y no es el jefe",
+      "transcripcion": [
+        "En tu equipo hay un Scrum Master, y no es el jefe de nadie.",
+        "¿Entonces qué hace?",
+        "Facilita: vela por que el marco se aplique bien y protege al equipo de interrupciones externas.",
+        "Scrum es un marco de trabajo ágil que parte de una realidad incómoda: los requisitos cambian sobre la marcha.",
+        "Su nombre viene del rugby: una melé, con todo el equipo empujando a la vez.",
+        "Se trabaja en ciclos de duración fija llamados sprints, que habitualmente duran dos semanas.",
+        "Cada sprint acaba con una versión que ya se puede usar, no con una gran entrega final.",
+        "Cuatro reuniones lo articulan: planificación, reunión diaria, revisión del producto y retrospectiva.",
+        "Tres papeles: el Product Owner decide qué se construye, el equipo lo construye, y el Scrum Master facilita.",
+        "Sus intereses a veces chocan entre sí, y esa tensión es deliberada.",
+        "Nadie le dicta al equipo cómo hacer su trabajo: el propio equipo se organiza.",
+        "Su eficacia varía según el contexto: es un marco que se adapta, no una receta universal.",
+        "Envíaselo a quien llama jefe a su Scrum Master."
+      ],
+      "a": {
+        "video": "reels/scrum.mp4",
+        "poster": "reels/scrum.webp",
+        "miniatura": "reels/scrum-mini.webp",
+        "duracion": 56,
+        "bytes": 3394484,
+        "descripcion": "Animación sobre fondo oscuro: un trabajo grande que se parte en iteraciones cortas, un tablero con tareas que avanzan, una revisión al final de cada ciclo y un equipo que ajusta lo siguiente.",
+        "huella": "8641265-1797544239954|326239-1797544240160"
+      },
+      "b": {
+        "video": "reels/scrum-juego.mp4",
+        "poster": "reels/scrum-juego.webp",
+        "miniatura": "reels/scrum-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4497545,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: un trabajo grande que se parte en iteraciones cortas, un tablero con tareas que avanzan, una revisión al final de cada ciclo y un equipo que ajusta lo siguiente.",
+        "huella": "11745544-1797533953062|602662-1797533953370"
+      }
+    },
+    {
+      "concepto": "del-url-a-la-pagina",
+      "titulo": "La página no carga y no sabes dónde mirar",
+      "transcripcion": [
+        "La página no carga, y no sabes si mirar el código, los estilos o el servidor.",
+        "¿Por dónde empiezas?",
+        "Por la secuencia: entre escribir una dirección y ver la página pasan varias fases.",
+        "Primero, el navegador todavía no sabe a qué máquina tiene que preguntar.",
+        "Consulta el DNS, una agenda que traduce el nombre en la dirección del servidor.",
+        "Con esa dirección pide el documento, y según lo lee, pide también estilos, scripts e imágenes.",
+        "Cuando ya tiene lo necesario, calcula dónde va cada cosa y la dibuja en pantalla.",
+        "Tampoco acaba ahí: la página sigue viva, reaccionando a cada clic y a cada tecla.",
+        "Para eso, tres lenguajes se reparten el trabajo, como en la construcción de un edificio.",
+        "HTML es el plano; CSS, el acabado; y JavaScript, todo lo que se mueve.",
+        "Sabiendo la secuencia, sabes dónde buscar: el nombre, la descarga, los estilos o el código.",
+        "Cada respuesta del DNS se guarda un rato, y por eso un cambio de servidor tarda en notarse.",
+        "Envíaselo a quien conoce las herramientas pero no el recorrido."
+      ],
+      "a": {
+        "video": "reels/del-url-a-la-pagina.mp4",
+        "poster": "reels/del-url-a-la-pagina.webp",
+        "miniatura": "reels/del-url-a-la-pagina-mini.webp",
+        "duracion": 56,
+        "bytes": 2897576,
+        "descripcion": "Animación sobre fondo oscuro: una dirección que se descompone, una consulta de nombre que devuelve una dirección numérica, una petición que viaja al servidor y una página que se construye en el navegador.",
+        "huella": "7328230-1797528314565|325046-1797528314759"
+      },
+      "b": {
+        "video": "reels/del-url-a-la-pagina-juego.mp4",
+        "poster": "reels/del-url-a-la-pagina-juego.webp",
+        "miniatura": "reels/del-url-a-la-pagina-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4443933,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: una dirección que se descompone, una consulta de nombre que devuelve una dirección numérica, una petición que viaja al servidor y una página que se construye en el navegador.",
+        "huella": "11584825-1797537939524|649736-1797537940638"
+      }
+    },
+    {
+      "concepto": "agentes-y-herramientas",
+      "titulo": "No ejecuta nada y aun así edita tu código",
+      "transcripcion": [
+        "Un agente lee ficheros, edita tu código y lanza pruebas, pero el modelo no ejecuta nada.",
+        "¿Entonces quién lo hace?",
+        "El programa que lo rodea: el modelo solo pide, y el programa ejecuta.",
+        "Un agente es un modelo dentro de un bucle que observa, decide y actúa.",
+        "Recibe un catálogo de herramientas: el nombre de cada una y para qué sirve.",
+        "Cuando necesita una, devuelve una petición ordenada, por ejemplo: lee este fichero.",
+        "Señala el martillo y pide que alguien lo use; nunca lo agarra.",
+        "Tu programa la ejecuta, le devuelve el resultado, y el modelo decide si pide otra o contesta.",
+        "Ese es el bucle interior; solo cuando no pide nada más, vuelves a hablar tú.",
+        "Existen protocolos para ofrecerle herramientas nuevas sin reescribir el agente.",
+        "Cuidado con las descripciones vagas: si no entiende para qué sirve una herramienta, no la usa.",
+        "Además, cada poder amplía la superficie de ataque: pon una puerta de aprobación antes de ejecutar.",
+        "Envíaselo a quien cree que la IA toca sus ficheros sola."
+      ],
+      "a": {
+        "video": "reels/agentes-y-herramientas.mp4",
+        "poster": "reels/agentes-y-herramientas.webp",
+        "miniatura": "reels/agentes-y-herramientas-mini.webp",
+        "duracion": 56,
+        "bytes": 2939531,
+        "descripcion": "Animación sobre fondo oscuro: una cabeza que pide una herramienta, un anillo que la ejecuta y devuelve el resultado, dos bucles anidados, un estante al que llegan herramientas nuevas y una herramienta de etiqueta borrosa que no se elige.",
+        "huella": "7500704-1797544456867|311327-1797544457066"
+      },
+      "b": {
+        "video": "reels/agentes-y-herramientas-juego.mp4",
+        "poster": "reels/agentes-y-herramientas-juego.webp",
+        "miniatura": "reels/agentes-y-herramientas-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4500785,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: una cabeza que pide una herramienta, un anillo que la ejecuta y devuelve el resultado, dos bucles anidados, un estante al que llegan herramientas nuevas y una herramienta de etiqueta borrosa que no se elige.",
+        "huella": "11826056-1797544733651|632537-1797544733888"
+      }
     }
   ]
 }

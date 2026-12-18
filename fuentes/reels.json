@@ -35,7 +35,17 @@
     "teorema-cap",
     "tdd",
     "principios-solid",
-    "calidad-automatica-del-codigo"
+    "calidad-automatica-del-codigo",
+    "transacciones-acid",
+    "observer",
+    "colas-y-eventos",
+    "notacion-asintotica",
+    "algoritmos-de-ordenacion",
+    "websockets-y-tiempo-real",
+    "devops-y-ci-cd",
+    "scrum",
+    "del-url-a-la-pagina",
+    "agentes-y-herramientas"
   ],
   "carpetas": {
     "condiciones-de-carrera": "se-condiciones-de-carrera",
@@ -73,6 +83,16 @@
     "teorema-cap": "se-teorema-cap",
     "tdd": "se-tdd",
     "principios-solid": "se-principios-solid",
-    "calidad-automatica-del-codigo": "se-calidad-automatica"
+    "calidad-automatica-del-codigo": "se-calidad-automatica",
+    "transacciones-acid": "se-transacciones-acid",
+    "observer": "se-observer",
+    "colas-y-eventos": "se-colas-y-eventos",
+    "notacion-asintotica": "se-notacion-asintotica",
+    "algoritmos-de-ordenacion": "se-ordenacion",
+    "websockets-y-tiempo-real": "se-websockets",
+    "devops-y-ci-cd": "se-devops",
+    "scrum": "se-scrum",
+    "del-url-a-la-pagina": "se-del-url-a-la-pagina",
+    "agentes-y-herramientas": "se-agentes"
   }
 }
