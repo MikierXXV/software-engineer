@@ -1665,6 +1665,376 @@
         "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: una cabeza que pide una herramienta, un anillo que la ejecuta y devuelve el resultado, dos bucles anidados, un estante al que llegan herramientas nuevas y una herramienta de etiqueta borrosa que no se elige.",
         "huella": "11826056-1797544733651|632537-1797544733888"
       }
+    },
+    {
+      "concepto": "piramide-de-testing",
+      "titulo": "Tienes muchas pruebas y nadie las lanza",
+      "transcripcion": [
+        "Tu equipo tiene muchísimas pruebas, y nadie las lanza antes de subir un cambio.",
+        "¿Por qué no las lanzan?",
+        "Porque casi todas abren un navegador, y el resultado tarda minutos, o incluso horas.",
+        "Las pruebas automáticas convierten en un programa lo que antes comprobabas a mano.",
+        "Y se clasifican por lo que ponen a prueba, en tres niveles.",
+        "Unitarias: una sola función, como comprobar que uno más dos da tres. Son rápidas y baratas.",
+        "De integración: varias piezas juntas, como una función que consulta una base de datos.",
+        "De extremo a extremo: la aplicación entera, con un navegador que pulsa botones como una persona.",
+        "La pirámide las ordena por coste: muchas unitarias en la base, y pocas de extremo a extremo en la punta.",
+        "Así la batería entera tarda poco, y se lanza con cada cambio.",
+        "Cada nivel cubre una capa distinta, y no se sustituyen.",
+        "Eso sí, es una guía y no una ley: hay quien prefiere más integración, con forma de trofeo.",
+        "Envíaselo a quien espera una hora para saber si su cambio funciona."
+      ],
+      "a": {
+        "video": "reels/piramide-de-testing.mp4",
+        "poster": "reels/piramide-de-testing.webp",
+        "miniatura": "reels/piramide-de-testing-mini.webp",
+        "duracion": 55,
+        "bytes": 3125963,
+        "descripcion": "Animación sobre fondo oscuro: una cuadrícula de casillas de prueba sin marcar, un reloj de arena y navegadores; después tres niveles de prueba (una función, varias piezas, la aplicación entera), una pirámide de bloques con muchos pequeños en la base y pocos grandes en la punta, y un trofeo al lado como alternativa.",
+        "huella": "7807046-1797767261701|449583-1797767261993"
+      },
+      "b": {
+        "video": "reels/piramide-de-testing-juego.mp4",
+        "poster": "reels/piramide-de-testing-juego.webp",
+        "miniatura": "reels/piramide-de-testing-juego-mini.webp",
+        "duracion": 55,
+        "bytes": 4414478,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: una cuadrícula de casillas de prueba sin marcar, un reloj de arena y navegadores; después tres niveles de prueba (una función, varias piezas, la aplicación entera), una pirámide de bloques con muchos pequeños en la base y pocos grandes en la punta, y un trofeo al lado como alternativa.",
+        "huella": "11507927-1797771591607|665609-1797771591973"
+      }
+    },
+    {
+      "concepto": "diseno-de-sistemas",
+      "titulo": "Te piden que escale y no sabes qué crece",
+      "transcripcion": [
+        "En las pruebas, con poca gente, todo va bien; y con usuarios reales, empieza a fallar.",
+        "¿Qué ha cambiado?",
+        "La carga: aparecen problemas de recursos y de concurrencia que antes no se veían.",
+        "Diseñar un sistema es partir de lo sencillo, y razonar en voz alta qué pasa al crecer.",
+        "Casi todo empieza en tres capas: el cliente, el servidor y la base de datos.",
+        "El cliente muestra la interfaz; el servidor comprueba quién eres y decide qué datos devolver; la base guarda el estado.",
+        "Antes de añadir piezas, se acota: qué parte vas a diseñar, y qué dejas fuera.",
+        "Por ejemplo, en una aplicación de viajes en coche: conductores que envían su posición, y encontrar al libre más cercano.",
+        "Los pagos y las puntuaciones se quedan fuera.",
+        "Luego viene la pregunta clave: ¿crecen las lecturas, o las escrituras?",
+        "Pedir que escale no dice casi nada hasta saberlo, y las respuestas pueden ser opuestas.",
+        "Cada cuello de botella se refina por separado: no hay receta única, hay razonamiento.",
+        "Envíaselo a quien tiene pronto una entrevista de diseño de sistemas."
+      ],
+      "a": {
+        "video": "reels/diseno-de-sistemas.mp4",
+        "poster": "reels/diseno-de-sistemas.webp",
+        "miniatura": "reels/diseno-de-sistemas-mini.webp",
+        "duracion": 56,
+        "bytes": 3177460,
+        "descripcion": "Animación sobre fondo oscuro: tres cajas (cliente, servidor y base de datos) unidas por flechas; una oleada de muñecos pone en rojo el servidor; un marco recorta un trozo de un mapa con coches; dos flechas grandes, lecturas y escrituras, con una interrogación entre ellas; y dos embudos que se ensanchan.",
+        "huella": "7777472-1797690819086|322657-1797690819406"
+      },
+      "b": {
+        "video": "reels/diseno-de-sistemas-juego.mp4",
+        "poster": "reels/diseno-de-sistemas-juego.webp",
+        "miniatura": "reels/diseno-de-sistemas-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4469983,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: tres cajas (cliente, servidor y base de datos) unidas por flechas; una oleada de muñecos pone en rojo el servidor; un marco recorta un trozo de un mapa con coches; dos flechas grandes, lecturas y escrituras, con una interrogación entre ellas; y dos embudos que se ensanchan.",
+        "huella": "11612911-1797693168077|635640-1797693168445"
+      }
+    },
+    {
+      "concepto": "arrays-y-listas-enlazadas",
+      "titulo": "Insertar era instantáneo y sigue tardando",
+      "transcripcion": [
+        "Cambias tu array por una lista enlazada para insertar más rápido, y sigue tardando lo mismo.",
+        "¿No era instantáneo?",
+        "Enlazar el nodo, sí; pero antes hay que llegar a su sitio, recorriendo la lista desde el principio.",
+        "Array y lista enlazada son dos formas de guardar una secuencia, con costes opuestos.",
+        "El array pone los elementos seguidos en memoria, como una pared de casilleros.",
+        "Sabiendo dónde está el primero, cualquier posición sale de una cuenta: llegar al diez mil cuesta lo mismo que al segundo.",
+        "Pero insertar en medio obliga a desplazar todo lo que viene detrás.",
+        "La lista enlazada dispersa los nodos, y cada uno guarda un puntero al siguiente.",
+        "Es una búsqueda del tesoro: cada pista dice dónde está la próxima.",
+        "Insertar es cambiar dos punteros; llegar a la décima es pasar por las nueve anteriores.",
+        "Por eso se elige según qué operación domina: leer por posición, o insertar donde ya estás.",
+        "Y con pocos datos, el array suele ganar incluso insertando en medio.",
+        "Envíaselo a quien cree que una lista enlazada siempre inserta gratis."
+      ],
+      "a": {
+        "video": "reels/arrays-y-listas-enlazadas.mp4",
+        "poster": "reels/arrays-y-listas-enlazadas.webp",
+        "miniatura": "reels/arrays-y-listas-enlazadas-mini.webp",
+        "duracion": 54,
+        "bytes": 2950358,
+        "descripcion": "Animación sobre fondo oscuro: una fila de casilleros pasa a ser nodos unidos por flechas, un dedo recorre la lista hasta el sitio de un elemento nuevo, una pared de casilleros numerados, una balanza con dos platos y dos relojes, el del array se para antes.",
+        "huella": "7272346-1797701011650|310408-1797701011949"
+      },
+      "b": {
+        "video": "reels/arrays-y-listas-enlazadas-juego.mp4",
+        "poster": "reels/arrays-y-listas-enlazadas-juego.webp",
+        "miniatura": "reels/arrays-y-listas-enlazadas-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4352727,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: una fila de casilleros pasa a ser nodos unidos por flechas, un dedo recorre la lista hasta el sitio de un elemento nuevo, una pared de casilleros numerados, una balanza con dos platos y dos relojes, el del array se para antes.",
+        "huella": "11280914-1797743038003|639147-1797743038389"
+      }
+    },
+    {
+      "concepto": "tipos-de-bases-de-datos",
+      "titulo": "Buscas la mejor base de datos y no existe",
+      "transcripcion": [
+        "Buscas la mejor base de datos para tu producto, y esa base no existe.",
+        "¿Entonces cuál elijo?",
+        "Depende de la forma de tus datos y de las preguntas que le vas a hacer.",
+        "La relacional guarda tablas con columnas fijas, enlazadas entre sí por identificadores.",
+        "Y el propio motor impide dejar registros huérfanos, que apuntan a algo que ya no está.",
+        "Relacional no es lo mismo que SQL: SQL es un lenguaje que también ofrecen bases de otros tipos.",
+        "Bajo el nombre de no relacional caben diseños muy distintos.",
+        "Las documentales guardan objetos sin un esquema cerrado; las de clave valor, un diccionario enorme.",
+        "Las de grafos guardan nodos y sus relaciones; las de series temporales, mediciones con su hora.",
+        "Pregunta por los amigos de tus amigos: en una de grafos es una consulta natural.",
+        "En una de clave valor no se puede pedir así: tu programa trae listas y las cruza a mano.",
+        "Un buen punto de partida suele ser una relacional, y muchos productos combinan varias.",
+        "Envíaselo a quien sigue buscando la base de datos perfecta."
+      ],
+      "a": {
+        "video": "reels/tipos-de-bases-de-datos.mp4",
+        "poster": "reels/tipos-de-bases-de-datos.webp",
+        "miniatura": "reels/tipos-de-bases-de-datos-mini.webp",
+        "duracion": 54,
+        "bytes": 3051353,
+        "descripcion": "Animación sobre fondo oscuro: un podio donde suben y se caen bases de datos hasta quedar vacío; tablas enlazadas, un documento, una llave, una red de nodos y una gráfica con horas; y una red de amigos que se enciende en dos saltos frente a dos listas cruzadas a mano.",
+        "huella": "7673211-1797739755121|342737-1797739755441"
+      },
+      "b": {
+        "video": "reels/tipos-de-bases-de-datos-juego.mp4",
+        "poster": "reels/tipos-de-bases-de-datos-juego.webp",
+        "miniatura": "reels/tipos-de-bases-de-datos-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4433860,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: un podio donde suben y se caen bases de datos hasta quedar vacío; tablas enlazadas, un documento, una llave, una red de nodos y una gráfica con horas; y una red de amigos que se enciende en dos saltos frente a dos listas cruzadas a mano.",
+        "huella": "11569229-1797769028285|609975-1797769028764"
+      }
+    },
+    {
+      "concepto": "grafos-bfs-y-dfs",
+      "titulo": "Eliges la ruta más corta y llegas más tarde",
+      "transcripcion": [
+        "Tu programa elige la ruta con menos cruces, y llegas más tarde que por el camino largo.",
+        "¿Cómo puede ser?",
+        "Porque contó saltos, y uno de ellos cruzaba un río que cuesta mucho más que andar.",
+        "Un grafo modela cosas y sus relaciones: cruces unidos por calles, o amigos en una red social.",
+        "Los cruces son nodos, y las calles que los unen, aristas.",
+        "Para recorrerlo sin repetir, se apunta cada nodo ya visitado.",
+        "En profundidad, se sigue un camino hasta el fondo antes de volver atrás, con una pila.",
+        "En anchura, se avanza nivel a nivel, como una onda, con una cola.",
+        "El recorrido en anchura da el camino con menos saltos, que solo es el más corto si todas las aristas valen lo mismo.",
+        "Cuando cada arista tiene su peso, hace falta el algoritmo de Dijkstra.",
+        "Guarda el mejor coste de cada nodo, y da por definitivo el pendiente más barato.",
+        "Exige pesos que no sean negativos, y los navegadores reales usan variantes más rápidas.",
+        "Envíaselo a quien cree que menos paradas es llegar antes."
+      ],
+      "a": {
+        "video": "reels/grafos-bfs-y-dfs.mp4",
+        "poster": "reels/grafos-bfs-y-dfs.webp",
+        "miniatura": "reels/grafos-bfs-y-dfs-mini.webp",
+        "duracion": 57,
+        "bytes": 3235462,
+        "descripcion": "Animación sobre fondo oscuro: un mapa de cruces y calles con un río, donde la ruta de menos cruces llega más tarde que la larga; luego los cruces como nodos y las calles como aristas, un recorrido en profundidad con una pila y uno en anchura con una cola, pesos en las aristas y un coste que se fija nodo a nodo.",
+        "huella": "8164719-1797716323224|374525-1797716323565"
+      },
+      "b": {
+        "video": "reels/grafos-bfs-y-dfs-juego.mp4",
+        "poster": "reels/grafos-bfs-y-dfs-juego.webp",
+        "miniatura": "reels/grafos-bfs-y-dfs-juego-mini.webp",
+        "duracion": 57,
+        "bytes": 4549852,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: un mapa de cruces y calles con un río, donde la ruta de menos cruces llega más tarde que la larga; luego los cruces como nodos y las calles como aristas, un recorrido en profundidad con una pila y uno en anchura con una cola, pesos en las aristas y un coste que se fija nodo a nodo.",
+        "huella": "11890957-1797739532435|669303-1797739532805"
+      }
+    },
+    {
+      "concepto": "terminal-y-bash",
+      "titulo": "Borras unos ficheros y no están en la papelera",
+      "transcripcion": [
+        "Borras unos ficheros desde la terminal, vas a buscarlos a la papelera, y no están.",
+        "¿Dónde han ido?",
+        "A ninguna parte: la orden de borrar no usa papelera, y lo que borras desaparece para siempre.",
+        "La terminal sirve para dar órdenes al sistema escribiendo, en vez de con el ratón.",
+        "Y como en cualquier conversación, importa dónde estás: siempre hay una carpeta actual.",
+        "Cada orden actúa desde ahí: el mismo borrado, en otra carpeta, se lleva otros ficheros.",
+        "Por eso, antes de borrar con comodines, relee la orden y mira en qué carpeta estás.",
+        "Hay órdenes para listar, crear carpetas y ficheros, y entrar o salir de un directorio.",
+        "Y esas órdenes se pueden guardar en un fichero: un script de Bash es una lista de órdenes.",
+        "Recién creado es solo texto: si lo lanzas, el sistema te dice que no tienes permiso.",
+        "Le das permiso de ejecución, y lo lanzas con un punto y una barra.",
+        "Así, una tarea que repites cada día se convierte en una sola orden.",
+        "Envíaselo a quien borra desde la terminal sin mirar en qué carpeta está."
+      ],
+      "a": {
+        "video": "reels/terminal-y-bash.mp4",
+        "poster": "reels/terminal-y-bash.webp",
+        "miniatura": "reels/terminal-y-bash-mini.webp",
+        "duracion": 59,
+        "bytes": 3140246,
+        "descripcion": "Animación sobre fondo oscuro: unos ficheros se desvanecen de una carpeta y la papelera está vacía; una ventana de terminal frente a un ratón tachado; un árbol de carpetas con una chincheta que marca dónde estás; un pergamino de órdenes con un candado que se abre; y un calendario de tareas que se funde en un solo botón.",
+        "huella": "7817945-1797744911887|299825-1797744912207"
+      },
+      "b": {
+        "video": "reels/terminal-y-bash-juego.mp4",
+        "poster": "reels/terminal-y-bash-juego.webp",
+        "miniatura": "reels/terminal-y-bash-juego-mini.webp",
+        "duracion": 59,
+        "bytes": 4632475,
+        "descripcion": "Animación sobre fondo oscuro: unos ficheros se desvanecen de una carpeta y la papelera está vacía; una ventana de terminal frente a un ratón tachado; un árbol de carpetas con una chincheta que marca dónde estás; un pergamino de órdenes con un candado que se abre; y un calendario de tareas que se funde en un solo botón.",
+        "huella": "12129096-1797769263949|616407-1797769264374"
+      }
+    },
+    {
+      "concepto": "orquestacion-de-contenedores",
+      "titulo": "Se cae de madrugada y nadie se levanta",
+      "transcripcion": [
+        "Se cae un contenedor de madrugada, y en segundos ya hay otro en su lugar, sin que nadie haga nada.",
+        "¿Quién lo ha levantado?",
+        "El orquestador: compara lo que hay con lo que pediste, y corrige la diferencia.",
+        "Con un contenedor basta lanzarlo a mano; con decenas, repartidos en varios servidores, ya no.",
+        "Un orquestador convierte varias máquinas en un clúster, y decide dónde corre cada contenedor.",
+        "No le das órdenes paso a paso: declaras el estado que quieres, por ejemplo tres réplicas de una imagen.",
+        "Como un termostato: fijas veintiún grados, y él trabaja sin parar para que la habitación coincida.",
+        "Unas máquinas gobiernan el clúster y guardan su estado; las demás ejecutan el trabajo.",
+        "Además crea una red privada, que reparte las peticiones entre las réplicas.",
+        "Ese reparto es básico: no sustituye a un balanceador completo.",
+        "Y una sola máquina al mando es un punto de fallo: en producción se usan varias.",
+        "Kubernetes es hoy el estándar; hay otros más sencillos de aprender.",
+        "Envíaselo a quien reinicia sus contenedores a mano."
+      ],
+      "a": {
+        "video": "reels/orquestacion-de-contenedores.mp4",
+        "poster": "reels/orquestacion-de-contenedores.webp",
+        "miniatura": "reels/orquestacion-de-contenedores-mini.webp",
+        "duracion": 55,
+        "bytes": 3257117,
+        "descripcion": "Animación sobre fondo oscuro: una luna y tres cajas numeradas, una se apaga y aparece otra en su sitio; una balanza que se equilibra al añadir una caja; decenas de cajas sobre varias máquinas y una mano que no da abasto; las máquinas se unen en un clúster; un papel con tres réplicas; un termostato a veintiún grados; una máquina con corona y otras con engranajes; una red que reparte peticiones; un balanceador con un corazón que la red no tiene; la corona que cae y tres coronas; y un timón grande con dos pequeños.",
+        "huella": "7957064-1797748717868|284992-1797748718173"
+      },
+      "b": {
+        "video": "reels/orquestacion-de-contenedores-juego.mp4",
+        "poster": "reels/orquestacion-de-contenedores-juego.webp",
+        "miniatura": "reels/orquestacion-de-contenedores-juego-mini.webp",
+        "duracion": 55,
+        "bytes": 4482230,
+        "descripcion": "Animación sobre fondo oscuro: una luna y tres cajas numeradas, una se apaga y aparece otra en su sitio; una balanza que se equilibra al añadir una caja; decenas de cajas sobre varias máquinas y una mano que no da abasto; las máquinas se unen en un clúster; un papel con tres réplicas; un termostato a veintiún grados; una máquina con corona y otras con engranajes; una red que reparte peticiones; un balanceador con un corazón que la red no tiene; la corona que cae y tres coronas; y un timón grande con dos pequeños.",
+        "huella": "11720004-1797747884933|615535-1797747885281"
+      }
+    },
+    {
+      "concepto": "strategy",
+      "titulo": "Añades un ataque y tocas la función de todos",
+      "transcripcion": [
+        "Cada vez que añades un ataque a tu juego, tienes que tocar la misma función gigante.",
+        "¿Y si la ordenas mejor?",
+        "Ordenarla solo disfraza el problema: cada ataque nuevo sigue obligando a editar ese código central.",
+        "El patrón Strategy separa qué se hace de cómo se hace.",
+        "Cada variante va en su propia pieza: la espada en una, la lanza en otra.",
+        "Todas cumplen el mismo contrato: una operación, atacar, que cada una hace a su manera.",
+        "El personaje solo guarda una referencia a su arma, y le delega el golpe sin saber cuál es.",
+        "Para cambiar su forma de atacar, le das otra arma, incluso en mitad de la partida.",
+        "Un ataque nuevo es una pieza más, y la función que los ejecuta ya no se toca.",
+        "Además, cada estrategia se prueba por separado.",
+        "Ojo cuando los efectos se combinan: una estrategia por combinación se dispara; mejor componer varias pequeñas.",
+        "Y en lenguajes donde una función es un valor, basta con pasar una función: es el mismo patrón.",
+        "Envíaselo a quien tiene un condicional de cien ramas."
+      ],
+      "a": {
+        "video": "reels/strategy.mp4",
+        "poster": "reels/strategy.webp",
+        "miniatura": "reels/strategy-mini.webp",
+        "duracion": 53,
+        "bytes": 2847117,
+        "descripcion": "Animación sobre fondo oscuro: un rollo de papel gigante con muchas ramas al que cada ataque nuevo añade una más; el rollo se parte en «qué» y «cómo»; una espada, una lanza y un hacha en piezas con el mismo enchufe; un personaje que sostiene una pieza sin mirar qué arma lleva y la cambia en pleno combate.",
+        "huella": "7160450-1797752712798|285532-1797752713111"
+      },
+      "b": {
+        "video": "reels/strategy-juego.mp4",
+        "poster": "reels/strategy-juego.webp",
+        "miniatura": "reels/strategy-juego-mini.webp",
+        "duracion": 53,
+        "bytes": 4204058,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: un rollo de papel gigante con muchas ramas al que cada ataque nuevo añade una más; el rollo se parte en «qué» y «cómo»; una espada, una lanza y un hacha en piezas con el mismo enchufe; un personaje que sostiene una pieza sin mirar qué arma lleva y la cambia en pleno combate.",
+        "huella": "10992823-1797753104567|616160-1797753104900"
+      }
+    },
+    {
+      "concepto": "replicacion-y-sharding",
+      "titulo": "Publicas un comentario y no aparece",
+      "transcripcion": [
+        "Publicas un comentario, recargas la página, y tu comentario no aparece.",
+        "¿No se ha guardado?",
+        "Sí, pero has leído de una copia que todavía no se había puesto al día.",
+        "Cuando una base de datos se queda corta, puedes darle más máquina, o repartir el trabajo entre varias.",
+        "Lo primero tiene un techo; lo segundo se hace de dos maneras.",
+        "Con réplicas de lectura, un servidor principal recibe todas las escrituras, y las réplicas copian sus cambios.",
+        "Las consultas se reparten entre las copias, sin estorbar a quien escribe.",
+        "El precio es el retraso: una réplica puede ir de milisegundos a segundos por detrás.",
+        "La otra manera es el sharding: repartir los propios datos entre varios servidores.",
+        "Una regla decide a qué servidor va cada dato: por ejemplo, los usuarios de cada región.",
+        "Si la regla reparte mal, un servidor se ahoga mientras los demás descansan.",
+        "Como una biblioteca: copias del mismo libro en varias sucursales, o la novela en un local y la ciencia en otro.",
+        "Envíaselo a quien lee de una réplica justo después de escribir."
+      ],
+      "a": {
+        "video": "reels/replicacion-y-sharding.mp4",
+        "poster": "reels/replicacion-y-sharding.webp",
+        "miniatura": "reels/replicacion-y-sharding-mini.webp",
+        "duracion": 57,
+        "bytes": 3099810,
+        "descripcion": "Animación sobre fondo oscuro: una página con comentarios en la que el nuevo desaparece tras recargar; un cilindro principal con dos réplicas que copian con retraso y un reloj; los datos repartidos en tres servidores según la región; y una biblioteca con el mismo libro en tres sucursales o con novela y ciencia en locales distintos.",
+        "huella": "7689978-1797768806424|296752-1797768806830"
+      },
+      "b": {
+        "video": "reels/replicacion-y-sharding-juego.mp4",
+        "poster": "reels/replicacion-y-sharding-juego.webp",
+        "miniatura": "reels/replicacion-y-sharding-juego-mini.webp",
+        "duracion": 57,
+        "bytes": 4460313,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: una página con comentarios en la que el nuevo desaparece tras recargar; un cilindro principal con dos réplicas que copian con retraso y un reloj; los datos repartidos en tres servidores según la región; y una biblioteca con el mismo libro en tres sucursales o con novela y ciencia en locales distintos.",
+        "huella": "11473656-1797755480682|543038-1797755481012"
+      }
+    },
+    {
+      "concepto": "atencion-y-transformers",
+      "titulo": "Palabras muy lejos y no pierde el hilo",
+      "transcripcion": [
+        "En la frase «el gato se quedó en casa porque hacía frío y estaba cansado», el modelo sabe quién estaba cansado.",
+        "¿Cómo lo sabe?",
+        "Porque cada palabra se fija en todas las demás de la frase, con más o menos fuerza.",
+        "Eso es la atención, la pieza central de los transformers.",
+        "Las redes de antes leían palabra a palabra, y el vínculo con algo lejano tendía a perderse.",
+        "En dos mil diecisiete, el transformer dejó de leer en orden y se apoyó solo en la atención.",
+        "Para cada palabra, calcula un peso respecto a todas las demás.",
+        "Como subrayar el resto de la frase con distinta intensidad, según cuánto te ayuda a entenderla.",
+        "Así, cansado queda unido a gato, aunque estén lejos.",
+        "Y como ve la frase entera a la vez, se puede calcular en paralelo.",
+        "Al generar texto, eso sí, cada palabra solo mira las anteriores: las siguientes aún no existen.",
+        "Ojo: esos pesos no explican cómo razona el modelo; son parte del cálculo, y cambian en cada capa.",
+        "Envíaselo a quien todavía no sabe qué es la atención."
+      ],
+      "a": {
+        "video": "reels/atencion-y-transformers.mp4",
+        "poster": "reels/atencion-y-transformers.webp",
+        "miniatura": "reels/atencion-y-transformers-mini.webp",
+        "duracion": 55,
+        "bytes": 3560764,
+        "descripcion": "Animación sobre fondo oscuro: la frase «el gato se quedó en casa porque hacía frío y estaba cansado» escrita en fichas de palabra, con un hilo naranja que une «cansado» con «gato»; hilos de distinto grosor que salen de una ficha a todas las demás; una cinta que lee las fichas una a una mientras el hilo de «gato» se deshilacha; el año 2017 y todas las fichas a la vez; pesos numéricos de ejemplo; un subrayador que pasa por la frase con distinta intensidad; el hilo grueso entre «cansado» y «gato»; destellos simultáneos en todas las fichas; fichas nuevas que solo miran a su izquierda; y tres capas apiladas con hilos de otro grosor bajo un rótulo «explicación» tachado.",
+        "huella": "8903578-1797770995163|347141-1797770995487"
+      },
+      "b": {
+        "video": "reels/atencion-y-transformers-juego.mp4",
+        "poster": "reels/atencion-y-transformers-juego.webp",
+        "miniatura": "reels/atencion-y-transformers-juego-mini.webp",
+        "duracion": 55,
+        "bytes": 4760168,
+        "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: la frase «el gato se quedó en casa porque hacía frío y estaba cansado» escrita en fichas de palabra, con un hilo naranja que une «cansado» con «gato»; hilos de distinto grosor que salen de una ficha a todas las demás; una cinta que lee las fichas una a una mientras el hilo de «gato» se deshilacha; el año 2017 y todas las fichas a la vez; pesos numéricos de ejemplo; un subrayador que pasa por la frase con distinta intensidad; el hilo grueso entre «cansado» y «gato»; destellos simultáneos en todas las fichas; fichas nuevas que solo miran a su izquierda; y tres capas apiladas con hilos de otro grosor bajo un rótulo «explicación» tachado.",
+        "huella": "12359242-1797771207016|636244-1797771207420"
+      }
     }
   ]
 }

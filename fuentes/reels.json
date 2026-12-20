@@ -45,7 +45,17 @@
     "devops-y-ci-cd",
     "scrum",
     "del-url-a-la-pagina",
-    "agentes-y-herramientas"
+    "agentes-y-herramientas",
+    "piramide-de-testing",
+    "diseno-de-sistemas",
+    "arrays-y-listas-enlazadas",
+    "tipos-de-bases-de-datos",
+    "grafos-bfs-y-dfs",
+    "terminal-y-bash",
+    "orquestacion-de-contenedores",
+    "strategy",
+    "replicacion-y-sharding",
+    "atencion-y-transformers"
   ],
   "carpetas": {
     "condiciones-de-carrera": "se-condiciones-de-carrera",
@@ -93,6 +103,16 @@
     "devops-y-ci-cd": "se-devops",
     "scrum": "se-scrum",
     "del-url-a-la-pagina": "se-del-url-a-la-pagina",
-    "agentes-y-herramientas": "se-agentes"
+    "agentes-y-herramientas": "se-agentes",
+    "piramide-de-testing": "se-piramide-de-testing",
+    "diseno-de-sistemas": "se-diseno-de-sistemas",
+    "arrays-y-listas-enlazadas": "se-arrays-y-listas",
+    "tipos-de-bases-de-datos": "se-tipos-de-bases-de-datos",
+    "grafos-bfs-y-dfs": "se-grafos",
+    "terminal-y-bash": "se-terminal",
+    "orquestacion-de-contenedores": "se-orquestacion",
+    "strategy": "se-strategy",
+    "replicacion-y-sharding": "se-replicacion",
+    "atencion-y-transformers": "se-transformers"
   }
 }
