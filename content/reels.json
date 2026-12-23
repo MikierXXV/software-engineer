@@ -2035,6 +2035,376 @@
         "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: la frase «el gato se quedó en casa porque hacía frío y estaba cansado» escrita en fichas de palabra, con un hilo naranja que une «cansado» con «gato»; hilos de distinto grosor que salen de una ficha a todas las demás; una cinta que lee las fichas una a una mientras el hilo de «gato» se deshilacha; el año 2017 y todas las fichas a la vez; pesos numéricos de ejemplo; un subrayador que pasa por la frase con distinta intensidad; el hilo grueso entre «cansado» y «gato»; destellos simultáneos en todas las fichas; fichas nuevas que solo miran a su izquierda; y tres capas apiladas con hilos de otro grosor bajo un rótulo «explicación» tachado.",
         "huella": "12359242-1797771207016|636244-1797771207420"
       }
+    },
+    {
+      "concepto": "cascada-y-agil",
+      "titulo": "Entregas lo pedido y el cliente lo rechaza",
+      "transcripcion": [
+        "Un año de trabajo, entregado tal como se pidió, y el cliente lo rechaza.",
+        "¿Qué fase falló?",
+        "Ninguna: el proyecto iba en cascada, y el cliente no vio nada hasta el final.",
+        "La cascada avanza por fases, requisitos, diseño, programación y pruebas, sin volver atrás.",
+        "Nació en la fabricación, donde cambiar un diseño ya en marcha es carísimo.",
+        "Pero al programar, cambiar es barato, y esa rigidez se vuelve el problema.",
+        "Lo ágil trabaja en iteraciones cortas: cada una entrega lo imprescindible para que funcione.",
+        "Como pasar de patinete a bici, a moto y a coche: en cada paso ya te mueves.",
+        "Al cerrar cada vuelta, el cliente lo prueba, y si el rumbo era malo, se corrige pronto.",
+        "Ojo: si el cliente nunca lo prueba, es una cascada disfrazada.",
+        "Y la cascada sigue encajando con requisitos estables y un encargo corto y cerrado.",
+        "Ninguna garantiza el éxito: pesa más la gente que el método.",
+        "Envíaselo a quien lleva un año sin enseñarle nada a su cliente."
+      ],
+      "a": {
+        "video": "reels/cascada-y-agil.mp4",
+        "poster": "reels/cascada-y-agil.webp",
+        "miniatura": "reels/cascada-y-agil-mini.webp",
+        "duracion": 53,
+        "bytes": 3096274,
+        "descripcion": "Animación sobre fondo oscuro: una caja con lazo que el cliente aparta con una cruz; una escalera de cuatro fases por la que baja una caja; una cadena de montaje; tres bucles cortos con una caja que ya funciona; un patinete que se convierte en bici, moto y coche; el cliente probando una caja; la escalera con un antifaz; y una balanza en la que tres personas pesan más que un libro.",
+        "huella": "7767544-1797931033355|348164-1797931033756"
+      },
+      "b": {
+        "video": "reels/cascada-y-agil-juego.mp4",
+        "poster": "reels/cascada-y-agil-juego.webp",
+        "miniatura": "reels/cascada-y-agil-juego-mini.webp",
+        "duracion": 53,
+        "bytes": 4771438,
+        "descripcion": "Versión en pixel-art de videojuego: cuatro cartas que se desbloquean en casillas (una escalera, un engranaje, una flecha circular y una rueda) y sellos de «rechazado», «lo prueba» y «disfrazada»; la historia es la de una caja entregada que el cliente aparta, una escalera de fases, bucles cortos con una caja que funciona y un patinete que se convierte en coche.",
+        "huella": "12535277-1797989372501|650119-1797989373391"
+      }
+    },
+    {
+      "concepto": "refactorizacion-y-code-smells",
+      "titulo": "Ordenas el código y ahora falla",
+      "transcripcion": [
+        "Ordenas una función, de paso arreglas un fallo, y ahora algo se rompe.",
+        "¿Qué lo ha roto?",
+        "No lo sabes: mezclaste dos cambios distintos en uno solo.",
+        "Refactorizar es cambiar cómo está construido el código por dentro sin cambiar lo que hace.",
+        "Las mismas entradas dan las mismas salidas: quien lo usa no nota nada.",
+        "Como ordenar un taller: salen las mismas piezas, pero ahora encuentras cada herramienta.",
+        "Arreglar un fallo o añadir una función cambia lo que hace: eso ya no es refactorizar.",
+        "Primero se ordena, y luego se arregla.",
+        "Y para saber que nada cambió, mirarlo no basta: hacen falta pruebas automáticas que lo comprueben.",
+        "Las señales de que conviene hacerlo se llaman olores del código: son síntomas, no errores.",
+        "Por ejemplo, una función con cinco datos sueltos que nadie sabe qué significan.",
+        "Cada olor tiene su receta conocida: aquí, agrupar esos datos en objetos con nombre.",
+        "Envíaselo a quien arregla y ordena en el mismo cambio."
+      ],
+      "a": {
+        "video": "reels/refactorizacion-y-code-smells.mp4",
+        "poster": "reels/refactorizacion-y-code-smells.webp",
+        "miniatura": "reels/refactorizacion-y-code-smells-mini.webp",
+        "duracion": 58,
+        "bytes": 3229749,
+        "descripcion": "Animación sobre fondo oscuro: bloques que se recolocan junto a un parche y una marca que pasa de correcta a error; dos paquetes atados en uno con una interrogación; una caja negra que se reordena por dentro y no cambia por fuera; una entrada 3 y una salida 6 idénticas antes y después; un taller que pasa de revuelto a ordenado; una salida que cambia de 6 a 7; los dos paquetes separados y numerados; una red de seguridad de casillas; tres ondas de olor; cinco datos sueltos; y dos cajas con nombre que los agrupan.",
+        "huella": "8196028-1797971783697|349089-1797971784129"
+      },
+      "b": {
+        "video": "reels/refactorizacion-y-code-smells-juego.mp4",
+        "poster": "reels/refactorizacion-y-code-smells-juego.webp",
+        "miniatura": "reels/refactorizacion-y-code-smells-juego-mini.webp",
+        "duracion": 58,
+        "bytes": 4565721,
+        "descripcion": "Versión en pixel-art de videojuego: cuatro cartas que se desbloquean en casillas (un cubo, una llave inglesa, una red y unas ondas) y sellos de «roto», «igual» y «primero»; la historia es la de ordenar sin cambiar lo que hace el código, separado de arreglar y de ampliar.",
+        "huella": "11787190-1797989799618|654352-1797989800135"
+      }
+    },
+    {
+      "concepto": "iam-y-minimo-privilegio",
+      "titulo": "Permiso para todo y se llevan las facturas",
+      "transcripcion": [
+        "Para que tu servicio de subir fotos no diera errores, le diste permiso para todo.",
+        "¿Qué puede salir mal?",
+        "Que alguien lo compromete, y con esas mismas credenciales lee también las facturas.",
+        "En la nube, cada operación se decide con cuatro preguntas: quién, qué acción, sobre qué recurso y en qué condiciones.",
+        "Y todo está denegado, salvo lo que una política permita expresamente.",
+        "Si un permiso y una denegación chocan, gana la denegación.",
+        "El mínimo privilegio da a cada pieza solo lo que necesita: al servicio de fotos, guardar fotos, y nada más.",
+        "Así, si lo comprometen, el daño se queda en las fotos.",
+        "Como la tarjeta de un hotel: abre tu habitación, no todas, y deja de funcionar al irte.",
+        "Mejor aún, un rol que el servicio asume un rato, con credenciales que caducan solas.",
+        "Las claves fijas, guardadas en un fichero, son las que más se filtran.",
+        "Empieza cerrado, y abre solo lo justo cuando algo lo pida.",
+        "Envíaselo a quien da permisos de administrador por si acaso."
+      ],
+      "a": {
+        "video": "reels/iam-y-minimo-privilegio.mp4",
+        "poster": "reels/iam-y-minimo-privilegio.webp",
+        "miniatura": "reels/iam-y-minimo-privilegio-mini.webp",
+        "duracion": 56,
+        "bytes": 3098124,
+        "descripcion": "Animación sobre fondo oscuro: un servicio de fotos con una llave maestra enorme y todas las puertas abiertas; una figura encapuchada que abre el cajón de facturas; cuatro casillas (quién, acción, recurso y condición); un pasillo de puertas cerradas donde solo una se abre; dos papeles que chocan sobre una puerta; una llave pequeña que solo abre el cajón de fotos; una tarjeta de hotel que abre una habitación; un servicio con gorra y reloj de arena; una llave dentro de una hoja que gotea; y puertas cerradas que se abren una a una.",
+        "huella": "7519074-1797937400617|310749-1797937400925"
+      },
+      "b": {
+        "video": "reels/iam-y-minimo-privilegio-juego.mp4",
+        "poster": "reels/iam-y-minimo-privilegio-juego.webp",
+        "miniatura": "reels/iam-y-minimo-privilegio-juego-mini.webp",
+        "duracion": 56,
+        "bytes": 4538464,
+        "descripcion": "Versión en pixel-art de videojuego: cuatro cartas que se desbloquean en casillas (una llave, una interrogación, una tarjeta y una gorra) y sellos de «facturas», «solo fotos» y «filtrada»; la historia es la de un servicio con permiso para todo y la de darle solo lo que necesita.",
+        "huella": "11640332-1797976667641|619551-1797976668046"
+      }
+    },
+    {
+      "concepto": "infraestructura-como-codigo",
+      "titulo": "Dos entornos iguales y solo uno falla",
+      "transcripcion": [
+        "Montas a mano un entorno de pruebas igual al real, y lo que funciona en uno falla en el otro.",
+        "¿Qué es distinto?",
+        "Un puerto que nadie abrió, y nadie sabe quién cambió qué, ni cuándo.",
+        "La infraestructura como código describe servidores, redes y discos en ficheros de texto.",
+        "Esos ficheros se guardan junto al código: tienen historial, autor y revisión antes de aplicarse.",
+        "Y repetir un entorno es aplicar otra vez la misma definición: sale idéntico.",
+        "Como el plano de un edificio: con él, cualquiera levanta el mismo edificio otra vez.",
+        "No escribes los pasos, sino cómo debe quedar: un servidor con tanta memoria, en tal región.",
+        "La herramienta compara eso con lo que ya existe, y calcula qué crear, cambiar o borrar.",
+        "Antes de tocar nada, te enseña el plan.",
+        "Ojo: aplicarlo sin leerlo puede borrar un recurso que no era.",
+        "Y las contraseñas nunca van en esos ficheros: acabarían en el repositorio.",
+        "Envíaselo a quien todavía monta sus servidores a clics."
+      ],
+      "a": {
+        "video": "reels/infraestructura-como-codigo.mp4",
+        "poster": "reels/infraestructura-como-codigo.webp",
+        "miniatura": "reels/infraestructura-como-codigo-mini.webp",
+        "duracion": 54,
+        "bytes": 3001729,
+        "descripcion": "Animación sobre fondo oscuro: dos servidores gemelos, uno con una marca correcta y otro con una cruz; un puerto abierto en uno y cerrado en el otro; una hoja de texto de la que salen un servidor, una red y un disco; una línea de tiempo de versiones con autor y revisión; dos servidores idénticos a partir de la misma hoja; un plano que levanta dos edificios iguales; una ficha de servidor; una balanza con tres marcas; una lista de plan; un recurso equivocado que se borra; y una llave que no entra en la hoja y va a una caja fuerte.",
+        "huella": "7447904-1797940553202|311640-1797940553551"
+      },
+      "b": {
+        "video": "reels/infraestructura-como-codigo-juego.mp4",
+        "poster": "reels/infraestructura-como-codigo-juego.webp",
+        "miniatura": "reels/infraestructura-como-codigo-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4467370,
+        "descripcion": "Versión en pixel-art de videojuego: cuatro cartas que se desbloquean en casillas (un enchufe, una hoja, un reloj y una regla) y sellos de «falla», «idéntico» y «borrado»; la historia es la de dos entornos montados a mano que difieren por un puerto, y de la definición en ficheros que los hace iguales.",
+        "huella": "11363845-1797990491608|630134-1797990492160"
+      }
+    },
+    {
+      "concepto": "humano-en-el-bucle",
+      "titulo": "Lo delegas todo y ya no entiendes tu programa",
+      "transcripcion": [
+        "Le dejas todo a un agente, y acabas sin entender tu propio programa.",
+        "¿Hay que revisarlo todo, entonces?",
+        "Tampoco: hay dos grados de control.",
+        "Estar en el bucle es dar el visto bueno a cada paso, como al conversar con un asistente.",
+        "Estar sobre el bucle es diseñar el flujo, vigilarlo, y entrar solo en momentos fijados.",
+        "Como el piloto automático: no confirmas cada corrección, pero pilotas el despegue y el aterrizaje.",
+        "Primer hito: la tarea se para hasta que alguien aprueba la especificación.",
+        "Así se corrigen decisiones antes de que exista una sola línea de código.",
+        "Segundo hito: revisar las pruebas, porque una prueba mal planteada da falsa seguridad.",
+        "Esos puntos se configuran: por ejemplo, una revisión al final.",
+        "Cuanta más autonomía le das, más límites y más revisión necesita.",
+        "Y lo trivial puede saltarse el proceso: aplicarlo a todo sería excesivo.",
+        "Envíaselo a quien deja a su agente trabajando toda la noche sin mirar."
+      ],
+      "a": {
+        "video": "reels/humano-en-el-bucle.mp4",
+        "poster": "reels/humano-en-el-bucle.webp",
+        "miniatura": "reels/humano-en-el-bucle-mini.webp",
+        "duracion": 54,
+        "bytes": 3146018,
+        "descripcion": "Animación sobre fondo oscuro: un agente que trabaja solo en un bucle mientras una persona de espaldas mira un programa con una interrogación; dos círculos de bucle con una persona dentro y otra encima; un ✓ en cada paso; unos prismáticos y dos marcas de hito; un avión con piloto automático; una barrera que sube al aprobar una hoja de especificación; una corrección en naranja sobre una página vacía; una hoja de pruebas con una grieta; un dial de autonomía y una valla que crece; y una tarea pequeña que pasa por un atajo.",
+        "huella": "7921137-1797951354285|348244-1797951354670"
+      },
+      "b": {
+        "video": "reels/humano-en-el-bucle-juego.mp4",
+        "poster": "reels/humano-en-el-bucle-juego.webp",
+        "miniatura": "reels/humano-en-el-bucle-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4621988,
+        "descripcion": "Versión en pixel-art de videojuego: cuatro cartas que se desbloquean en casillas (una flecha circular, un avión, una hoja y una casilla marcada) y sellos de «sin saber», «sobre» y «falsa»; la historia es la de dos grados de control sobre un agente que trabaja en bucle.",
+        "huella": "11827506-1797976891001|662927-1797976891670"
+      }
+    },
+    {
+      "concepto": "cdn",
+      "titulo": "Aguanta el tráfico y aun así va lenta",
+      "transcripcion": [
+        "Tu servidor aguanta todo el tráfico, y aun así, desde otro continente, la página va lenta.",
+        "¿Por qué, si no está saturado?",
+        "Por la distancia: cada petición recorre miles de kilómetros de ida y vuelta.",
+        "Una CDN, una red de entrega de contenido, pone nodos con copias cerca de cada usuario.",
+        "Como una tienda de barrio que guarda lo más pedido, sin ir siempre al almacén central.",
+        "La primera persona de una zona pide un vídeo: el nodo no lo tiene, y lo trae del origen.",
+        "Desde entonces, sus vecinos lo reciben del nodo, a un paso.",
+        "Gana quien lo ve, y gana el origen, que recibe mucho menos tráfico.",
+        "Sirve para lo que todos piden igual: vídeos, imágenes y estilos.",
+        "Ojo: si cambias el original, los nodos sirven la copia vieja hasta que caduque o la purgues.",
+        "Y es un eslabón más: si la red cae, tu servidor puede estar sano y nadie lo ve.",
+        "Conviene saber apagarla deprisa y servir desde el origen.",
+        "Envíaselo a quien sirve sus imágenes desde un solo país."
+      ],
+      "a": {
+        "video": "reels/cdn.mp4",
+        "poster": "reels/cdn.webp",
+        "miniatura": "reels/cdn-mini.webp",
+        "duracion": 57,
+        "bytes": 3234778,
+        "descripcion": "Animación sobre fondo oscuro: un servidor en un continente y una persona en otro ante una página que carga despacio; una petición que va y vuelve; un mapa que se llena de nodos con copias; una tienda de barrio y un almacén lejano; un nodo que se llena con la primera petición y sirve a los vecinos; una imagen antigua que los nodos siguen sirviendo; una cadena que se rompe; y un interruptor que deja el camino directo al origen.",
+        "huella": "8067868-1797975989264|380566-1797975989598"
+      },
+      "b": {
+        "video": "reels/cdn-juego.mp4",
+        "poster": "reels/cdn-juego.webp",
+        "miniatura": "reels/cdn-juego-mini.webp",
+        "duracion": 57,
+        "bytes": 4641617,
+        "descripcion": "Versión en pixel-art de videojuego: cuatro cartas que se desbloquean en casillas (un servidor, una torre, una tienda y una hoja doble) y sellos de «lenta», «al lado» y «vieja»; la historia es la de una red que pone copias cerca de cada usuario.",
+        "huella": "11873080-1797991178475|649496-1797991179400"
+      }
+    },
+    {
+      "concepto": "factory-y-abstract-factory",
+      "titulo": "Una moneda moderna en un nivel clásico",
+      "transcripcion": [
+        "En tu juego aparece una moneda moderna en un nivel de estilo clásico.",
+        "¿Quién la ha creado?",
+        "Cualquiera: cada parte del código crea sus objetos por su cuenta, con la clase que le parece.",
+        "El patrón Factory reúne en un solo sitio la decisión de qué clase crear.",
+        "El juego ya no construye enemigos: se los pide a una factoría.",
+        "Una factoría los da al azar, otra solo da los difíciles, otra solo bombas.",
+        "Para subir la dificultad, le entregas otra factoría, y el resto del juego no se toca.",
+        "La versión abstracta va más allá: crea familias de objetos que deben ir juntos.",
+        "La factoría clásica da bloques y monedas clásicos; la moderna, los dos modernos.",
+        "Así, los estilos no se mezclan: cada factoría devuelve siempre el suyo.",
+        "Una pieza que varía pide una factoría; varias piezas que cambian a la vez, la abstracta.",
+        "Ojo: si crear algo es sencillo, tantas clases no compensan.",
+        "Envíaselo a quien crea sus enemigos en cien sitios distintos."
+      ],
+      "a": {
+        "video": "reels/factory-y-abstract-factory.mp4",
+        "poster": "reels/factory-y-abstract-factory.webp",
+        "miniatura": "reels/factory-y-abstract-factory-mini.webp",
+        "duracion": 52,
+        "bytes": 3131675,
+        "descripcion": "Animación sobre fondo oscuro: un nivel clásico con una moneda moderna que desentona; varias manos que sacan piezas distintas de cajones distintos; una máquina factoría con una ventanilla; un mando que pide un enemigo y recibe uno; tres máquinas (dado, ogro y bomba); una máquina doble que suelta bloque y moneda; la factoría clásica y la moderna con sus piezas; dos niveles coherentes; y una moneda sola rodeada de una torre de máquinas.",
+        "huella": "7851426-1797955284856|410157-1797955285186"
+      },
+      "b": {
+        "video": "reels/factory-y-abstract-factory-juego.mp4",
+        "poster": "reels/factory-y-abstract-factory-juego.webp",
+        "miniatura": "reels/factory-y-abstract-factory-juego-mini.webp",
+        "duracion": 52,
+        "bytes": 4550482,
+        "descripcion": "Versión en pixel-art de videojuego: cuatro cartas que se desbloquean en casillas (una máquina, un dado, una cinta y una moneda) y sellos de «mezclado», «siempre» y «sobran»; la historia es la de una factoría que decide qué se crea y de su versión abstracta para familias de objetos.",
+        "huella": "11563040-1797977116921|719185-1797977117393"
+      }
+    },
+    {
+      "concepto": "funciones-hash-y-colisiones",
+      "titulo": "Solo veintitrés personas y dos cumplen el mismo día",
+      "transcripcion": [
+        "Con veintitrés personas, ya hay un cincuenta por ciento de que dos cumplan años el mismo día.",
+        "¿Tan pocas?",
+        "Sí, porque no se compara cada persona con una fecha: se comparan todas con todas.",
+        "Con cincuenta personas, ya pasa del noventa por ciento.",
+        "Una función hash hace algo parecido: convierte cualquier dato en una huella de tamaño fijo.",
+        "Hay más datos que huellas, así que dos distintos acaban con la misma: una colisión.",
+        "En una tabla, no es grave: dos claves se disputan una casilla.",
+        "Pero en seguridad, dos ficheros con la misma huella permiten hacer pasar uno por el otro.",
+        "En dos mil diecisiete se logró con un algoritmo muy usado, que hubo que abandonar.",
+        "Ojo con confundirlo: crear un fichero para una huella dada sigue sin ser práctico.",
+        "Y eso se aprovecha: calcular una huella es trivial; buscar una con cierta forma exige probar y probar.",
+        "Es la prueba de trabajo: cuesta encontrarla, y comprobarla es un solo cálculo.",
+        "Envíaselo a quien no cree que veintitrés personas basten."
+      ],
+      "a": {
+        "video": "reels/funciones-hash-y-colisiones.mp4",
+        "poster": "reels/funciones-hash-y-colisiones.webp",
+        "miniatura": "reels/funciones-hash-y-colisiones-mini.webp",
+        "duracion": 61,
+        "bytes": 3788302,
+        "descripcion": "Animación sobre fondo oscuro: una sala con veintitrés personas y dos que comparten día de cumpleaños; una red densa de hilos entre todas las parejas; la sala que crece a cincuenta con una barra que llena hasta noventa por ciento; una máquina que convierte un libro, una foto y una letra en huellas del mismo tamaño; muchos objetos y pocos casilleros con dos en el mismo; dos ficheros con la misma huella, uno malo que entra por la puerta; una huella con candado y una montaña de intentos; una balanza de un paso frente a una pila de dados; y un sello sobre un sobre que se comprueba al instante.",
+        "huella": "9891819-1797957092627|548747-1797957092913"
+      },
+      "b": {
+        "video": "reels/funciones-hash-y-colisiones-juego.mp4",
+        "poster": "reels/funciones-hash-y-colisiones-juego.webp",
+        "miniatura": "reels/funciones-hash-y-colisiones-juego-mini.webp",
+        "duracion": 61,
+        "bytes": 5261070,
+        "descripcion": "Versión en pixel-art de videojuego: cuatro cartas que se desbloquean en casillas (una tarta, una huella, un cajón y un sobre) y sellos de «50 %», «todas» y «suplanta»; la historia es la de la paradoja del cumpleaños como puerta a las colisiones de un hash.",
+        "huella": "13543613-1797977353210|745428-1797980710734"
+      }
+    },
+    {
+      "concepto": "pilas-y-colas",
+      "titulo": "Pulsas deshacer y se va la última",
+      "transcripcion": [
+        "Escribes tres frases, pulsas deshacer, y desaparece la última, no la primera.",
+        "¿Por qué ese orden?",
+        "Porque tus cambios se guardan en una pila, como un montón de platos.",
+        "Solo se pone y se quita por arriba: lo último que entra es lo primero que sale.",
+        "Si entran cero, uno y dos, salen dos, uno y cero.",
+        "La cola es lo contrario: la fila del cine.",
+        "Se entra por detrás, se sale por delante, y el primero en llegar es el primero en salir.",
+        "Sirve para atender trabajos por orden de llegada, como una lista de tareas pendientes.",
+        "Prohibir es su valor: al limitar por dónde se entra y se sale, el orden queda garantizado.",
+        "Las funciones también usan una pila: cada llamada se apila, y al terminar se vuelve a la anterior.",
+        "Ojo: una función que se llama a sí misma sin parar llena esa pila, y el programa se detiene.",
+        "Y volver atrás es inmediato: se saca la de arriba, sin mover ninguna otra.",
+        "Envíaselo a quien pulsa deshacer sin saber por qué funciona."
+      ],
+      "a": {
+        "video": "reels/pilas-y-colas.mp4",
+        "poster": "reels/pilas-y-colas.webp",
+        "miniatura": "reels/pilas-y-colas-mini.webp",
+        "duracion": 55,
+        "bytes": 3064543,
+        "descripcion": "Animación sobre fondo oscuro: un editor con tres renglones y un botón de deshacer que quita el último; los renglones que se apilan como platos; un montón con entrada y salida solo por arriba; fichas 0, 1 y 2 que entran y salen al revés; la fila del cine con su taquilla; fichas que salen en el mismo orden en que entraron; una bandeja de tareas; una pila y una cola con las bocas prohibidas tapadas; una pila de tarjetas de función que se apilan y se quitan; una tarjeta que se copia hasta llenar el marco; y la tarjeta de arriba que se saca sin mover las demás.",
+        "huella": "7572695-1797958954740|290494-1797958955035"
+      },
+      "b": {
+        "video": "reels/pilas-y-colas-juego.mp4",
+        "poster": "reels/pilas-y-colas-juego.webp",
+        "miniatura": "reels/pilas-y-colas-juego-mini.webp",
+        "duracion": 55,
+        "bytes": 4503623,
+        "descripcion": "Versión en pixel-art de videojuego: cuatro cartas que se desbloquean en casillas (un plato, un ticket, una hoja y una tarjeta de función) y sellos de «al revés», «en orden» y «se llena»; la historia es la de una pila de platos, la fila del cine y la pila de llamadas de las funciones.",
+        "huella": "11541863-1797991669463|609973-1797991670004"
+      }
+    },
+    {
+      "concepto": "arquitectura-por-capas-y-hexagonal",
+      "titulo": "Cambias de base de datos y reescribes las reglas",
+      "transcripcion": [
+        "Cambias de base de datos, y te toca reescribir también las reglas del negocio.",
+        "¿Qué tienen que ver?",
+        "Nada, pero las consultas estaban mezcladas con los cálculos, en el mismo sitio.",
+        "Por eso un servidor se separa en capas, como un restaurante.",
+        "La sala recibe los pedidos: es la capa que habla con el exterior.",
+        "La cocina aplica las recetas, que son las reglas, y no sabe por dónde llegó el pedido.",
+        "La despensa guarda los ingredientes: es la única capa que toca la base de datos.",
+        "El pedido baja por las capas, y la respuesta sube por el mismo camino.",
+        "Cambiar de despensa ya no obliga a cambiar las recetas.",
+        "La arquitectura hexagonal va más lejos: las reglas quedan en el centro, y lo demás se enchufa con adaptadores.",
+        "La web, el terminal o la base de datos se cambian sin tocar la lógica.",
+        "Eso sí, montar tanta estructura demasiado pronto frena un prototipo: rinde mejor con un negocio estable.",
+        "Envíaselo a quien escribe consultas dentro de sus reglas de negocio."
+      ],
+      "a": {
+        "video": "reels/arquitectura-por-capas-y-hexagonal.mp4",
+        "poster": "reels/arquitectura-por-capas-y-hexagonal.webp",
+        "miniatura": "reels/arquitectura-por-capas-y-hexagonal-mini.webp",
+        "duracion": 54,
+        "bytes": 3159550,
+        "descripcion": "Animación sobre fondo oscuro: un cilindro de base de datos que se cambia por otro mientras un libro de reglas se rompe en hojas; una caja con hilos y engranajes enredados; un restaurante en corte de tres pisos (sala, cocina y despensa) por el que baja un pedido y sube un plato; la despensa que se cambia con el libro de recetas intacto; un hexágono con las reglas en el centro y enchufes en los lados; tres piezas que se enchufan y desenchufan; y un carrito de juguete atado a un andamio enorme.",
+        "huella": "7832315-1797975244433|387309-1797975244755"
+      },
+      "b": {
+        "video": "reels/arquitectura-por-capas-y-hexagonal-juego.mp4",
+        "poster": "reels/arquitectura-por-capas-y-hexagonal-juego.webp",
+        "miniatura": "reels/arquitectura-por-capas-y-hexagonal-juego-mini.webp",
+        "duracion": 54,
+        "bytes": 4530870,
+        "descripcion": "Versión en pixel-art de videojuego: cuatro cartas que se desbloquean en casillas (una bandeja, una olla, un estante y un enchufe) y sellos de «reescribe», «solo una» y «frena»; la historia es la de un servidor separado en sala, cocina y despensa como un restaurante, que acaba en un hexágono con adaptadores.",
+        "huella": "11494458-1797976450600|702833-1797980711005"
+      }
     }
   ]
 }

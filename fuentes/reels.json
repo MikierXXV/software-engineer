@@ -55,7 +55,17 @@
     "orquestacion-de-contenedores",
     "strategy",
     "replicacion-y-sharding",
-    "atencion-y-transformers"
+    "atencion-y-transformers",
+    "cascada-y-agil",
+    "refactorizacion-y-code-smells",
+    "iam-y-minimo-privilegio",
+    "infraestructura-como-codigo",
+    "humano-en-el-bucle",
+    "cdn",
+    "factory-y-abstract-factory",
+    "funciones-hash-y-colisiones",
+    "pilas-y-colas",
+    "arquitectura-por-capas-y-hexagonal"
   ],
   "carpetas": {
     "condiciones-de-carrera": "se-condiciones-de-carrera",
@@ -113,6 +123,16 @@
     "orquestacion-de-contenedores": "se-orquestacion",
     "strategy": "se-strategy",
     "replicacion-y-sharding": "se-replicacion",
-    "atencion-y-transformers": "se-transformers"
+    "atencion-y-transformers": "se-transformers",
+    "cascada-y-agil": "se-cascada-y-agil",
+    "refactorizacion-y-code-smells": "se-refactorizacion",
+    "iam-y-minimo-privilegio": "se-minimo-privilegio",
+    "infraestructura-como-codigo": "se-infraestructura-como-codigo",
+    "humano-en-el-bucle": "se-humano-en-el-bucle",
+    "cdn": "se-cdn",
+    "factory-y-abstract-factory": "se-factory",
+    "funciones-hash-y-colisiones": "se-colisiones-hash",
+    "pilas-y-colas": "se-pilas-y-colas",
+    "arquitectura-por-capas-y-hexagonal": "se-capas-y-hexagonal"
   }
 }
