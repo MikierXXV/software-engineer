@@ -625,9 +625,9 @@
         "poster": "reels/estimacion-de-tareas-juego.webp",
         "miniatura": "reels/estimacion-de-tareas-juego-mini.webp",
         "duracion": 53,
-        "bytes": 4182246,
+        "bytes": 4189849,
         "descripcion": "Escena de videojuego retro sobre fondo violeta. Una hoja de calendario se pone un antifaz rojo: «COMPROMISO». Una caja esconde piezas a oscuras. Un coche y un avión: la barra de tiempo se estira de 40 min a 2 h (ejemplo). Un punto frente a un rango. Barras de optimista a pesimista; la marca se corre al pesimista y las marcas se apilan. Una nube tapa la tarea incierta: «APLAZADO». Una barra de 1 semana a 3 meses (ejemplo). Vuelve el calendario: «SIN MARGEN». Cuatro cartas coleccionables y un móvil al final. La voz se escribe en una caja de diálogo.",
-        "huella": "10852175-1796246633114|559534-1796246633566"
+        "huella": "10857654-1798067745911|587746-1798067746318"
       }
     },
     {
@@ -662,9 +662,9 @@
         "poster": "reels/contenedores-docker-juego.webp",
         "miniatura": "reels/contenedores-docker-juego-mini.webp",
         "duracion": 51,
-        "bytes": 4237014,
+        "bytes": 4243059,
         "descripcion": "Escena de videojuego retro sobre fondo violeta. Un programa salta de un ordenador a otro y allí no arranca. Bajo tu ordenador se encienden piezas ocultas, que se empaquetan en una caja. Un molde saca tres contenedores iguales. Máquinas virtuales con su sistema entero frente a cajas sobre un núcleo común. Al borrar un contenedor sus datos caen; en un disco aparte se quedan. Cuatro cartas coleccionables y un móvil al final. La voz se escribe en una caja de diálogo.",
-        "huella": "10844464-1796246821401|581007-1796246821784"
+        "huella": "10847169-1798066239949|595182-1798066240558"
       }
     },
     {
@@ -699,9 +699,9 @@
         "poster": "reels/dom-y-dom-virtual-juego.webp",
         "miniatura": "reels/dom-y-dom-virtual-juego-mini.webp",
         "duracion": 54,
-        "bytes": 4327683,
+        "bytes": 4336377,
         "descripcion": "Escena de videojuego retro sobre fondo violeta. A una casa se le borra el botón, se recarga y vuelve. Un plano y la casa; del plano sale un árbol de nodos. Una brocha repinta la casa entera. Una copia en contorno se compara con la anterior y solo se escribe la diferencia: tres cambios, una escritura (ejemplo). Una balanza. Vuelve el plano con el botón intacto. Cuatro cartas coleccionables y un móvil al final. La voz se escribe en una caja de diálogo.",
-        "huella": "11178540-1796247021467|567373-1796247021960"
+        "huella": "11189084-1798067159243|603814-1798067159637"
       }
     },
     {
@@ -773,9 +773,9 @@
         "poster": "reels/api-rest-y-metodos-http-juego.webp",
         "miniatura": "reels/api-rest-y-metodos-http-juego-mini.webp",
         "duracion": 59,
-        "bytes": 4356744,
+        "bytes": 4358336,
         "descripcion": "Animación sobre fondo oscuro. Tres cajas en fila: navegador, caché y servidor. Dos sobres con «GET» salen del navegador; el primero llega al servidor y el segundo se detiene en la caché, que devuelve una copia. Una carta con tres renglones representa el contrato de la API. El texto «GET /usuarios» muestra el método y el recurso. Cinco tarjetas (GET, POST, PUT, PATCH, DELETE) se encienden una a una y tres sellos se llenan: seguro, idempotente y cacheable. Una caché guarda copias y una flecha circular muestra el reintento. Vuelve la fila de tres cajas con un sobre «GET» que lleva el sello «seguro» en coral. Cierre con el móvil que envía el vídeo.",
-        "huella": "11338868-1796572377809|582086-1796572378308"
+        "huella": "11338779-1798064997106|592106-1798064997719"
       }
     },
     {
@@ -995,9 +995,9 @@
         "poster": "reels/embeddings-juego.webp",
         "miniatura": "reels/embeddings-juego-mini.webp",
         "duracion": 56,
-        "bytes": 4296845,
+        "bytes": 4301080,
         "descripcion": "Animación de estilo videojuego retro sobre fondo violeta, con una caja de diálogo abajo donde un personaje dice el texto. Un plano con un punto de pregunta naranja y tres documentos, A, B y C; primero gana A y luego C. Una regla entre la pregunta y un documento, con el sello «CERCA». Una hoja que se vuelve una tira de barras y luego un punto (carta «VECTOR»). Dos grupos de puntos en un mapa (carta «MAPA»). Dos puntos pegados dentro de un círculo. La pregunta pasa por una caja con ojos y cae en el mapa. Tres formas de medir: recta, escalera y ángulo (carta «REGLAS»). Un podio que se reordena, con el sello «REORDENA». Dos mapas con la flecha entre ellos tachada en rojo y el sello «NO COMPARA». Documentos y pregunta entran en la misma caja (carta «UN MODELO»). Final con el móvil que envía el vídeo.",
-        "huella": "11188374-1796733018103|638469-1796733018739"
+        "huella": "11195273-1798067455515|672040-1798067455871"
       }
     },
     {
@@ -1106,9 +1106,9 @@
         "poster": "reels/tabla-hash-juego.webp",
         "miniatura": "reels/tabla-hash-juego-mini.webp",
         "duracion": 58,
-        "bytes": 4315527,
+        "bytes": 4329347,
         "descripcion": "Juego retro de cartas sobre fondo violeta con rayos. Cuatro cartas (CAJÓN, HASH, COLISIÓN, CADENA) van a su casilla con el contador «CARTAS n/4». Dos montones de fichas, uno pequeño y otro enorme, con el mismo tiempo. Un nombre cae en un cajón de una fila de ocho casillas; dos nombres caen en la misma casilla; una función mala manda todos los nombres a la casilla 0 y la cadena crece hacia abajo. Un punto por casilla para la media. Balanza memoria y tiempo. Final con el móvil que envía el vídeo.",
-        "huella": "11395146-1796691063378|636753-1796691063706"
+        "huella": "11396230-1798064158945|664335-1798064159637"
       }
     },
     {
@@ -1402,9 +1402,9 @@
         "poster": "reels/colas-y-eventos-juego.webp",
         "miniatura": "reels/colas-y-eventos-juego-mini.webp",
         "duracion": 56,
-        "bytes": 4430076,
+        "bytes": 4427653,
         "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: un pico de peticiones que rebotan contra tres servidores ocupados, una fila que las hace esperar, una máquina de turnos, trabajadores que toman tareas cuando quedan libres, un evento publicado que leen varios y tres formas de avisar del resultado. Termina con un móvil que dice «Sígueme».",
-        "huella": "11504174-1797523956413|650679-1797523956634"
+        "huella": "11425623-1798065321694|661403-1798065322197"
       }
     },
     {
@@ -1624,9 +1624,9 @@
         "poster": "reels/del-url-a-la-pagina-juego.webp",
         "miniatura": "reels/del-url-a-la-pagina-juego-mini.webp",
         "duracion": 56,
-        "bytes": 4443933,
+        "bytes": 4436764,
         "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: una dirección que se descompone, una consulta de nombre que devuelve una dirección numérica, una petición que viaja al servidor y una página que se construye en el navegador.",
-        "huella": "11584825-1797537939524|649736-1797537940638"
+        "huella": "11535618-1798066557694|661937-1798066558160"
       }
     },
     {
@@ -1735,9 +1735,9 @@
         "poster": "reels/diseno-de-sistemas-juego.webp",
         "miniatura": "reels/diseno-de-sistemas-juego-mini.webp",
         "duracion": 56,
-        "bytes": 4469983,
+        "bytes": 4470649,
         "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: tres cajas (cliente, servidor y base de datos) unidas por flechas; una oleada de muñecos pone en rojo el servidor; un marco recorta un trozo de un mapa con coches; dos flechas grandes, lecturas y escrituras, con una interrogación entre ellas; y dos embudos que se ensanchan.",
-        "huella": "11612911-1797693168077|635640-1797693168445"
+        "huella": "11624867-1798066845923|665550-1798066846287"
       }
     },
     {
