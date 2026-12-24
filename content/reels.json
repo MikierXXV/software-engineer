@@ -921,9 +921,9 @@
         "poster": "reels/recursividad-juego.webp",
         "miniatura": "reels/recursividad-juego-mini.webp",
         "duracion": 56,
-        "bytes": 4167107,
+        "bytes": 4172368,
         "descripcion": "Animación sobre fondo oscuro. Una caja con una flecha que sale de ella y vuelve a ella. Una caja pequeña y vacía es el caso base. Seis cajas encajadas, de 5 a 0, se abren una dentro de otra; la del 0 devuelve 1 y los resultados suben hasta 120. Las cajas pasan a platos apilados que, sin caso base, cruzan la línea de tamaño máximo y caen en rojo. Una pila y un bucle lado a lado. Dos ramas: una hacia la caja pequeña, otra que se detiene. Al final, un móvil que envía el vídeo.",
-        "huella": "10715545-1796521046835|575014-1796521047198"
+        "huella": "10702492-1798110683287|606003-1798110683833"
       }
     },
     {
@@ -958,9 +958,9 @@
         "poster": "reels/singleton-juego.webp",
         "miniatura": "reels/singleton-juego-mini.webp",
         "duracion": 57,
-        "bytes": 4279064,
+        "bytes": 4286630,
         "descripcion": "Animación de cartas pixel sobre fondo oscuro. Una prueba pide dos huecos y el segundo se pone en rojo. Aparecen las cartas de candado, registro, global y pasarlo, con sellos «DOS», «OCULTAS» y «SE VE». Una caja madre entrega la misma instancia a tres clases. Una conexión única con candado cian. Final con el móvil que envía el vídeo.",
-        "huella": "11260437-1796732858511|587473-1796732859378"
+        "huella": "11262054-1798111325030|619939-1798111325416"
       }
     },
     {
@@ -1069,9 +1069,9 @@
         "poster": "reels/serverless-juego.webp",
         "miniatura": "reels/serverless-juego-mini.webp",
         "duracion": 54,
-        "bytes": 4147163,
+        "bytes": 4161061,
         "descripcion": "Juego retro de cartas sobre fondo violeta con rayos. Cuatro cartas (POR USO, FUNCIÓN, TAXI, EN FRÍO) van a su casilla con el contador «CARTAS n/4», y tres sellos: CERO, FACTURA y ESTIMA. Un medidor a cero de noche y, con tráfico constante, el mismo medidor por encima de la línea de un servidor encendido. Un contador que solo avanza con cada petición. Tres servidores detrás de una cortina. Una caja dormida que se enciende cuando llega un sobre. Un coche aparcado con su contador corriendo frente a un taxi parado. Dos curvas de coste que se cruzan. Una caja que tarda en arrancar. Cuatro pasos encadenados que hacen subir la factura. Tres formas de cobrar: por llamada, por paso o por hora. Final con el móvil que envía el vídeo.",
-        "huella": "10936627-1796739075743|626500-1796739076135"
+        "huella": "10945556-1798111109618|628751-1798111110005"
       }
     },
     {
@@ -1180,9 +1180,9 @@
         "poster": "reels/teorema-cap-juego.webp",
         "miniatura": "reels/teorema-cap-juego-mini.webp",
         "duracion": 57,
-        "bytes": 4427158,
+        "bytes": 4430591,
         "descripcion": "Animación sobre fondo oscuro. Un triángulo con tres vértices: dos se marcan y el tercero se queda fijo con un candado naranja. Dos servidores con el mismo avatar y un enlace que se parte en rojo. En el primero el avatar se pone gafas; el segundo no se entera. Un amigo pregunta al segundo servidor y el camino se bifurca en dos flechas naranjas: por una recibe el avatar viejo («RESPONDE»); por la otra, la ventanilla de un banco se cierra («SE NIEGA»). Vuelve el triángulo y sus tres vértices se encienden en cian. El enlace se repara, los avatares se igualan y el triángulo se pone en cian. Dos columnas: una tabla bajo «SE NIEGA» y un documento bajo «RESPONDE», con «suelen». Las dos salidas, lado a lado y en naranja. Abajo, una caja de diálogo con la narración; arriba, cuatro casillas que se llenan con las cartas CORTE, FOTO VIEJA, BANCO y TRIÁNGULO. Final con el móvil que envía el vídeo.",
-        "huella": "11581384-1796811328419|639351-1796811328753"
+        "huella": "11593439-1798111988774|669773-1798111989137"
       }
     },
     {
@@ -1217,9 +1217,9 @@
         "poster": "reels/tdd-juego.webp",
         "miniatura": "reels/tdd-juego-mini.webp",
         "duracion": 59,
-        "bytes": 4614283,
+        "bytes": 4618385,
         "descripcion": "Animación sobre fondo oscuro. Una tarjeta de prueba delante de un hueco vacío y un semáforo de dos estados que se pone en ✗ ROJO. Dentro del hueco, un contorno discontinuo de lo que aún no existe. Un ciclo de tres flechas con ROJO, VERDE y REFACTOR, y un ciclo que se enciende. Una figura se pone tres sombreros por turnos: con el primero la prueba falla; con el segundo, unas piezas torcidas llenan el hueco y el semáforo pasa a ✓ VERDE; con el tercero, las piezas se ordenan sin cambiar el contorno. Una pieza mal movida pone el semáforo en rojo y, al volver, en verde. Un ciclo pequeño que deja una pieza en cada vuelta. Una flecha naranja que se salta los pasos. Una balanza que duda entre un ciclo estricto y uno flexible y, al final, el bloque en verde. Abajo, una caja de diálogo con la narración; arriba, cuatro casillas que se llenan con las cartas SOMBRERO, MÍNIMO, ORDENAR y ALARMA. Final con el móvil que envía el vídeo.",
-        "huella": "11984495-1796811753469|600123-1796811753815"
+        "huella": "11999497-1798111777592|639637-1798111777980"
       }
     },
     {
@@ -1328,9 +1328,9 @@
         "poster": "reels/transacciones-acid-juego.webp",
         "miniatura": "reels/transacciones-acid-juego-mini.webp",
         "duracion": 54,
-        "bytes": 4311148,
+        "bytes": 4308682,
         "descripcion": "Animación de videojuego en pixel-art sobre fondo violeta. Dos huchas unidas por una flecha: una moneda sale de la primera, el servidor del centro se apaga a mitad de camino y la moneda se deshace en píxeles. Dos tarjetas, una que llegó y otra que no. Un sobre se cierra sobre las dos y, cuando el servidor falla, las dos vuelven atrás juntas. Cuatro cartas se van llenando: SOBRE, VÁLIDO, CARRILES y GUARDADA, con una tabla que cumple su regla, dos sobres en carriles separados y una moneda que sigue en el disco. Una balanza con las cuatro garantías y un velocímetro que baja, tres bases repartidas con una casilla apagada en cada una, y un sobre con dinero e inventario. Termina con un móvil que dice «Sígueme».",
-        "huella": "11248936-1797545287065|652493-1797545287331"
+        "huella": "11195717-1798112427479|656544-1798112428168"
       }
     },
     {
@@ -1587,9 +1587,9 @@
         "poster": "reels/scrum-juego.webp",
         "miniatura": "reels/scrum-juego-mini.webp",
         "duracion": 56,
-        "bytes": 4497545,
+        "bytes": 4501992,
         "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: un trabajo grande que se parte en iteraciones cortas, un tablero con tareas que avanzan, una revisión al final de cada ciclo y un equipo que ajusta lo siguiente.",
-        "huella": "11745544-1797533953062|602662-1797533953370"
+        "huella": "11667032-1798110905178|605527-1798110905684"
       }
     },
     {
@@ -1809,9 +1809,9 @@
         "poster": "reels/tipos-de-bases-de-datos-juego.webp",
         "miniatura": "reels/tipos-de-bases-de-datos-juego-mini.webp",
         "duracion": 54,
-        "bytes": 4433860,
+        "bytes": 4444607,
         "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: un podio donde suben y se caen bases de datos hasta quedar vacío; tablas enlazadas, un documento, una llave, una red de nodos y una gráfica con horas; y una red de amigos que se enciende en dos saltos frente a dos listas cruzadas a mano.",
-        "huella": "11569229-1797769028285|609975-1797769028764"
+        "huella": "11567350-1798112193746|643868-1798112194121"
       }
     },
     {
@@ -1957,9 +1957,9 @@
         "poster": "reels/strategy-juego.webp",
         "miniatura": "reels/strategy-juego-mini.webp",
         "duracion": 53,
-        "bytes": 4204058,
+        "bytes": 4210552,
         "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: un rollo de papel gigante con muchas ramas al que cada ataque nuevo añade una más; el rollo se parte en «qué» y «cómo»; una espada, una lanza y un hacha en piezas con el mismo enchufe; un personaje que sostiene una pieza sin mirar qué arma lleva y la cambia en pleno combate.",
-        "huella": "10992823-1797753104567|616160-1797753104900"
+        "huella": "10998330-1798111548775|648052-1798111549158"
       }
     },
     {
