@@ -588,9 +588,9 @@
         "poster": "reels/normalizacion-juego.webp",
         "miniatura": "reels/normalizacion-juego-mini.webp",
         "duracion": 57,
-        "bytes": 4275669,
+        "bytes": 4282497,
         "descripcion": "Animación de estilo videojuego sobre fondo violeta, con un personaje cuya caja de diálogo escribe la voz. Una tabla de pedidos repite el correo en cada fila (dibujado con casillas) y un sobre va al correo viejo; una fila se corrige y las demás no. Cuatro cartas (UN SITIO, CELDAS, CLIENTES, DUPLICAR) se desbloquean al explicar el reparto de datos, las celdas, la tabla de clientes y la duplicación a propósito. Termina con un móvil que invita a seguir la cuenta.",
-        "huella": "11000606-1796213406767|538968-1796213407126"
+        "huella": "11003977-1798072160761|566698-1798072162769"
       }
     },
     {
@@ -736,9 +736,9 @@
         "poster": "reels/llm-y-tokens-juego.webp",
         "miniatura": "reels/llm-y-tokens-juego-mini.webp",
         "duracion": 56,
-        "bytes": 4425807,
+        "bytes": 4422764,
         "descripcion": "Escena de videojuego retro sobre fondo violeta. Una frase hecha de fichas se completa sin consultar un archivador vacío. Barras de probabilidad (ejemplo). La ficha elegida se pega y vuelve el bucle. Palabras que se parten en varias fichas, con una moneda por ficha. Las fichas se convierten en códigos de cuadros. Unos diales giran. Cuatro cartas coleccionables y un móvil al final. La voz se escribe en una caja de diálogo.",
-        "huella": "11409051-1796247229248|624961-1796247229778"
+        "huella": "11410932-1798071388825|660056-1798071389594"
       }
     },
     {
@@ -810,9 +810,9 @@
         "poster": "reels/monolito-y-microservicios-juego.webp",
         "miniatura": "reels/monolito-y-microservicios-juego-mini.webp",
         "duracion": 53,
-        "bytes": 4082588,
+        "bytes": 4084398,
         "descripcion": "Animación sobre fondo oscuro. Un bloque se parte en diez cajas en dos filas; una tabla cambia y las diez se ponen en coral. Una base de datos única con hilos a las diez cajas. Vuelve el bloque único: una línea se enciende y el bloque entero sube, y se llena de personas que se pisan. Se trocea en diez cajas, cada una con su persona; una se triplica; entre cajas hay líneas de red y una se corta. Los hilos a la base única vuelven a verse en coral. Un bloque con divisiones internas nítidas en cian. La base se reparte en trozos bajo cada caja. Final con el móvil que envía el vídeo.",
-        "huella": "10659742-1796567992749|551290-1796567993363"
+        "huella": "10662839-1798071789769|579721-1798071790422"
       }
     },
     {
@@ -847,9 +847,9 @@
         "poster": "reels/programacion-orientada-a-objetos-juego.webp",
         "miniatura": "reels/programacion-orientada-a-objetos-juego-mini.webp",
         "duracion": 53,
-        "bytes": 4174869,
+        "bytes": 4182836,
         "descripcion": "Animación sobre fondo oscuro. Aparece el término «orientado a objetos» con la firma de Alan Kay y 1997, y una ficha «C++» se aparta. Dos células se pasan un sobre. Una caja junta datos y métodos. Un molde «Animal» estampa dos huecos que se llenan con un gato de 22 y un perro de 3, con el mismo botón «envejecer». Cuatro columnas se levantan. Una cápsula con «saldo» solo se abre por sus métodos. Un móvil se usa por sus botones. Un árbol de clases reparte «andar» en dos animales que andan distinto. Una jerarquía alta se agrieta y, al lado, piezas se encajan. Las células vuelven y un móvil invita a seguir la cuenta.",
-        "huella": "10915619-1796514919793|553311-1796514920163"
+        "huella": "10921963-1798108883957|572107-1798108884325"
       }
     },
     {
@@ -884,9 +884,9 @@
         "poster": "reels/rag-juego.webp",
         "miniatura": "reels/rag-juego-mini.webp",
         "duracion": 56,
-        "bytes": 4223398,
+        "bytes": 4223594,
         "descripcion": "Animación sobre fondo oscuro. Una caja con los ojos cerrados (el modelo) y un archivador; una página va del archivador al modelo. Una mano le acerca dos páginas y aparece un libro abierto. Una página se corta en tres franjas solapadas, que se vuelven puntos en un plano; la pregunta es un punto naranja y los tres más cercanos se encienden en cian. Los trozos entran en una hoja «prompt» y el modelo responde. Cuando la búsqueda falla, se encienden puntos equivocados en coral y el archivador tiene copias repetidas. Dos círculos que se solapan, «esperados» y «recuperados», explican recall y precisión. Final con el móvil que envía el vídeo.",
-        "huella": "10906685-1796572614646|587478-1796572614997"
+        "huella": "10930982-1798109098218|599840-1798109098568"
       }
     },
     {
@@ -1254,9 +1254,9 @@
         "poster": "reels/principios-solid-juego.webp",
         "miniatura": "reels/principios-solid-juego-mini.webp",
         "duracion": 57,
-        "bytes": 4313912,
+        "bytes": 4310784,
         "descripcion": "Animación en pixel-art sobre fondo oscuro, con la voz escrita en una caja de diálogo. - Una clase con dos mitades, unas líneas de formulario y un candado. Al tocar el candado, la mitad del registro tiembla en rojo y una grieta parte la clase. - Después, dos cajas con una flecha de delegación, y un sello «Y». - Una fila de casillas S·O·L·I·D se enciende letra a letra, con una imagen por letra: - un triángulo que se añade junto a una caja de rectángulos; - un pato que encaja en su hueco y un pato de goma que no despega; - una impresora, un fax y una grapadora que se separan; - un adaptador que cambia una base de datos por otra. - Cuatro cartas (APARTE, EXTENDER, PATO y ADAPTADOR) vuelan a sus casillas. - Al final, una torre de capas sobre un problema diminuto con el sello DOGMA y una curva que sube.",
-        "huella": "11183725-1796814869480|563237-1796814869768"
+        "huella": "11189857-1798108675587|575068-1798108676015"
       }
     },
     {
@@ -1365,9 +1365,9 @@
         "poster": "reels/observer-juego.webp",
         "miniatura": "reels/observer-juego-mini.webp",
         "duracion": 54,
-        "bytes": 4291706,
+        "bytes": 4303564,
         "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro sobre el patrón observador: una ventana que se cierra pero sigue recibiendo avisos, una lista de interesados a la que un emisor notifica uno a uno, una interfaz común, la baja de un suscriptor y una fuga de memoria cuando nadie se da de baja. Termina con un móvil que dice «Sígueme».",
-        "huella": "11002637-1797545556456|603349-1797545556691"
+        "huella": "10974101-1798073080376|641439-1798073081267"
       }
     },
     {
@@ -1439,9 +1439,9 @@
         "poster": "reels/notacion-asintotica-juego.webp",
         "miniatura": "reels/notacion-asintotica-juego-mini.webp",
         "duracion": 56,
-        "bytes": 4558067,
+        "bytes": 4553407,
         "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: diez fichas pasan a cien y un reloj de arena se dispara; cada ficha se une con todas; una recta y una parábola en un mismo gráfico; un techo, un suelo y un canal alrededor de una curva; mejor, medio y peor caso al buscar en una lista. Termina con un móvil que dice «Sígueme».",
-        "huella": "11801823-1797415441153|662086-1797415441385"
+        "huella": "11837123-1798072571220|688874-1798072572119"
       }
     },
     {
@@ -1698,9 +1698,9 @@
         "poster": "reels/piramide-de-testing-juego.webp",
         "miniatura": "reels/piramide-de-testing-juego-mini.webp",
         "duracion": 55,
-        "bytes": 4414478,
+        "bytes": 4427184,
         "descripcion": "Versión en pixel-art de videojuego: Animación sobre fondo oscuro: una cuadrícula de casillas de prueba sin marcar, un reloj de arena y navegadores; después tres niveles de prueba (una función, varias piezas, la aplicación entera), una pirámide de bloques con muchos pequeños en la base y pocos grandes en la punta, y un trofeo al lado como alternativa.",
-        "huella": "11507927-1797771591607|665609-1797771591973"
+        "huella": "11507308-1798108431251|692958-1798108431974"
       }
     },
     {
